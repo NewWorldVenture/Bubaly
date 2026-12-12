@@ -1,9 +1,10 @@
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { createHash, randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
-import { BOT_FIRST_HOME_ENABLED } from '../../lib/dashboard/bot-first-home';
 
 const enabled = process.env.E2E_AUTHENTICATED === '1';
+// Independent test expectation, not a runtime app configuration switch.
+const expectBotFirstHome = process.env.E2E_EXPECT_BOT_FIRST_HOME === '1';
 const baseEmail = process.env.E2E_AUTH_EMAIL ?? '';
 const password = process.env.E2E_AUTH_PASSWORD ?? '';
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? '';
@@ -125,7 +126,7 @@ test.describe('authenticated first-value journey', () => {
     // Run on the already isolated, newly onboarded account. The preview copy
     // enables the compile-time gate; the release default stays unchanged.
     if (['127.0.0.1', 'localhost', '[::1]'].includes(new URL(supabaseUrl).hostname)) await test.step('normal sign-in landing keeps the overview reachable', async () => {
-      if (BOT_FIRST_HOME_ENABLED) {
+      if (expectBotFirstHome) {
         // Exercise normal sign-in without a redirect parameter, rather than
         // navigating manually to /home and accidentally masking landing bugs.
         // This page and storage belong solely to the disposable test context.
@@ -140,7 +141,7 @@ test.describe('authenticated first-value journey', () => {
       }
       await expect(page).toHaveURL(/\/home$/);
       const botHome = page.getByTestId('bot-first-home');
-      if (BOT_FIRST_HOME_ENABLED) {
+      if (expectBotFirstHome) {
         await expect(botHome).toBeVisible();
         const composer = botHome.getByRole('textbox', { name: /^(ask|message) bubaly$/i });
         await expect(composer).toBeVisible();
