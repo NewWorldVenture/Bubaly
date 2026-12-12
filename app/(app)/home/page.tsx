@@ -167,7 +167,11 @@ const ACTIONS = [
 
 type Member = { id: string; display_name: string; color: string | null; role: string; birthday: string | null; user_id: string | null };
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ view?: string | string[] }> }) {
+type HomePageProps = { searchParams: Promise<{ view?: string | string[] }> };
+// Existing direct render tests call this without Next's request props.
+function HomePage(): Promise<React.JSX.Element>;
+function HomePage(props: HomePageProps): Promise<React.JSX.Element>;
+async function HomePage({ searchParams }: Partial<HomePageProps> = {}) {
   // One call, two names: `i18nT` and `tr` were two awaits on the same function,
   // so the page paid for the identical resolution twice before it had a
   // session. Audit C4-S4-07.
@@ -955,3 +959,5 @@ function Row({ label, value, valueClass }: { label: string; value: string; value
     </div>
   );
 }
+
+export default HomePage;
