@@ -17,7 +17,10 @@ import { describe, expect, it } from 'vitest';
  * somebody adds a seventh sequential wait to the landing page.
  */
 const source = readFileSync('app/(app)/home/page.tsx', 'utf8').replaceAll('\r\n', '\n');
-const body = source.slice(source.indexOf('export default async function HomePage'));
+const start = source.indexOf('async function HomePage(');
+const body = source.slice(start);
+const preview = body.indexOf('if (BOT_FIRST_HOME_ENABLED &&');
+const overview = body.indexOf('  const now = new Date();', preview);
 
 // Top-level statements in the function body sit at exactly two spaces.
 /**
@@ -40,10 +43,16 @@ function awaitCount(source: string): number {
 
 describe('the landing page does not wait on one read at a time', () => {
   it('holds at or below the collapsed wait count', () => {
-    const waits = awaitCount(body);
-    // 12 today. Parallelising removes awaits, so this only rises when a group
-    // is pulled apart or a new sequential read is added to the landing page.
-    expect(waits, `awaits in HomePage: ${waits}`).toBeLessThanOrEqual(12);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(preview).toBeGreaterThanOrEqual(0);
+    expect(overview).toBeGreaterThan(preview);
+    // Bound the optional path separately. It returns before overview reads,
+    // so those waits cannot all occur on the successful bot-first path.
+    const guarded = body.slice(preview, overview);
+    expect(guarded.trimEnd()).toMatch(/return <BotFirstHome[^;]+;$/);
+    expect(awaitCount(guarded), 'bot-first selection wait count').toBeLessThanOrEqual(3);
+    const waits = awaitCount(body.slice(0, preview) + body.slice(overview));
+    expect(waits, `awaits in legacy HomePage: ${waits}`).toBeLessThanOrEqual(12);
   });
 
   it('resolves translations once, not twice', () => {
