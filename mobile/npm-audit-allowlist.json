@@ -1,10 +1,5 @@
 {
   "advisories": {
-    "GHSA-vfj7-8cjw-p6xm": {
-      "package": "braces",
-      "added": "2026-10-03",
-      "reason": "braces <=3.0.3 stack-exhaustion DoS on deeply nested patterns; no patched release yet. Reached through Expo/Metro tooling: expo -> @expo/cli -> @expo/metro-file-map -> micromatch, and expo -> @expo/metro -> metro-file-map -> micromatch. The lockfile shows these paths; it does not show whether braces reaches a device bundle. Remove when braces ships a fix."
-    },
     "GHSA-qr28-fpjm-wq7f": {
       "package": "decode-uri-component",
       "added": "2026-10-29",
