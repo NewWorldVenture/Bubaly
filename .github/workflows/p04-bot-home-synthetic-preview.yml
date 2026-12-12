@@ -1,0 +1,271 @@
+# Dedicated synthetic smoke run. Do not merge this branch.
+name: CI
+
+on:
+  push:
+    branches: [audit/bubaly-p04-enabled-e2e-1212]
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+  SUPABASE_TELEMETRY_DISABLED: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  e2e:
+    name: P04 enabled bot home (isolated)
+    if: github.repository == 'NewWorldVenture/Bubaly' && github.ref == 'refs/heads/audit/bubaly-p04-enabled-e2e-1212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: 872a330be6d37f79bda5d74b45ab8fbe66429209
+          persist-credentials: false
+
+      - name: Verify exact synthetic preview source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 872a330be6d37f79bda5d74b45ab8fbe66429209
+          test -z "$(git status --porcelain)"
+          test -z "$(find . -maxdepth 1 -name '.env*' ! -name '*.example' -print)"
+          for key in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF SUPABASE_DB_URL DATABASE_URL E2E_ALLOW_REMOTE_SUPABASE VERCEL VERCEL_TOKEN; do
+            [[ ! -v "$key" ]]
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Reserve before npm/image pulls can allocate a fixed service port as a
+      # Linux ephemeral source port. Refuse unknown occupied ports; never kill,
+      # retry startup or remove mailbox/browser coverage to make setup green.
+      - name: Verify CI port guard and reserve disposable stack ports
+        run: |
+          node --test scripts/tests/ci-reserve-supabase-ports.test.mjs
+          node scripts/ci-reserve-supabase-ports.mjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 2.109.1
+
+      # The 17 historical duplicate versions were renamed in the repo itself, so
+      # this is now a NO-OP that renames nothing. It is kept as a safety net: if
+      # a duplicate is ever reintroduced, this gives the pair unique versions in
+      # THIS disposable checkout, preserving apply order, rather than letting
+      # `supabase start` die on schema_migrations_pkey with no explanation.
+      # (db:audit:migrations above is the real gate and fails first.)
+      - name: De-duplicate migration versions for the isolated apply
+        run: node scripts/ci-dedupe-migration-versions.mjs
+        env:
+          CI: '1'
+
+      - name: Configure disposable Auth redirects and phone test codes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import tomllib
+
+          path = Path('supabase/config.toml')
+          source = path.read_text()
+          tomllib.loads(source)
+          original = '''[auth]
+          enable_signup = true
+          site_url = "http://localhost:3000"
+          additional_redirect_urls = ["http://localhost:3000/auth/callback"]'''
+          replacement = '''[auth]
+          enable_signup = true
+          site_url = "http://localhost:3107"
+          additional_redirect_urls = ["http://localhost:3107/**"]
+
+          [auth.mfa.totp]
+          enroll_enabled = true
+          verify_enabled = true
+
+          [auth.sms]
+          enable_signup = true
+          enable_confirmations = true
+          max_frequency = "1s"
+
+          [auth.sms.test_otp]
+          12025550101 = "483921"
+          12025550102 = "483922"
+          12025550103 = "483923"
+
+          [auth.sms.twilio]
+          enabled = true
+          account_sid = "ci-only-unused-account"
+          message_service_sid = "ci-only-unused-service"
+          auth_token = "ci-only-unused-token"
+
+          [auth.hook.send_sms]
+          enabled = true
+          uri = "http://127.0.0.1:1/ci-sms-must-not-send"
+          secrets = "v1,whsec_Y2ktb25seS1waG9uZS1ob29rLXNlY3JldC0wMDAwMDA="'''
+          # This checkout and GoTrue are disposable. Keep the product defaults,
+          # other sections and credentials untouched; stop if their shape drifts.
+          assert source.count(original) == 1, 'Unexpected disposable Auth config'
+          assert '[auth.mfa' not in source, 'Unexpected disposable MFA config'
+          # CLI 2.109.1 disables phone login unless a provider flag is enabled,
+          # even with test_otp or a send_sms hook. These invalid placeholders
+          # satisfy that local config check. Keep the hook mandatory: fixed
+          # codes bypass it; every other number fails at closed container
+          # loopback. GoTrue 2.192.0 returns hook errors without provider fallback.
+          assert '[auth.sms' not in source, 'Unexpected disposable SMS config'
+          assert '[auth.hook' not in source, 'Unexpected disposable Auth hook config'
+          configured = source.replace(original, replacement, 1)
+          tomllib.loads(configured)
+          path.write_text(configured)
+          PY
+
+      - name: Attest empty local stack before owned startup
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: prepare
+
+      - name: Start isolated Supabase
+        run: |
+          node scripts/ci-stage-app-lock-private-storage.mjs
+          trap 'node scripts/ci-stage-app-lock-private-storage.mjs --remove' EXIT
+          supabase start
+        env:
+          # Override the repository migration hold only for this owned local stack.
+          SUPABASE_DB_MIGRATIONS_ENABLED: 'true'
+          BUBALY_DISPOSABLE_APP_LOCK_SCHEMA: '1'
+
+      - name: Capture immutable owned bill stack identities
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: capture
+
+      - name: Verify home brief kind uniqueness in disposable PostgreSQL
+        timeout-minutes: 3
+        run: node scripts/ci-home-brief-kind-runtime.mjs
+        env:
+          BUBALY_0261_RUNTIME: '1'
+
+      - name: Export local Supabase credentials
+        shell: bash
+        run: |
+          set -a
+          source <(supabase status -o env \
+            --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
+            --override-name auth.anon_key=NEXT_PUBLIC_SUPABASE_ANON_KEY \
+            --override-name auth.service_role_key=SUPABASE_SERVICE_ROLE_KEY \
+            --override-name auth.publishable_key=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+            --override-name auth.secret_key=SUPABASE_SECRET_KEY)
+          set +a
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
+          echo "::add-mask::$SUPABASE_SECRET_KEY"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY" >> "$GITHUB_ENV"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" >> "$GITHUB_ENV"
+          echo "SUPABASE_SECRET_KEY=$SUPABASE_SECRET_KEY" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_APP_URL=http://localhost:3107" >> "$GITHUB_ENV"
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Test enabled bot home on desktop and emulated phone
+        shell: bash
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          E2E_AUTHENTICATED: '1'
+          E2E_EXPECT_BOT_FIRST_HOME: '1'
+          E2E_AUTH_EMAIL: bot-home-preview@example.test
+          E2E_AUTH_PASSWORD: Synthetic-bot-home-fixture-2026!
+          NEXT_PUBLIC_SITE_URL: http://localhost:3107
+          AI_PROVIDER_STUB: '1'
+          E2E_PROVIDER_STUB: '1'
+          OPENAI_API_KEY: ''
+          ANTHROPIC_API_KEY: ''
+          GITHUB_TOKEN: ''
+          GH_TOKEN: ''
+          RESEND_API_KEY: ''
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          origin = urlsplit(os.environ["NEXT_PUBLIC_SUPABASE_URL"])
+          assert origin.scheme == "http" and origin.hostname in ("127.0.0.1", "localhost")
+          assert origin.port == 54321 and origin.path in ("", "/")
+          assert not any((origin.username, origin.password, origin.query, origin.fragment))
+          gate = Path("lib/dashboard/bot-first-home.ts")
+          content = gate.read_text()
+          old = "export const BOT_FIRST_HOME_ENABLED: boolean = false;"
+          assert content.count(old) == 1
+          gate.write_text(content.replace(old, old.replace("false", "true"), 1))
+          PY
+          trap 'git restore -- lib/dashboard/bot-first-home.ts' EXIT
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/bot-home-report.json"
+          npm run test:e2e -- tests/e2e/authenticated.spec.ts --project=chromium --project=iphone --workers=2 --retries=0 --trace=off --reporter=line,json --output="$RUNNER_TEMP/bot-home-results"
+          python3 - <<'PY'
+          import base64, json, os, struct
+          from pathlib import Path
+          runner = Path(os.environ["RUNNER_TEMP"])
+          results_root = (runner / "bot-home-results").resolve()
+          report = json.loads((runner / "bot-home-report.json").read_text())
+          stats = report["stats"]
+          assert stats["expected"] == 2 and stats["unexpected"] == stats["flaky"] == stats["skipped"] == 0
+          assert not report["errors"]
+          def specs(suites):
+              for suite in suites:
+                  yield from suite.get("specs", [])
+                  yield from specs(suite.get("suites", []))
+          captures = {}
+          for spec in specs(report["suites"]):
+              assert Path(spec["file"]).name == "authenticated.spec.ts"
+              assert spec["title"] == "signs in, completes onboarding, and persists a first task"
+              for test in spec["tests"]:
+                  project = test["projectName"]
+                  assert project in {"chromium", "iphone"} and project not in captures
+                  assert len(test["results"]) == 1
+                  result = test["results"][0]
+                  assert result["status"] == "passed"
+                  png, = [a for a in result["attachments"] if a["name"] == "bot-first-home" and a["contentType"] == "image/png"]
+                  if png.get("path"):
+                      source = Path(png["path"]).resolve(strict=True)
+                      assert source.is_relative_to(results_root)
+                      assert source.stat().st_size <= 10_000_000
+                      data = source.read_bytes()
+                  else:
+                      data = base64.b64decode(png["body"], validate=True)
+                  assert 24 <= len(data) <= 10_000_000 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+                  width, height = struct.unpack(">II", data[16:24])
+                  assert (width, height) == {"chromium": (1280, 720), "iphone": (1179, 1980)}[project]
+                  captures[project] = data
+          assert captures.keys() == {"chromium", "iphone"}
+          folder = runner / "bot-home-verified"
+          folder.mkdir()
+          (folder / "bot-first-home-desktop.png").write_bytes(captures["chromium"])
+          (folder / "bot-first-home-iphone-emulated.png").write_bytes(captures["iphone"])
+          print("Verified normal-login journey and two synthetic screenshots")
+          PY
+
+      - name: Stop isolated Supabase
+        if: always()
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: cleanup
+
+      - name: Retain only the verified synthetic screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bot-first-home-synthetic-preview
+          path: |
+            ${{ runner.temp }}/bot-home-verified/bot-first-home-desktop.png
+            ${{ runner.temp }}/bot-home-verified/bot-first-home-iphone-emulated.png
+          if-no-files-found: error
+          retention-days: 3
