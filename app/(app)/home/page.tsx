@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import { BotFirstHome } from '@/components/dashboard/bot-first-home';
+import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
+import { BOT_FIRST_ASSISTANT_ROUTE, BOT_FIRST_HOME_ENABLED, shouldShowBotFirstHome } from '@/lib/dashboard/bot-first-home';
 import { FamilyMediaImg } from '@/components/media/family-media-img';
 import Link from 'next/link';
 import {
@@ -164,7 +167,7 @@ const ACTIONS = [
 
 type Member = { id: string; display_name: string; color: string | null; role: string; birthday: string | null; user_id: string | null };
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams?: Promise<{ view?: string | string[] }> } = {}) {
   // One call, two names: `i18nT` and `tr` were two awaits on the same function,
   // so the page paid for the identical resolution twice before it had a
   // session. Audit C4-S4-07.
@@ -177,6 +180,15 @@ export default async function HomePage() {
   const ctx = await requireUserContext();
   const familyId = ctx.active.familyId;
   const supabase = await createServer();
+
+  if (BOT_FIRST_HOME_ENABLED && await shouldShowBotFirstHome({
+    enabled: BOT_FIRST_HOME_ENABLED,
+    requestedView: (await searchParams)?.view,
+    role: ctx.active.role,
+    preferenceKnown: true,
+    checkAssistantAccess: async () =>
+      (await resolveFeatureEntitlement(supabase, familyId, BOT_FIRST_ASSISTANT_ROUTE)).allowed,
+  })) return <BotFirstHome legacyBase="/home" />;
 
   const now = new Date();
   // The family's own day, not the server's: the Today section and its reads

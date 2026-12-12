@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
 import { createHash, randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
+import { BOT_FIRST_HOME_ENABLED } from '../../lib/dashboard/bot-first-home';
 
 const enabled = process.env.E2E_AUTHENTICATED === '1';
 const baseEmail = process.env.E2E_AUTH_EMAIL ?? '';
@@ -120,6 +121,47 @@ test.describe('authenticated first-value journey', () => {
     await expect(page.getByRole('heading', { name: /all set, Casey/i })).toBeVisible();
     await page.getByRole('button', { name: 'Start exploring' }).click();
     await expect(page).toHaveURL(/\/dashboard$/);
+
+    // Run on the already isolated, newly onboarded account. The preview copy
+    // enables the compile-time gate; the release default stays unchanged.
+    if (['127.0.0.1', 'localhost', '[::1]'].includes(new URL(supabaseUrl).hostname)) await test.step('normal sign-in landing keeps the overview reachable', async () => {
+      if (BOT_FIRST_HOME_ENABLED) {
+        // Exercise normal sign-in without a redirect parameter, rather than
+        // navigating manually to /home and accidentally masking landing bugs.
+        // This page and storage belong solely to the disposable test context.
+        await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+        await page.context().clearCookies();
+        await page.goto('/login');
+        await page.getByLabel('Email').fill(email);
+        await page.getByLabel('Password').fill(password);
+        await page.getByRole('button', { name: 'Sign in' }).click();
+      } else {
+        await page.goto('/home');
+      }
+      await expect(page).toHaveURL(/\/home$/);
+      const botHome = page.getByTestId('bot-first-home');
+      if (BOT_FIRST_HOME_ENABLED) {
+        await expect(botHome).toBeVisible();
+        const composer = botHome.getByRole('textbox', { name: /^(ask|message) bubaly$/i });
+        await expect(composer).toBeVisible();
+        await expect(composer).toBeEnabled();
+        await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth
+          <= document.documentElement.clientWidth + 1)).toBe(true);
+        await expect(composer).toBeInViewport({ ratio: 0.75 });
+        const capture = await page.screenshot({ animations: 'disabled' });
+        const overview = botHome.locator('a[href="/home?view=overview"]');
+        await expect(overview).toBeVisible();
+        await overview.click();
+        await expect(page).toHaveURL(/\/home\?view=overview$/);
+        await expect(botHome).toHaveCount(0);
+        await test.info().attach('bot-first-home', { body: capture, contentType: 'image/png' });
+      } else {
+        await expect(page.locator('main')).toBeVisible();
+        await expect(botHome).toHaveCount(0);
+      }
+      await page.goto('/dashboard');
+      await expect(page).toHaveURL(/\/dashboard$/);
+    });
 
     await page.getByRole('button', { name: 'Quick capture' }).click();
     await page.getByLabel('Task').fill('Pack lunches for tomorrow');
