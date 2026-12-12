@@ -4,6 +4,10 @@ name: CI
 on:
   push:
     branches: [audit/bubaly-p04-enabled-e2e-1212]
+  pull_request:
+    branches: [audit/bubaly-p04-bot-first-1212]
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/p04-bot-home-synthetic-preview.yml']
 
 permissions:
   contents: read
@@ -16,7 +20,12 @@ env:
 jobs:
   e2e:
     name: P04 enabled bot home (isolated)
-    if: github.repository == 'NewWorldVenture/Bubaly' && github.ref == 'refs/heads/audit/bubaly-p04-enabled-e2e-1212'
+    if: >-
+      github.repository == 'NewWorldVenture/Bubaly' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/audit/bubaly-p04-enabled-e2e-1212') ||
+      (github.event_name == 'pull_request' && github.base_ref == 'audit/bubaly-p04-bot-first-1212' &&
+      github.head_ref == 'audit/bubaly-p04-enabled-e2e-1212' &&
+      github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
