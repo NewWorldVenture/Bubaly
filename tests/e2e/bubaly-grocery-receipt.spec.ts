@@ -34,8 +34,8 @@ test('Ask Bubaly persists and verifies one grocery item and replays the same rec
 
     const login = await page.goto(`${app}/login?redirect=/dashboard`);
     expect(login?.ok()).toBe(true);
-    await page.getByLabel('Email', { exact: true }).fill(account.email);
-    await page.getByLabel('Password', { exact: true }).fill(account.password);
+    await page.locator('input[name="email"]').fill(account.email);
+    await page.locator('input[name="password"]').fill(account.password);
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await page.waitForURL((url) => url.origin === app && url.pathname === '/dashboard', { timeout: 60_000 });
 
