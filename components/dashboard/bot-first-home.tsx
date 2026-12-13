@@ -16,7 +16,7 @@ export async function BotFirstHome({ legacyBase }: { legacyBase: '/home' | '/das
   return (
     <div data-testid="bot-first-home" className="mx-auto flex min-w-0 max-w-6xl flex-col gap-4 pb-28">
       <h1 className="sr-only">{t('navShared.aiAssistant')}</h1>
-      <AssistantModule />
+      <AssistantModule embeddedHome />
       <nav aria-label={t('dashboard.home')}>
         <ul className="flex flex-wrap gap-2">
           {links.map(([href, label]) => (
