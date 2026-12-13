@@ -41,6 +41,39 @@ function Symbol({ value }: { value: SymbolChoice }) {
   </svg>;
 }
 
+function Character({ value, id }: { value: SymbolChoice; id: string }) {
+  const fill = `url(#${id}-shell)`;
+  return <svg viewBox="0 0 280 220" fill="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={id + '-shell'} x1="0" y1="25" x2="155" y2="190" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#fff"/><stop offset=".45" stopColor="var(--bp-tint)"/><stop offset="1" stopColor="var(--bp-accent)"/>
+      </linearGradient>
+      <radialGradient id={id + '-visor'} cx=".65" cy=".24" r=".8">
+        <stop stopColor="#32365b"/><stop offset="1" stopColor="#18152e"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="139" cy="199" rx="75" ry="9" fill="#08051d" opacity=".37"/>
+    {value === 'orbit' && <ellipse cx="140" cy="122" rx="125" ry="45" transform="rotate(-19 140 122)" stroke="var(--bp-accent)" strokeWidth="2" opacity=".65"/>}
+    {value === 'leaf' && <path d="M140 62c-4-24 12-42 37-42-2 26-15 40-37 42Zm0 0c-20 2-37-10-39-30 20 0 37 11 39 30Z" fill={fill}/>}
+    {value === 'bot' && <><path d="M139 70V33" stroke="var(--bp-tint)" strokeWidth="8" strokeLinecap="round"/><circle cx="139" cy="30" r="11" fill="var(--bp-accent)"/></>}
+    {value === 'spark' && <path d="m141 10 8 19 20 8-20 8-8 20-8-20-20-8 20-8z" fill="var(--bp-accent)"/>}
+    <rect x="46" y="97" width="26" height="43" rx="13" fill="var(--bp-accent)" transform="rotate(-13 46 97)"/>
+    <rect x="206" y="93" width="26" height="43" rx="13" fill="var(--bp-accent)" transform="rotate(13 206 93)"/>
+    <path d="M79 146c-1 24 13 41 35 42l47-1c25-1 42-19 39-44z" fill={fill}/>
+    <rect x="66" y="60" width="149" height="110" rx="47" fill={fill} transform="rotate(-4 140 115)"/>
+    <path d="M89 87c9-10 25-15 39-15" stroke="white" strokeWidth="5" opacity=".72" strokeLinecap="round"/>
+    <rect x="86" y="82" width="111" height="70" rx="30" fill={`url(#${id}-visor)`} transform="rotate(-4 140 115)"/>
+    <path d="M109 114q7-13 14-1m34-3q7-13 14-1m-41 16q12 9 22-2" stroke="var(--bp-tint)" strokeWidth="5" strokeLinecap="round"/>
+    <circle cx="104" cy="126" r="4" fill="#f6a2cc" opacity=".75"/><circle cx="176" cy="121" r="4" fill="#f6a2cc" opacity=".75"/>
+    {value === 'orbit' && <path d="M245 83c15-2 22 0 23 7 4 20-47 51-115 70S26 185 21 165" stroke="var(--bp-accent)" strokeWidth="4" strokeLinecap="round"/>}
+    <circle cx="233" cy="60" r="5" fill="var(--bp-tint)"/><path d="m36 59 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--bp-accent)"/>
+  </svg>;
+}
+
+const accents: Record<PaletteChoice, string> = {
+  violet: '#ba94f8', teal: '#59e4ca', amber: '#ffc774', blue: '#8cb8ff',
+};
+
 const styles = `
 .bp{font-family:ui-sans-serif,system-ui,sans-serif;color:#223b34;max-width:920px;width:100%;margin:auto;box-sizing:border-box}
 .bp *{box-sizing:border-box}.bp h1{font-size:clamp(34px,6.5vw,59px);letter-spacing:-.07em;line-height:.98;margin:12px 0 14px;max-width:650px}
@@ -78,6 +111,34 @@ const styles = `
 @keyframes bp-pop{0%{transform:translateY(7px) scale(.93)}100%{transform:translateY(0) scale(1)}}
 @media(max-width:690px){.bp-layout{grid-template-columns:1fr;gap:14px}.bp-preview{min-height:320px;padding:15px}.bp-face{margin:25px auto 15px}.bp-orbit{width:min(52%,210px)}.bp-form{padding:13px}.bp-options{gap:5px}}
 @media(max-width:360px){.bp-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* An avatar collectible, not a profile-settings tile. */
+.bp{max-width:1000px;color:#231c3a}
+.bp h1{font-size:clamp(35px,7vw,70px);max-width:750px;color:#2b204b}
+.bp-kicker{color:#5c398c}.bp-kicker:before{background:#945bdf;box-shadow:0 0 0 4px #eadcfa}
+.bp-intro{color:#554569}
+.bp-layout{gap:15px;grid-template-columns:1.12fr 1fr}
+.bp-preview{min-height:463px;border:none;border-radius:34px;padding:22px 18px 26px;color:white;
+ background:radial-gradient(ellipse at 65% 42%,color-mix(in srgb,var(--bp-accent) 32%,#261753),transparent 56%),linear-gradient(155deg,#432683 0%,#20143f 57%,#120c2c 100%)}
+.bp-preview:before{background:radial-gradient(#fff8 .8px,transparent 1px) 0 0 / 19px 19px;mask-image:linear-gradient(#000,transparent 84%);opacity:.5}
+.bp-orbit{top:24%;width:min(72%,315px);border:1px solid #fff4;transform:translate(-50%,-12%)}
+.bp-orbit:after{border-color:#fff5;inset:-14px}
+.bp-fl-a,.bp-fl-b,.bp-fl-c{color:var(--bp-accent)}.bp-fl-a{left:10%;top:28%}.bp-fl-b{right:10%;top:35%}.bp-fl-c{left:10%;top:56%}
+.bp-studio{position:relative;color:#fff7ff;background:#261342;border-color:#b08bea;letter-spacing:2.1px}
+.bp-face{width:min(88%,292px);height:auto;aspect-ratio:280/220;margin:0 auto 0;border:0;border-radius:0;box-shadow:none}
+.bp-face svg{width:100%;height:100%;filter:drop-shadow(0 10px 14px #08051d66)}
+.bp-preview strong{color:white;font-size:clamp(34px,6vw,61px)}
+.bp-caption,.bp-remix-hint{color:#e5d9f5}.bp-caption{margin:5px 0 15px}
+.bp .bp-remix{background:var(--bp-accent);color:#241636;border:2px solid #fff8;box-shadow:0 4px 0 #0e0627;padding-inline:18px}
+.bp-form{border-color:#e6daef;background:linear-gradient(160deg,#fff 10%,#faf4ff 100%);border-radius:29px;padding:22px;box-shadow:inset 0 0 0 3px #ffffff9c}
+.bp-input{color:#2b204b;border-color:#9a87af}
+.bp .bp-name-idea{color:#633490}
+.bp-tile{border-color:#c9bad8;background:#fff;color:#412b55}
+.bp-choice input:checked+.bp-tile{border-color:#7440aa;background:#efe3ff}
+.bp-primary{background:#59328c;border-color:#59328c}
+.bp-secondary{border-color:#a28eb4;color:#4e2d71}
+.bp-choice input:focus-visible+.bp-tile,.bp button:focus-visible,.bp-input:focus-visible{outline-color:#007596}
+.bp-preview button:focus-visible{outline-color:#fff}
+@media(max-width:690px){.bp-layout{grid-template-columns:1fr}.bp-preview{min-height:0;border-radius:27px;padding:16px 12px 20px}.bp-face{width:min(79%,238px)}.bp-form{padding:15px}}
 @media(prefers-reduced-motion:reduce){.bp-face{animation:none}}
 `;
 
@@ -177,7 +238,7 @@ function Step({ target, copy, persistence, onContinue }: Props) {
     <p className="bp-intro">{copy.description}</p>
     {persistence?.mode === 'fixture' && <p className="bp-notice">{copy.fixtureNotice}</p>}
     <div className="bp-layout">
-    <div className="bp-preview" style={{ '--bp-tint': palette.background } as CSSProperties}>
+    <div className="bp-preview" style={{ '--bp-tint': palette.background, '--bp-accent': accents[profile.palette] } as CSSProperties}>
       <p className="bp-studio">{copy.studio}</p>
       <span className="bp-orbit" aria-hidden="true" />
       <span className="bp-floater bp-fl-a" aria-hidden="true">✦</span>
@@ -186,8 +247,8 @@ function Step({ target, copy, persistence, onContinue }: Props) {
       <div className="bp-face" key={profile.symbol + ':' + profile.palette + ':' + remixCount}
         role="img"
         aria-label={[previewName, copy.symbols[profile.symbol], copy.palettes[profile.palette]].join(', ')}
-        style={{ background: palette.background, color: palette.foreground }}>
-        <Symbol value={profile.symbol} />
+        >
+        <Character value={profile.symbol} id={ids + '-character'} />
       </div>
       <strong><span className="bp-visually-hidden">{copy.hello} </span><bdi>{previewName}</bdi></strong>
       <p className="bp-caption">{copy.preview}</p>
