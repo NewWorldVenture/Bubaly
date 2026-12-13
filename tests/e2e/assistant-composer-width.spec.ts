@@ -255,8 +255,19 @@ test.describe('assistant: the composer and the workspace either side of lg and 2
     await page.locator('a[href="/dashboard/calendar"]:visible').first().click();
     await page.waitForURL((url) => url.pathname === '/dashboard/calendar');
     expect(await padding()).toEqual(['72px', '152px']);
-    // A page without the app shell scrolls as it did.
+    // Pricing has no dashboard chrome. Its first-visit cookie banner reserves
+    // its own bottom space, so exercise it before checking the baseline.
     await page.goto('/pricing');
+    await expect(page.locator('.marketing-theme main h1')).toBeVisible();
+    await expect(page.locator('.app-topbar')).toHaveCount(0);
+    const banner = page.getByRole('dialog', { name: 'Cookie consent' });
+    await expect(banner).toBeVisible();
+    await expect.poll(async () => {
+      const [top, bottom] = await padding();
+      return { top, reservesBannerSpace: Number.parseFloat(bottom) > 0 };
+    }).toEqual({ top: 'auto', reservesBannerSpace: true });
+    await banner.getByRole('button', { name: 'Reject non-essential', exact: true }).click();
+    await expect(banner).toHaveCount(0);
     await expect.poll(padding).toEqual(['auto', 'auto']);
   });
 
