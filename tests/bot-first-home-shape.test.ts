@@ -19,7 +19,7 @@ describe('signed-in route wiring', () => {
   it('puts the persistent assistant before links and retains existing family destinations', () => {
     const source = read('components/dashboard/bot-first-home.tsx');
 
-    expect(at(source, '<AssistantModule />')).toBeLessThan(at(source, '<nav'));
+    expect(at(source, '<AssistantModule embeddedHome />')).toBeLessThan(at(source, '<nav'));
     for (const href of ['/services', '/dashboard/settings', '/dashboard/agents', '/dashboard/activity']) expect(source).toContain(href);
   });
 });

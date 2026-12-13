@@ -31,14 +31,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: 872a330be6d37f79bda5d74b45ab8fbe66429209
+          ref: efeb299d0ac14e17fbb8a4bb8e062884dc462b40
           persist-credentials: false
 
       - name: Verify exact synthetic preview source
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 872a330be6d37f79bda5d74b45ab8fbe66429209
+          test "$(git rev-parse HEAD)" = efeb299d0ac14e17fbb8a4bb8e062884dc462b40
           test -z "$(git status --porcelain)"
           test -z "$(find . -maxdepth 1 -name '.env*' ! -name '*.example' -print)"
           for key in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF SUPABASE_DB_URL DATABASE_URL E2E_ALLOW_REMOTE_SUPABASE VERCEL VERCEL_TOKEN; do
