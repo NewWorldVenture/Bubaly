@@ -13,6 +13,7 @@ import {
 } from '@/components/marketing/visual-mocks';
 import { SiteStructuredData } from '@/components/marketing/structured-data';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
+import { FamilyOfBots } from '@/components/marketing/family-of-bots';
 import { HandledLedger } from '@/components/marketing/handled-ledger';
 import { HeroOutcomes } from '@/components/marketing/hero-outcomes';
 import { FirstBriefBand } from '@/components/marketing/first-brief-band';
@@ -77,6 +78,7 @@ export default async function HomePage() {
       </Container>
 
       {/* ── 2. Bubaly Handled — proof band ── */}
+      <FamilyOfBots />
       <HandledLedger />
 
       {/* ── 3. Six outcomes ── */}
