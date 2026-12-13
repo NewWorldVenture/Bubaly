@@ -1,0 +1,319 @@
+# Dedicated synthetic smoke run. Do not merge this branch.
+name: Concierge synthetic demo
+
+on:
+  push:
+    branches: [audit/bubaly-front-desk-recording-1213]
+  pull_request:
+    branches: [audit/bubaly-front-desk-contact-1213]
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/bubaly-front-desk-recording.yml']
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+  SUPABASE_TELEMETRY_DISABLED: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  e2e:
+    name: Record real Front Desk (isolated)
+    if: >-
+      github.repository == 'NewWorldVenture/Bubaly' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/audit/bubaly-front-desk-recording-1213') ||
+      (github.event_name == 'pull_request' && github.base_ref == 'audit/bubaly-front-desk-contact-1213' &&
+      github.head_ref == 'audit/bubaly-front-desk-recording-1213' &&
+      github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: 04b434602529f1c2a6b8d6a5c89f552283201d6f
+          persist-credentials: false
+
+      - name: Verify exact synthetic preview source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 04b434602529f1c2a6b8d6a5c89f552283201d6f
+          test -z "$(git status --porcelain)"
+          test -z "$(find . -maxdepth 1 -name '.env*' ! -name '*.example' -print)"
+          for key in SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF SUPABASE_DB_URL DATABASE_URL E2E_ALLOW_REMOTE_SUPABASE VERCEL VERCEL_TOKEN; do
+            [[ ! -v "$key" ]]
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Reserve before npm/image pulls can allocate a fixed service port as a
+      # Linux ephemeral source port. Refuse unknown occupied ports; never kill,
+      # retry startup or remove mailbox/browser coverage to make setup green.
+      - name: Verify CI port guard and reserve disposable stack ports
+        run: |
+          node --test scripts/tests/ci-reserve-supabase-ports.test.mjs
+          node scripts/ci-reserve-supabase-ports.mjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 2.109.1
+
+      # The 17 historical duplicate versions were renamed in the repo itself, so
+      # this is now a NO-OP that renames nothing. It is kept as a safety net: if
+      # a duplicate is ever reintroduced, this gives the pair unique versions in
+      # THIS disposable checkout, preserving apply order, rather than letting
+      # `supabase start` die on schema_migrations_pkey with no explanation.
+      # (db:audit:migrations above is the real gate and fails first.)
+      - name: De-duplicate migration versions for the isolated apply
+        run: node scripts/ci-dedupe-migration-versions.mjs
+        env:
+          CI: '1'
+
+      - name: Configure disposable Auth redirects and phone test codes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import tomllib
+
+          path = Path('supabase/config.toml')
+          source = path.read_text()
+          tomllib.loads(source)
+          original = '''[auth]
+          enable_signup = true
+          site_url = "http://localhost:3000"
+          additional_redirect_urls = ["http://localhost:3000/auth/callback"]'''
+          replacement = '''[auth]
+          enable_signup = true
+          site_url = "http://localhost:3107"
+          additional_redirect_urls = ["http://localhost:3107/**"]
+
+          [auth.mfa.totp]
+          enroll_enabled = true
+          verify_enabled = true
+
+          [auth.sms]
+          enable_signup = true
+          enable_confirmations = true
+          max_frequency = "1s"
+
+          [auth.sms.test_otp]
+          12025550101 = "483921"
+          12025550102 = "483922"
+          12025550103 = "483923"
+
+          [auth.sms.twilio]
+          enabled = true
+          account_sid = "ci-only-unused-account"
+          message_service_sid = "ci-only-unused-service"
+          auth_token = "ci-only-unused-token"
+
+          [auth.hook.send_sms]
+          enabled = true
+          uri = "http://127.0.0.1:1/ci-sms-must-not-send"
+          secrets = "v1,whsec_Y2ktb25seS1waG9uZS1ob29rLXNlY3JldC0wMDAwMDA="'''
+          # This checkout and GoTrue are disposable. Keep the product defaults,
+          # other sections and credentials untouched; stop if their shape drifts.
+          assert source.count(original) == 1, 'Unexpected disposable Auth config'
+          assert '[auth.mfa' not in source, 'Unexpected disposable MFA config'
+          # CLI 2.109.1 disables phone login unless a provider flag is enabled,
+          # even with test_otp or a send_sms hook. These invalid placeholders
+          # satisfy that local config check. Keep the hook mandatory: fixed
+          # codes bypass it; every other number fails at closed container
+          # loopback. GoTrue 2.192.0 returns hook errors without provider fallback.
+          assert '[auth.sms' not in source, 'Unexpected disposable SMS config'
+          assert '[auth.hook' not in source, 'Unexpected disposable Auth hook config'
+          configured = source.replace(original, replacement, 1)
+          tomllib.loads(configured)
+          path.write_text(configured)
+          PY
+
+      - name: Attest empty local stack before owned startup
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: prepare
+
+      - name: Start isolated Supabase
+        run: |
+          node scripts/ci-stage-app-lock-private-storage.mjs
+          trap 'node scripts/ci-stage-app-lock-private-storage.mjs --remove' EXIT
+          supabase start
+        env:
+          # Override the repository migration hold only for this owned local stack.
+          SUPABASE_DB_MIGRATIONS_ENABLED: 'true'
+          BUBALY_DISPOSABLE_APP_LOCK_SCHEMA: '1'
+
+      - name: Capture immutable owned bill stack identities
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: capture
+
+      - name: Verify home brief kind uniqueness in disposable PostgreSQL
+        timeout-minutes: 3
+        run: node scripts/ci-home-brief-kind-runtime.mjs
+        env:
+          BUBALY_0261_RUNTIME: '1'
+
+      - name: Export local Supabase credentials
+        shell: bash
+        run: |
+          set -a
+          source <(supabase status -o env \
+            --override-name api.url=NEXT_PUBLIC_SUPABASE_URL \
+            --override-name auth.anon_key=NEXT_PUBLIC_SUPABASE_ANON_KEY \
+            --override-name auth.service_role_key=SUPABASE_SERVICE_ROLE_KEY \
+            --override-name auth.publishable_key=NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY \
+            --override-name auth.secret_key=SUPABASE_SECRET_KEY)
+          set +a
+          echo "::add-mask::$SUPABASE_SERVICE_ROLE_KEY"
+          echo "::add-mask::$SUPABASE_SECRET_KEY"
+          echo "NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY" >> "$GITHUB_ENV"
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SUPABASE_SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" >> "$GITHUB_ENV"
+          echo "SUPABASE_SECRET_KEY=$SUPABASE_SECRET_KEY" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_APP_URL=http://localhost:3107" >> "$GITHUB_ENV"
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Record the school email and clinic voicemail
+        shell: bash
+        env:
+          BUBALY_RECORD_LOCAL_FRONT_DESK: '1'
+          NODE_OPTIONS: --max-old-space-size=4096
+          NEXT_PUBLIC_SITE_URL: http://localhost:3107
+          CONTACT_CENTER_INBOUND_SECRET: local-only-school-demo-secret
+          TWILIO_AUTH_TOKEN: local-only-voice-demo-secret
+          TWILIO_ACCOUNT_SID: ''
+          OPENAI_API_KEY: ''
+          ANTHROPIC_API_KEY: ''
+          RESEND_API_KEY: ''
+        run: |
+          set -euo pipefail
+          cat > tests/e2e/front-desk-recording.spec.ts <<'SPEC'
+          import { createHmac, randomBytes, randomUUID } from 'node:crypto';
+          import { createClient } from '@supabase/supabase-js';
+          import { expect, test } from '@playwright/test';
+          import type { Database } from '../../lib/database.types';
+          import { createOwnedAccount, requireLocalOrigin } from './helpers/durable-session';
+          
+          test.use({ locale: 'en-US', video: 'off', trace: 'off', screenshot: 'off', serviceWorkers: 'block' });
+          
+          test('School email and clinic voicemail reach the actual household screens', async ({ page, browser, baseURL }, info) => {
+            test.skip(process.env.BUBALY_RECORD_LOCAL_FRONT_DESK !== '1', 'Dedicated disposable recording only.');
+            test.setTimeout(120_000);
+            const app = requireLocalOrigin(baseURL);
+            const db = requireLocalOrigin(process.env.NEXT_PUBLIC_SUPABASE_URL);
+            const key = process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
+            const mailSecret = process.env.CONTACT_CENTER_INBOUND_SECRET;
+            const voiceSecret = process.env.TWILIO_AUTH_TOKEN;
+            if (!mailSecret || !voiceSecret || process.env.E2E_SERVER_PROVIDER_KEYS_BLANKED !== '1'
+              || process.env.RESEND_API_KEY || process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY
+              || process.env.TWILIO_ACCOUNT_SID) throw new Error('Local test configuration required.');
+            const opts = { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input: RequestInfo | URL, init?: RequestInit) => fetch(input, { ...init, redirect: 'error' }) } };
+            const admin = createClient<Database>(db, key, opts);
+            const owner = await createOwnedAccount(db, key);
+            const local = 'school-voice-demo-' + randomBytes(5).toString('hex');
+            const phone = '+12025550184';
+            const school = 'Friday school pickup has moved to 2:30 PM';
+            const clinic = 'This is the doctor office. Please call our office to confirm the appointment.';
+            let screen: Awaited<ReturnType<typeof browser.newContext>> | undefined;
+            try {
+              const sub = await admin.from('subscriptions').insert({ family_id: owner.familyId, plan: 'plus', status: 'active' });
+              if (sub.error) throw new Error('Fixture plan failed.');
+              const channel = await admin.from('family_contact_channels').upsert({ family_id: owner.familyId, email_local: local, phone_number: phone, provisioning_status: 'active', ai_concierge_enabled: true, forward_to_phone: null });
+              if (channel.error) throw new Error('Fixture channel failed.');
+              const messages = async () => {
+                const r = await admin.from('family_inbox_messages').select('channel,body,ai_intent,ai_handled').eq('family_id', owner.familyId).eq('direction', 'inbound').order('channel');
+                if (r.error) throw new Error('Fixture inbox read failed.');
+                return r.data;
+              };
+              expect(await messages()).toEqual([]);
+              await page.goto(app + '/login?redirect=/dashboard');
+              await page.getByLabel('Email', {exact:true}).fill(owner.email);
+              await page.getByLabel('Password', {exact:true}).fill(owner.password);
+              await page.getByRole('button', {name:'Sign in',exact:true}).click();
+              await page.waitForURL(url => url.origin === app && url.pathname === '/dashboard', { timeout: 60000 });
+              screen = await browser.newContext({ storageState: await page.context().storageState(), locale:'en-US', viewport:{width:1280,height:800}, serviceWorkers:'block', recordVideo:{dir:info.outputPath('recording'),size:{width:1280,height:800}} });
+              await screen.route('**/*', route => new URL(route.request().url()).origin === app ? route.continue() : route.abort());
+              const live = await screen.newPage();
+              await live.goto(app + '/dashboard/front-desk');
+              await expect(live.getByText(local + '@bubaly.com', {exact:true})).toBeVisible();
+          
+              const emailUrl = app + '/api/contact-center/email';
+              const emailBody = { to: local + '@bubaly.com', from: 'noreply@school.example.test', subject: school, text: school, messageId: randomUUID() };
+              const email = await live.request.post(emailUrl, { data: emailBody, headers: { 'x-inbound-secret': mailSecret }, maxRedirects: 0 });
+              expect(email.status()).toBe(200);
+              expect(await email.json()).toMatchObject({ok:true,intent:'school'});
+              await live.goto(app + '/dashboard/inbox');
+              await expect(live.getByText(school, { exact: true }).first()).toBeVisible();
+              await live.waitForTimeout(3500);
+          
+              const sendVoice = async (url: string, form: Record<string,string>) => {
+                if (new URL(url).origin !== app) throw new Error('Non-local voice route.');
+                const payload = url + Object.keys(form).sort().map(k => k + form[k]).join('');
+                const signature = createHmac('sha1', voiceSecret).update(payload).digest('base64');
+                return live.request.post(url, { form, headers: { 'x-twilio-signature': signature }, maxRedirects: 0 });
+              };
+              const incoming = await sendVoice(app + '/api/contact-center/voice', { To: phone, From: '+12025550185', CallSid: 'CA' + randomBytes(16).toString('hex') });
+              expect(incoming.status()).toBe(200);
+              expect(await incoming.text()).toContain('<Record');
+              const callback = await sendVoice(app + '/api/contact-center/voice/transcription?familyId=' + owner.familyId, { To: phone, From: '+12025550185', TranscriptionText: clinic, RecordingSid: 'RE' + randomBytes(16).toString('hex') });
+              expect(callback.status()).toBe(204);
+              await live.goto(app + '/dashboard/front-desk');
+              await expect(live.getByText(/This is the doctor office/i).first()).toBeVisible();
+              await live.waitForTimeout(4000);
+              expect(await messages()).toEqual([
+                {channel:'email',body:school,ai_intent:'school',ai_handled:false},
+                {channel:'voice',body:clinic,ai_intent:'appointment',ai_handled:false},
+              ]);
+              const video = live.video();
+              if (!video) throw new Error('Recording unavailable.');
+              await screen.close();
+              screen = undefined;
+              const path = info.outputPath('front-desk.webm');
+              await video.saveAs(path);
+              await info.attach('front-desk-recording',{path, contentType:'video/webm'});
+            } finally { try { await screen?.close(); } finally { await owner.dispose(); } }
+          });
+          SPEC
+          export PLAYWRIGHT_JSON_OUTPUT_FILE="$RUNNER_TEMP/front-desk-report.json"
+          npm run test:e2e -- tests/e2e/front-desk-recording.spec.ts --project=chromium --workers=1 --retries=0 --trace=off --reporter=line,json --output="$RUNNER_TEMP/front-desk-capture"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          p = json.loads((root / "front-desk-report.json").read_text())
+          s = p["stats"]
+          assert s["expected"] == 1 and s["unexpected"] == s["flaky"] == s["skipped"] == 0
+          assert not p["errors"]
+          captures = list((root / "front-desk-capture").rglob("front-desk.webm"))
+          path, = captures
+          assert path.resolve().is_relative_to((root / "front-desk-capture").resolve())
+          data = path.read_bytes()
+          assert 4 < len(data) < 15_000_000 and data[:4] == bytes.fromhex("1a45dfa3")
+          (root / "front-desk-verified.webm").write_bytes(data)
+          PY
+
+      - name: Stop isolated Supabase
+        if: always()
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: cleanup
+
+      - name: Retain the verified browser recording only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: front-desk-real-screens
+          path: ${{ runner.temp }}/front-desk-verified.webm
+          if-no-files-found: error
+          retention-days: 3
