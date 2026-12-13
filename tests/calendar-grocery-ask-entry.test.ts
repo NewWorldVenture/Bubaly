@@ -6,6 +6,7 @@ import { ShoppingModule } from '@/components/modules/shopping-module';
 import { moduleFromPathname } from '@/lib/concierge/suggested-prompts';
 import CalendarPage from '@/app/(app)/dashboard/calendar/page';
 import GroceryPage from '@/app/(app)/dashboard/grocery/page';
+import { at } from './helpers/source-order';
 
 const { assertAIAccess, createServer, getUserContext, requireFeature } = vi.hoisted(() => ({
   assertAIAccess: vi.fn(), createServer: vi.fn(), getUserContext: vi.fn(), requireFeature: vi.fn(),
@@ -50,8 +51,8 @@ describe.each(journeys)('$path Bubaly-first module entry', ({ path, context, pag
     expect(ask?.type).toBe(AskBubaly);
     expect(ask?.props).toEqual({ variant: 'compact' });
     expect(assertAIAccess).toHaveBeenCalledExactlyOnceWith(ctx, { db });
-    const manualIndex = parts.findIndex((part) => part.type === manual);
-    expect(manualIndex).toBeGreaterThan(parts.indexOf(panel!));
+    const partTypes = parts.map((part) => part.type);
+    expect(at(partTypes, manual)).toBeGreaterThan(at(partTypes, panel?.type ?? Suspense));
     expect(moduleFromPathname(path)).toBe(context);
   });
 
