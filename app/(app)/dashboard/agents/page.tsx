@@ -165,5 +165,14 @@ export default async function AgentsPage() {
   };
 
   const briefings = runAllAgents(context, graphItems);
-  return <AgentsModule briefings={briefings} activity={(activityRows.data ?? []) as Tables<'agent_activity'>[]} />;
+  return (
+    <>
+      <div className="mx-auto flex w-full max-w-5xl justify-end px-4 pt-2">
+        <Link href="/dashboard/bubaly-bots" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-brand-text hover:underline">
+          Bubaly Bots
+        </Link>
+      </div>
+      <AgentsModule briefings={briefings} activity={(activityRows.data ?? []) as Tables<'agent_activity'>[]} />
+    </>
+  );
 }
