@@ -10,6 +10,8 @@ import {
   CAPABILITIES, PROVIDER_LABELS, isSupported, type SyncProvider, type SyncItemKind,
 } from '@/lib/sync/capabilities';
 import { getTranslations } from '@/lib/i18n/server';
+import { getFormat } from '@/lib/utils/format-server';
+import type { SyncDirection } from '@/lib/database.types';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -25,10 +27,20 @@ export default async function SyncAccountsPage() {
   const ctx = await requireUserContext();
   const supabase = await createServer();
 
+  const { fmtDate } = await getFormat(ctx.active.family.timezone || 'UTC');
+  const directionLabel = {
+    import: t('accounts.importOnly'),
+    export: t('accounts.exportOnly'),
+    two_way: t('calendarSync.twoWay').replace(/^[\s–—-]+/, ''),
+    manual: null,
+    disabled: null,
+  } satisfies Record<SyncDirection, string | null>;
+
   const { data: accounts, error } = await supabase
     .from('sync_accounts')
-    .select('id, provider, display_name, sync_status, external_id, last_synced_at')
-    .eq('family_id', ctx.active.familyId);
+    .select('provider, sync_status, sync_direction, last_synced_at')
+    .eq('family_id', ctx.active.familyId)
+    .eq('user_id', ctx.user.id);
 
   if (error) {
     console.error('[sync-accounts] connected-account read failed', error);
@@ -41,8 +53,6 @@ export default async function SyncAccountsPage() {
     );
   }
 
-  const byProvider = new Map((accounts ?? []).map((a) => [a.provider, a]));
-
   return (
     <div className="module-page">
       <div>
@@ -52,20 +62,34 @@ export default async function SyncAccountsPage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {PROVIDERS.map((p) => {
-          const account = byProvider.get(p);
+          const providerAccounts = (accounts ?? []).filter((a) => a.provider === p);
+          const account = providerAccounts.length === 1 ? providerAccounts[0] : null;
+          const hasAccount = providerAccounts.length > 0;
+          const needsAttention = providerAccounts.some((a) =>
+            ['error', 'conflict', 'unsupported', 'disabled'].includes(a.sync_status)
+            || a.sync_direction === 'disabled');
           const supportedKinds = KINDS.filter((k) => isSupported(p, k));
           return (
             <Card key={p}>
               <div className="flex items-start gap-3">
                 <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-text"><Plug className="h-5 w-5" /></div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <p className="font-semibold">{PROVIDER_LABELS[p]}</p>
-                    {account
-                      ? <Badge tone="success">{t('accounts.connected')}</Badge>
-                      : <Badge tone="neutral">{t('accounts.notConnected')}</Badge>}
+                    {needsAttention
+                      ? <Badge tone="warning">{t('inventory.needsAttention')}</Badge>
+                      : <Badge tone={hasAccount ? 'brand' : 'neutral'}>{t(hasAccount ? 'accounts.connected' : 'accounts.notConnected')}</Badge>}
                   </div>
-                  {account?.external_id && <p className="mt-0.5 truncate text-xs text-muted">{account.external_id}</p>}
+                  {account && (
+                    <p className="mt-0.5 text-xs text-muted">
+                      {[
+                        directionLabel[account.sync_direction],
+                        account.last_synced_at
+                          ? `${t('dashboardSyncAccounts.lastSynced')} ${fmtDate(account.last_synced_at, 'Pp')}`
+                          : t('calendarSyncPanel.notSyncedYet'),
+                      ].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {supportedKinds.length === 0
                       ? <span className="text-xs text-muted">{t('accounts.noSupportedItemTypes')}</span>
@@ -75,8 +99,8 @@ export default async function SyncAccountsPage() {
                   </div>
                 </div>
               </div>
-              <Link href={`/dashboard/sync/accounts/${p}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-text hover:underline">
-                {account ? 'Manage' : 'Set up'} <ChevronRight className="h-4 w-4" />
+              <Link href={`/dashboard/sync/accounts/${p}`} className="focus-ring mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-medium text-brand-text hover:underline">
+                {hasAccount ? t('calendar.manage') : t('dashboardSyncAccounts.setup')} <ChevronRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </Card>
           );
