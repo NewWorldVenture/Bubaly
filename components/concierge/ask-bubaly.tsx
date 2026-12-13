@@ -58,6 +58,8 @@ export function AskBubaly({ variant = 'hero', conversationId = null, entityIds, 
   const [error, setError] = useState<string | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const [inline, setInline] = useState<Inline | null>(null);
+  const submitting = useRef(false);
+  const retryRequest = useRef<{ payload: string; key: string } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const answerRef = useRef<HTMLInputElement>(null);
   const suggestions = useMemo(() => suggestedPromptsFor(pathname), [pathname]);
@@ -96,20 +98,29 @@ export function AskBubaly({ variant = 'hero', conversationId = null, entityIds, 
 
   const submit = useCallback(async (raw: string) => {
     const query = raw.trim();
-    if (!query || busy) return;
+    if (!query || busy || submitting.current) return;
     // A page name is still a page name; the concierge is for outcomes.
     const [top] = routeCommand(query, NAV_ITEMS);
     if (top && top.kind === 'navigate') { router.push(top.href); setText(''); return; }
 
+    submitting.current = true;
     setBusy(true);
     setError(null);
     try {
-      handle(await submitAIRequest({
+      const request = {
         text: query,
         conversationId,
         context: moduleName || entityIds?.length ? { ...(moduleName ? { module: moduleName } : {}), ...(entityIds?.length ? { entityIds } : {}) } : null,
-      }));
+      };
+      const payload = JSON.stringify(request);
+      const previous = retryRequest.current;
+      const key = previous?.payload === payload ? previous.key : crypto.randomUUID();
+      retryRequest.current = { payload, key };
+      const result = await submitAIRequest({ ...request, clientRequestId: key });
+      if (result.ok) retryRequest.current = null;
+      handle(result);
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }, [busy, conversationId, entityIds, handle, moduleName, router]);
