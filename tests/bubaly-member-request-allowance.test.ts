@@ -15,7 +15,7 @@ vi.mock('@/lib/ai/runs/intake', () => ({ submitRequest }));
 type Input = Parameters<typeof submitBubalyMemberRequest>;
 const ctx = { user: { id: 'synthetic-actor' }, active: { familyId: 'synthetic-household' } } as Input[0];
 const db = {} as Input[1];
-const input = { text: 'Add milk', idempotencyKey: 'synthetic-retry-key' } as Input[2];
+const input: Input[2] = { text: 'Add milk', conversationId: null, context: null, answers: null, clientRequestId: 'synthetic-retry-key' };
 const startedAt = 1000;
 
 beforeEach(() => vi.resetAllMocks());
