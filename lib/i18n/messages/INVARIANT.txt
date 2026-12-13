@@ -128,3 +128,6 @@ Spam
 # A subscription category (subscriptions-module CATEGORIES); the loanword is
 # what every language we ship uses.
 Streaming
+
+# Brand name for the primary signed-in household assistant.
+Bubaly Bot
