@@ -239,8 +239,8 @@ jobs:
               };
               expect(await messages()).toEqual([]);
               await page.goto(app + '/login?redirect=/dashboard');
-              await page.getByLabel('Email', {exact:true}).fill(owner.email);
-              await page.getByLabel('Password', {exact:true}).fill(owner.password);
+              await page.locator('input[name="email"]').fill(owner.email);
+              await page.locator('input[name="password"]').fill(owner.password);
               await page.getByRole('button', {name:'Sign in',exact:true}).click();
               await page.waitForURL(url => url.origin === app && url.pathname === '/dashboard', { timeout: 60000 });
               screen = await browser.newContext({ storageState: await page.context().storageState(), locale:'en-US', viewport:{width:1280,height:800}, serviceWorkers:'block', recordVideo:{dir:info.outputPath('recording'),size:{width:1280,height:800}} });
