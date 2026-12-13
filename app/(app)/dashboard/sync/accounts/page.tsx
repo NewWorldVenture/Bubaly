@@ -85,7 +85,7 @@ export default async function SyncAccountsPage() {
                       {[
                         directionLabel[account.sync_direction],
                         account.last_synced_at
-                          ? `${t('dashboardSyncAccounts.lastSynced')} ${fmtDate(account.last_synced_at, 'Pp')}`
+                          ? `${t('dashboardSyncAccounts.lastSynced')} ${fmtDate(account.last_synced_at, 'MMM d, yyyy h:mm a')}`
                           : t('calendarSyncPanel.notSyncedYet'),
                       ].filter(Boolean).join(' · ')}
                     </p>

@@ -106,7 +106,7 @@ describe('connected calendar accounts summary', () => {
     state.rows = [account({ sync_status: 'synced', sync_direction: 'import', last_synced_at: lastSync })];
     const html = renderToStaticMarkup(await SyncAccountsPage());
     expect(html).toContain('Import only · Last synced Dec 12 fixture local time');
-    expect(format).toHaveBeenCalledWith(lastSync, 'Pp');
+    expect(format).toHaveBeenCalledWith(lastSync, 'MMM d, yyyy h:mm a');
   });
 
   it('shows a recoverable read failure instead of saying no accounts are connected', async () => {
