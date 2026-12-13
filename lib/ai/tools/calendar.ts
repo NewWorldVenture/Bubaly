@@ -242,6 +242,10 @@ export const calendarTools: ToolDefinition[] = [
     input: z.object({
       event_id: z.string(),
       starts_at: z.string().describe('New timed ISO 8601 start; for an all-day event use YYYY-MM-DD or UTC midnight'),
+      expected_timed_event: z.object({
+        id: z.string().uuid(), starts_at: z.string(), ends_at: z.string().nullable(), updated_at: z.string().min(1),
+      }).strict().optional().describe('Exact snapshot from a reviewed, timed, nonrepeating owned event'),
+
       occurrence_starts_at: occurrenceStartsAt,
     }),
     output: eventOutput,
@@ -249,7 +253,12 @@ export const calendarTools: ToolDefinition[] = [
     consequences: (input) => [`Moves calendar event ${input.event_id}; anyone counting on the old time needs to know.`],
     resource: (output) => ({ table: 'calendar_events', id: output.id }),
     execute: async (scope, input) => {
-      const res = await rescheduleAfter(scope, input.event_id, { startsAt: input.starts_at }, { occurrenceStartsAt: input.occurrence_starts_at ?? null });
+      const expected = input.expected_timed_event;
+      if (expected && (expected.id !== input.event_id || input.occurrence_starts_at)) {
+        return fail('The reviewed event does not match this change.', { code: SERVICE_CODES.invalidInput });
+      }
+      const res = await rescheduleAfter(scope, input.event_id, { startsAt: input.starts_at },
+        { occurrenceStartsAt: input.occurrence_starts_at ?? null }, expected);
       if (!res.ok) return res;
       const event = res.data;
       return ok({

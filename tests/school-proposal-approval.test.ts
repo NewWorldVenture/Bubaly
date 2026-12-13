@@ -229,6 +229,71 @@ describe('approved school source completion uses persisted execution', () => {
     expect(source()).toMatchObject({ ai_handled: true, status: 'archived' });
   });
 
+  describe('an explicit school pickup move', () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    const makeRow = (over: Record<string, unknown> = {}) => ({
+      id, family_id: 'family-1', title: 'School pickup', category: 'school', assignee_id: 'child-a',
+      starts_at: '2027-01-15T15:15:00.000Z', ends_at: '2027-01-15T15:45:00.000Z',
+      updated_at: '2027-01-01T12:00:00.000Z', all_day: false, recurrence: 'none', recurrence_until: null,
+      feed_id: null, external_uid: null, location: null, ...over,
+    });
+    beforeEach(() => {
+      db.seed('family_members', [{ id: 'child-a', family_id: 'family-1', role: 'child', display_name: 'Riley Example', is_active: true }]);
+      Object.assign(source(), { subject: 'School pickup change', body: 'School pickup for Riley Example on January 15, 2027 moved from 3:15 PM to 2:30 PM.' });
+    });
+
+    it('moves only the existing event after review, with its duration and source receipt', async () => {
+      db.seed('calendar_events', [makeRow(), makeRow({ id: 'other', family_id: 'another-family' })]);
+      const approvalId = await propose();
+      expect(db.table('approval_requests')[0]).toMatchObject({
+        status: 'pending', requested_by_member_id: 'requester',
+        payload: { name: 'calendar.rescheduleEvent', args: { event_id: id, starts_at: expect.stringContaining('T14:30:00') } },
+      });
+      expect(db.table('calendar_events')[0].starts_at).toBe('2027-01-15T15:15:00.000Z');
+      expect(db.table('ai_tool_calls')).toHaveLength(0);
+      expect(await decide(scope(), approvalId, 'approved')).toMatchObject({ ok: true, data: { executed: true } });
+      expect(db.table('calendar_events')).toHaveLength(2);
+      expect(Date.parse(String(db.table('calendar_events')[0].starts_at))).toBe(Date.parse('2027-01-15T14:30:00Z'));
+      expect(Date.parse(String(db.table('calendar_events')[0].ends_at))).toBe(Date.parse('2027-01-15T15:00:00Z'));
+      expect(db.table('calendar_events')[1].starts_at).toBe('2027-01-15T15:15:00.000Z');
+      expect(db.table('ai_tool_calls')[0]).toMatchObject({ state: 'succeeded', tool_name: 'calendar.rescheduleEvent' });
+      expect(source()).toMatchObject({ ai_handled: true, status: 'archived' });
+      expect(await decide(scope(), approvalId, 'approved')).toMatchObject({ ok: false });
+      expect(db.table('ai_tool_calls')).toHaveLength(1);
+    });
+    it('leaves the original message pending when another edit changed the accepted snapshot', async () => {
+      db.seed('calendar_events', [makeRow()]);
+      const approvalId = await propose();
+      Object.assign(db.table('calendar_events')[0], { updated_at: '2027-01-01T13:00:00.000Z' });
+      await decide(scope(), approvalId, 'approved');
+      expect(db.table('calendar_events')).toHaveLength(1);
+      expect(db.table('calendar_events')[0].starts_at).toBe('2027-01-15T15:15:00.000Z');
+      expect(source().ai_handled).toBe(false);
+    });
+    it.each([
+      'School pickup for Riley Example on January 15, 2027 moved from 3:15 PM to 2:30.',
+      'School pickup for Riley Example moved from 3:15 PM to 2:30 PM.',
+      'School pickup for Riley Example on January 15, 2027 changed; the fundraiser moved to 2:30 PM.',
+      'School pickup for Riley Example moved from January 14, 2027 at 3:15 PM to January 15, 2027 at 2:30 PM.',
+      'School pickup for Riley Example on January 15, 2027 was canceled.',
+    ])('holds an ambiguous change for manual review: %s', async (body) => {
+      db.seed('calendar_events', [makeRow()]);
+      Object.assign(source(), { body });
+      expect(await proposeFrontDeskAction('message-1')).toMatchObject({ ok: false, code: 'unclassified' });
+      expect(db.table('approval_requests')).toHaveLength(0);
+      expect(source().ai_handled).toBe(false);
+    });
+    it.each([
+      ['no match', []], ['duplicate', [makeRow(), makeRow({ id: 'other' })]],
+      ['recurring', [makeRow({ recurrence: 'weekly' })]], ['imported', [makeRow({ external_uid: 'feed-1' })]],
+    ])('does not propose a calendar write for %s', async (_case, events) => {
+      db.seed('calendar_events', events);
+      expect(await proposeFrontDeskAction('message-1')).toMatchObject({ ok: false, code: 'unclassified' });
+      expect(db.table('approval_requests')).toHaveLength(0);
+      expect(source().ai_handled).toBe(false);
+    });
+  });
+
   it('runs the real tool after approval, then archives and marks only its source', async () => {
     policy('allow');
     const id = await propose();
