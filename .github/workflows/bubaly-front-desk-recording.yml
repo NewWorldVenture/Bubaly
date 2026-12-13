@@ -228,7 +228,7 @@ jobs:
             const clinic = 'This is the doctor office. Please call our office to confirm the appointment.';
             let screen: Awaited<ReturnType<typeof browser.newContext>> | undefined;
             try {
-              const sub = await admin.from('subscriptions').insert({ family_id: owner.familyId, plan: 'plus', status: 'active' });
+              const sub = await admin.from('subscriptions').upsert({ family_id: owner.familyId, plan: 'plus', status: 'active' }, { onConflict: 'family_id' });
               if (sub.error) throw new Error('Fixture plan failed.');
               const channel = await admin.from('family_contact_channels').upsert({ family_id: owner.familyId, email_local: local, phone_number: phone, provisioning_status: 'active', ai_concierge_enabled: true, forward_to_phone: null });
               if (channel.error) throw new Error('Fixture channel failed.');
