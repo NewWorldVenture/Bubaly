@@ -32,3 +32,17 @@ test('protected dashboard redirects anonymous users to login', async ({ page }) 
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/login/);
 });
+
+test('Family of Bots tells one clearly labeled story without horizontal overflow', async ({ page }) => {
+  await navigatePublicHome(page);
+  const section = page.getByRole('region', { name: 'One ask. A whole team behind it.' });
+  await expect(section).toBeVisible();
+  await expect(section.getByText('A sample of what we’re building', { exact: true })).toBeVisible();
+  await expect(section.getByText('This is an example, not a live workflow.', { exact: true })).toBeVisible();
+  await expect(section.getByRole('listitem')).toHaveCount(3);
+  await expect(section.getByRole('heading', { name: 'Bubaly Bot', exact: true })).toBeVisible();
+  await expect(page.locator('a[href="/signup"]').first()).toBeVisible();
+  await expect(page.locator('#handled')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth
+    <= document.documentElement.clientWidth + 1)).toBe(true);
+});
