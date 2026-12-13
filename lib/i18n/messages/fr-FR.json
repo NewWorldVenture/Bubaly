@@ -17249,5 +17249,15 @@
   "socialLeftConnected.title": "Les outils de réseaux sociaux ne sont pas disponibles pour votre famille pour le moment",
   "socialLeftConnected.body": "Ces comptes sont toujours connectés à Bubaly. Quel que soit votre forfait, vous pouvez les déconnecter : déconnecter un compte le retire et efface la connexion que Bubaly conserve pour lui.",
   "socialLeftConnected.seePlans": "Voir les forfaits",
-  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Seul un parent ou adulte peut planifier l’entretien de la maison."
+  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Seul un parent ou adulte peut planifier l’entretien de la maison.",
+  "botCatalog.title": "Bots Bubaly",
+  "botCatalog.hierarchy": "Hiérarchie des bots de la famille",
+  "botCatalog.administrator": "Administrateur de la famille",
+  "botCatalog.chiefDetail": "Coordonne les bots du foyer et transmet un résultat commun à la famille.",
+  "botCatalog.reports": "Rattaché à la direction de cabinet",
+  "botCatalog.specialistDetail": "Collabore avec la direction de cabinet sur les tâches du foyer qui lui sont confiées.",
+  "botCatalog.personal": "Bots personnels",
+  "botCatalog.privacy": "Les bots personnels sont distincts de la hiérarchie familiale. Les conversations privées ne sont pas affichées ici.",
+  "botCatalog.back": "Retour",
+  "botCatalog.notice": "Ce catalogue présente des rôles, pas les bots actifs. Il ne permet ni de modifier ni de recréer les bots."
 }

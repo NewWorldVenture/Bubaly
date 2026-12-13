@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { dayKeyInZone } from '@/lib/schedule/zoned';
 import { getTranslations } from '@/lib/i18n/server';
 import Link from 'next/link';
-import { requireUserContext } from '@/lib/supabase/auth';
+import { redirect } from 'next/navigation';
+import { BotCatalog, BotCatalogLink } from '@/components/bots/bot-hierarchy';
+import { getUserContext, requireUserContext } from '@/lib/supabase/auth';
 import { settle } from '@/lib/supabase/settle';
 import { createServer } from '@/lib/supabase/server';
 import { AgentsModule } from '@/components/modules/agents-module';
@@ -51,13 +53,24 @@ async function ReadFailure() {
   return (
     <div className="module-page space-y-4">
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('agents.familyAssistant')}</h1>
+      <BotCatalogLink href="/dashboard/agents" t={t} />
       <ErrorState message={t('agents.couldNotLoadFamilyAssistant')} />
       <Link href="/dashboard/agents" className="text-sm font-medium text-brand-text underline">{t('agents.refreshFamilyAssistant')}</Link>
     </div>
   );
 }
 
-export default async function AgentsPage() {
+type Params = { searchParams: Promise<{ view?: string | string[] }> };
+
+export default async function AgentsPage({ searchParams }: Params) {
+  if ((await searchParams).view === 'bots') {
+    const viewer = await getUserContext();
+    if (!viewer) redirect('/login');
+    if ('needsFamily' in viewer) redirect('/dashboard/agents');
+    const t = await getTranslations();
+    return <BotCatalog backHref="/dashboard/agents" t={t} />;
+  }
+
   const ctx = await requireUserContext();
   const familyId = ctx.active.familyId;
   const supabase = await createServer();
@@ -168,9 +181,7 @@ export default async function AgentsPage() {
   return (
     <>
       <div className="mx-auto flex w-full max-w-5xl justify-end px-4 pt-2">
-        <Link href="/dashboard/bubaly-bots" className="focus-ring inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-brand-text hover:underline">
-          Bubaly Bots
-        </Link>
+        <BotCatalogLink href="/dashboard/agents" t={await getTranslations()} />
       </div>
       <AgentsModule briefings={briefings} activity={(activityRows.data ?? []) as Tables<'agent_activity'>[]} />
     </>

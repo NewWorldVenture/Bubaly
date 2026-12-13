@@ -17249,5 +17249,15 @@
   "socialLeftConnected.title": "De socialemediatools zijn op dit moment niet beschikbaar voor je gezin",
   "socialLeftConnected.body": "Deze accounts zijn nog met Bubaly verbonden. Wat je abonnement ook is, je kunt ze loskoppelen: als je er een loskoppelt, wordt het verwijderd en wist Bubaly de aanmelding die het ervoor bewaart.",
   "socialLeftConnected.seePlans": "Abonnementen bekijken",
-  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Alleen een ouder of volwassene kan het onderhoud van het huis plannen."
+  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Alleen een ouder of volwassene kan het onderhoud van het huis plannen.",
+  "botCatalog.title": "Bubaly-bots",
+  "botCatalog.hierarchy": "Hiërarchie van gezinsbots",
+  "botCatalog.administrator": "Gezinsbeheerder",
+  "botCatalog.chiefDetail": "Coördineert de bots van het huishouden en geeft het gezin één gezamenlijk resultaat.",
+  "botCatalog.reports": "Rapporteert aan de stafchef",
+  "botCatalog.specialistDetail": "Werkt samen met de stafchef aan toegewezen huishoudelijke taken.",
+  "botCatalog.personal": "Persoonlijke bots",
+  "botCatalog.privacy": "Persoonlijke bots staan los van de gezinshiërarchie. Privégesprekken worden hier niet getoond.",
+  "botCatalog.back": "Terug",
+  "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet."
 }

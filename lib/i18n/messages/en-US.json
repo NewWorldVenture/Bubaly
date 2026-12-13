@@ -17249,5 +17249,15 @@
   "socialLeftConnected.title": "Social media tools aren't available to your family right now",
   "socialLeftConnected.body": "These accounts are still connected to Bubaly. Whatever your plan, you can disconnect them: disconnecting one removes it and deletes the sign-in Bubaly keeps for it.",
   "socialLeftConnected.seePlans": "See plans",
-  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Only a parent or adult can schedule home maintenance."
+  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Only a parent or adult can schedule home maintenance.",
+  "botCatalog.title": "Bubaly Bots",
+  "botCatalog.hierarchy": "Family bot hierarchy",
+  "botCatalog.administrator": "Family Administrator",
+  "botCatalog.chiefDetail": "Coordinates household role bots and returns one result to the family.",
+  "botCatalog.reports": "Reports to Chief of Staff",
+  "botCatalog.specialistDetail": "Works with the Chief of Staff on its assigned household responsibilities.",
+  "botCatalog.personal": "Personal bots",
+  "botCatalog.privacy": "Personal bots are separate from the family hierarchy. Private conversations are never shown here.",
+  "botCatalog.back": "Back",
+  "botCatalog.notice": "This catalog shows bot roles, not an inventory of live bots. Editing and recreation are not available here."
 }

@@ -17249,5 +17249,15 @@
   "socialLeftConnected.title": "As ferramentas de redes sociais não estão disponíveis para a sua família neste momento",
   "socialLeftConnected.body": "Estas contas continuam ligadas ao Bubaly. Seja qual for o seu plano, pode desligá-las: ao desligar uma, ela é removida e o Bubaly apaga o início de sessão que guarda para ela.",
   "socialLeftConnected.seePlans": "Ver planos",
-  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Só um progenitor ou adulto pode agendar a manutenção da casa."
+  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Só um progenitor ou adulto pode agendar a manutenção da casa.",
+  "botCatalog.title": "Bots da Bubaly",
+  "botCatalog.hierarchy": "Hierarquia dos bots da família",
+  "botCatalog.administrator": "Administrador da família",
+  "botCatalog.chiefDetail": "Coordena os bots da família e apresenta um único resultado ao agregado familiar.",
+  "botCatalog.reports": "Reporta à chefia de equipa",
+  "botCatalog.specialistDetail": "Trabalha com a chefia de equipa nas tarefas domésticas que lhe foram atribuídas.",
+  "botCatalog.personal": "Bots pessoais",
+  "botCatalog.privacy": "Os bots pessoais não fazem parte da hierarquia familiar. As conversas privadas nunca são apresentadas aqui.",
+  "botCatalog.back": "Voltar",
+  "botCatalog.notice": "Este catálogo mostra funções, não bots ativos. Aqui não é possível editar ou recriar bots."
 }
