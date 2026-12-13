@@ -1,5 +1,5 @@
 # Dedicated synthetic smoke run. Do not merge this branch.
-name: Concierge synthetic demo
+name: CI
 
 on:
   push:
