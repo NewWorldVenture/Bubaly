@@ -116,10 +116,10 @@ export function AssistantModule({ embeddedHome = false }: { embeddedHome?: boole
   const { userId, familyId, selfMember, role } = useApp();
   // A changed identity remounts before paint: old text/cards/drafts never get a
   // render under the next household while waiting for an effect to clear them.
-  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} />;
+  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} embeddedHome={embeddedHome} />;
 }
 
-function AssistantSession() {
+function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
   const clock = useFamilyClock();
   const { fmtRelative } = useFormat();
   const t = useTranslations();
