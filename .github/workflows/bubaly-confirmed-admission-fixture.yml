@@ -1,0 +1,129 @@
+# Separate, branch-only GoTrue admission proof. No linked Supabase commands,
+# repository credentials, artifacts, deployment, or production migrations.
+name: CI
+
+on:
+  push:
+    branches: [audit/bubaly-confirmed-admission-1213]
+    paths:
+      - '.github/workflows/bubaly-confirmed-admission-fixture.yml'
+      - 'scripts/ci-personal-bot-admission.mjs'
+      - 'audit/bubaly-personal-admission/personal_bot_admissions.draft.sql'
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+  SUPABASE_TELEMETRY_DISABLED: '1'
+
+jobs:
+  e2e:
+    name: Isolated GoTrue personal bot admission
+    if: github.event_name == 'push' && github.repository == 'NewWorldVenture/Bubaly' && github.ref == 'refs/heads/audit/bubaly-confirmed-admission-1213'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify revision and reserve disposable ports
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --test scripts/tests/ci-reserve-supabase-ports.test.mjs
+          node scripts/ci-reserve-supabase-ports.mjs
+      - name: Install locked dependencies
+        run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.109.1
+      - name: Check unique active migration versions
+        run: node scripts/ci-dedupe-migration-versions.mjs
+        env:
+          CI: '1'
+      - name: Enable email confirmation only in this disposable checkout
+        run: |
+          python3 - <<'PY'
+          import os, tomllib
+          from pathlib import Path
+          path = Path('supabase/config.toml')
+          assert not path.is_symlink()
+          source = path.read_text()
+          parsed = tomllib.loads(source)
+          assert parsed['project_id'] == 'bubaly'
+          assert 'email' not in parsed['auth'] and 'inbucket' not in parsed
+          # Use only the Supabase stack's own default Mailpit SMTP. No
+          # provider credentials, sending hooks or external email configuration.
+          assert 'hook' not in parsed['auth']
+          new = source + '\n[auth.email]\nenable_signup = true\nenable_confirmations = true\n'
+          assert tomllib.loads(new)['auth']['email']['enable_confirmations'] is True
+          path.write_text(new)
+          PY
+      - name: Attest empty local stack before owned startup
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: prepare
+      - name: Start isolated Supabase with the pinned admission SQL
+        shell: bash
+        env:
+          SUPABASE_DB_MIGRATIONS_ENABLED: 'true'
+          BUBALY_DISPOSABLE_APP_LOCK_SCHEMA: '1'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_WORKFLOW" = CI
+          test "$GITHUB_JOB" = e2e
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/audit/bubaly-confirmed-admission-1213
+          test "$(pwd -P)" = "$(realpath "$GITHUB_WORKSPACE")"
+          candidate=audit/bubaly-personal-admission/personal_bot_admissions.draft.sql
+          target=supabase/migrations/9998_bubaly_personal_admission_ci_fixture.sql
+          digest=8b703215e4bf5954ee2a3c027cde1ec47e59f4887d731415220a9a507e301496
+          test -f "$candidate" && test ! -L "$candidate"
+          test ! -L supabase && test ! -L supabase/migrations
+          test ! -L supabase/reserved
+          test -z "$(find supabase/migrations supabase/reserved -maxdepth 1 -name '9998_*' -print -quit)"
+          test -z "$(find supabase/.temp -maxdepth 1 -name 'project-ref' -print 2>/dev/null || true)"
+          printf '%s  %s\n' "$digest" "$candidate" | sha256sum -c -
+          (
+            umask 077
+            set -o noclobber
+            cat "$candidate" > "$target"
+          )
+          cleanup_staging() {
+            printf '%s  %s\n' "$digest" "$target" | sha256sum -c - >/dev/null && test ! -L "$target" && rm -- "$target"
+            node scripts/ci-stage-app-lock-private-storage.mjs --remove
+          }
+          trap cleanup_staging EXIT
+          node scripts/ci-stage-app-lock-private-storage.mjs
+          # Supabase may print fixture keys; never expose stdout or stderr.
+          if ! supabase start >/dev/null 2>&1; then
+            echo 'Isolated Supabase startup failed before attestation.' >&2
+            exit 1
+          fi
+      - name: Capture immutable owned stack identities
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: capture
+      - name: Exercise real GoTrue signup and invitation
+        shell: bash
+        env:
+          BUBALY_PERSONAL_ADMISSION_E2E: '1'
+        run: |
+          set -euo pipefail
+          # Never evaluate CLI output as shell and never export keys via GITHUB_ENV.
+          export NEXT_PUBLIC_SUPABASE_URL='http://127.0.0.1:54321'
+          local_status="$(supabase status -o env 2>/dev/null)"
+          export NEXT_PUBLIC_SUPABASE_ANON_KEY="$(printf '%s\n' "$local_status" | sed -n 's/^ANON_KEY="\([A-Za-z0-9_.-]*\)"$/\1/p')"
+          export SUPABASE_SERVICE_ROLE_KEY="$(printf '%s\n' "$local_status" | sed -n 's/^SERVICE_ROLE_KEY="\([A-Za-z0-9_.-]*\)"$/\1/p')"
+          unset local_status
+          test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY" && test -n "$SUPABASE_SERVICE_ROLE_KEY"
+          node scripts/ci-personal-bot-admission.mjs
+      - name: Stop owned isolated Supabase
+        if: always()
+        run: node scripts/ci-recurring-bill-anchor-fixture.mjs
+        env:
+          BUBALY_BILL_STACK_PHASE: cleanup
