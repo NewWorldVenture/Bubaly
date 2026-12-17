@@ -21,7 +21,7 @@ type Stored = { operation_key: string; operation: Operation; operation_hash: str
  * still owns the current membership/trust gate and canonical domain receipt. */
 export async function admitRuntimeTool(scope: ServiceScope, name: string, rawInput: unknown) {
   const config = personalRuntimeConfig();
-  if (!config) return null;
+  if (!config) throw new Error('Bot runtime is not configured');
   const families = new Set((process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES ?? '').split(',').map(value => value.trim()));
   if (!families.has(scope.familyId) || name !== 'groceries.addItems' || !scope.userId || !scope.memberId ||
       !scope.runId || !scope.stepId || !scope.requestId || (scope.role !== 'parent' && scope.role !== 'adult')) throw new Error('Runtime operation is outside the enabled synthetic profile');
