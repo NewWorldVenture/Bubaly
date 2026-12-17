@@ -45,6 +45,8 @@ import { requireUserContext } from '@/lib/supabase/auth';
 import { isManager } from '@/lib/constants/roles';
 import { mergeNotificationPrefs } from '@/lib/preferences/notification-prefs';
 import { recordActivationServer } from '@/lib/analytics/activation-server';
+import { ensureAuthenticatedPersonalBot, personalBotEligible } from '@/lib/bubaly-runtime/personal-server';
+import { personalRuntimeConfig } from '@/lib/bubaly-runtime/personal-client';
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -449,6 +451,13 @@ export async function finalizeOnboardingAction(input: {
   if (!auth.user) return { ok: false, error: t('actions.notSignedIn') };
 
   if (!await verifyOnboardingOwner(supabase, auth.user.id, expectedOwner)) return { ok: false, error: t('onboardingWizard.contextChanged') };
+
+  // The same account always resolves the same durable runtime reservation.
+  // An uncertain runtime write must be reconciled by that service, not replaced.
+  if (personalRuntimeConfig() && await personalBotEligible(auth.user)) {
+    try { await ensureAuthenticatedPersonalBot(); }
+    catch { return { ok: false, error: 'Your bot setup is unconfirmed. Please retry onboarding.' }; }
+  }
 
   const { profile, family, details, members, appearance, calendarImport } = parsed.data;
   const connectedReceipt = calendarImport.receipt ? readCalendarPreview(calendarImport.receipt, auth.user.id, calendarImport.events) : null;

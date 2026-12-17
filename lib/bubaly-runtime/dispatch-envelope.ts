@@ -10,6 +10,9 @@ import {
 export const CONTRACT_SHA256 = "4fde4edc09dee8aa99115bb7ea464c77bf9bf1e166ab86e1944cb8a95fc4c722";
 export const POLICY_SHA256 = "368a5ec15b0926208789a2c5ee855527120621e61d2ce2b01f52cb1d11d9a689";
 
+export type DispatchHashes = Readonly<{ policySha256: string; contractSha256: string }>;
+const DEFAULT_HASHES = { policySha256: POLICY_SHA256, contractSha256: CONTRACT_SHA256 };
+
 const FIELDS = [
   "contract_version", "environment", "message_type", "idempotency_key",
   "operation_hash", "policy_sha256", "contract_sha256", "body",
@@ -25,7 +28,7 @@ function exactRecord(value: unknown, keys: readonly string[]): Record<string, un
 
 /** First synthetic profile only: validates what may be signed, not who may send
  * it. This does not consume an assertion, authorize a caller or create a task. */
-export function parseDispatchEnvelope(input: string | Uint8Array, now: number) {
+export function parseDispatchEnvelope(input: string | Uint8Array, now: number, hashes: DispatchHashes = DEFAULT_HASHES) {
   const message = exactRecord(parseStrictJson(input), FIELDS);
   const body = exactRecord(message.body, ["operation"]);
   const bound = validateOperation(canonicalJson(body.operation), now);
@@ -34,8 +37,8 @@ export function parseDispatchEnvelope(input: string | Uint8Array, now: number) {
       message.message_type !== "dispatch" ||
       message.idempotency_key !== bound.idempotency_key ||
       message.operation_hash !== bound.operation_hash ||
-      message.policy_sha256 !== POLICY_SHA256 ||
-      message.contract_sha256 !== CONTRACT_SHA256) {
+      message.policy_sha256 !== hashes.policySha256 ||
+      message.contract_sha256 !== hashes.contractSha256) {
     throw new ValidationError("SCHEMA");
   }
 
@@ -46,7 +49,7 @@ export function parseDispatchEnvelope(input: string | Uint8Array, now: number) {
 }
 
 /** Encodes the very same frozen operation that the runtime will revalidate. */
-export function encodeDispatchEnvelope(operation: string | Uint8Array, now: number) {
+export function encodeDispatchEnvelope(operation: string | Uint8Array, now: number, hashes: DispatchHashes = DEFAULT_HASHES) {
   const bound = validateOperation(operation, now);
   const wire = canonicalJson({
     contract_version: bound.operation.contract_version,
@@ -54,9 +57,9 @@ export function encodeDispatchEnvelope(operation: string | Uint8Array, now: numb
     message_type: "dispatch",
     idempotency_key: bound.idempotency_key,
     operation_hash: bound.operation_hash,
-    policy_sha256: POLICY_SHA256,
-    contract_sha256: CONTRACT_SHA256,
+    policy_sha256: hashes.policySha256,
+    contract_sha256: hashes.contractSha256,
     body: { operation: bound.operation },
   });
-  return Object.freeze({ wire, ...parseDispatchEnvelope(wire, now) });
+  return Object.freeze({ wire, ...parseDispatchEnvelope(wire, now, hashes) });
 }

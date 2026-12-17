@@ -1,0 +1,442 @@
+{
+  "authenv": [
+    {
+      "name": "API_EXTERNAL_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_API_HOST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_API_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_DB_DATABASE_URL",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_DB_DRIVER",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_DISABLE_SIGNUP",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_EXTERNAL_EMAIL_ENABLED",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_JWT_ADMIN_ROLES",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_JWT_AUD",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_JWT_DEFAULT_GROUP_NAME",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_JWT_ISSUER",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_JWT_SECRET",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_MAILER_AUTOCONFIRM",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_MAILER_URLPATHS_CONFIRMATION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_RATE_LIMIT_EMAIL_SENT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SECURITY_UPDATE_PASSWORD_REQUIRE_REAUTHENTICATION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SITE_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SMTP_ADMIN_EMAIL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SMTP_HOST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SMTP_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_SMTP_SENDER_NAME",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GOTRUE_URI_ALLOW_LIST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    }
+  ],
+  "storageenv": [
+    {
+      "name": "ANON_KEY",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "DATABASE_URL",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "DB_INSTALL_ROLES",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "ENABLE_IMAGE_TRANSFORMATION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "FILE_SIZE_LIMIT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "FILE_STORAGE_BACKEND_PATH",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GLOBAL_S3_BUCKET",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NODE_ENV",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_JWT_SECRET",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "POSTGREST_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "QUEUE_ENABLED",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "REGION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SERVER_ADMIN_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SERVER_HOST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SERVER_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SERVICE_KEY",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "STORAGE_BACKEND",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "TENANT_ID",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "VERSION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    }
+  ],
+  "appEnv": [
+    {
+      "name": "AI_PROVIDER_STUB",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "AI_PROVIDER_STUB_DIR",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_RUNTIME_KEY_ID",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_RUNTIME_ORIGIN",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_RUNTIME_PRIVATE_KEY",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "E2E_PROVIDER_STUB",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NEXT_PUBLIC_SUPABASE_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NODE_ENV",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NODE_OPTIONS",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    }
+  ],
+  "runtimeEnv": [
+    {
+      "name": "AGENT_RUNTIME",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "API_HOST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "API_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "API_RUN_EXECUTION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "API_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BETTER_AUTH_SECRET",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BETTER_AUTH_URL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BILLING_EMULATOR",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_APP_PUBLIC_KEYS",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_BRIDGE_SYNTHETIC_FAMILIES",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "BOT_LIFECYCLE_DATABASE_URL",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "CONTENT_ENCRYPTION",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "DATABASE_URL",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "DATA_DIR",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "DB_POOL_MAX",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "EMAIL_EMULATOR",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "ENCRYPTION_KEY",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "GRAPHILE_WORKER_CONCURRENCY",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NODE_ENV",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "NODE_OPTIONS",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PI_DEFAULT_MODEL",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PI_DEFAULT_PROVIDER",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SANDBOX_PROVIDER",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SCREEN_PROXY_SECRET",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "SIGNUPS_ENABLED",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "WAKEUP_DRIVER",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "WEB_ORIGIN",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    }
+  ],
+  "rest": [
+    {
+      "name": "PGRST_ADMIN_SERVER_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_DB_ANON_ROLE",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_DB_SCHEMAS",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_DB_URI",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_JWT_SECRET",
+      "secret": true,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_SERVER_HOST",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "PGRST_SERVER_PORT",
+      "secret": false,
+      "target": "private fixture; see rollout for production selection"
+    }
+  ]
+}

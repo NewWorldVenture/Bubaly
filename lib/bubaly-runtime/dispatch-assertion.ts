@@ -1,7 +1,7 @@
 import 'server-only';
 import { randomUUID, sign, type KeyObject } from 'node:crypto';
 import { canonicalJson } from './operation-validator';
-import { CONTRACT_SHA256, encodeDispatchEnvelope, POLICY_SHA256 } from './dispatch-envelope';
+import { CONTRACT_SHA256, encodeDispatchEnvelope, POLICY_SHA256, type DispatchHashes } from './dispatch-envelope';
 
 const APP = 'bubaly-app';
 const RUNTIME = 'bubaly-bot';
@@ -16,6 +16,7 @@ export function prepareRuntimeDispatch(
   operation: string | Uint8Array,
   signer: DispatchSigner,
   now: number,
+  hashes?: DispatchHashes,
 ) {
   if (!/^[a-zA-Z0-9_-]{1,64}$/.test(signer.keyId) ||
       signer.privateKey.type !== 'private' ||
@@ -23,7 +24,7 @@ export function prepareRuntimeDispatch(
       !Number.isSafeInteger(now + TTL_SECONDS)) {
     throw new TypeError('Invalid dispatch signer or clock');
   }
-  const dispatch = encodeDispatchEnvelope(operation, now);
+  const dispatch = encodeDispatchEnvelope(operation, now, hashes);
   const header = { alg: 'EdDSA', kid: signer.keyId, typ: 'bubaly-bridge+jwt' };
   const claims = {
     iss: APP, aud: RUNTIME, sub: APP,
@@ -36,8 +37,8 @@ export function prepareRuntimeDispatch(
     operation_hash: dispatch.operation_hash,
     binding_hash: dispatch.binding_hash,
     message_hash: dispatch.message_hash,
-    policy_sha256: POLICY_SHA256,
-    contract_sha256: CONTRACT_SHA256,
+    policy_sha256: hashes?.policySha256 ?? POLICY_SHA256,
+    contract_sha256: hashes?.contractSha256 ?? CONTRACT_SHA256,
   };
   const segment = (value: unknown) => Buffer.from(canonicalJson(value), 'utf8').toString('base64url');
   const signingInput = `${segment(header)}.${segment(claims)}`;
