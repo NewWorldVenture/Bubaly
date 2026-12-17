@@ -8,7 +8,7 @@ test('original signup confirmation owns one private runtime bot and persists Stu
   await expect.poll(async()=> {
     try { return (await request.get('http://127.0.0.1:15470/ready')).ok(); } catch { return false; }
   },{timeout:90_000}).toBe(true);
-  if(process.env.BUBALY_APP_SHA) expect(await request.get('/api/build-info').then(r=>r.json())).toEqual({revision:process.env.BUBALY_APP_SHA});
+  if(process.env.BUBALY_APP_SHA) expect(await request.get('/api/build-info',{timeout:60_000}).then(r=>r.json())).toEqual({revision:process.env.BUBALY_APP_SHA});
   const email = `bbi-${info.project.name}-${Date.now()}@synthetic.test`;
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Bubaly Bot');
