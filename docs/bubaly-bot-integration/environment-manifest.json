@@ -263,6 +263,11 @@
       "name": "SUPABASE_SERVICE_ROLE_KEY",
       "secret": true,
       "target": "private fixture; see rollout for production selection"
+    },
+    {
+      "name": "VERCEL_GIT_COMMIT_SHA",
+      "secret": false,
+      "target": "private fixture build input used by existing next.config; no deployment"
     }
   ],
   "runtimeEnv": [

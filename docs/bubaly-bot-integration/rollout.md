@@ -26,7 +26,7 @@ This branch enables a signed private runtime peer. The active dispatch profile i
 | Native worker, server | DATABASE_URL, ENCRYPTION_KEY, BETTER_AUTH_SECRET, SCREEN_PROXY_SECRET | Yes; share only where native architecture requires |
 | Native worker, server | WAKEUP_DRIVER, AGENT_RUNTIME, DATA_DIR, SANDBOX_PROVIDER; DB_POOL_MAX, GRAPHILE_WORKER_CONCURRENCY, chosen model/provider configuration | No; provider credentials are separately secret |
 | Native migration job | DATABASE_MIGRATION_URL, DATABASE_URL, BOT_LIFECYCLE_DATABASE_URL | Yes; migration-owner URL only in job |
-| Private fixture, web only | AI_PROVIDER_STUB, E2E_PROVIDER_STUB, AI_PROVIDER_STUB_DIR, BUBALY_BUILD_REVISION | No; test-only flags must not be enabled in production |
+| Private fixture, web only | AI_PROVIDER_STUB, E2E_PROVIDER_STUB, AI_PROVIDER_STUB_DIR, VERCEL_GIT_COMMIT_SHA (build input), BUBALY_BUILD_REVISION (compiled output) | No; test-only flags must not be enabled in production |
 | Private fixture, runtime only | PI_DEFAULT_PROVIDER, PI_DEFAULT_MODEL, EMAIL_EMULATOR, BILLING_EMULATOR, CONTENT_ENCRYPTION, GIT_SHA | No; scripted/emulator settings are not production configuration |
 | Private Auth | GOTRUE_DB_DATABASE_URL, GOTRUE_JWT_SECRET | Yes |
 | Private Auth | GOTRUE_API_HOST, GOTRUE_API_PORT, API_EXTERNAL_URL, GOTRUE_SITE_URL, GOTRUE_URI_ALLOW_LIST, GOTRUE_DB_DRIVER, GOTRUE_JWT_ISSUER, GOTRUE_JWT_AUD, GOTRUE_JWT_DEFAULT_GROUP_NAME, GOTRUE_JWT_ADMIN_ROLES, GOTRUE_DISABLE_SIGNUP, GOTRUE_EXTERNAL_EMAIL_ENABLED, GOTRUE_MAILER_AUTOCONFIRM, GOTRUE_SMTP_HOST, GOTRUE_SMTP_PORT, GOTRUE_SMTP_ADMIN_EMAIL, GOTRUE_SMTP_SENDER_NAME, GOTRUE_MAILER_URLPATHS_CONFIRMATION, GOTRUE_RATE_LIMIT_EMAIL_SENT, GOTRUE_SECURITY_UPDATE_PASSWORD_REQUIRE_REAUTHENTICATION | No |

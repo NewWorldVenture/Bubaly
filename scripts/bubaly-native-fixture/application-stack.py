@@ -27,7 +27,7 @@ def start_all():
  families=','.join(json.loads(family_file.read_text()))
  r={**cfg['runtimeEnv'],'API_RUN_EXECUTION':'worker','WAKEUP_DRIVER':'graphile','PI_DEFAULT_PROVIDER':'scripted','PI_DEFAULT_MODEL':'scripted','BOT_BRIDGE_SYNTHETIC_FAMILIES':families,'GIT_SHA':subprocess.check_output(['git','rev-parse','HEAD'],cwd=cfg['botRoot'],text=True).strip()}
  w={k:v for k,v in r.items() if k not in ['BOT_APP_PUBLIC_KEYS','BOT_LIFECYCLE_DATABASE_URL']}
- a={**cfg['appEnv'],'BOT_RUNTIME_ORIGIN':'http://127.0.0.1:3110','BOT_BRIDGE_SYNTHETIC_FAMILIES':families,'NEXT_PUBLIC_APP_URL':'http://localhost:3030','BUBALY_BUILD_REVISION':subprocess.check_output(['git','rev-parse','HEAD'],cwd=cfg['appRoot'],text=True).strip()}
+ a={**cfg['appEnv'],'BOT_RUNTIME_ORIGIN':'http://127.0.0.1:3110','BOT_BRIDGE_SYNTHETIC_FAMILIES':families,'NEXT_PUBLIC_APP_URL':'http://localhost:3030','VERCEL_GIT_COMMIT_SHA':subprocess.check_output(['git','rev-parse','HEAD'],cwd=cfg['appRoot'],text=True).strip()}
  start('runtime',[node,'--enable-source-maps','apps/api/dist/index.js'],r,cfg['botRoot'])
  wait('http://127.0.0.1:3100/health','runtime')
  start('worker',[node,'--enable-source-maps','apps/worker/dist/index.js'],w,cfg['botRoot'])
