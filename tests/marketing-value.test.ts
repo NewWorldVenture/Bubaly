@@ -170,10 +170,16 @@ describe('the tier registry is one source for both surfaces', () => {
 });
 
 describe('pricing-content.tsx mounts the block and keeps the toggle intact', () => {
-  /** The three <PlanCard …/> source spans, in page order: trial, basic, plus. */
+  /**
+   * The three two-plan <PlanCard …/> source spans, in page order: trial, basic,
+   * plus. One-plan mode (lib/constants/single-plan.ts) renders its own card
+   * first, in the other branch of the same switch, so it is set aside here.
+   */
   function planCards(): [string, string, string] {
-    const starts = [...pricing.matchAll(/<PlanCard\b/g)].map((m) => m.index ?? -1);
-    expect(starts).toHaveLength(3);
+    const all = [...pricing.matchAll(/<PlanCard\b/g)].map((m) => m.index ?? -1);
+    expect(all).toHaveLength(4);
+    expect(pricing.slice(all[0], all[1])).toContain('name={SINGLE_PLAN.name}');
+    const starts = all.slice(1);
     const end = pricing.indexOf('</section>', starts[2]);
     expect(end).toBeGreaterThan(starts[2]);
     return [pricing.slice(starts[0], starts[1]), pricing.slice(starts[1], starts[2]), pricing.slice(starts[2], end)];
