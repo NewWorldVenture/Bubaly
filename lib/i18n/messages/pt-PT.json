@@ -8139,6 +8139,7 @@
   "inboxModule.tab.unreadCount": "Não lidos ({count})",
   "inboxQueue.aSourceDidNotAnswerRetry": "Uma das fontes não respondeu, por isso falta parte da lista.",
   "inboxQueue.bubalyIsOnIt": "Entregue ao Bubaly.",
+  "inboxQueue.couldNotReachBubaly": "Não foi possível contactar o Bubaly. Tente novamente.",
   "inboxQueue.done": "Concluído",
   "inboxQueue.dueOn": "Prazo {date}",
   "inboxQueue.familyLog": "Registo da família",

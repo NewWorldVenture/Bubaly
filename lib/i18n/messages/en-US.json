@@ -8321,6 +8321,7 @@
   "inboxModule.example.coachCalled": "Coach called — Jake made the varsity team! First game is Saturday at 10am.",
   "inboxQueue.aSourceDidNotAnswerRetry": "One source did not answer, so part of the queue is not shown.",
   "inboxQueue.bubalyIsOnIt": "Filed with Bubaly.",
+  "inboxQueue.couldNotReachBubaly": "Could not reach Bubaly. Please try again.",
   "inboxQueue.done": "Done",
   "inboxQueue.dueOn": "Due {date}",
   "inboxQueue.familyLog": "Family log",

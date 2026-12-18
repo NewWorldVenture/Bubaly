@@ -8138,6 +8138,7 @@
   "inboxModule.tab.unreadCount": "Ungelesen ({count})",
   "inboxQueue.aSourceDidNotAnswerRetry": "Eine Quelle hat nicht geantwortet, daher fehlt ein Teil der Liste.",
   "inboxQueue.bubalyIsOnIt": "An Bubaly übergeben.",
+  "inboxQueue.couldNotReachBubaly": "Bubaly war nicht erreichbar. Bitte versuche es erneut.",
   "inboxQueue.done": "Erledigt",
   "inboxQueue.dueOn": "Fällig {date}",
   "inboxQueue.familyLog": "Familienprotokoll",

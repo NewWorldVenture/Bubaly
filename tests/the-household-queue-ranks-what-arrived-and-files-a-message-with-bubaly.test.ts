@@ -145,6 +145,29 @@ describe('the household queue', () => {
     expect(calls[2][1]).not.toBe(calls[0][1]);
   });
 
+  it('CONTROL-99159BA972FD Handle it says so and frees every row when the action call itself fails', async () => {
+    action.handle.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    let tree = screen();
+    await click(byName(row(tree, 'Dentist voicemail'), 'Handle it', 'button'));
+    tree = screen();
+    expect(h.toasts.error).toEqual(['Could not reach Bubaly. Please try again.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(nav.refresh).not.toHaveBeenCalled();
+    const buttons = allByName(tree, 'Handle it', 'button');
+    expect(buttons).toHaveLength(2);
+    for (const b of buttons) expect(b.props.disabled).toBe(false);
+    const spinning = nodes(tree).some((n) => String(n.props.className ?? '').includes('animate-spin'));
+    expect(spinning).toBe(false);
+
+    // The retry is the same request, and it can now go through.
+    action.handle.mockResolvedValueOnce({ ok: true, runPath: null, handled: true });
+    await click(byName(row(tree, 'Dentist voicemail'), 'Handle it', 'button'));
+    const calls = action.handle.mock.calls;
+    expect(calls).toHaveLength(2);
+    expect(calls[1][1]).toBe(calls[0][1]);
+    expect(h.toasts.success).toEqual(['Filed with Bubaly.']);
+  });
+
   it('CONTROL-94B1C89E6372 Open the run links to the run a filing returned, on that row only', async () => {
     let tree = screen();
     expect(allByName(tree, 'Open the run')).toHaveLength(0);

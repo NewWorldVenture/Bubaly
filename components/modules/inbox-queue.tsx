@@ -90,8 +90,18 @@ export function InboxQueue({ items, unavailable, needsYou }: {
     if (busyId) return;
     setBusyId(item.id);
     submissionIds.current[item.id] ||= newSubmissionId();
-    const result = await handleInboxMessageAction(item.rowId, submissionIds.current[item.id]);
-    setBusyId(null);
+    let result: Awaited<ReturnType<typeof handleInboxMessageAction>>;
+    try {
+      result = await handleInboxMessageAction(item.rowId, submissionIds.current[item.id]);
+    } catch {
+      // The call never answered (offline, a dropped connection, a crashed
+      // render). Free the rows and say so; the row keeps its submission id, so
+      // a retry is the same request rather than a second filing.
+      toastError(t('inboxQueue.couldNotReachBubaly'));
+      return;
+    } finally {
+      setBusyId(null);
+    }
     if (!result.ok) {
       toastError(result.error);
       return;

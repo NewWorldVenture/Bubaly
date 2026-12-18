@@ -8138,6 +8138,7 @@
   "inboxModule.tab.unreadCount": "Ongelezen ({count})",
   "inboxQueue.aSourceDidNotAnswerRetry": "Eén bron gaf geen antwoord, dus een deel van de lijst ontbreekt.",
   "inboxQueue.bubalyIsOnIt": "Doorgegeven aan Bubaly.",
+  "inboxQueue.couldNotReachBubaly": "Bubaly is niet bereikbaar. Probeer het opnieuw.",
   "inboxQueue.done": "Klaar",
   "inboxQueue.dueOn": "Uiterlijk {date}",
   "inboxQueue.familyLog": "Gezinslogboek",
