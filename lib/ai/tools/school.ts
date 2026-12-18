@@ -169,7 +169,9 @@ export const schoolTools: ToolDefinition[] = [
     },
     execute: async (scope, input) => {
       if (!isManager(scope.role)) return fail('Only a parent or adult can look up a school calendar', { code: 'denied' });
-      const gate = await gateSchoolCalendarLookup(scope.db, scope.familyId, scope.role);
+      // A lookup is counted against the person asking; a system run has no one to count.
+      if (!scope.userId) return fail('Only a parent or adult can look up a school calendar', { code: 'denied' });
+      const gate = await gateSchoolCalendarLookup(scope.db, scope.familyId, scope.userId, scope.role);
       if (gate === 'denied') return fail('Only a parent or adult can look up a school calendar', { code: 'denied' });
       if (gate === 'rate_limited') return fail('Too many school calendar lookups just now; try again in a few minutes', { code: 'rate_limited', retryable: true });
       const result = await findSchoolCalendars(input.url, { now: scopeNow(scope) });

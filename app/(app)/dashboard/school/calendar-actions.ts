@@ -30,7 +30,7 @@ export async function findSchoolCalendarsAction(input: { url: string }): Promise
   if (!parsed.success) return { ok: false, error: t('schoolCalendars.invalidUrl'), code: 'invalid_url' };
 
   const supabase = await createServer();
-  const gate = await gateSchoolCalendarLookup(supabase, ctx.active.familyId, ctx.active.role);
+  const gate = await gateSchoolCalendarLookup(supabase, ctx.active.familyId, ctx.user.id, ctx.active.role);
   if (gate === 'denied') return { ok: false, error: t('schoolCalendars.parentsOnly'), code: 'denied' };
   if (gate === 'rate_limited') return { ok: false, error: t('schoolCalendars.tooManyLookups'), code: 'rate_limited' };
 

@@ -152,30 +152,30 @@ describe('who may look a school calendar up, and how often', () => {
   it('refuses a teen, child, caregiver or guest before counting anything', async () => {
     for (const role of ['teen', 'child', 'caregiver', 'guest', null]) {
       const { db, calls } = limiterDb(true);
-      expect(await gateSchoolCalendarLookup(db, `fam-role-${role}`, role), String(role)).toBe('denied');
+      expect(await gateSchoolCalendarLookup(db, `fam-role-${role}`, 'user-1', role), String(role)).toBe('denied');
       expect(calls).toEqual([]);
     }
   });
 
-  it('lets a parent or adult through, counted per family', async () => {
+  it('lets a parent or adult through, counted per person in the family', async () => {
     for (const role of ['parent', 'adult']) {
       const { db, calls } = limiterDb(true);
-      expect(await gateSchoolCalendarLookup(db, `fam-ok-${role}`, role)).toBe('ok');
-      expect(calls).toEqual([`school-calendar-finder:fam-ok-${role}`]);
+      expect(await gateSchoolCalendarLookup(db, `fam-ok-${role}`, 'user-1', role)).toBe('ok');
+      expect(calls).toEqual([`school-calendar-finder:fam-ok-${role}:user-1`]);
     }
   });
 
   it('stops a family that has used its lookups for the window', async () => {
     const { db } = limiterDb(true);
-    for (let i = 0; i < FINDER_LIMIT.limit; i++) expect(await gateSchoolCalendarLookup(db, 'fam-busy', 'parent')).toBe('ok');
-    expect(await gateSchoolCalendarLookup(db, 'fam-busy', 'parent')).toBe('rate_limited');
+    for (let i = 0; i < FINDER_LIMIT.limit; i++) expect(await gateSchoolCalendarLookup(db, 'fam-busy', 'user-1', 'parent')).toBe('ok');
+    expect(await gateSchoolCalendarLookup(db, 'fam-busy', 'user-1', 'parent')).toBe('rate_limited');
     // Another family is not affected.
-    expect(await gateSchoolCalendarLookup(db, 'fam-quiet', 'parent')).toBe('ok');
+    expect(await gateSchoolCalendarLookup(db, 'fam-quiet', 'user-1', 'parent')).toBe('ok');
   });
 
   it('stops a lookup when the durable limiter says so', async () => {
     const { db } = limiterDb(false);
-    expect(await gateSchoolCalendarLookup(db, 'fam-durable', 'parent')).toBe('rate_limited');
+    expect(await gateSchoolCalendarLookup(db, 'fam-durable', 'user-1', 'parent')).toBe('rate_limited');
   });
 });
 

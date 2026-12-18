@@ -113,17 +113,20 @@ export type FinderGate = 'ok' | 'denied' | 'rate_limited';
 /**
  * Who may ask, and how often. A school calendar becomes a family-wide
  * subscription, so only a parent or adult looks one up; and each lookup is up
- * to seven outbound fetches, so a family gets FINDER_LIMIT of them per window —
+ * to seven outbound fetches, so each parent or adult gets FINDER_LIMIT of them per window —
  * counted in this instance first, then durably (the limiter's own outage
  * refuses rather than waves through).
  */
 export async function gateSchoolCalendarLookup(
   db: SupabaseClient<Database>,
   familyId: string,
+  userId: string,
   role: string | null | undefined,
 ): Promise<FinderGate> {
   if (!isManager(role)) return 'denied';
-  const key = `school-calendar-finder:${familyId}`;
+  // The durable limiter runs on the caller's own session, and rate_limit_hit
+  // only counts a key that names that caller, so the window is per person.
+  const key = `school-calendar-finder:${familyId}:${userId}`;
   if (!rateLimit(key, FINDER_LIMIT).ok) return 'rate_limited';
   const durable = await rateLimitDb(db, key, FINDER_LIMIT);
   return durable.ok ? 'ok' : 'rate_limited';
