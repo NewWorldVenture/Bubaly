@@ -18055,5 +18055,11 @@
   "guardianBotNumber.releaseFirst": "Dit is een echt nummer dat Bubaly heeft gekocht. Geef het vrij bij ‘Echte telefoonnummers voor bots’ voordat je het wijzigt.",
   "screen.aParentTakesCareOfThis": "Dit regelt een ouder. Ik verbind u nu door.",
   "screen.iLlPassYourMessageOn": "Ik geef uw bericht meteen door. Spreek het in na de toon.",
-  "screen.leaveYourMessageRecorded": "Spreek uw bericht in na de toon. Het wordt opgenomen. Druk op een toets als u klaar bent."
+  "screen.leaveYourMessageRecorded": "Spreek uw bericht in na de toon. Het wordt opgenomen. Druk op een toets als u klaar bent.",
+  "enablePushButton.testSent": "Verstuurd! Kijk op dit apparaat of de melding is aangekomen.",
+  "enablePushButton.testNoDeliverableDevice": "Nog geen bereikbaar apparaat — controleer of pushmeldingen op dit apparaat zijn ingeschakeld.",
+  "enablePushButton.testNoActiveSubscription": "Geen melding afgeleverd (geen actief abonnement gevonden).",
+  "enablePushButton.testDeliveryFailed": "De test kon niet op dit apparaat worden afgeleverd. Zet pushmeldingen uit en weer aan.",
+  "enablePushButton.testCouldNotSend": "De test kon niet worden verstuurd.",
+  "enablePushButton.testNetworkError": "Netwerkfout bij het versturen van de test."
 }

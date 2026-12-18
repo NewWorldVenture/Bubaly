@@ -152,6 +152,33 @@ describe('Send test push', () => {
     expect(has(screen(), 'Too many test pushes. Please wait a minute.')).toBe(true);
   });
 
+  // The route answers an undelivered test with a non-2xx status and its
+  // counts, and no `error`: the button must say what happened, not
+  // "Could not send test." for every case.
+  it('says no device could take the test when the route skipped every device (503)', async () => {
+    fetchMock.mockResolvedValue(json(503, { ok: false, result: { sent: 0, failed: 0, skipped: 1 } }));
+    await click(byName(await mountedOn(), 'Send test push'));
+    const tree = screen();
+    expect(has(tree, 'No deliverable device yet — make sure push is enabled on this device.')).toBe(true);
+    expect(has(tree, 'Could not send test.')).toBe(false);
+  });
+
+  it('says no subscription was found when the route sent to nothing (409)', async () => {
+    fetchMock.mockResolvedValue(json(409, { ok: false, result: { sent: 0, failed: 0, skipped: 0 } }));
+    await click(byName(await mountedOn(), 'Send test push'));
+    const tree = screen();
+    expect(has(tree, 'No notification delivered (no active subscription found).')).toBe(true);
+    expect(has(tree, 'Could not send test.')).toBe(false);
+  });
+
+  it('says the push service refused the test when delivery failed (502)', async () => {
+    fetchMock.mockResolvedValue(json(502, { ok: false, result: { sent: 0, failed: 1, skipped: 0 } }));
+    await click(byName(await mountedOn(), 'Send test push'));
+    const tree = screen();
+    expect(has(tree, 'The test could not be delivered to this device. Try turning push off and on again.')).toBe(true);
+    expect(has(tree, 'Could not send test.')).toBe(false);
+  });
+
   it('says a network error when the test request never reached the server', async () => {
     fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
     await click(byName(await mountedOn(), 'Send test push'));

@@ -18055,5 +18055,11 @@
   "guardianBotNumber.releaseFirst": "Das ist eine echte Nummer, die Bubaly gekauft hat. Gib sie unter „Echte Telefonnummern für Bots“ frei, bevor du sie änderst.",
   "screen.aParentTakesCareOfThis": "Darum kümmert sich ein Elternteil. Ich verbinde Sie jetzt.",
   "screen.iLlPassYourMessageOn": "Ich gebe Ihre Nachricht sofort weiter. Bitte sprechen Sie nach dem Signalton.",
-  "screen.leaveYourMessageRecorded": "Bitte hinterlassen Sie Ihre Nachricht nach dem Signalton. Sie wird aufgezeichnet. Drücken Sie danach eine beliebige Taste."
+  "screen.leaveYourMessageRecorded": "Bitte hinterlassen Sie Ihre Nachricht nach dem Signalton. Sie wird aufgezeichnet. Drücken Sie danach eine beliebige Taste.",
+  "enablePushButton.testSent": "Gesendet! Prüfen Sie dieses Gerät auf die Benachrichtigung.",
+  "enablePushButton.testNoDeliverableDevice": "Noch kein erreichbares Gerät – stellen Sie sicher, dass Push-Benachrichtigungen auf diesem Gerät aktiviert sind.",
+  "enablePushButton.testNoActiveSubscription": "Keine Benachrichtigung zugestellt (kein aktives Abonnement gefunden).",
+  "enablePushButton.testDeliveryFailed": "Der Test konnte nicht an dieses Gerät zugestellt werden. Schalten Sie Push-Benachrichtigungen aus und wieder ein.",
+  "enablePushButton.testCouldNotSend": "Der Test konnte nicht gesendet werden.",
+  "enablePushButton.testNetworkError": "Netzwerkfehler beim Senden des Tests."
 }

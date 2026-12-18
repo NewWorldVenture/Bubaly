@@ -18055,5 +18055,11 @@
   "guardianBotNumber.releaseFirst": "This is a real number Bubaly bought. Release it in “Real phone numbers for bots” before changing it.",
   "screen.aParentTakesCareOfThis": "This is something a parent takes care of. I’m connecting you to them now.",
   "screen.iLlPassYourMessageOn": "I’ll pass your message on right away. Please leave it after the tone.",
-  "screen.leaveYourMessageRecorded": "Please leave your message after the tone. It will be recorded. Press any key when done."
+  "screen.leaveYourMessageRecorded": "Please leave your message after the tone. It will be recorded. Press any key when done.",
+  "enablePushButton.testSent": "Sent! Check this device for the notification.",
+  "enablePushButton.testNoDeliverableDevice": "No deliverable device yet — make sure push is enabled on this device.",
+  "enablePushButton.testNoActiveSubscription": "No notification delivered (no active subscription found).",
+  "enablePushButton.testDeliveryFailed": "The test could not be delivered to this device. Try turning push off and on again.",
+  "enablePushButton.testCouldNotSend": "Could not send test.",
+  "enablePushButton.testNetworkError": "Network error sending test."
 }

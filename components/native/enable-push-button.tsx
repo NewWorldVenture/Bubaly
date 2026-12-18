@@ -23,23 +23,32 @@ export function EnablePushButton() {
   const [testMsg, setTestMsg] = useState('');
   const [pushError, setPushError] = useState('');
 
+  // /api/push/test answers an undelivered test with a non-2xx status and the
+  // delivery counts (502 failed, 503 skipped, 409 nothing to send), and an
+  // `error` only when it refused the request itself. Reading `!res.ok` first
+  // showed "Could not send test." for all of them.
   async function sendTest() {
     setTesting(true);
     setTestMsg('');
     try {
       const res = await fetch('/api/push/test', { method: 'POST' });
-      const data = await res.json();
-      if (!res.ok) {
-        setTestMsg(data.error ?? 'Could not send test.');
-      } else if (data.result?.sent > 0) {
-        setTestMsg('Sent! Check this device for the notification.');
-      } else if (data.result?.skipped > 0) {
-        setTestMsg('No deliverable device yet — make sure push is enabled on this device.');
+      const data = await res.json() as { error?: unknown; result?: { sent?: number; failed?: number; skipped?: number } };
+      const result = data.result;
+      if (typeof data.error === 'string' && data.error) {
+        setTestMsg(data.error);
+      } else if (!result) {
+        setTestMsg(t('enablePushButton.testCouldNotSend'));
+      } else if ((result.sent ?? 0) > 0) {
+        setTestMsg(t('enablePushButton.testSent'));
+      } else if ((result.failed ?? 0) > 0) {
+        setTestMsg(t('enablePushButton.testDeliveryFailed'));
+      } else if ((result.skipped ?? 0) > 0) {
+        setTestMsg(t('enablePushButton.testNoDeliverableDevice'));
       } else {
-        setTestMsg('No notification delivered (no active subscription found).');
+        setTestMsg(t('enablePushButton.testNoActiveSubscription'));
       }
     } catch {
-      setTestMsg('Network error sending test.');
+      setTestMsg(t('enablePushButton.testNetworkError'));
     } finally {
       setTesting(false);
     }
