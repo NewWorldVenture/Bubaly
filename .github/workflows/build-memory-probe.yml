@@ -30,10 +30,11 @@ jobs:
         include:
           - { tree: main, variant: base }
           - { tree: main, variant: nocache }
-          - { tree: main, variant: nocache+par }
-          - { tree: main, variant: nocache+par+ext }
+          - { tree: main, variant: nomin }
+          - { tree: main, variant: nocache+nomin }
+          - { tree: main, variant: nocache+nomin+par+ext }
           - { tree: chat-bots, variant: base }
-          - { tree: chat-bots, variant: nocache+par+ext }
+          - { tree: chat-bots, variant: nocache+nomin }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,7 +64,8 @@ jobs:
           import base from './next.config.base.mjs';
           const flags = new Set((process.env.PROBE_VARIANT || 'base').split('+'));
           const inner = base.webpack;
-          const config = { ...base };
+          const config = { ...base, experimental: { ...base.experimental } };
+if (flags.has('nomin')) config.experimental.serverMinification = false;
           config.webpack = (webpackConfig, ctx) => {
             const out = inner ? inner(webpackConfig, ctx) : webpackConfig;
             if (flags.has('nocache') && !ctx.dev) out.cache = false;
