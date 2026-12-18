@@ -10031,6 +10031,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "Não foi possível atualizar as suas análises. Tente novamente.",
   "moneyTimeline.couldNotSaveThatInsight": "Não foi possível guardar — a análise voltou à sua lista. Tente novamente.",
   "moneyTimeline.dismiss": "Dispensar",
+  "moneyTimeline.dismissInsightQ": "Dispensar «{name}» para toda a família?",
+  "moneyTimeline.dismissInsightBody": "A nota desaparece para todos na sua família. Atualizar não a traz de volta e não existe nenhuma lista a partir da qual a possa restaurar.",
   "moneyTimeline.dueNext12Wks": "Vence · próx. 12 sem.",
   "moneyTimeline.financialCopilot": "Copiloto financeiro",
   "moneyTimeline.gotIt": "Entendido",

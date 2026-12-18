@@ -10199,6 +10199,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "Could not refresh your insights. Try again.",
   "moneyTimeline.couldNotSaveThatInsight": "Could not save that — the insight is back on your list. Try again.",
   "moneyTimeline.dismiss": "Dismiss",
+  "moneyTimeline.dismissInsightQ": "Dismiss “{name}” for the whole family?",
+  "moneyTimeline.dismissInsightBody": "It disappears for everyone in your family. Refreshing won’t bring it back, and there is no list to restore it from.",
   "moneyTimeline.dueNext12Wks": "Due · next 12 wks",
   "moneyTimeline.financialCopilot": "Financial Copilot",
   "moneyTimeline.gotIt": "Got it",

@@ -10030,6 +10030,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "Ihre Erkenntnisse konnten nicht aktualisiert werden. Versuchen Sie es erneut.",
   "moneyTimeline.couldNotSaveThatInsight": "Das konnte nicht gespeichert werden – die Erkenntnis steht wieder in Ihrer Liste. Versuchen Sie es erneut.",
   "moneyTimeline.dismiss": "Ausblenden",
+  "moneyTimeline.dismissInsightQ": "„{name}“ für die ganze Familie ausblenden?",
+  "moneyTimeline.dismissInsightBody": "Der Hinweis verschwindet für alle in Ihrer Familie. Eine Aktualisierung bringt ihn nicht zurück, und es gibt keine Liste, aus der er sich wiederherstellen lässt.",
   "moneyTimeline.dueNext12Wks": "Fällig · nächste 12 Wo.",
   "moneyTimeline.financialCopilot": "Finanz-Copilot",
   "moneyTimeline.gotIt": "Verstanden",

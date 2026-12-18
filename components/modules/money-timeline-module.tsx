@@ -15,6 +15,7 @@ import { money as moneyIn, pretty as prettyIn } from '@/lib/finance/timeline';
 import { setMoneyInsightStatusAction, syncMoneyInsightsAction } from '@/app/(app)/dashboard/money-timeline/actions';
 import { cn } from '@/lib/utils/cn';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useConfirm } from '@/components/ui/confirm';
 
 type KeyedInsight = TimelineInsight & { key: string };
 /** dedupe key -> 'active' | 'acknowledged' | 'dismissed'. */
@@ -104,6 +105,7 @@ export function MoneyTimelineModule({
   canManage: boolean;
 }) {
   const t = useTranslations();
+  const askConfirm = useConfirm();
   // Amounts and week labels follow the reader; the currency stays the money's own.
   const locale = useLocale();
   const money = (n: number) => moneyIn(n, locale.code);
@@ -141,6 +143,19 @@ export function MoneyTimelineModule({
     } finally {
       setBusy(false);
     }
+  };
+
+  // A dismissal is the household's for good: one row per family, Refresh never
+  // rewrites its status, and there is no dismissed list to restore it from. So
+  // it asks before anything is shown or written.
+  const dismiss = async (insight: KeyedInsight) => {
+    const ok = await askConfirm({
+      title: t('moneyTimeline.dismissInsightQ', { name: insight.title }),
+      body: t('moneyTimeline.dismissInsightBody'),
+      confirmLabel: t('moneyTimeline.dismiss'),
+    });
+    if (!ok) return;
+    await act(insight, 'dismissed');
   };
 
   const refresh = async () => {
@@ -260,7 +275,7 @@ export function MoneyTimelineModule({
                           </button>
                         )}
                         <button
-                          onClick={() => { void act(i, 'dismissed'); }}
+                          onClick={() => { void dismiss(i); }}
                           disabled={busy}
                           className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60"
                         >

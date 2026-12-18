@@ -10030,6 +10030,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "Non è stato possibile aggiornare le tue analisi. Riprova.",
   "moneyTimeline.couldNotSaveThatInsight": "Non è stato possibile salvare: l’analisi è di nuovo nel tuo elenco. Riprova.",
   "moneyTimeline.dismiss": "Ignora",
+  "moneyTimeline.dismissInsightQ": "Ignorare «{name}» per tutta la famiglia?",
+  "moneyTimeline.dismissInsightBody": "La nota scompare per tutti nella tua famiglia. Aggiornare non la farà tornare e non c’è un elenco da cui ripristinarla.",
   "moneyTimeline.dueNext12Wks": "In scadenza · pross. 12 sett.",
   "moneyTimeline.financialCopilot": "Copilota finanziario",
   "moneyTimeline.gotIt": "Ho capito",

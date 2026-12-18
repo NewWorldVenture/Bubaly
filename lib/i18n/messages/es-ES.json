@@ -10030,6 +10030,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "No se ha podido actualizar tu análisis. Inténtalo de nuevo.",
   "moneyTimeline.couldNotSaveThatInsight": "No se ha podido guardar: el análisis vuelve a estar en tu lista. Inténtalo de nuevo.",
   "moneyTimeline.dismiss": "Descartar",
+  "moneyTimeline.dismissInsightQ": "¿Descartar «{name}» para toda la familia?",
+  "moneyTimeline.dismissInsightBody": "Desaparece para todos en tu familia. Actualizar no lo recupera y no hay ninguna lista desde la que restaurarlo.",
   "moneyTimeline.dueNext12Wks": "Vence · próx. 12 sem.",
   "moneyTimeline.financialCopilot": "Copiloto financiero",
   "moneyTimeline.gotIt": "Entendido",

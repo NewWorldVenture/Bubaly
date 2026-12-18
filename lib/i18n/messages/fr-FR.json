@@ -10030,6 +10030,8 @@
   "moneyTimeline.couldNotRefreshYourInsights": "Impossible d’actualiser vos analyses. Réessayez.",
   "moneyTimeline.couldNotSaveThatInsight": "Impossible d’enregistrer — l’analyse est de retour dans votre liste. Réessayez.",
   "moneyTimeline.dismiss": "Ignorer",
+  "moneyTimeline.dismissInsightQ": "Ignorer « {name} » pour toute la famille ?",
+  "moneyTimeline.dismissInsightBody": "La remarque disparaît pour tous les membres de votre famille. Actualiser ne la fera pas revenir, et aucune liste ne permet de la restaurer.",
   "moneyTimeline.dueNext12Wks": "Échéance · 12 proch. sem.",
   "moneyTimeline.financialCopilot": "Copilote financier",
   "moneyTimeline.gotIt": "Compris",

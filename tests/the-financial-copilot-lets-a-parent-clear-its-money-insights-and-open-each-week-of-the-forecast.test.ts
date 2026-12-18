@@ -20,11 +20,16 @@ const actions = vi.hoisted(() => ({
   setMoneyInsightStatusAction: vi.fn(),
   syncMoneyInsightsAction: vi.fn(),
 }));
+/** Every question the module asks before it acts; `h.confirmAnswer` answers. */
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
 vi.mock('@/app/(app)/dashboard/money-timeline/actions', () => actions);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 
 const { MoneyTimelineModule } = await import('@/components/modules/money-timeline-module');
 
@@ -103,6 +108,7 @@ beforeEach(() => {
   resetHookSlots(h.hooks);
   props = { canManage: true, statusByKey: {} };
   h.confirmAnswer = true;
+  asked.length = 0;
   actions.setMoneyInsightStatusAction.mockReset().mockResolvedValue({ ok: true });
   actions.syncMoneyInsightsAction.mockReset().mockResolvedValue({ ok: true });
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -226,6 +232,37 @@ describe('the Financial Copilot', () => {
     tree = screen();
     expect(cards(tree)).toHaveLength(0);
     expect(has(tree, 'All caught up — you’ve cleared every insight.')).toBe(true);
+  });
+
+  it('CONTROL-CDF47709DF1A Dismiss asks first, naming the note and that it goes for the whole family, and a No keeps the card and writes nothing', async () => {
+    let tree = screen();
+    h.confirmAnswer = false;
+    await click(byName(card(tree, WARNING.title), 'Dismiss', 'button'));
+    expect(asked).toEqual([{
+      title: `Dismiss “${WARNING.title}” for the whole family?`,
+      body: 'It disappears for everyone in your family. Refreshing won’t bring it back, and there is no list to restore it from.',
+      confirmLabel: 'Dismiss',
+    }]);
+    expect(actions.setMoneyInsightStatusAction, 'a No writes nothing').not.toHaveBeenCalled();
+    tree = screen();
+    expect(cards(tree)).toHaveLength(2);
+    expect(text(card(tree, WARNING.title))).toContain(WARNING.detail);
+    expect(byName(card(tree, WARNING.title), 'Dismiss', 'button').props.disabled).toBe(false);
+
+    // A Yes dismisses it.
+    h.confirmAnswer = true;
+    await click(byName(card(tree, WARNING.title), 'Dismiss', 'button'));
+    expect(asked).toHaveLength(2);
+    expect(actions.setMoneyInsightStatusAction).toHaveBeenCalledWith({
+      insight: expect.objectContaining({ ...WARNING, key: WARNING_KEY }),
+      status: 'dismissed',
+    });
+    tree = screen();
+    expect(cards(tree).map(text).join(' ')).not.toContain(WARNING.title);
+
+    // Got it is not destructive and does not ask.
+    await click(byName(card(tree, HEAVY.title), 'Got it', 'button'));
+    expect(asked).toHaveLength(2);
   });
 
   it('CONTROL-F32FCE4B99ED a week of the forecast opens to show its own money and calendar, one week at a time, and an empty week is not offered', async () => {
