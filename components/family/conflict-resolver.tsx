@@ -110,7 +110,14 @@ function ConflictCard({
     setError('');
     const qf = conflict.quickFix;
     start(async () => {
-      const r = await rescheduleEventAction(qf.eventId, qf.startsAtIso, qf.endsAtIso, qf.rendered);
+      // A dropped connection or an expired session rejects the action rather
+      // than answering {ok:false}; that is a failed move, shown on the card.
+      let r: { ok: boolean; error?: string };
+      try {
+        r = await rescheduleEventAction(qf.eventId, qf.startsAtIso, qf.endsAtIso, qf.rendered);
+      } catch {
+        r = { ok: false };
+      }
       if (r.ok) onResolved();
       else setError(r.error ?? t('conflictResolver.couldNotReschedule'));
     });
@@ -125,11 +132,18 @@ function ConflictCard({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(conflict.aiPayload),
       });
-      const data = await res.json();
-      if (!res.ok) setAiError(data.error ?? 'AI request failed.');
-      else setIdeas(data.ideas ?? []);
+      // The server did answer: a reply that is not the route's JSON (a gateway
+      // error page, a sign-in page) is a failed request, not a network error
+      // and not "no suggestions".
+      let data: { ideas?: unknown; error?: unknown } | null = null;
+      try { data = await res.json(); } catch { data = null; }
+      if (!res.ok || !data || !Array.isArray(data.ideas)) {
+        setAiError(typeof data?.error === 'string' && data.error ? data.error : t('conflictResolver.aiRequestFailed'));
+      } else {
+        setIdeas(data.ideas.filter((idea): idea is string => typeof idea === 'string'));
+      }
     } catch {
-      setAiError('Network error contacting AI.');
+      setAiError(t('conflictResolver.couldNotReachAi'));
     } finally {
       setAiBusy(false);
     }

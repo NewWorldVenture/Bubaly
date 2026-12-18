@@ -241,4 +241,61 @@ describe('the conflicts screen', () => {
     expect(action.reschedule).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it('Apply & reschedule shows the could-not-reschedule message and keeps the card when the action itself fails', async () => {
+    // A dropped connection or an expired session rejects the server action
+    // instead of answering {ok:false}. That must read as a failed move on the
+    // card, not vanish (or take the whole page down with it).
+    action.reschedule.mockRejectedValueOnce(new Error('fetch failed'));
+    let tree = screen([SOCCER_PIANO]);
+    await click(byName(tree, APPLY, 'button'));
+    tree = screen([SOCCER_PIANO]);
+    expect(cardCount(tree)).toBe(1);
+    expect(has(tree, t('conflictResolver.couldNotReschedule'))).toBe(true);
+    expect(has(tree, t('conflictResolver.allConflictsHandled'))).toBe(false);
+    // And the button is there to try again.
+    action.reschedule.mockResolvedValueOnce({ ok: true });
+    await click(byName(tree, APPLY, 'button'));
+    tree = screen([SOCCER_PIANO]);
+    expect(has(tree, t('conflictResolver.allConflictsHandled'))).toBe(true);
+  });
+
+  it('Ask AI for ideas blames the AI request, not the network, when the server answers with something that is not JSON', async () => {
+    const notJson = (status: number) => ({
+      ok: status >= 200 && status < 300, status,
+      json: async () => { throw new SyntaxError('Unexpected token < in JSON at position 0'); },
+    } as unknown as Response);
+    fetchMock.mockResolvedValueOnce(notJson(502));
+    let tree = screen([DENTIST_SWIM]);
+    await click(byName(tree, ASK, 'button'));
+    tree = screen([DENTIST_SWIM]);
+    expect(has(tree, t('conflictResolver.aiRequestFailed'))).toBe(true);
+    expect(has(tree, t('conflictResolver.couldNotReachAi'))).toBe(false);
+    expect(byName(tree, ASK, 'button').props.disabled).toBe(false);
+
+    // A 200 that is not the route's JSON (a sign-in page, say) is not "no suggestions".
+    fetchMock.mockResolvedValueOnce(notJson(200));
+    await click(byName(tree, ASK, 'button'));
+    tree = screen([DENTIST_SWIM]);
+    expect(has(tree, t('conflictResolver.aiRequestFailed'))).toBe(true);
+    expect(has(tree, t('conflictResolver.noSuggestionsReturned'))).toBe(false);
+    expect(allByName(tree, ASK, 'button')).toHaveLength(1);
+  });
+
+  it('Ask AI for ideas says in the reader\'s language that the AI could not be reached when the request never got an answer', async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    let tree = screen([DENTIST_SWIM]);
+    await click(byName(tree, ASK, 'button'));
+    tree = screen([DENTIST_SWIM]);
+    expect(SOURCE_MESSAGES['conflictResolver.couldNotReachAi']).toBeTypeOf('string');
+    expect(has(tree, t('conflictResolver.couldNotReachAi'))).toBe(true);
+    expect(byName(tree, ASK, 'button').props.disabled).toBe(false);
+
+    // A refusal with no reason of its own falls back to the translated sentence too.
+    fetchMock.mockResolvedValueOnce(jsonResponse(503, {}));
+    await click(byName(tree, ASK, 'button'));
+    tree = screen([DENTIST_SWIM]);
+    expect(SOURCE_MESSAGES['conflictResolver.aiRequestFailed']).toBeTypeOf('string');
+    expect(has(tree, t('conflictResolver.aiRequestFailed'))).toBe(true);
+  });
 });
