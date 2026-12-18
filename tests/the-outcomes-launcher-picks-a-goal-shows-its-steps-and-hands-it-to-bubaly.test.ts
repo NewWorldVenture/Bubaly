@@ -251,4 +251,29 @@ describe('the outcomes launcher', () => {
     await click(card(screen(), 'Run Today'));
     expect(byName(screen(), 'Follow the run', 'a').props.href).toBe('/dashboard/concierge/runs/run-12');
   });
+  it('a launch still filing for one outcome keeps its pending button when another outcome\'s launch answers first', async () => {
+    mount();
+    await press(); // Run Today, in flight
+    await click(card(screen(), 'Feed the Family'));
+    await press(); // Feed the Family, in flight
+    expect(calls).toHaveLength(2);
+    expect(launchButton(screen()).props.disabled).toBe(true);
+
+    // Run Today answers first. Feed the Family is still filing, so its button
+    // must stay disabled: an enabled button here files a duplicate request.
+    await answer(202, { requestId: 'req-a', runId: 'run-a', planId: null, outcome: 'plan', summary: '', redirect: null });
+    let tree = screen();
+    expect(launchButton(tree).props.disabled).toBe(true);
+    expect(launchButton(tree).props['data-loading']).toBe(true);
+
+    await answer(202, { requestId: 'req-b', runId: 'run-b', planId: null, outcome: 'clarification', summary: 'For how many people?', redirect: null });
+    tree = screen();
+    expect(launchButton(tree).props.disabled).toBe(false);
+    expect(has(tree, 'For how many people?')).toBe(true);
+    expect(byName(tree, 'Answer the question', 'a').props.href).toBe('/dashboard/concierge/runs/run-b');
+
+    // Run Today's own result was not lost to the later launch.
+    await click(card(tree, 'Run Today'));
+    expect(byName(screen(), 'Follow the run', 'a').props.href).toBe('/dashboard/concierge/runs/run-a');
+  });
 });
