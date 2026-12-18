@@ -20,6 +20,7 @@ import {
 } from '@/app/(app)/marketplace/community/actions';
 import { KIND_LABELS, CONDITION_LABELS, CATEGORY_LABELS, priceLabel, type ListingKind, type ListingCategory, type ListingCondition, type RentPeriod } from '@/lib/marketplace/listings';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 
@@ -41,6 +42,7 @@ export function CommunityModule({
   // Price chips are in the READER's notation — priceLabel requires their locale.
   const locale = useLocale();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [selected, setSelected] = useState<string | null>(circles[0]?.id ?? null);
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
@@ -56,10 +58,12 @@ export function CommunityModule({
   const myRole = circle ? members.find((m) => m.circle_id === circle.id && m.family_id === familyId)?.role : null;
   const shareable = circle ? shareableListings(myListings, familyId, circle.id, shares) : [];
 
-  const run = (fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string) =>
+  // `onOk` runs only once the action succeeded: a refused create, join, share
+  // or leave keeps what the person typed, picked or was looking at.
+  const run = (fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string, onOk?: () => void) =>
     startTransition(async () => {
       const res = await fn();
-      if (res.ok) success(okMsg);
+      if (res.ok) { success(okMsg); onOk?.(); }
       else toastError((res as { error: string }).error);
     });
 
@@ -99,7 +103,7 @@ export function CommunityModule({
       <section className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <form
           className="flex items-center gap-2 rounded-2xl border border-border bg-surface p-3"
-          onSubmit={(e) => { e.preventDefault(); if (name.trim()) { run(() => createCircleAction(name), 'Circle created — share the invite code'); setName(''); } }}
+          onSubmit={(e) => { e.preventDefault(); if (name.trim()) run(() => createCircleAction(name), 'Circle created — share the invite code', () => setName('')); }}
         >
           <input
             value={name}
@@ -115,7 +119,7 @@ export function CommunityModule({
         </form>
         <form
           className="flex items-center gap-2 rounded-2xl border border-border bg-surface p-3"
-          onSubmit={(e) => { e.preventDefault(); if (code.trim()) { run(() => joinCircleAction(code), 'Joined the circle 🎉'); setCode(''); } }}
+          onSubmit={(e) => { e.preventDefault(); if (code.trim()) run(() => joinCircleAction(code), 'Joined the circle 🎉', () => setCode('')); }}
         >
           <input
             value={code}
@@ -175,8 +179,7 @@ export function CommunityModule({
                 onClick={() => {
                   const owner = myRole === 'owner';
                   if (confirm(owner ? 'You founded this circle — leaving dissolves it for everyone. Continue?' : `Leave ${circle.name}?`)) {
-                    run(() => leaveCircleAction(circle.id), owner ? 'Circle dissolved' : 'Left the circle');
-                    setSelected(null);
+                    run(() => leaveCircleAction(circle.id), owner ? 'Circle dissolved' : 'Left the circle', () => setSelected(null));
                   }
                 }}
                 disabled={pending}
@@ -206,7 +209,7 @@ export function CommunityModule({
             <button
               type="button"
               disabled={pending || !shareId}
-              onClick={() => { run(() => shareListingAction(shareId, circle.id), 'Shared with the circle'); setShareId(''); }}
+              onClick={() => run(() => shareListingAction(shareId, circle.id), 'Shared with the circle', () => setShareId(''))}
               className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50"
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />} {t('community.share')}
@@ -251,7 +254,10 @@ export function CommunityModule({
                     {f.isMine && (
                       <button
                         type="button"
-                        onClick={() => run(() => unshareListingAction(f.listing.id, f.circleId), 'Removed from the circle')}
+                        onClick={async () => {
+                          if (!(await askConfirm({ title: t('confirm.removeNamed', { name: f.listing.title }) }))) return;
+                          run(() => unshareListingAction(f.listing.id, f.circleId), 'Removed from the circle');
+                        }}
                         disabled={pending}
                         title={t('communityModule.stopSharing')}
                         className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50"

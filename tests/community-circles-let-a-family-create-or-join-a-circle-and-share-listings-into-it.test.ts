@@ -169,13 +169,15 @@ describe('the community circles page', () => {
     expect(byPlaceholder(screen(), t('community.startACircleEGMaple')).props.value).toBe('');
   });
 
-  it('CONTROL-FC9FD8C79417 a refused circle creation shows the action’s error', async () => {
+  it('CONTROL-FC9FD8C79417 a refused circle creation shows the action’s error and keeps the typed name', async () => {
     spies.createCircle.mockImplementation(async () => ({ ok: false, error: t('actions.onlyAParentGuardianCan16') }));
     type(byPlaceholder(screen(), t('community.startACircleEGMaple')), 'Willow Lane walkers');
     await submitForm(forms(screen())[0]);
     expect(spies.createCircle).toHaveBeenCalledWith('Willow Lane walkers');
     expect(h.toasts.error).toEqual([t('actions.onlyAParentGuardianCan16')]);
     expect(h.toasts.success).toEqual([]);
+    // The name stays in the box, ready to try again.
+    expect(byPlaceholder(screen(), t('community.startACircleEGMaple')).props.value).toBe('Willow Lane walkers');
   });
 
   it('CONTROL-D227A23C6562 CONTROL-38943D64F67D CONTROL-D43FE4CB1D75 the join form joins the circle whose code was typed', async () => {
@@ -203,12 +205,14 @@ describe('the community circles page', () => {
     expect(byPlaceholder(screen(), t('community.joinWithACodeAbcdEfgh')).props.value).toBe('');
   });
 
-  it('CONTROL-D227A23C6562 a code that matches no circle shows the action’s error', async () => {
+  it('CONTROL-D227A23C6562 a code that matches no circle shows the action’s error and keeps the code', async () => {
     spies.joinCircle.mockImplementation(async () => ({ ok: false, error: t('actions.noCircleFoundWithThat') }));
     type(byPlaceholder(screen(), t('community.joinWithACodeAbcdEfgh')), 'STUVWXYZ');
     await submitForm(forms(screen())[1]);
     expect(spies.joinCircle).toHaveBeenCalledWith('STUVWXYZ');
     expect(h.toasts.error).toEqual([t('actions.noCircleFoundWithThat')]);
+    // The code stays in the box, so a one-letter slip is fixed, not retyped.
+    expect(byPlaceholder(screen(), t('community.joinWithACodeAbcdEfgh')).props.value).toBe('STUVWXYZ');
   });
 
   it('CONTROL-91FF53B9E476 CONTROL-D43FE4CB1D75 Create and Join are disabled before the circles migration is applied', () => {
@@ -282,6 +286,7 @@ describe('the community circles page', () => {
     expect(nativeConfirm).toHaveBeenCalledWith('You founded this circle — leaving dissolves it for everyone. Continue?');
     expect(spies.leaveCircle).toHaveBeenCalledWith(oak.id);
     expect(h.toasts.success).toEqual(['Circle dissolved']);
+    expect(header(screen())).toBeUndefined();
 
     resetHookSlots(h.hooks);
     props = fixture({ canManage: false });
@@ -316,7 +321,7 @@ describe('the community circles page', () => {
     expect(shareSelect(screen()).props.value).toBe('');
   });
 
-  it('CONTROL-BB792F502756 sharing into the other circle sends that circle’s id, and a refusal is shown', async () => {
+  it('CONTROL-BB792F502756 sharing into the other circle sends that circle’s id, and a refusal is shown with the pick kept', async () => {
     spies.shareListing.mockImplementation(async () => ({ ok: false, error: t('community.couldNotShareTheListing') }));
     await click(pickerButton(screen(), 'Oak Class'));
     const select = shareSelect(screen());
@@ -327,9 +332,10 @@ describe('the community circles page', () => {
     await click(byName(screen(), t('community.share'), 'button'));
     expect(spies.shareListing).toHaveBeenCalledWith(mine.id, oak.id);
     expect(h.toasts.error).toEqual([t('community.couldNotShareTheListing')]);
+    expect(shareSelect(screen()).props.value).toBe(mine.id);
   });
 
-  it('CONTROL-B6502DD0D6F2 Stop sharing takes my own listing back out of the circle', async () => {
+  it('CONTROL-B6502DD0D6F2 Stop sharing asks, then takes my own listing back out of the circle', async () => {
     const tree = screen();
     // Only my own share carries the button; the Riveras' tent does not.
     const buttons = stopSharingButtons(tree);
@@ -339,9 +345,29 @@ describe('the community circles page', () => {
     expect(buttons[0].props.type).toBe('button');
     expect(buttons[0].props.disabled).toBe(false);
 
+    // It asks first, naming the listing; a No leaves it shared.
+    h.confirmAnswer = false;
     await click(buttons[0]);
+    expect(spies.asks).toEqual([{ title: t('confirm.removeNamed', { name: 'Kick scooter' }) }]);
+    expect(spies.asks[0].title).toBe('Remove “Kick scooter”?');
+    expect(spies.unshareListing).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+
+    h.confirmAnswer = true;
+    await click(stopSharingButtons(screen())[0]);
+    expect(spies.asks).toHaveLength(2);
     expect(spies.unshareListing).toHaveBeenCalledWith(mine.id, maple.id);
     expect(h.toasts.success).toEqual(['Removed from the circle']);
+  });
+
+  it('CONTROL-A67A0B5AFDD0 a failed leave keeps the circle on screen with the error', async () => {
+    spies.leaveCircle.mockImplementation(async () => ({ ok: false, error: t('community.couldNotLeaveTheCircle') }));
+    await click(byName(screen(), 'Leave', 'button'));
+    expect(spies.leaveCircle).toHaveBeenCalledWith(maple.id);
+    expect(h.toasts.error).toEqual([t('community.couldNotLeaveTheCircle')]);
+    const tree = screen();
+    expect(text(header(tree))).toContain('Maple Street');
+    expect(text(tree)).toContain('Kick scooter');
   });
 
   it('CONTROL-B6502DD0D6F2 a failed unshare shows the action’s error', async () => {
