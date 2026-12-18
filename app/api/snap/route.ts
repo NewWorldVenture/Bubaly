@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     const scope = scopeFromUserContext(ctx, db);
     const { locale } = await getLocaleContext();
     const result = await withAiRequest(scope, { feature: 'snap.read', text: t('snap.requestText') }, async (obs) => {
-      const handled = await handleSnap(scope, { captureId, files: inputs, source: 'app', money: (n) => formatPaperworkAmount(n, locale) }, { service: createServiceClient() });
+      const handled = await handleSnap(scope, { captureId, files: inputs, source: 'app', money: (n) => formatPaperworkAmount(n, locale.code) }, { service: createServiceClient() });
       if (handled.ok && handled.data.model && !handled.data.replay) obs.used(handled.data.model);
       return handled;
     });
