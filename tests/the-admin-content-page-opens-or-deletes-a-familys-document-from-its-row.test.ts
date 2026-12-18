@@ -130,6 +130,18 @@ describe('the admin content page opens or deletes a family’s document from its
     expect(sameTabAssign).toHaveBeenCalledWith(SIGNED);
   });
 
+  it('CONTROL-6AF405BB1374 View whose server action throws closes the blank tab, says so, and frees the row', async () => {
+    actions.view.mockRejectedValue(new Error('Failed to fetch'));
+    const tree = row();
+    await click(viewButton(tree)).catch(() => undefined);
+    expect(actions.view).toHaveBeenCalledWith(DOCUMENT_ID, STORAGE_PATH);
+    expect(tab.close).toHaveBeenCalledTimes(1);
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    const after = row();
+    expect(viewButton(after).props.disabled).toBe(false);
+    expect(deleteButton(after).props.disabled).toBe(false);
+  });
+
   it('CONTROL-4ECB82ADE868 Delete asks first, deletes this row’s document, says so and refreshes the table', async () => {
     const reply = deferred<{ ok: boolean }>();
     actions.remove.mockReturnValue(reply.promise);
@@ -173,5 +185,17 @@ describe('the admin content page opens or deletes a family’s document from its
     expect(h.toasts.success).toEqual([]);
     expect(router.refresh).not.toHaveBeenCalled();
     expect(deleteButton(row()).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-4ECB82ADE868 Delete whose server action throws says so and frees the row', async () => {
+    actions.remove.mockRejectedValue(new Error('Failed to fetch'));
+    await click(deleteButton(row())).catch(() => undefined);
+    expect(actions.remove).toHaveBeenCalledWith(DOCUMENT_ID, STORAGE_PATH);
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    const after = row();
+    expect(viewButton(after).props.disabled).toBe(false);
+    expect(deleteButton(after).props.disabled).toBe(false);
   });
 });
