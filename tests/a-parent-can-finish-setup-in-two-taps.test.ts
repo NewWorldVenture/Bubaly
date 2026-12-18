@@ -41,7 +41,7 @@ const OWNER = { userId: '11111111-1111-4111-8111-111111111111', familyId: null }
 let db: ReturnType<typeof createInMemorySupabase>;
 let storage: Map<string, string>;
 // Signed up as "Ada Lovelace": the page hands the wizard both halves of the name.
-const wizard = (props: Record<string, unknown> = {}) =>
+const wizard = (props: Partial<Parameters<typeof OnboardingWizard>[0]> = {}) =>
   render(h.hooks, createElement(OnboardingWizard, { expectedOwner: OWNER, initialName: 'Ada', initialLastName: 'Lovelace', ...props }));
 const events = () => db.table('onboarding_events') as unknown as Array<{ step: string; phase: string; user_id: string | null; meta?: unknown }>;
 const saved = () => m.finish.mock.calls.map(([payload]) => payload as { family: { name: string }; details: { householdAnswered: boolean } });
