@@ -69,7 +69,7 @@ describe('the shapes a recipe page publishes', () => {
       '@graph': [
         { '@type': 'WebSite', name: 'Example Cooking' },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', name: 'Soups' }] },
-        { '@type': ['Recipe', 'NewsArticle'], ...SOUP, '@context': undefined },
+        { ...SOUP, '@type': ['Recipe', 'NewsArticle'], '@context': undefined },
       ],
     };
     expect(extractRecipeFromHtml(page(graph), PAGE)?.title).toBe('Weeknight Tomato Soup');
