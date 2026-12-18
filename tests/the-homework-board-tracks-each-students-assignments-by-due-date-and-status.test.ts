@@ -79,13 +79,15 @@ beforeEach(() => {
       const builder = db.from(table);
       const gate = slowInsert;
       if (!gate) return builder;
-      return {
+      // Only the insert waits; the reads that follow a save answer as usual.
+      const insert = builder.insert.bind(builder);
+      return Object.assign(builder, {
         insert: (row: Row) => ({
           select: (list: string) => ({
-            then: (resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown) => gate.then(() => builder.insert(row).select(list)).then(resolve, reject),
+            then: (resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown) => gate.then(() => insert(row).select(list)).then(resolve, reject),
           }),
         }),
-      };
+      });
     },
   };
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
@@ -306,6 +308,9 @@ describe('the homework board', () => {
       expect(stored('hw-up')).toMatchObject({ status: 'assigned' });
       expect(writes()).toHaveLength(1);
       expect(h.toasts.error).toEqual([]);
+      const after = await show();
+      expect(text(card(after, 'hw-over'))).toContain('· In progress');
+      expect(tiles(after)).toEqual(['4', '1', '43%']);
     });
 
     it('moves homework in progress to done and stamps when it was finished', async () => {
@@ -313,6 +318,11 @@ describe('the homework board', () => {
 
       expect(stored('hw-today')).toMatchObject({ status: 'done', completed_at: NOW });
       expect(h.toasts.error).toEqual([]);
+      // It leaves the open groups, and the tiles count it as finished.
+      const after = await show();
+      expect(onBoard(after, 'hw-today')).toBe(false);
+      expect(headings(after)).toEqual(['Overdue (1)', 'Upcoming (1)', 'No due date (1)']);
+      expect(tiles(after)).toEqual(['3', '1', '57%']);
     });
 
     it('moves finished homework, done or submitted, back to assigned and clears the stamp', async () => {
@@ -323,6 +333,25 @@ describe('the homework board', () => {
       await click(byName(card(await show(), 'hw-sub'), 'Cycle status', 'button'));
       expect(stored('hw-sub')).toMatchObject({ status: 'assigned', completed_at: null });
       expect(h.toasts.error).toEqual([]);
+      const after = await show();
+      expect(headings(after)).toEqual(['Overdue (1)', 'Due today (1)', 'Upcoming (1)', 'No due date (3)', 'Completed (1)']);
+      expect(text(card(after, 'hw-done'))).toContain('· Assigned');
+      expect(tiles(after)).toEqual(['6', '1', '14%']);
+    });
+
+    it('walks one assignment round the whole cycle, the screen following each tap', async () => {
+      await click(byName(card(await show(), 'hw-none'), 'Cycle status', 'button'));
+      expect(stored('hw-none')).toMatchObject({ status: 'in_progress' });
+      expect(text(card(await show(), 'hw-none'))).toContain('· In progress');
+
+      await click(byName(card(await show(), 'hw-none'), 'Cycle status', 'button'));
+      expect(stored('hw-none')).toMatchObject({ status: 'done', completed_at: NOW });
+      tick(showCompletedBox(await show()), true);
+      expect(text(card(await show(), 'hw-none'))).toContain('· Done');
+
+      await click(byName(card(await show(), 'hw-none'), 'Cycle status', 'button'));
+      expect(stored('hw-none')).toMatchObject({ status: 'assigned', completed_at: null });
+      expect(text(card(await show(), 'hw-none'))).toContain('· Assigned');
     });
 
     it('says so and leaves the assignment as it was when the database refuses the change', async () => {
@@ -383,6 +412,11 @@ describe('the homework board', () => {
       expect(db.table(TABLE)).toHaveLength(6);
       expect(h.toasts.success).toEqual([t('homeworkModule.homeworkDeleted')]);
       expect(h.toasts.error).toEqual([]);
+      // And it is off the board, and out of the count, without a reload.
+      const after = await show();
+      expect(onBoard(after, 'hw-up')).toBe(false);
+      expect(headings(after)).toEqual(['Overdue (1)', 'Due today (1)', 'No due date (1)']);
+      expect(tiles(after)).toEqual(['3', '1', '50%']);
     });
 
     it('deletes nothing when the answer is no', async () => {
@@ -446,6 +480,11 @@ describe('the homework board', () => {
       expect(h.toasts.success).toEqual(['Homework added']);
       expect(h.toasts.error).toEqual([]);
       expect(dialogs(screen())).toHaveLength(0);
+      // And the board shows it, counted, without a reload.
+      const after = await show();
+      expect(headings(after)).toEqual(['Overdue (1)', 'Due today (1)', 'Upcoming (1)', 'No due date (2)']);
+      expect(text(card(after, String(saved.id)))).toContain('Volcano model');
+      expect(tiles(after)).toEqual(['5', '1', '38%']);
     });
 
     it('submitting it for an existing assignment changes that row only and closes with "Homework updated"', async () => {
@@ -463,6 +502,28 @@ describe('the homework board', () => {
       expect(stored('hw-up')).toMatchObject({ title: 'Spelling list' });
       expect(h.toasts.success).toEqual(['Homework updated']);
       expect(dialogs(screen())).toHaveLength(0);
+      expect(text(card(await show(), 'hw-over'))).toContain('Fractions worksheet B');
+    });
+
+    it('editing finished homework keeps the time it was finished', async () => {
+      tick(showCompletedBox(await show()), true);
+      await click(byName(card(await show(), 'hw-done'), 'Edit', 'button'));
+      typeTitle('Science poster (photo attached)');
+
+      await submit(form(screen()));
+
+      expect(stored('hw-done')).toMatchObject({ title: 'Science poster (photo attached)', status: 'done' });
+      expect(Date.parse(String(stored('hw-done').completed_at))).toBe(Date.parse('2026-10-10T16:00:00Z'));
+
+      // Reopened through the form, the stamp is cleared; finished again, it is now.
+      await click(byName(card(await show(), 'hw-done'), 'Edit', 'button'));
+      change(field(screen(), t('homework.status'), 'select'), 'in_progress');
+      await submit(form(screen()));
+      expect(stored('hw-done')).toMatchObject({ status: 'in_progress', completed_at: null });
+      await click(byName(card(await show(), 'hw-done'), 'Edit', 'button'));
+      change(field(screen(), t('homework.status'), 'select'), 'done');
+      await submit(form(screen()));
+      expect(stored('hw-done')).toMatchObject({ status: 'done', completed_at: NOW });
     });
 
     it('refuses a blank assignment name with "Title is required" and saves nothing', async () => {
@@ -641,6 +702,7 @@ describe('the homework board', () => {
       await settle();
       expect(storedByTitle('Slow assignment')).toHaveLength(1);
       expect(dialogs(screen())).toHaveLength(0);
+      expect(headings(await show())).toContain('No due date (2)');
 
       // For an assignment that exists it is the same submit, reading Save changes.
       await click(byName(card(await show(), 'hw-over'), 'Edit', 'button'));
@@ -648,6 +710,39 @@ describe('the homework board', () => {
       expect(editing.props.type).toBe('submit');
       expect(text(editing)).toBe('Save changes');
       expect(editing.props.disabled).toBe(false);
+    });
+  });
+
+  describe('a guest, whose writes the database refuses', () => {
+    it('sees the board but is offered no Add, Edit or Delete, and a status button that does nothing', async () => {
+      as('guest');
+      const tree = await show();
+      expect(headings(tree)).toEqual(['Overdue (1)', 'Due today (1)', 'Upcoming (1)', 'No due date (1)']);
+      expect(text(card(tree, 'hw-over'))).toContain('Fractions worksheet');
+      expect(addButtons(tree)).toHaveLength(0);
+      expect(allByName(tree, 'Edit', 'button')).toHaveLength(0);
+      expect(allByName(tree, 'Delete', 'button')).toHaveLength(0);
+      const status = allByName(tree, 'Cycle status', 'button');
+      expect(status).toHaveLength(4);
+      expect(status.map((b) => b.props.disabled)).toEqual([true, true, true, true]);
+      expect(writes()).toHaveLength(0);
+    });
+
+    it('is not told to add homework on an empty board', async () => {
+      as('guest');
+      db.table(TABLE).splice(0);
+      const tree = await show();
+      expect(has(tree, t('homework.noHomeworkYet'))).toBe(true);
+      expect(addButtons(tree)).toHaveLength(0);
+    });
+
+    it('a child, who may write, keeps every control', async () => {
+      as('child');
+      const tree = await show();
+      expect(addButtons(tree)).toHaveLength(1);
+      expect(allByName(tree, 'Edit', 'button')).toHaveLength(4);
+      expect(allByName(tree, 'Delete', 'button')).toHaveLength(4);
+      expect(allByName(tree, 'Cycle status', 'button').map((b) => Boolean(b.props.disabled))).toEqual([false, false, false, false]);
     });
   });
 });

@@ -98,6 +98,14 @@ export function HomeworkModule() {
       return { data: countError ? null : [{ total: count ?? 0 }], error: countError };
     },
   });
+  // homework_assignments is not in the realtime publication, so nothing arrives
+  // to say a row changed: after its own write the board re-reads what it shows —
+  // the open list, the finished list and the finished count — or the new, ticked
+  // or deleted assignment stayed as it was until the page was reloaded.
+  const reload = () => Promise.all([openQ.refresh(), doneQ.refresh(), doneCountQ.refresh()]);
+  // A guest views the household's homework; the database refuses a guest's
+  // insert, update and delete (0481), so the board does not offer them.
+  const readOnly = role === 'guest';
   const loading = openQ.loading || doneQ.loading || doneCountQ.loading;
   const error = openQ.error || doneQ.error || doneCountQ.error;
 
@@ -139,6 +147,10 @@ export function HomeworkModule() {
     setSaving(true);
     const sb = createClient();
     const isDone = form.status === 'done' || form.status === 'submitted';
+    // Homework that was already finished keeps the time it was finished: an edit
+    // to its name used to stamp it finished now and move it up the newest-first list.
+    const before = form.id ? hwById.get(form.id) : undefined;
+    const finishedAt = before && DONE_STATUSES.includes(before.status) ? before.completed_at : null;
     const fields = {
       member_id: form.member_id || null,
       subject: form.subject.trim() || null,
@@ -146,28 +158,31 @@ export function HomeworkModule() {
       details: form.details.trim() || null,
       due_at: form.due_at ? datetimeLocalToInstant(form.due_at, clock.timeZone) : null,
       status: form.status,
-      completed_at: isDone ? new Date().toISOString() : null,
+      completed_at: isDone ? finishedAt ?? new Date().toISOString() : null,
     };
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-82.
     const { data: saved, error: err } = form.id
       ? await sb.from('homework_assignments').update(fields).eq('id', form.id).select('id')
       : await sb.from('homework_assignments').insert({ ...fields, family_id: familyId, created_by: userId }).select('id');
+    if (err) { setSaving(false); toastError(describeDbError(err)); return; }
+    if (wroteNoRows(saved)) { setSaving(false); toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await reload();
     setSaving(false);
-    if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(saved)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
     success(form.id ? 'Homework updated' : 'Homework added');
     setModalOpen(false);
   }
 
   async function cycleStatus(h: Homework) {
+    if (readOnly) return;
     const next = NEXT_STATUS[h.status];
     const isDone = next === 'done' || next === 'submitted';
     const sb = createClient();
     const { data: updated2, error: err } = await sb.from('homework_assignments').update({
       status: next, completed_at: isDone ? new Date().toISOString() : null,
     }).eq('id', h.id).select('id');
-    if (err) toastError(describeDbError(err));
-    else if (wroteNoRows(updated2)) toastError(t('errors.thatChangeWasNotSaved'));
+    if (err) { toastError(describeDbError(err)); return; }
+    if (wroteNoRows(updated2)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await reload();
   }
 
   async function remove(h: Homework) {
@@ -176,6 +191,7 @@ export function HomeworkModule() {
     const { data: removed, error: err } = await sb.from('homework_assignments').delete().eq('id', h.id).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(removed)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await reload();
     success(t('homeworkModule.homeworkDeleted'));
   }
 
@@ -194,7 +210,7 @@ export function HomeworkModule() {
       <PageHeader
         title={t('homework.homework')}
         description={t('homeworkModule.keepEveryAssignmentOnTrack')}
-        action={<div className="flex items-center gap-2">{canAskInsight && <AiInsight kind="homework" />}<Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('homework.addHomework')}</Button></div>}
+        action={<div className="flex items-center gap-2">{canAskInsight && <AiInsight kind="homework" />}{!readOnly && <Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('homework.addHomework')}</Button>}</div>}
       />
 
       {/* Stats */}
@@ -230,7 +246,7 @@ export function HomeworkModule() {
       {visible.length === 0 && doneTotal === 0 ? (
         <EmptyState icon={BookOpen} title={t('homework.noHomeworkYet')}
           description={t('homeworkModule.addAssignmentsToTrackDue')}
-          action={<Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('homework.addHomework')}</Button>} />
+          action={readOnly ? undefined : <Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('homework.addHomework')}</Button>} />
       ) : (
         <div className="space-y-6">
           {buckets.map((bucket) => {
@@ -250,7 +266,7 @@ export function HomeworkModule() {
                     const done = h.status === 'done' || h.status === 'submitted';
                     return (
                       <div key={h.id} className={cn('flex items-start gap-3 rounded-xl border p-3.5', overdue ? 'border-rose-500/30 bg-rose-500/[0.03]' : 'border-border bg-surface/50')}>
-                        <button onClick={() => cycleStatus(h)} aria-label={t('homework.cycleStatus')}
+                        <button onClick={() => cycleStatus(h)} disabled={readOnly} aria-label={t('homework.cycleStatus')}
                           className={cn('mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg border flex-shrink-0 transition',
                             done ? 'bg-emerald-500 border-emerald-500 text-white'
                               : h.status === 'in_progress' ? 'border-amber-500 text-amber-400'
@@ -269,10 +285,10 @@ export function HomeworkModule() {
                             <span className="text-muted">· {HOMEWORK_STATUS_LABELS[h.status]}</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 flex-shrink-0">
+                        {!readOnly && <div className="flex items-center gap-1 flex-shrink-0">
                           <button onClick={() => openEdit(h)} aria-label={t('homework.edit')} className="p-1.5 rounded-lg text-muted hover:text-fg hover:bg-elevated"><Pencil className="h-4 w-4" /></button>
                           <button onClick={() => remove(h)} aria-label={t('homework.delete')} className="p-1.5 rounded-lg text-muted hover:text-rose-400 hover:bg-elevated"><Trash2 className="h-4 w-4" /></button>
-                        </div>
+                        </div>}
                       </div>
                     );
                   })}
