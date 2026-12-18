@@ -10105,6 +10105,7 @@
   "moneyCardsView.controlsSaved": "Controls saved",
   "moneyCardsView.enterAValidLimitOr": "Enter a valid limit, or leave it blank for no limit.",
   "moneyCardsView.kidSafeSpendingCardsEach": "Kid-safe spending cards — each purchase checks the Spend balance in real time.",
+  "moneyCardsView.limitCannotExceed": "The limit can’t be more than {amount}.",
   "moneyCardsView.noCardYetUseThe": "No card yet — use the buttons above to issue one.",
   "moneyCardsView.noLimit": "No limit",
   "moneyCardsView.physical": "Physical",

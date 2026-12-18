@@ -9937,6 +9937,7 @@
   "moneyCardsView.controlsSaved": "Controlos guardados",
   "moneyCardsView.enterAValidLimitOr": "Introduza um limite válido, ou deixe em branco para não haver limite.",
   "moneyCardsView.kidSafeSpendingCardsEach": "Cartões de gastos seguros para crianças — cada compra verifica o saldo de Gastos em tempo real.",
+  "moneyCardsView.limitCannotExceed": "O limite não pode ser superior a {amount}.",
   "moneyCardsView.noCardYetUseThe": "Ainda sem cartão — usa os botões acima para emitir um.",
   "moneyCardsView.noLimit": "Sem limite",
   "moneyCardsView.physical": "Físico",

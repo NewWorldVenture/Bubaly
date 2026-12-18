@@ -403,6 +403,20 @@ describe('ordering a physical card', () => {
     expect(dialogs(screen(LIVE))).toEqual([]);
   });
 
+  it('a physical card is not ordered with a daily limit above the $10,000 the card program allows', async () => {
+    let tree: ReactNode = await openFor(1);
+    change(labelled(tree, LIMIT_LABEL), '10000.01');
+    await submit(form(screen(LIVE)));
+    expect(actions.issueCardAction).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual(['The limit can’t be more than $10,000.']);
+    tree = screen(LIVE);
+    expect(dialogTitles(tree)).toEqual([PHYSICAL_TITLE('Noah')]);
+    expect(byName(tree, t('moneyCards.orderCard')).props.disabled).toBe(false);
+    change(labelled(tree, LIMIT_LABEL), '10000');
+    await submit(form(screen(LIVE)));
+    expect(actions.issueCardAction.mock.calls).toEqual([[{ childWalletId: NOAH.id, type: 'physical', spendLimitCents: 1_000_000, spendWindow: 'daily' }]]);
+  });
+
   it('a refused or failed order shows why and leaves the dialog open with what was typed', async () => {
     let tree: ReactNode = await openFor(1);
     change(labelled(tree, LIMIT_LABEL), '15');
@@ -582,6 +596,24 @@ describe('a card\'s spending controls', () => {
     expect(actions.updateCardControlsAction).toHaveBeenCalledTimes(2);
     // Refused, so the editor is still open with what was typed.
     expect(labelled(screen(LIVE), EDITOR_LIMIT).props.value).toBe('-5');
+  });
+
+  it('a spend limit above the $10,000 the card program allows is refused with the cap named, never saved as a different number', async () => {
+    let tree: ReactNode = await openEditor();
+    change(labelled(tree, EDITOR_LIMIT), '20000');
+    await save();
+    // The server lowers anything above the cap to the cap; the editor must not
+    // send it and then say "Controls saved" for a number nobody typed.
+    expect(actions.updateCardControlsAction).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual(['The limit can’t be more than $10,000.']);
+    expect(h.toasts.success).toEqual([]);
+    tree = screen(LIVE);
+    expect(labelled(tree, EDITOR_LIMIT).props.value).toBe('20000');
+    // Exactly the cap is a limit a parent may set.
+    change(labelled(tree, EDITOR_LIMIT), '10000');
+    await save();
+    expect(actions.updateCardControlsAction.mock.calls).toEqual([[{ cardId: MIA_ACTIVE.id, spendLimitCents: 1_000_000, spendWindow: 'daily', blockedCategories: ['liquor_stores'] }]]);
+    expect(h.toasts.success).toEqual([t('moneyCardsView.controlsSaved')]);
   });
 
   it('CONTROL-EAFF9C723A46 the Resets label names a select offering every reset window', async () => {

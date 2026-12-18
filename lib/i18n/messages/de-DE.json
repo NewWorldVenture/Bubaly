@@ -9936,6 +9936,7 @@
   "moneyCardsView.controlsSaved": "Einstellungen gespeichert",
   "moneyCardsView.enterAValidLimitOr": "Geben Sie ein gültiges Limit ein oder lassen Sie das Feld leer für kein Limit.",
   "moneyCardsView.kidSafeSpendingCardsEach": "Kindersichere Ausgabenkarten – jeder Einkauf prüft das Ausgabenguthaben in Echtzeit.",
+  "moneyCardsView.limitCannotExceed": "Das Limit darf höchstens {amount} betragen.",
   "moneyCardsView.noCardYetUseThe": "Noch keine Karte – nutze die Schaltflächen oben, um eine auszustellen.",
   "moneyCardsView.noLimit": "Kein Limit",
   "moneyCardsView.physical": "Physisch",

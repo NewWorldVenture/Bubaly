@@ -9936,6 +9936,7 @@
   "moneyCardsView.controlsSaved": "Instellingen opgeslagen",
   "moneyCardsView.enterAValidLimitOr": "Voer een geldige limiet in, of laat leeg voor geen limiet.",
   "moneyCardsView.kidSafeSpendingCardsEach": "Kindveilige uitgeefkaarten — elke aankoop checkt het Uitgeven-saldo in realtime.",
+  "moneyCardsView.limitCannotExceed": "De limiet mag niet hoger zijn dan {amount}.",
   "moneyCardsView.noCardYetUseThe": "Nog geen kaart — gebruik de knoppen hierboven om er een uit te geven.",
   "moneyCardsView.noLimit": "Geen limiet",
   "moneyCardsView.physical": "Fysiek",
