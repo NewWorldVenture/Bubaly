@@ -138,17 +138,18 @@ export type BotMessage = {
   at: string;
 };
 
-export type WorkflowState = 'received' | 'awaiting_approval' | 'completed' | 'rejected' | 'expired' | 'failed' | 'refused';
+export type WorkflowState = 'received' | 'awaiting_approval' | 'completed' | 'rejected' | 'expired' | 'failed' | 'refused' | 'answered';
 export type WorkflowStepKind =
   | 'request_received' | 'requester_authorized' | 'request_interpreted' | 'availability_requested'
   | 'availability_received' | 'slots_suggested' | 'approval_requested' | 'approval_decided'
   | 'slot_rechecked' | 'event_created' | 'members_notified' | 'workflow_completed' | 'workflow_refused'
-  | 'forwarded_by_member_bot';
+  | 'forwarded_by_member_bot' | 'handed_to_specialist' | 'specialist_answered';
 export type WorkflowStep = { kind: WorkflowStepKind; at: string; actor: string; detail: string };
 export type Workflow = {
   id: string;
   familyId: string;
-  kind: 'schedule_family_event';
+  /** `specialist_request`: not an event; the Chief of Staff handed it to a specialist agent. */
+  kind: 'schedule_family_event' | 'specialist_request';
   requestText: string;
   requestedBy: string;
   state: WorkflowState;

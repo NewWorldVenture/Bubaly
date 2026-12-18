@@ -6813,3 +6813,15 @@ managers. Every write is the server's, through the service role. Additive only.
 Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql`
 (passes on the local harness, and fails when the trigger, the edge check or
 the write revoke is removed; a negative control widens the read rule).
+
+### `20261218200000` — family OS Chief of Staff hands requests to specialists — unapplied
+
+`20261218200000_family_os_chief_of_staff_hands_requests_to_specialists.sql`
+(roadmap phase 3 of `docs/architecture/family-os-bubaly-bot.md`). Needs
+`20261218150000` first. Widens two checks on `family_os_workflows`: the kind
+may also be `specialist_request` (a request that is not a family event, handed
+to the specialist agents), and the state may also be `answered`. The existing
+kinds and states stay valid, so rows already saved are untouched. Additive only.
+Probe: `docs/audit/family-os-chief-of-staff-hands-requests-to-specialists-check.sql`
+(passes on the local harness, and fails when the kind check is widened to an
+unknown kind).

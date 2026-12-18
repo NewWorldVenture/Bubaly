@@ -20,9 +20,10 @@ import { findFreeSlots, type BusyEvent } from '@/lib/calendar/scheduling';
 import { zonedTimeMs } from '@/lib/services/scope';
 import { defaultFamilyBotEngine, parseFamilyIntent, type BotEngine } from './engine';
 import { approversFor, asksAsSuggestion, authorizeRequester, chiefOfStaffDecision, defaultBotLevel, mayShareFreeBusy } from './policy';
+import { deskReply, type SpecialistDesk } from './specialist-desk';
 import type { FamilyOsStore } from './store';
 import type {
-  Approval, BusyBlock, CalendarEvent, Family, FamilyMember, MessageEdge, ProposedSlot, Workflow, WorkflowStepKind,
+  Approval, BusyBlock, CalendarEvent, Family, FamilyMember, MessageEdge, PermissionLevel, ProposedSlot, Workflow, WorkflowStepKind,
 } from './types';
 
 export const APPROVAL_TTL_MS = 48 * 60 * 60 * 1000;
@@ -32,13 +33,22 @@ const MIN_GAP_BETWEEN_OPTIONS_MS = 60 * 60 * 1000;
 export type ChiefOfStaffDeps = {
   store: FamilyOsStore;
   engine?: BotEngine;
+  /**
+   * Where requests that are not a family event go. Without one, the Chief of
+   * Staff says it can only plan family events for now.
+   */
+  specialists?: SpecialistDesk;
   now?: () => Date;
   id?: () => string;
 };
 
 export type RequestResult =
   | { status: 'awaiting_approval'; workflow: Workflow; approval: Approval; message: string }
+  | { status: 'answered'; workflow: Workflow; message: string }
   | { status: 'refused' | 'no_slots' | 'needs_details'; workflow: Workflow; message: string };
+
+/** Said when nothing but a family event can be handled yet. */
+export const ONLY_FAMILY_EVENTS_FOR_NOW = 'For now I can plan family events, like a family dinner on Friday. What would you like to plan?';
 
 export type DecideResult =
   | { status: 'completed'; workflow: Workflow; event: CalendarEvent; message: string }
@@ -112,6 +122,36 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     return { status, workflow, message };
   }
 
+  /**
+   * Anything that is not a family event goes to the specialists (spec §4).
+   * They work for the Chief of Staff and answer to it; the answer then goes
+   * down to the asker's bot, the same way every other answer does.
+   */
+  async function handOff(workflow: Workflow, family: Family, member: FamilyMember, level: PermissionLevel): Promise<RequestResult> {
+    workflow.kind = 'specialist_request';
+    if (!deps.specialists) return refuse(workflow, 'needs_details', ONLY_FAMILY_EVENTS_FOR_NOW);
+    step(workflow, 'handed_to_specialist', 'bubaly', 'Bubaly passed the request to the specialists.');
+    let reply;
+    try {
+      reply = await deps.specialists.handle({
+        familyId: family.id, workflowId: workflow.id, memberId: member.id, role: member.role,
+        text: workflow.requestText, level, timezone: family.timezone,
+      });
+    } catch {
+      return refuse(workflow, 'refused', "I couldn't reach the specialists just now, so nothing was looked up or changed. Try again in a little while.");
+    }
+    if (reply.refused) return refuse(workflow, 'refused', reply.message);
+    const approvers = asksAsSuggestion(member) ? names(family, approversFor(family)) : null;
+    const message = deskReply(reply, approvers);
+    workflow.state = 'answered';
+    step(workflow, 'specialist_answered', `specialist:${reply.agentName}`,
+      `${reply.agentName} answered (${reply.engine}); ${reply.done.length} done, ${reply.waitingForYes} waiting for a yes.`);
+    await store.saveWorkflow(workflow);
+    await audit(family.id, 'bubaly', 'workflow.answered', workflow.id, reply.agentName);
+    await answer(workflow, message);
+    return { status: 'answered', workflow, message };
+  }
+
   /** Spec §18 steps 1–5: receive, check calendars, suggest times, propose, ask for confirmation. */
   async function handleRequest(input: { familyId: string; requestedBy: string; text: string }): Promise<RequestResult> {
     const family = await store.getFamily(input.familyId);
@@ -123,12 +163,14 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     };
     step(workflow, 'request_received', 'bubaly', 'Request received by Bubaly.');
     await store.insertWorkflow(workflow);
-    await audit(family.id, input.requestedBy, 'workflow.requested', workflow.id, 'schedule_family_event');
+    await audit(family.id, input.requestedBy, 'workflow.requested', workflow.id, 'family_request');
 
     // Every request reaches the Chief of Staff through the asker's own bot.
     const asker = family.members.find((m) => m.id === input.requestedBy);
+    let askerLevel: PermissionLevel = 'observe';
     if (asker) {
       const askerBot = await store.ensureMemberBot(family.id, asker.id, defaultBotLevel(asker));
+      askerLevel = askerBot.permissionLevel;
       await hop(workflow, asker.id, 'member_to_bot', workflow.requestText);
       if (askerBot.paused) {
         return refuse(workflow, 'refused', 'Your Bubaly is paused, so it did not pass this on. Turn it back on to ask the family Chief of Staff.', 'bot');
@@ -141,6 +183,7 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     step(workflow, 'requester_authorized', 'policy', requester.decision.reason);
 
     const intent = parseFamilyIntent(await engine.interpret({ text: input.text, now: at, timezone: family.timezone }));
+    if (intent.kind === 'other') return handOff(workflow, family, requester.member, askerLevel);
     if (intent.kind !== 'schedule_family_event') return refuse(workflow, 'needs_details', intent.reason);
     step(workflow, 'request_interpreted', engine.kind,
       `${intent.title} on ${intent.dayKey}, ${intent.window.startHour}:00 to ${intent.window.endHour}:00, ${intent.durationMin} minutes.`);
