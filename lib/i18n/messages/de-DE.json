@@ -8511,7 +8511,7 @@
   "invite.inviteNotFound": "Einladung nicht gefunden",
   "inviteForm.accessSharing": "Zugriff & Freigabe",
   "inviteForm.presetAdult": "Weiteres Elternteil oder Erwachsener",
-  "inviteForm.presetAdultNote": "Die Person kommt als Erwachsene dazu — mit denselben Befugnissen wie Sie.",
+  "inviteForm.presetAdultNote": "Die Person kommt als Erwachsene dazu und kann den Haushalt mitorganisieren. Abrechnung und Verwaltungseinstellungen bleiben bei den Eltern.",
   "inviteForm.presetAdultWhat": "Führt den Haushalt gemeinsam mit Ihnen.",
   "inviteForm.presetCaregiver": "Betreuungsperson oder Babysitter",
   "inviteForm.presetCaregiverNote": "Die Person kommt als Betreuungsperson dazu. Befristete Zusatzrechte vergeben Sie, sobald sie angenommen hat.",

@@ -12,7 +12,7 @@
 // boundaries are replaced: the Supabase client, app context, toast, the locale
 // provider, next/link, the network (`fetch`) and the host-element stand-ins for
 // Button, Input and Select.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -97,6 +97,16 @@ function description(tree: ReactNode, control: Node): string {
   return ids.map((id) => text(nodes(wrapper.props.children as ReactNode).find((node) => node.type === 'p' && node.props.id === id))).join(' ');
 }
 
+// What each catalogue said before the correction: "the same authority as you".
+const ADULT_NOTE_BEFORE = {
+  'de-DE': 'Die Person kommt als Erwachsene dazu — mit denselben Befugnissen wie Sie.',
+  'es-ES': 'Entra como adulto, con la misma autoridad que tú.',
+  'fr-FR': 'Cette personne rejoint la famille comme adulte, avec la même autorité que vous.',
+  'it-IT': 'Entra come adulto, con la tua stessa autorità.',
+  'nl-NL': 'Deze persoon komt binnen als volwassene, met dezelfde bevoegdheden als jij.',
+  'pt-PT': 'Entra como adulto, com a mesma autoridade que você.',
+} as const;
+
 const tile = (tree: ReactNode, labelKey: string) => byName(tree, new RegExp(`^${t(labelKey)}`), 'button');
 const invites = () => db.table('invites');
 const inviteWrites = () => h.calls.filter((call) => call.table === 'invites' && call.calls.includes('insert'));
@@ -153,6 +163,31 @@ describe('the family invite form', () => {
     await submit(form(tree), { email: 'sitter@example.test' });
     expect(invites()).toEqual([expect.objectContaining({ email: 'sitter@example.test', role: 'caregiver' })]);
     expect(sent).toEqual([true]);
+  });
+
+  it('CONTROL-AFAE79933BC3 the Another parent or adult tile does not promise the invitee the parent sender\'s authority', async () => {
+    // Only a parent opens this form (Settings shows Invite to an admin alone),
+    // and an adult is a manager, not an admin: billing, closing the family and
+    // granting `parent` stay with parents. So "the same authority as you" was
+    // never true for the person reading it.
+    let tree = screen();
+    await click(tile(tree, 'inviteForm.presetGrandparent'));
+    tree = screen();
+    await click(tile(tree, 'inviteForm.presetAdult'));
+    tree = screen();
+    expect(INVITE_PRESETS.map((p) => tile(tree, p.labelKey).props['aria-pressed'])).toEqual([false, false, true, false]);
+    const role = field(tree, t('settings.role'));
+    expect(role.props.value).toBe('adult');
+    const note = description(tree, role);
+    expect(note).toBe(t('inviteForm.presetAdultNote'));
+    expect(note).not.toMatch(/same authority/i);
+    expect(note).toMatch(/billing/i);
+    expect(note).toMatch(/parents/i);
+    // Every shipped catalogue carries the same correction.
+    for (const locale of ['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const) {
+      const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
+      expect(catalogue['inviteForm.presetAdultNote'], locale).not.toBe(ADULT_NOTE_BEFORE[locale]);
+    }
   });
 
   it('CONTROL-ED4ABBAC90ED the email address field is a labelled, required email input; a blank address is refused and an entered one is what is invited', async () => {

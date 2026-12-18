@@ -8512,7 +8512,7 @@
   "invite.inviteNotFound": "Convite não encontrado",
   "inviteForm.accessSharing": "Acesso e partilha",
   "inviteForm.presetAdult": "Outro progenitor ou adulto",
-  "inviteForm.presetAdultNote": "Entra como adulto, com a mesma autoridade que você.",
+  "inviteForm.presetAdultNote": "Entra como adulto e pode ajudar a gerir a casa. A faturação e as definições de administração ficam com os pais.",
   "inviteForm.presetAdultWhat": "Gere a casa consigo.",
   "inviteForm.presetCaregiver": "Um cuidador ou ama",
   "inviteForm.presetCaregiverNote": "Entra como cuidador. Dê-lhe permissões temporárias depois de aceitar.",

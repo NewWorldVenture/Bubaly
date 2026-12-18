@@ -8694,7 +8694,7 @@
   "invite.inviteNotFound": "Invite not found",
   "inviteForm.accessSharing": "Access & Sharing",
   "inviteForm.presetAdult": "Another parent or adult",
-  "inviteForm.presetAdultNote": "They join as an adult, with the same authority as you.",
+  "inviteForm.presetAdultNote": "They join as an adult and can help run the household. Billing and admin settings stay with parents.",
   "inviteForm.presetAdultWhat": "Runs the household alongside you.",
   "inviteForm.presetCaregiver": "A caregiver or babysitter",
   "inviteForm.presetCaregiverNote": "They join as a caregiver. Give them time-limited extras once they accept.",

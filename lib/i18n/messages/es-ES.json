@@ -8511,7 +8511,7 @@
   "invite.inviteNotFound": "No se ha encontrado la invitación",
   "inviteForm.accessSharing": "Acceso y permisos",
   "inviteForm.presetAdult": "Otra madre, padre o adulto",
-  "inviteForm.presetAdultNote": "Entra como adulto, con la misma autoridad que tú.",
+  "inviteForm.presetAdultNote": "Entra como adulto y puede ayudar a gestionar el hogar. La facturación y la configuración de administración siguen en manos de los padres.",
   "inviteForm.presetAdultWhat": "Lleva la casa contigo.",
   "inviteForm.presetCaregiver": "Un cuidador o niñera",
   "inviteForm.presetCaregiverNote": "Entra como cuidador. Dale permisos temporales cuando acepte.",

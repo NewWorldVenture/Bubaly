@@ -8511,7 +8511,7 @@
   "invite.inviteNotFound": "Invitation introuvable",
   "inviteForm.accessSharing": "Accès et partage",
   "inviteForm.presetAdult": "Un autre parent ou adulte",
-  "inviteForm.presetAdultNote": "Cette personne rejoint la famille comme adulte, avec la même autorité que vous.",
+  "inviteForm.presetAdultNote": "Cette personne rejoint la famille comme adulte et peut aider à gérer le foyer. La facturation et les réglages d'administration restent aux parents.",
   "inviteForm.presetAdultWhat": "Gère le foyer avec vous.",
   "inviteForm.presetCaregiver": "Un aidant ou une baby-sitter",
   "inviteForm.presetCaregiverNote": "Cette personne rejoint la famille comme aidant. Accordez-lui des droits temporaires une fois qu'elle a accepté.",

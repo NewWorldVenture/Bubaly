@@ -8511,7 +8511,7 @@
   "invite.inviteNotFound": "Invito non trovato",
   "inviteForm.accessSharing": "Accesso e condivisione",
   "inviteForm.presetAdult": "Un altro genitore o adulto",
-  "inviteForm.presetAdultNote": "Entra come adulto, con la tua stessa autorità.",
+  "inviteForm.presetAdultNote": "Entra come adulto e può aiutare a gestire la casa. Fatturazione e impostazioni di amministrazione restano ai genitori.",
   "inviteForm.presetAdultWhat": "Gestisce la casa insieme a te.",
   "inviteForm.presetCaregiver": "Un assistente o una babysitter",
   "inviteForm.presetCaregiverNote": "Entra come assistente. Concedi diritti temporanei quando ha accettato.",
