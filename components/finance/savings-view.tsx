@@ -39,6 +39,10 @@ export function SavingsView() {
   const [contribute, setContribute] = useState<Goal | null>(null);
   const rows = goals ?? [];
 
+  // `savings_goals` is not in the realtime publication
+  // (lib/realtime/published-tables.ts): no event will ever redraw this list, so
+  // each write below re-reads it. Without that a goal a parent had just created,
+  // funded or deleted stayed exactly as it was until the page was reloaded.
   async function addAmount(g: Goal, delta: number) {
     // The DELTA, not a total computed here. This used to send
     // `current_amount + delta` from what the page last rendered, so two parents
@@ -49,17 +53,26 @@ export function SavingsView() {
       res = await contributeToGoalAction(g.id, delta);
     } catch {
       // No answer is not "it failed": the contribution may have committed. Say
-      // so and leave the modal open rather than throwing an unhandled rejection.
-      return toastError(t('actions.couldNotUpdateThatSavings'));
+      // so and leave the modal open rather than throwing an unhandled rejection;
+      // re-read so the card shows whichever total the server now holds.
+      toastError(t('actions.couldNotUpdateThatSavings'));
+      void refresh();
+      return;
     }
-    if (!res.ok) reportRefusal(res, toastError); else success(t('savingsView.updated'));
+    // A refusal leaves the modal open with the amount still in it, as the
+    // new-goal form does; this used to close it and discard what was typed.
+    if (!res.ok) return reportRefusal(res, toastError);
+    success(t('savingsView.updated'));
     setContribute(null);
+    await refresh();
   }
   async function remove(id: string) {
     if (!confirm(t('savingsView.deleteThisGoal'))) return;
     const res = await settleAction(() => deleteSavingsGoalAction(id), t('actions.couldNotRemoveThatSavings'), toastError, refresh);
     if (!res) return;
-    if (!res.ok) reportRefusal(res, toastError); else success(t('savingsView.deleted'));
+    if (!res.ok) return reportRefusal(res, toastError);
+    success(t('savingsView.deleted'));
+    await refresh();
   }
 
   return (
@@ -102,13 +115,13 @@ export function SavingsView() {
         </div>
       )}
 
-      {form && <GoalModal familyId={familyId} userId={userId} onClose={() => setForm(false)} />}
+      {form && <GoalModal familyId={familyId} userId={userId} onClose={() => setForm(false)} onSaved={refresh} />}
       {contribute && <ContributeModal goal={contribute} onAdd={(d) => addAmount(contribute, d)} onClose={() => setContribute(null)} />}
     </div>
   );
 }
 
-function GoalModal({ familyId, userId, onClose }: { familyId: string; userId: string; onClose: () => void }) {
+function GoalModal({ onClose, onSaved }: { familyId: string; userId: string; onClose: () => void; onSaved: () => Promise<void> }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
   const [saving, setSaving] = useState(false);
@@ -118,17 +131,22 @@ function GoalModal({ familyId, userId, onClose }: { familyId: string; userId: st
     e.preventDefault();
     if (!v.name.trim() || !v.target_amount) return toastError(t('savingsView.addANameAndTarget'));
     setSaving(true);
-    const res = await createSavingsGoalAction({
+    // Settled, not awaited bare: a request that never answered used to reject
+    // unhandled, with no message and the button left spinning for good. The
+    // goal may have been created all the same, so the list is re-read.
+    const res = await settleAction(() => createSavingsGoalAction({
       name: v.name.trim(),
       targetAmount: Math.abs(parseFloat(v.target_amount) || 0),
       currentAmount: Math.abs(parseFloat(v.current_amount) || 0),
       targetDate: v.target_date || null,
       emoji: v.emoji,
-    });
+    }), t('actions.couldNotCreateThatSavings'), toastError, onSaved);
     setSaving(false);
+    if (!res) return;
     if (!res.ok) return reportRefusal(res, toastError);
     success(t('savingsView.goalCreated'));
     onClose();
+    await onSaved();
   }
 
   return (

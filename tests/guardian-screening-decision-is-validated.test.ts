@@ -24,9 +24,16 @@ describe('a screening decision must name values the route and the column accept'
     const decision = parseDecision(wrap({ intent: 'personal', summary: 'Grandma calling', callerName: 'Ruth' }));
     expect(decision).toEqual({
       action: 'transfer', urgency: 'low', risk: 'safe',
-      intent: 'personal', summary: 'Grandma calling', callerName: 'Ruth',
+      intent: 'personal', needsParent: false, summary: 'Grandma calling', callerName: 'Ruth',
       shouldNotifyParents: false,
     });
+  });
+
+  it('keeps a parent matter and needsParent only when they are exactly right', () => {
+    expect(parseDecision(wrap({ intent: 'medical', needsParent: true }))).toMatchObject({ intent: 'medical', needsParent: true });
+    // An unlisted intent is not a parent matter in disguise, and a truthy
+    // string is not `true`.
+    expect(parseDecision(wrap({ intent: 'Medical', needsParent: 'yes' }))).toMatchObject({ intent: 'other', needsParent: false });
   });
 
   it('rejects an action that is merely spelled differently', () => {

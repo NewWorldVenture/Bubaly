@@ -81,6 +81,12 @@ export type MemberProfile = {
   voicemail_greeting: string | null;
   /** 01370: "always ring through regardless of mode" on an emergency. NOT NULL DEFAULT true. */
   emergency_always_ring?: boolean;
+  /**
+   * 20261218160000: the member's own choice, default true. Off means the bot
+   * answers first for everyone, known contacts included, like a personal
+   * assistant. Absent on rows read before that migration: treated as on.
+   */
+  known_contacts_reach_directly?: boolean;
 };
 
 export class GuardianPolicyUnavailableError extends Error {
@@ -177,6 +183,7 @@ async function loadMemberProfile(
     || typeof row.ai_persona_name !== 'string' || !nullableString(row.ai_greeting_template)
     || !nullableString(row.guardian_phone) || !nullableString(row.voicemail_greeting)
     || (row.emergency_always_ring !== undefined && typeof row.emergency_always_ring !== 'boolean')
+    || (row.known_contacts_reach_directly !== undefined && typeof row.known_contacts_reach_directly !== 'boolean')
     || (row.current_context !== null && !CONTEXTS.includes(row.current_context as string))
     || !record(row.context_overrides) || !Object.values(row.context_overrides).every(routing)
     || !['default_mode_immediate', 'default_mode_close', 'default_mode_trusted', 'default_mode_known', 'default_mode_unknown', 'default_mode_suspected_spam', 'default_mode_blocked'].every(key => routing(row[key]))) {
@@ -344,6 +351,15 @@ export async function runDecisionPipeline(
     routingMode = resolveFromProfile(profile, trust);
   } else {
     routingMode = defaultRouting(trust);
+  }
+
+  // Step 6b: the member's own "known contacts reach me directly" choice. Off,
+  // the bot answers first for everyone, known contacts included. A family rule
+  // that matched is a deliberate route and keeps its mode; the emergency
+  // override below still rings through.
+  if (!ruleResult.matched && profile?.known_contacts_reach_directly === false
+    && (routingMode === 'immediate_ring' || routingMode === 'immediate_ai_summary')) {
+    routingMode = 'ai_handle_first';
   }
 
   // Step 7: Emergency override.

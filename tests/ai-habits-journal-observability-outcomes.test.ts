@@ -228,6 +228,21 @@ describe('journal prompt observed outcomes', () => {
     expectUsage();
   });
 
+  it.each([
+    // 22:00 on 6 September in New York; Greenwich is already on the 7th.
+    ['America/New_York', '2026-09-07T02:00:00Z', '2026-09-06T12:00:00Z'],
+    // 05:00 on 7 September in Tokyo; Greenwich is still on the 6th.
+    ['Asia/Tokyo', '2026-09-06T20:00:00Z', '2026-09-07T12:00:00Z'],
+  ])('falls back to the prompt of the family\'s own day in %s', async (timezone, now, familyDay) => {
+    vi.setSystemTime(new Date(now));
+    const ctx = await mocks.context();
+    mocks.context.mockResolvedValue({ ...ctx, active: { ...ctx.active, family: { ...ctx.active.family, timezone } } });
+    mocks.complete.mockRejectedValueOnce(new Error('Synthetic provider failure'));
+    const response = await journalPOST();
+    expect(promptOfTheDay(new Date('2026-09-06T12:00:00Z'))).not.toBe(promptOfTheDay(new Date('2026-09-07T12:00:00Z')));
+    expect(await response.json()).toEqual({ prompt: promptOfTheDay(new Date(familyDay)), source: 'evergreen' });
+  });
+
   it('preserves provider failure reporting and the same evergreen fallback', async () => {
     mocks.complete.mockRejectedValueOnce(new Error('Synthetic provider failure'));
     const response = await journalPOST();
