@@ -21,9 +21,18 @@ import { runRepairLoop, type LoopTerminal } from './loop';
 export type InterpretWithFeedback = InterpretInput & { feedback?: Defect[] };
 
 export type InterpretOutcome =
-  | { status: 'understood'; intent: Extract<FamilyIntent, { kind: 'schedule_family_event' }>; attempts: number }
+  | { status: 'understood'; intent: UnderstoodIntent; attempts: number }
   | { status: 'needs_person'; reason: string; attempts: number }
   | { status: 'not_understood'; reason: string; attempts: number };
+
+/**
+ * Any answer `parseFamilyIntent` accepts. Not just scheduling: when the engine
+ * learns more kinds (such as handing a request to a specialist), each one that
+ * survives the parser is a valid answer, never a malformed one.
+ */
+export type UnderstoodIntent = Exclude<FamilyIntent, { kind: 'unsupported' }>;
+
+const isUnderstood = (intent: FamilyIntent): intent is UnderstoodIntent => intent.kind !== 'unsupported';
 
 type Draft = { raw: unknown; intent: FamilyIntent };
 
@@ -40,12 +49,13 @@ export async function interpretWithRepair(
       return { draft: { raw, intent: parseFamilyIntent(raw) } };
     },
     check: ({ raw, intent }) => {
-      if (intent.kind === 'schedule_family_event') return { verdict: 'pass' };
+      if (isUnderstood(intent)) return { verdict: 'pass' };
+      const reason = intent.reason;
       const saidUnsupported = !!raw && typeof raw === 'object' && (raw as { kind?: unknown }).kind === 'unsupported';
       const defects: Defect[] = [{
         code: saidUnsupported ? 'NEEDS_PERSON' : 'MALFORMED_ANSWER',
         target: 'intent',
-        action: intent.reason,
+        action: reason,
       }];
       return saidUnsupported ? { verdict: 'blocked', defects } : { verdict: 'repair', defects };
     },
@@ -53,7 +63,7 @@ export async function interpretWithRepair(
     sameDraft: (a, b) => JSON.stringify(a.intent) === JSON.stringify(b.intent) && JSON.stringify(a.raw) === JSON.stringify(b.raw),
   });
 
-  if (result.status === 'accepted' && result.artifact.intent.kind === 'schedule_family_event') {
+  if (result.status === 'accepted' && isUnderstood(result.artifact.intent)) {
     return { status: 'understood', intent: result.artifact.intent, attempts: result.attempts };
   }
   const reason = result.status === 'accepted' ? 'Not something I can do yet.' : result.defects[0]?.action ?? 'Not something I can do yet.';
