@@ -5,6 +5,9 @@ import { settle } from '@/lib/supabase/settle';
 import { createServer } from '@/lib/supabase/server';
 import { RoutingSettings } from '@/components/guardian/routing-settings';
 import { GuardianNumberForm } from '@/components/guardian/guardian-number-form';
+import { ScreeningPreferences } from '@/components/guardian/screening-preferences';
+import type { ScreeningFamily, ScreeningMember, ScreeningStage } from '@/components/guardian/screening-preferences';
+import { isManager } from '@/lib/constants/roles';
 import { ErrorState } from '@/components/ui/states';
 import type { RoutingProfile, RoutingProfileSource } from '@/lib/guardian/routing-form';
 import { Settings, ArrowLeft } from 'lucide-react';
@@ -28,7 +31,9 @@ export default async function GuardianSettingsPage() {
   // DNS, TCP, TLS, a timed-out fetch — rejected the batch and took the page to
   // the error boundary rather than degrading. See lib/supabase/settle.ts. The
   // error itself is kept, because the branch below turns on it.
-  const [{ data: profile, error: profileError }, { data: member }] = await Promise.all([
+  const role = ctx.active.role;
+  const manages = isManager(role);
+  const [{ data: profile, error: profileError }, { data: member }, familyMembersRead, familyProfilesRead] = await Promise.all([
     // Same cast, same erasure — see the note in guardian/contacts.
     settle<{ data: Record<string, unknown> | null; error: { message: string } | null }>(supabase.from('guardian_member_profiles')
       .select('*')
@@ -41,6 +46,20 @@ export default async function GuardianSettingsPage() {
       .select('id, display_name')
       .eq('id', memberId)
       .maybeSingle()),
+
+    // A manager also sees, and sets, everyone else's screening controls. Only
+    // read for a manager: nobody else is shown them.
+    manages
+      ? settle<{ data: unknown; error: unknown }>(supabase.from('family_members')
+        .select('id, display_name, role, is_active')
+        .eq('family_id', familyId)
+        .eq('is_active', true))
+      : null,
+    manages
+      ? settle<{ data: unknown; error: unknown }>(supabase.from('guardian_member_profiles')
+        .select('member_id, known_contacts_reach_directly, teen_unknown_callers_may_connect')
+        .eq('family_id', familyId))
+      : null,
   ]);
 
   const twilioEnabled = isTwilioConfigured();
@@ -77,6 +96,15 @@ export default async function GuardianSettingsPage() {
     );
   }
 
+  const ownProfile = profile as { known_contacts_reach_directly?: boolean } | null;
+  const screeningSelf = {
+    stage: screeningStage(role),
+    // No row yet is the column default: known contacts reach them directly.
+    knownContactsReachDirectly: ownProfile?.known_contacts_reach_directly !== false,
+    guardianPhone,
+  };
+  const screeningFamily = manages ? familyScreening(memberId, familyMembersRead, familyProfilesRead) : null;
+
   const profileSource: RoutingProfileSource = profile
     ? { status: 'ok', profile: profile as unknown as RoutingProfile }
     : { status: 'absent' };
@@ -91,6 +119,8 @@ export default async function GuardianSettingsPage() {
         initialPhone={guardianPhone}
         twilioEnabled={twilioEnabled}
       />
+
+      <ScreeningPreferences self={screeningSelf} family={screeningFamily} />
 
       {/* ENV vars checklist */}
       <div className="rounded-2xl border border-border bg-surface/40 p-4 space-y-2">
@@ -119,4 +149,46 @@ export default async function GuardianSettingsPage() {
       />
     </div>
   );
+}
+
+function screeningStage(role: string | null | undefined): ScreeningStage {
+  if (role === 'child') return 'child';
+  if (role === 'teen') return 'teen';
+  return 'adult';
+}
+
+/**
+ * Everyone in the family but the viewer (and guests, who have no Guardian
+ * line), with their screening controls. Either read failing is a failed read,
+ * not a family of nobody, and not a family on the defaults: a toggle shown on a
+ * value the server never sent would be saved over the real one.
+ */
+function familyScreening(
+  selfId: string,
+  membersRead: { data: unknown; error: unknown } | null,
+  profilesRead: { data: unknown; error: unknown } | null,
+): ScreeningFamily {
+  if (!membersRead || !profilesRead || membersRead.error || profilesRead.error
+    || !Array.isArray(membersRead.data) || !Array.isArray(profilesRead.data)) {
+    if (membersRead?.error || profilesRead?.error) {
+      console.error('[guardian/settings] family screening read failed', { members: membersRead?.error, profiles: profilesRead?.error });
+    }
+    return { status: 'failed' };
+  }
+  type Row = { id?: unknown; display_name?: unknown; role?: unknown; is_active?: unknown };
+  type ProfileRow = { member_id?: unknown; known_contacts_reach_directly?: unknown; teen_unknown_callers_may_connect?: unknown };
+  const profiles = new Map((profilesRead.data as ProfileRow[]).map((p) => [p.member_id, p]));
+  const members: ScreeningMember[] = (membersRead.data as Row[])
+    .filter((m) => typeof m.id === 'string' && m.id !== selfId && m.is_active !== false && m.role !== 'guest')
+    .map((m) => {
+      const p = profiles.get(m.id);
+      return {
+        id: m.id as string,
+        name: typeof m.display_name === 'string' && m.display_name ? m.display_name : '—',
+        stage: screeningStage(typeof m.role === 'string' ? m.role : null),
+        knownContactsReachDirectly: p?.known_contacts_reach_directly !== false,
+        teenUnknownCallersMayConnect: p?.teen_unknown_callers_may_connect === true,
+      };
+    });
+  return { status: 'ok', members };
 }

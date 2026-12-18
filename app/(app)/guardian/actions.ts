@@ -314,6 +314,108 @@ export async function updateContextAction(
   return { ok: true };
 }
 
+// ── Who reaches a member directly ───────────────────────────────────────────
+
+/**
+ * The signed-in member's own "known contacts reach me directly" preference.
+ * On: people the family knows ring through and the bot screens everyone else.
+ * Off: the bot handles everything, like a personal assistant.
+ *
+ * Not behind `isManager`: an adult sets their own. The gate is
+ * `guardian_set_my_known_contacts_preference` (SECURITY DEFINER), which finds
+ * the caller's own membership from auth.uid(), refuses a teen, child or guest
+ * (their parents decide), and writes that one column and nothing else. The
+ * member id is never taken from the browser.
+ */
+export async function setMyKnownContactsPreferenceAction(value: boolean): Promise<ActionResult<{ value: boolean }>> {
+  const t = await getTranslations();
+  // The one self-service action in this file: an adult or caregiver sets their
+  // own preference. tests/guardian-authz.test.ts allow-lists exactly this gate.
+  // Teens and children follow their parents and a guest has no Guardian line;
+  // the database function refuses them too.
+  const ctx = await requireUserContext();
+  if (ctx.active.role === 'teen' || ctx.active.role === 'child' || ctx.active.role === 'guest') return { ok: false, error: t('guardianScreening.aParentSetsThis') };
+  if (typeof value !== 'boolean') return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+  const supabase = await createServer();
+  const { data, error } = await supabase.rpc('guardian_set_my_known_contacts_preference', {
+    p_family_id: ctx.active.familyId,
+    p_value: value,
+  });
+  // 42501 is the function's own refusal: a teen, child or guest, or not a
+  // member of this family. Say who decides instead of a generic failure.
+  if (error && error.code === '42501') return { ok: false, error: t('guardianScreening.aParentSetsThis') };
+  if (error) return actionFailure('save the known-contacts preference', t('guardianScreening.couldNotSaveScreening'), error);
+  // The function answers the value it stored. Anything else is not a confirmed write.
+  if (data !== value) return actionFailure('save the known-contacts preference', t('guardianScreening.couldNotSaveScreening'), new Error('Preference not confirmed'));
+
+  await logGuardianAudit({
+    family_id: ctx.active.familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.known_contacts_preference_set',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: ctx.active.member.id, known_contacts_reach_directly: value },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { value } };
+}
+
+/**
+ * A manager sets a member's screening controls: their "known contacts reach
+ * them directly" preference (a parent decides it for a teen or child), and for
+ * a teen whether the bot may put unknown callers through. Writes only the
+ * columns given. Children never get unknown callers whatever is stored; the
+ * handoff logic enforces that, not this column.
+ */
+export async function setMemberScreeningControlsAction(input: {
+  memberId: string;
+  knownContactsReachDirectly?: boolean;
+  teenUnknownCallersMayConnect?: boolean;
+}): Promise<ActionResult> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  const familyId = ctx.active.familyId;
+
+  const change: { known_contacts_reach_directly?: boolean; teen_unknown_callers_may_connect?: boolean } = {};
+  if (typeof input.knownContactsReachDirectly === 'boolean') change.known_contacts_reach_directly = input.knownContactsReachDirectly;
+  if (typeof input.teenUnknownCallersMayConnect === 'boolean') change.teen_unknown_callers_may_connect = input.teenUnknownCallersMayConnect;
+  if (Object.keys(change).length === 0 || typeof input.memberId !== 'string' || !input.memberId) {
+    return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+  }
+
+  const supabase = await createServer();
+  // The member must be this family's, and still in it: these controls decide
+  // who the bot puts through to them.
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianScreening.couldNotSaveScreening'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  // An upsert, as assignGuardianPhoneAction does: a member with no profile row
+  // yet gets one carrying the defaults and this change. RLS filters a refused
+  // write rather than raising, so the row has to come back.
+  const { data: controlled, error } = await supabase.from('guardian_member_profiles')
+    .upsert({ family_id: familyId, member_id: input.memberId, ...change }, { onConflict: 'family_id,member_id' })
+    .select('member_id');
+  if (error) return actionFailure('save the screening controls', t('guardianScreening.couldNotSaveScreening'), error);
+  if (wroteNoRows(controlled)) return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.screening_controls_set',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, ...change },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true };
+}
+
 /**
  * Assign (or clear) the Bubaly Guardian phone number for a member.
  * Normalizes to E.164 and enforces uniqueness across the family's profiles.
