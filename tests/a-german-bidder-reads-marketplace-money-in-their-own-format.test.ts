@@ -131,6 +131,7 @@ vi.mock('@/lib/supabase/client', () => ({ createClient: () => client() }));
 vi.mock('next/cache', () => ({ revalidatePath: () => undefined }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => undefined }) }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => undefined, error: () => undefined }) }));
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 vi.mock('@/lib/server/cron-auth', () => ({ hasCronAuthorization: () => true }));
 vi.mock('@/lib/services/scope', () => ({ systemScopeForFamily: async () => ({ familyId: 'x' }) }));
 vi.mock('@/lib/services/notifications', () => ({ notify: h.notify }));

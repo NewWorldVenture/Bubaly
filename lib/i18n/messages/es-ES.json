@@ -3403,6 +3403,8 @@
   "negotiationPanel.dealAgreedCheckYourOrders": "¡Trato hecho! Acordado en {amount}: revisa tus pedidos.",
   "negotiationPanel.offerDeclined": "Oferta rechazada.",
   "negotiationPanel.offerWithdrawn": "Oferta retirada.",
+  "negotiationPanel.declineOfferQ": "¿Rechazar la oferta de {amount} de {name}?",
+  "negotiationPanel.withdrawOfferQ": "¿Retirar tu oferta por este artículo?",
   "negotiationPanel.offersBelowTheAsking": "Ofertas por debajo del precio pedido de {amount}. Quien vende puede aceptar o hacer una contraoferta.",
   "orders.bubalyTakes": "Bubaly se queda con {amount}",
   "orders.itemPlusServiceFee": "{item} del artículo + {fee} de tarifa de servicio de Bubaly",

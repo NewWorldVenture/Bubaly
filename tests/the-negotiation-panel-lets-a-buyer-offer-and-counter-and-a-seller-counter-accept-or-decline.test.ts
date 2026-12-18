@@ -11,6 +11,7 @@
 // and the locale provider (the real en-US catalogue). After a successful move
 // the component calls router.refresh(); the page re-renders it with the new
 // threads, which these tests do by rendering again with those props.
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -28,11 +29,15 @@ const spies = vi.hoisted(() => ({
   // The real router is the same object on every render; the panel's realtime
   // effect is keyed on it.
   router: null as unknown,
+  asked: [] as { title: string; body?: string; confirmLabel?: string; cancelLabel?: string }[],
 }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: (typeof spies.asked)[number]) => { spies.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('next/navigation', () => {
   spies.router = { refresh: spies.refresh, push: () => {}, replace: () => {} };
@@ -106,6 +111,7 @@ beforeEach(() => {
   h.toasts.success = [];
   h.toasts.error = [];
   h.confirmAnswer = true;
+  spies.asked.length = 0;
   for (const spy of [spies.offer, spies.respond, spies.refresh]) spy.mockReset();
   spies.offer.mockResolvedValue({ ok: true, data: { negotiationId: 'neg-new', countered: false } });
   spies.respond.mockResolvedValue({ ok: true, data: { status: 'open' } });
@@ -284,6 +290,11 @@ describe('a buyer whose offer the seller countered', () => {
 
   it('CONTROL-23C9AF29D2D4 Withdraw withdraws the buyer’s offer, says so and refreshes', async () => {
     await click(byName(asBuyer([BUYER_THREAD]), t('negotiation.withdraw'), 'button'));
+    expect(spies.asked).toEqual([{
+      title: t('negotiationPanel.withdrawOfferQ'),
+      body: t('confirm.cannotBeUndone'),
+      confirmLabel: t('negotiation.withdraw'),
+    }]);
     expect(spies.respond).toHaveBeenCalledTimes(1);
     expect(spies.respond).toHaveBeenCalledWith({ negotiationId: 'neg-buyer', action: 'withdraw', amountCents: undefined, listingId: undefined });
     expect(h.toasts.success).toEqual([t('negotiationPanel.offerWithdrawn')]);
@@ -291,6 +302,28 @@ describe('a buyer whose offer the seller countered', () => {
     // The page shows a buyer only their OPEN thread, so the refreshed panel
     // offers a fresh opener.
     expect(byName(asBuyer([]), t('negotiation.makeAnOffer'), 'button')).toBeTruthy();
+  });
+
+  it('CONTROL-23C9AF29D2D4 Withdraw asks first, and a cancelled ask withdraws nothing and keeps the thread', async () => {
+    h.confirmAnswer = false;
+    await click(byName(asBuyer([BUYER_THREAD]), t('negotiation.withdraw'), 'button'));
+    expect(spies.asked).toHaveLength(1);
+    expect(spies.respond).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    expect(spies.refresh).not.toHaveBeenCalled();
+    expect(byName(asBuyer([BUYER_THREAD]), t('negotiation.withdraw'), 'button')).toBeTruthy();
+  });
+
+  it('labels Withdraw as taking an offer back, not taking money out, in every language', () => {
+    // de/it/nl/pt used to read "Abheben" / "Preleva" / "Opnemen" / "Levantar":
+    // withdrawing cash from an account.
+    const label = (code: string) => (JSON.parse(readFileSync(`lib/i18n/messages/${code}.json`, 'utf8')) as Record<string, string>)['negotiation.withdraw'];
+    expect(label('de-DE')).toBe('Zurückziehen');
+    expect(label('it-IT')).toBe('Ritira');
+    expect(label('nl-NL')).toBe('Intrekken');
+    expect(label('pt-PT')).toBe('Retirar');
+    expect(label('es-ES')).toBe('Retirar');
+    expect(label('fr-FR')).toBe('Retirer');
   });
 });
 
@@ -369,6 +402,11 @@ describe('the seller', () => {
   it('CONTROL-38D428D0CA6D Decline declines that buyer’s thread, says so and refreshes', async () => {
     const tree = asSeller([BEN, CLEO]);
     await click(byName(card(tree, 'Cleo'), t('negotiation.decline'), 'button'));
+    expect(spies.asked).toEqual([{
+      title: t('negotiationPanel.declineOfferQ', { name: 'Cleo', amount: money(9500) }),
+      body: t('confirm.cannotBeUndone'),
+      confirmLabel: t('negotiation.decline'),
+    }]);
     expect(spies.respond).toHaveBeenCalledTimes(1);
     expect(spies.respond).toHaveBeenCalledWith({ negotiationId: 'neg-cleo', action: 'decline', amountCents: undefined, listingId: undefined });
     expect(h.toasts.success).toEqual([t('negotiationPanel.offerDeclined')]);
@@ -377,5 +415,15 @@ describe('the seller', () => {
     const after = asSeller([BEN]);
     expect(nodes(after).filter((n) => n.type === 'div' && n.key === 'neg-cleo')).toHaveLength(0);
     expect(has(after, 'Cleo')).toBe(false);
+  });
+
+  it('CONTROL-38D428D0CA6D Decline asks first, and a cancelled ask declines nothing and keeps the buyer’s card', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(asSeller([BEN, CLEO]), 'Ben'), t('negotiation.decline'), 'button'));
+    expect(spies.asked.map((a) => a.title)).toEqual([t('negotiationPanel.declineOfferQ', { name: 'Ben', amount: money(7000) })]);
+    expect(spies.respond).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    expect(spies.refresh).not.toHaveBeenCalled();
+    expect(allByName(card(asSeller([BEN, CLEO]), 'Ben'), t('negotiation.decline'), 'button')).toHaveLength(1);
   });
 });

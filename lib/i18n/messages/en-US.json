@@ -3567,6 +3567,8 @@
   "negotiationPanel.dealAgreedCheckYourOrders": "Deal! Agreed at {amount} — check your orders.",
   "negotiationPanel.offerDeclined": "Offer declined.",
   "negotiationPanel.offerWithdrawn": "Offer withdrawn.",
+  "negotiationPanel.declineOfferQ": "Decline {name}’s offer of {amount}?",
+  "negotiationPanel.withdrawOfferQ": "Withdraw your offer on this item?",
   "negotiationPanel.offersBelowTheAsking": "Offers below the {amount} asking price. The seller can accept or counter.",
   "orders.bubalyTakes": "Bubaly takes {amount}",
   "orders.itemPlusServiceFee": "{item} item + {fee} Bubaly service fee",

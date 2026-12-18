@@ -3403,6 +3403,8 @@
   "negotiationPanel.dealAgreedCheckYourOrders": "Marché conclu ! Accord à {amount} — consultez vos commandes.",
   "negotiationPanel.offerDeclined": "Offre refusée.",
   "negotiationPanel.offerWithdrawn": "Offre retirée.",
+  "negotiationPanel.declineOfferQ": "Refuser l’offre de {amount} de {name} ?",
+  "negotiationPanel.withdrawOfferQ": "Retirer votre offre sur cet article ?",
   "negotiationPanel.offersBelowTheAsking": "Offres sous le prix demandé de {amount}. Le vendeur peut accepter ou faire une contre-offre.",
   "orders.bubalyTakes": "Bubaly perçoit {amount}",
   "orders.itemPlusServiceFee": "{item} pour l’article + {fee} de frais de service Bubaly",

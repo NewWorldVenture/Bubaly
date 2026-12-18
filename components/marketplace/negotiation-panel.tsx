@@ -11,6 +11,7 @@ import { Handshake, Loader2, Check, X, ArrowRight, CircleDollarSign } from 'luci
 import { createClient } from '@/lib/supabase/client';
 import { isRealtimePublished } from '@/lib/realtime/published-tables';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import {
   whoseTurn, availableActions, validateOfferAmount, suggestedOpeningCents,
@@ -173,6 +174,7 @@ function ThreadView({ thread, viewer, askCents, listingId, onDone, onError }: {
   const locale = useLocale();
   const money = useMoney();
   const unit = useMoneyUnit();
+  const askConfirm = useConfirm();
   const [pending, start] = useTransition();
   const [countering, setCountering] = useState(false);
   const [amt, setAmt] = useState(() => (suggestedCounterCents(thread.currentAmountCents, askCents) / 100).toString());
@@ -192,6 +194,20 @@ function ThreadView({ thread, viewer, askCents, listingId, onDone, onError }: {
         : action === 'decline' ? tr('negotiationPanel.offerDeclined')
         : tr('negotiationPanel.counterSent'));
     });
+  }
+
+  // Declining or withdrawing closes the thread for good (the RPC answers
+  // not_open to any later move), so either one asks first.
+  async function endThread(action: 'decline' | 'withdraw') {
+    const ok = await askConfirm({
+      title: action === 'decline'
+        ? tr('negotiationPanel.declineOfferQ', { name: thread.buyerName, amount: money(thread.currentAmountCents) })
+        : tr('negotiationPanel.withdrawOfferQ'),
+      body: tr('confirm.cannotBeUndone'),
+      confirmLabel: tr(action === 'decline' ? 'negotiation.decline' : 'negotiation.withdraw'),
+    });
+    if (!ok) return;
+    respond(action);
   }
 
   function sendCounter() {
@@ -243,13 +259,13 @@ function ThreadView({ thread, viewer, askCents, listingId, onDone, onError }: {
                 </button>
               )}
               {actions.includes('decline') && (
-                <button onClick={() => respond('decline')} disabled={pending}
+                <button onClick={() => endThread('decline')} disabled={pending}
                   className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition hover:text-rose-400 disabled:opacity-50">
                   <X className="h-3 w-3" /> {tr('negotiation.decline')}
                 </button>
               )}
               {actions.includes('withdraw') && (
-                <button onClick={() => respond('withdraw')} disabled={pending}
+                <button onClick={() => endThread('withdraw')} disabled={pending}
                   className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs text-muted transition hover:text-rose-400 disabled:opacity-50">
                   <X className="h-3 w-3" /> {tr('negotiation.withdraw')}
                 </button>
