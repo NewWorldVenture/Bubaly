@@ -374,12 +374,58 @@ describe('the Find a Pro screen', () => {
 
       await click(buttons[0]);
 
+      // It asks first, naming the contractor and saying it is for good.
+      expect(server.asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Acme Heating' }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }]);
       expect(live().map((row) => row.id)).toEqual(['pro-2']);
       expect(stored().find((row) => row.id === 'pro-1')).toMatchObject({ phone: null, email: null, notes: null, updated_by: PARENT });
       expect(server.revalidated).toContain(PAGE);
       const after = await screen();
       expect(cardNames(after)).toEqual(['Bolt Electric']);
       expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-26605E1119AE answering no to the Delete question keeps the contractor, its details and its card', async () => {
+      db.seed(TABLE, [ACME, BOLT]);
+      h.confirmAnswer = false;
+
+      await click(allByName(await screen(), t('a11y.delete'), 'button')[1]);
+
+      expect(server.asked).toHaveLength(1);
+      expect(server.asked[0].title).toBe(t('confirm.deleteNamed', { name: 'Bolt Electric' }));
+      expect(server.asked[0].title).toContain('Bolt Electric');
+      expect(live().map((row) => row.id).sort()).toEqual(['pro-1', 'pro-2']);
+      expect(stored().find((row) => row.id === 'pro-1')).toMatchObject({ phone: '+15551230001', email: 'office@acme.example' });
+      expect(server.revalidated).toEqual([]);
+      const after = await screen();
+      expect(cardNames(after)).toEqual(['Acme Heating', 'Bolt Electric']);
+      expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-6E03EA8EC539 a website saved without https:// still opens as a web page, and one that is not a web address gets no dead Site link', async () => {
+      db.seed(TABLE, [
+        { ...ACME, website: 'www.acme.example/service' },
+        { ...BOLT, website: 'javascript:alert(1)' },
+        { ...BOLT, id: 'pro-3', name: 'Cedar Fencing', website: 'https://owner:secret@cedar.example/' },
+      ]);
+      const tree = await screen();
+      expect(cardNames(tree)).toEqual(['Acme Heating', 'Bolt Electric', 'Cedar Fencing']);
+      const found = allByName(tree, L('site'), 'a');
+      expect(found).toHaveLength(1);
+      expect(found[0].props).toMatchObject({ href: 'https://www.acme.example/service', target: '_blank', rel: 'noreferrer' });
+      // Every link on the screen goes somewhere.
+      expect(links(tree).map((link) => typeof link.props.href)).toEqual(['string', 'string', 'string']);
+    });
+
+    it('CONTROL-26605E1119AE a refused delete\'s complaint is not carried into the Save a contractor dialog', async () => {
+      db.seed(TABLE, [ACME]);
+      faultOn = (table, calls) => (table === TABLE && writes(calls) ? { code: 'XX000', message: 'database unavailable' } : null);
+      await click(byName(await screen(), t('a11y.delete'), 'button'));
+      expect(alerts(await screen())).toHaveLength(1);
+
+      const open = await openSave();
+
+      expect(dialogs(open)).toHaveLength(1);
+      expect(alerts(open)).toEqual([]);
     });
 
     it('CONTROL-26605E1119AE a delete the database refuses says why on the page and keeps the card', async () => {
@@ -627,6 +673,8 @@ describe('the Find a Pro screen', () => {
       expect(dialogs(after)).toHaveLength(1);
       expect(alerts(after)).toHaveLength(1);
       expect(alerts(after)[0]).not.toBe('');
+      // The dialog covers the page: the reason is in the dialog, on the form.
+      expect(alerts(form(after))).toEqual(alerts(after));
       expect(cardNames(after)).toEqual([]);
 
       // The next try goes through, and the complaint goes with it.
@@ -636,6 +684,29 @@ describe('the Find a Pro screen', () => {
       expect(dialogs(saved)).toHaveLength(0);
       expect(alerts(saved)).toEqual([]);
       expect(cardNames(saved)).toEqual(['Harbor Plumbing']);
+    });
+
+    it('CONTROL-82217A9D54CC CONTROL-2D1195A7A14C leaving the dialog after a refused save takes the complaint with it, by its own close or by Cancel', async () => {
+      const refuse = async () => {
+        const open = await openSave();
+        faultOn = (table, calls) => (table === TABLE && writes(calls) ? { code: 'XX000', message: 'database unavailable' } : null);
+        await submit(open, typed([control(form(open), L('name')), 'Harbor Plumbing']));
+        faultOn = null;
+        const refused = await screen();
+        expect(alerts(form(refused))).toHaveLength(1);
+        return refused;
+      };
+
+      await (dialogs(await refuse())[0].props.onClose as () => void)();
+      const closed = await screen();
+      expect(dialogs(closed)).toHaveLength(0);
+      expect(alerts(closed)).toEqual([]);
+
+      await click(byName(form(await refuse()), L('cancel'), 'button'));
+      const cancelled = await screen();
+      expect(dialogs(cancelled)).toHaveLength(0);
+      expect(alerts(cancelled)).toEqual([]);
+      expect(stored()).toHaveLength(0);
     });
   });
 });
