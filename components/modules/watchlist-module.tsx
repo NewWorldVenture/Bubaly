@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Clapperboard, Plus, Sparkles, Heart, ThumbsUp, ThumbsDown, Trash2, Pencil, Check, Clock, Popcorn, Star, Tv } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
@@ -54,7 +54,16 @@ export function WatchlistModule() {
   });
 
   const [audience, setAudience] = useState<string[]>([]);
-  useEffect(() => { if (audience.length === 0 && members.length) setAudience(members.map((m) => m.id)); }, [members, audience.length]);
+  // Everyone is on the couch to begin with, once: this used to refill the
+  // couch whenever it was empty, so taking the last person off put everyone
+  // back on. An empty couch is a real choice, and the picker asks for it to be
+  // filled before recommending anything.
+  const audienceSeeded = useRef(false);
+  useEffect(() => {
+    if (audienceSeeded.current || !members.length) return;
+    audienceSeeded.current = true;
+    setAudience(members.map((m) => m.id));
+  }, [members]);
   const [minutes, setMinutes] = useState<number>(120);
   const [service, setService] = useState<WatchService | 'any'>('any');
   const [statusTab, setStatusTab] = useState<WatchStatus | 'all'>('want');
@@ -376,24 +385,36 @@ function WatchedForm({ familyId, userId, title, members, defaultAudience, onClos
   const { todayKey } = useFamilyClock();
   const { error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
-  const [who, setWho] = useState<string[]>(defaultAudience);
+  // Only people who are still in the household: someone who left has no chip
+  // here to take them out again, so they are never part of the night.
+  const isMember = (id: string) => members.some((m) => m.id === id);
+  const [who, setWho] = useState<string[]>(() => defaultAudience.filter(isMember));
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     setLoading(true);
     const supabase = createClient();
-    const { error } = await supabase.from('watch_sessions').insert({
-      family_id: familyId, title_id: title.id, title_name: title.title, watched_on: String(f.get('watched_on') ?? '') || todayKey(),
-      member_ids: who, rating: f.get('rating') ? Number(f.get('rating')) : null, minutes: title.runtime_min,
-      notes: String(f.get('notes') ?? '').trim() || null, created_by: userId,
-    });
-    if (error) { setLoading(false); return toastError(describeDbError(error)); }
+    // The title is marked first and the night is logged second. Marking is
+    // safe to repeat, so a failure at either step leaves no night behind and
+    // trying again can never log the same night twice.
     // Under RLS a refused row comes back with no error and zero rows. Audit C1-S9-80.
     const { data: marked, error: statusError } = await supabase.from('watchlist_titles').update({ status: 'watched' }).eq('id', title.id).select('id');
-    setLoading(false);
+    if (statusError || wroteNoRows(marked)) setLoading(false);
     if (statusError) return toastError(describeDbError(statusError));
     if (wroteNoRows(marked)) return toastError(tr('errors.thatChangeWasNotSaved'));
+    const { error } = await supabase.from('watch_sessions').insert({
+      family_id: familyId, title_id: title.id, title_name: title.title, watched_on: String(f.get('watched_on') ?? '') || todayKey(),
+      member_ids: who.filter(isMember), rating: f.get('rating') ? Number(f.get('rating')) : null, minutes: title.runtime_min,
+      notes: String(f.get('notes') ?? '').trim() || null, created_by: userId,
+    });
+    if (error) {
+      // Nothing was logged, so the title goes back to where it was.
+      if (title.status !== 'watched') await supabase.from('watchlist_titles').update({ status: title.status }).eq('id', title.id).select('id');
+      setLoading(false);
+      return toastError(describeDbError(error));
+    }
+    setLoading(false);
     onSaved();
   }
 

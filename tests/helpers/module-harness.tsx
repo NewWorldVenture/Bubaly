@@ -128,13 +128,13 @@ export function form(tree: ReactNode): Node {
 
 /**
  * Submit a form the way the browser would: `new FormData(form)` reads each
- * named field's current (or default) value.
+ * named field's current (or default) value, and leaves a disabled control out.
  */
 export async function submit(formNode: Node, overrides: Record<string, string> = {}): Promise<void> {
   const values = new Map<string, string>();
   for (const field of nodes(formNode.props.children as ReactNode)) {
     const name = field.props.name;
-    if (typeof name !== 'string') continue;
+    if (typeof name !== 'string' || field.props.disabled) continue;
     const value = field.props.value ?? field.props.defaultValue ?? '';
     values.set(name, String(value));
   }
