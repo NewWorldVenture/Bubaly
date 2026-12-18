@@ -136,6 +136,7 @@ describe('all complete timezone suites remain required while CI runs concurrentl
 });
 
 const productionSource = readFileSync(resolve(process.cwd(), '.github/workflows/supabase-production-migrations.yml'), 'utf8');
+const SETUP_CLI = 'supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb';
 const manualProductionApply = "success() && github.event_name == 'workflow_dispatch' && inputs.apply == true";
 const metadataHistoryCommand = 'node scripts/audit-production-migration-state.mjs --enforce-history';
 function requireReadOnlyProductionGraph(candidate: Workflow) {
@@ -147,13 +148,13 @@ function requireReadOnlyProductionGraph(candidate: Workflow) {
   const held = steps.find(step => step.name === 'Refuse generic production apply while migrations are held')!;
   expect(held.if).toBe("github.event_name == 'workflow_dispatch' && inputs.apply == true");
   expect(held.run).toContain('exit 1');
-  const cli = steps.find(step => step.uses === 'supabase/setup-cli@v1')!;
+  const cli = steps.find(step => step.uses === SETUP_CLI)!;
   const link = steps.find(step => step.name === 'Link production project')!;
   expect(cli.if).toBe(manualProductionApply); expect(link.if).toBe(manualProductionApply);
   expect(link.run).toBe('supabase link --project-ref "$SUPABASE_PROJECT_REF"');
   expect(at(steps, held)).toBeLessThan(at(steps, cli));
   expect(at(steps, held)).toBeLessThan(at(steps, link));
-  for (const step of steps.filter(step => step.uses === 'supabase/setup-cli@v1' || /(?:^|\n)\s*supabase\s/.test(step.run ?? ''))) {
+  for (const step of steps.filter(step => step.uses === SETUP_CLI || /(?:^|\n)\s*supabase\s/.test(step.run ?? ''))) {
     expect(step.if).toBe(manualProductionApply);
     expect(step.env?.SUPABASE_TELEMETRY_DISABLED).toBeUndefined();
     expect(step.env?.DO_NOT_TRACK).toBeUndefined();
@@ -191,14 +192,14 @@ describe('automatic production verification cannot initialize a remote CLI login
   });
   it('gates CLI setup and linking behind successful explicit dispatch apply', () => {
     const steps = load(productionSource).jobs['migrate-and-verify'].steps!;
-    expect(steps.find(step => step.uses === 'supabase/setup-cli@v1')?.if).toBe(manualProductionApply);
+    expect(steps.find(step => step.uses === SETUP_CLI)?.if).toBe(manualProductionApply);
     expect(steps.find(step => step.name === 'Link production project')?.if).toBe(manualProductionApply);
   });
   it('keeps the complete parsed workflow read-only automatically without weakening other gates', () => {
     requireReadOnlyProductionGraph(load(productionSource));
   });
   it.each([
-    ['automatic CLI setup', (copy: Workflow) => { delete copy.jobs['migrate-and-verify'].steps!.find(step => step.uses === 'supabase/setup-cli@v1')!.if; }],
+    ['automatic CLI setup', (copy: Workflow) => { delete copy.jobs['migrate-and-verify'].steps!.find(step => step.uses === SETUP_CLI)!.if; }],
     ['automatic linking', (copy: Workflow) => { delete copy.jobs['migrate-and-verify'].steps!.find(step => step.name === 'Link production project')!.if; }],
     ['CLI history verification', (copy: Workflow) => { copy.jobs['migrate-and-verify'].steps!.find(step => step.name === 'Verify remote migration ledger')!.run = 'supabase migration list --linked'; }],
     ['missing history enforcement', (copy: Workflow) => { copy.jobs['migrate-and-verify'].steps!.find(step => step.name === 'Verify remote migration ledger')!.run = 'node scripts/audit-production-migration-state.mjs'; }],
