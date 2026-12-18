@@ -386,6 +386,28 @@ describe('the wallet goals page', () => {
       expect(dialogTitles(screen())).toEqual(['New Savings Goal']);
     });
 
+    it('a create that never reaches the server says something went wrong, keeps the dialog and gives the Create Goal button back', async () => {
+      // The action REJECTS (offline, a dropped connection) instead of answering { ok: false }.
+      server.createGoal = async (input) => { created.push(input); throw new Error('Failed to fetch'); };
+      const tree = await openCreate();
+      await submit(form(tree), { title: 'Telescope', target: '250' });
+
+      expect(created).toHaveLength(1);
+      expect(h.toasts).toEqual({ success: [], error: [t('globalError.somethingWentWrong')] });
+      expect(server.refreshes).toBe(0);
+      const still = screen();
+      expect(dialogTitles(still)).toEqual(['New Savings Goal']);
+      // Not left spinning for good: the same form goes through once the connection is back.
+      expect(submitButton(still).props.disabled).toBe(false);
+      expect(submitButton(still).props['data-loading']).toBe(false);
+
+      server.createGoal = async (input) => { created.push(input); return { ok: true }; };
+      await submit(form(still), { title: 'Telescope', target: '250' });
+      expect(created).toHaveLength(2);
+      expect(h.toasts).toEqual({ success: ['Goal created'], error: [t('globalError.somethingWentWrong')] });
+      expect(dialogs(screen())).toHaveLength(0);
+    });
+
     it('CONTROL-B82491D3164D the name field is labelled, required in effect, and its trimmed text becomes the goal title', async () => {
       const tree = await openCreate();
       const title = field(tree, 'What are you saving for?');
@@ -586,6 +608,28 @@ describe('the wallet goals page', () => {
       await submit(form(still));
       expect(h.toasts.error).toEqual(["Not enough in Ava's Save bucket.", 'Could not fund goal']);
       expect(h.toasts.success).toEqual([]);
+    });
+
+    it('a transfer that never reaches the server says something went wrong, keeps the dialog and the amount, and gives the Move to goal button back', async () => {
+      server.fundGoal = async (input) => { funded.push(input); throw new Error('Failed to fetch'); };
+      const tree = await openFund('Red bike');
+      change(field(tree, 'Amount (USD)'), '75');
+      await submit(form(screen()));
+
+      expect(funded).toEqual([{ goalId: 'goal-bike', amountCents: 7500 }]);
+      expect(h.toasts).toEqual({ success: [], error: [t('globalError.somethingWentWrong')] });
+      expect(server.refreshes).toBe(0);
+      const still = screen();
+      expect(dialogTitles(still)).toEqual(['Fund — Red bike']);
+      expect(field(still, 'Amount (USD)').props.value).toBe('75');
+      expect(submitButton(still).props.disabled).toBe(false);
+      expect(submitButton(still).props['data-loading']).toBe(false);
+
+      server.fundGoal = async (input) => { funded.push(input); return { ok: true }; };
+      await submit(form(still));
+      expect(funded).toHaveLength(2);
+      expect(h.toasts).toEqual({ success: ['Moved $75 into Red bike'], error: [t('globalError.somethingWentWrong')] });
+      expect(dialogs(screen())).toHaveLength(0);
     });
 
     it('CONTROL-F9AB61E80B94 the amount field is labelled, takes what is typed, and an empty, zero or negative amount is refused before the server is asked', async () => {

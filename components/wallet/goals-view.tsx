@@ -211,11 +211,18 @@ function CreateGoalModal({ childOptions, onClose }: { childOptions: ChildOption[
     if (!title) return toastError(t('goalsView.giveTheGoalAName'));
     if (!Number.isFinite(target) || target <= 0) return toastError(t('goalsView.setATargetGreaterThan'));
     setLoading(true);
-    const res = await createGoalAction({
-      title, kind, targetCents: Math.round(target * 100),
-      childWalletId: childId || null, targetDate,
-    });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof createGoalAction>>;
+    try {
+      res = await createGoalAction({
+        title, kind, targetCents: Math.round(target * 100),
+        childWalletId: childId || null, targetDate,
+      });
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not create goal');
     success(t('goalsView.goalCreated'));
     onClose();
@@ -284,8 +291,15 @@ function FundGoalModal({ goal, onClose }: { goal: GoalView; onClose: () => void 
     const dollars = Number(amount);
     if (!Number.isFinite(dollars) || dollars <= 0) return toastError(t('goalsView.enterAnAmountGreaterThan'));
     setLoading(true);
-    const res = await fundGoalAction({ goalId: goal.id, amountCents: Math.round(dollars * 100) });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof fundGoalAction>>;
+    try {
+      res = await fundGoalAction({ goalId: goal.id, amountCents: Math.round(dollars * 100) });
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not fund goal');
     success(t('wallet.movedAmountIntoGoal', { amount: formatCents(Math.round(dollars * 100)), goal: goal.title }));
     onClose();
