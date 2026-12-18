@@ -4,6 +4,7 @@ import {
   ArrowLeftRight,
   ArrowRight,
   Bell,
+  Bot,
   CalendarDays,
   Check,
   CheckCircle2,
@@ -17,19 +18,28 @@ import {
   HeartPulse,
   Home,
   HousePlus,
+  Inbox,
+  Link2,
   Mail,
   MapPin,
+  MessagesSquare,
+  Network,
+  PartyPopper,
+  PhoneCall,
   PlayCircle,
   Plus,
+  ScanLine,
   ShieldCheck,
   ShoppingBasket,
   Smartphone,
   Sparkles,
-  Star,
   Tablet,
+  Ticket,
+  UserRoundCheck,
   UtensilsCrossed,
   Users,
   UsersRound,
+  Wallet,
   Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -38,6 +48,7 @@ import { getPublicStats } from '@/lib/marketing/stats';
 import { familiesNote } from '@/lib/marketing/format';
 import { DEFAULT_TILES, type TileSize, type TileWidget } from '@/lib/display/tiles';
 import { COMPETITORS } from '@/lib/migrate/competitors';
+import { SampleBadge } from '@/components/marketing/visual-mocks';
 
 const tones = {
   violet: 'border-violet-500/20 bg-violet-500/10 text-violet-400',
@@ -171,7 +182,7 @@ const FEATURE_TOPICS = [
   [GraduationCap, 'featureTopics.stayOnTopOfSchool', 'blue'],
   [Heart, 'featureTopics.healthWellness', 'pink'],
   [Home, 'featureTopics.homeManagement', 'blue'],
-  [Star, 'featureTopics.aiFamilyAssistant', 'violet'],
+  [Bot, 'featuresPage.topicBot', 'violet'],
 ] as const;
 
 export async function FeaturesReferencePage() {
@@ -273,7 +284,7 @@ export async function FeaturesReferencePage() {
             <HomeList />
           </FeatureCard>
           <FeatureCard
-            icon={Sparkles}
+            icon={Bot}
             tone="violet"
             title={t('featureCards.aiFamilyAssistant')}
             description={t('featureCards.aiFamilyAssistantBody')}
@@ -304,6 +315,9 @@ export async function FeaturesReferencePage() {
             <SwitchingList />
           </FeatureCard>
         </section>
+
+        <MoreTodayPanel />
+        <ComingSoonPanel />
 
         <section className="dark mx-0 mt-[18px] grid h-auto min-h-[105px] items-center gap-5 rounded-[13px] border border-white/[0.09] bg-[radial-gradient(circle_at_55%_0%,rgba(82,63,232,.15),transparent_46%),linear-gradient(110deg,rgba(89,48,189,.13),rgba(8,17,28,.9))] px-7 py-5 text-white sm:mx-[14px] lg:flex lg:h-[109px] lg:py-3">
           <div className="flex items-center gap-5 lg:min-w-0 lg:flex-1">
@@ -516,6 +530,78 @@ async function TrustStrip() {
   );
 }
 
+// What else works today, beyond the cards above. Every tile here is live;
+// anything still being built goes in COMING_SOON below and carries the badge.
+const MORE_TODAY: readonly [LucideIcon, Tone, string, string][] = [
+  [Users, 'violet', 'featuresPage.specialistsTitle', 'featuresPage.specialistsBody'],
+  [Inbox, 'blue', 'featuresPage.inboxTitle', 'featuresPage.inboxBody'],
+  [ScanLine, 'orange', 'featuresPage.snapTitle', 'featuresPage.snapBody'],
+  [ShieldCheck, 'green', 'featuresPage.approvalsTitle', 'featuresPage.approvalsBody'],
+  [UserRoundCheck, 'pink', 'featuresPage.caregiversTitle', 'featuresPage.caregiversBody'],
+  [Network, 'blue', 'featuresPage.treeTitle', 'featuresPage.treeBody'],
+  [HeartPulse, 'pink', 'featuresPage.careTitle', 'featuresPage.careBody'],
+  [Wallet, 'green', 'featuresPage.moneyTripsTitle', 'featuresPage.moneyTripsBody'],
+];
+
+const COMING_SOON: readonly [LucideIcon, string, string][] = [
+  [UsersRound, 'featuresPage.soonMemberBotsTitle', 'featuresPage.soonMemberBotsBody'],
+  [PhoneCall, 'featuresPage.soonPhoneTitle', 'featuresPage.soonPhoneBody'],
+  [MessagesSquare, 'featuresPage.soonChatTitle', 'featuresPage.soonChatBody'],
+  [Link2, 'featuresPage.soonLinkedTitle', 'featuresPage.soonLinkedBody'],
+  [Ticket, 'featuresPage.soonGuestPassTitle', 'featuresPage.soonGuestPassBody'],
+  [PartyPopper, 'featuresPage.soonPartyTitle', 'featuresPage.soonPartyBody'],
+];
+
+async function MoreTodayPanel() {
+  const t = await getTranslations();
+  return (
+    <section className="mt-[18px] px-0 lg:px-[14px]">
+      <div className="text-center">
+        <h2 className="text-balance text-[23px] font-bold tracking-[-0.025em]">{t('featuresPage.moreTitle')}</h2>
+        <p className="mt-1.5 text-balance text-[13px] text-white/65">{t('featuresPage.moreBody')}</p>
+      </div>
+      <ul className="mt-4 grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+        {MORE_TODAY.map(([Icon, tone, title, body]) => (
+          <li key={title} className="dark rounded-[14px] border border-white/[0.09] bg-[#08111c]/90 p-[13px] text-white">
+            <div className="flex items-center gap-2.5">
+              <SquareIcon icon={Icon} tone={tone} />
+              <h3 className="text-[13px] font-semibold tracking-[-0.01em]">{t(title)}</h3>
+            </div>
+            <p className="mt-2.5 text-[12px] leading-[18px] text-white/75">{t(body)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+async function ComingSoonPanel() {
+  const t = await getTranslations();
+  const soon = t('officeHome.status.soon');
+  return (
+    <section className="mt-[18px] px-0 lg:px-[14px]">
+      <div className="text-center">
+        <h2 className="text-balance text-[23px] font-bold tracking-[-0.025em]">{t('featuresPage.soonTitle')}</h2>
+        <p className="mt-1.5 text-balance text-[13px] text-white/65">{t('featuresPage.soonBody')}</p>
+      </div>
+      <ul className="mt-4 grid gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
+        {COMING_SOON.map(([Icon, title, body]) => (
+          <li key={title} className="dark rounded-[14px] border border-dashed border-white/[0.12] bg-[#08111c]/70 p-[13px] text-white">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <SquareIcon icon={Icon} tone="violet" />
+                <h3 className="text-[13px] font-semibold tracking-[-0.01em]">{t(title)}</h3>
+              </div>
+              <SampleBadge>{soon}</SampleBadge>
+            </div>
+            <p className="mt-2.5 text-[12px] leading-[18px] text-white/70">{t(body)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 // Keys, not copy. The `\n` line breaks these bodies used to carry were
 // measured against English word lengths and are gone with the copy, the same
 // way WORK_STEPS below dropped its own — German and Dutch compounds break in
@@ -531,11 +617,11 @@ const FLOW_CARDS = [
 // Those breaks were measured against English word lengths; German and Dutch
 // compounds break in different places, so the text wraps on its own now.
 const WORK_STEPS = [
-  [UsersRound, 'workSteps.createYourFamily', 'workSteps.createYourFamilyBody'],
-  [Mail, 'workSteps.addOrForward', 'workSteps.addOrForwardBody'],
-  [Sparkles, 'workSteps.aiGetsToWork', 'workSteps.aiGetsToWorkBody'],
-  [Users, 'workSteps.everyoneInSync', 'workSteps.everyoneInSyncBody'],
-  [CheckCircle2, 'workSteps.lifeRunsSmoother', 'workSteps.lifeRunsSmootherBody'],
+  [UsersRound, 'howItWorks.stepStart', 'howItWorks.stepStartBody'],
+  [Users, 'howItWorks.stepInvite', 'howItWorks.stepInviteBody'],
+  [Mail, 'howItWorks.stepBringIn', 'howItWorks.stepBringInBody'],
+  [Sparkles, 'howItWorks.stepAsk', 'howItWorks.stepAskBody'],
+  [CheckCircle2, 'howItWorks.stepInCharge', 'howItWorks.stepInChargeBody'],
 ] as const;
 
 export async function HowItWorksReferencePage() {
@@ -552,7 +638,7 @@ export async function HowItWorksReferencePage() {
             </h1>
             <p className="mt-[16px] max-w-[390px] text-balance text-[16px] leading-[26px] text-white/78">{t('referenceShowcases.howBubalyBody')}</p>
             <div className="mt-[20px] flex flex-wrap gap-[15px]">
-              <PrimaryButton>{t('visualMocks.getStartedFree')} <ArrowRight className="h-4 w-4" /></PrimaryButton>
+              <PrimaryButton>{t('referenceShowcases.getStartedFree')} <ArrowRight className="h-4 w-4" /></PrimaryButton>
               <OutlineButton href="#steps">{t('referenceShowcases.seeItInAction')}</OutlineButton>
             </div>
             <SocialProof />
@@ -687,7 +773,7 @@ async function MagicCapture() {
 }
 
 function Flyer({ className }: { className?: string }) {
-  return <div className={cn('bg-[#f0f0ec] p-2 text-[#17191d] shadow-lg', className)}><p className="text-[12px] font-black leading-[12px]">SPRING<br />SOCCER<br />TOURNAMENT</p><p className="mt-2 text-[10px] font-black">MAY 18-19</p><p className="mt-1 border-y border-black py-1 text-[5px] font-bold">LOCATION: RIVER PARK</p><p className="mt-2 text-[5px] font-bold leading-[7px]">CHECK IN: 8:30 AM<br />GAMES START: 9:00 AM</p><div className="absolute bottom-2 right-1 grid h-10 w-10 place-items-center rounded-full border-[5px] border-[#15181b] text-[17px]">⚽</div></div>;
+  return <div className={cn('bg-[#f0f0ec] p-2 text-[#17191d] shadow-lg', className)}><p className="text-[12px] font-black leading-[12px]">SPRING<br />SOCCER<br />TOURNAMENT</p><p className="mt-2 text-[10px] font-black">MAY 18-19</p><p className="mt-1 border-y border-black py-1 text-[5px] font-bold">LOCATION: RIVERSIDE PARK</p><p className="mt-2 text-[5px] font-bold leading-[7px]">CHECK IN: 8:30 AM<br />GAMES START: 9:00 AM</p><div className="absolute bottom-2 right-1 grid h-10 w-10 place-items-center rounded-full border-[5px] border-[#15181b] text-[17px]">⚽</div></div>;
 }
 
 async function MagicDetails() {
@@ -707,8 +793,8 @@ async function FamilyWorkflowPanel() {
     [t('referenceShowcases.morningReady'), t('referenceShowcases.schedulesRemindersAndHandoffsIn')],
     [t('referenceShowcases.schoolPaperwork'), t('referenceShowcases.turnFormsAndMessagesInto')],
     [t('referenceShowcases.dinnerPlanned'), t('referenceShowcases.coordinateMealsGroceriesAndFamily')],
-    [t('referenceShowcases.everyoneAligned'), t('referenceShowcases.keepSharedPlansCurrentWithout')],
-    [t('referenceShowcases.weekendsProtected'), t('referenceShowcases.seeCommitmentsEarlyAndMake')],
+    [t('referenceShowcases.sitterCovered'), t('referenceShowcases.sitterCoveredBody')],
+    [t('referenceShowcases.careCheckedOn'), t('referenceShowcases.careCheckedOnBody')],
   ];
   return (
     <section className="dark relative mt-[21px] rounded-[15px] border border-white/[0.08] bg-[#06101a]/[0.78] px-12 pb-3 pt-[6px] text-white">

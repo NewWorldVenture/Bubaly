@@ -53,6 +53,7 @@ const CONSTANT_HOST: Record<string, string> = {
   'lib/blog/posts.ts': 'overrides the Supabase client fetch; the URL is the project URL',
   'lib/health/probe.ts': 'the Supabase URL from env, plus a fixed path',
   'lib/marketing/visitor.ts': 'same-origin relative paths to this app own API',
+  'lib/admin/service-capacity/providers.ts': 'hosts are literal (api.supabase.com, api.vercel.com, api.github.com, openrouter.ai); only encoded path segments from server env and query params vary',
   'lib/bubaly-runtime/dispatch-client.ts': 'BOT_RUNTIME_ORIGIN from server env, checked by createPersonalRuntimeClient (https, no credentials, path or query) before this call; only the fixed signed bridge path varies',
 };
 
