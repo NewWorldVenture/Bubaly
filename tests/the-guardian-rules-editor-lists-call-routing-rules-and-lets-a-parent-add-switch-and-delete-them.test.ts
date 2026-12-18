@@ -13,6 +13,7 @@ import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { allByName, byName, change, click, has, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { describeDbError } from '@/lib/supabase/errors';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const env = vi.hoisted(() => ({
@@ -261,7 +262,123 @@ describe('the list of routing rules', () => {
   });
 });
 
+describe('what a rule row shows for conditions that are not really set', () => {
+  it('shows no stray 0 for a rule whose condition lists are empty rather than missing', async () => {
+    rules = [{ ...FAMILY, id: 'r-open', name: 'Open line', priority: 3, condition_trust_levels: [], condition_days_of_week: [], condition_contexts: [] }];
+    expect(summary(row(screen(), 'r-open'))).toBe('→ Ring Immediately');
+    await click(byName(row(screen(), 'r-open'), 'Expand', 'button'));
+    expect(text(row(screen(), 'r-open'))).toBe('Open line#3→ Ring Immediately');
+  });
+
+  it('shows no time window for a rule that has only one end of one, because the matcher applies none', async () => {
+    rules = [
+      { ...FAMILY, id: 'r-start', name: 'Start only', priority: 1, condition_time_start: '22:00' },
+      { ...FAMILY, id: 'r-end', name: 'End only', priority: 2, condition_time_end: '07:00' },
+    ];
+    expect(summary(row(screen(), 'r-start'))).toBe('→ Ring Immediately');
+    expect(summary(row(screen(), 'r-end'))).toBe('→ Ring Immediately');
+    await click(byName(row(screen(), 'r-start'), 'Expand', 'button'));
+    expect(text(row(screen(), 'r-start'))).toBe('Start only#1→ Ring Immediately');
+  });
+
+  it('shows an expanded rule\'s contexts by name, not by stored slug', async () => {
+    rules = [{ ...NIGHT, condition_contexts: ['do_not_disturb', 'sleeping'] }];
+    await click(byName(row(screen(), 'r-night'), 'Expand', 'button'));
+    expect(text(row(screen(), 'r-night'))).toContain('Context🔕 Do Not Disturb, 😴 Sleeping');
+    expect(has(row(screen(), 'r-night'), 'do_not_disturb')).toBe(false);
+  });
+});
+
+describe('a tap that never reaches the server', () => {
+  const offline = new TypeError('Failed to fetch');
+
+  it('CONTROL-480651290836 the switch stays where it was and says why', async () => {
+    env.toggle.mockRejectedValue(offline);
+    await click(byName(row(screen(), 'r-night'), 'Toggle', 'button'));
+    expect(env.toggle.mock.calls).toEqual([['r-night', false]]);
+    expect(byName(row(screen(), 'r-night'), 'Toggle', 'button').props['aria-checked']).toBe(true);
+    expect(h.toasts.error).toEqual([describeDbError(offline, 'Could not update the Guardian routing rule.')]);
+    expect(h.toasts.error[0].trim()).not.toBe('');
+    expect(h.toasts.success).toEqual([]);
+  });
+
+  it('CONTROL-90B978B38F68 the delete button keeps the rule and says why', async () => {
+    env.remove.mockRejectedValue(offline);
+    await click(byName(row(screen(), 'r-night'), 'Delete', 'button'));
+    expect(env.remove.mock.calls).toEqual([['r-night']]);
+    expect(ruleRows(screen()).map((node) => node.key)).toEqual(['r-family', 'r-night']);
+    expect(h.toasts.error).toEqual([describeDbError(offline, 'Could not delete the Guardian routing rule.')]);
+    expect(h.toasts.success).toEqual([]);
+  });
+
+  it('CONTROL-D06AF7AF0A61 the Create Rule button comes back from Creating…, keeps what was typed and says why', async () => {
+    env.create.mockRejectedValue(offline);
+    await openDialog();
+    named('Typed offline');
+    await createRule();
+
+    const tree = screen();
+    expect(h.toasts.error).toEqual([describeDbError(offline, 'Could not create the Guardian routing rule.')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(dialogs(tree)).toHaveLength(1);
+    expect(allByName(dialogs(tree)[0], 'Creating…', 'button')).toHaveLength(0);
+    expect(byName(dialogs(tree)[0], 'Create Rule', 'button').props.disabled).toBe(false);
+    expect(byPlaceholder(tree, NAME_PLACEHOLDER, 'input').props.value).toBe('Typed offline');
+    expect(ruleRows(tree).map((node) => node.key)).toEqual(['r-family', 'r-night']);
+  });
+});
+
 describe('the new rule dialog', () => {
+  const HALF_WINDOW = 'Set both a start and an end time, or leave both empty. With only one, the rule would apply at any hour.';
+  const alerts = (tree: ReactNode) => nodes(dialogs(tree)[0]).filter((node) => node.props.role === 'alert').map((node) => text(node));
+
+  it('CONTROL-1EAAAC2B32E7 CONTROL-C22682C22628 a window with only one end cannot be saved, and the dialog says what to do', async () => {
+    await openDialog();
+    expect(alerts(named('Half a window'))).toEqual([]);
+
+    // Start without end.
+    change(labelled(screen(), 'Time Start').input, '22:00');
+    let tree = screen();
+    expect(alerts(tree)).toEqual([HALF_WINDOW]);
+    const blocked = byName(dialogs(tree)[0], 'Create Rule', 'button');
+    expect(blocked.props.disabled).toBe(true);
+    await click(blocked);
+    expect(env.create).not.toHaveBeenCalled();
+
+    // Both ends: the rule can be saved.
+    change(labelled(screen(), 'Time End').input, '07:00');
+    tree = screen();
+    expect(alerts(tree)).toEqual([]);
+    expect(byName(dialogs(tree)[0], 'Create Rule', 'button').props.disabled).toBe(false);
+
+    // End without start is half a window too.
+    change(labelled(screen(), 'Time Start').input, '');
+    tree = screen();
+    expect(alerts(tree)).toEqual([HALF_WINDOW]);
+    expect(byName(dialogs(tree)[0], 'Create Rule', 'button').props.disabled).toBe(true);
+    expect(env.create).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['0', 1], ['-5', 1], ['5000', 999], ['', 100], ['42', 42],
+  ])('CONTROL-62EC22717E0D a priority typed as "%s" is saved, and listed, as %i: inside the 1–999 the field states', async (typed, kept) => {
+    const caption = 'Priority (lower = higher priority)';
+    change(labelled(await openDialog(), caption).input, typed);
+    named();
+    const saved = await createRule();
+    expect(saved.priority).toBe(kept);
+    expect(has(row(screen(), 'r-new'), `#${kept}`)).toBe(true);
+  });
+
+  it('CONTROL-71CDAC140EA8 the rule name is saved, and listed, without the spaces typed around it', async () => {
+    await openDialog();
+    named('  Quiet hours  ');
+    const saved = await createRule();
+    expect(saved.name).toBe('Quiet hours');
+    const names = nodes(row(screen(), 'r-new')).filter((node) => node.type === 'span' && text(node).includes('Quiet hours')).map((node) => text(node));
+    expect(names).toEqual(['Quiet hours']);
+  });
+
   it('CONTROL-670B006360F0 the New Rule button opens a dialog named by its heading', async () => {
     const before = screen();
     expect(dialogs(before)).toHaveLength(0);
@@ -455,7 +572,9 @@ describe('the new rule dialog', () => {
     const saved = await createRule();
     expect(saved.condition_contexts).toEqual(['do_not_disturb', 'driving']);
     await click(byName(row(screen(), 'r-new'), 'Expand', 'button'));
-    expect(has(row(screen(), 'r-new'), 'Context')).toBe(true);
+    // Under the names the buttons carry, not the stored slugs.
+    expect(text(row(screen(), 'r-new'))).toContain('Context🔕 Do Not Disturb, 🚗 Driving');
+    expect(has(row(screen(), 'r-new'), 'do_not_disturb')).toBe(false);
   });
 
   it('CONTROL-E37BF9CBF666 the caller pattern field is saved and shown when the new rule is expanded', async () => {

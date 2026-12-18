@@ -12770,6 +12770,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Niveaux de confiance (l'un d'eux)",
   "rulesEditor.deleteRuleQ": "Supprimer cette règle ?",
   "rulesEditor.deleteRuleBody": "Ce que cette règle acheminait ou bloquait revient au comportement par défaut. Cette action est irréversible.",
+  "rulesEditor.setBothTimes": "Indiquez une heure de début et une heure de fin, ou laissez les deux vides. Avec une seule, la règle s’appliquerait à toute heure.",
   "run.invalidRequestBody": "Corps de requête invalide.",
   "run.missingOrInvalidProvider": "Fournisseur manquant ou invalide.",
   "run.tooManySyncRequestsPlease": "Trop de requêtes de synchronisation. Veuillez réessayer dans un instant.",

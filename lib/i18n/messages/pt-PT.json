@@ -12769,6 +12769,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Níveis de confiança (qualquer um destes)",
   "rulesEditor.deleteRuleQ": "Eliminar esta regra?",
   "rulesEditor.deleteRuleBody": "Aquilo que esta regra encaminhava ou bloqueava volta à predefinição. Isto não pode ser anulado.",
+  "rulesEditor.setBothTimes": "Indique a hora de início e a hora de fim, ou deixe ambas vazias. Só com uma, a regra aplicar-se-ia a qualquer hora.",
   "run.invalidRequestBody": "Corpo do pedido inválido.",
   "run.missingOrInvalidProvider": "Fornecedor em falta ou inválido.",
   "run.tooManySyncRequestsPlease": "Demasiados pedidos de sincronização. Tente novamente em breve.",

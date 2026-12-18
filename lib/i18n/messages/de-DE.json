@@ -12768,6 +12768,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Vertrauensstufen (eine davon)",
   "rulesEditor.deleteRuleQ": "Diese Regel löschen?",
   "rulesEditor.deleteRuleBody": "Was diese Regel weitergeleitet oder blockiert hat, fällt auf die Standardeinstellung zurück. Das kann nicht rückgängig gemacht werden.",
+  "rulesEditor.setBothTimes": "Legen Sie Start- und Endzeit fest oder lassen Sie beide leer. Mit nur einer Angabe würde die Regel zu jeder Uhrzeit gelten.",
   "run.invalidRequestBody": "Ungültiger Anfragetext.",
   "run.missingOrInvalidProvider": "Anbieter fehlt oder ist ungültig.",
   "run.tooManySyncRequestsPlease": "Zu viele Synchronisierungsanfragen. Bitte versuchen Sie es in Kürze erneut.",

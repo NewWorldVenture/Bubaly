@@ -12770,6 +12770,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Livelli di fiducia (uno qualsiasi)",
   "rulesEditor.deleteRuleQ": "Eliminare questa regola?",
   "rulesEditor.deleteRuleBody": "Ciò che questa regola instradava o bloccava torna al comportamento predefinito. L’operazione non può essere annullata.",
+  "rulesEditor.setBothTimes": "Imposta sia l’ora di inizio sia quella di fine, oppure lascia vuote entrambe. Con una sola, la regola varrebbe a qualsiasi ora.",
   "run.invalidRequestBody": "Corpo della richiesta non valido.",
   "run.missingOrInvalidProvider": "Provider mancante o non valido.",
   "run.tooManySyncRequestsPlease": "Troppe richieste di sincronizzazione. Riprova tra poco.",

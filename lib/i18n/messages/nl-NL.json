@@ -12768,6 +12768,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Vertrouwensniveaus (een van deze)",
   "rulesEditor.deleteRuleQ": "Deze regel verwijderen?",
   "rulesEditor.deleteRuleBody": "Wat deze regel doorstuurde of blokkeerde valt terug op de standaardinstelling. Dit kan niet ongedaan worden gemaakt.",
+  "rulesEditor.setBothTimes": "Stel zowel een start- als een eindtijd in, of laat beide leeg. Met maar één van de twee zou de regel op elk uur gelden.",
   "run.invalidRequestBody": "Ongeldige aanvraaginhoud.",
   "run.missingOrInvalidProvider": "Provider ontbreekt of is ongeldig.",
   "run.tooManySyncRequestsPlease": "Te veel synchronisatieverzoeken. Probeer het zo dadelijk opnieuw.",

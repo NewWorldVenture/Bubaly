@@ -12955,6 +12955,7 @@
   "rulesEditor.trustLevelsAnyOfThese": "Trust Levels (any of these)",
   "rulesEditor.deleteRuleQ": "Delete this rule?",
   "rulesEditor.deleteRuleBody": "Whatever this rule was routing or blocking goes back to the default. This can’t be undone.",
+  "rulesEditor.setBothTimes": "Set both a start and an end time, or leave both empty. With only one, the rule would apply at any hour.",
   "run.invalidRequestBody": "Invalid request body.",
   "run.missingOrInvalidProvider": "Missing or invalid provider.",
   "run.tooManySyncRequestsPlease": "Too many sync requests. Please try again shortly.",
