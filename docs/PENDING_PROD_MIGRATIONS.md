@@ -6798,7 +6798,7 @@ local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
 
-### `20261218174500` — every member gets a personal bot — unapplied
+### `20261218174500` — every member gets a personal bot — applied 2026-12-18 (live version `20261218202258`)
 
 `20261218174500_every_member_gets_a_personal_bot.sql`, on top of
 `20261218150000`. Adds to `family_os_member_bots` what the member sets up
@@ -6811,6 +6811,14 @@ retires it (paused, no busy-time sharing, real addresses in
 `member_bot_identities` released when that table exists) when they leave,
 brings it back when they return, and clamps it when their role changes. A
 backfill gives every active member a bot and retires the bots of inactive
-ones. Additive only: columns, constraints, functions and triggers. Probe:
+ones. It also adds `shape`, `color` and `image_path`, makes the
+`member_id` foreign key cascade on update, and creates the private
+`member-bot-avatars` bucket (WebP, 512 KB, no storage policies). Probe:
 `docs/audit/every-member-gets-a-personal-bot-check.sql` (passes on the local
 harness with 20261218150000 applied first).
+
+Applied live on 2026-12-18 on the owner's yes, after a restore point
+(schema `restore_member_bots_20261218`: the bot table, which held 0 rows, and
+its constraint and trigger list). Checked after: 553 bots for 553 active
+members, none missing, none retired; the bucket is private with no policies;
+both triggers are in place.
