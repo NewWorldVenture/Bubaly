@@ -65,7 +65,7 @@ jobs:
           const flags = new Set((process.env.PROBE_VARIANT || 'base').split('+'));
           const inner = base.webpack;
           const config = { ...base, experimental: { ...base.experimental } };
-if (flags.has('nomin')) config.experimental.serverMinification = false;
+          if (flags.has('nomin')) config.experimental.serverMinification = false;
           config.webpack = (webpackConfig, ctx) => {
             const out = inner ? inner(webpackConfig, ctx) : webpackConfig;
             if (flags.has('nocache') && !ctx.dev) out.cache = false;
