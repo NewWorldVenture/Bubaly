@@ -29,11 +29,11 @@ export type RevisionDate = `${number}-${number}-${number}`;
  * disagree. These must reflect an actual policy revision, not a deploy.
  */
 export const LEGAL_REVISED = {
-  '/privacy': '2026-10-23',
-  '/terms': '2026-10-04',
+  '/privacy': '2026-12-18',
+  '/terms': '2026-12-18',
   '/terms/guest-passes': '2026-12-18',
   '/cookies': '2026-06-24',
-  '/acceptable-use': '2026-06-24',
+  '/acceptable-use': '2026-12-18',
 } as const satisfies Record<string, RevisionDate>;
 
 /**
@@ -43,17 +43,17 @@ export const LEGAL_REVISED = {
  * an observation rather than a guess.
  */
 export const PAGE_REVISED = {
-  '': '2026-10-04',
-  '/features': '2026-09-08',
-  '/how-it-works': '2026-09-07',
+  '': '2026-12-18',
+  '/features': '2026-12-18',
+  '/how-it-works': '2026-12-18',
   '/pricing': '2026-10-04',
-  '/ai': '2026-09-09',
-  '/mobile': '2026-10-04',
-  '/family-display': '2026-09-09',
-  '/security': '2026-10-23',
-  '/faq': '2026-10-23',
-  '/blog': '2026-09-07',
-  '/contact': '2026-09-07',
+  '/ai': '2026-12-18',
+  '/mobile': '2026-12-18',
+  '/family-display': '2026-12-18',
+  '/security': '2026-12-18',
+  '/faq': '2026-12-18',
+  '/blog': '2026-12-18',
+  '/contact': '2026-12-18',
 } as const satisfies Record<string, RevisionDate>;
 
 /** Every hand-written public page, legal included. */
