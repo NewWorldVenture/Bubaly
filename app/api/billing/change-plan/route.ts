@@ -6,7 +6,7 @@ import { wroteNoRows } from '@/lib/supabase/errors';
 import { stripeFromKey, STRIPE_PLANS } from '@/lib/stripe';
 import { getStripeSettings, effectiveSecretKey } from '@/lib/stripe/settings';
 import { isAdmin } from '@/lib/constants/roles';
-import { canChangeSubscriptionInPlace, slugToStripePlan } from '@/lib/billing/plans';
+import { canChangeSubscriptionInPlace, isPurchasablePlan, slugToStripePlan } from '@/lib/billing/plans';
 import { canonicalStripePlan, isStripePlanKey, verifyStripePlanPrice } from '@/lib/billing/price-catalog';
 import { rememberStripeCustomer } from '@/lib/billing/customer-ref';
 import { enforceRequestRateLimit } from '@/lib/server/request-rate-limit';
@@ -90,6 +90,10 @@ export async function POST(req: NextRequest) {
     }
     const familyId = ctx.active.familyId;
     if (!isStripePlanKey(plan)) {
+      return NextResponse.json({ error: t('changePlan.invalidPlan') }, { status: 400 });
+    }
+    // One-plan mode (lib/constants/single-plan.ts) no longer sells Family Basic.
+    if (!isPurchasablePlan(canonicalStripePlan(plan))) {
       return NextResponse.json({ error: t('changePlan.invalidPlan') }, { status: 400 });
     }
     const priceId = STRIPE_PLANS[plan];

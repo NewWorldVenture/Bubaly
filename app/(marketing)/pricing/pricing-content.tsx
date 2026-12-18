@@ -33,6 +33,7 @@ import {
   PLUS_ANNUAL_CENTS,
 } from '@/lib/constants/plans';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { isSinglePlanMode, SINGLE_PLAN, singlePlanFeatureKeys } from '@/lib/constants/single-plan';
 import { formatCents } from '@/lib/wallet/ledger';
 
 type Period = BillingPeriod;
@@ -50,6 +51,9 @@ export type PricingCaseStudy = {
 
 const basicSavings = Math.round((1 - BASIC_ANNUAL_CENTS / (BASIC_MONTHLY_CENTS * 12)) * 100);
 const plusSavings  = Math.round((1 - PLUS_ANNUAL_CENTS  / (PLUS_MONTHLY_CENTS  * 12)) * 100);
+// One-plan mode (lib/constants/single-plan.ts): one card, everything included.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
+const SINGLE_PLAN_FEATURES = [{ section: 'pricingSinglePlan.section', items: singlePlanFeatureKeys() }];
 
 // ── Feature lists ──────────────────────────────────────────────────────────
 const FREE_FEATURES = [
@@ -544,59 +548,80 @@ export function PricingContent({
               </button>
               {yearly && (
                 <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  {tr('pricingPricingContent.saveUpTo')} {basicSavings}%
+                  {tr('pricingPricingContent.saveUpTo')} {SINGLE_PLAN_MODE ? plusSavings : basicSavings}%
                 </span>
               )}
             </div>
           </div>
         </section>
 
-        {/* Plan cards — responsive 1 / 2 / 3 columns */}
-        <section className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          <PlanCard
-            name={tr(trialCopy.labelKey)}
-            goal={tr(trialCopy.goalKey)}
-            icon={<Zap className="h-7 w-7 text-white/60" />}
-            price={tr('pricingContent.free')}
-            priceSub={tr('pricingContent.familyBasicFor5Days')}
-            outcomes={trialCopy.outcomes}
-            cta={tr('pricingContent.startYourFreeTrial')}
-            ctaHref="/signup"
-            prelude={tr('pricingContent.yourFreeTrialIncludesFamily')}
-            featureSections={FREE_FEATURES}
-          />
-
-          <PlanCard
-            name={tr(basicCopy.labelKey)}
-            goal={tr(basicCopy.goalKey)}
-            icon={<Crown className="h-7 w-7 text-yellow-400" />}
-            price={basicPrice}
-            priceSub={basicPriceSub}
-            perDay={basicPerDay}
-            outcomes={basicCopy.outcomes}
-            cta={tr('pricingContent.startFamilyBasic')}
-            ctaHref={`/signup?plan=basic&billing=${period}`}
-            featured
-            badge="MOST POPULAR"
-            prelude={tr('pricingContent.familyBasicAlsoIncludes')}
-            featureSections={BASIC_FEATURES}
-          />
-
-          <PlanCard
-            name={tr(plusCopy.labelKey)}
-            goal={tr(plusCopy.goalKey)}
-            icon={<Sparkles className="h-7 w-7 text-violet-400" />}
-            price={plusPrice}
-            priceSub={plusPriceSub}
-            perDay={plusPerDay}
-            footnote={tr('pricingValue.cancelAnytime')}
-            outcomes={plusCopy.outcomes}
-            cta={tr('pricingContent.startFamily')}
-            ctaHref={`/signup?plan=plus&billing=${period}`}
-            prelude={tr('pricingContent.everythingInFamilyBasicPlus')}
-            featureSections={PLUS_FEATURES}
-          />
-        </section>
+        {SINGLE_PLAN_MODE ? (
+          <section className="mx-auto mt-10 max-w-xl sm:mt-12">
+            <PlanCard
+              name={SINGLE_PLAN.name}
+              goal={tr('pricingSinglePlan.goal')}
+              icon={<Sparkles className="h-7 w-7 text-violet-400" />}
+              price={plusPrice}
+              priceSub={plusPriceSub}
+              perDay={plusPerDay}
+              // The yearly plan is non-refundable (lib/constants/single-plan.ts).
+              footnote={yearly ? tr('pricingSinglePlan.annualNoRefund') : tr('pricingValue.cancelAnytime')}
+              outcomes={plusCopy.outcomes}
+              cta={tr('pricingContent.startYourFreeTrial')}
+              ctaHref={`/signup?plan=plus&billing=${period}`}
+              featured
+              prelude={tr('pricingSinglePlan.prelude')}
+              featureSections={SINGLE_PLAN_FEATURES}
+            />
+          </section>
+        ) : (
+          /* Plan cards — responsive 1 / 2 / 3 columns */
+          <section className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <PlanCard
+              name={tr(trialCopy.labelKey)}
+              goal={tr(trialCopy.goalKey)}
+              icon={<Zap className="h-7 w-7 text-white/60" />}
+              price={tr('pricingContent.free')}
+              priceSub={tr('pricingContent.familyBasicFor5Days')}
+              outcomes={trialCopy.outcomes}
+              cta={tr('pricingContent.startYourFreeTrial')}
+              ctaHref="/signup"
+              prelude={tr('pricingContent.yourFreeTrialIncludesFamily')}
+              featureSections={FREE_FEATURES}
+            />
+  
+            <PlanCard
+              name={tr(basicCopy.labelKey)}
+              goal={tr(basicCopy.goalKey)}
+              icon={<Crown className="h-7 w-7 text-yellow-400" />}
+              price={basicPrice}
+              priceSub={basicPriceSub}
+              perDay={basicPerDay}
+              outcomes={basicCopy.outcomes}
+              cta={tr('pricingContent.startFamilyBasic')}
+              ctaHref={`/signup?plan=basic&billing=${period}`}
+              featured
+              badge="MOST POPULAR"
+              prelude={tr('pricingContent.familyBasicAlsoIncludes')}
+              featureSections={BASIC_FEATURES}
+            />
+  
+            <PlanCard
+              name={tr(plusCopy.labelKey)}
+              goal={tr(plusCopy.goalKey)}
+              icon={<Sparkles className="h-7 w-7 text-violet-400" />}
+              price={plusPrice}
+              priceSub={plusPriceSub}
+              perDay={plusPerDay}
+              footnote={tr('pricingValue.cancelAnytime')}
+              outcomes={plusCopy.outcomes}
+              cta={tr('pricingContent.startFamily')}
+              ctaHref={`/signup?plan=plus&billing=${period}`}
+              prelude={tr('pricingContent.everythingInFamilyBasicPlus')}
+              featureSections={PLUS_FEATURES}
+            />
+          </section>
+        )}
 
         {/* What you're paying for — the tier matrix and the three-source
             panel, now BELOW the plan cards: the prices are what a visitor
@@ -626,7 +651,8 @@ export function PricingContent({
           </section>
         )}
 
-        <FeatureMatrixTable matrix={featureMatrix} />
+        {/* Every feature is in the one plan, so there is no tier table to show. */}
+        {!SINGLE_PLAN_MODE && <FeatureMatrixTable matrix={featureMatrix} />}
 
         <TrustStrip
           familiesNote={familiesNote(tr, familiesCount, locale.code)}

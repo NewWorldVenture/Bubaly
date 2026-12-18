@@ -17324,5 +17324,17 @@
   "botCatalog.personal": "Bots pessoais",
   "botCatalog.privacy": "Os bots pessoais não fazem parte da hierarquia familiar. As conversas privadas nunca são apresentadas aqui.",
   "botCatalog.back": "Voltar",
-  "botCatalog.notice": "Este catálogo mostra funções, não bots ativos. Aqui não é possível editar ou recriar bots."
+  "botCatalog.notice": "Este catálogo mostra funções, não bots ativos. Aqui não é possível editar ou recriar bots.",
+  "pricingSinglePlan.goal": "Um só plano. Tudo incluído, para toda a família.",
+  "pricingSinglePlan.prelude": "Começa com um teste gratuito de 5 dias de tudo.",
+  "pricingSinglePlan.section": "Tudo incluído",
+  "pricingSinglePlan.wholeFamily": "Todas as funcionalidades do Bubaly, para toda a família",
+  "pricingSinglePlan.unlimitedMembers": "Membros da família ilimitados",
+  "pricingSinglePlan.familyBot": "Bubaly Bot, o chefe de gabinete da tua família",
+  "pricingSinglePlan.familyEmail": "Um endereço de email @bubaly.com para a tua família",
+  "pricingSinglePlan.annualNoRefund": "Os planos anuais são pagos antecipadamente e não são reembolsáveis. Cancela quando quiseres para parar a próxima renovação.",
+  "pricingSinglePlan.bots": "Bubaly Bot, o chefe de gabinete da sua família, mais um bot pessoal para cada membro",
+  "pricingSinglePlan.emails": "Um endereço de email @bubaly.com para a família e para cada membro",
+  "pricingSinglePlan.unlimitedAi": "Assistente de IA ilimitado, resumos, centro de comando e piloto automático",
+  "pricingSinglePlan.everyTool": "Calendário, listas, refeições, tarefas, escola, desporto, saúde, viagens e finanças"
 }

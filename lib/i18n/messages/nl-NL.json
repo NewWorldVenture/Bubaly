@@ -17324,5 +17324,17 @@
   "botCatalog.personal": "Persoonlijke bots",
   "botCatalog.privacy": "Persoonlijke bots staan los van de gezinshiërarchie. Privégesprekken worden hier niet getoond.",
   "botCatalog.back": "Terug",
-  "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet."
+  "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet.",
+  "pricingSinglePlan.goal": "Eén abonnement. Alles inbegrepen, voor het hele gezin.",
+  "pricingSinglePlan.prelude": "Begint met een gratis proefperiode van 5 dagen met alles.",
+  "pricingSinglePlan.section": "Alles inbegrepen",
+  "pricingSinglePlan.wholeFamily": "Elke Bubaly-functie, voor het hele gezin",
+  "pricingSinglePlan.unlimitedMembers": "Onbeperkt aantal gezinsleden",
+  "pricingSinglePlan.familyBot": "Bubaly Bot, de stafchef van je gezin",
+  "pricingSinglePlan.familyEmail": "Een @bubaly.com-e-mailadres voor je gezin",
+  "pricingSinglePlan.annualNoRefund": "Jaarabonnementen worden vooraf betaald en niet terugbetaald. Zeg op elk moment op om de volgende verlenging te stoppen.",
+  "pricingSinglePlan.bots": "Bubaly Bot, de stafchef van je gezin, plus een persoonlijke bot voor elk gezinslid",
+  "pricingSinglePlan.emails": "Een @bubaly.com-e-mailadres voor het gezin en voor elk gezinslid",
+  "pricingSinglePlan.unlimitedAi": "Onbeperkte AI-assistent, briefings, commandocentrum en automatische piloot",
+  "pricingSinglePlan.everyTool": "Agenda, lijsten, maaltijden, klusjes, school, sport, gezondheid, reizen en financiën"
 }

@@ -7,7 +7,7 @@ import { canonicalStripePlan, isStripePlanKey, verifyStripePlanPrice } from '@/l
 import { rememberStripeCustomer } from '@/lib/billing/customer-ref';
 import { getStripeSettings, effectiveSecretKey } from '@/lib/stripe/settings';
 import { isAdmin } from '@/lib/constants/roles';
-import { canChangeSubscriptionInPlace } from '@/lib/billing/plans';
+import { canChangeSubscriptionInPlace, isPurchasablePlan } from '@/lib/billing/plans';
 import { reviewBillingPath } from '@/lib/billing/review-selection';
 import { enforceRequestRateLimit } from '@/lib/server/request-rate-limit';
 import { readBoundedRequestJson } from '@/lib/server/bounded-request-body';
@@ -46,6 +46,8 @@ export async function POST(req: NextRequest) {
     }
     const { plan } = (body.value && typeof body.value === 'object' ? body.value : {}) as { plan?: unknown };
     if (!isStripePlanKey(plan)) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
+    // One-plan mode (lib/constants/single-plan.ts) no longer sells Family Basic.
+    if (!isPurchasablePlan(canonicalStripePlan(plan))) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
     const priceId = STRIPE_PLANS[plan];
     if (!priceId) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
 

@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { currentStripePriceId } from '@/lib/billing/price-catalog';
+import { isSinglePlanMode } from '@/lib/constants/single-plan';
 
 let stripeClient: Stripe | null = null;
 
@@ -39,8 +40,15 @@ export function stripeFromKey(secretKey?: string | null): Stripe {
 export const STRIPE_PLANS = {
   basic_monthly: currentStripePriceId('basic_monthly', process.env.STRIPE_PRICE_BASIC_MONTHLY ?? process.env.STRIPE_PRICE_FAMILY_MONTHLY ?? ''),
   basic_annual: currentStripePriceId('basic_annual', process.env.STRIPE_PRICE_BASIC_ANNUAL ?? process.env.STRIPE_PRICE_FAMILY_ANNUAL ?? ''),
-  plus_monthly: currentStripePriceId('plus_monthly', process.env.STRIPE_PRICE_PLUS_MONTHLY ?? ''),
-  plus_annual: currentStripePriceId('plus_annual', process.env.STRIPE_PRICE_PLUS_ANNUAL ?? ''),
+  // In one-plan mode the `plus` keys sell the one plan, at its own Stripe
+  // prices (lib/constants/single-plan.ts). Unset means checkout has no price to
+  // offer, never that it falls back to the Family+ price.
+  plus_monthly: isSinglePlanMode()
+    ? (process.env.STRIPE_PRICE_PLAN_MONTHLY ?? '')
+    : currentStripePriceId('plus_monthly', process.env.STRIPE_PRICE_PLUS_MONTHLY ?? ''),
+  plus_annual: isSinglePlanMode()
+    ? (process.env.STRIPE_PRICE_PLAN_ANNUAL ?? '')
+    : currentStripePriceId('plus_annual', process.env.STRIPE_PRICE_PLUS_ANNUAL ?? ''),
   // Legacy keys — kept so any older client/links keep working. They resolve to
   // the Basic price (the former single "Family" plan is now Family Basic).
   family_monthly: currentStripePriceId('family_monthly', process.env.STRIPE_PRICE_FAMILY_MONTHLY ?? process.env.STRIPE_PRICE_BASIC_MONTHLY ?? ''),

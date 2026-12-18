@@ -15,6 +15,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import type Stripe from 'stripe';
 import { canChangeSubscriptionInPlace } from '@/lib/billing/plans';
+import { checkoutNoRefundText } from '@/lib/constants/single-plan';
 import { serviceFeeAddInvoiceItems, type ServiceFeeConfig } from '@/lib/stripe/service-fee';
 import type { createServiceClient } from '@/lib/supabase/server';
 
@@ -207,6 +208,10 @@ export async function createSubscriptionCheckout(
     subscription_data: { metadata: { family_id: input.familyId } },
     allow_promotion_codes: true,
   };
+  // The one plan's yearly price is non-refundable; Checkout says so above the
+  // pay button (lib/constants/single-plan.ts).
+  const noRefundText = checkoutNoRefundText(input.plan);
+  if (noRefundText) params.custom_text = { submit: { message: noRefundText } };
   // Two concurrent requests that both found nothing open get ONE session from
   // Stripe. The sessions this call expired are part of the key, so a later
   // return to a plan whose session was expired starts a fresh one rather than
@@ -214,7 +219,7 @@ export async function createSubscriptionCheckout(
   // parameters is an idempotency error from Stripe, not a session.
   const bucket = Math.floor(now.getTime() / IDEMPOTENCY_BUCKET_MS);
   const idempotencyKey = `bubaly-checkout-${createHash('sha256')
-    .update([input.familyId, input.customerId, input.plan, input.priceId, bucket, ...expired, ...feeItems.map((item) => `fee:${item.price}`)].join('|'))
+    .update([input.familyId, input.customerId, input.plan, input.priceId, bucket, noRefundText ? 'no-refund-note' : '', ...expired, ...feeItems.map((item) => `fee:${item.price}`)].join('|'))
     .digest('hex').slice(0, 48)}`;
   const session = await stripe.checkout.sessions.create(params, { idempotencyKey });
   return { id: session.id, url: session.url, reused: false };
