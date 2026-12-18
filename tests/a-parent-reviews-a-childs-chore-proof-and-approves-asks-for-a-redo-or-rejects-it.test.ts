@@ -257,6 +257,21 @@ describe('the mission review card', () => {
     expect(sent(actions.approve)).toEqual({ submission_id: 'sub-7c1', score: '72', cash_cents: '325' });
   });
 
+  it('CONTROL-F9824AA4C6A7 the adjusted amount field refuses a negative reward, in points and in cents', async () => {
+    // The server writes the override straight into points_awarded /
+    // cash_awarded_cents, so the field is where a negative reward is stopped:
+    // the browser will not submit a number input below its min.
+    for (const rewardMode of ['ai_points', 'fixed_cash'] as const) {
+      resetHookSlots(h.hooks);
+      const item = { ...ITEM, rewardMode };
+      await (toggle(card(item)).props.onClick as () => void)();
+      const field = nodes(approveForm(card(item))).find((n) => n.type === 'input' && n.props.type === 'number')!;
+      expect(field.props.name).toBe(rewardMode === 'fixed_cash' ? 'cash_cents' : 'points');
+      expect(field.props.min).toBe(0);
+      expect(field.props.step).toBe(1);
+    }
+  });
+
   it('CONTROL-7D25DE399D30 CONTROL-5A8B185FD808 Ask to redo submits the reject form with redo=1', async () => {
     const tree = card();
     const redo = byName(tree, 'Ask to redo', 'button');
