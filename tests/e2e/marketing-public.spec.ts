@@ -76,7 +76,8 @@ test('the mobile menu becomes usable when its client code is ready', async ({ br
 
 
 test('Get started reaches the welcome page before sign-in', async ({ page }) => {
-  await page.getByRole('link', { name: /get started/i }).first().click();
+  // The header's wide-screen button now reads "Start free trial" (#1261).
+  await page.getByRole('link', { name: /get started|start free trial/i }).first().click();
   await expect(page).toHaveURL(/\/welcome$/);
   await expect(page.getByRole('heading', { name: 'Welcome to Bubaly' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Get started', exact: true })).toHaveAttribute('href', '/signup');
@@ -169,8 +170,8 @@ test('mobile navigation stays usable on short screens and resets at desktop widt
     await panel.evaluate((node) => node.scrollHeight > node.clientHeight),
     'the menu must be taller than its budget here, or scrolling to the CTA proves nothing',
   ).toBe(true);
-  await navigation.getByRole('link', { name: 'Get Started Free' }).scrollIntoViewIfNeeded();
-  await expect(navigation.getByRole('link', { name: 'Get Started Free' })).toBeInViewport();
+  await navigation.getByRole('link', { name: 'Start free trial' }).scrollIntoViewIfNeeded();
+  await expect(navigation.getByRole('link', { name: 'Start free trial' })).toBeInViewport();
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');

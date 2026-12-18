@@ -17,7 +17,7 @@ test.describe('public routes render', () => {
 
 test('homepage shows primary CTA and the theme toggle', async ({ page }) => {
   await navigatePublicHome(page);
-  await expect(page.getByRole('link', { name: /get started/i }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /get started|start free trial/i }).first()).toBeVisible();
   // Task 3: dark/light toggle is present on the homepage.
   await expect(page.getByRole('button', { name: /switch to (light|dark) mode/i })).toBeVisible();
 });
