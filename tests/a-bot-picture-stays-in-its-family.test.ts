@@ -46,7 +46,7 @@ const webp = (...extra: number[][]) => {
 const form = (memberId: string, bytes: Uint8Array) => {
   const f = new FormData();
   f.set('memberId', memberId);
-  f.set('file', new Blob([bytes], { type: 'image/webp' }), 'bot.webp');
+  f.set('file', new Blob([new Uint8Array(bytes).buffer as ArrayBuffer], { type: 'image/webp' }), 'bot.webp');
   return f;
 };
 
