@@ -92,6 +92,11 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
   ],
   // The family OS (Bubaly, the Chief of Staff, and each member's bot): a bot's
   // settings and sharing consent. Its events are in the calendar section.
+  // The linked-family records (20261218190000: care grants and check-ins,
+  // notices) belong to this module too, but key their person by
+  // subject_member_id / asker_member_id / to_member_id rather than member_id,
+  // so the inventory test (which reads only `member_id` columns) does not
+  // accept them here; `familyOs` in notIncluded already covers them.
   familyOs: ['family_os_member_bots'],
 };
 

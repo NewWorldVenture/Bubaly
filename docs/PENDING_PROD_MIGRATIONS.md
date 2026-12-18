@@ -6797,3 +6797,37 @@ legacy number another change is waiting for. Probe:
 local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
+
+### `20261218190000` — linked families plan together — unapplied
+
+`20261218190000_linked_families_plan_together.sql` (storage for
+`lib/family-os/kin`, after `20261218150000`, whose
+`family_os_members_in_family` and `family_os_require_event_in_family` it
+reuses). Adds ten tables so two linked families' Chief of Staff bots can plan
+a shared event and answer one care question: `family_os_kin_links` (one row
+per link; a hashed one-time code; a manager of each family on it; at most one
+pending-or-active link per pair; an ended link stays ended),
+`family_os_kin_grants` (each side's own scopes and private label),
+`family_os_kin_messages` (only between the two families of an ACTIVE link;
+16 KB payload cap; never edited; kinds include `care.access_request`, the ask
+that precedes a care grant), `family_os_shared_events`,
+`family_os_shared_event_outside_guests` (host managers only: the addresses are
+the host's), `family_os_shared_event_gift_claims` (the claiming family's
+managers only, never the host; the host's event row may not name a gift's
+claimer), `family_os_received_invites` (the guest family's own record, managers
+only), `family_os_care_grants` (made by the subject, or by a parent for a
+child or teen; askers must belong to the asking family),
+`family_os_care_checkins` (read by the subject, the subject family's managers
+and the asker) and `family_os_kin_notices` (what a family's own Chief of Staff
+tells one of its members; addressed only to a member of that family; never
+edited except `read_at`; read by that member alone, not the family's other
+managers). Members only read; every write is the server's, through the
+service role. Additive only: no existing table, policy or function changes.
+Probe: `docs/audit/linked-families-plan-together-check.sql` (passes on the
+local harness, and goes red with a named failure when the message trigger, the
+care-grant trigger or role check, the gift-claim/outside-guest trigger, the
+received-invite, kin-grant or notice trigger, or any of the grant, gift-claim,
+outside-guest, link, received-invite, care-grant, check-in or notice read rules
+is loosened). Nothing links any family or turns anything on: every table starts
+empty, a link needs a manager's yes on both sides through the app, and the
+family OS itself stays behind `family_os_settings.enabled`.
