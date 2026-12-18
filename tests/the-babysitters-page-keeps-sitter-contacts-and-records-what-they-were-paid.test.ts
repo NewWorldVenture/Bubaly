@@ -204,6 +204,24 @@ describe('the babysitters page', () => {
       expect(h.toasts.success).toHaveLength(1);
       expect(actions.refresh).toHaveBeenCalledTimes(1);
     });
+
+    it('Remove asks first, naming the sitter, and a declined question removes nothing', async () => {
+      h.confirmAnswer = false;
+      await click(rowButton(screen(), t('babysittersView.remove'), NOOR));
+      expect(actions.asked).toEqual([{
+        title: t('confirm.removeNamed', { name: 'Noor Haddad' }),
+        body: t('confirm.cannotBeUndone'),
+        confirmLabel: t('babysittersView.remove'),
+      }]);
+      expect(actions.archive).not.toHaveBeenCalled();
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(actions.refresh).not.toHaveBeenCalled();
+
+      h.confirmAnswer = true;
+      await click(rowButton(screen(), t('babysittersView.remove'), JAMIE));
+      expect(actions.asked[1].title).toBe('Remove “Jamie Rivera”?');
+      expect(actions.archive.mock.calls).toEqual([[{ id: 'sitter-1' }]]);
+    });
   });
 
   describe('the add / edit babysitter dialog', () => {
