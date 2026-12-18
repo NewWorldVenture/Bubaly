@@ -134,6 +134,18 @@ export function ContactsModule() {
     });
   }
 
+  // Awaited and caught: the write is refused when the page lacks clipboard
+  // permission, and `navigator.clipboard` is undefined outside a secure context.
+  // Either way the user is told, as they are told when the copy worked.
+  async function copyPhone(phone: string) {
+    try {
+      await navigator.clipboard.writeText(phone);
+      success(t('contactsModule.phoneNumberCopied'));
+    } catch {
+      toastError(t('contactsModule.couldNotCopyPhoneNumber'));
+    }
+  }
+
   function callPhone(phone: string) {
     window.open(`tel:${phone.replace(/[^+\d]/g, '')}`);
   }
@@ -193,14 +205,16 @@ export function ContactsModule() {
       <div className="flex flex-col gap-6 lg:flex-row">
         {/* Left: list */}
         <div className="flex-1 min-w-0">
-          {/* Category filter tabs */}
+          {/* Category filter tabs. They filter one list rather than switch
+              panels, so each is a toggle that says whether it is on
+              (aria-pressed), as the files hub's folder filters do. */}
           <div className="tab-bar mb-4">
-            <button onClick={() => setActiveCategory('all')}
+            <button onClick={() => setActiveCategory('all')} aria-pressed={activeCategory === 'all'}
               className={cn('tab-item', activeCategory === 'all' ? 'tab-item-active' : 'tab-item-inactive')}>
               {t('contacts.all')}{contacts.length})
             </button>
             {CATEGORIES.filter((c) => contacts.some((contact) => contact.category === c.id)).map((cat) => (
-              <button key={cat.id} onClick={() => setActiveCategory(cat.id)}
+              <button key={cat.id} onClick={() => setActiveCategory(cat.id)} aria-pressed={activeCategory === cat.id}
                 className={cn('tab-item', activeCategory === cat.id ? 'tab-item-active' : 'tab-item-inactive')}>
                 <cat.icon className="h-3.5 w-3.5" /> {t(cat.labelKey)}
               </button>
@@ -342,7 +356,7 @@ export function ContactsModule() {
                       <span>{selected.phone}</span>
                     </div>
                     <div className="flex gap-1">
-                      <button onClick={() => navigator.clipboard.writeText(selected.phone!)} aria-label={t('family.copy')}
+                      <button onClick={() => void copyPhone(selected.phone!)} aria-label={t('family.copy')}
                         className="rounded p-1 text-muted hover:text-fg"><Copy className="h-3.5 w-3.5" /></button>
                       <button onClick={() => callPhone(selected.phone!)} aria-label={t('contactsModule.callContact', { name: selected.name })}
                         className="rounded p-1 text-muted hover:text-success"><Phone className="h-3.5 w-3.5" /></button>
@@ -496,24 +510,25 @@ function ContactModal({ contact, familyId, userId, onClose, onSaved }: {
           </Field>
         </div>
 
-        <Field label={t('contacts.category')}>
-          {() => (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {CATEGORIES.map((cat) => (
-                <label key={cat.id} className="relative cursor-pointer">
-                  <input type="radio" name="category" value={cat.id} defaultChecked={contact ? contact.category === cat.id : cat.id === 'other'}
-                    className="peer sr-only" />
-                  <div className={cn(
-                    'flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-medium transition',
-                    'border-border hover:bg-elevated peer-checked:border-brand/60 peer-checked:bg-brand/10 peer-checked:text-brand-text',
-                  )}>
-                    <cat.icon className="h-3.5 w-3.5" /> {t(cat.labelKey)}
-                  </div>
-                </label>
-              ))}
-            </div>
-          )}
-        </Field>
+        {/* A fieldset, not Field: Field's <label htmlFor> names one control,
+            and here there are eleven radios. The legend names the group. */}
+        <fieldset>
+          <legend className="mb-1.5 block text-sm font-medium text-fg">{t('contacts.category')}</legend>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+            {CATEGORIES.map((cat) => (
+              <label key={cat.id} className="relative cursor-pointer">
+                <input type="radio" name="category" value={cat.id} defaultChecked={contact ? contact.category === cat.id : cat.id === 'other'}
+                  className="peer sr-only" />
+                <div className={cn(
+                  'flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-medium transition',
+                  'border-border hover:bg-elevated peer-checked:border-brand/60 peer-checked:bg-brand/10 peer-checked:text-brand-text',
+                )}>
+                  <cat.icon className="h-3.5 w-3.5" /> {t(cat.labelKey)}
+                </div>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('contacts.phone')}>
