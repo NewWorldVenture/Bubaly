@@ -12,7 +12,7 @@
 // redirect), and the UI primitives.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { getMessages, SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { stepUpPath } from '@/lib/auth/mfa';
 import { DB_ERROR_ENGLISH } from '@/lib/supabase/errors';
@@ -59,7 +59,24 @@ vi.mock('@/lib/hooks/use-realtime-query', async () => {
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+// The harness's English reader, and a German one for what must not depend on
+// English words. One translator per language, as the real provider keeps one.
+const reader = vi.hoisted(() => ({ code: 'en-US' as 'en-US' | 'de-DE' }));
+vi.mock('@/components/i18n/locale-provider', async () => {
+  const base = (await import('./helpers/module-harness')).localeProviderModule(h);
+  const { getMessages } = await import('@/lib/i18n/messages');
+  const { translate: lookup } = await import('@/lib/i18n/translate');
+  const german = getMessages('de-DE');
+  const inGerman = (key: string, params?: Record<string, string | number>) => lookup(german, key, params);
+  const inEnglish = base.useTranslations();
+  const english = base.useLocale();
+  const germanLocale = { code: 'de-DE', label: 'Deutsch (Deutschland)', dir: 'ltr' };
+  return {
+    ...base,
+    useTranslations: () => (reader.code === 'de-DE' ? inGerman : inEnglish),
+    useLocale: () => (reader.code === 'de-DE' ? germanLocale : english),
+  };
+});
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
@@ -155,6 +172,23 @@ function calendar(tree: ReactNode) {
   return { title, days: cells.length, cell };
 }
 
+/** The calendar legend: the label beside each dot colour. */
+function legend(tree: ReactNode): Record<string, string> {
+  const entries = nodes(tree).filter((n) => n.type === 'span' && classOf(n) === 'flex items-center gap-1'
+    && kids(n).length === 1 && classOf(kids(n)[0]).startsWith('h-2 w-2 rounded-full '));
+  return Object.fromEntries(entries.map((n) => [classOf(kids(n)[0]).replace('h-2 w-2 rounded-full ', ''), text(n).trim()]));
+}
+
+/** The arrow (if any) on the sub-line of the stat tile labelled `label`. */
+function tileArrow(tree: ReactNode, label: string): string[] {
+  const tiles = nodes(tree).filter((n) => n.type === 'div' && classOf(n) === 'min-w-0'
+    && kids(n).some((c) => c.type === 'p' && classOf(c) === 'text-xs text-muted' && text(c) === label));
+  expect(tiles).toHaveLength(1);
+  const lines = (tiles[0].props.children as Node[]).filter((c) => c.type === 'p');
+  expect(lines).toHaveLength(3);
+  return kids(lines[2]).map(classOf);
+}
+
 function deferred<T>() {
   let resolve!: (value: T) => void;
   const promise = new Promise<T>((r) => { resolve = r; });
@@ -219,6 +253,7 @@ beforeEach(() => {
   h.db = db;
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.timeZone = 'UTC';
+  reader.code = 'en-US';
   h.app.family = { id: FAMILY, name: 'Fixture family', timezone: 'UTC' };
   h.app.members = [
     { id: ADA, display_name: 'Ada', role: 'parent', is_active: true, color: null, birthday: null },
@@ -443,6 +478,37 @@ describe('the bills calendar', () => {
     cal = calendar(await show());
     expect(cal.title).toBe('January 2027');
     expect(cal.days).toBe(31);
+  });
+});
+
+describe('what the figures say', () => {
+  it('the calendar legend names each dot the calendar draws: a bill due, a paid one, an overdue one', async () => {
+    const tree = await show();
+    const cal = calendar(tree);
+    const colour = (dot: string) => dot.split(' ').find((c) => c.startsWith('bg-'))!;
+    const key = legend(tree);
+    expect(key[colour(cal.cell(5).dot)]).toBe('Overdue');
+    expect(key[colour(cal.cell(20).dot)]).toBe('Bill Due');
+    expect(key[colour(cal.cell(8).dot)]).toBe('Paid');
+    expect(Object.keys(key).sort()).toEqual(['bg-amber-500', 'bg-brand', 'bg-green-500']);
+  });
+
+  it('the Total Balance tile points up in a month that nets positive and down in one that does not, whatever language it is read in', async () => {
+    const german = getMessages('de-DE');
+    expect(tileArrow(await show(), 'Total Balance')).toEqual(['h-3 w-3']);
+    expect(tileArrow(await show(), 'Income')).toEqual([]);
+
+    reader.code = 'de-DE';
+    const label = german['financesModule.stat.totalBalance'];
+    expect(label).not.toBe('Total Balance');
+    expect(tileArrow(await show(), label)).toEqual(['h-3 w-3']);
+
+    // Spend more than the month earned: the same unsigned amount, pointing down.
+    db.seed('transactions', [{ id: 'tx-3', family_id: FAMILY, name: 'New roof', merchant: null, amount: 9000, category: 'Housing', date: '2026-10-09', type: 'expense', status: 'posted', member_id: null, account_id: null, notes: null, created_by: USER }]);
+    live.queries.clear();
+    expect(tileArrow(await show(), label)).toEqual(['h-3 w-3 rotate-90']);
+    reader.code = 'en-US';
+    expect(tileArrow(await show(), 'Total Balance')).toEqual(['h-3 w-3 rotate-90']);
   });
 });
 
