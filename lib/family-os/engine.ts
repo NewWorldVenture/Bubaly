@@ -30,6 +30,8 @@ export type FamilyIntent =
       /** Who should attend. `adults` = every adult and parent in the family. */
       participants: 'adults' | 'everyone';
     }
+  /** A request that names something to do, just not a family event: the specialists' work. */
+  | { kind: 'other' }
   | { kind: 'unsupported'; reason: string };
 
 export type InterpretInput = { text: string; now: Date; timezone: string };
@@ -72,7 +74,11 @@ const MEALS: Record<string, { title: string; window: { startHour: number; endHou
   dinner: { title: 'Family dinner', window: { startHour: 17, endHour: 21 }, durationMin: 90 },
 };
 
-/** Offline stand-in for the runtime. Narrow on purpose: anything it does not recognise is `unsupported`, never a guess. */
+/**
+ * Offline stand-in for the runtime. Narrow on purpose: a meal request it can
+ * read is an event, a meal request missing its day is `unsupported`, and
+ * anything else is `other`, for the specialists. It never guesses an event.
+ */
 export class MockBotEngine implements BotEngine {
   readonly kind = 'mock' as const;
 
@@ -80,7 +86,7 @@ export class MockBotEngine implements BotEngine {
     const lower = text.toLowerCase();
     const meal = Object.keys(MEALS).find((m) => new RegExp(`\\b${m}\\b`).test(lower));
     if (!meal || !/\b(schedule|plan|set up|organi[sz]e|book|arrange)\b/.test(lower)) {
-      return { kind: 'unsupported', reason: 'The demo engine only understands requests to schedule a family meal.' };
+      return { kind: 'other' };
     }
     const todayKey = dayKeyInTz(now, timezone);
     let dayKey: string | null = null;
@@ -122,6 +128,7 @@ export function parseFamilyIntent(raw: unknown): FamilyIntent {
   const bad = (reason: string): FamilyIntent => ({ kind: 'unsupported', reason });
   if (!raw || typeof raw !== 'object') return bad('The engine returned nothing usable.');
   const value = raw as Record<string, unknown>;
+  if (value.kind === 'other') return { kind: 'other' };
   if (value.kind === 'unsupported') {
     return bad(typeof value.reason === 'string' && value.reason.trim() ? value.reason.slice(0, 300) : 'Not something I can do yet.');
   }

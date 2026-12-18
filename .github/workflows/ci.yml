@@ -12,6 +12,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# No job pushes, comments or writes; checkouts keep no token either.
+permissions:
+  contents: read
+
 env:
   DO_NOT_TRACK: '1'
   SUPABASE_TELEMETRY_DISABLED: '1'
@@ -22,10 +26,13 @@ jobs:
     # Keep the existing required status while independent jobs run concurrently.
     name: Typecheck · Lint · Test · Build
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     needs: [checks, unit, build]
     if: ${{ always() }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Keep CI and local verification on the same declared Node release.
       - uses: actions/setup-node@v4
@@ -53,8 +60,11 @@ jobs:
   checks:
     name: Audits · Lint · i18n
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Keep CI and local verification on the same declared Node release.
       - uses: actions/setup-node@v4
@@ -103,6 +113,7 @@ jobs:
   unit:
     name: Unit tests (${{ matrix.timezone }})
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
@@ -114,6 +125,8 @@ jobs:
       TZ: ${{ matrix.timezone }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Keep CI and local verification on the same declared Node release.
       - uses: actions/setup-node@v4
@@ -132,8 +145,11 @@ jobs:
   build:
     name: Build · Generated route typecheck
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Keep CI and local verification on the same declared Node release.
       - uses: actions/setup-node@v4
@@ -173,8 +189,11 @@ jobs:
           # fda9dcfc ("Ineffective mark-compacts near heap limit", exit 134)
           # after passing at the same cap on the heads before it: the checked
           # program has grown to the cap. It runs alone after the build, on a
-          # 16 GB runner, so it gets 6,144 MB.
-          NODE_OPTIONS: --max-old-space-size=6144
+          # 16 GB runner. At 6,144 MB it ran out again once the rendered
+          # control tests (about a hundred more test files) joined the checked
+          # program, so it gets 8,192 MB — still half the runner, with the
+          # build's process long gone.
+          NODE_OPTIONS: --max-old-space-size=8192
 
   mobile:
     # The Expo app (mobile/) is its own npm project sharing design/tokens.json
@@ -182,11 +201,14 @@ jobs:
     # native binaries are produced with EAS Build (see docs/mobile.md).
     name: Mobile (Expo) · Typecheck · Config
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: mobile
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -263,6 +285,8 @@ jobs:
       PGDATABASE: bubaly
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # The runner image ships a Postgres client, but this job is the one place
       # in CI that depends on it, and a missing binary would read as a database
@@ -374,6 +398,8 @@ jobs:
         shardTotal: [8]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -392,7 +418,7 @@ jobs:
         run: npm ci
 
       - name: Install Supabase CLI
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 2.109.1
 
@@ -654,10 +680,13 @@ jobs:
     # Preserve the original required E2E status; no failed/cancelled child passes.
     name: E2E (public · a11y · authenticated · mobile device matrix)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: [e2e]
     if: ${{ always() }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
