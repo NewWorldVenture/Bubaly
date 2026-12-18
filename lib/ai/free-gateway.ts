@@ -49,7 +49,7 @@ export function onVercel(): boolean {
 }
 
 /** Whether the app's AI features should use the free gateway rather than OpenAI. */
-export function useFreeGateway(): boolean {
+export function freeGatewayActive(): boolean {
   if ((process.env.AI_ROUTE ?? '').trim().toLowerCase() === 'openai') return false;
   return onVercel();
 }
@@ -62,7 +62,7 @@ export type ChatTarget = { url: string; token: string; model: string };
  * Null when neither is available.
  */
 export function openAIChatTarget(apiKey: string | null | undefined, model: string): ChatTarget | null {
-  if (useFreeGateway()) {
+  if (freeGatewayActive()) {
     const token = vercelIdentityToken();
     return token ? { url: GATEWAY_CHAT_URL, token, model: GATEWAY_APP_MODEL } : null;
   }

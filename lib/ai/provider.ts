@@ -8,7 +8,7 @@ import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/b
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { describeActionError } from '@/lib/supabase/errors';
 import { withBackoff } from '@/lib/ai/retry';
-import { GATEWAY_APP_MODEL, GATEWAY_APP_MODEL_BARE, GATEWAY_CHAT_URL, useFreeGateway, vercelIdentityToken } from '@/lib/ai/free-gateway';
+import { GATEWAY_APP_MODEL, GATEWAY_APP_MODEL_BARE, GATEWAY_CHAT_URL, freeGatewayActive, vercelIdentityToken } from '@/lib/ai/free-gateway';
 
 export type AITool = {
   name: string;
@@ -264,7 +264,7 @@ export class OpenAIProvider implements AIProvider {
    * configured. Elsewhere (or with AI_ROUTE=openai) it is OpenAI with the key.
    */
   private target(): { url: string; token: string; model: string; capsModel: string } | null {
-    if (useFreeGateway()) {
+    if (freeGatewayActive()) {
       const token = vercelIdentityToken();
       return token ? { url: GATEWAY_CHAT_URL, token, model: GATEWAY_APP_MODEL, capsModel: GATEWAY_APP_MODEL_BARE } : null;
     }
@@ -274,7 +274,7 @@ export class OpenAIProvider implements AIProvider {
   private requireTarget(): { url: string; token: string; model: string; capsModel: string } {
     const target = this.target();
     if (!target) {
-      throw new Error(useFreeGateway()
+      throw new Error(freeGatewayActive()
         ? 'AI engine is not configured: the free AI Gateway identity token is missing'
         : 'OpenAI API key is not configured');
     }
@@ -692,7 +692,7 @@ export async function isAIConfigured(): Promise<boolean> {
     if (isProviderStubEnabled()) return true;
   } catch { /* the stub module is optional */ }
   // On Vercel the app uses the free AI Gateway, which needs no key.
-  if (useFreeGateway()) return true;
+  if (freeGatewayActive()) return true;
   if (process.env.OPENAI_API_KEY) return true;
   try {
     const { getAIConfig } = await import('@/lib/ai/settings');

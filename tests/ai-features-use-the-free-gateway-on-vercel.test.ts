@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { OpenAIProvider } from '@/lib/ai/provider';
-import { openAIChatTarget, useFreeGateway, vercelIdentityToken } from '@/lib/ai/free-gateway';
+import { openAIChatTarget, freeGatewayActive, vercelIdentityToken } from '@/lib/ai/free-gateway';
 
 // The owner chose the free Vercel AI Gateway over buying OpenAI credit
 // (Dec 18 2026). On a Vercel deployment the app's AI features go there with the
@@ -87,7 +87,7 @@ describe('on Vercel, AI calls go to the free gateway', () => {
   it('off Vercel nothing changes: OpenAI with the key', () => {
     vi.stubEnv('VERCEL_ENV', '');
     setIdentity('oidc-token-4');
-    expect(useFreeGateway()).toBe(false);
+    expect(freeGatewayActive()).toBe(false);
     expect(openAIChatTarget('sk-k', 'gpt-4o')).toEqual({ url: 'https://api.openai.com/v1/chat/completions', token: 'sk-k', model: 'gpt-4o' });
     expect(openAIChatTarget('', 'gpt-4o')).toBeNull();
   });
