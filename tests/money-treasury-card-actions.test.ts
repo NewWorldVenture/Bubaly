@@ -324,6 +324,16 @@ describe('card capability, lookup and orchestration boundaries', () => {
     expect(mock.revalidate).toHaveBeenCalledExactlyOnceWith('/wallet');
     expect(mock.events).toEqual(['auth', 'service', 'capabilities', 'read:stripe_connected_accounts', 'read:child_wallets', 'trust', 'read:family_members', 'cardholder', 'issue', 'audit', 'revalidate']);
   });
+  it('clamps a physical card’s spend limit to the $10,000 cap and keeps the window to a known one, as the controls editor does', async () => {
+    const request = { childWalletId: 'wallet-synthetic', type: 'physical' as const, spendLimitCents: 5_000_000, spendWindow: 'forever' };
+    expect(await issueCardAction(request)).toEqual({ ok: true, data: { cardId: 'card-row' } });
+    expect(mock.trust.mock.calls[0][2].context).toEqual({ amountCents: 1_000_000 });
+    expect(mock.issueCard.mock.calls[0][1]).toMatchObject({ spendLimitCents: 1_000_000, spendWindow: 'per_authorization' });
+  });
+  it.each([0, -500, Number.NaN])('treats a non-positive or unreadable spend limit %s as no limit', async spendLimitCents => {
+    expect(await issueCardAction({ ...input, spendLimitCents })).toMatchObject({ ok: true });
+    expect(mock.issueCard.mock.calls[0][1].spendLimitCents).toBeNull();
+  });
   it.each([null, { display_name: null }])('retains the existing Child fallback for absent profile/name %j', async data => {
     replies.family_members.data = data;
     expect(await issueCardAction(input)).toMatchObject({ ok: true });

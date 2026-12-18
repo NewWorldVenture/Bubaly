@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
   CalendarClock, Plus, Pencil, Trash2, AlertTriangle, Clock, ExternalLink,
   DollarSign, Check,
@@ -65,8 +65,11 @@ export function SignupsModule() {
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState(blank);
   const [saving, setSaving] = useState(false);
+  // A second tap lands before React re-renders the disabled button: this is
+  // what stops it saving the signup twice.
+  const savingRef = useRef(false);
 
-  const { data: opps, loading, error } = useRealtimeQuery<Opportunity>({
+  const { data: opps, loading, error, refresh } = useRealtimeQuery<Opportunity>({
     table: 'opportunities', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('opportunities').select('*').eq('family_id', familyId).order('deadline', { nullsFirst: false }),
   });
@@ -98,6 +101,8 @@ export function SignupsModule() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim()) { toastError(t('signupsModule.titleIsRequired')); return; }
+    if (savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     const sb = createClient();
     const fields = {
@@ -117,9 +122,13 @@ export function SignupsModule() {
     const { data: rows, error: err } = form.id
       ? await sb.from('opportunities').update(fields).eq('id', form.id).eq('family_id', familyId).select('id')
       : await sb.from('opportunities').insert({ ...fields, family_id: familyId, created_by: userId }).select('id');
+    savingRef.current = false;
     setSaving(false);
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // `opportunities` is not in the realtime publication, so nothing re-reads
+    // the list for us: without this the saved signup is not on screen.
+    await refresh();
     success(form.id ? 'Signup updated' : 'Signup added');
     setModalOpen(false);
   }
@@ -128,7 +137,8 @@ export function SignupsModule() {
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('opportunities').update({ status }).eq('id', o.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(rows)) toastError(t('errors.thatChangeWasNotSaved'));
+    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
   }
 
   async function remove(o: Opportunity) {
@@ -137,6 +147,7 @@ export function SignupsModule() {
     const { data: rows, error: err } = await sb.from('opportunities').delete().eq('id', o.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('signupsModule.signupDeleted'));
   }
 
@@ -235,6 +246,7 @@ export function SignupsModule() {
                             </div>
                             <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
                               {o.member_id && <span className="inline-flex items-center gap-1"><Avatar name={memberName(o.member_id) ?? '?'} size={14} />{memberName(o.member_id)}</span>}
+                              {o.opens_at && <span className="inline-flex items-center gap-1">{t('signups.registrationOpens')} {fmtDate(o.opens_at)}</span>}
                               {o.deadline && <span className={cn('inline-flex items-center gap-1', missed && 'text-rose-400')}><CalendarClock className="h-3.5 w-3.5" />{t('signups.deadline')} {fmtDate(o.deadline)} · {countdownLabel(o)}</span>}
                               {o.cost != null && <span className="inline-flex items-center gap-0.5"><DollarSign className="h-3.5 w-3.5" />{o.cost}</span>}
                               {o.url && <a href={safeWebLink(o.url) ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text hover:underline"><ExternalLink className="h-3.5 w-3.5" />{t('signups.register')}</a>}

@@ -238,6 +238,7 @@ export const ADMIN_NAV: NavItem[] = [
   { href: '/admin/subscriptions', label: 'Subscriptions', icon: CreditCard },
   { href: '/admin/tier-features', label: 'Tier & Features', icon: SlidersHorizontal },
   { href: '/admin/system', label: 'System Overview', icon: Activity },
+  { href: '/admin/growth', label: 'Services & Growth', icon: Gauge },
   { href: '/admin/content', label: 'Content Management', icon: FolderKanban },
   { href: '/admin/services', label: 'Service Catalog', icon: LayoutGrid },
   { href: '/admin/security', label: 'Security', icon: ShieldCheck },

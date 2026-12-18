@@ -85,6 +85,9 @@ export const GATED_SURFACES = {
     'lib/marketing/trust-ledger.ts',
     'lib/marketing/social-links.ts',
   ],
+  // The super-admin services and growth screen: usage meters, upgrade
+  // buttons and the early-warning banner shown on every admin page.
+  'admin-service-growth': ['app/(app)/admin/growth', 'components/admin/service-growth'],
 };
 
 // NOT gated: `everything` — ['app', 'components'].
