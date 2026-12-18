@@ -12722,6 +12722,7 @@
   "rides.whatsTheRideFor": "Para que é a boleia?",
   "ridesModule.checksCompareRecordedPickupAnd": "As verificações comparam apenas as horas registadas de recolha e entrega. A deslocação entre boleias não é avaliada. Horas em falta, inválidas ou que atravessam a noite não permitem estabelecer um horário claro.",
   "ridesModule.coordinateWhoSDrivingWhom": "Combine quem leva quem, quando e para onde — com deteção de conflitos.",
+  "ridesModule.dateIsRequired": "A data é obrigatória",
   "ridesModule.rideDeleted": "Boleia eliminada",
   "ridesModule.titleIsRequired": "O título é obrigatório",
   "roleDonut.total": "Total",

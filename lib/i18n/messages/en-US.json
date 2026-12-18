@@ -12908,6 +12908,7 @@
   "rides.whatsTheRideFor": "What's the ride for?",
   "ridesModule.checksCompareRecordedPickupAnd": "Checks compare recorded pickup and drop-off times only. Travel between rides is not assessed. Missing, invalid, or overnight times cannot establish a clear schedule.",
   "ridesModule.coordinateWhoSDrivingWhom": "Coordinate who's driving whom, when, and where — with conflict detection.",
+  "ridesModule.dateIsRequired": "Date is required",
   "ridesModule.rideDeleted": "Ride deleted",
   "ridesModule.titleIsRequired": "Title is required",
   "roleDonut.total": "Total",

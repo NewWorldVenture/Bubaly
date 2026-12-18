@@ -12721,6 +12721,7 @@
   "rides.whatsTheRideFor": "Waarvoor is de rit?",
   "ridesModule.checksCompareRecordedPickupAnd": "De controles vergelijken alleen de vastgelegde ophaal- en afzettijden. De rit tussen twee ritten wordt niet beoordeeld. Ontbrekende, ongeldige of over de nacht lopende tijden geven geen duidelijk schema.",
   "ridesModule.coordinateWhoSDrivingWhom": "Stem af wie wie rijdt, wanneer en waarheen — met conflictdetectie.",
+  "ridesModule.dateIsRequired": "Datum is verplicht",
   "ridesModule.rideDeleted": "Rit verwijderd",
   "ridesModule.titleIsRequired": "Titel is verplicht",
   "roleDonut.total": "Totaal",

@@ -12723,6 +12723,7 @@
   "rides.whatsTheRideFor": "À quoi sert ce trajet ?",
   "ridesModule.checksCompareRecordedPickupAnd": "Les vérifications comparent uniquement les heures de prise en charge et de dépose enregistrées. Le trajet entre deux courses n’est pas évalué. Des heures manquantes, invalides ou à cheval sur la nuit ne permettent pas d’établir un horaire clair.",
   "ridesModule.coordinateWhoSDrivingWhom": "Coordonnez qui conduit qui, quand et où — avec détection des conflits.",
+  "ridesModule.dateIsRequired": "La date est obligatoire",
   "ridesModule.rideDeleted": "Trajet supprimé",
   "ridesModule.titleIsRequired": "Le titre est obligatoire",
   "roleDonut.total": "Total",

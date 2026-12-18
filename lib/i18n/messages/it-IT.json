@@ -12723,6 +12723,7 @@
   "rides.whatsTheRideFor": "A cosa serve il passaggio?",
   "ridesModule.checksCompareRecordedPickupAnd": "I controlli confrontano solo gli orari registrati di ritiro e consegna. Lo spostamento tra una corsa e l’altra non viene valutato. Orari mancanti, non validi o a cavallo della notte non permettono di stabilire un orario chiaro.",
   "ridesModule.coordinateWhoSDrivingWhom": "Coordina chi porta chi, quando e dove, con rilevamento dei conflitti.",
+  "ridesModule.dateIsRequired": "La data è obbligatoria",
   "ridesModule.rideDeleted": "Passaggio eliminato",
   "ridesModule.titleIsRequired": "Il titolo è obbligatorio",
   "roleDonut.total": "Totale",

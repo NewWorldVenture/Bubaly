@@ -12723,6 +12723,7 @@
   "rides.whatsTheRideFor": "¿Para qué es el viaje?",
   "ridesModule.checksCompareRecordedPickupAnd": "Las comprobaciones solo comparan las horas registradas de recogida y entrega. No se evalúa el trayecto entre viajes. Las horas que falten, no sean válidas o crucen la medianoche no permiten establecer un horario claro.",
   "ridesModule.coordinateWhoSDrivingWhom": "Coordina quién lleva a quién, cuándo y adónde, con detección de conflictos.",
+  "ridesModule.dateIsRequired": "La fecha es obligatoria",
   "ridesModule.rideDeleted": "Trayecto eliminado",
   "ridesModule.titleIsRequired": "El título es obligatorio",
   "roleDonut.total": "Total",

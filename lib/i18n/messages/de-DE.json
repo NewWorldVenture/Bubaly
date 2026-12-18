@@ -12721,6 +12721,7 @@
   "rides.whatsTheRideFor": "Wofür ist die Fahrt?",
   "ridesModule.checksCompareRecordedPickupAnd": "Die Prüfungen vergleichen nur erfasste Abhol- und Bringzeiten. Die Fahrt zwischen zwei Fahrten wird nicht bewertet. Fehlende, ungültige oder über Nacht laufende Zeiten ergeben keinen klaren Ablauf.",
   "ridesModule.coordinateWhoSDrivingWhom": "Abstimmen, wer wen wann und wohin fährt – mit Konflikterkennung.",
+  "ridesModule.dateIsRequired": "Ein Datum ist erforderlich",
   "ridesModule.rideDeleted": "Fahrt gelöscht",
   "ridesModule.titleIsRequired": "Ein Titel ist erforderlich",
   "roleDonut.total": "Gesamt",

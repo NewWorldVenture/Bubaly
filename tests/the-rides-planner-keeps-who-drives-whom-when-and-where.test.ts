@@ -716,4 +716,99 @@ describe('the rides planner', () => {
       expect(text(save)).toBe('Save changes');
     });
   });
+
+  describe('the list after a write', () => {
+    it('a ride that was just added is on the list at once, without a reload', async () => {
+      db.seed('rides', [SOCCER]);
+      const adding = fill(titled(await openAdd(), 'Choir pickup'), t('rides.date'), '2026-10-14');
+      await submit(form(adding));
+
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      expect(days(after)).toEqual(['Saturday, Oct 10', 'Wednesday, Oct 14']);
+      expect(text(card(after, 'Choir pickup'))).toContain(t('rides.unassigned'));
+      expect(has(after, `1 ride needs ${t('rides.aDriver')}`)).toBe(true);
+      expect(h.toasts).toEqual({ success: ['Ride added'], error: [] });
+    });
+
+    it('an edited ride shows its new details at once', async () => {
+      db.seed('rides', [SOCCER, PIANO]);
+      const editing = fill(titled(await openEdit('Piano lesson'), 'Piano recital'), t('rides.driver'), 'member-2');
+      await submit(form(editing));
+
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      expect(has(after, 'Piano lesson')).toBe(false);
+      expect(text(card(after, 'Piano recital'))).toContain('Driver:Ben');
+      expect(has(after, t('rides.aDriver'))).toBe(false);
+      expect(cards(after)).toHaveLength(2);
+    });
+
+    it('the submit button stays disabled until the saved ride is on the list', async () => {
+      const adding = titled(await openAdd(), 'Choir pickup');
+      const saving = (form(adding).props.onSubmit as (event: unknown) => Promise<void>)({ preventDefault() {} });
+      // Let the insert answer; the re-read of the list is still to come.
+      await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+      expect(db.table('rides')).toHaveLength(1);
+      expect(h.refreshes).toEqual(['rides']);
+      expect(has(screen(), 'Choir pickupPlanned')).toBe(false);
+      expect(submitButton(screen()).props.disabled).toBe(true);
+      await saving;
+      await settle();
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(cards(screen())).toHaveLength(1);
+    });
+
+    it('a ride marked completed leaves Upcoming at once, and is shown as completed under All rides', async () => {
+      db.seed('rides', [SOCCER, PIANO]);
+      await click(byName(card(screen(), 'Soccer practice'), t('rides.markCompleted'), 'button'));
+
+      const upcoming = screen();
+      expect(has(upcoming, 'Soccer practice')).toBe(false);
+      expect(cards(upcoming)).toHaveLength(1);
+      await click(byName(upcoming, t('rides.allRides'), 'button'));
+      const done = card(screen(), 'Soccer practice');
+      expect(text(done)).toContain('Completed');
+      expect(allByName(done, t('rides.markCompleted'))).toHaveLength(0);
+    });
+
+    it('a deleted ride is gone from the list at once, and a ride whose delete was declined or refused stays', async () => {
+      db.seed('rides', [SOCCER, PIANO]);
+      h.confirmAnswer = false;
+      await click(byName(card(screen(), 'Soccer practice'), t('rides.delete'), 'button'));
+      expect(cards(screen())).toHaveLength(2);
+
+      h.confirmAnswer = true;
+      h.fault = (table, calls) => (table === 'rides' && calls.includes('delete') ? fail : null);
+      await click(byName(card(screen(), 'Soccer practice'), t('rides.delete'), 'button'));
+      expect(cards(screen())).toHaveLength(2);
+      h.fault = null;
+
+      await click(byName(card(screen(), 'Soccer practice'), t('rides.delete'), 'button'));
+      const after = screen();
+      expect(has(after, 'Soccer practice')).toBe(false);
+      expect(days(after)).toEqual(['Monday, Oct 12']);
+      expect(h.toasts.success).toEqual([t('ridesModule.rideDeleted')]);
+    });
+
+    it('a ride with its date emptied is not sent: the form says a date is required and stays open', async () => {
+      db.seed('rides', [SOCCER]);
+      const adding = fill(titled(await openAdd(), 'Choir pickup'), t('rides.date'), '');
+      expect(field(adding, t('rides.date')).props.value).toBe('');
+      await submit(form(adding));
+      expect(h.toasts).toEqual({ success: [], error: ['Date is required'] });
+      expect(t('ridesModule.dateIsRequired')).toBe('Date is required');
+      expect(writes()).toHaveLength(0);
+      expect(db.table('rides')).toHaveLength(1);
+      expect(dialogTitles(screen())).toEqual([t('dialogTitle.addRide')]);
+      expect(field(screen(), t('rides.whatsTheRideFor')).props.value).toBe('Choir pickup');
+      (dialogs(screen())[0].props.onClose as () => void)();
+
+      // The same on an edit: the saved day is kept, not blanked.
+      await submit(form(fill(await openEdit('Soccer practice'), t('rides.date'), '')));
+      expect(h.toasts.error).toEqual(['Date is required', 'Date is required']);
+      expect(stored('ride-soccer')).toMatchObject({ ride_date: '2026-10-10' });
+      expect(writes()).toHaveLength(0);
+    });
+  });
 });
