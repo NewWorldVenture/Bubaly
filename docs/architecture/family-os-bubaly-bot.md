@@ -60,8 +60,9 @@ Daniel drew the family as a hub. The Chief of Staff is the only bot that talks t
 | Outside people | The Chief of Staff | Email or phone to the family address or number | Yes, inbound only to the Chief of Staff |
 | Family members | Each other | Ordinary in-app family messages | Yes, no bot in between |
 | A member's bot | Another member's bot | Anything | **No.** Bots coordinate only through the Chief of Staff |
-| Outside people | A member's bot | Anything | **No** (pending Daniel's answer, see below) |
-| A member (or their bot) | The outside world | Anything sent in the family's name | Only through the Chief of Staff, with a manager's approval unless a narrow standing rule covers it |
+| Outside people | A member's bot | Email or phone to that member's own address or number | Yes (owner decision, December 18). It reaches that member's bot only, never another member's |
+| The Chief of Staff | The outside world | Anything sent in the family's name | From the family address or number, with a manager's approval unless a narrow standing rule covers it |
+| A member's bot | The outside world | Anything sent in that member's own name | From the member's own address or number, with that member's approval (a manager's for a child) unless a narrow standing rule covers it |
 
 What this changes in the plan:
 
@@ -70,9 +71,9 @@ What this changes in the plan:
 - **Children get bots too.** Every child in the diagram has a bot. Bubaly_Bot provisions bots only for adult accounts today, so teen and child bots come from bubaly.com, start at the lowest permission level (observe or recommend), and stay inside guardian controls.
 - **Notices go out through each member's bot,** not straight from the Chief of Staff to the person.
 - **Specialist agents work for the Chief of Staff.** A member's bot asks the Chief of Staff, which picks the specialist. Member bots do not call specialists directly.
-- **One outside address and number per family.** Outside mail and calls land on the Chief of Staff, which routes the matter to the right member's bot. Replies that leave the family go out from the Chief of Staff.
+- **Two kinds of outside address.** The family address and number reach the Chief of Staff, which routes each matter to the right member's bot. Each member's bot also has its own address and number (owner decision, December 18) for that member's own contacts. A matter that needs the family (a shared event, a cost, another member) goes up to the Chief of Staff; the member's bot never forwards it sideways to another bot.
 
-Open question for Daniel: the spec and his earlier message give every member's bot its own email address and phone number, but the diagram routes all outside contact through the Chief of Staff. Until he decides, per-member addresses and numbers are not provisioned, and §4 keeps the member form only as a reserved shape.
+Daniel confirmed on December 18 that each member's bot keeps its own email address and phone number alongside the family's. The real-families work provisions them (draft PR #1224).
 
 ## 3. Spec against what exists
 
@@ -99,7 +100,7 @@ Status: **done** (works as the spec asks), **partial**, **missing**.
 
 ## 4. Addresses on bubaly.com
 
-Proposal: `family@<family>.bubaly.com` reaches the Chief of Staff. If Daniel keeps per-member addresses (open question in §2a), `<first name>@<family>.bubaly.com` reaches that member's bot; otherwise that form stays reserved and unused. It reads well, keeps each family in its own namespace, and cannot collide with company addresses on bubaly.com itself.
+Proposal: `family@<family>.bubaly.com` reaches the Chief of Staff and `<first name>@<family>.bubaly.com` reaches that member's bot (both confirmed by Daniel; the real-families work in draft PR #1224 owns the final form). It reads well, keeps each family in its own namespace, and cannot collide with company addresses on bubaly.com itself.
 
 It needs mail for every family subdomain to arrive at one webhook. Before it ships, check that the chosen free mail routing provider accepts mail for wildcard subdomains of bubaly.com; if it does not, fall back to a flat form under bubaly.com (for example `smith@bubaly.com` for the family, which already exists, and `smith.sarah@bubaly.com` for a member) and reserve the family name as a prefix. Either way an address shows as active only after the provider confirms it (spec §13). The real-families work owns provisioning and routing; `lib/family-os/demo.ts` only builds display strings marked `demo`.
 
@@ -123,7 +124,7 @@ Each phase ends with passing tests and a short written demo, as the spec asks.
 
 1. **Foundation on real data.** Tables for member bots, communication identities (with provisioning state), workflows and workflow steps, all with `family_id` and RLS. A Supabase adapter for the `FamilyOsStore` port, reusing `calendar_events` and `approval_requests`. The dinner flow runs on a real family behind a per-family switch. Exit: the demo test suite passes against the Supabase adapter on a local database.
 2. **Bubaly_Bot engine and the hub.** The message paths in §2a: requests through each member's bot, work sent down and reports sent up through one family OS message table that refuses bot-to-bot rows, notices delivered by each member's bot, and bots for teens and children. A family Chief of Staff bot in the runtime, a bridge operation for "interpret this family request", and the runtime engine adapter replacing the mock where configured. Move the older bubaly.com assistant from direct OpenAI calls onto the same engine over time. Exit: the same tests pass with the runtime engine stubbed at the bridge, and a probe shows a bot-to-bot message is refused.
-3. **Communications.** Inbound mail routing for the family address into the contact center, where the Chief of Staff routes each matter to the right member's bot (member addresses only if Daniel keeps them), outbound through the free email tier with drafting, approved sending and narrow pre-authorised automation kept distinct. Phone and SMS stay in demo mode until a paid provider is approved. Exit: an email to the family address about one member reaches that member's bot, and only theirs, and any reply waits for a manager's approval.
+3. **Communications.** Inbound mail routing for the family address into the contact center, where the Chief of Staff routes each matter to the right member's bot, and for each member's own address straight to that member's bot, outbound through the free email tier with drafting, approved sending and narrow pre-authorised automation kept distinct. Phone and SMS stay in demo mode until a paid provider is approved. Exit: an email to the family address about one member reaches that member's bot, and only theirs, and any reply waits for a manager's approval.
 4. **Scheduling.** Google and Outlook calendars feeding member bots' busy time, conflict warnings, recurring events. Exit: the dinner flow works across a connected Google calendar.
 5. **Specialist agents.** Turn the existing domain modules into delegable agents under the Chief of Staff, starting with Calendar, School and Shopping. Health and Finance keep their extra approval rules.
 6. **Autonomous workflows.** Retries, expiry sweeps and escalation on the cron dispatcher, multi-step plans across agents. Exit: a vacation planning flow with an approval before any booking.
@@ -134,5 +135,4 @@ Each phase ends with passing tests and a short written demo, as the spec asks.
 
 - **Model key for Bubaly_Bot:** the runtime needs a model connection key (OpenRouter by default). Model usage is usually paid; Daniel enters the key himself.
 - **Phone numbers:** a paid provider is needed for real numbers and texts. Until then every number shows as demo.
-- **Member addresses and numbers:** keep a personal email address and phone number on each member's bot, or route all outside contact through the Chief of Staff as the December 18 diagram shows (§2a).
 - **Mail for family subdomains:** confirm the free routing provider handles wildcard subdomains of bubaly.com, or choose the flat fallback in §4.
