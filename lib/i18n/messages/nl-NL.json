@@ -17388,5 +17388,8 @@
   "nutrition.fat": "Vet",
   "nutritionView.log": "Vastleggen",
   "nutritionView.nothingLoggedOn": "Niets vastgelegd op {date}",
-  "drivingSafetyView.pickWhenTheTripStarted": "Kies wanneer de rit begon."
+  "drivingSafetyView.pickWhenTheTripStarted": "Kies wanneer de rit begon.",
+  "handoff.cancelThisPickup": "Dit ophalen annuleren?",
+  "handoff.cancelPickupBody": "Jullie zien het allebei als geannuleerd, en een eventuele overdrachtscode werkt niet meer. Je kunt daarna opnieuw ophalen regelen.",
+  "handoff.keepPickup": "Ophalen behouden"
 }

@@ -17388,5 +17388,8 @@
   "nutrition.fat": "Fett",
   "nutritionView.log": "Erfassen",
   "nutritionView.nothingLoggedOn": "Am {date} nichts erfasst",
-  "drivingSafetyView.pickWhenTheTripStarted": "Wähle aus, wann die Fahrt begonnen hat."
+  "drivingSafetyView.pickWhenTheTripStarted": "Wähle aus, wann die Fahrt begonnen hat.",
+  "handoff.cancelThisPickup": "Diese Abholung stornieren?",
+  "handoff.cancelPickupBody": "Ihr seht sie dann beide als storniert, und ein Übergabecode funktioniert nicht mehr. Du kannst danach eine neue Abholung vereinbaren.",
+  "handoff.keepPickup": "Abholung behalten"
 }

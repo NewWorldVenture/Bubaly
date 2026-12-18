@@ -17388,5 +17388,8 @@
   "nutrition.fat": "Grasas",
   "nutritionView.log": "Registrar",
   "nutritionView.nothingLoggedOn": "El {date} no se registró nada",
-  "drivingSafetyView.pickWhenTheTripStarted": "Elige cuándo empezó el viaje."
+  "drivingSafetyView.pickWhenTheTripStarted": "Elige cuándo empezó el viaje.",
+  "handoff.cancelThisPickup": "¿Cancelar esta recogida?",
+  "handoff.cancelPickupBody": "Los dos la veréis cancelada y cualquier código de entrega deja de funcionar. Después puedes organizar una nueva recogida.",
+  "handoff.keepPickup": "Mantener la recogida"
 }

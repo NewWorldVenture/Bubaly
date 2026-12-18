@@ -10,6 +10,7 @@
 // tests/helpers/module-harness.tsx. Only module boundaries are replaced: the
 // four server actions, the router, the toast, the confirm dialog and the
 // locale provider (the real en-US catalogue).
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -372,5 +373,51 @@ describe('a confirmed pickup', () => {
     expect(spies.cancel).toHaveBeenCalledWith('order-1');
     expect(h.toasts.success).toEqual([t('handoffPanel.pickupCancelled')]);
     expect(spies.refresh).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('cancelling a pickup', () => {
+  const question = () => ({
+    title: t('handoff.cancelThisPickup'), body: t('handoff.cancelPickupBody'),
+    confirmLabel: t('handoff.cancelPickup'), cancelLabel: t('handoff.keepPickup'),
+  });
+
+  it('CONTROL-E25A4F6540D6 CONTROL-1BB239EFC340 Cancel and Cancel pickup ask first, and keeping the pickup cancels nothing', async () => {
+    // A proposed pickup's Cancel.
+    h.confirmAnswer = false;
+    await click(byName(view({ viewerRole: 'seller', handoff: PROPOSED }), t('handoff.cancel'), 'button'));
+    expect(spies.asked).toEqual([question()]);
+    expect(spies.cancel).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    expect(has(view(), 'Pickup proposed')).toBe(true);
+
+    // A confirmed pickup's Cancel pickup: the code and calendar event are at stake.
+    resetHookSlots(h.hooks);
+    await click(byName(view({ viewerRole: 'buyer', handoff: CONFIRMED }), t('handoff.cancelPickup'), 'button'));
+    expect(spies.asked).toEqual([question(), question()]);
+    expect(spies.cancel).not.toHaveBeenCalled();
+    expect(has(view(), 'K7Q4MZ')).toBe(true);
+
+    // Agreeing goes ahead, once.
+    h.confirmAnswer = true;
+    await click(byName(view(), t('handoff.cancelPickup'), 'button'));
+    expect(spies.asked).toHaveLength(3);
+    expect(spies.cancel).toHaveBeenCalledTimes(1);
+    expect(spies.cancel).toHaveBeenCalledWith('order-1');
+    expect(h.toasts.success).toEqual([t('handoffPanel.pickupCancelled')]);
+  });
+
+  it('the cancel question is real copy in every shipped language', () => {
+    const keys = ['handoff.cancelThisPickup', 'handoff.cancelPickupBody', 'handoff.keepPickup'];
+    for (const key of keys) expect(t(key), key).not.toBe(key);
+    const locales = ['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'];
+    expect(locales).toHaveLength(6);
+    for (const locale of locales) {
+      const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
+      for (const key of keys) {
+        expect(catalogue[key], `${locale} ${key}`).toBeTruthy();
+        expect(catalogue[key], `${locale} ${key}`).not.toBe(SOURCE_MESSAGES[key]);
+      }
+    }
   });
 });

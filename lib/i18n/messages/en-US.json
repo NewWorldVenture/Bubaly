@@ -17388,5 +17388,8 @@
   "nutrition.fat": "Fat",
   "nutritionView.log": "Log",
   "nutritionView.nothingLoggedOn": "Nothing logged on {date}",
-  "drivingSafetyView.pickWhenTheTripStarted": "Pick when the trip started."
+  "drivingSafetyView.pickWhenTheTripStarted": "Pick when the trip started.",
+  "handoff.cancelThisPickup": "Cancel this pickup?",
+  "handoff.cancelPickupBody": "Both of you will see it called off, and any hand-off code stops working. You can arrange a new pickup afterwards.",
+  "handoff.keepPickup": "Keep pickup"
 }

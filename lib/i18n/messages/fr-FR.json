@@ -17388,5 +17388,8 @@
   "nutrition.fat": "Lipides",
   "nutritionView.log": "Enregistrer",
   "nutritionView.nothingLoggedOn": "Rien d’enregistré le {date}",
-  "drivingSafetyView.pickWhenTheTripStarted": "Indique quand le trajet a commencé."
+  "drivingSafetyView.pickWhenTheTripStarted": "Indique quand le trajet a commencé.",
+  "handoff.cancelThisPickup": "Annuler ce retrait ?",
+  "handoff.cancelPickupBody": "Vous le verrez tous les deux comme annulé, et tout code de remise cessera de fonctionner. Tu pourras organiser un nouveau retrait ensuite.",
+  "handoff.keepPickup": "Garder le retrait"
 }
