@@ -15781,6 +15781,7 @@
   "votingConsensus.favoriteDoesNotFitClosestPick": "Le favori actuel « {favorite} » ne convient pas — {reasons}. Choix réalisable le plus proche : « {pick} ».",
   "votingConsensus.missingTags": "manque : {tags}",
   "votingConsensus.votesLeanElsewhere": "Les votes penchent pour « {favorite} », mais « {pick} » obtient un meilleur score global ({pickScore} contre {favoriteScore}) une fois le budget et l’adéquation pris en compte.",
+  "votingModule.addAQuestion": "Ajoutez une question",
   "votingModule.addAtLeastTwoOptions": "Ajoutez au moins deux options",
   "votingModule.category.activity": "Activité",
   "votingModule.category.general": "Général",

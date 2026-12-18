@@ -15780,6 +15780,7 @@
   "votingConsensus.favoriteDoesNotFitClosestPick": "O favorito atual, «{favorite}», não serve — {reasons}. A escolha viável mais próxima é «{pick}».",
   "votingConsensus.missingTags": "falta: {tags}",
   "votingConsensus.votesLeanElsewhere": "Os votos inclinam-se para «{favorite}», mas «{pick}» tem uma pontuação global mais alta ({pickScore} contra {favoriteScore}) depois de pesados o orçamento e a adequação.",
+  "votingModule.addAQuestion": "Adicione uma pergunta",
   "votingModule.addAtLeastTwoOptions": "Adicione pelo menos duas opções",
   "votingModule.category.activity": "Atividade",
   "votingModule.category.general": "Geral",

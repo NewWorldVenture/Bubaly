@@ -391,6 +391,28 @@ describe('group voting', () => {
       expect(dialogs(after)).toEqual([]);
     });
 
+    it('CONTROL-E1203A860F55 a poll just created is on the page, with its options ready to vote on, without a reload', async () => {
+      seedPoll();
+      await startPoll('Where to eat?', 'Sushi', 'Ramen');
+      const after = await create();
+
+      expect(has(after, 'Where to eat?')).toBe(true);
+      expect(has(after, 'Pizza or tacos?')).toBe(true);
+      const pollId = db.table('family_polls').find((row) => row.question === 'Where to eat?')!.id as string;
+      await click(nodes(card(after, pollId)).find((node) => node.type === 'button' && text(node).startsWith('Ramen'))!);
+      expect(myVotes()).toEqual([{ option_id: db.table('family_poll_options').find((row) => row.label === 'Ramen')!.id, member_id: ME, poll_id: pollId }]);
+      expect(text(card(screen(), pollId))).toContain('1 voted');
+    });
+
+    it('CONTROL-E1203A860F55 a poll with no question is refused out loud', async () => {
+      await startPoll('   ');
+      const after = await create();
+
+      expect(h.toasts).toEqual({ success: [], error: [t('votingModule.addAQuestion')] });
+      expect(db.table('family_polls')).toEqual([]);
+      expect(dialogs(after)).toHaveLength(1);
+      expect(field(after, t('voting.question')).props.required).toBe(true);
+    });
 
     it('CONTROL-E1203A860F55 a poll with fewer than two options is refused with a message and the form stays open', async () => {
       await startPoll('Where to eat?', 'Pizza', '   ');
@@ -454,6 +476,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].question).toBe('Which film on Friday?');
+      expect(has(after, 'Which film on Friday?')).toBe(true);
     });
 
     it('CONTROL-650B3DB2F277 the Description field is saved with the poll', async () => {
@@ -465,6 +488,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].description).toBe('Somewhere we can walk to.');
+      expect(has(after, 'Somewhere we can walk to.')).toBe(true);
     });
 
     it('CONTROL-786947F95EC8 the Category select offers the five categories by name and saves the one picked', async () => {
@@ -479,6 +503,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].decision_category).toBe('shopping');
+      expect(has(after, t('votingModule.category.shopping'))).toBe(true);
     });
 
     it('CONTROL-3C0C1EF36778 the Type select makes the poll multiple choice', async () => {
@@ -491,6 +516,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].kind).toBe('multi');
+      expect(has(after, t('voting.multipleChoice'))).toBe(true);
     });
 
     it('CONTROL-1FF24174CB80 the Budget cap field is saved in cents', async () => {
@@ -502,6 +528,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].budget_cents).toBe(12050);
+      expect(has(after, t('voting.budgetAmount', { amount: '$120.50' }))).toBe(true);
     });
 
     it('CONTROL-46FBB2069C97 the Closes field is read on the family\'s clock, and a time that does not exist is refused', async () => {
@@ -521,6 +548,7 @@ describe('group voting', () => {
 
       // 8:00 PM in New York (EDT, UTC-4), whatever zone this device is in.
       expect(db.table('family_polls')[0].closes_at).toBe('2026-10-21T00:00:00.000Z');
+      expect(text(card(after, db.table('family_polls')[0].id as string))).toMatch(/closes Tue, Oct 20, 8:00\sPM/);
     });
 
     it('CONTROL-C33BF60D687E the Required tags field is saved as a list of trimmed tags', async () => {
@@ -532,6 +560,7 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].required_tags).toEqual(['nut-free', 'wheelchair access']);
+      expect(has(after, 'nut-free, wheelchair access')).toBe(true);
     });
 
     it('CONTROL-79BE16CAA1AD the trip select appears when the family has trips and links the poll to the one picked', async () => {
@@ -557,6 +586,9 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_polls')[0].vacation_id).toBe('trip-1');
+      const made = text(card(after, db.table('family_polls')[0].id as string));
+      expect(made).toContain('Lisbon in May');
+      expect(made).not.toContain('Ski week');
     });
 
     it('CONTROL-ABD0C9799075 each option\'s name field names that option', async () => {
@@ -567,6 +599,8 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_poll_options').map((row) => row.label)).toEqual(['Pizza', 'Dumplings']);
+      const made = card(after, db.table('family_polls')[0].id as string);
+      expect(nodes(made).filter((node) => node.type === 'button' && /^(Pizza|Dumplings)/.test(text(node))).map((node) => text(node).replace(/\d.*$/, ''))).toEqual(['Pizza', 'Dumplings']);
     });
 
     it('CONTROL-B6DAF82D973F "+ Add option" adds another empty option to the form', async () => {
@@ -609,6 +643,9 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_poll_options').map((row) => [row.label, row.cost_cents])).toEqual([['Pizza', null], ['Tacos', 4550]]);
+      const made = card(after, db.table('family_polls')[0].id as string);
+      expect(text(nodes(made).find((node) => node.type === 'button' && text(node).startsWith('Tacos')))).toContain('$45.50');
+      expect(text(nodes(made).find((node) => node.type === 'button' && text(node).startsWith('Pizza')))).not.toContain('$');
     });
 
     it('CONTROL-1C8A1F68032E an option\'s travel field is saved as whole minutes for that option', async () => {
@@ -620,6 +657,8 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_poll_options').map((row) => [row.label, row.travel_minutes])).toEqual([['Pizza', 25], ['Tacos', null]]);
+      const made = card(after, db.table('family_polls')[0].id as string);
+      expect(text(nodes(made).find((node) => node.type === 'button' && text(node).startsWith('Pizza')))).toContain('25m');
     });
 
     it('CONTROL-053E71F77957 an option\'s tags field is saved as that option\'s list of tags', async () => {
@@ -630,6 +669,10 @@ describe('group voting', () => {
       const after = await create();
 
       expect(db.table('family_poll_options').map((row) => [row.label, row.tags])).toEqual([['Pizza', []], ['Tacos', ['vegan', 'outdoor seating']]]);
+      const made = card(after, db.table('family_polls')[0].id as string);
+      const tacos = text(nodes(made).find((node) => node.type === 'button' && text(node).startsWith('Tacos')));
+      expect(tacos).toContain('vegan');
+      expect(tacos).toContain('outdoor seating');
     });
   });
 });

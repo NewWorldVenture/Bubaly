@@ -15977,6 +15977,7 @@
   "votingConsensus.favoriteDoesNotFitClosestPick": "The current favorite “{favorite}” doesn't fit — {reasons}. Closest workable pick: “{pick}”.",
   "votingConsensus.missingTags": "missing {tags}",
   "votingConsensus.votesLeanElsewhere": "Votes lean toward “{favorite}”, but “{pick}” scores higher overall ({pickScore} vs {favoriteScore}) once budget and fit are weighed.",
+  "votingModule.addAQuestion": "Add a question",
   "votingModule.addAtLeastTwoOptions": "Add at least two options",
   "votingModule.couldNotCreate": "Could not create",
   "votingModule.couldNotLoadFamilyVoting": "Could not load family voting data. Refresh and try again.",

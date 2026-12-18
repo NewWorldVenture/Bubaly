@@ -15779,6 +15779,7 @@
   "votingConsensus.favoriteDoesNotFitClosestPick": "De huidige favoriet “{favorite}” past niet — {reasons}. Dichtstbijzijnde haalbare keuze: “{pick}”.",
   "votingConsensus.missingTags": "ontbreekt: {tags}",
   "votingConsensus.votesLeanElsewhere": "De stemmen neigen naar “{favorite}”, maar “{pick}” scoort in totaal hoger ({pickScore} tegen {favoriteScore}) zodra budget en geschiktheid zijn meegewogen.",
+  "votingModule.addAQuestion": "Voeg een vraag toe",
   "votingModule.addAtLeastTwoOptions": "Voeg minstens twee opties toe",
   "votingModule.category.activity": "Activiteit",
   "votingModule.category.general": "Algemeen",

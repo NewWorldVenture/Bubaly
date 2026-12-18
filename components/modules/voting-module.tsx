@@ -135,7 +135,10 @@ export function VotingModule() {
     if (saving) return;
     setSaving(true);
     try {
-      if (!form || !form.question.trim()) return;
+      if (!form) return;
+      // Said out loud: a blank (or all-spaces) question used to return here in
+      // silence, so "Create poll" looked like a button that did nothing.
+      if (!form.question.trim()) return toastError(tr('votingModule.addAQuestion'));
       const opts = form.options.filter((o) => o.label.trim());
       if (opts.length < 2) return toastError(tr('votingModule.addAtLeastTwoOptions'));
       // The deadline is typed on the FAMILY's clock. `new Date(value)` read it
@@ -177,6 +180,12 @@ export function VotingModule() {
         }
         return toastError(describeDbError(oErr));
       }
+      // None of the three poll tables is in the realtime publication
+      // (lib/realtime/published-tables.ts), so nothing else brings the new poll
+      // to this screen: "Poll created" used to sit over a list without it until
+      // a reload. Options first, so the poll never shows with none to tap.
+      await refreshOptions();
+      await refreshPolls();
       success(tr('votingModule.pollCreated'));
       setForm(null);
     } finally {
@@ -437,7 +446,7 @@ export function VotingModule() {
       {form && (
         <Modal open onClose={() => setForm(null)} title={tr('voting.newPoll')}>
           <form onSubmit={createPoll} className="space-y-3">
-            <Field label={tr('voting.question')}>{(id) => <Input id={id} value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>
+            <Field label={tr('voting.question')}>{(id) => <Input id={id} required value={form.question} onChange={(e) => setForm({ ...form, question: e.target.value })} placeholder={tr('voting.whereShouldWeGoThisSummer')} />}</Field>
             <Field label={tr('voting.descriptionOptional')}>{(id) => <Textarea id={id} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />}</Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{CATEGORIES.map((v) => <option key={v} value={v}>{categoryLabel(tr, v)}</option>)}</Select>}</Field>

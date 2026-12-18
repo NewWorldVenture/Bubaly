@@ -15779,6 +15779,7 @@
   "votingConsensus.favoriteDoesNotFitClosestPick": "Der aktuelle Favorit „{favorite}“ passt nicht – {reasons}. Nächstbeste machbare Wahl: „{pick}“.",
   "votingConsensus.missingTags": "es fehlt: {tags}",
   "votingConsensus.votesLeanElsewhere": "Die Stimmen tendieren zu „{favorite}“, aber „{pick}“ schneidet insgesamt besser ab ({pickScore} zu {favoriteScore}), sobald Budget und Eignung gewichtet werden.",
+  "votingModule.addAQuestion": "Fügen Sie eine Frage hinzu",
   "votingModule.addAtLeastTwoOptions": "Fügen Sie mindestens zwei Optionen hinzu",
   "votingModule.category.activity": "Aktivität",
   "votingModule.category.general": "Allgemein",
