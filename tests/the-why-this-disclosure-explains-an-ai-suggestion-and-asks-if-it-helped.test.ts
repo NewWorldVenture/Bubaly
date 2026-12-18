@@ -140,4 +140,33 @@ describe('the Why this? disclosure', () => {
     expect(record).toHaveBeenCalledTimes(2);
     expect(record.mock.calls[1][0]).toMatchObject({ signal: 'helpful' });
   });
+
+  it('a refused answer says why on screen, and the message clears when the member answers again', async () => {
+    record.mockResolvedValueOnce({ ok: false, error: 'You are not a member of this family.' });
+    let tree: ReactNode = await openPanel();
+    await click(byName(tree, 'Helpful', 'button'));
+
+    tree = view();
+    const alerts = nodes(tree).filter((node) => node.props.role === 'alert');
+    expect(alerts.map(text)).toEqual(['You are not a member of this family.']);
+    expect(text(tree)).not.toContain('Thanks — Bubaly will use that.');
+
+    await click(byName(tree, 'Not helpful', 'button'));
+    tree = view();
+    expect(nodes(tree).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+    expect(text(tree)).toContain('Thanks — Bubaly will use that.');
+  });
+
+  it('an answer that never reaches the server takes the thanks back and says it was not saved', async () => {
+    record.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    let tree: ReactNode = await openPanel();
+    await click(byName(tree, 'Not helpful', 'button'));
+    expect(record).toHaveBeenCalledTimes(1);
+
+    tree = view();
+    expect(text(tree)).not.toContain('Thanks — Bubaly will use that.');
+    const alerts = nodes(tree).filter((node) => node.props.role === 'alert');
+    expect(alerts.map(text)).toEqual(['Couldn’t save your answer. Try again.']);
+    expect(byName(tree, 'Not helpful', 'button').props.disabled).toBe(false);
+  });
 });

@@ -34,17 +34,29 @@ export function WhyThis({ explanation, surface, refId, refKind, hideFeedback, cl
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [voted, setVoted] = useState<FeedbackSignal | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
   function send(signal: FeedbackSignal) {
     if (voted) return;
     setVoted(signal); // optimistic
+    setFailed(null);
     startTransition(async () => {
-      const res = await recordAiFeedbackAction({
-        surface, signal, refId: refId ?? null, refKind: refKind ?? null,
-        reason: explanation.reason,
-      });
-      if (!res.ok) setVoted(null); // let them retry
+      let res: { ok: boolean; error?: string };
+      try {
+        res = await recordAiFeedbackAction({
+          surface, signal, refId: refId ?? null, refKind: refKind ?? null,
+          reason: explanation.reason,
+        });
+      } catch {
+        // The request never reached the server: nothing was saved, so the
+        // optimistic thanks must not stay on screen.
+        res = { ok: false };
+      }
+      if (!res.ok) {
+        setVoted(null); // let them retry
+        setFailed(res.error || t('whyThis.couldNotSaveYourAnswer'));
+      }
     });
   }
 
@@ -106,6 +118,7 @@ export function WhyThis({ explanation, surface, refId, refKind, hideFeedback, cl
                   >
                     <ThumbsDown className="h-3.5 w-3.5" /> No
                   </button>
+                  {failed && <p role="alert" className="text-[11px] text-danger">{failed}</p>}
                 </>
               )}
             </div>
