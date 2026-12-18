@@ -1,11 +1,11 @@
 -- Confirmed account admission; runtime provisioning is a separate authenticated service call.
-create schema bubaly_bot_private;
+create schema if not exists bubaly_bot_private;
 revoke all on schema bubaly_bot_private from public, anon, authenticated, service_role;
 
 -- Account-scoped eligibility (including a sticky child hold) lives only while
 -- the Auth account exists. Family deletion does not erase a surviving account
 -- or clear its hold; account hard deletion cascades this row without retention.
-create table bubaly_bot_private.personal_bot_admissions (
+create table if not exists bubaly_bot_private.personal_bot_admissions (
   account_id uuid primary key references auth.users (id) on delete cascade,
   first_observed_at timestamptz not null default statement_timestamp(),
   held_for_child_setup boolean not null
@@ -16,7 +16,7 @@ revoke all on table bubaly_bot_private.personal_bot_admissions
 
 -- The auth write's role must not gain access to the private queue. Definer
 -- rights are limited to recording NEW on this trigger, with no callable API.
-create function bubaly_bot_private.capture_personal_bot_admission()
+create or replace function bubaly_bot_private.capture_personal_bot_admission()
 returns trigger
 language plpgsql
 security definer
@@ -51,6 +51,7 @@ $fn$;
 revoke all on function bubaly_bot_private.capture_personal_bot_admission()
   from public, anon, authenticated, service_role;
 
+drop trigger if exists capture_bubaly_personal_bot_admission on auth.users;
 create trigger capture_bubaly_personal_bot_admission
 after insert or update of email_confirmed_at, phone_confirmed_at, is_anonymous,
   raw_app_meta_data, email, deleted_at on auth.users
@@ -61,7 +62,7 @@ comment on table bubaly_bot_private.personal_bot_admissions is
 
 -- A narrow server-only predicate. Capture remains a private eligibility queue,
 -- not assignment authority, and a sticky child hold cannot be cleared here.
-create function public.personal_bot_eligible(p_account_id uuid) returns boolean
+create or replace function public.personal_bot_eligible(p_account_id uuid) returns boolean
 language sql stable security definer set search_path='' as $fn$
   select exists (
     select 1 from auth.users u
