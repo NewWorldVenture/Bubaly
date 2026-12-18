@@ -17344,5 +17344,13 @@
   "pricingSinglePlan.bots": "Bubaly Bot, de stafchef van je gezin, plus een persoonlijke bot voor elk gezinslid",
   "pricingSinglePlan.emails": "Een @bubaly.com-e-mailadres voor het gezin en voor elk gezinslid",
   "pricingSinglePlan.unlimitedAi": "Onbeperkte AI-assistent, briefings, commandocentrum en automatische piloot",
-  "pricingSinglePlan.everyTool": "Agenda, lijsten, maaltijden, klusjes, school, sport, gezondheid, reizen en financiën"
+  "pricingSinglePlan.everyTool": "Agenda, lijsten, maaltijden, klusjes, school, sport, gezondheid, reizen en financiën",
+  "renewalNotice.subject": "Je Bubaly-jaarabonnement wordt verlengd op {date}",
+  "renewalNotice.renews": "Je Bubaly-jaarabonnement wordt verlengd op {date}. We schrijven {amount} af, plus eventuele belasting, van de opgeslagen betaalmethode.",
+  "renewalNotice.keep": "Wil je Bubaly houden, dan hoef je niets te doen.",
+  "renewalNotice.cancel": "Wil je de verlenging stoppen, zeg dan vóór {date} op via je factuurpagina. Tot die datum houd je Bubaly.",
+  "renewalNotice.billingLink": "Facturering openen",
+  "renewalNotice.noRefund": "Jaarabonnementen worden vooraf betaald en worden niet terugbetaald.",
+  "renewalNotice.unauthorized": "Niet geautoriseerd",
+  "renewalNotice.failed": "Verlengingsberichten konden niet worden verwerkt."
 }

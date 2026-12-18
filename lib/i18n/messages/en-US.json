@@ -17344,5 +17344,13 @@
   "pricingSinglePlan.bots": "Bubaly Bot, your family Chief of Staff, plus a personal bot for each member",
   "pricingSinglePlan.emails": "A @bubaly.com email address for the family and for each member",
   "pricingSinglePlan.unlimitedAi": "Unlimited AI assistant, briefings, Command Center and Autopilot",
-  "pricingSinglePlan.everyTool": "Calendar, lists, meals, chores, school, sports, health, trips and money tools"
+  "pricingSinglePlan.everyTool": "Calendar, lists, meals, chores, school, sports, health, trips and money tools",
+  "renewalNotice.subject": "Your Bubaly yearly plan renews on {date}",
+  "renewalNotice.renews": "Your Bubaly yearly plan renews on {date}. We will charge {amount}, plus any tax, to the payment method on file.",
+  "renewalNotice.keep": "If you want to keep Bubaly, there is nothing you need to do.",
+  "renewalNotice.cancel": "To stop the renewal, cancel before {date} on your billing page. You keep Bubaly until then.",
+  "renewalNotice.billingLink": "Open billing",
+  "renewalNotice.noRefund": "Yearly plans are paid up front and are non-refundable.",
+  "renewalNotice.unauthorized": "Unauthorized",
+  "renewalNotice.failed": "Renewal notices could not be processed."
 }

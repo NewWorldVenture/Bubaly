@@ -80,6 +80,9 @@ export const SCHEDULES = {
   '/api/cron/journey-recovery': '0 9,15,21 * * *',
   '/api/cron/close-auctions': '*/5 * * * *',
   '/api/cron/return-reminders': '0 8 * * *',
+  // A yearly subscriber's notice before their plan renews, aimed at 30 days
+  // ahead (lib/billing/renewal-notice.ts). Daily is all it needs.
+  '/api/cron/renewal-notices': '0 15 * * *',
   '/api/cron/admin-digest': '30 12 * * *',
   // AI run continuation: the executor resumes runs parked on a time budget,
   // released by an approval, or abandoned by a dead worker. Five minutes is
