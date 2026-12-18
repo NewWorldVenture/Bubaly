@@ -18,6 +18,7 @@ const FILES = [
   'components/marketing/handled-ledger.tsx',
   'components/marketing/first-brief-band.tsx',
   'components/marketing/decisions-band.tsx',
+  'components/marketing/bubaly-bot-home.tsx',
   'components/marketing/kitchen-mode-band.tsx',
   'components/marketing/switching-band.tsx',
   'components/marketing/social-proof-band.tsx',
@@ -72,7 +73,7 @@ const shipped = [...files.matchAll(/'([a-zA-Z][\w]*\.[\w]+)'/g)]
  * reference it would ship it. Scoped to the public-site namespaces for the
  * same reason `shipped` is scoped to the files.
  */
-const MARKETING_KEY_PREFIXES = ['homeHero.', 'handledProof.', 'heroOutcomes.', 'firstBrief.', 'decisionsBand.', 'kitchenMode.', 'switching.', 'socialProof.', 'pricingValue.', 'trustCenter.', 'security.', 'featuresPage.', 'featureCards.', 'mobile.', 'root.meta', 'structuredData.', 'faq.', 'faqExplorer.', 'pricingContent.', 'planOutcomes.', 'offlineBanner.'];
+const MARKETING_KEY_PREFIXES = ['homeHero.', 'botHome.', 'handledProof.', 'heroOutcomes.', 'firstBrief.', 'decisionsBand.', 'kitchenMode.', 'switching.', 'socialProof.', 'pricingValue.', 'trustCenter.', 'security.', 'featuresPage.', 'featureCards.', 'mobile.', 'root.meta', 'structuredData.', 'faq.', 'faqExplorer.', 'pricingContent.', 'planOutcomes.', 'offlineBanner.'];
 const marketingCopy = Object.entries(catalogue)
   .filter(([key]) => MARKETING_KEY_PREFIXES.some((prefix) => key.startsWith(prefix)))
   .map(([key, value]) => `${key}: ${value}`)
