@@ -404,6 +404,17 @@ describe('the auto insurance screen', () => {
       expect(stored()).toHaveLength(2);
       expect(stored().find((row) => row.provider === 'Lapsed Mutual')).toMatchObject({ is_active: false });
       expect(stored().find((row) => row.provider === 'Ticked Mutual')).toMatchObject({ is_active: true });
+
+      // The screen agrees: each policy's own Edit dialog shows the box as it was saved.
+      const shown: Record<string, unknown> = {};
+      await click(allByName(await screen(), L('edit'), 'button')[0]);
+      const first = await screen();
+      shown[String(control(first, L('provider')).props.defaultValue)] = control(first, L('activePolicy')).props.defaultChecked;
+      await (dialogs(first)[0].props.onClose as () => void)();
+      await click(allByName(await screen(), L('edit'), 'button')[1]);
+      const second = await screen();
+      shown[String(control(second, L('provider')).props.defaultValue)] = control(second, L('activePolicy')).props.defaultChecked;
+      expect(shown).toEqual({ 'Ticked Mutual': true, 'Lapsed Mutual': false });
     });
 
     it('CONTROL-C9C71741BBC4 the Add policy button is the form\'s submit, and submitting saves the policy, re-reads the page and closes the dialog', async () => {
