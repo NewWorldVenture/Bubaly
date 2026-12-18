@@ -7834,7 +7834,7 @@
   "homeModule.keepTheManualTheWarrantyCard": "Gardez ensemble le manuel, la carte de garantie et la date d’expiration, directement sur l’objet.",
   "homeModule.manualSaved": "Manuel enregistré",
   "homeModule.nameIsRequired": "Le nom est obligatoire",
-  "homeModule.openAnyAssetBelowAnd": "Ouvrez un objet ci-dessous et cliquez sur « Gérer la garantie » pour saisir une date d’expiration ou importer la carte de garantie ou le reçu.",
+  "homeModule.openAnyAssetBelowAnd": "Ouvrez un objet ci-dessous et cliquez sur « Manuels et garantie » pour saisir une date d’expiration ou importer la carte de garantie ou le reçu.",
   "homeModule.taskCompleted": "Tâche terminée",
   "homeModule.taskCreated": "Tâche créée",
   "homeModule.titleIsRequired": "Le titre est obligatoire",

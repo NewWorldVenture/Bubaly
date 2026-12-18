@@ -11,6 +11,8 @@
 // the Supabase client (database and storage), app context, toast, confirm, the
 // locale provider, next/link, the browser `window`, and the UI primitives
 // (plain host elements).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -33,7 +35,11 @@ vi.mock('@/components/i18n/locale-provider', async () => (await import('./helper
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
-vi.mock('@/components/ui/badge', async () => (await import('./helpers/module-harness')).ui);
+// The shared Badge stub, keeping the tone so a test can read which one a badge was given.
+vi.mock('@/components/ui/badge', async () => {
+  const { createElement: el } = await import('react');
+  return { Badge: ({ tone, children }: { tone?: string; children?: ReactNode }) => el('span', { 'data-tone': tone }, children) };
+});
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ai/ai-insight', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
@@ -947,6 +953,83 @@ describe('the home and maintenance page', () => {
       expect(during).toHaveLength(1);
       expect(during[0].props).toMatchObject({ type: 'submit', disabled: true, 'data-loading': true });
       expect(submitButton(screen())[0].props).toMatchObject({ disabled: false, 'data-loading': false });
+    });
+  });
+
+  describe('dates on the family\'s clock, whatever device reads the page', () => {
+    function familyIn(zone: string) {
+      h.timeZone = zone;
+      Object.assign(h.app, { family: { id: FAMILY, name: 'Fixture family', timezone: zone } });
+    }
+
+    // 09:00 typed in the Due date box is 09:00 where the family lives. The same
+    // reading names a different instant in each zone, and never the device's.
+    it.each([
+      ['America/Los_Angeles', '2026-11-20T17:00:00.000Z'],
+      ['UTC', '2026-11-20T09:00:00.000Z'],
+      ['Asia/Tokyo', '2026-11-20T00:00:00.000Z'],
+    ])('a task\'s Due date typed as 09:00 is saved as 09:00 on the family\'s clock in %s', async (zone, instant) => {
+      familyIn(zone);
+      const tree = await openTaskForm();
+      await submit(form(tree), { [field(tree, 'Task').props.name as string]: 'Descale', due_at: '2026-11-20T09:00' });
+      expect(db.table('maintenance_tasks')).toHaveLength(1);
+      expect(db.table('maintenance_tasks')[0].due_at).toBe(instant);
+    });
+
+    // A warranty date is a calendar day. It is good through the end of that day
+    // where the family lives, and the badge never shows a time of day for it.
+    it.each([
+      // 20:00 on the 10th in Los Angeles: still the warranty's last day.
+      ['America/Los_Angeles', '2026-10-11T03:00:00.000Z', '2026-10-10', 'Expires today'],
+      ['America/Los_Angeles', '2026-10-11T03:00:00.000Z', '2026-10-11', 'Expires tomorrow'],
+      ['America/Los_Angeles', '2026-10-11T03:00:00.000Z', '2026-10-09', 'Expired yesterday'],
+      ['UTC', '2026-10-10T15:00:00.000Z', '2026-10-10', 'Expires today'],
+      // 08:00 on the 11th in Tokyo: the day after the warranty's last day.
+      ['Asia/Tokyo', '2026-10-10T23:00:00.000Z', '2026-10-10', 'Expired yesterday'],
+      ['Asia/Tokyo', '2026-10-10T23:00:00.000Z', '2026-10-11', 'Expires today'],
+      ['Asia/Tokyo', '2026-10-10T23:00:00.000Z', '2026-10-14', 'Expires in 3 days'],
+    ])('for a family in %s at %s a warranty dated %s reads "%s" on its row and its asset card', (zone, now, date, badge) => {
+      familyIn(zone);
+      vi.setSystemTime(new Date(now));
+      db.seed('home_assets', [{ ...FRIDGE, warranty_until: date }, WASHER]);
+      // The same date carried by a warranty file rather than by the asset.
+      db.seed('documents', [{ ...WASHER_WARRANTY, expires_at: date }]);
+      const tree = screen();
+      const badges = (node: Node) => nodes(node).filter((child) => child.type === 'span' && /^Expire/.test(text(child))).map((child) => text(child));
+      for (const shown of [rowOf(warranties(tree), 'Fridge', 'li'), rowOf(warranties(tree), 'Washer', 'li'),
+        rowOf(assetsCard(tree), 'Fridge', 'div'), rowOf(assetsCard(tree), 'Washer', 'div')]) {
+        expect(text(shown)).toContain(badge);
+        expect(badges(shown)).toEqual([badge]);
+        expect(text(shown)).not.toMatch(/\d:\d\d/);
+      }
+    });
+
+    // Expired only after its last day; due soon from 30 days out.
+    it.each([
+      ['2026-10-09', 'danger'], ['2026-10-10', 'warning'], ['2026-11-09', 'warning'], ['2026-11-10', 'success'],
+    ])('on the evening of Oct 10 in Los Angeles a warranty dated %s has the %s tone', (date, tone) => {
+      familyIn('America/Los_Angeles');
+      vi.setSystemTime(new Date('2026-10-11T03:00:00.000Z'));
+      db.seed('home_assets', [{ ...FRIDGE, warranty_until: date }]);
+      const badge = nodes(rowOf(warranties(screen()), 'Fridge', 'li')).find((node) => node.type === 'span' && /^Expire/.test(text(node)));
+      expect(badge?.props['data-tone']).toBe(tone);
+    });
+  });
+
+  describe('the empty warranties list', () => {
+    it('names the button that is actually on each asset card', () => {
+      db.seed('home_assets', [FRIDGE]);
+      const tree = screen();
+      const hint = t('homeModule.openAnyAssetBelowAnd');
+      expect(has(warranties(tree), hint)).toBe(true);
+      const quoted = /“([^”]+)”/.exec(hint)?.[1];
+      expect(quoted).toBe(t('homeAsset.manualsAndWarranty'));
+      expect(allByName(rowOf(assetsCard(tree), 'Fridge', 'div'), quoted!, 'button')).toHaveLength(1);
+    });
+
+    it.each(['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'])('the %s wording quotes that catalogue\'s own name for the button', (code) => {
+      const catalogue = JSON.parse(readFileSync(join(process.cwd(), 'lib/i18n/messages', `${code}.json`), 'utf8')) as Record<string, string>;
+      expect(catalogue['homeModule.openAnyAssetBelowAnd']).toContain(catalogue['homeAsset.manualsAndWarranty']);
     });
   });
 
