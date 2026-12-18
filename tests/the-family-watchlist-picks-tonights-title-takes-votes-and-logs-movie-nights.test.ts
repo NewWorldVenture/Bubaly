@@ -196,6 +196,30 @@ describe('the family watchlist', () => {
       expect(picks(back)).toEqual(['🏆 Moana (2016)']);
     });
 
+    it('taking the last person off the couch leaves it empty and asks who is watching', async () => {
+      db.seed('watchlist_titles', [MOANA]);
+      await click(byName(screen(), 'Ada · 40', 'button'));
+      await click(byName(screen(), 'Ben · 10', 'button'));
+
+      const empty = screen();
+      expect([pressed(byName(empty, 'Ada · 40', 'button')), pressed(byName(empty, 'Ben · 10', 'button'))]).toEqual([false, false]);
+      expect(picks(empty)).toEqual([]);
+      expect(status(empty)).toContain('Select who is watching before getting recommendations.');
+      expect(status(empty)).toContain(t('watchlist.selectEveryoneWhoIsWatchingOnly'));
+
+      // A night logged from the list with nobody on the couch names nobody.
+      const night = await open(empty, t('itemAction.markWatched', { name: 'Moana' }));
+      expect([pressed(byName(form(night), 'Ada', 'button')), pressed(byName(form(night), 'Ben', 'button'))]).toEqual([false, false]);
+      await submit(form(night));
+      expect(db.table('watch_sessions').map((r) => r.member_ids)).toEqual([[]]);
+
+      // Putting one person back brings the picks back for them alone.
+      await click(byName(screen(), 'Ada · 40', 'button'));
+      const back = screen();
+      expect([pressed(byName(back, 'Ada · 40', 'button')), pressed(byName(back, 'Ben · 10', 'button'))]).toEqual([true, false]);
+      expect(nodes(back).find((node) => node.props.role === 'status')).toBeUndefined();
+    });
+
     it('a member with no date of birth holds the picks back until they are taken off the couch', async () => {
       h.app.members = [ADA, CY];
       db.seed('watchlist_titles', [MOANA]);
@@ -974,6 +998,76 @@ describe('the family watchlist', () => {
       const after = screen();
       expect(dialogTitles(after)).toEqual([NIGHT]);
       expect(byName(form(after), t('watchlist.logMovieNight'), 'button').props.disabled).toBe(false);
+    });
+
+    it.each([
+      ['fails', () => { faultOn = failing('watchlist_titles', 'update'); }],
+      ['is refused without an error', () => { db.table('watchlist_titles').splice(0); }],
+    ])('a night whose title update %s is not logged, says so, and a retry logs it once', async (_, breakTitle) => {
+      const tree = await openNight();
+      const seeded = [...db.table('watchlist_titles')];
+      breakTitle();
+
+      await submit(form(tree));
+      await submit(form(screen()));
+
+      // Two failed tries: two errors, no night, dialog still open and usable.
+      expect(h.toasts.error).toEqual(faultOn ? [failed, failed] : [notSaved, notSaved]);
+      expect(h.toasts.success).toEqual([]);
+      expect(nights()).toEqual([]);
+      expect(writes('watch_sessions')).toHaveLength(0);
+      const open2 = screen();
+      expect(dialogTitles(open2)).toEqual([NIGHT]);
+      expect(byName(form(open2), t('watchlist.logMovieNight'), 'button').props.disabled).toBe(false);
+      deliver(h, 'watch_sessions');
+      expect(has(screen(), t('watchlist.logWhatYouWatchedAndWho'))).toBe(true);
+
+      // Once the title can be written again the retry logs exactly one night.
+      faultOn = null;
+      if (!db.table('watchlist_titles').length) db.table('watchlist_titles').push(...seeded);
+      await submit(form(screen()));
+
+      expect(nights()).toHaveLength(1);
+      expect(titleRow('title-moana')?.status).toBe('watched');
+      expect(h.toasts.success).toEqual([t('watchlistModule.movieNightLogged')]);
+      expect(dialogs(screen())).toHaveLength(0);
+      deliver(h, 'watch_sessions', 'watchlist_titles');
+      expect(has(screen(), '1 watched this month')).toBe(true);
+    });
+
+    it('a night that could not be logged puts the title back where it was', async () => {
+      db.seed('watchlist_titles', [MOANA, EARTH]);
+      await click(tab(screen(), 'Watching'));
+      const tree = await open(screen(), t('itemAction.markWatched', { name: 'Planet Earth' }));
+      faultOn = failing('watch_sessions', 'insert');
+
+      await submit(form(tree));
+
+      expect(h.toasts.error).toEqual([failed]);
+      expect(nights()).toEqual([]);
+      expect(titleRow('title-earth')?.status).toBe('watching');
+    });
+
+    it('someone who left the household is not saved into the night, and the screen names only who is left', async () => {
+      const gone = { id: 'member-9', display_name: 'Dee', role: 'child', is_active: true, color: null, birthday: '2010-01-01' };
+      h.app.members = [ADA, BEN, gone];
+      db.seed('watchlist_titles', [MOANA]);
+      screen();
+      h.app.members = [ADA, BEN];
+      const couch = screen();
+      // Still on tonight's couch as an unavailable participant.
+      expect(allByName(couch, t('watchlist.removeUnavailableParticipant', { n: 1 }), 'button')).toHaveLength(1);
+
+      const tree = await open(couch, t('itemAction.markWatched', { name: 'Moana' }));
+      expect(allByName(form(tree), /./, 'button').filter((node) => node.props['aria-pressed'] !== undefined).map((node) => text(node))).toEqual(['Ada', 'Ben']);
+
+      await submit(form(tree));
+
+      expect(nights().map((r) => r.member_ids)).toEqual([['member-1', 'member-2']]);
+      deliver(h, 'watch_sessions');
+      const after = screen();
+      expect(has(after, 'Moana · Ada, Ben')).toBe(true);
+      expect(has(after, 'Someone')).toBe(false);
     });
 
     it('CONTROL-08D1044C6C81 the dialog is named for the title watched and its own close dismisses it without writing', async () => {
