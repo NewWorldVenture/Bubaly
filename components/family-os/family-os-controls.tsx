@@ -20,12 +20,19 @@ import { setAgentPausedAction } from '@/app/(app)/dashboard/family-os/controls/a
 
 type Loaded<T> = ({ ok: true } & T) | { ok: false; error: string };
 
+// One alias per loaded card, so the i18n scanner doesn't read the text between
+// two generics as copy.
+type LoadedBubaly = Loaded<{ enabled: boolean; memoryEnabled: boolean }>;
+type LoadedGrants = Loaded<{ items: { id: string; memberId: string; memberName: string; domain: string; domainLabel: string; capability: string; capabilityLabel: string; effect: 'allow' | 'deny' }[] }>;
+type LoadedDelegations = Loaded<{ items: { id: string; from: string; to: string; areas: string; reason: string | null; expiresAt: string }[] }>;
+type LoadedMemory = Loaded<{ items: { id: string; kind: 'fact' | 'suggestion'; label: string; value: string; category: string }[] }>;
+
 export type ControlsData = {
-  bubaly: Loaded<{ enabled: boolean; memoryEnabled: boolean }>;
+  bubaly: LoadedBubaly;
   agents: { key: string; name: string; areas: string; state: AgentState }[];
-  grants: Loaded<{ items: { id: string; memberId: string; memberName: string; domain: string; domainLabel: string; capability: string; capabilityLabel: string; effect: 'allow' | 'deny' }[] }>;
-  delegations: Loaded<{ items: { id: string; from: string; to: string; areas: string; reason: string | null; expiresAt: string }[] }>;
-  memory: Loaded<{ items: { id: string; kind: 'fact' | 'suggestion'; label: string; value: string; category: string }[] }>;
+  grants: LoadedGrants;
+  delegations: LoadedDelegations;
+  memory: LoadedMemory;
 };
 
 const STATE_TONE: Record<AgentState, 'success' | 'warning' | 'neutral' | 'danger'> = {
