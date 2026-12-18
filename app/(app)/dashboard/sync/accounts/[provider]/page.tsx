@@ -94,6 +94,7 @@ const STATUS_MSG: Record<string, { tone: 'success' | 'danger' } & ({ text: strin
   'error=denied': { tone: 'danger', text: 'Authorization was cancelled or denied.' },
   'error=connect_failed': { tone: 'danger', text: 'Could not complete the connection. Please try again.' },
   'error=connected_elsewhere': { tone: 'danger', key: 'sync.accountConnectedInAnotherFamily' },
+  'error=already_linked': { tone: 'danger', key: 'linkedAccounts.error.alreadyLinked' },
   // The disconnect route reports this when the account row could not be
   // deleted. It must not fall through to 'disconnected=1' above: that line
   // tells the member their access was revoked, and here it was not.

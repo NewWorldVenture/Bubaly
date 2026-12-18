@@ -211,7 +211,9 @@ describe('a disconnect that did not happen is not reported as revoked access', (
     const source = readFileSync(file, 'utf8');
     expect(source, 'a single-row read cannot see a second connected account')
       .not.toMatch(/\.eq\('user_id', ctx\.user\.id\)\s*\n\s*\.maybeSingle\(\)/);
-    expect(source).toMatch(/const \{ data: accounts, error: readError \}/);
+    // Read as `allAccounts` and narrowed to two-way rows: read-only linked
+    // accounts are unlinked one by one on their own page.
+    expect(source).toMatch(/const \{ data: (?:accounts|allAccounts), error: readError \}/);
     expect(source).toMatch(/for \(const account of accounts \?\? \[\]\)/);
   });
 

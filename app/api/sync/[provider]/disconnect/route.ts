@@ -5,6 +5,7 @@ import { getRefreshToken } from '@/lib/sync/accounts';
 import { getAdapter } from '@/lib/sync/registry';
 import type { SyncProviderEnum } from '@/lib/database.types';
 import { logSyncAudit } from '@/lib/sync/audit';
+import { readLinkedMarker } from '@/lib/linked-accounts/purposes';
 
 // Provider-generic disconnect (R9): revokes the grant at the provider (best
 // effort) and deletes the account row (cascades tokens, connections, external
@@ -24,9 +25,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pro
   // whole, and the redirect still reported a disconnect. A fifth way to reach
   // the sentence the comment below exists to prevent — and the only one that
   // skips the delete as well as the revoke.
-  const { data: accounts, error: readError } = await admin
+  const { data: allAccounts, error: readError } = await admin
     .from('sync_accounts')
-    .select('id')
+    .select('id, metadata')
     .eq('family_id', ctx.active.familyId)
     .eq('provider', provider)
     .eq('user_id', ctx.user.id);
@@ -36,6 +37,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pro
     return NextResponse.redirect(
       new URL(`/dashboard/sync/accounts/${raw}?error=disconnect_failed`, req.nextUrl.origin), 303);
   }
+
+  // Read-only linked accounts (/dashboard/linked-accounts) are unlinked one by
+  // one on their own page; turning two-way sync off must not take them too.
+  const accounts = (allAccounts ?? []).filter((a) => !readLinkedMarker(a.metadata));
 
   // Revocation is best effort by design, and that is fine — what is not fine is
   // saying it happened when it did not. There are three ways to reach the end of
