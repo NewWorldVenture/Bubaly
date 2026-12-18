@@ -25,6 +25,7 @@ import { renderTranslated } from './helpers/render-translated';
 const harness = vi.hoisted(() => ({ db: null as unknown, memberId: 'm-seller' }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => undefined, error: () => undefined }) }));
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => false }));
 vi.mock('@/lib/supabase/auth', () => ({
   requireUserContext: async () => ({
     user: { id: `user-${harness.memberId}` }, memberships: [],

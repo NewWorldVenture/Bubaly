@@ -19,6 +19,7 @@ const actions = vi.hoisted(() => ({
   setOrderStatusAction: vi.fn(async (_orderId: string, _status: string) => ({ ok: true } as { ok: boolean; error?: string })),
   leaveReviewAction: vi.fn(async (_input: { orderId: string; rating: number; comment?: string }) => ({ ok: true } as { ok: boolean; error?: string })),
 }));
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string; cancelLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
@@ -26,6 +27,10 @@ vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-har
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/app/(app)/marketplace/actions', () => actions);
+vi.mock('@/components/ui/confirm', async () => {
+  const harness = (await import('./helpers/module-harness')).confirmModule(h);
+  return { useConfirm: () => async (request: (typeof asked)[number]) => { asked.push(request); return harness.useConfirm()(); } };
+});
 
 const { OrderControls, ReviewForm } = await import('@/components/marketplace/order-controls');
 
@@ -46,6 +51,7 @@ beforeEach(() => {
   h.toasts.success = [];
   h.toasts.error = [];
   h.confirmAnswer = true;
+  asked.length = 0;
   actions.setOrderStatusAction.mockReset().mockResolvedValue({ ok: true });
   actions.leaveReviewAction.mockReset().mockResolvedValue({ ok: true });
 });
@@ -72,6 +78,27 @@ describe('an order step button', () => {
     expect(actions.setOrderStatusAction).toHaveBeenLastCalledWith('order-8', 'active');
     expect(h.toasts.error).toEqual(['That step is no longer available.']);
     expect(h.toasts.success).toEqual(['Confirm ✓']);
+    // Moving an order forward is not destructive: nothing was asked.
+    expect(asked).toEqual([]);
+  });
+
+  it('the Cancel step asks before it cancels the order, and a no leaves the order as it was', async () => {
+    const tree = controls('confirmed', 'seller', 'order-5');
+    const cancel = byName(tree, 'Cancel', 'button');
+    expect(cancel.props.type).toBe('button');
+
+    h.confirmAnswer = false;
+    await click(cancel);
+    expect(asked).toEqual([{ title: 'Cancel this order?', body: 'This can’t be undone.', confirmLabel: 'Cancel order', cancelLabel: 'Keep order' }]);
+    expect(actions.setOrderStatusAction).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+
+    h.confirmAnswer = true;
+    await click(cancel);
+    expect(asked).toHaveLength(2);
+    expect(actions.setOrderStatusAction).toHaveBeenCalledTimes(1);
+    expect(actions.setOrderStatusAction).toHaveBeenCalledWith('order-5', 'cancelled');
+    expect(h.toasts.success).toEqual(['Cancel ✓']);
   });
 
   it('offers returned and complete to the seller alone, and nothing on a finished order', () => {

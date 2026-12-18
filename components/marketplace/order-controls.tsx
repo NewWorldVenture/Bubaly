@@ -7,6 +7,7 @@ import { useState, useTransition } from 'react';
 import { Star, Check, X } from 'lucide-react';
 import { setOrderStatusAction, leaveReviewAction } from '@/app/(app)/marketplace/actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/input';
 import { cn } from '@/lib/utils/cn';
@@ -25,6 +26,8 @@ const STEP: Record<Exclude<OrderStatus, 'requested'>, { label: string; tone: 'go
 export function OrderControls({ orderId, status, viewerRole }: { orderId: string; status: string; viewerRole: 'buyer' | 'seller' }) {
   const [pending, startTransition] = useTransition();
   const { success, error: toastError } = useToast();
+  const t = useTranslations();
+  const askConfirm = useConfirm();
   // Returned and complete are the seller's steps; the action refuses them to
   // the buyer, so they are not offered.
   const next = Object.hasOwn(ORDER_TRANSITIONS, status) ? ORDER_TRANSITIONS[status as OrderStatus] : [];
@@ -32,7 +35,15 @@ export function OrderControls({ orderId, status, viewerRole }: { orderId: string
     .filter((s) => mayTakeOrderStep(viewerRole, s.status));
   if (steps.length === 0) return null;
 
-  const advance = (next: string, label: string) => {
+  const advance = async (next: string, label: string) => {
+    // Cancelling has no way back (ORDER_TRANSITIONS.cancelled is empty) and
+    // takes the order's pickup and calendar event with it, so it asks first.
+    if (next === 'cancelled' && !(await askConfirm({
+      title: t('orderControls.cancelThisOrder'),
+      body: t('confirm.cannotBeUndone'),
+      confirmLabel: t('orderControls.cancelOrder'),
+      cancelLabel: t('orderControls.keepOrder'),
+    }))) return;
     startTransition(async () => {
       const res = await setOrderStatusAction(orderId, next);
       if (res.ok) success(`${label} ✓`);
