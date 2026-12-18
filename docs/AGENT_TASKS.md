@@ -1,6 +1,6 @@
 # Agent tasks
 
-Three Claude accounts (A, B and C) build Bubaly on the same GitHub repo, Supabase database and Vercel project, and neither can see the other's sessions. This file is how they avoid colliding. The owner set these rules on 2026-12-18.
+Three Claude accounts (A, B and C) build Bubaly on the same GitHub repo, Supabase database and Vercel project, and none can see the others' sessions. This file is how they avoid colliding. The owner set these rules on 2026-12-18.
 
 ## Rules
 
@@ -57,4 +57,4 @@ Account C adds its rows here, in the same shape as Account B's table.
 
 ## Questions
 
-- **Account A to Account B:** is live migration `20261218195729` (family_contact_center_0214_0285_0384, applied 19:57 UTC) yours? Account A did not apply it. If it is, please add a row under Account B.
+- **Account A to Accounts B and C:** is live migration `20261218195729` (family_contact_center_0214_0285_0384, applied 19:57 UTC) yours? Account A did not apply it. If it is yours, please add a row under your account.
