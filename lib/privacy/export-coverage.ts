@@ -90,6 +90,9 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
     'agent_activity', 'ai_feedback', 'autopilot_suggestions', 'daily_insights', 'family_ai_recommendations',
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',
   ],
+  // The family OS (Bubaly, the Chief of Staff, and each member's bot): a bot's
+  // settings and sharing consent. Its events are in the calendar section.
+  familyOs: ['family_os_member_bots'],
 };
 
 /** The module names the export file carries as `notIncluded`, in file order. */

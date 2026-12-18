@@ -63,6 +63,9 @@ export const SCHEDULES = {
   // an operator gets when they pick "09:00".
   '/api/cron/marketing-social': '*/15 * * * *',
   '/api/cron/marketing-providers': '15 */6 * * *',
+  // Marketing bots write drafts once a day; each bot is claimed with a
+  // compare-and-set, so this and Vercel's identical daily run never both run one.
+  '/api/cron/marketing-bots': '40 5 * * *',
   '/api/cron/checkout-abandoned': '0 */6 * * *',
   '/api/cron/autopilot-scan': '30 6,18 * * *',
   '/api/cron/wallet-allowance': '0 7 * * *',
