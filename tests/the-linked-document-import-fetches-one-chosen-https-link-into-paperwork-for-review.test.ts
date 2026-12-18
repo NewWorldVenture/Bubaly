@@ -88,6 +88,25 @@ describe('the linked-document import', () => {
     expect(onlyField(tree, 'input').props.disabled).toBe(true);
   });
 
+  it('CONTROL-9E6CDDB07E19 a typed link that is not a public HTTPS address says why Import is off, and the hint goes once the link is fixed', () => {
+    let tree = view(base());
+    expect(has(tree, 'Enter a public HTTPS document link using the standard secure port.')).toBe(false);
+    type(onlyField(tree, 'input'), 'http://school.org/forms/consent.pdf');
+    tree = view(base());
+    const input = onlyField(tree, 'input');
+    expect(byName(tree, 'Import', 'button').props.disabled).toBe(true);
+    expect(input.props['aria-invalid']).toBe(true);
+    const hint = nodes(tree).find((node) => node.props.id === input.props['aria-describedby']);
+    expect(hint && text(hint)).toBe('Enter a public HTTPS document link using the standard secure port.');
+
+    type(input, TYPED);
+    tree = view(base());
+    expect(has(tree, 'Enter a public HTTPS document link using the standard secure port.')).toBe(false);
+    expect(onlyField(tree, 'input').props['aria-invalid']).toBeFalsy();
+    expect(byName(tree, 'Import', 'button').props.disabled).toBe(false);
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it('CONTROL-D0C1CF212159 labels the email link picker with its instruction and says when the email had no usable links', () => {
     const tree = view({ ...base(), messageId: 'mail-7', candidates: CANDIDATES });
     const found = labels(tree);
