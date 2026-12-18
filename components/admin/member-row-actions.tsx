@@ -25,8 +25,17 @@ export function MemberRowActions({ memberId, displayName, role }: { memberId: st
   async function removeFromFamily() {
     if (!confirm(t('memberRowActions.removeThisPersonFromThe'))) return;
     setBusy(true);
-    const res = await adminRemoveMemberAction(memberId);
-    setBusy(false);
+    // A call that never reaches the server (offline, a new deploy) must say so
+    // and must not leave the item disabled.
+    let res: Awaited<ReturnType<typeof adminRemoveMemberAction>>;
+    try {
+      res = await adminRemoveMemberAction(memberId);
+    } catch {
+      setOpen(false);
+      return toastError(t('actions.couldNotRemoveThatMember'));
+    } finally {
+      setBusy(false);
+    }
     setOpen(false);
     if (!res.ok) return toastError(res.error);
     if (res.data?.warning) toastError(res.data.warning);
@@ -41,8 +50,15 @@ export function MemberRowActions({ memberId, displayName, role }: { memberId: st
     const newRole = String(form.get('role') ?? role) as MemberRole;
     if (!newName) { toastError(t('memberRowActions.nameIsRequired')); return; }
     setBusy(true);
-    const res = await adminUpdateMemberAction(memberId, { displayName: newName, role: newRole });
-    setBusy(false);
+    // As above: an unreachable server leaves Save usable and says why.
+    let res: Awaited<ReturnType<typeof adminUpdateMemberAction>>;
+    try {
+      res = await adminUpdateMemberAction(memberId, { displayName: newName, role: newRole });
+    } catch {
+      return toastError(t('actions.couldNotUpdateThatMember'));
+    } finally {
+      setBusy(false);
+    }
     if (!res.ok) return toastError(res.error);
     if (res.data?.warning) toastError(res.data.warning);
     else success(t('memberRowActions.memberUpdated'));

@@ -196,6 +196,14 @@ describe('the admin member row menu', () => {
       expect(h.toasts.success).toEqual([]);
       expect(server.refresh).toHaveBeenCalledTimes(1);
     });
+    it('CONTROL-1837407D5B9B a removal that never reaches the server says so and leaves the item usable again', async () => {
+      server.remove.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+      await click(menuItem(await openMenu(), 'memberRowActions.removeFromFamily'));
+      expect(h.toasts.error).toEqual([t('actions.couldNotRemoveThatMember')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(server.refresh).not.toHaveBeenCalled();
+      expect(menuItem(await openMenu(), 'memberRowActions.removeFromFamily').props.disabled).toBe(false);
+    });
   });
 
   describe('the edit dialog', () => {
@@ -315,6 +323,20 @@ describe('the admin member row menu', () => {
       await running;
       expect(server.update).toHaveBeenCalledWith('member-7', { displayName: 'Grace Hopper', role: 'adult' });
       expect(dialogs(row())).toHaveLength(0);
+    });
+
+    it('CONTROL-DE27F7AAE1CF a save that never reaches the server says so and does not leave Save stuck on Saving', async () => {
+      server.update.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+      const tree = await openEditor();
+      await submit(form(tree), { display_name: 'Grace Hopper', role: 'teen' });
+      expect(h.toasts.error).toEqual([t('actions.couldNotUpdateThatMember')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(server.refresh).not.toHaveBeenCalled();
+      const still = row();
+      expect(dialogs(still)).toHaveLength(1);
+      const save = submitButton(still);
+      expect(save.props.disabled).toBe(false);
+      expect(text(save)).toBe('Save changes');
     });
   });
 });
