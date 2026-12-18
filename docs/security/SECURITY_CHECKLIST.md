@@ -1,0 +1,127 @@
+# Bubaly security checklist
+
+Read against production (Supabase project `ltcxlbipiihclxwioyqj`, Vercel
+deployment of main `3512fb8`) and the repos on 2026-12-18. Maps the
+security parts of the product spec (sections 9, 10, 12 and phase 8) to where
+things stand. "Live" means the production database or site as it runs today.
+
+Status words: **Done** (in place and checked), **Fix ready** (written and
+tested here, waiting on the owner to apply), **Open** (not done), **Owner**
+(a setting or decision only the owner can make).
+
+## What changed on production today
+
+On the owner's yes (2026-12-18, about 13:05 UTC), main's 0219 and 0456 were
+applied to production and recorded in its ledger:
+
+- **Support inbox and admin list** (`support_tickets`, 517 rows; `admin_users`,
+  12 rows) were readable and writable with the public key. Now server-only.
+  Checked: the public key sees 0 rows, the server still sees all; the contact
+  page still loads.
+- **Card hold and unchecked bid functions** (`wallet_reserve_card_auth`,
+  `marketplace_place_bid_unchecked`) were callable with the public key and do
+  no caller check. Now server-only. Checked: the public key gets
+  "permission denied".
+
+Restore point: `bubaly_restore_20261218.security_0219_0456_*` (policies and
+grants as they were).
+
+## Findings, by severity
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| 1 | Critical | Support inbox and admin list open to the public key | **Done** (applied today) |
+| 2 | Critical | A child or teen can make themselves a parent; an adult can make themselves a parent, demote or remove the parent, or add a parent (`fm_update` has no column rules) | **Fix ready** (catch-up item 1) |
+| 3 | High | Card hold and unchecked bid functions callable with the public key | **Done** (applied today) |
+| 4 | High | Private journals readable and editable by the whole family (one open policy ignores `is_private`) | **Fix ready** (catch-up item 2) |
+| 5 | High | Medical and account memory readable and editable by every member, children included | **Fix ready** (catch-up item 3) |
+| 6 | Medium | Public key can call the rate limiter with any key (can lock someone out of sign-in) | **Fix ready** (catch-up item 4) |
+| 7 | Medium | Public key can call the marketing job claim, which does no caller check | **Fix ready** (catch-up item 5) |
+| 8 | Medium | Inbound email trusts a sender-written authentication header and fails open (`lib/contact-center/inbound-mail.ts:141-153, 190-216, 293-305`) | Open |
+| 9 | Medium | A text from a member's phone number is treated as that member, with no PIN or approval (`lib/contact-center/server.ts:388-418, 496-514`) | Open |
+| 10 | Medium | Urgent alerts from strangers are shown to every member, children and guests included (`lib/contact-center/urgent-delivery.ts:157`) | Owner (product decision) |
+| 11 | Medium | No CAPTCHA on phone sign-up and sign-in (`components/auth/phone-auth.tsx:143`) | Owner (Supabase Auth setting) |
+| 12 | Medium | Leaked-password protection is off in Supabase Auth | Owner (Supabase Auth setting) |
+| 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Open |
+| 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Open |
+| 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Open |
+
+Not a gap (checked): a member moving their own row to another family is
+already refused on production by the existing row rule; the catch-up adds an
+explicit refusal anyway. 77 tables with row security on and no policy are
+deny-all, which is safe.
+
+## The catch-up (not applied)
+
+`supabase/production-catchup/2026-12-18_security_catchup.sql` closes items
+2, 4, 5, 6 and 7 on production's actual schema. It ports main's own fixes
+(0482 A1, 0416, 0272, 0264, 0385, 0179, 0292) without depending on any
+migration production lacks. It runs in one transaction, is re-runnable, and
+checks itself before committing.
+
+Proof, on a local database built from production's ledger
+(`docs/security/build-production-shape-db.sh`):
+
+```
+before catch-up: 21 of 43 checks show an open gap
+after catch-up: 43/43 pass            (applied twice)
+after rollback: 21 of 43 checks show an open gap again
+rollback restores the exact pre-catch-up behaviour
+```
+
+The 43 checks include 13 controls that must keep working (a parent changing a
+child's role, an adult removing a child, a child editing their own name and
+journal, a parent reading medical facts, server calls).
+
+Behaviour changes a person would notice after it is applied:
+
+- A parent no longer sees a child's private journal. On production today one
+  family has 496 private entries for members with no login of their own;
+  after the catch-up only the server can read those.
+- A child or teen no longer sees medical or account facts.
+- Only a parent can make, unmake or remove a parent; an adult still manages
+  everyone else.
+
+Check production at any time with the read-only
+`docs/security/production-catchup-verify.sql`. Undo with
+`supabase/production-catchup/2026-12-18_security_catchup_ROLLBACK.sql`.
+
+## Spec mapping
+
+| Spec | Requirement | Status |
+|---|---|---|
+| §12 | Every tenant record carries a family id; row security on | Done for the tables checked. Cross-family reads and writes refused in every probe. |
+| §10 | Multi-tenancy isolation | Done (probe: other family reads 0 members, journals, facts) |
+| §10 | Role-based access, guardian roles, child restrictions | Fix ready (item 2). App-side checks in `app/(app)/family/member-actions.ts` already match. |
+| §9 | Memory scoped by family, member and permission; children's private data protected | Fix ready (items 4, 5) |
+| §9 | Chief of Staff has no blanket access to private memory | Done in code: `lib/ai/context/policy.ts` keeps journals, health, location, messages and credentials out of AI context. No Chief of Staff agent exists yet; it must use the signed-in member's client, never the service role, to inherit these rules. |
+| §10 | Webhook validation | Done (Stripe, Svix/Resend, Twilio, Alexa signatures checked) |
+| §3, §10 | Inbound email validated and processed safely | Open (item 8) |
+| §10 | Prompt-injection defences | Done for chat (`lib/ai/safety/untrusted.ts` fences untrusted text). Open for SMS identity (item 9). |
+| §10 | Rate limiting | Partly: limiter exists; fix ready for item 6; per-instance (item 14) |
+| §10 | Secrets handling | Done for what was checked: service key only on the server, webhook secrets in env |
+| §10 | MFA, CAPTCHA, leaked-password protection | Owner (items 11, 12) |
+| §10 | Audit logging | Done for admin actions (`adminAuditLog`), role changes (trust ledger) |
+| §10 | Approval for high-risk actions; bots identify as AI | Not checked in this pass |
+| §10 | Deletion, export, consent | Not checked in this pass. Bubaly_Bot has no erasure route yet. |
+| Phase 8 | Security testing, data-isolation tests | Done for production's shape (this folder, CI job `production-catchup-probe.yml`). Main's own probes live in `docs/audit/`. |
+
+## Bubaly_Bot (read-only review)
+
+No critical or high findings. Medium: under family opt-in any `family_id` is
+admitted and one signing key authorizes every dispatch
+(`apps/api/src/bubaly/dispatch-api.ts:29-32`); the lifecycle login holds the
+row-security bypass key; no retire or erasure route, and task prompts store
+personal details.
+
+## Other open pull requests (read-only review)
+
+- Bubaly #1048, medium: its 0487 `create_card_legacy_reminder` is granted to
+  signed-in users and lets any member forge reminders, including for another
+  family's source.
+- Bubaly #1219, low: teen and child roles fail once runtime routing is on
+  (`lib/bubaly-runtime/dispatch-client.ts:127`); one parent's switch covers
+  other adults' data.
+- Bubaly #1204 and #1196: each workflow is named "CI" and shadows the main
+  check.
+- #1165, #1190, #1164, #1162, #1220, #1170: no security issue found.

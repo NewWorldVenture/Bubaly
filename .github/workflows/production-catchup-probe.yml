@@ -1,0 +1,55 @@
+name: Production security catch-up probe
+
+# Builds a local database shaped like production's migration ledger
+# (docs/security/production-ledger-2026-12-18.txt), then proves
+# supabase/production-catchup/2026-12-18_security_catchup.sql: the probe must
+# show the gaps before it, pass every check after it (applied twice, it is
+# re-runnable), and the rollback must restore the exact earlier behaviour.
+# Throwaway database only; agents must not apply anything to production.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/production-catchup-probe.yml'
+      - 'supabase/production-catchup/**'
+      - 'docs/security/**'
+      - 'docs/audit/pg-bootstrap.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  production-catchup-probe:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci-only-not-a-production-secret
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Start a job-owned PostgreSQL 16 with pgvector
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgvector
+          sudo pg_ctlcluster 16 main start || true
+          port="$(pg_lsclusters --no-header | awk '$1 == 16 && $2 == "main" { print $3 }')"
+          [[ "$port" =~ ^[0-9]+$ ]]
+          echo "PGPORT=$port" >> "$GITHUB_ENV"
+          sudo -u postgres psql -X -p "$port" -v ON_ERROR_STOP=1 -q \
+            -c "alter user postgres password 'ci-only-not-a-production-secret'"
+
+      - name: Build a database shaped like production
+        run: PGDATABASE=bubaly_prodshape bash docs/security/build-production-shape-db.sh
+
+      - name: Probe before, after, twice-applied and rolled back
+        run: SOURCE_DB=bubaly_prodshape bash docs/security/run-production-catchup-probe.sh
