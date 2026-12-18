@@ -159,7 +159,9 @@ begin
 
     select count(*) into n from public.family_os_settings;
     if n <> sess.settings then failures := array_append(failures, format('%s reads %s settings rows, expected %s', sess.who, n, sess.settings)); end if;
-    select count(*) into n from public.family_os_member_bots;
+    -- This household's bots only: since 20261218174500 every member, the other
+    -- household's parent included, has a bot of their own in their own family.
+    select count(*) into n from public.family_os_member_bots where family_id = fam;
     if n <> sess.bots then failures := array_append(failures, format('%s reads %s member bots, expected %s', sess.who, n, sess.bots)); end if;
     select count(*) into n from public.family_os_workflows;
     if n <> sess.workflows then failures := array_append(failures, format('%s reads %s workflows, expected %s', sess.who, n, sess.workflows)); end if;
