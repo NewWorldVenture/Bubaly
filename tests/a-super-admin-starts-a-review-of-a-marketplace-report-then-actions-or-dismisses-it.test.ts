@@ -227,4 +227,68 @@ describe('moderating one marketplace report', () => {
     expect(has(tree, 'Report not found or already resolved.')).toBe(true);
     expect(byName(tree, 'Dismiss', 'button').props.disabled).toBe(false);
   });
+  it('CONTROL-86E4FEE1D9F1 Action asks before withdrawing the listing, and a cancel sends nothing', async () => {
+    h.confirmAnswer = false;
+    let tree = screen('reviewing');
+    expect(withdrawBox(tree).props.checked).toBe(true);
+    await click(byName(tree, 'Action', 'button'));
+    expect(asked).toEqual([{
+      title: 'Withdraw this listing and close the report?',
+      body: 'The listing comes off the marketplace and the report is marked actioned. A closed report can’t be reopened.',
+      confirmLabel: 'Withdraw and close',
+    }]);
+    expect(actions.resolveReportAction).not.toHaveBeenCalled();
+    tree = screen('reviewing');
+    expect(has(tree, 'Done.')).toBe(false);
+    expect(byName(tree, 'Action', 'button').props.disabled).toBe(false);
+
+    h.confirmAnswer = true;
+    await click(byName(tree, 'Action', 'button'));
+    expect(asked).toHaveLength(2);
+    expect(actions.resolveReportAction).toHaveBeenCalledWith({ id: REPORT, status: 'actioned', resolution: '', withdrawListing: true });
+    tree = screen('reviewing');
+    expect(has(tree, 'Done.')).toBe(true);
+  });
+
+  it('CONTROL-86E4FEE1D9F1 Action with the withdraw tick off does not ask, since the listing stays up', async () => {
+    let tree = screen('reviewing');
+    tick(withdrawBox(tree), false);
+    tree = screen('reviewing');
+    await click(byName(tree, 'Action', 'button'));
+    expect(asked).toEqual([]);
+    expect(actions.resolveReportAction).toHaveBeenCalledWith({ id: REPORT, status: 'actioned', resolution: '', withdrawListing: false });
+  });
+
+  it('CONTROL-AEFC98047593 CONTROL-86E4FEE1D9F1 CONTROL-8890E61C11C0 an action that never reaches the server says so on the control and frees it', async () => {
+    const offline = new Error('Failed to fetch');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    actions.startReviewAction.mockRejectedValue(offline);
+    actions.resolveReportAction.mockRejectedValue(offline);
+    const message = 'Could not reach the server. Check your connection and try again.';
+
+    let tree = screen('open');
+    await expect(click(byName(tree, 'Start review', 'button'))).resolves.toBeUndefined();
+    tree = screen('open');
+    expect(has(tree, message)).toBe(true);
+    expect(buttons(tree).map((button) => button.props.disabled)).toEqual([false, false, false]);
+
+    resetHookSlots(h.hooks);
+    tree = screen('reviewing');
+    await expect(click(byName(tree, 'Action', 'button'))).resolves.toBeUndefined();
+    tree = screen('reviewing');
+    expect(has(tree, message)).toBe(true);
+
+    resetHookSlots(h.hooks);
+    tree = screen('reviewing');
+    await expect(click(byName(tree, 'Dismiss', 'button'))).resolves.toBeUndefined();
+    tree = screen('reviewing');
+    expect(has(tree, message)).toBe(true);
+    expect(actions.resolveReportAction).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
+  });
+
+  it('CONTROL-3AE0B02D1DCE the note stops at the 1000 characters the server keeps', () => {
+    const note = noteField(screen('reviewing'));
+    expect(note.props.maxLength).toBe(1000);
+  });
 });
