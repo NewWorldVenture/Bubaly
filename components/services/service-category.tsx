@@ -15,16 +15,19 @@ import type { NavItem } from '@/lib/constants/navigation';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { navLabel } from '@/lib/i18n/nav-label';
+import { isManager } from '@/lib/constants/roles';
 
 export function ServiceCategoryView({ categoryId }: { categoryId: string }) {
   const t = useTranslations();
-  const { planLevel, isSuperAdmin, featureTiers } = useApp();
+  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
   const [upgradeFor, setUpgradeFor] = useState<NavItem | null>(null);
 
   const category = SERVICE_CATEGORY_BY_ID[categoryId];
   if (!category) return notFound();
 
-  const items = resolveItems(navItemsForHrefs(category.hrefs), featureTiers, planLevel, isSuperAdmin);
+  // The same role gate the sidebar applies: manager-only destinations stay off
+  // a kid's or teen's page, and a guest is not offered pages withheld from guests.
+  const items = resolveItems(navItemsForHrefs(category.hrefs), featureTiers, planLevel, isSuperAdmin, isManager(role), role === 'guest');
   const Icon = category.icon;
   const upgradeLevel: 1 | 2 = upgradeFor ? (featureTiers[upgradeFor.href] === 'plus' ? 2 : 1) : 1;
 

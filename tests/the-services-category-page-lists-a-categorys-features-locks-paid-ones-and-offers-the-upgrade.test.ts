@@ -34,6 +34,7 @@ vi.mock('@/components/billing/family-delivered-value', () => ({ FamilyDeliveredV
 
 const { ServiceCategoryView } = await import('@/components/services/service-category');
 const { SERVICE_CATEGORY_BY_ID, navItemsForHrefs } = await import('@/lib/constants/service-categories');
+const { isWithheldFromGuest } = await import('@/lib/auth/guest-scope');
 
 type AppPatch = { planLevel: number; isSuperAdmin: boolean; featureTiers: Record<string, string>; role: string };
 function setApp(patch: Partial<AppPatch>) { Object.assign(h.app, patch); }
@@ -147,5 +148,25 @@ describe('the upgrade prompt', () => {
     await click(byName(dialog, 'Maybe later', 'button'));
     t = rerender('family-life');
     expect(dialogs(t)).toHaveLength(0);
+  });
+});
+
+describe('the category feature entries answer to the member role', () => {
+  it('CONTROL-8F5310E7D8BF a guest is not offered the pages withheld from guests, which a parent still sees', () => {
+    const finances = navItemsForHrefs(SERVICE_CATEGORY_BY_ID.finances.hrefs).map((item) => item.href);
+    const withheld = finances.filter((href) => isWithheldFromGuest(href));
+    expect(withheld).toContain('/dashboard/billing');
+    expect(withheld).toContain('/wallet');
+    const open = finances.filter((href) => !isWithheldFromGuest(href));
+    expect(open.length).toBeGreaterThan(0);
+
+    setApp({ role: 'parent' });
+    let offered = links(view('finances')).map((a) => a.props.href);
+    expect(offered).toEqual(['/services', ...finances]);
+
+    resetHookSlots(h.hooks);
+    setApp({ role: 'guest' });
+    offered = links(view('finances')).map((a) => a.props.href);
+    expect(offered).toEqual(['/services', ...open]);
   });
 });
