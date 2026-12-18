@@ -68,6 +68,7 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+const writes = (table: string) => h.calls.filter((call) => call.table === table && call.calls.some((c) => c === 'insert' || c === 'update' || c === 'delete'));
 const screen = (): ReactNode => render(h.hooks, createElement(TripBudget, { vacationId: 'trip-1' }));
 
 /** The card of one budget category, found by the label the user reads. */
@@ -188,6 +189,38 @@ describe("a trip's budget tab", () => {
       await settle();
       expect(h.toasts.error).toEqual([describeDbError(fail), t('errors.thatChangeWasNotSaved')]);
       expect(h.toasts.success).toEqual([]);
+    });
+    it('CONTROL-FDDEED32EF7A saves once when Enter is followed by leaving the field before the save answers', async () => {
+      await click(amountButton(screen(), 'Lodging'));
+      change(plannedField(screen(), 'Lodging'), '300');
+      const field = plannedField(screen(), 'Lodging');
+      // Enter starts the save; the user tabs away before it answers, so the same field blurs.
+      pressEnter(field);
+      blur(field);
+      await settle();
+
+      expect(writes('vacation_budgets')).toHaveLength(1);
+      expect(db.table('vacation_budgets').filter((row) => row.category === 'lodging')).toHaveLength(1);
+      expect(h.toasts.error).toEqual([]);
+      expect(h.toasts.success).toEqual([t('tripBudget.budgetUpdated')]);
+      expect(text(amountButton(screen(), 'Lodging'))).toContain('$0 / $300');
+    });
+
+    it('CONTROL-FDDEED32EF7A closes without a write or a "Budget updated" toast when the amount was not changed', async () => {
+      await click(amountButton(screen(), 'Lodging'));
+      blur(plannedField(screen(), 'Lodging'));
+      await settle();
+      await click(amountButton(screen(), 'Food'));
+      pressEnter(plannedField(screen(), 'Food'));
+      await settle();
+
+      expect(writes('vacation_budgets')).toHaveLength(0);
+      expect(db.table('vacation_budgets')).toEqual([expect.objectContaining({ id: 'b-food', planned_cents: 50000 })]);
+      expect(h.toasts.success).toEqual([]);
+      expect(h.toasts.error).toEqual([]);
+      const after = screen();
+      expect(nodes(after).some((n) => n.type === 'input')).toBe(false);
+      expect(text(amountButton(after, 'Food'))).toContain('$120 / $500');
     });
   });
 });

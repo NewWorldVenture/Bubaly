@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Wallet, Receipt, AlertTriangle } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
@@ -52,11 +52,19 @@ export function TripBudget({ vacationId }: { vacationId: string }) {
   const plannedByCat = useMemo(() => new Map(budgets.map((b) => [b.category, b])), [budgets]);
   const [editing, setEditing] = useState<VacBudgetCategory | null>(null);
   const [draft, setDraft] = useState('');
+  // The category whose field is open and not yet saving. Enter and the blur
+  // that follows (tabbing away before the reply) both reach savePlanned; only
+  // the first may write, or a new plan is inserted twice.
+  const openCategory = useRef<VacBudgetCategory | null>(null);
   const refreshAll = () => { void Promise.all([refreshBudgets(), refreshExpenses()]); };
 
   async function savePlanned(cat: VacBudgetCategory) {
+    if (openCategory.current !== cat) return;
+    openCategory.current = null;
     const cents = draft ? Math.round(parseFloat(draft) * 100) : 0;
     const existing = plannedByCat.get(cat);
+    // Leaving the field unchanged is not an edit: no write, no "Budget updated".
+    if (cents === (existing?.planned_cents ?? 0)) { setEditing(null); return; }
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as "Budget updated". Audit C1-S9-84.
     const { data: saved, error } = existing
       ? await createClient().from('vacation_budgets').update({ planned_cents: cents }).eq('id', existing.id).select('id')
@@ -106,7 +114,7 @@ export function TripBudget({ vacationId }: { vacationId: string }) {
                       <Input type="number" inputMode="decimal" step="0.01" autoFocus aria-label={t('tripBudget.planned')} value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => savePlanned(cat.value)} onKeyDown={(e) => e.key === 'Enter' && savePlanned(cat.value)} className="h-8 w-28" />
                     </span>
                   ) : (
-                    <button onClick={() => { setEditing(cat.value); setDraft(planned ? String(planned / 100) : ''); }} className="text-sm text-muted hover:text-brand-text">
+                    <button onClick={() => { openCategory.current = cat.value; setEditing(cat.value); setDraft(planned ? String(planned / 100) : ''); }} className="text-sm text-muted hover:text-brand-text">
                       {dollars(spent)} / {dollars(planned)} ✎
                     </button>
                   )}
