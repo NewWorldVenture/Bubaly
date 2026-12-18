@@ -232,6 +232,27 @@ describe('adding a reward', () => {
     expect(byName(after, L('addReward'), 'button')).toBeTruthy();
   });
 
+  it('a reward name of only spaces is refused in the form, which stays open and says a name is required', async () => {
+    const formNode = await addForm();
+    const alerts = (tree: ReactNode) => nodes(tree).filter((node) => node.props.role === 'alert').map(text);
+    expect(alerts(formNode)).toEqual([]);
+
+    // `required` lets spaces through, and the action saves nothing for a blank name.
+    await save(formNode, new Map([[field(formNode, L('rewardName')), '   ']]));
+
+    expect(rewards()).toHaveLength(0);
+    const still = openForm(screen());
+    expect(alerts(still)).toEqual([t('actions.nameIsRequired')]);
+    expect(byName(still, L('saveReward'), 'button').props.disabled).toBe(false);
+
+    // A real name then saves, and the form closes.
+    expect(await save(still, new Map([[field(still, L('rewardName')), 'Tote bag']]))).toEqual([{ error: null }]);
+    expect(rewards().map((row) => row.name)).toEqual(['Tote bag']);
+    const after = screen();
+    expect(forms(after)).toHaveLength(0);
+    expect(alerts(after)).toEqual([]);
+  });
+
   it('the Reward name field is required and its text becomes the reward\'s name', async () => {
     const formNode = await addForm();
     const name = field(formNode, L('rewardName'));
@@ -519,6 +540,30 @@ describe('a reward row', () => {
     const after = screen();
     expect(has(after, 'Bubaly mug')).toBe(false);
     expect(has(after, 'Five dollars off')).toBe(true);
+  });
+
+  it('the Delete button asks first, naming the reward, and a declined question deletes nothing', async () => {
+    db.seed('loyalty_rewards', [MUG, CREDIT]);
+    h.confirmAnswer = false;
+
+    const outcomes = await click(byName(rowOf(screen(), 'Bubaly mug'), t('a11y.delete'), 'button'));
+
+    expect(confirmMock.asked).toEqual([{
+      title: 'Delete “Bubaly mug”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete'),
+    }]);
+    // No action ran: nothing deleted, nothing audited, and the row is still there.
+    expect(outcomes).toEqual([]);
+    expect(rewards().find((row) => row.id === 'reward-mug')).toMatchObject(MUG);
+    expect(rewards().find((row) => row.id === 'reward-mug')?.deleted_at).toBeUndefined();
+    expect(db.table('marketing_audit_logs')).toHaveLength(0);
+    const after = screen();
+    expect(byName(rowOf(after, 'Bubaly mug'), t('a11y.delete'), 'button').props.disabled).toBe(false);
+
+    // Asked again on the next press, and a yes deletes.
+    h.confirmAnswer = true;
+    expect(await click(byName(rowOf(after, 'Bubaly mug'), t('a11y.delete'), 'button'))).toEqual([{ error: null }]);
+    expect(confirmMock.asked).toHaveLength(2);
+    expect(has(screen(), 'Bubaly mug')).toBe(false);
   });
 
   it('the Delete button is disabled and shows a spinner while the delete is in flight', async () => {
