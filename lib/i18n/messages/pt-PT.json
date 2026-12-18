@@ -3550,6 +3550,7 @@
   "linkedAccounts.error.unlinkFailed": "Não foi possível desassociar a conta, por isso continua associada. Tente novamente.",
   "linkedAccounts.error.updateFailed": "Não foi possível alterar a etiqueta. Tente novamente.",
   "linkedAccounts.googleEmailTestGroup": "Por agora, a leitura do Gmail está aberta apenas a um pequeno grupo de teste por convite. Peça à equipa Bubaly para adicionar o seu endereço Google e renove a associação uma vez por semana.",
+  "linkedAccounts.navLabel": "Associe o seu calendário e email",
   "linkedAccounts.notice.testGroupHint": "Se a Google bloqueou a associação, o seu endereço Google pode ainda não estar no grupo de teste do email. Peça à equipa Bubaly para o adicionar, ou associe apenas o calendário.",
   "linkedAccounts.renew": "Renovar",
   "linkedAccounts.renewBy": "Renovar até {date}",

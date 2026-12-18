@@ -3549,6 +3549,7 @@
   "linkedAccounts.error.unlinkFailed": "Impossibile scollegare l’account, quindi è ancora collegato. Riprova.",
   "linkedAccounts.error.updateFailed": "Impossibile cambiare l’etichetta. Riprova.",
   "linkedAccounts.googleEmailTestGroup": "Per ora la lettura di Gmail è aperta solo a un piccolo gruppo di prova su invito. Chiedi al team di Bubaly di aggiungere il tuo indirizzo Google e rinnova il collegamento una volta alla settimana.",
+  "linkedAccounts.navLabel": "Collega calendario ed email",
   "linkedAccounts.notice.testGroupHint": "Se Google ha bloccato il collegamento, il tuo indirizzo Google forse non è ancora nel gruppo di prova per la posta. Chiedi al team di Bubaly di aggiungerlo oppure collega solo il calendario.",
   "linkedAccounts.renew": "Rinnova",
   "linkedAccounts.renewBy": "Rinnova entro {date}",

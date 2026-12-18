@@ -3549,6 +3549,7 @@
   "linkedAccounts.error.unlinkFailed": "Die Verknüpfung konnte nicht aufgehoben werden, das Konto ist also noch verknüpft. Bitte versuchen Sie es erneut.",
   "linkedAccounts.error.updateFailed": "Die Kennzeichnung konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
   "linkedAccounts.googleEmailTestGroup": "Das Lesen von Gmail ist vorerst nur für eine kleine, eingeladene Testgruppe freigegeben. Bitten Sie das Bubaly-Team, Ihre Google-Adresse hinzuzufügen, und erneuern Sie die Verknüpfung einmal pro Woche.",
+  "linkedAccounts.navLabel": "Kalender und E-Mail verknüpfen",
   "linkedAccounts.notice.testGroupHint": "Falls Google die Verknüpfung blockiert hat, ist Ihre Google-Adresse vielleicht noch nicht in der E-Mail-Testgruppe. Bitten Sie das Bubaly-Team, sie hinzuzufügen, oder verknüpfen Sie nur den Kalender.",
   "linkedAccounts.renew": "Erneuern",
   "linkedAccounts.renewBy": "Erneuern bis {date}",

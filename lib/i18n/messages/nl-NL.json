@@ -3549,6 +3549,7 @@
   "linkedAccounts.error.unlinkFailed": "Kan het account niet ontkoppelen, dus het is nog gekoppeld. Probeer het opnieuw.",
   "linkedAccounts.error.updateFailed": "Kan het label niet wijzigen. Probeer het opnieuw.",
   "linkedAccounts.googleEmailTestGroup": "Gmail lezen staat voorlopig alleen open voor een kleine, uitgenodigde testgroep. Vraag het Bubaly-team om je Google-adres toe te voegen en vernieuw de koppeling één keer per week.",
+  "linkedAccounts.navLabel": "Koppel je agenda en e-mail",
   "linkedAccounts.notice.testGroupHint": "Als Google de koppeling heeft geblokkeerd, staat je Google-adres misschien nog niet in de testgroep voor e-mail. Vraag het Bubaly-team om het toe te voegen, of koppel alleen de agenda.",
   "linkedAccounts.renew": "Vernieuwen",
   "linkedAccounts.renewBy": "Vernieuwen vóór {date}",

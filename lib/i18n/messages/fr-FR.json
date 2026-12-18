@@ -3549,6 +3549,7 @@
   "linkedAccounts.error.unlinkFailed": "Impossible de dissocier le compte, il est donc toujours associé. Veuillez réessayer.",
   "linkedAccounts.error.updateFailed": "Impossible de modifier le libellé. Veuillez réessayer.",
   "linkedAccounts.googleEmailTestGroup": "Pour l’instant, la lecture de Gmail est réservée à un petit groupe de test sur invitation. Demandez à l’équipe Bubaly d’ajouter votre adresse Google, et renouvelez l’association une fois par semaine.",
+  "linkedAccounts.navLabel": "Associer votre agenda et vos e-mails",
   "linkedAccounts.notice.testGroupHint": "Si Google a bloqué l’association, votre adresse Google n’est peut-être pas encore dans le groupe de test des e-mails. Demandez à l’équipe Bubaly de l’ajouter, ou associez seulement l’agenda.",
   "linkedAccounts.renew": "Renouveler",
   "linkedAccounts.renewBy": "À renouveler avant le {date}",

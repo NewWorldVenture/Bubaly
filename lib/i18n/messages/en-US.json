@@ -1933,6 +1933,7 @@
   "linkedAccounts.error.unlinkFailed": "Couldn't unlink the account, so it's still linked. Please try again.",
   "linkedAccounts.error.updateFailed": "Couldn't change the label. Please try again.",
   "linkedAccounts.googleEmailTestGroup": "Gmail reading is open to a small invited test group for now. Ask the Bubaly team to add your Google address, and renew the link once a week.",
+  "linkedAccounts.navLabel": "Link your calendar and email",
   "linkedAccounts.notice.testGroupHint": "If Google blocked the link, your Google address may not be in the email test group yet. Ask the Bubaly team to add it, or link the calendar on its own.",
   "linkedAccounts.renew": "Renew",
   "linkedAccounts.renewBy": "Renew by {date}",
