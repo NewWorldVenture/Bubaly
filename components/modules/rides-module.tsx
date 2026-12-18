@@ -64,7 +64,7 @@ export function RidesModule() {
   // (1,000) and returns the OLDEST rides first, so a family past that saw an
   // empty Upcoming list and never saw a ride it had just added. readAll pages
   // through and reports a read past its ceiling as an error, not a prefix.
-  const { data: rides, loading, error } = useRealtimeQuery<Ride>({
+  const { data: rides, loading, error, refresh } = useRealtimeQuery<Ride>({
     table: 'rides', familyId, deps: [familyId],
     fetcher: (sb) => readAllAsQuery<Ride>((from, to) => sb.from('rides').select('*').eq('family_id', familyId)
       .order('ride_date').order('pickup_time', { nullsFirst: false }).order('id').range(from, to), { max: 20_000 }),
@@ -109,6 +109,9 @@ export function RidesModule() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim()) { toastError(tr('ridesModule.titleIsRequired')); return; }
+    // The date box can be emptied. A blank date is not a day the database can
+    // store, and its refusal reads as "something went wrong": say what is missing.
+    if (!form.ride_date) { toastError(tr('ridesModule.dateIsRequired')); return; }
     setSaving(true);
     const sb = createClient();
     const fields = {
@@ -129,9 +132,13 @@ export function RidesModule() {
     const { data: rows, error: err } = form.id
       ? await sb.from('rides').update(fields).eq('id', form.id).eq('family_id', familyId).select('id')
       : await sb.from('rides').insert({ ...fields, family_id: familyId, created_by: userId }).select('id');
+    if (err) { setSaving(false); toastError(describeDbError(err)); return; }
+    if (wroteNoRows(rows)) { setSaving(false); toastError(tr('errors.thatChangeWasNotSaved')); return; }
+    // `rides` is not in the realtime publication, so nothing re-reads the list
+    // for us: without this the saved ride is not on screen. The button stays
+    // busy until it is, so a second press cannot add the ride twice.
+    await refresh();
     setSaving(false);
-    if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(rows)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
     success(form.id ? 'Ride updated' : 'Ride added');
     setModalOpen(false);
   }
@@ -142,6 +149,7 @@ export function RidesModule() {
     const { data: rows, error: err } = await sb.from('rides').delete().eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(tr('ridesModule.rideDeleted'));
   }
 
@@ -149,7 +157,9 @@ export function RidesModule() {
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('rides').update({ status }).eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(rows)) toastError(tr('errors.thatChangeWasNotSaved'));
+    if (wroteNoRows(rows)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
+    // The completed ride leaves Upcoming; that is the only sign the tap worked.
+    await refresh();
   }
 
   function toggleRider(id: string) {
