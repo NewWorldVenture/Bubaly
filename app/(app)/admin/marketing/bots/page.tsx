@@ -53,11 +53,11 @@ export default async function MarketingBotsPage({ searchParams }: { searchParams
           <p className="mt-1 text-sm text-muted">{t('adminMarketingBots.intro')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href="/admin/marketing/bots/review" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-elevated px-4 text-sm font-semibold hover:bg-elevated/80">
+          <Link href="/admin/marketing/bots/review" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-elevated px-4 text-sm font-semibold hover:bg-elevated/80 coarse:min-h-11">
             <ClipboardCheck className="h-4 w-4" />
             {pending === null ? t('adminMarketingBots.reviewQueue') : t('adminMarketingBots.reviewQueueCount', { count: pending.length })}
           </Link>
-          <Link href="/admin/marketing/bots/new" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:brightness-95">
+          <Link href="/admin/marketing/bots/new" className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:brightness-95 coarse:min-h-11">
             <Plus className="h-4 w-4" />{t('adminMarketingBots.newBot')}
           </Link>
         </div>
