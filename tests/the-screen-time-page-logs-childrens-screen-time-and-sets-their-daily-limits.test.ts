@@ -511,4 +511,70 @@ describe('the screen time page', () => {
       expect(h.toasts.success).toEqual([t('screenTimeModule.dailyLimitSaved')]);
     });
   });
+  // Neither table is in the realtime publication (lib/realtime/published-tables.ts),
+  // so nothing but the page's own re-read can put a write on the screen.
+  describe('what the screen shows after a write', () => {
+    it('a logged entry is on the list and in the member\'s total at once', async () => {
+      db.seed('screen_time_entries', [LEO_READING]);
+      expect(has(keyed(screen(), 'kit'), '1h 15m')).toBe(false);
+      await openLog();
+      fill(t('screenTime.child'), 'kit');
+      fill(t('screenTime.minutes'), '75');
+      await submit(form(fill(t('screenTime.noteOptional'), 'After homework')));
+
+      const tree = screen();
+      const row = keyed(tree, String(db.table('screen_time_entries').find((entry) => entry.member_id === 'kit')!.id));
+      expect(text(row)).toContain('1h 15m · Entertainment · Kit');
+      expect(has(row, 'After homework')).toBe(true);
+      expect(has(keyed(tree, 'kit'), '1h 15m')).toBe(true);
+      expect(has(tree, t('screenTime.noScreenTimeLogged'))).toBe(false);
+    });
+
+    it('a deleted entry leaves the list and the member\'s total at once', async () => {
+      db.seed('screen_time_entries', [KIT_GAMING, LEO_READING]);
+      await click(byName(keyed(screen(), 'entry-kit'), t('screenTime.delete'), 'button'));
+
+      const tree = screen();
+      expect(nodes(tree).filter((node) => node.key === 'entry-kit')).toHaveLength(0);
+      expect(has(tree, 'Rainy afternoon')).toBe(false);
+      expect(has(keyed(tree, 'kit'), '2h 40m')).toBe(false);
+      expect(has(keyed(tree, 'entry-leo'), '45m')).toBe(true);
+    });
+
+    it('a saved limit is on the member\'s card at once, and 0 takes it off again', async () => {
+      db.seed('screen_time_entries', [KIT_GAMING]);
+      expect(nodes(keyed(screen(), 'kit')).filter((node) => node.props.role === 'progressbar')).toHaveLength(0);
+      await openLimit('kit');
+      await submit(form(fill(t('screenTime.dailyLimitMinutes'), '180')));
+
+      const limited = keyed(screen(), 'kit');
+      expect(has(limited, '/ 3h')).toBe(true);
+      expect(has(limited, t('screenTime.timeLeft', { time: '20m' }))).toBe(true);
+      expect(nodes(limited).filter((node) => node.props.role === 'progressbar')).toHaveLength(1);
+
+      const reopened = await openLimit('kit');
+      expect(field(reopened, t('screenTime.dailyLimitMinutes')).props.value).toBe('180');
+      await submit(form(fill(t('screenTime.dailyLimitMinutes'), '0')));
+      const lifted = keyed(screen(), 'kit');
+      expect(has(lifted, '/ 3h')).toBe(false);
+      expect(nodes(lifted).filter((node) => node.props.role === 'progressbar')).toHaveLength(0);
+    });
+  });
+
+  it('time cannot be logged for no one: the Child select is required, and a blank one is refused with the reason', async () => {
+    const tree = await openLog();
+    expect(field(tree, t('screenTime.child')).props.required).toBe(true);
+    await submit(form(fill(t('screenTime.noteOptional'), 'Whose was this?')));
+
+    expect(writes('screen_time_entries')).toHaveLength(0);
+    expect(db.table('screen_time_entries')).toHaveLength(0);
+    expect(h.toasts).toEqual({ success: [], error: ['Choose who this screen time is for.'] });
+    const after = screen();
+    expect(dialogTitles(after)).toEqual([t('dialogTitle.logScreenTime')]);
+    expect(field(after, t('screenTime.noteOptional')).props.value).toBe('Whose was this?');
+    // The button is ready again, and the same form saves once a child is picked.
+    expect(byName(form(after), 'Log it', 'button').props.disabled).toBe(false);
+    await submit(form(fill(t('screenTime.child'), 'leo')));
+    expect(logged()).toMatchObject({ member_id: 'leo', note: 'Whose was this?' });
+  });
 });

@@ -13103,6 +13103,7 @@
   "screenTimeModule.deleteThisEntry": "Deze invoer verwijderen?",
   "screenTimeModule.deleted": "Verwijderd",
   "screenTimeModule.logTimeByCategoryTo": "Leg tijd per categorie vast om balans en limieten te volgen.",
+  "screenTimeModule.pickWhoItIsFor": "Kies voor wie deze schermtijd is.",
   "search.couldNotSearchYourRecords": "Je gegevens konden niet worden doorzocht. Probeer het opnieuw.",
   "search.everythingYourHouseholdHasRecorded": "Alles wat je huishouden heeft vastgelegd — documenten, spullen, reizen, rekeningen, beslissingen en meer.",
   "search.fromTable": "Uit {table}",

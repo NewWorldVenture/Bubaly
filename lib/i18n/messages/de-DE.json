@@ -13103,6 +13103,7 @@
   "screenTimeModule.deleteThisEntry": "Diesen Eintrag löschen?",
   "screenTimeModule.deleted": "Gelöscht",
   "screenTimeModule.logTimeByCategoryTo": "Erfassen Sie die Zeit nach Kategorie, um Ausgleich und Limits zu verfolgen.",
+  "screenTimeModule.pickWhoItIsFor": "Wählen Sie aus, für wen diese Bildschirmzeit ist.",
   "search.couldNotSearchYourRecords": "Ihre Einträge konnten nicht durchsucht werden. Bitte versuchen Sie es erneut.",
   "search.everythingYourHouseholdHasRecorded": "Alles, was Ihr Haushalt erfasst hat – Dokumente, Gegenstände, Reisen, Rechnungen, Entscheidungen und mehr.",
   "search.fromTable": "Aus {table}",

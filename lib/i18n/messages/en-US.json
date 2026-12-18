@@ -13303,6 +13303,7 @@
   "screenTimeModule.deleteThisEntry": "Delete this entry?",
   "screenTimeModule.deleted": "Deleted",
   "screenTimeModule.logTimeByCategoryTo": "Log time by category to track balance and limits.",
+  "screenTimeModule.pickWhoItIsFor": "Choose who this screen time is for.",
   "search.couldNotSearchYourRecords": "Could not search your records. Please try again.",
   "search.everythingYourHouseholdHasRecorded": "Everything your household has recorded — documents, items, trips, bills, decisions and more.",
   "search.fromTable": "From {table}",

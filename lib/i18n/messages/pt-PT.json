@@ -13104,6 +13104,7 @@
   "screenTimeModule.deleteThisEntry": "Eliminar esta entrada?",
   "screenTimeModule.deleted": "Eliminado",
   "screenTimeModule.logTimeByCategoryTo": "Registe o tempo por categoria para acompanhar o equilíbrio e os limites.",
+  "screenTimeModule.pickWhoItIsFor": "Escolha para quem é este tempo de ecrã.",
   "search.couldNotSearchYourRecords": "Não foi possível pesquisar os seus registos. Tente novamente.",
   "search.everythingYourHouseholdHasRecorded": "Tudo o que o seu agregado registou — documentos, objetos, viagens, faturas, decisões e mais.",
   "search.fromTable": "De {table}",
