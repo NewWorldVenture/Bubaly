@@ -12,6 +12,13 @@ import { useTranslations } from '@/components/i18n/locale-provider';
 
 type Asset = Tables<'home_assets'>;
 
+/** The categories the picker lists, by value. */
+const LISTED = ['hvac', 'water_heater', 'refrigerator', 'dishwasher', 'washer', 'dryer', 'oven', 'roof', 'garbage_disposal', 'other'];
+
+/** An item's category is free text ("Dishwasher", "Sump pump"); the picker and
+ *  the trade lookup use slugs ("dishwasher", "sump_pump"). */
+const slug = (raw: string) => raw.trim().toLowerCase().replace(/[\s/-]+/g, '_');
+
 export function DiagnoseClient({ assets }: { assets: Asset[] }) {
   const tr = useTranslations();
   const t = useTranslations();
@@ -25,8 +32,15 @@ export function DiagnoseClient({ assets }: { assets: Asset[] }) {
   function onPickAsset(id: string) {
     setAssetId(id);
     const a = assets.find((x) => x.id === id);
-    setCategory(a?.category ?? '');
+    setCategory(a?.category ? slug(a.category) : '');
   }
+
+  // A picked item's category the list does not carry still shows, as the
+  // item names it, instead of a "—" that hides what will be sent.
+  const picked = assets.find((x) => x.id === assetId);
+  const unlisted = category && !LISTED.includes(category)
+    ? (picked?.category && slug(picked.category) === category ? picked.category : category)
+    : null;
 
   async function run() {
     setBusy(true); setError(''); setResult(null);
@@ -64,6 +78,7 @@ export function DiagnoseClient({ assets }: { assets: Asset[] }) {
           <Field label={t('diagnoseClient.categoryIfNotListed')}>
             <Select value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">—</option>
+              {unlisted && <option value={category}>{unlisted}</option>}
               <option value="hvac">HVAC</option><option value="water_heater">{t('diagnoseClient.waterHeater')}</option>
               <option value="refrigerator">{t('diagnoseClient.refrigerator')}</option><option value="dishwasher">{t('diagnoseClient.dishwasher')}</option>
               <option value="washer">{t('diagnoseClient.washer')}</option><option value="dryer">{t('diagnoseClient.dryer')}</option>

@@ -211,4 +211,40 @@ describe('Repair Help', () => {
     expect(links[0].props.href).toBe('/dashboard/home/pros?trade=roofing');
     expect(text(links[0]).replace(/\s+/g, ' ').trim()).toBe('Find a Roofing pro');
   });
+
+  it('a picked item whose free-text category matches a listed one shows and sends that listed category', async () => {
+    assets = [TYPED, SUMP];
+    let tree = view();
+    change(itemSelect(tree), 'asset-ty');
+    tree = view();
+    // "Dishwasher" typed on the item is the listed Dishwasher, not a hidden "—".
+    expect(categorySelect(tree).props.value).toBe('dishwasher');
+    expect(shownOption(categorySelect(tree))).toBe('Dishwasher');
+    change(symptomBox(tree), 'Leaks from the door');
+    tree = view();
+    fetchMock.mockReturnValueOnce(reply(200, { text: 'Check the gasket.', recommendedTrade: 'appliance', recommendedTradeLabel: 'Appliance Repair' }));
+    await click(diagnose(tree));
+    expect(sent()).toMatchObject({ assetId: 'asset-ty', category: 'dishwasher' });
+  });
+
+  it('a picked item whose category is not listed shows that category in the picker rather than an empty dash', async () => {
+    assets = [TYPED, SUMP];
+    let tree = view();
+    change(itemSelect(tree), 'asset-sp');
+    tree = view();
+    const category = categorySelect(tree);
+    expect(category.props.value).toBe('sump_pump');
+    expect(shownOption(category)).toBe('Sump pump');
+    change(symptomBox(tree), 'Runs nonstop');
+    tree = view();
+    fetchMock.mockReturnValueOnce(reply(200, { text: 'Check the float.', recommendedTrade: 'plumbing', recommendedTradeLabel: 'Plumbing' }));
+    await click(diagnose(tree));
+    expect(sent()).toMatchObject({ assetId: 'asset-sp', category: 'sump_pump' });
+
+    // Choosing a listed category afterwards drops the extra option.
+    change(categorySelect(view()), 'other');
+    tree = view();
+    expect(optionValues(categorySelect(tree))).not.toContain('sump_pump');
+    expect(shownOption(categorySelect(tree))).toBe('Other');
+  });
 });
