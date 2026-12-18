@@ -165,6 +165,15 @@ describe("a trip's emergency summary", () => {
     expect(has(block, 'Ada · A-')).toBe(false);
   });
 
+  it("words each contact's type in the reader's language, not as its stored value", () => {
+    seed();
+    db.seed(CONTACTS, [{ id: 'c-3', family_id: FAMILY, vacation_id: 'trip-1', name: 'Policia', category: 'local_emergency', relationship: null, phone: '112', email: null, address: null, notes: null }]);
+    const block = summary(draw());
+    expect(has(block, `(${t('tripLabel.localEmergency')})`)).toBe(true);
+    expect(has(block, `(${t('tripLabel.doctor')})`)).toBe(true);
+    expect(has(block, 'local_emergency')).toBe(false);
+  });
+
   it('shows no summary when the trip has no contacts or medical detail', () => {
     const tree = draw();
     expect(has(tree, t('tripEmergency.emergencySummary'))).toBe(false);

@@ -42,6 +42,11 @@ const medicalFields: FieldDef[] = [
   { name: 'notes', label: 'Notes', type: 'textarea' },
 ];
 
+/** A contact's type as its option's label, in the reader's language. */
+function categoryLabel(t: (key: string) => string, category: string): string {
+  return tripLabel(t, contactFields[1].options?.find((o) => o.value === category)?.label ?? category);
+}
+
 function EmergencySummary({ vacationId }: { vacationId: string }) {
   const t = useTranslations();
   const { familyId, members, role, selfMember } = useApp();
@@ -76,7 +81,7 @@ function EmergencySummary({ vacationId }: { vacationId: string }) {
             {contacts.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center gap-x-2">
                 <span className="font-medium">{c.name}</span>
-                {c.category && <span className="text-xs text-muted">({c.category})</span>}
+                {c.category && <span className="text-xs text-muted">({categoryLabel(t, c.category)})</span>}
                 {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1 text-brand-text"><Phone className="h-3 w-3" /> {c.phone}</a>}
               </li>
             ))}
@@ -115,7 +120,7 @@ export function TripEmergency({ vacationId }: { vacationId: string }) {
         fields={contactFields} emptyText={t('tripEmergency.noEmergencyContacts')} addLabel="Add contact"
         renderRow={(c) => (
           <div>
-            <p className="font-semibold">{c.name}{c.category ? <span className="ml-1 text-xs font-normal text-muted">· {tripLabel(t, contactFields[1].options?.find((o) => o.value === c.category)?.label ?? c.category)}</span> : null}</p>
+            <p className="font-semibold">{c.name}{c.category ? <span className="ml-1 text-xs font-normal text-muted">· {categoryLabel(t, c.category)}</span> : null}</p>
             <p className="mt-0.5 text-xs text-muted">{[c.relationship, c.phone, c.email, c.address].filter(Boolean).join(' · ')}</p>
           </div>
         )}
