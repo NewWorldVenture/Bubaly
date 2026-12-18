@@ -17,27 +17,12 @@ const toolSources = ['calendar', 'groceries', 'meals', 'tasks', 'reminders', 'ro
   .map((name) => readFileSync(`lib/ai/tools/${name}.ts`, 'utf8'))
   .join('\n');
 
-describe('Bubaly Bot leads the homepage', () => {
-  it('opens with the bot hero, its sample conversation and a signup call to action', () => {
-    const hero = page.slice(page.indexOf('<h1'), page.indexOf('<BotCapabilities />'));
-    expect(hero).toContain("t('botHome.titleLine1')");
-    expect(hero).toContain('<PrimaryLink href="/signup">');
-    // The second button is the in-browser preview, a real result before signup.
-    expect(hero).toContain('href="#try-bubaly"');
-    expect(hero).toContain('<BotChatMockup');
-    expect(band).toContain('id="what-bubaly-bot-does"');
-  });
-
-  it('puts the bot sections before the rest of the page', () => {
-    const order = ['<BotChatMockup', '<BotCapabilities />', '<BotHowItWorks />', '<DecisionsBand />', '<FamilyOfBots />', '<BotStudioBand />', '<HeroOutcomes />', '<BotFinalCta />'];
-    const positions = order.map((tag) => page.indexOf(tag));
-    expect(positions.every((p) => p >= 0)).toBe(true);
-    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-  });
-
-  it('names no "AI" in the hero headline', () => {
-    expect(en['botHome.titleLine1']).not.toMatch(/\bAI\b/);
-    expect(en['botHome.titleAccent']).not.toMatch(/\bAI\b/);
+describe('the bot bands the homepage still uses', () => {
+  it('keeps the sample conversation and the three steps on the homepage', () => {
+    expect(page).toContain('<BotChatMockup');
+    expect(page).toContain('<BotHowItWorks />');
+    // Right after the three steps, the in-browser preview: a real result before signup.
+    expect(page).toContain('<TryBubalySection />');
   });
 });
 

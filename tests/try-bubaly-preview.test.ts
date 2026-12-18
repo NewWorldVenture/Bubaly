@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { at } from './helpers/source-order';
 import {
   TRY_EXAMPLES,
   TRY_INPUT_LIMIT,
@@ -238,12 +239,10 @@ describe('the homepage wires it in', () => {
   const section = readFileSync('components/marketing/try-bubaly.tsx', 'utf8');
   const header = readFileSync('components/marketing/site-header.tsx', 'utf8');
 
-  it('right after the hero, with the hero’s second button pointing at it', () => {
-    const hero = page.indexOf('<h1');
-    const tryAt = page.indexOf('<TryBubalySection />');
-    expect(tryAt).toBeGreaterThan(hero);
-    expect(tryAt).toBeLessThan(page.indexOf('<BotCapabilities />'));
-    expect(page.slice(hero, tryAt)).toContain('href="#try-bubaly"');
+  it('right after "just ask" and its three steps, before the six tools', () => {
+    const tryAt = at(page, '<TryBubalySection />');
+    expect(tryAt).toBeGreaterThan(at(page, '<BotHowItWorks />'));
+    expect(tryAt).toBeLessThan(at(page, '<HeroOutcomes />'));
     expect(section).toContain('id="try-bubaly"');
   });
 
@@ -269,7 +268,7 @@ describe('the copy is translated', () => {
   it.each(['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'])('%s', (locale) => {
     const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
     expect(keys.length).toBeGreaterThan(30);
-    for (const key of [...keys, 'botHome.ctaTry']) {
+    for (const key of keys) {
       expect(catalogue[key], `${locale} ${key}`).toBeTruthy();
       if (en[key].length > 24) expect(catalogue[key], `${locale} ${key} is still English`).not.toBe(en[key]);
     }

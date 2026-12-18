@@ -22,6 +22,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useHydrationSafeFormat } from '@/components/i18n/use-format';
+import type { Format } from '@/lib/utils/format';
 import {
   TRY_EXAMPLES,
   TRY_INPUT_LIMIT,
@@ -67,42 +69,25 @@ function browserZone(): string {
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
-function useFormatters(locale: string, timeZone: string) {
-  return useMemo(() => {
-    const make = (opts: Intl.DateTimeFormatOptions, zone = timeZone) => {
-      try {
-        return new Intl.DateTimeFormat(locale, { ...opts, timeZone: zone });
-      } catch {
-        return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: 'UTC' });
-      }
-    };
-    return {
-      dateTime: make({ weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
-      date: make({ weekday: 'short', month: 'short', day: 'numeric' }),
-      time: make({ hour: 'numeric', minute: '2-digit' }),
-      // A calendar day written as YYYY-MM-DD, read at noon UTC so no zone moves it.
-      civilDate: make({ month: 'long', day: 'numeric', year: 'numeric' }, 'UTC'),
-    };
-  }, [locale, timeZone]);
-}
-
-type Formatters = ReturnType<typeof useFormatters>;
+// The shared formatter. The marketing page has no family, so after hydration it
+// prints in the visitor's own zone, which is the zone the plan was read in.
+type Formatters = Format;
 
 function itemWhen(item: PlanItem, f: Formatters, t: Translate): string | null {
   const at = item.startsAt ?? item.dueAt;
   if (!at) return item.kind === 'task' ? t('tryBubaly.noDue') : null;
   const d = new Date(at);
-  const text = item.allDay ? `${f.date.format(d)} · ${t('tryBubaly.allDay')}` : f.dateTime.format(d);
+  const text = item.allDay ? `${f.fmtDate(d)} · ${t('tryBubaly.allDay')}` : f.fmtDateTime(d);
   return item.kind === 'task' ? t('tryBubaly.due', { date: text }) : text;
 }
 
 function assumptionText(a: PlanAssumption, item: PlanItem, f: Formatters, t: Translate): string {
   const at = item.startsAt ?? item.dueAt;
   if (a.kind === 'timeOfDay') {
-    return at ? t('tryBubaly.assume.timeOfDay', { raw: a.raw, time: f.time.format(new Date(at)) }) : '';
+    return at ? t('tryBubaly.assume.timeOfDay', { raw: a.raw, time: f.fmtTime(at) }) : '';
   }
   if (a.kind === 'monthFirst') {
-    return at ? t('tryBubaly.assume.monthFirst', { raw: a.raw, date: f.date.format(new Date(at)) }) : '';
+    return at ? t('tryBubaly.assume.monthFirst', { raw: a.raw, date: f.fmtDate(at) }) : '';
   }
   return t('tryBubaly.assume.nextOnly');
 }
@@ -112,9 +97,9 @@ function questionText(q: PlanQuestion, f: Formatters, t: Translate): string {
     case 'noDate':
       return t('tryBubaly.q.noDate', { title: q.title });
     case 'pastDate':
-      return t('tryBubaly.q.pastDate', { title: q.title, date: f.civilDate.format(new Date(`${q.date}T12:00:00Z`)) });
+      return t('tryBubaly.q.pastDate', { title: q.title, date: f.fmtDate(q.date, 'MMMM d, yyyy') });
     case 'tooLong':
-      return t('tryBubaly.q.tooLong', { limit: q.limit.toLocaleString() });
+      return t('tryBubaly.q.tooLong', { limit: f.fmtNumber(q.limit) });
     case 'tooMany':
       return t('tryBubaly.q.tooMany', { limit: q.limit });
     default:
@@ -171,9 +156,9 @@ function Group({
 }) {
   const headingId = useId();
   const tones = {
-    violet: 'bg-violet-500/12 text-violet-300',
-    amber: 'bg-amber-500/12 text-amber-200',
-    sky: 'bg-sky-500/12 text-sky-200',
+    violet: 'bg-violet-500/10 text-violet-300',
+    amber: 'bg-amber-500/10 text-amber-200',
+    sky: 'bg-sky-500/10 text-sky-200',
   };
   return (
     <section aria-labelledby={headingId} className="min-w-0">
@@ -200,7 +185,7 @@ export function TryBubaly() {
   const [plan, setPlan] = useState<TryPlan | null>(null);
   const [zone, setZone] = useState('UTC');
   const [empty, setEmpty] = useState(false);
-  const f = useFormatters(locale, zone);
+  const f = useHydrationSafeFormat();
 
   const run = (value: string) => {
     if (!value.trim()) {
@@ -241,7 +226,7 @@ export function TryBubaly() {
     };
   }, [plan]);
   const hasSavable = Boolean(plan?.items.some((i) => i.change !== 'cancelled'));
-  const showEnglishNote = !locale.toLowerCase().startsWith('en');
+  const showEnglishNote = !locale.code.toLowerCase().startsWith('en');
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8">
@@ -273,7 +258,7 @@ export function TryBubaly() {
           aria-describedby={hintId}
           aria-invalid={empty || undefined}
           placeholder={t('tryBubaly.placeholder')}
-          className="focus-ring mt-3 block w-full resize-y rounded-xl border border-white/12 bg-[#080e18] px-4 py-3 text-[15px] leading-6 text-white placeholder:text-white/40"
+          className="focus-ring mt-3 block w-full resize-y rounded-xl border border-white/15 bg-[#080e18] px-4 py-3 text-[15px] leading-6 text-white placeholder:text-white/40"
         />
         <div id={hintId} className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-white/60">
           <span className="inline-flex items-center gap-1.5">
@@ -281,7 +266,7 @@ export function TryBubaly() {
             {t('tryBubaly.privacy')}
           </span>
           <span className={cn(text.length > TRY_INPUT_LIMIT && 'text-amber-200')}>
-            {t('tryBubaly.charCount', { count: text.length.toLocaleString(locale), limit: TRY_INPUT_LIMIT.toLocaleString(locale) })}
+            {t('tryBubaly.charCount', { count: f.fmtNumber(text.length), limit: f.fmtNumber(TRY_INPUT_LIMIT) })}
           </span>
         </div>
         {showEnglishNote ? <p className="mt-2 text-xs text-white/60">{t('tryBubaly.englishOnly')}</p> : null}
@@ -332,7 +317,7 @@ export function TryBubaly() {
       <div aria-live="polite" aria-atomic="false" className="showcase-card min-w-0 p-5 sm:p-6">
         {!plan ? (
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center gap-3 text-center">
-            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-2xl bg-violet-500/12 text-violet-300">
+            <span aria-hidden="true" className="grid h-12 w-12 place-items-center rounded-2xl bg-violet-500/10 text-violet-300">
               <Sparkles className="h-6 w-6" />
             </span>
             <p className="max-w-sm text-sm leading-6 text-white/65">{t('tryBubaly.resultsEmpty')}</p>

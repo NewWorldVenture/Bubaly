@@ -5,7 +5,7 @@
 //   closed_at set         → closed (locked; nothing deleted)
 //   paid (basic/plus)     → that level, unlocked
 //   free, trial_ends_at NULL → GRANDFATHERED existing family (unlocked, level 0)
-//   free, within trial    → Family Basic (level 1), inTrial
+//   free, within trial    → Family Basic (level 1), inTrial (level 2 in one-plan mode)
 //   free, trial expired   → LOCKED (must buy Family Basic or Family+)
 //
 // Grandfathering falls out of the data: only families created after migration
@@ -17,6 +17,7 @@ import { planLevel } from '@/lib/constants/plans';
 import { chooseActiveMembership } from '@/lib/auth/active-membership';
 import { intervalOfSlug } from '@/lib/billing/plans';
 import { isAdmin } from '@/lib/constants/roles';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
 
 type DB = SupabaseClient<Database>;
 
@@ -34,6 +35,8 @@ export function computeEntitlement(input: {
   closedAt: string | null;      // families.closed_at
   isSuperAdmin?: boolean;
   now?: Date;
+  /** Level a trial grants. Defaults to 1 (Family Basic), or the one plan's level in one-plan mode. */
+  trialLevel?: 1 | 2;
 }): Entitlement {
   const now = input.now ?? new Date();
   const trialEndsAt = input.trialEndsAt;
@@ -54,7 +57,9 @@ export function computeEntitlement(input: {
   }
   const inTrial = now.getTime() < new Date(trialEndsAt).getTime();
   if (inTrial) {
-    return { effectiveLevel: 1, locked: false, closed: false, inTrial: true, trialEndsAt };
+    // The trial is Family Basic; in one-plan mode it is the one plan.
+    const trialLevel = (input.trialLevel ?? (isSinglePlanMode() ? SINGLE_PLAN.level : 1)) as 1 | 2;
+    return { effectiveLevel: trialLevel, locked: false, closed: false, inTrial: true, trialEndsAt };
   }
   return { effectiveLevel: 0, locked: true, closed: false, inTrial: false, trialEndsAt };
 }

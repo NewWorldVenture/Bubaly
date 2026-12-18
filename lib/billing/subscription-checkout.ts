@@ -15,6 +15,8 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import type Stripe from 'stripe';
 import { canChangeSubscriptionInPlace } from '@/lib/billing/plans';
+import { checkoutNoRefundText } from '@/lib/constants/single-plan';
+import { WITHDRAWAL_WAIVER_CHECKOUT_TEXT } from '@/lib/billing/withdrawal-consent';
 import { serviceFeeAddInvoiceItems, type ServiceFeeConfig } from '@/lib/stripe/service-fee';
 import type { createServiceClient } from '@/lib/supabase/server';
 
@@ -161,6 +163,8 @@ export type SubscriptionCheckoutInput = {
   plan: string;
   origin: string;
   settings: ServiceFeeConfig;
+  /** The buyer ticked "start now" for the EU/UK 14-day right (lib/billing/withdrawal-consent.ts). */
+  startNowAcknowledged?: boolean;
   now?: Date;
 };
 
@@ -207,6 +211,18 @@ export async function createSubscriptionCheckout(
     subscription_data: { metadata: { family_id: input.familyId } },
     allow_promotion_codes: true,
   };
+  // The one plan's yearly price is non-refundable; Checkout says so above the
+  // pay button (lib/constants/single-plan.ts). A buyer in the EU/UK who asked
+  // to start now is reminded of that too, and the request is recorded.
+  const noRefundText = checkoutNoRefundText(input.plan);
+  const waiverText = input.startNowAcknowledged ? WITHDRAWAL_WAIVER_CHECKOUT_TEXT : null;
+  const submitText = [noRefundText, waiverText].filter(Boolean).join(' ');
+  if (submitText) params.custom_text = { submit: { message: submitText } };
+  if (input.startNowAcknowledged) {
+    const record = { withdrawal_start_now: 'acknowledged', withdrawal_start_now_at: now.toISOString() };
+    params.metadata = { ...params.metadata, ...record };
+    params.subscription_data = { ...params.subscription_data, metadata: { ...params.subscription_data?.metadata, ...record } };
+  }
   // Two concurrent requests that both found nothing open get ONE session from
   // Stripe. The sessions this call expired are part of the key, so a later
   // return to a plan whose session was expired starts a fresh one rather than
@@ -214,7 +230,7 @@ export async function createSubscriptionCheckout(
   // parameters is an idempotency error from Stripe, not a session.
   const bucket = Math.floor(now.getTime() / IDEMPOTENCY_BUCKET_MS);
   const idempotencyKey = `bubaly-checkout-${createHash('sha256')
-    .update([input.familyId, input.customerId, input.plan, input.priceId, bucket, ...expired, ...feeItems.map((item) => `fee:${item.price}`)].join('|'))
+    .update([input.familyId, input.customerId, input.plan, input.priceId, bucket, noRefundText ? 'no-refund-note' : '', waiverText ? 'start-now' : '', ...expired, ...feeItems.map((item) => `fee:${item.price}`)].join('|'))
     .digest('hex').slice(0, 48)}`;
   const session = await stripe.checkout.sessions.create(params, { idempotencyKey });
   return { id: session.id, url: session.url, reused: false };

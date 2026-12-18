@@ -29,6 +29,11 @@
 import { BandHeader, SampleBadge } from '@/components/marketing/primitives';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { VALUE_ROWS, VALUE_TIERS, realHandledCounts, type HandledStatsLike } from '@/lib/marketing/value';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
+
+// One plan includes everything, so the tier ladder collapses to its top card,
+// named for the one plan.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
 
 /** The composer's numbers for the fictional week — computed, never typed. */
 export type PricingValueSample = {
@@ -55,22 +60,22 @@ export function PricingValueBlock({ handled, sample }: { handled: HandledStatsLi
       <BandHeader
         eyebrow={t('pricingValue.eyebrow')}
         title={t('pricingValue.title')}
-        body={t('pricingValue.body')}
+        body={t(SINGLE_PLAN_MODE ? 'pricingSinglePlan.valueBody' : 'pricingValue.body')}
         align="center"
       />
 
       {/* Part A — the tier × row matrix, one card per tier; stacked under md. */}
-      <div className="mt-8 grid gap-4 md:grid-cols-3">
-        {VALUE_TIERS.map((tier) => (
+      <div className={SINGLE_PLAN_MODE ? 'mx-auto mt-8 grid max-w-xl gap-4' : 'mt-8 grid gap-4 md:grid-cols-3'}>
+        {(SINGLE_PLAN_MODE ? VALUE_TIERS.filter((tier) => tier.key === 'plus') : VALUE_TIERS).map((tier) => (
           <article
             key={tier.key}
-            className={tier.key === 'basic'
+            className={tier.key === 'basic' || SINGLE_PLAN_MODE
               ? 'showcase-card border-violet-400/60 p-5 ring-1 ring-violet-400/30'
               : 'rounded-2xl border border-white/10 bg-white/[0.03] p-5'}
           >
             <h3 className="flex items-center gap-2 text-base font-bold">
               <span className={`h-2 w-2 shrink-0 rounded-full ${TIER_DOT[tier.key]}`} aria-hidden />
-              {t(tier.labelKey)}
+              {SINGLE_PLAN_MODE ? SINGLE_PLAN.name : t(tier.labelKey)}
             </h3>
             <dl className="mt-4 space-y-3">
               {VALUE_ROWS.map((row) => (
