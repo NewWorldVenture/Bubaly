@@ -51,10 +51,11 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
-| PERF-001: the settings page draws its profile card in the first paint | Account B, 2026-12-18 20:10 UTC | #1162 | Open draft, on hold. #1273 (mobile fixes) changes `components/marketing/profile-nudge.tsx` and #1238 (guest passes) changes `app/(app)/dashboard/settings/page.tsx`. This PR waits until both have merged, then takes main and reruns CI before it merges. | None |
+| PERF-001: the settings page draws its profile card in the first paint | Released | #1162 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Account A or the owner decides whether to take it. | None |
 | PERF-001: the admin console prefetches a link on intent, not on load | Released | None. The commit was never pushed and was lost with an old container. | Stopped. #1273 changes `components/admin/admin-shell.tsx`, and #1243 (marketing bots) changed `app/(app)/admin/marketing/marketing-subnav.tsx`. | None |
 | PERF-001: the grocery list holds its layout while it loads | Released | None. The change was lost uncommitted. | Stopped: grocery is Account A's growth work (#1258 changes `components/modules/shopping-module.tsx`). | None |
-| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Account B, 2026-12-18 20:13 UTC | Not opened yet | In progress: `components/concierge/working-on.tsx` only | None |
+| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Released | #1276 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Tests pass; Account A or the owner decides whether to take it. | None |
+| CI queue: the per-feature SQL runtime workflows skip draft PRs (they still run when a PR is marked ready and on every push to main) | Account B, 2026-12-18 20:20 UTC | Not opened yet | In progress: `.github/workflows/*-runtime.yml` and the two messaging workflows only | None |
 | Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
 | Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
 
