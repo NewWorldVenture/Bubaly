@@ -58,12 +58,14 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
     tab === 'chat' && partner === 'bot' ? readBotChatState(ctx.active.familyId).catch((): BotChatState => 'unavailable') : null,
     tab === 'chat' && partner === 'chief' ? readChiefChatState(ctx.active.familyId) : null,
   ]);
-  const base = createFormat(locale.code, (key, params) => translate(messages, key, params), snap.timezone);
+  // The family's own zone, so a time reads the same wherever the server runs.
+  const tz = snap.timezone || ctx.active.family.timezone || 'UTC';
+  const base = createFormat(locale.code, (key, params) => translate(messages, key, params), tz);
   const fmt: Fmt = {
     fmtDate: base.fmtDate,
     fmtTime: base.fmtTime,
     fmtTimeAgo: (value) => base.fmtTimeAgo(value),
-    dayKeyOf: (iso) => dayKeyInTz(new Date(iso), snap.timezone),
+    dayKeyOf: (iso) => dayKeyInTz(new Date(iso), tz),
     roleName: (role) => roleLabel((key) => translate(messages, key), role),
     t: (key, params) => translate(messages, key, params),
   };
