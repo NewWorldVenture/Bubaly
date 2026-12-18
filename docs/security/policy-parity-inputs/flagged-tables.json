@@ -1,0 +1,804 @@
+{
+"social_settings": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"daily_insights": [
+"DELETE(main:none)"
+],
+"tax_documents": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"compliance_disclosures": [
+"DELETE(main:none)",
+"INSERT",
+"UPDATE(main:none)"
+],
+"immunizations": [
+"DELETE",
+"SELECT",
+"UPDATE"
+],
+"guardian_escalations": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"network_contributions": [
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"guardian_audit_log": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_content_templates": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"meal_nutrition": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sleep_logs": [
+"DELETE",
+"UPDATE"
+],
+"social_media_library": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"location_events": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_automation_rules": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_messages": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"gift_payments": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"guardian_suggestions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"screen_time_entries": [
+"DELETE",
+"UPDATE"
+],
+"transactions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"medication_doses": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"trust_audit_logs": [
+"INSERT(main:none)",
+"SELECT"
+],
+"social_analytics_snapshots": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"guardian_communications": [
+"DELETE(main:none)",
+"UPDATE(main:none)"
+],
+"medical_profiles": [
+"SELECT"
+],
+"family_poll_votes": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_calendar_shares": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"sync_job_runs": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_access_permissions": [
+"DELETE"
+],
+"social_publish_jobs": [
+"DELETE",
+"UPDATE"
+],
+"family_operating_index": [
+"DELETE(main:none)"
+],
+"social_calendar_items": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_ai_generations": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"medications": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_reports": [
+"INSERT"
+],
+"announcement_reads": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"dashboard_layout_events": [
+"DELETE",
+"INSERT",
+"UPDATE(main:none)"
+],
+"social_campaigns": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"invest_orders": [
+"DELETE",
+"UPDATE"
+],
+"symptom_logs": [
+"DELETE",
+"UPDATE"
+],
+"moment_activations": [
+"DELETE(main:none)"
+],
+"marketplace_orders": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"SELECT"
+],
+"chore_assignments": [
+"DELETE",
+"UPDATE"
+],
+"sync_calendars": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"meal_votes": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_stress_predictions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_event_attendees": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"guardian_routing_rules": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"independence_milestones": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_audit_logs": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"vacation_activity_tickets": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_audit_logs": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"child_logins": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"event_rsvps": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_posts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"home_briefs": [
+"DELETE(main:none)"
+],
+"guardian_contacts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"checkout_sessions": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"concierge_calls": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"vacation_audit_logs": [
+"DELETE(main:none)",
+"INSERT",
+"UPDATE(main:none)"
+],
+"family_places": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"sync_conflicts": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"family_emergency_contacts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_change_logs": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"dining_out": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"guardian_screening_sessions": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_post_targets": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"household_info": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"vacation_destinations": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_emergency_plans": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_calendar_events": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"health_visits": [
+"DELETE",
+"SELECT",
+"UPDATE"
+],
+"dashboard_layouts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"babysitter_profiles": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_poll_options": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"ai_run_events": [
+"SELECT"
+],
+"vacation_notifications": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_accounts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_food_scores": [
+"DELETE",
+"INSERT"
+],
+"savings_goals": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"budgets": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_reviews": [
+"DELETE",
+"UPDATE"
+],
+"grades": [
+"DELETE",
+"UPDATE"
+],
+"billing_customers": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_post_assets": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_post_variants": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"driving_trips": [
+"DELETE",
+"UPDATE"
+],
+"wallet_goals": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"watchlist_votes": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"expense_splits": [
+"INSERT",
+"SELECT"
+],
+"reasoning_snapshots": [
+"DELETE(main:none)"
+],
+"screen_time_limits": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_reminders": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"ai_plans": [
+"SELECT"
+],
+"twin_simulations": [
+"UPDATE(main:none)"
+],
+"guardian_member_profiles": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"pay_handles": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"kid_progress": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"concierge_plan_actions": [
+"DELETE(main:none)"
+],
+"health_goals": [
+"DELETE",
+"UPDATE"
+],
+"care_log": [
+"DELETE",
+"UPDATE"
+],
+"member_locations": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"sync_notes": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"subscriptions": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_schedules": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"front_desk_settings": [
+"DELETE(main:none)"
+],
+"sync_external_mappings": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"social_provider_errors": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"currency_transactions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"expense_split_shares": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"network_consent": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_saves": [
+"DELETE",
+"UPDATE"
+],
+"family_dashboard_settings": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"journey_events": [
+"DELETE(main:none)",
+"UPDATE(main:none)"
+],
+"sync_accounts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"member_badges": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_settings": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"sync_note_folders": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"money_timeline_insights": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_connections": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_comments": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE"
+],
+"wishlist_items": [
+"DELETE",
+"INSERT"
+],
+"health_metrics": [
+"DELETE",
+"UPDATE"
+],
+"sync_provider_errors": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"driver_licenses": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"marketplace_follows": [
+"DELETE",
+"UPDATE"
+],
+"invest_holdings": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"affiliate_referrals": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_feed_items": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"reward_redemptions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_handoffs": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"nutrition_logs": [
+"DELETE",
+"UPDATE"
+],
+"economy_rewards": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_model_dirty": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"financial_accounts": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"ai_plan_steps": [
+"SELECT"
+],
+"bills": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"goals": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"subscriptions_tracked": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_webhook_events": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"chore_submissions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"meal_vote_options": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_conflict_resolutions": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"documents": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"family_currencies": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_insurance_policies": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_credentials": [
+"DELETE",
+"INSERT",
+"SELECT",
+"UPDATE"
+],
+"family_announcements": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"babysitter_payments": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sleep_checkins": [
+"DELETE",
+"UPDATE"
+],
+"social_publish_results": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"economy_redemptions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"medication_schedules": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"notifications": [
+"INSERT"
+],
+"safety_check_ins": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_questions": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"family_dates": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_jobs": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_usage_events": [
+"DELETE(main:none)",
+"INSERT",
+"UPDATE(main:none)"
+],
+"todo_items": [
+"DELETE"
+],
+"behavior_logs": [
+"DELETE",
+"UPDATE"
+],
+"vacation_activity_logs": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"onboarding_imports": [
+"UPDATE(main:none)"
+],
+"vacation_checklists": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"trip_memories": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"marketplace_listing_shares": [
+"DELETE"
+],
+"wallet_audit_logs": [
+"DELETE(main:none)",
+"INSERT",
+"UPDATE(main:none)"
+],
+"marketplace_offers": [
+"DELETE"
+],
+"gift_links": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"meal_vote_ballots": [
+"DELETE",
+"INSERT",
+"UPDATE"
+],
+"sync_reminder_lists": [
+"DELETE(main:none)",
+"INSERT(main:none)",
+"UPDATE(main:none)"
+],
+"social_account_tokens": [
+"ALL(main:none)"
+]
+}

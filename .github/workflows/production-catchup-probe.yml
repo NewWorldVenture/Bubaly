@@ -53,3 +53,6 @@ jobs:
 
       - name: Probe before, after, twice-applied and rolled back
         run: SOURCE_DB=bubaly_prodshape bash docs/security/run-production-catchup-probe.sh
+
+      - name: Policy parity on 171 tables, before, after, re-run and rolled back
+        run: SOURCE_DB=bubaly_prodshape bash docs/security/run-policy-parity-probe.sh

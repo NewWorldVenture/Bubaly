@@ -56,6 +56,7 @@ It is not recorded in the migration ledger, because it is not a file in
 | 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Open |
 | 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Open |
 | 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Open |
+| 16 | High | On 171 older tables production lets any member, children and guests included, change or delete what main limits to parents, owners or the server: bills, budgets, bank accounts, the password vault, child logins, insurance, emergency contacts, every Guardian call-screening table (allowlist, rules, transcripts, audit log), investing, gifts, location history, social and calendar sync, AI plans. 20 of them are also readable by everyone in the family (password vault, medical profiles, tax documents, licences, location). Same family only: no table leaks across families | Built and tested, waits on the owner's yes to apply (see Policy parity) |
 
 Not a gap (checked): a member moving their own row to another family is
 already refused on production by the existing row rule; the catch-up adds an
@@ -96,6 +97,28 @@ Behaviour changes a person would notice after it is applied:
 Check production at any time with the read-only
 `docs/security/production-catchup-verify.sql`. Undo with
 `supabase/production-catchup/2026-12-18_security_catchup_ROLLBACK.sql`.
+
+## Policy parity (built 2026-12-18, not applied)
+
+Production's migration ledger stops well before main, so it never got main's role rules on
+171 older tables. Found by replaying every migration on main into a local database and
+comparing each table's policies with production's (`docs/security/generate-policy-parity.py`).
+
+- What it does: on those 171 tables only, replaces production's policies with main's, which
+  is what the live app (main's code) already expects. It adds five helper functions main's
+  policies call. Two policies are adapted to columns production lacks (marketplace orders
+  have no buyer family; health metrics have no creator).
+- How to apply: `supabase/production-catchup/policy-parity-parts/part-0.sql` (restore point
+  and helpers) then parts 1 to 5. Each part is one transaction that checks its own result,
+  and any part can be re-run.
+- How to undo: `supabase/production-catchup/2026-12-18_policy_parity_ROLLBACK.sql` puts back
+  the policies saved by part 0 in `bubaly_restore_20261218.policy_parity_policies`.
+- Proof: `docs/security/run-policy-parity-probe.sh` (also in CI). Before: 10 of 21 checks
+  show an open gap on the local copy. After: 21 of 21 pass, including controls that parents
+  can still add bills and contacts, children still see bills and log their own location.
+  Re-running parts changes nothing, and the rollback restores the starting policies exactly.
+- Nobody has two-factor sign-in turned on today, so main's step-up checks on money tables
+  change nothing for anyone yet.
 
 ## Spec mapping
 
