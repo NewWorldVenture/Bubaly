@@ -165,6 +165,27 @@ describe('what the page shows', () => {
     expect(has(tree, `—${t('diningModule.stat.avgRating')}`)).toBe(true);
   });
 
+  it('labels a saved place\'s distance in the unit it is stored in, kilometres', () => {
+    // dining_out.distance_km: 3.2 is 3.2 km, which is about two miles.
+    props.restaurants = [place('place-9', 'Far Diner', { distance_km: 3.2 })];
+    const tree = show();
+
+    expect(has(tree, '3.2 km')).toBe(true);
+    expect(has(tree, '3.2 mi')).toBe(false);
+  });
+
+  it('counts a visit\'s items in words that agree with the number', () => {
+    props.visits = [
+      place('visit-8', 'Espresso Bar', { kind: 'visit', item_count: 1 }),
+      TACOS,
+    ];
+    const tree = show();
+
+    expect(has(tree, '1 item')).toBe(true);
+    expect(has(tree, '1 items')).toBe(false);
+    expect(has(tree, 'Oct 14, 2026 · 5 items')).toBe(true);
+  });
+
   it('says so when there are no saved places and no visits', () => {
     props = { restaurants: [], visits: [], stats: STATS };
     const tree = show();
