@@ -42,7 +42,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Snap a photo | Account A | #1252 | Open | None |
 | Growth work | Account A | #1233, #1234, #1235, #1258, #1259, #1260, #1263, #1264, #1271, #1272 | Open drafts | None |
 | The security access fix (171 tables) | Account A | See Account A's "Harden Bubaly security and tests" work; #1225 is related | Applied live on 2026-12-18 | Applied |
-| Missing live database updates: audit done, batch 1 of 5 applying | Account A, batch 1 claimed 2026-12-18 20:40 UTC | None (repo files applied as-is) | Audit done (113 still missing, plan in 5 batches). Batch 1, sign-up and families: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482 | Applying batch 1 with a restore point; ledger rows under each file's own number |
+| Missing live database updates: audit done, batch 1 of 5 applied | Account A, batch 1 claimed 2026-12-18 20:40 UTC | None (repo files applied as-is) | Batch 1 live 20:45 UTC: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482. Batches 2 to 5 wait on the owner. | Applied: those 11, ledger rows under their own numbers, created_by claude-batch1-20261218. Restore point schema bubaly_restore_batch1_20261218 |
 | Bot server (Oracle) and the Bubaly_Bot repo | Handed to Account C, 2026-12-18 20:20 UTC | Bubaly_Bot #6, #8, #9, #10 merged | See "Handover to C" | Bot database only |
 
 ## Account B
