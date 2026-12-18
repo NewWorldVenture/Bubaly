@@ -1,4 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
+
+const googleRefresh = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/sync/providers/google', async (original) => ({
+  ...(await original<typeof import('@/lib/sync/providers/google')>()),
+  refreshAccessToken: googleRefresh,
+}));
 import {
   listLinkedAccounts, readOwnCalendar, readOwnBusyTimes, readOwnRecentMail,
   type Admin, type Owner, type ReadDeps,
@@ -119,8 +125,57 @@ describe('ownership is confirmed on both sync_accounts and sync_tokens', () => {
     });
     expect(await listLinkedAccounts(admin, OWNER)).toEqual([{
       id: 'acc-1', provider: 'google', email: 'acc-1@example.test', kind: 'work',
-      purposes: ['calendar', 'email'], lastCheckedAt: '2026-12-18T10:00:00.000Z',
+      purposes: ['calendar', 'email'], lastCheckedAt: '2026-12-18T10:00:00.000Z', renewBy: null,
     }]);
+  });
+});
+
+// ── Gmail test-group links ──────────────────────────────────────────────────
+
+describe('Gmail test-group links', () => {
+  const testMarker = { linkedAccount: { version: 1, purposes: ['calendar', 'email'], kind: 'personal', client: 'google_email_test', linkedAt: '2026-12-18T15:00:00.000Z' } };
+
+  it('lists the client and the day the link must be renewed by', async () => {
+    const { admin } = fakeAdmin({ sync_accounts: [account('acc-t', { metadata: testMarker })], sync_tokens: [token('acc-t')] });
+    expect(await listLinkedAccounts(admin, OWNER)).toEqual([expect.objectContaining({
+      id: 'acc-t', client: 'google_email_test', renewBy: '2026-12-25T15:00:00.000Z',
+    })]);
+  });
+
+  it('refreshes with the test client that issued the token', async () => {
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', 'email-test-client');
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', 'email-test-secret');
+    googleRefresh.mockReset().mockResolvedValue({ accessToken: 'fresh', refreshToken: 'rt', expiresAt: Date.now() + 3600_000 });
+    const { admin } = fakeAdmin({ sync_accounts: [account('acc-t', { metadata: testMarker })], sync_tokens: [token('acc-t')] });
+    const d = deps({ getAccessToken: vi.fn(async (_a: Admin, _id: string, adapter: SyncProviderAdapter) => (await adapter.refreshAccessToken('rt')).accessToken) });
+    const result = await readOwnRecentMail(admin, OWNER, { sinceHours: 24 }, d);
+    expect(result.failures).toEqual([]);
+    expect(googleRefresh).toHaveBeenCalledWith('rt', { id: 'email-test-client', secret: 'email-test-secret' });
+    vi.unstubAllEnvs();
+  });
+
+  it('asks for a reconnect when the test client is no longer set up', async () => {
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', '');
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', '');
+    googleRefresh.mockReset();
+    const { admin } = fakeAdmin({ sync_accounts: [account('acc-t', { metadata: testMarker })], sync_tokens: [token('acc-t')] });
+    const d = deps({ getAccessToken: vi.fn(async (_a: Admin, _id: string, adapter: SyncProviderAdapter) => (await adapter.refreshAccessToken('rt')).accessToken) });
+    const result = await readOwnRecentMail(admin, OWNER, { sinceHours: 24 }, d);
+    expect(result.failures).toEqual([{ accountId: 'acc-t', accountEmail: 'acc-t@example.test', reason: 'reconnect' }]);
+    expect(googleRefresh).not.toHaveBeenCalled();
+    vi.unstubAllEnvs();
+  });
+
+  it('a refresh Google refuses after the 7 days asks for a reconnect', async () => {
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', 'email-test-client');
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', 'email-test-secret');
+    const { GoogleApiError } = await import('@/lib/sync/providers/google');
+    googleRefresh.mockReset().mockRejectedValue(new GoogleApiError(400, 'Token refresh failed: invalid_grant'));
+    const { admin } = fakeAdmin({ sync_accounts: [account('acc-t', { metadata: testMarker })], sync_tokens: [token('acc-t')] });
+    const d = deps({ getAccessToken: vi.fn(async (_a: Admin, _id: string, adapter: SyncProviderAdapter) => (await adapter.refreshAccessToken('rt')).accessToken) });
+    const result = await readOwnRecentMail(admin, OWNER, { sinceHours: 24 }, d);
+    expect(result.failures).toEqual([{ accountId: 'acc-t', accountEmail: 'acc-t@example.test', reason: 'reconnect' }]);
+    vi.unstubAllEnvs();
   });
 });
 

@@ -21,16 +21,18 @@ import {
 } from '@/lib/sync/accounts';
 import { createSyncOAuthState, syncOAuthStateCookie, syncOAuthStatePath, verifySyncOAuthState } from '@/lib/sync/oauth-state';
 import { calendarContinuationCookie } from '@/lib/onboarding/calendar-state';
-import { exchangeCode as exchangeGoogleCode, googleAuthUrl, googleSyncRedirectUri } from '@/lib/sync/providers/google';
+import { exchangeCode as exchangeGoogleCode, googleAuthUrl, googleLinkEmailClient, googleSyncRedirectUri, type GoogleClientCredentials } from '@/lib/sync/providers/google';
 import { exchangeMicrosoftCodeWithScopes, microsoftAuthUrlWithScopes, microsoftRedirectUri } from '@/lib/sync/providers/microsoft';
 import { logSyncAudit } from '@/lib/sync/audit';
 import {
   grantedPurposes,
   guessAccountKind,
   isLinkProvider,
+  linkClientFor,
   linkScopes,
   normalizePurposes,
   purposesFromSearchParams,
+  type LinkClient,
   type LinkProvider,
   type LinkPurpose,
 } from '@/lib/linked-accounts/purposes';
@@ -70,11 +72,20 @@ export function redirectUriFor(provider: LinkProvider, origin: string): string {
   return provider === 'google' ? googleSyncRedirectUri(origin) : microsoftRedirectUri(origin);
 }
 
+/** Which client a link uses, and that client's credentials (null = the default sync client). */
+export function linkClient(provider: LinkProvider, purposes: readonly LinkPurpose[]): { client?: LinkClient; credentials: GoogleClientCredentials | null } {
+  const emailClient = provider === 'google' ? googleLinkEmailClient() : null;
+  const client = linkClientFor(provider, purposes, !!emailClient);
+  return { client, credentials: client ? emailClient : null };
+}
+
 /** The provider consent URL for exactly these purposes, read-only. */
 export function linkAuthUrl(provider: LinkProvider, redirectUri: string, state: string, purposes: readonly LinkPurpose[]): string {
   const scopes = linkScopes(provider, purposes);
   if (provider === 'microsoft') return microsoftAuthUrlWithScopes(redirectUri, state, scopes);
   const url = new URL(googleAuthUrl(redirectUri, state));
+  const { credentials } = linkClient(provider, purposes);
+  if (credentials) url.searchParams.set('client_id', credentials.id);
   url.searchParams.set('scope', scopes);
   // Ask which account every time (people link several), and always ask for
   // consent so Google returns a refresh token. No incremental grants: the
@@ -138,7 +149,12 @@ export async function finishLinkedAccountOAuth(req: NextRequest, provider: LinkP
     // access_denied is the person pressing Cancel; consent_required /
     // admin-approval cases come back as other codes.
     const code = params.get('error');
-    return done(code === 'access_denied' ? 'error=cancelled' : 'error=needs_admin');
+    // A Google email link outside the test group is refused on Google's own
+    // page (it may never come back here); when it does, name the likely cause.
+    if (code === 'access_denied') {
+      return done(linkClient(provider, flow.purposes).client ? 'error=cancelled&hint=test_group' : 'error=cancelled');
+    }
+    return done('error=needs_admin');
   }
   const code = params.get('code');
   if (!code) return done('error=expired');
@@ -148,8 +164,9 @@ export async function finishLinkedAccountOAuth(req: NextRequest, provider: LinkP
   try {
     const ctx = await requireUserContext();
     const redirectUri = redirectUriFor(provider, origin);
+    const { client, credentials } = linkClient(provider, flow.purposes);
     const tokens = provider === 'google'
-      ? await exchangeGoogleCode(code, redirectUri)
+      ? await exchangeGoogleCode(code, redirectUri, credentials)
       : await exchangeMicrosoftCodeWithScopes(code, redirectUri, linkScopes(provider, flow.purposes));
     const granted = grantedPurposes(provider, tokens.scope ?? '').filter((p) => flow.purposes.includes(p));
     if (granted.length === 0) return done('error=no_permission');
@@ -165,7 +182,10 @@ export async function finishLinkedAccountOAuth(req: NextRequest, provider: LinkP
       displayName: identity,
       scope: tokens.scope ?? null,
       tokens,
-      linked: { version: 1, purposes: granted, kind: guessAccountKind(identity) },
+      linked: {
+        version: 1, purposes: granted, kind: guessAccountKind(identity),
+        ...(client ? { client, linkedAt: new Date().toISOString() } : {}),
+      },
     });
     await logSyncAudit(admin, {
       user_id: ctx.user.id, family_id: ctx.active.familyId, provider, action: 'link',

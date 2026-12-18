@@ -152,14 +152,59 @@ on a docs page).
    that stays in Testing. The second project needs its own client and its own
    env vars.
 
+### G6a. Chosen setup (2026-12-18): Gmail in its own Testing project
+
+The owner picked the free test group. To keep Google sign-in and two-way
+calendar sync public on the main project, Gmail links use a **second Google
+Cloud project** that stays in **Testing**. The code supports this already
+(`GOOGLE_LINK_EMAIL_CLIENT_ID` / `_SECRET`): a Google link that includes email
+goes to that client; a calendar-only link stays on the main sync client.
+
+1. Google Cloud Console → project picker → **New project**, for example
+   `bubaly-email-test`. Free; no billing account needed.
+2. **APIs & Services → Library**: enable **Gmail API** and **Google Calendar
+   API** in the new project (a Gmail link also asks for calendar when the
+   person ticks both).
+3. **Google Auth Platform → Branding**: app name `Bubaly`, a support email you
+   read, authorized domain `bubaly.com`.
+4. **Audience**: User type **External**, publishing status **Testing**. Under
+   **Test users → Add users**, add each person's Google address (100 at most).
+5. **Data Access**: add `.../auth/gmail.readonly`, `.../auth/calendar.readonly`,
+   `openid`, `email`.
+6. **Clients → Create client** → type **Web application**, name `Bubaly email
+   links`. Under **Authorized redirect URIs** add exactly the production value of
+   `GOOGLE_SYNC_REDIRECT_URI` (the same callback the main client uses).
+7. Copy the client ID and secret into Vercel (Production) as
+   `GOOGLE_LINK_EMAIL_CLIENT_ID` and `GOOGLE_LINK_EMAIL_CLIENT_SECRET`, then
+   redeploy.
+
+What people see:
+
+- The Google card on `/dashboard/linked-accounts` says Gmail is open to a small
+  invited test group and that the link is renewed weekly.
+- Google shows its "unverified app" screen; testers press **Continue**.
+- Someone not on the test-user list is stopped on Google's own page; if Google
+  sends them back, the page suggests asking to be added or linking calendar
+  only.
+- Each Gmail link shows "Renew by <day>" and a **Renew** button; after 7 days
+  the bot's reads for that account report "reconnect" until it is renewed.
+
+To leave the test group later (paid verification), point these two variables at
+the verified client, or remove them so Gmail links use the main sync client.
+
 ### G7. Env vars in Vercel (Production)
 
-Already present — no new Google variables are needed for linked accounts:
+Already present for calendar links:
 
 - `GOOGLE_SYNC_CLIENT_ID`
 - `GOOGLE_SYNC_CLIENT_SECRET`
 - `GOOGLE_SYNC_REDIRECT_URI`
 - `SYNC_TOKEN_KEY` (required; tokens are encrypted with it)
+
+Added for the Gmail test group (G6a):
+
+- `GOOGLE_LINK_EMAIL_CLIENT_ID`
+- `GOOGLE_LINK_EMAIL_CLIENT_SECRET`
 
 Then run `npm run verify:oauth` against production values and redeploy if
 anything changed.
@@ -299,7 +344,7 @@ app is also more likely to be blocked.
 ## Order of operations
 
 1. G1–G5 (redirect check, APIs, branding, Search Console, privacy text, scopes).
-2. Pick G6 Option A, B or C.
+2. G6a: the separate Testing project for Gmail (chosen), with its two env vars.
 3. M1–M5, then M7 env vars in Vercel; redeploy.
 4. `npm run verify:oauth`.
 5. Link one personal Google and one personal Microsoft account end to end

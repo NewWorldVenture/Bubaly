@@ -51,7 +51,7 @@ vi.mock('@/lib/linked-accounts/oauth', async (original) => {
 });
 
 const {
-  grantedPurposes, guessAccountKind, linkScopes, normalizePurposes, purposesFromSearchParams, readLinkedMarker,
+  grantedPurposes, guessAccountKind, linkClientFor, linkScopes, normalizePurposes, purposesFromSearchParams, readLinkedMarker, renewBy,
 } = await import('@/lib/linked-accounts/purposes');
 const oauth = await import('@/lib/linked-accounts/oauth');
 const {
@@ -96,6 +96,8 @@ beforeEach(() => {
   vi.stubEnv('GOOGLE_SYNC_CLIENT_ID', 'google-client');
   vi.stubEnv('GOOGLE_SYNC_CLIENT_SECRET', 'google-secret');
   vi.stubEnv('GOOGLE_SYNC_REDIRECT_URI', '');
+  vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', '');
+  vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', '');
   vi.stubEnv('MICROSOFT_SYNC_CLIENT_ID', 'ms-client');
   vi.stubEnv('MICROSOFT_SYNC_CLIENT_SECRET', 'ms-secret');
   vi.stubEnv('MICROSOFT_SYNC_REDIRECT_URI', '');
@@ -389,7 +391,7 @@ describe('finishLinkedAccountOAuth', () => {
     expect(to.pathname).toBe(LINKED_ACCOUNTS_PATH);
     expect(to.searchParams.get('linked')).toBe('google');
     expect(to.searchParams.has('partial')).toBe(false);
-    expect(mock.googleExchange).toHaveBeenCalledWith('the-code', `${ORIGIN}/api/sync/google/callback`);
+    expect(mock.googleExchange).toHaveBeenCalledWith('the-code', `${ORIGIN}/api/sync/google/callback`, null);
     expect(mock.connect).toHaveBeenCalledTimes(1);
     const [admin, input] = mock.connect.mock.calls[0];
     expect(admin).toBe(mock.admin);
@@ -506,5 +508,67 @@ describe('the provider sync callback delegates a Microsoft link only', () => {
     mock.adapter = { provider: 'apple', isConfigured: () => false };
     await providerCallback(req(`/api/sync/apple/callback?state=${STATE}&code=c`, flowCookies('microsoft', ['email'])), params('apple'));
     expect(oauth.finishLinkedAccountOAuth).not.toHaveBeenCalled();
+  });
+});
+
+// ── Gmail test group: a separate Testing-mode Google client ─────────────────
+describe('Gmail test-group client', () => {
+  function useTestClient() {
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', ' email-test-client ');
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', 'email-test-secret');
+  }
+
+  it('only a Google link that reads email goes to the test client, and only when it is set up', () => {
+    expect(linkClientFor('google', ['email'], true)).toBe('google_email_test');
+    expect(linkClientFor('google', ['calendar', 'email'], true)).toBe('google_email_test');
+    expect(linkClientFor('google', ['calendar'], true)).toBeUndefined();
+    expect(linkClientFor('google', ['email'], false)).toBeUndefined();
+    expect(linkClientFor('microsoft', ['email'], true)).toBeUndefined();
+  });
+
+  it('the consent URL names the test client for email and the main client for calendar only', () => {
+    useTestClient();
+    const cb = `${ORIGIN}/api/sync/google/callback`;
+    expect(new URL(linkAuthUrl('google', cb, STATE, ['calendar', 'email'])).searchParams.get('client_id')).toBe('email-test-client');
+    expect(new URL(linkAuthUrl('google', cb, STATE, ['calendar'])).searchParams.get('client_id')).toBe('google-client');
+  });
+
+  it('the callback redeems with the test client and records it with the consent time', async () => {
+    useTestClient();
+    const before = Date.now();
+    const res = await finishLinkedAccountOAuth(req(`/api/sync/google/callback?state=${STATE}&code=c`, flowCookies('google', ['email'])), 'google');
+    expect(location(res).searchParams.get('linked')).toBe('google');
+    expect(mock.googleExchange).toHaveBeenCalledWith('c', `${ORIGIN}/api/sync/google/callback`, { id: 'email-test-client', secret: 'email-test-secret' });
+    const linked = mock.connect.mock.calls[0][1].linked;
+    expect(linked).toMatchObject({ version: 1, purposes: ['email'], kind: 'personal', client: 'google_email_test' });
+    expect(Date.parse(linked.linkedAt)).toBeGreaterThanOrEqual(before);
+  });
+
+  it('a calendar-only link stays on the main client with no renewal', async () => {
+    useTestClient();
+    await finishLinkedAccountOAuth(req(`/api/sync/google/callback?state=${STATE}&code=c`, flowCookies('google', ['calendar'])), 'google');
+    expect(mock.googleExchange).toHaveBeenCalledWith('c', `${ORIGIN}/api/sync/google/callback`, null);
+    expect(mock.connect.mock.calls[0][1].linked).toEqual({ version: 1, purposes: ['calendar'], kind: 'personal' });
+  });
+
+  it('Google refusing an email link points at the test group', async () => {
+    useTestClient();
+    const res = await finishLinkedAccountOAuth(req(`/api/sync/google/callback?state=${STATE}&error=access_denied`, flowCookies('google', ['email'])), 'google');
+    expect(location(res).searchParams.get('error')).toBe('cancelled');
+    expect(location(res).searchParams.get('hint')).toBe('test_group');
+  });
+
+  it('the marker keeps the client and consent time, and drops anything else', () => {
+    const at = '2026-12-18T15:00:00.000Z';
+    expect(readLinkedMarker({ linkedAccount: { version: 1, purposes: ['email'], kind: 'personal', client: 'google_email_test', linkedAt: at } }))
+      .toEqual({ version: 1, purposes: ['email'], kind: 'personal', client: 'google_email_test', linkedAt: at });
+    expect(readLinkedMarker({ linkedAccount: { version: 1, purposes: ['email'], kind: 'personal', client: 'other', linkedAt: 'soon' } }))
+      .toEqual({ version: 1, purposes: ['email'], kind: 'personal' });
+  });
+
+  it('a test-client link must be renewed 7 days after consent; others never', () => {
+    expect(renewBy({ client: 'google_email_test', linkedAt: '2026-12-18T15:00:00.000Z' })).toBe('2026-12-25T15:00:00.000Z');
+    expect(renewBy({ linkedAt: '2026-12-18T15:00:00.000Z' })).toBeNull();
+    expect(renewBy({ client: 'google_email_test' })).toBeNull();
   });
 });

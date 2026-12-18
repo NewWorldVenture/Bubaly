@@ -102,8 +102,37 @@ export function isAccountKind(value: unknown): value is AccountKind {
   return value === 'personal' || value === 'work';
 }
 
+/**
+ * Which Google OAuth client holds a link's tokens. `google_email_test` is the
+ * separate Testing-mode client for Gmail (lib/sync/providers/google.ts,
+ * googleLinkEmailClient): its links last 7 days and must be renewed.
+ */
+export type LinkClient = 'google_email_test';
+
 /** The marker stored in sync_accounts.metadata.linkedAccount. */
-export type LinkedAccountMarker = { version: 1; purposes: LinkPurpose[]; kind: AccountKind };
+export type LinkedAccountMarker = {
+  version: 1;
+  purposes: LinkPurpose[];
+  kind: AccountKind;
+  client?: LinkClient;
+  /** ISO time the person last gave consent; drives the weekly renewal date. */
+  linkedAt?: string;
+};
+
+/** A Google link that reads email goes to the test-group client when one is set up. */
+export function linkClientFor(provider: LinkProvider, purposes: readonly LinkPurpose[], emailTestClientConfigured: boolean): LinkClient | undefined {
+  return provider === 'google' && emailTestClientConfigured && purposes.includes('email') ? 'google_email_test' : undefined;
+}
+
+/** Google's Testing mode ends a non-basic grant 7 days after consent. */
+export const TEST_CLIENT_LINK_DAYS = 7;
+
+export function renewBy(marker: Pick<LinkedAccountMarker, 'client' | 'linkedAt'>): string | null {
+  if (marker.client !== 'google_email_test' || !marker.linkedAt) return null;
+  const at = Date.parse(marker.linkedAt);
+  if (!Number.isFinite(at)) return null;
+  return new Date(at + TEST_CLIENT_LINK_DAYS * 24 * 60 * 60 * 1000).toISOString();
+}
 
 export function readLinkedMarker(metadata: unknown): LinkedAccountMarker | null {
   if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return null;
@@ -113,5 +142,8 @@ export function readLinkedMarker(metadata: unknown): LinkedAccountMarker | null 
   if (m.version !== 1 || !Array.isArray(m.purposes) || !isAccountKind(m.kind)) return null;
   const purposes = normalizePurposes(m.purposes);
   if (purposes.length === 0) return null;
-  return { version: 1, purposes, kind: m.kind };
+  const marker: LinkedAccountMarker = { version: 1, purposes, kind: m.kind };
+  if (m.client === 'google_email_test') marker.client = 'google_email_test';
+  if (typeof m.linkedAt === 'string' && Number.isFinite(Date.parse(m.linkedAt))) marker.linkedAt = m.linkedAt;
+  return marker;
 }

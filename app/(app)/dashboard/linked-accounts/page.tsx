@@ -7,8 +7,9 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { SubmitButton } from '@/components/ui/submit-button';
 import { ErrorState } from '@/components/ui/states';
-import { getTranslations } from '@/lib/i18n/server';
+import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { getAdapter } from '@/lib/sync/registry';
+import { googleLinkEmailClient } from '@/lib/sync/providers/google';
 import { LINK_PROVIDERS, type LinkProvider } from '@/lib/linked-accounts/purposes';
 import { listLinkedAccounts, readOwnCalendar, readOwnRecentMail, type LinkedAccount } from '@/lib/linked-accounts/read';
 import { setAccountKindAction, unlinkAccountAction } from './actions';
@@ -33,6 +34,7 @@ const NOTICE: Record<string, { tone: 'success' | 'danger' | 'warning'; key: stri
   'error=unavailable': { tone: 'danger', key: 'linkedAccounts.error.unavailable' },
   'error=expired': { tone: 'warning', key: 'linkedAccounts.error.expired' },
   'error=cancelled': { tone: 'warning', key: 'linkedAccounts.error.cancelled' },
+  'hint=test_group': { tone: 'warning', key: 'linkedAccounts.notice.testGroupHint' },
   'error=needs_admin': { tone: 'warning', key: 'linkedAccounts.error.needsAdmin' },
   'error=no_permission': { tone: 'warning', key: 'linkedAccounts.error.noPermission' },
   'error=already_synced': { tone: 'warning', key: 'linkedAccounts.error.alreadySynced' },
@@ -48,6 +50,15 @@ const TONE_CLASS = {
   warning: 'border-warning/30 bg-warning/10',
   danger: 'border-danger/30 bg-danger/10',
 } as const;
+
+/** A day in the reader's locale; the renewal date only needs the day. */
+function formatDay(iso: string, locale: string): string {
+  try {
+    return new Intl.DateTimeFormat(locale, { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(iso));
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -68,6 +79,7 @@ async function checkLinks(owner: { userId: string; familyId: string }, accounts:
 
 export default async function LinkedAccountsPage({ searchParams }: { searchParams: SearchParams }) {
   const t = await getTranslations();
+  const { locale } = await getLocaleContext();
   const ctx = await requireUserContext();
   const params = await searchParams;
   const owner = { userId: ctx.user.id, familyId: ctx.active.familyId };
@@ -95,6 +107,7 @@ export default async function LinkedAccountsPage({ searchParams }: { searchParam
   const shouldCheck = accounts.length > 0 && (params.check === '1' || typeof params.linked === 'string');
   const check = shouldCheck ? await checkLinks(owner, accounts) : null;
   const configured = Object.fromEntries(LINK_PROVIDERS.map((p) => [p, !!getAdapter(p)?.isConfigured()])) as Record<LinkProvider, boolean>;
+  const googleEmailTestGroup = !!googleLinkEmailClient();
 
   return (
     <div className="module-page">
@@ -124,6 +137,9 @@ export default async function LinkedAccountsPage({ searchParams }: { searchParam
                   <Mail aria-hidden="true" className="h-4 w-4 text-muted" /> {t('linkedAccounts.purpose.email')}
                 </label>
               </fieldset>
+              {p === 'google' && googleEmailTestGroup && configured[p] && (
+                <p className="text-xs text-muted">{t('linkedAccounts.googleEmailTestGroup')}</p>
+              )}
               {configured[p]
                 ? <SubmitButton className="focus-ring inline-flex min-h-11 items-center rounded-md bg-brand px-4 text-sm font-semibold text-white" pendingLabel={t('linkedAccounts.opening')}>
                     {t('linkedAccounts.continueWith', { provider: PROVIDER_NAME[p] })}
@@ -174,8 +190,21 @@ export default async function LinkedAccountsPage({ searchParams }: { searchParam
                     <p className="mt-1 text-xs text-muted">
                       {a.purposes.map((p) => t(p === 'calendar' ? 'linkedAccounts.purpose.calendar' : 'linkedAccounts.purpose.email')).join(' · ')}
                     </p>
+                    {a.renewBy && (
+                      <p className={`mt-1 text-xs ${Date.parse(a.renewBy) < Date.now() ? 'text-warning' : 'text-muted'}`}>
+                        {t(Date.parse(a.renewBy) < Date.now() ? 'linkedAccounts.renewNeeded' : 'linkedAccounts.renewBy', { date: formatDay(a.renewBy, locale.code) })}
+                      </p>
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    {a.renewBy && (
+                      <form action={`/api/linked-accounts/${a.provider}/start`} method="get">
+                        {a.purposes.map((p) => <input key={p} type="hidden" name={p} value="1" />)}
+                        <SubmitButton className="focus-ring inline-flex min-h-11 items-center rounded-md border border-border px-3 text-sm" pendingLabel={t('linkedAccounts.opening')}>
+                          {t('linkedAccounts.renew')}
+                        </SubmitButton>
+                      </form>
+                    )}
                     <form action={setAccountKindAction}>
                       <input type="hidden" name="accountId" value={a.id} />
                       <input type="hidden" name="kind" value={a.kind === 'work' ? 'personal' : 'work'} />

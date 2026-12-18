@@ -25,13 +25,14 @@ import 'server-only';
 import type { createServiceClient } from '@/lib/supabase/server';
 import type { SyncProviderAdapter, NormalizedEvent } from '@/lib/sync/adapter';
 import { SyncApiError } from '@/lib/sync/adapter';
+import { GoogleApiError, googleLinkEmailClient, refreshAccessToken as refreshGoogleToken } from '@/lib/sync/providers/google';
 import { getProviderAccessToken } from '@/lib/sync/access-token';
 import { getAdapter as registryGetAdapter } from '@/lib/sync/registry';
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { readBoundedResponseText } from '@/lib/server/bounded-response-body';
 import {
-  grantedPurposes, isLinkProvider, readLinkedMarker,
-  type AccountKind, type LinkProvider, type LinkPurpose,
+  grantedPurposes, isLinkProvider, readLinkedMarker, renewBy,
+  type AccountKind, type LinkClient, type LinkProvider, type LinkPurpose,
 } from '@/lib/linked-accounts/purposes';
 
 // ── public types ─────────────────────────────────────────────────────────────
@@ -58,6 +59,10 @@ export type LinkedAccount = {
   kind: AccountKind;
   purposes: LinkPurpose[];
   lastCheckedAt: string | null;
+  /** Set when the tokens belong to the Gmail test-group client. */
+  client?: LinkClient;
+  /** ISO time the link stops working unless renewed (test-group links only). */
+  renewBy: string | null;
 };
 
 export type OwnCalendarEvent = {
@@ -145,6 +150,8 @@ async function loadOwnedAccounts(admin: Admin, owner: Owner): Promise<OwnedAccou
       kind: marker.kind,
       purposes,
       lastCheckedAt: row.last_synced_at ?? null,
+      ...(marker.client ? { client: marker.client } : {}),
+      renewBy: renewBy(marker),
     });
   }
   return out;
@@ -218,7 +225,21 @@ async function perAccount<T>(
 function adapterFor(account: OwnedAccount, deps: ReadDeps): SyncProviderAdapter {
   const adapter = (deps.getAdapter ?? registryGetAdapter)(account.provider);
   if (!adapter) throw new Error('Provider unavailable');
-  return adapter;
+  if (account.client !== 'google_email_test') return adapter;
+  // A refresh must use the client that issued the token: the Gmail test-group one.
+  return {
+    ...adapter,
+    refreshAccessToken: async (refreshToken) => {
+      const credentials = googleLinkEmailClient();
+      if (!credentials) throw new ReconnectNeeded();
+      try {
+        return await refreshGoogleToken(refreshToken, credentials);
+      } catch (error) {
+        if (error instanceof GoogleApiError) throw new SyncApiError(error.status, error.message);
+        throw error;
+      }
+    },
+  };
 }
 
 // ── calendar ─────────────────────────────────────────────────────────────────
