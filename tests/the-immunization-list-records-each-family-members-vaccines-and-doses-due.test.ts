@@ -86,6 +86,10 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(
 const screen = () => render(h.hooks, createElement(ImmunizationsModule, { title: 'Immunizations & vaccines' }));
 const dialogs = (tree: ReactNode) => nodes(tree).filter((node) => node.props.role === 'dialog');
 const dialogTitles = (tree: ReactNode) => dialogs(tree).map((node) => node.props['aria-label']);
+type Shot = Record<string, unknown>;
+// Copies: the in-memory database updates the rows it is handed, and the fixtures are shared.
+const seed = (...shots: Shot[]) => db.seed('immunizations', shots.map((shot) => ({ ...shot })));
+const replace = (...shots: Shot[]) => db.replace('immunizations', shots.map((shot) => ({ ...shot })));
 const rows = () => db.table('immunizations');
 const row = (id: string) => rows().find((r) => r.id === id);
 const writes = () => h.calls.filter((call) => call.table === 'immunizations' && call.calls.some((c) => c === 'insert' || c === 'update' || c === 'delete'));
@@ -126,7 +130,7 @@ function fill(tree: ReactNode, label: string, value: string): ReactNode {
 describe('the immunization list', () => {
   describe('the list', () => {
     it('CONTROL-FA8CFBEE1C5A the member filter narrows the list and the doses due to one family member', async () => {
-      db.seed('immunizations', [ADA_FLU, BEN_TDAP, BEN_TYPHOID]);
+      seed(ADA_FLU, BEN_TDAP, BEN_TYPHOID);
       const tree = screen();
       const filter = memberFilter(tree);
       expect(filter.props['aria-label']).toBe('Family member');
@@ -161,7 +165,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-FA8CFBEE1C5A a teen is offered only themselves in the filter, reads only their own records, and is told so', async () => {
-      db.seed('immunizations', [ADA_FLU, BEN_TDAP, BEN_TYPHOID]);
+      seed(ADA_FLU, BEN_TDAP, BEN_TYPHOID);
       h.app.selfMember = BEN;
       Object.assign(h.app, { role: 'teen', userId: 'user-2' });
       const tree = screen();
@@ -174,7 +178,7 @@ describe('the immunization list', () => {
       expect(allByName(tree, t('a11y.edit'), 'button')).toEqual([]);
       expect(allByName(tree, t('a11y.delete'), 'button')).toEqual([]);
 
-      db.replace('immunizations', [ADA_FLU]);
+      replace(ADA_FLU);
       h.rows = {};
       const none = screen();
       expect(listed(none)).toEqual([]);
@@ -206,7 +210,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-78389D00FE84 a failed read shows the error with a retry that re-reads the records', async () => {
-      db.seed('immunizations', [ADA_FLU]);
+      seed(ADA_FLU);
       h.readErrors = { immunizations: 'network down' };
       const broken = screen();
       expect(text(nodes(broken).find((node) => node.props.role === 'alert'))).toContain(t('immunizationsModule.couldNotLoadImmunizationRecords'));
@@ -221,7 +225,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-637991115969 the pencil on a record opens "Edit immunization" filled with that record', async () => {
-      db.seed('immunizations', [ADA_FLU, BEN_TYPHOID]);
+      seed(ADA_FLU, BEN_TYPHOID);
       const tree = screen();
       const pencils = allByName(tree, 'Edit', 'button');
       expect(pencils).toHaveLength(2);
@@ -253,7 +257,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-D6C2CB8C985E the bin on a record asks first, deletes only that record, and reports a refused or failed delete', async () => {
-      db.seed('immunizations', [ADA_FLU, BEN_TDAP, { ...BEN_TYPHOID, id: 'shot-9', family_id: 'another-family' }]);
+      seed(ADA_FLU, BEN_TDAP, { ...BEN_TYPHOID, id: 'shot-9', family_id: 'another-family' });
       const tree = screen();
       const bin = byName(card(tree, 'Influenza (Flu)'), 'Delete', 'button');
 
@@ -289,7 +293,7 @@ describe('the immunization list', () => {
 
   describe('the dialog', () => {
     it('CONTROL-AEBC546B201C the dialog is titled for adding or editing, and its own close dismisses it without saving', async () => {
-      db.seed('immunizations', [ADA_FLU]);
+      seed(ADA_FLU);
       await click(byName(screen(), /Add$/, 'button'));
       const adding = fill(screen(), t('immunizations.vaccineName'), 'Rabies');
       expect(dialogTitles(adding)).toEqual(['Add immunization']);
@@ -342,7 +346,7 @@ describe('the immunization list', () => {
       expect(dialogs(screen())).toEqual([]);
 
       // Edit: the same row is updated, by id and within this family; nothing is inserted.
-      db.replace('immunizations', [ADA_FLU, { ...ADA_FLU, id: 'shot-8', family_id: 'another-family' }]);
+      replace(ADA_FLU, { ...ADA_FLU, id: 'shot-8', family_id: 'another-family' });
       h.rows = {};
       await click(byName(screen(), 'Edit', 'button'));
       fill(screen(), t('immunizations.dose'), '');
@@ -358,7 +362,7 @@ describe('the immunization list', () => {
       // An edit that matched no row (RLS filtered it, or the row is gone) is not "Record updated".
       await click(byName(screen(), 'Edit', 'button'));
       fill(screen(), t('immunizations.notes'), 'Never lands');
-      db.replace('immunizations', []);
+      replace();
       await submit(form(screen()));
       expect(h.toasts.error).toEqual([failed, t('errors.thatChangeWasNotSaved')]);
       expect(h.toasts.success).toHaveLength(2);
@@ -500,7 +504,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-A11A0040B84B Cancel closes the dialog without saving what was typed', async () => {
-      db.seed('immunizations', [ADA_FLU]);
+      seed(ADA_FLU);
       await click(byName(screen(), 'Edit', 'button'));
       const typed = fill(screen(), t('immunizations.lotNumber'), 'WRONG-LOT');
       const cancel = byName(form(typed), 'Cancel', 'button');
@@ -515,7 +519,7 @@ describe('the immunization list', () => {
     });
 
     it('CONTROL-69D4A4FFFFF3 the submit button reads Add or Save, and is busy while the record is being saved', async () => {
-      db.seed('immunizations', [ADA_FLU]);
+      seed(ADA_FLU);
       const adding = await addDialog('RSV');
       const add = byName(form(adding), 'Add', 'button');
       expect(add.props).toMatchObject({ type: 'submit', disabled: false, 'data-loading': false });
@@ -545,6 +549,88 @@ describe('the immunization list', () => {
       expect(byName(form(during), 'Save', 'button').props).toMatchObject({ disabled: true, 'data-loading': true });
       expect(byName(form(screen()), 'Save', 'button').props).toMatchObject({ disabled: false, 'data-loading': false });
       expect(h.toasts.error).toEqual([failed]);
+    });
+  });
+
+  describe('what the screen shows', () => {
+    it('a record just added is in the list without a reload', async () => {
+      seed(ADA_FLU);
+      expect(listed(screen())).toEqual(['Influenza (Flu)· Annual']);
+      let tree: ReactNode = await addDialog('MMR');
+      tree = fill(tree, t('immunizations.familyMember'), 'member-2');
+      tree = fill(tree, t('immunizations.dose'), 'Dose 2');
+      tree = fill(tree, t('immunizations.dateGiven'), '2026-10-09');
+      await submit(form(tree));
+
+      const after = screen();
+      expect(dialogs(after)).toEqual([]);
+      // immunizations is not published to realtime: only a re-read can show it.
+      expect(listed(after)).toEqual(['MMR· Dose 2', 'Influenza (Flu)· Annual']);
+      expect(text(card(after, 'MMR'))).toContain(' · Ben');
+    });
+
+    it('an edited record shows what was saved without a reload', async () => {
+      seed(ADA_FLU);
+      await click(byName(screen(), 'Edit', 'button'));
+      fill(screen(), t('immunizations.notes'), 'Right arm');
+      fill(screen(), t('immunizations.provider'), 'Northside Pharmacy');
+      await submit(form(screen()));
+
+      const after = screen();
+      expect(text(card(after, 'Influenza (Flu)'))).toContain(' · Ada · Northside Pharmacy');
+      expect(text(card(after, 'Influenza (Flu)'))).toContain('Lot FL-77 · Right arm');
+      expect(has(after, 'Left arm')).toBe(false);
+    });
+
+    it('a deleted record leaves the list without a reload, and one whose delete failed stays', async () => {
+      seed(ADA_FLU, BEN_TDAP);
+      faultOn = (table, calls) => (table === 'immunizations' && calls.some((c) => c.method === 'delete') ? fail : null);
+      await click(byName(card(screen(), 'Tdap'), 'Delete', 'button'));
+      expect(h.toasts.error).toEqual([failed]);
+      expect(listed(screen())).toEqual(['Influenza (Flu)· Annual', 'Tdap· Booster']);
+      faultOn = null;
+
+      await click(byName(card(screen(), 'Tdap'), 'Delete', 'button'));
+      expect(h.toasts.success).toEqual([t('immunizationsModule.deleted')]);
+      expect(listed(screen())).toEqual(['Influenza (Flu)· Annual']);
+      expect(allByName(screen(), 'Delete', 'button')).toHaveLength(1);
+    });
+
+    it('a vaccination date says which year', async () => {
+      seed(ADA_FLU, BEN_TYPHOID);
+      const tree = screen();
+      expect(text(card(tree, 'Influenza (Flu)'))).toContain('Given Sep 20, 2026 · Next Oct 25, 2026 · Ada · Dr. Okafor');
+      expect(text(card(tree, 'Typhoid'))).toContain('Given Jun 1, 2025 · Next Oct 1, 2026 · Ben');
+      // The doses due too: a dose due next January is not this January.
+      expect(has(tree, 'Typhoid9d overdue · Oct 1, 2026')).toBe(true);
+      expect(has(tree, 'Influenza (Flu)in 15d · Oct 25, 2026')).toBe(true);
+    });
+
+    it('the doses coming due are the ones within 90 days of the family\'s day, whatever day the device is on', async () => {
+      const in90 = { ...BLANK, id: 'shot-90', vaccine: 'Hepatitis B', next_due_date: '2027-01-08' };
+      const in91 = { ...BLANK, id: 'shot-91', vaccine: 'Polio (IPV)', next_due_date: '2027-01-09' };
+      const banner = (tree: ReactNode) => nodes(tree).filter((node) => node.type === 'li' && !String(node.props.className).includes('rounded-2xl')).map((node) => text(node));
+      seed(in90, in91);
+
+      // 16:00 UTC on the 10th: already the 11th on a device in Tokyo.
+      expect(banner(screen())).toEqual(['Hepatitis Bin 90d · Jan 8, 2027']);
+
+      // 03:00 UTC on the 10th: still the 9th on a device in Los Angeles.
+      vi.setSystemTime(new Date('2026-10-10T03:00:00Z'));
+      resetHookSlots(h.hooks);
+      expect(banner(screen())).toEqual(['Hepatitis Bin 90d · Jan 8, 2027']);
+    });
+
+    it('a vaccine name of only spaces is refused with a message, not dropped in silence', async () => {
+      await click(byName(screen(), /Add$/, 'button'));
+      const typed = fill(screen(), t('immunizations.vaccineName'), '   ');
+      await submit(form(typed));
+
+      expect(h.toasts.error).toEqual([t('medicationsModule.nameIsRequired')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(writes()).toEqual([]);
+      expect(dialogTitles(screen())).toEqual(['Add immunization']);
+      expect(byName(form(screen()), 'Add', 'button').props.disabled).toBe(false);
     });
   });
 });
