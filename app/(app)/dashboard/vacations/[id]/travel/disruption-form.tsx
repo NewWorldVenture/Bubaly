@@ -121,7 +121,7 @@ export function DisruptionForm({ vacationId }: { vacationId: string }) {
             {outcome === 'delayed' && (
               <label className="block text-sm">
                 <span className="mb-1 block text-xs font-medium text-muted">{t('vacationDisruption.delayMinutes')}</span>
-                <input className={INPUT} type="number" min={1} step={5} value={delay} onChange={(e) => setDelay(e.target.value)} />
+                <input className={INPUT} type="number" min={5} step={5} value={delay} onChange={(e) => setDelay(e.target.value)} />
               </label>
             )}
           </div>

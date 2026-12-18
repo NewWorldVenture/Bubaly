@@ -85,6 +85,22 @@ const submitButton = (tree: ReactNode) => {
   return inForm[0];
 };
 
+/**
+ * What the browser's constraint validation says about a number input's value:
+ * below `min`, or off the step grid that starts at `min` (HTML "step base"),
+ * blocks the form's submit.
+ */
+function browserAccepts(input: Node, value: string): boolean {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return false;
+  const min = input.props.min === undefined ? undefined : Number(input.props.min);
+  if (min !== undefined && n < min) return false;
+  if (input.props.step === 'any') return true;
+  const step = input.props.step === undefined ? 1 : Number(input.props.step);
+  const base = min ?? 0;
+  return Math.abs(((n - base) / step) - Math.round((n - base) / step)) < 1e-9;
+}
+
 const sent = () => actions.reportDisruptionAction.mock.calls.map(([input]) => input as DisruptionActionInput);
 
 beforeEach(() => {
@@ -261,5 +277,16 @@ describe('the travel disruption form', () => {
     expect(field(typed, t('vacationDisruption.delayMinutes'), 'input').props.value).toBe('135');
     await (form(typed).props.onSubmit as (event: unknown) => Promise<void>)({ preventDefault() {} });
     expect(sent()).toEqual([{ vacationId: TRIP, kind: 'flight', bookingId: 'fl-1', outcome: 'delayed', delayMinutes: 135 }]);
+  });
+  it('CONTROL-8C4A25D415D1 the How late in minutes field lets the browser submit its default and round delays', async () => {
+    const tree = await mounted();
+    const minutes = field(tree, t('vacationDisruption.delayMinutes'), 'input');
+    expect(minutes.props.value).toBe('60');
+    // A browser blocks the submit on a step mismatch, so the default and the
+    // round delays a family actually types must sit on the field's step grid.
+    for (const value of [String(minutes.props.value), '15', '30', '90', '135']) {
+      expect(browserAccepts(minutes, value), `${value} minutes`).toBe(true);
+    }
+    expect(browserAccepts(minutes, '0')).toBe(false);
   });
 });
