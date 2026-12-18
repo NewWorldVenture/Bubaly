@@ -17,7 +17,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ShieldCheck, Users, Sparkles, ArrowRight, ArrowLeft, Eye, EyeOff, Check, Loader2,
-  Lock, Home, Plus, X, Mail, UserPlus, Minus, PartyPopper, KeyRound,
+  Lock, Home, Plus, X, Mail, UserPlus, Minus, PartyPopper, KeyRound, Bot,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AvatarPicker } from '@/components/ui/avatar-picker';
@@ -267,7 +267,12 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
         {step === 'pin' && <PinPanel draft={draft} update={update} firstName={firstName} />}
         {step === 'done' && <DonePanel draft={draft} firstName={firstName} brief={doneBrief} unsentInvites={doneUnsentInvites}
           onReview={isReviewPlan(reviewPlan) ? () => { if (mounted.current && currentScreen.current === screenOwner) { router.push(reviewBillingPath(reviewPlan)); router.refresh(); } } : undefined}
-          onGo={() => { if (mounted.current && currentScreen.current === screenOwner) { router.push('/dashboard'); router.refresh(); } }} />}
+          // The founder is a member like any other, so their own bot was made
+          // with their membership; setting it up is theirs, and comes first.
+          // /bot-setup returns them to the dashboard after (or on Skip). The
+          // billing review above keeps its own path: a plan they chose to
+          // review is not put behind another step.
+          onGo={() => { if (mounted.current && currentScreen.current === screenOwner) { router.push('/bot-setup?next=/dashboard'); router.refresh(); } }} />}
       </div>
 
       {step !== 'done' && (
@@ -843,6 +848,9 @@ function DonePanel({ draft, firstName, brief, unsentInvites, onGo, onReview }: {
           { icon: Users, title: memberCount
             ? tr(memberCount === 1 ? 'onboardingCopy.membersAddedOne' : 'onboardingCopy.membersAddedOther', { count: memberCount })
             : tr('onboardingCopy.inviteYourFamily'), body: memberCount ? tr('onboardingCopy.membersReady') : tr('onboardingCopy.addMembersLater') },
+          // What the button below does next: their own bot first. Every member
+          // gets one; a child's or teen's is a parent's to set up.
+          { icon: Bot, title: tr('onboardingCopy.yourBotNextTitle'), body: tr('onboardingCopy.yourBotNextBody') },
           { icon: Sparkles, title: tr('onboardingCopy.letsBegin'), body: tr('onboardingCopy.dashboardReady') },
         ].map(({ icon: Icon, title, body }) => (
           <div key={title} className="flex items-start gap-3 rounded-xl border border-border bg-bg/40 p-3">

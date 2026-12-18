@@ -143,7 +143,7 @@ describe('a sanitizer returns what it checked (SEC-014)', () => {
       'app/api/blog/unsubscribe/route.ts|home': "new URL('/blog', req.nextUrl.origin) — a constant path",
       'components/app/command-bar.tsx|r.href': 'NAV_CATALOG, the static navigation catalogue',
       'components/app/command-bar.tsx|data.redirect': 'runPagePath(runId) / purchaseApprovalPath(id) — server-built templates with encodeURIComponent, never model text',
-      'components/auth/join-invite.tsx|landing': 'resolveLandingPathAction(), a server action',
+      'components/auth/join-invite.tsx|destination': '`/bot-setup?next=${encodeURIComponent(landing)}`, landing being resolveLandingPathAction(), a server action',
       'components/auth/login-form.tsx|destination': 'resolveAuthSelection(params).next, or resolveLandingPathAction() — THE SEC-014 SINK',
       'components/auth/signup-form.tsx|next': 'nextDest = resolveAuthSelection(params).next',
       'components/capture/capture-shell.tsx|created.href': 'HREF[tableForKind(kind)], a constant map in lib/capture/save.ts',

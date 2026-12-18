@@ -133,12 +133,21 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
       this.db.from('families').select('id, name, timezone').eq('id', familyId).maybeSingle(),
       this.db.from('family_os_settings').select('enabled, chief_of_staff_paused').eq('family_id', familyId).maybeSingle(),
       this.db.from('family_members').select('id, family_id, display_name, role, is_active').eq('family_id', familyId).eq('is_active', true),
-      this.db.from('family_os_member_bots').select('id, family_id, member_id, display_name, permission_level, paused, share_free_busy').eq('family_id', familyId),
+      this.db.from('family_os_member_bots').select('id, family_id, member_id, display_name, permission_level, paused, share_free_busy, retired_at').eq('family_id', familyId),
     ]);
     const familyRow = must(family, 'read the family') as Row | null;
     const settingsRow = must(settings, 'read the family OS switch') as Row | null;
     if (!familyRow || settingsRow?.enabled !== true) return null;
-    const botRows = (must(bots, 'read the member bots') as Row[] | null) ?? [];
+    // A retired bot belonged to a member who left the family
+    // (20261218174500_every_member_gets_a_personal_bot.sql): it is paused and
+    // its addresses are given up. The Chief of Staff never sends it work, and
+    // its old busy-time consent speaks for nobody, so it is dropped here as
+    // well as by the active-member filter below. The two can disagree: a
+    // member brought back has their bot un-retired by the same trigger, but
+    // that step never blocks the rejoin, so a failed one leaves an active
+    // member with a retired bot — which stays out until it is restored.
+    const botRows = ((must(bots, 'read the member bots') as Row[] | null) ?? [])
+      .filter((b) => b.retired_at === null || b.retired_at === undefined);
     const memberRows = (must(members, 'read the family members') as Row[] | null) ?? [];
     const timezone = str(familyRow.timezone) || 'UTC';
     this.timezones.set(familyId, timezone);

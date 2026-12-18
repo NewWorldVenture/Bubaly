@@ -148,6 +148,10 @@ export const PUBLIC_LINK_SCOPE = [
   // own layout and page were never walked, so nine keys in the surface that
   // brings a new member into a family were outside its scope.
   'joinInvite',
+  // After joining, the welcome says they are going to set up their own bot
+  // next (components/auth/join-invite.tsx). One key, not the namespace: the
+  // rest of `botSetupPrompt` is the signed-in app's.
+  'botSetupPrompt.joinedTakingYouToYourBot',
   // The star picker on the public review form names each star ("4 stars").
   'rating',
 ] as const;
