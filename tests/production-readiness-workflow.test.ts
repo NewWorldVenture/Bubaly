@@ -165,7 +165,7 @@ function requireReadOnlyProductionGraph(candidate: Workflow) {
   expect(verify['continue-on-error']).toBeUndefined();
   expect(steps.some(step => /supabase migration list/.test(step.run ?? ''))).toBe(false);
   const artifact = steps.find(step => step.name === 'Retain metadata-only migration audit')!;
-  expect(artifact.if).toBe('always()'); expect(artifact.uses).toBe('actions/upload-artifact@v4');
+  expect(artifact.if).toBe('always()'); expect(artifact.uses).toBe('actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02');
   expect((artifact as Step & { with: Record<string, unknown> }).with.path).toBe('.next/production-schema-audit.json');
   const credentials = steps.find(step => step.name === 'Validate production credentials')!;
   expect(credentials.if).toBeUndefined(); expect(credentials.run).toContain('set -euo pipefail');

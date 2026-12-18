@@ -31,6 +31,7 @@ on:
       - 'scripts/verify-marketing-public-access.mjs'
       - 'scripts/verify-marketing-assets-remote.mjs'
       - 'scripts/verify-marketing-coverage-remote.mjs'
+      - 'scripts/lib/key-safe-url.mjs'
       - 'scripts/verify-marketing-runtime-remote.mjs'
 
 permissions:
@@ -56,7 +57,7 @@ jobs:
       DO_NOT_TRACK: '1'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
 
@@ -69,7 +70,7 @@ jobs:
           echo "::error::Automatic migrations are held by supabase/config.toml. Generic production apply is disabled; use only a separately reviewed forward release."
           exit 1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -89,11 +90,11 @@ jobs:
           test -n "$SUPABASE_ANON_KEY" || { echo "Missing SUPABASE_ANON_KEY repository/environment secret."; exit 1; }
           echo "Supabase production credentials are present."
 
-      # Package install scripts never need production credentials, so this
-      # step blanks the job-level secrets rather than hand them to every
-      # dependency's postinstall.
+      # The steps after this one run with production credentials, so no
+      # dependency's install script runs at all (it could plant code they
+      # execute); the job-level secrets are blanked here as well.
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
         env:
           SUPABASE_ACCESS_TOKEN: ''
           SUPABASE_SERVICE_ROLE_KEY: ''
@@ -118,7 +119,7 @@ jobs:
 
       - name: Retain metadata-only migration audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: production-schema-audit
           path: .next/production-schema-audit.json
