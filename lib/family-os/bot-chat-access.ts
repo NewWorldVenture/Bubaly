@@ -8,15 +8,9 @@ import { personalRuntimeConfig } from '@/lib/bubaly-runtime/personal-client';
 import { personalBotEligible } from '@/lib/bubaly-runtime/personal-server';
 import { botChatState, type BotChatState } from '@/lib/bubaly-runtime/personal-chat';
 import { createServer } from '@/lib/supabase/server';
+import { familyBotSwitch } from '@/lib/family-os/switch';
 
-function syntheticFamilies() {
-  return new Set((process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES ?? '').split(',').map(value => value.trim()).filter(Boolean));
-}
-
-/** Whether the family's bot switch is on. */
-export function familyBotSwitch(familyId: string): boolean {
-  return syntheticFamilies().has(familyId);
-}
+export { familyBotSwitch };
 
 function configured() {
   try { return personalRuntimeConfig() !== null; } catch { return false; }

@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Bot, RefreshCw, Send, UserRound } from 'lucide-react';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { cn } from '@/lib/utils/cn';
+import { ChatScreen } from '@/components/family-os/chat-screen';
 import {
   BOT_CHAT_MAX_TEXT, botTurnText, parseChatLines, parseChatTask, type BotChatTask,
 } from '@/lib/bubaly-runtime/personal-chat';
@@ -111,21 +112,22 @@ export function BotChat() {
   }
 
   return (
-    <section aria-labelledby="bot-chat-title" className="flex min-h-[28rem] flex-col rounded-2xl border border-border bg-surface" data-testid="bot-chat">
-      <header className="flex items-center justify-between gap-3 border-b border-border p-4">
+    <section aria-labelledby="bot-chat-title" className="flex h-[calc(100dvh-13rem-var(--safe-top)-var(--safe-bottom))] min-h-[22rem] flex-col rounded-2xl border border-border bg-surface sm:h-[36rem] sm:max-h-[calc(100dvh-10rem)]" data-testid="bot-chat">
+      <ChatScreen />
+      <header className="flex items-center justify-between gap-3 border-b border-border px-3 py-3 sm:p-4">
         <div className="min-w-0">
           <h3 id="bot-chat-title" className="flex items-center gap-2 font-semibold">
             <Bot className="h-5 w-5 shrink-0 text-brand-text" aria-hidden />{t('botChat.title')}
           </h3>
-          <p className="mt-1 text-sm text-muted">{t('botChat.privateNote')}</p>
+          <p className="mt-1 text-xs text-muted sm:text-sm">{t('botChat.privateNote')}</p>
         </div>
         <button type="button" onClick={() => void load()} disabled={loading}
-          className="focus-ring inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60">
-          <RefreshCw className={cn('h-4 w-4', loading && 'animate-spin')} aria-hidden />{t('botChat.refresh')}
+          className="focus-ring inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60">
+          <RefreshCw className={cn('h-4 w-4', loading && 'animate-spin')} aria-hidden /><span className="sr-only sm:not-sr-only">{t('botChat.refresh')}</span>
         </button>
       </header>
 
-      <div className="flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite" aria-busy={loading}>
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 sm:p-4" aria-live="polite" aria-busy={loading}>
         {loading && lines.length === 0 && <p className="text-sm text-muted">{t('botChat.loading')}</p>}
         {loadFailed && <p role="alert" className="text-sm text-danger">{t('botChat.couldNotLoad')}</p>}
         {!loading && !loadFailed && lines.length === 0 && <p className="text-sm text-muted">{t('botChat.empty')}</p>}
@@ -138,7 +140,7 @@ export function BotChat() {
                 {line.role === 'member' ? <UserRound className="h-4 w-4" aria-hidden /> : <Bot className="h-4 w-4" aria-hidden />}
                 <span className="sr-only">{line.role === 'member' ? t('botChat.you') : t('botChat.yourBot')}</span>
               </span>
-              <div className={cn('max-w-[80%] rounded-2xl px-3 py-2 text-sm',
+              <div className={cn('max-w-[85%] break-words rounded-2xl px-3 py-2 text-[15px] leading-snug sm:max-w-[80%] sm:text-sm',
                 line.role === 'member' ? 'bg-brand text-white' : 'border border-border bg-elevated')}>
                 {line.role === 'bot' && line.kind === 'waiting' && <p className="text-muted">{t('botChat.working')}</p>}
                 {line.role === 'bot' && line.kind === 'slow' && <p className="text-muted">{t('botChat.stillWorking')}</p>}
@@ -148,9 +150,9 @@ export function BotChat() {
                 )}
                 {line.role === 'bot' && line.kind === 'reply' && <p className="whitespace-pre-wrap">{line.text}</p>}
                 {line.role === 'member' && <p className="whitespace-pre-wrap">{line.text}</p>}
-                {line.role === 'member' && line.state === 'sending' && <p className="mt-1 text-xs opacity-80">{t('botChat.sending')}</p>}
+                {line.role === 'member' && line.state === 'sending' && <p className="mt-1 text-xs">{t('botChat.sending')}</p>}
                 {line.role === 'member' && line.state === 'unconfirmed' && (
-                  <p className="mt-1 text-xs opacity-90">{t('botChat.unconfirmed')}</p>
+                  <p className="mt-1 text-xs font-medium">{t('botChat.unconfirmed')}</p>
                 )}
               </div>
             </li>
@@ -159,16 +161,17 @@ export function BotChat() {
         <div ref={endRef} />
       </div>
 
-      <form className="flex items-end gap-2 border-t border-border p-3"
+      <form className="flex items-end gap-2 border-t border-border p-2 sm:p-3"
         onSubmit={(event) => { event.preventDefault(); void send(); }}>
         <label htmlFor="bot-chat-input" className="sr-only">{t('botChat.messageLabel')}</label>
         <textarea id="bot-chat-input" value={text} onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(); } }}
-          rows={2} maxLength={BOT_CHAT_MAX_TEXT} placeholder={t('botChat.placeholder')}
-          className="focus-ring min-h-11 flex-1 resize-none rounded-xl border border-border bg-bg px-3 py-2 text-sm" />
+          onFocus={(event) => { const form = event.currentTarget.form; window.setTimeout(() => form?.scrollIntoView({ block: 'nearest' }), 300); }}
+          rows={1} maxLength={BOT_CHAT_MAX_TEXT} placeholder={t('botChat.placeholder')} enterKeyHint="send" autoComplete="off"
+          className="focus-ring max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-border bg-bg px-3 py-2.5 text-base [field-sizing:content] sm:text-sm" />
         <button type="submit" disabled={busy || !text.trim()}
-          className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white disabled:opacity-60">
-          <Send className="h-4 w-4" aria-hidden />{t('botChat.send')}
+          className="focus-ring inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand px-3 text-sm font-semibold text-white disabled:opacity-60 sm:px-4">
+          <Send className="h-4 w-4" aria-hidden /><span className="sr-only sm:not-sr-only">{t('botChat.send')}</span>
         </button>
       </form>
     </section>

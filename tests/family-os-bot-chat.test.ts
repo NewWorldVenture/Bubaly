@@ -3,7 +3,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { createPersonalRuntimeClient } from '@/lib/bubaly-runtime/personal-client';
 import { botChatState, botTurnText, parseChatLines, parseChatTask, type BotChatTask } from '@/lib/bubaly-runtime/personal-chat';
-import { DASHBOARD_TABS, parseTab } from '@/lib/family-os/dashboard';
+import { DASHBOARD_TABS, parseChatPartner, parseTab } from '@/lib/family-os/dashboard';
 
 const read = (path: string) => readFileSync(path, 'utf8');
 const task = (overrides: Partial<BotChatTask> = {}): BotChatTask => ({
@@ -22,7 +22,8 @@ describe('chat with your own bot: who may open it', () => {
 
   it('reads the same family switch as the bot bridge', () => {
     const source = read('lib/family-os/bot-chat-access.ts');
-    expect(source).toContain('process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES');
+    expect(read('lib/family-os/switch.ts')).toContain('process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES');
+    expect(source).toContain("from '@/lib/family-os/switch'");
     expect(source).toContain('personalBotEligible(signedIn)');
     expect(read('lib/bubaly-runtime/dispatch-client.ts')).toContain('process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES');
   });
@@ -99,5 +100,59 @@ describe('chat with your own bot: the signed bridge', () => {
     expect(source).toContain('readBotChatState(context.active.familyId)');
     expect(source).toContain('Object.keys(body).length === 3');
     expect(source).not.toContain('botId');
+  });
+});
+
+describe('Family OS opens per family', () => {
+  it('turns the nav entry Off for a family that is not switched on, and leaves the rest alone', async () => {
+    const { withFamilyOsSwitch, FAMILY_OS_HREF } = await import('@/lib/family-os/switch');
+    vi.stubEnv('BOT_BRIDGE_SYNTHETIC_FAMILIES', 'fam-on');
+    const tiers = { '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'free' };
+    expect(withFamilyOsSwitch(tiers, 'fam-on', 'off')).toEqual(tiers);
+    expect(withFamilyOsSwitch(tiers, 'fam-off', 'off')).toEqual({ '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'off' });
+    expect(tiers[FAMILY_OS_HREF]).toBe('free');
+    vi.unstubAllEnvs();
+  });
+
+  it('gates both Family OS pages and the nav with the same switch', () => {
+    expect(read('app/(app)/dashboard/family-os/page.tsx')).toContain('requireFamilyOs()');
+    expect(read('app/(app)/dashboard/family-os/controls/page.tsx')).toContain('await requireFamilyOs()');
+    expect(read('components/app/app-frame.tsx')).toContain('withFamilyOsSwitch(await getFeatureTiersByHref(supabase), ctx.active.familyId, \'off\')');
+    const gate = read('lib/family-os/switch.ts');
+    expect(gate).toContain('if (!admin) notFound();');
+  });
+});
+
+describe('parents and adults also chat with the Chief of Staff', () => {
+  it('gives every other member their own bot, whatever the link asks for', () => {
+    expect(parseChatPartner('chief', true)).toBe('chief');
+    expect(parseChatPartner('chief', false)).toBe('bot');
+    expect(parseChatPartner(undefined, true)).toBe('bot');
+    expect(parseChatPartner('someone-else', true)).toBe('bot');
+  });
+
+  it('is the family assistant behind its own plan gate', () => {
+    const access = read('lib/family-os/chief-chat-access.ts');
+    expect(access).toContain("CHIEF_OF_STAFF_FEATURE = '/dashboard/assistant'");
+    expect(access).toContain('resolveFeatureEntitlement(');
+    const page = read('app/(app)/dashboard/family-os/page.tsx');
+    expect(page).toContain('parseChatPartner(rawPartner, canManage)');
+    expect(page).toContain("{tab === 'chat' && canManage && <ChatPartnerSwitch");
+    expect(page).toContain("{state === 'ready' && <AssistantModule />}");
+  });
+});
+
+describe('chat screens on a phone', () => {
+  it('keeps Send clear of the floating buttons and the composer above the keyboard', () => {
+    const css = read('app/globals.css');
+    expect(css).toContain('html[data-chat-screen] .app-fab');
+    expect(read('components/app/ai-orb.tsx')).toContain('app-fab ');
+    expect(read('components/app/quick-capture.tsx')).toContain('app-fab ');
+    const chat = read('components/family-os/bot-chat.tsx');
+    expect(chat).toContain('<ChatScreen />');
+    // 16px text so iOS does not zoom the page on focus, and 44px tap targets.
+    expect(chat).toContain('text-base');
+    expect(chat).toMatch(/min-h-11 min-w-11/);
+    expect(chat).toContain('enterKeyHint="send"');
   });
 });
