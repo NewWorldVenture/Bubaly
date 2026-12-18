@@ -174,7 +174,11 @@ jobs:
           # after passing at the same cap on the heads before it: the checked
           # program has grown to the cap. It runs alone after the build, on a
           # 16 GB runner, so it gets 6,144 MB.
-          NODE_OPTIONS: --max-old-space-size=6144
+          # On 2026-12-18 it ran out at 6,144 MB too, on two branches off the
+          # same main (exit 134), while others passed: the program sits at
+          # the cap again. The build has finished by now, so 10,240 MB leaves
+          # the runner about 5 GB for everything else.
+          NODE_OPTIONS: --max-old-space-size=10240
 
   mobile:
     # The Expo app (mobile/) is its own npm project sharing design/tokens.json
