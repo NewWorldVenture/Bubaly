@@ -20,6 +20,7 @@ const CLASSIFIED: Record<string, { kind: 'checked' } | { kind: 'deliberate'; why
   'components/modules/social-feed-module.tsx::markReadAction': { kind: 'checked' },
   'components/modules/routines-panel.tsx::undoCalendarEventsAction': { kind: 'checked' },
   'components/app/command-bar.tsx::searchRecordsAction': { kind: 'checked' },
+  'components/admin/service-growth/service-card.tsx::logUpgradeLinkAction': { kind: 'checked' },
   'components/settings/ai-settings.tsx::loadAISettingsAction': { kind: 'checked' },
   'components/billing/family-delivered-value.tsx::loadFamilyDeliveredValueAction': { kind: 'checked' },
   'components/capture/capture-shortcuts.tsx::saveCaptureShortcutsAction': { kind: 'checked' },
