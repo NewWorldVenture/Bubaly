@@ -284,4 +284,29 @@ describe('the Guardian dashboard', () => {
     expect(links[0].props.href).toBe('/guardian/history');
     expect(existsSync('app/(app)/guardian/history/page.tsx')).toBe(true);
   });
+  it('a recent communication shows a time when it is from the FAMILY\'s today and a date when it is from the family\'s yesterday, whatever the device zone', () => {
+    // The family keeps Kiritimati time (UTC+14): at NOW it is 20 October, 16:00
+    // there, while the device running this test may be in UTC, Los Angeles or
+    // Tokyo. "Today" is the family's day, the same zone every timestamp on the
+    // page is printed in.
+    h.timeZone = 'Pacific/Kiritimati';
+    const comm = (id: string, from: string, started: string): Props['recentComms'][number] => ({
+      id, comm_type: 'call_inbound', from_number: null, from_name: from, summary: 'Screened', body: null,
+      trust_level_at_time: null, routing_mode_used: null, scam_detected: false, scam_type: null, status: 'handled', started_at: started,
+    });
+    const tree = screen({ recentComms: [
+      // 01:00 on the family's 20 October (19 October on a UTC, LA or Tokyo device).
+      comm('c-today', 'Grandma', '2026-10-19T11:00:00.000Z'),
+      // 23:00 on the family's 19 October (still "today" on a Los Angeles device).
+      comm('c-yesterday', 'Dentist', '2026-10-19T09:00:00.000Z'),
+    ] });
+    const stamp = (from: string) => {
+      const row = nodes(tree).filter((node) => node.type === 'div' && text(node).includes(from) && String(node.props.className).includes('px-4 py-3')).at(-1);
+      if (!row) throw new Error(`no row for ${from}`);
+      const p = nodes(row).find((node) => node.type === 'p' && String(node.props.className).includes('text-[11px]'));
+      return p ? text(p) : '';
+    };
+    expect(stamp('Grandma')).toBe('01:00 AM');
+    expect(stamp('Dentist')).toBe('10/19/2026');
+  });
 });
