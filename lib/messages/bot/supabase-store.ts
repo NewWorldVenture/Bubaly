@@ -4,6 +4,7 @@
 // is bounded by run.ts (owner's audience, owner's switch, policy).
 
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { ensureDefaultGroceryListId } from '@/lib/services/groceries';
 import type { ActionRow, BotStore, StoredConversation, StoredMember, StoredMessage, StoredSetting, TargetRow } from '@/lib/messages/bot/run';
 
 const DUPLICATE = '23505';
@@ -55,10 +56,10 @@ export function supabaseBotStore(client: unknown): BotStore {
         return row!.id;
       }
       if (target.table === 'grocery_items') {
-        let list = await one<{ id: string }>(db.from('grocery_lists').select('id').eq('family_id', familyId)
-          .eq('is_archived', false).order('created_at').limit(1).maybeSingle());
-        if (!list) list = await one<{ id: string }>(db.from('grocery_lists').insert({ family_id: familyId }).select('id').single());
-        const row = await one<{ id: string }>(db.from('grocery_items').insert({ ...target.row, list_id: list!.id }).select('id').single());
+        // The family's one default list, made under 0443's lock where it exists.
+        const list = await ensureDefaultGroceryListId(client as Parameters<typeof ensureDefaultGroceryListId>[0], familyId, (target.row.created_by as string | null) ?? null);
+        if (list.error || !list.id) throw new Error('grocery list');
+        const row = await one<{ id: string }>(db.from('grocery_items').insert({ ...target.row, list_id: list.id }).select('id').single());
         return row!.id;
       }
       const row = await one<{ id: string }>(db.from(target.table).insert(target.row).select('id').single());
@@ -76,8 +77,10 @@ export function supabaseBotStore(client: unknown): BotStore {
       return inserted!.id;
     },
     async finishAction(id, patch) {
-      const { error } = await db.from('family_chat_bot_actions').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
+      const { data, error } = await db.from('family_chat_bot_actions').update({ ...patch, updated_at: new Date().toISOString() })
+        .eq('id', id).select('id').maybeSingle();
       if (error) throw new Error(error.message);
+      if (!data) throw new Error('bot action vanished before it could be finished');
     },
   };
 }

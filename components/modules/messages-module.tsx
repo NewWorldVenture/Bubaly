@@ -21,7 +21,7 @@ import { Input } from '@/components/ui/input';
 import { GifPicker } from '@/components/messages/gif-picker';
 import { BotNote } from '@/components/messages/bot-note';
 import { BotModeControl } from '@/components/messages/bot-mode';
-import { useBotActions, wakeMemberBots } from '@/lib/messages/bot/client';
+import { useBotActions, wakeMemberBots } from '@/components/messages/bot-client';
 import { Avatar } from '@/components/ui/avatar';
 import { SkeletonList, EmptyState } from '@/components/ui/states';
 import { roleLabel } from '@/lib/constants/roles';

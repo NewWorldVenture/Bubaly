@@ -8,7 +8,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Bot, Undo2 } from 'lucide-react';
 import { useTranslations } from '@/components/i18n/locale-provider';
-import { undoBotAction, type BotAction } from '@/lib/messages/bot/client';
+import { undoBotAction, type BotAction } from '@/components/messages/bot-client';
 import { cn } from '@/lib/utils/cn';
 
 export function BotNote({ name, content, action, onError }: {
@@ -40,8 +40,7 @@ export function BotNote({ name, content, action, onError }: {
 
   return (
     <div className="my-1 flex justify-center px-2" data-testid="bot-note">
-      <div className={cn('flex max-w-[92%] items-start gap-2 rounded-2xl border border-border/60 bg-elevated/60 px-3 py-2 text-xs',
-        status === 'undone' && 'opacity-60')}>
+      <div className="flex max-w-[92%] items-start gap-2 rounded-2xl border border-border/60 bg-elevated/60 px-3 py-2 text-xs">
         <Bot className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-brand-text" aria-hidden />
         <div className="min-w-0 flex-1">
           <span className="font-semibold text-brand-text">{name ?? tr('messagesBot.aBot')}</span>{' '}

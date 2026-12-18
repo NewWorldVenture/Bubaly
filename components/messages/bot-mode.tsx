@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { Bot } from 'lucide-react';
 import { useTranslations } from '@/components/i18n/locale-provider';
-import { readBotMode, saveBotMode, type BotMode } from '@/lib/messages/bot/client';
+import { readBotMode, saveBotMode, type BotMode } from '@/components/messages/bot-client';
 import { cn } from '@/lib/utils/cn';
 
 const MODES: { mode: BotMode; label: string; help: string }[] = [

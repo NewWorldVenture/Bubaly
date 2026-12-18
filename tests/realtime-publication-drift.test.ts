@@ -110,10 +110,11 @@ describe('the drift parser understands every migration it reads', () => {
 
   it('agrees with a real database', () => {
     // Ground truth from replaying every migration into PGlite and reading
-    // pg_publication_tables: 51 tables before 0269, 61 after. A parser that
+    // pg_publication_tables: 51 tables before 0269, 61 after, 62 once the
+    // family chat's bot actions are published (20261218160000). A parser that
     // drifts from Postgres is worth no more than no parser at all.
-    expect(publishedInMigrations()).toHaveLength(61);
-    expect(REALTIME_TABLES.size).toBe(61);
+    expect(publishedInMigrations()).toHaveLength(62);
+    expect(REALTIME_TABLES.size).toBe(62);
   });
 });
 

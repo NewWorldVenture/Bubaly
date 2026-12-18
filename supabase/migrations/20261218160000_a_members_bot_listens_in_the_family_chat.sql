@@ -237,8 +237,13 @@ begin
     update public.family_chat_bot_actions set status = 'approved', target_table = 'chore_assignments', target_id = new_id,
       payload = a.payload || '{"chore_created":true}'::jsonb, updated_at = now() where id = a.id;
   elsif a.kind = 'grocery_item' then
-    select id into list from public.grocery_lists where family_id = a.family_id and not is_archived order by created_at limit 1;
-    if list is null then insert into public.grocery_lists(family_id) values (a.family_id) returning id into list; end if;
+    -- The family's one default list: 0443's locked get-or-create where it exists.
+    if to_regprocedure('public.ensure_default_grocery_list(uuid,text,uuid)') is not null then
+      execute 'select public.ensure_default_grocery_list($1, $2, $3)' into list using a.family_id, 'Groceries', owner_user;
+    else
+      select id into list from public.grocery_lists where family_id = a.family_id and not is_archived and archived_at is null order by created_at limit 1;
+      if list is null then insert into public.grocery_lists(family_id) values (a.family_id) returning id into list; end if;
+    end if;
     insert into public.grocery_items(family_id, list_id, name, created_by, idempotency_key)
       values (a.family_id, list, p ->> 'title', owner_user, 'bot-chat:' || a.id) returning id into new_id;
     update public.family_chat_bot_actions set status = 'approved', target_table = 'grocery_items', target_id = new_id, updated_at = now() where id = a.id;
@@ -255,9 +260,13 @@ create trigger trg_approval_family_chat_bot after update of status on public.app
 
 -- ── live delivery ────────────────────────────────────────────────────────────
 -- The chat itself (0269's tranche for these two tables) and the bot actions.
-do $$ declare t text; begin
+do $$
+declare
+  tbls text[] := array['family_conversations', 'family_messages', 'family_chat_bot_actions'];
+  t text;
+begin
   if not exists (select 1 from pg_publication where pubname = 'supabase_realtime') then return; end if;
-  foreach t in array array['family_conversations', 'family_messages', 'family_chat_bot_actions'] loop
+  foreach t in array tbls loop
     if to_regclass('public.' || t) is not null and not exists (
       select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
       execute format('alter publication supabase_realtime add table public.%I', t);

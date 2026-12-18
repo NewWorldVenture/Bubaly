@@ -1,10 +1,11 @@
-// lib/messages/bot/client.ts — the browser's side of the member bots.
+// components/messages/bot-client.ts — the browser's side of the member bots.
 
 'use client';
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { ownChannel } from '@/lib/realtime/own-channel';
+import { settle } from '@/lib/supabase/settle';
 import type { Tables } from '@/lib/database.types';
 
 export type BotAction = Tables<'family_chat_bot_actions'>;
@@ -27,8 +28,8 @@ export function useBotActions(conversationId: string | null): Map<string, BotAct
     if (!conversationId) return;
     let alive = true;
     const supabase = createClient();
-    void supabase.from('family_chat_bot_actions').select('*').eq('conversation_id', conversationId)
-      .order('created_at', { ascending: false }).limit(300)
+    void settle(supabase.from('family_chat_bot_actions').select('*').eq('conversation_id', conversationId)
+      .order('created_at', { ascending: false }).limit(300))
       .then(({ data }) => {
         if (!alive || !data) return;
         setRows((prev) => { const next = new Map(prev); for (const a of data as BotAction[]) if (!next.has(a.id)) next.set(a.id, a); return next; });
@@ -62,7 +63,15 @@ export async function readBotMode(familyId: string, memberId: string, conversati
 }
 
 export async function saveBotMode(familyId: string, memberId: string, conversationId: string, mode: BotMode): Promise<void> {
-  const { error } = await createClient().from('family_chat_bot_settings')
-    .upsert({ family_id: familyId, member_id: memberId, conversation_id: conversationId, mode }, { onConflict: 'member_id,conversation_id' });
-  if (error) throw error;
+  // Update first, insert only when no row exists: the table's uniqueness is
+  // NULLS NOT DISTINCT over (member_id, conversation_id), which an upsert's
+  // conflict target cannot name.
+  const supabase = createClient();
+  const updated = await supabase.from('family_chat_bot_settings').update({ mode })
+    .eq('member_id', memberId).eq('conversation_id', conversationId).select('id');
+  if (updated.error) throw updated.error;
+  if ((updated.data ?? []).length > 0) return;
+  const inserted = await supabase.from('family_chat_bot_settings')
+    .insert({ family_id: familyId, member_id: memberId, conversation_id: conversationId, mode }).select('id').single();
+  if (inserted.error) throw inserted.error;
 }
