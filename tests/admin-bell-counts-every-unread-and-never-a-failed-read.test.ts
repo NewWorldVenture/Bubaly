@@ -147,7 +147,7 @@ describe('the admin bell never shows a failed read as a value', () => {
     const { closed, open } = await openBell(props);
     expect(badge(closed)).toBe('!');
     expect(has(open, SOURCE_MESSAGES['adminCredential.invitesUnavailable'])).toBe(true);
-    expect(has(open, SOURCE_MESSAGES['adminNotificationBell.pendingInvite'])).toBe(false);
+    expect(has(open, SOURCE_MESSAGES['adminNotificationBell.pendingInvites.one'].replace('{count} ', ''))).toBe(false);
   });
 
   it('an unread count that FAILS: the badge is "!", and Mark all read is not offered', async () => {
@@ -209,7 +209,7 @@ describe('the admin bell never shows a failed read as a value', () => {
     const { closed, open } = await openBell(props);
     expect(has(open, SOURCE_MESSAGES['adminCredential.unreadCountUnavailable'])).toBe(false);
     expect(badge(closed)).toBe('1');
-    expect(has(open, `2 ${SOURCE_MESSAGES['adminNotificationBell.pendingInvite']}s`)).toBe(true);
+    expect(has(open, SOURCE_MESSAGES['adminNotificationBell.pendingInvites.other'].replace('{count}', '2'))).toBe(true);
     expect(has(open, SOURCE_MESSAGES['adminCredential.invitesUnavailable'])).toBe(false);
     db.replace('invites', []);
     expect(has((await openBell(await bellProps())).open, SOURCE_MESSAGES['adminNotificationBell.youreAllCaughtUp'])).toBe(true);

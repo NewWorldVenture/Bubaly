@@ -202,6 +202,20 @@ describe('the admin notification bell', () => {
     expect(links(tree).some((node) => node.props.href === '/admin/users?tab=invitations')).toBe(false);
   });
 
+  it('CONTROL-6EA4BB6E9550 the pending invites item says its count in the reader\'s own language, singular and plural', async () => {
+    const label = async (locale: string, count: number) => {
+      env.locale = locale;
+      resetHookSlots(h.hooks);
+      return text(linkTo(await opened({ ...PROPS, pendingInviteCount: count }), '/admin/users?tab=invitations'));
+    };
+    expect(await label('de-DE', 3)).toContain('3 ausstehende Einladungen');
+    expect(await label('de-DE', 1)).toContain('1 ausstehende Einladung');
+    expect(await label('fr-FR', 3)).toContain('3 invitations en attente');
+    expect(await label('es-ES', 2)).toContain('2 invitaciones pendientes');
+    expect(await label('en-US', 2)).toContain('2 pending invites');
+    expect(await label('en-US', 1)).not.toContain('1 pending invites');
+  });
+
   it('CONTROL-2F617A096424 a notification with a url is a link to it that closes the dropdown; one without is not a link', async () => {
     let tree: ReactNode = await opened(PROPS);
     const ticket = linkTo(tree, '/admin/support/t-77');

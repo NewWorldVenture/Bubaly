@@ -15,7 +15,7 @@ import {
 import { adminNoteKindMeta, badgeText, type AdminNotificationRow } from '@/lib/admin/notifications';
 import { markAdminNotesReadAction } from '@/app/(app)/admin/notifications-actions';
 import { cn } from '@/lib/utils/cn';
-import { useTranslations } from '@/components/i18n/locale-provider';
+import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 const ICONS: Record<string, typeof Bell> = {
   feedback_new: MessageSquare,
@@ -51,6 +51,7 @@ export function AdminNotificationBell({ notifications, pendingInviteCount, unrea
   unreadCount: number | null;
 }) {
   const t = useTranslations();
+  const plural = usePlural();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
@@ -127,7 +128,7 @@ export function AdminNotificationBell({ notifications, pendingInviteCount, unrea
                 className="flex items-start gap-3 border-b border-border/40 bg-brand/5 px-4 py-3 transition hover:bg-elevated">
                 <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand/15 text-brand-text"><UserPlus className="h-4 w-4" /></span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-fg">{pendingInviteCount} {t('adminNotificationBell.pendingInvite')}{pendingInviteCount === 1 ? '' : 's'}</p>
+                  <p className="text-sm font-semibold text-fg">{plural('adminNotificationBell.pendingInvites', pendingInviteCount)}</p>
                   <p className="text-xs text-muted">{t('adminNotificationBell.waitingForFamiliesToAcceptReview')}</p>
                 </div>
               </Link>
