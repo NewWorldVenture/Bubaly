@@ -17216,6 +17216,7 @@
   "behaviorModule.onlyTheNotesYouLogged": "Showing only behavior notes you logged. Other notes are kept for parents, adults and caregivers.",
   "behaviorModule.keptForParentsAndCaregivers": "Behavior notes are kept by your family's parents and caregivers",
   "behaviorModule.keptForParentsAndCaregiversBody": "A note about how someone is doing is read by a parent, an adult or a caregiver of the household, and by whoever wrote it.",
+  "behaviorModule.couldNotGenerateInsight": "Could not generate an insight right now. Please try again.",
   "medicationsModule.noMedicinesForTheHousehold": "No medicines have been added for the household yet.",
   "childLoginActions.couldNotRemoveTheLogin": "Couldn't remove the kid login. Refresh and try again.",
   "childAccessManager.removeLogin": "Remove login",

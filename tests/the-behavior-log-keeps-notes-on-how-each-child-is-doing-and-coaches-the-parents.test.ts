@@ -217,7 +217,26 @@ describe('the behavior page', () => {
       fetchSpy.mockImplementationOnce(async () => { throw new TypeError('Failed to fetch'); });
       await click(byName(screen(), t('behavior.generate'), 'button'));
       expect(JSON.parse((fetchSpy.mock.calls[0] as [string, RequestInit])[1].body as string)).toEqual({});
-      expect(has(screen(), 'Could not generate an insight right now.')).toBe(true);
+      expect(has(screen(), t('behaviorModule.couldNotGenerateInsight'))).toBe(true);
+    });
+
+    it('Generate shows why the server refused, not a blank insight', async () => {
+      fetchSpy.mockImplementationOnce(async () => new Response(JSON.stringify({ error: t('insight.tooManyBehaviorInsightRequests') }), { status: 429 }));
+      await click(byName(screen(), t('behavior.generate'), 'button'));
+      const refused = screen();
+      const alert = nodes(refused).find((node) => node.props.role === 'alert');
+      expect(text(alert)).toBe(t('insight.tooManyBehaviorInsightRequests'));
+
+      // A refusal with no readable body still says it could not generate.
+      fetchSpy.mockImplementationOnce(async () => new Response('Bad gateway', { status: 502 }));
+      await click(byName(refused, t('behavior.generate'), 'button'));
+      expect(text(nodes(screen()).find((node) => node.props.role === 'alert'))).toBe(t('behaviorModule.couldNotGenerateInsight'));
+
+      // A good answer afterwards is shown as the insight, not as an error.
+      await click(byName(screen(), t('behavior.generate'), 'button'));
+      const healed = screen();
+      expect(nodes(healed).find((node) => node.props.role === 'alert')).toBeUndefined();
+      expect(has(healed, 'Cleo is kind most days.')).toBe(true);
     });
 
     it('is not offered to a reader who sees only their own notes', () => {
@@ -244,6 +263,10 @@ describe('the behavior page', () => {
       await click(deleteOf(screen(), 'log-1'));
       expect(logRows().map((row) => row.id)).toEqual(['log-2']);
       expect(h.toasts.success).toEqual([t('behaviorModule.deleted')]);
+      // The screen drops it at once: behavior_logs is not realtime-published,
+      // so nothing else would.
+      expect(has(screen(), 'Shared her lunch')).toBe(false);
+      expect(has(screen(), 'Finished homework early')).toBe(true);
 
       // A delete the database refuses is reported, not toasted as done.
       faultOn = (table, calls) => (table === 'behavior_logs' && calls.some((c) => c.method === 'delete') ? fail : null);
@@ -287,6 +310,15 @@ describe('the behavior page', () => {
       expect(h.toasts.success).toEqual([t('behaviorModule.noteLogged')]);
       expect(h.toasts.error).toEqual([]);
       expect(dialogs(screen())).toEqual([]);
+    });
+
+    it('a logged entry shows in the list at once', async () => {
+      expect(has(screen(), t('behavior.noBehaviorLoggedYet'))).toBe(true);
+      await logFor((tree) => change(field(tree, t('behavior.note')), 'Read to her brother'));
+      const after = screen();
+      expect(has(after, 'Read to her brother')).toBe(true);
+      expect(has(after, t('behavior.noBehaviorLoggedYet'))).toBe(false);
+      expect(allByName(after, t('behavior.delete'), 'button')).toHaveLength(1);
     });
 
     it('CONTROL-F99E9A3CDF76 the Child picker names whom the entry is about', async () => {

@@ -17216,6 +17216,7 @@
   "behaviorModule.onlyTheNotesYouLogged": "Je ziet alleen de gedragsnotities die je zelf hebt vastgelegd. Andere notities zijn voor ouders, volwassenen en verzorgers.",
   "behaviorModule.keptForParentsAndCaregivers": "Gedragsnotities worden bijgehouden door de ouders en verzorgers van je gezin",
   "behaviorModule.keptForParentsAndCaregiversBody": "Een notitie over hoe het met iemand gaat wordt gelezen door een ouder, een volwassene of een verzorger van het huishouden, en door wie hem schreef.",
+  "behaviorModule.couldNotGenerateInsight": "Kan nu geen inzicht genereren. Probeer het opnieuw.",
   "medicationsModule.noMedicinesForTheHousehold": "Er zijn nog geen medicijnen voor het huishouden toegevoegd.",
   "childLoginActions.couldNotRemoveTheLogin": "De kinderlogin kon niet worden verwijderd. Vernieuw en probeer het opnieuw.",
   "childAccessManager.removeLogin": "Login verwijderen",

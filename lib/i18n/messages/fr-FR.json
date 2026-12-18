@@ -17216,6 +17216,7 @@
   "behaviorModule.onlyTheNotesYouLogged": "Seules les notes de comportement que vous avez saisies sont affichées. Les autres notes sont réservées aux parents, aux adultes et aux aidants.",
   "behaviorModule.keptForParentsAndCaregivers": "Les notes de comportement sont tenues par les parents et les aidants de ta famille",
   "behaviorModule.keptForParentsAndCaregiversBody": "Une note sur la façon dont va quelqu'un est lue par un parent, un adulte ou un aidant du foyer, et par la personne qui l'a écrite.",
+  "behaviorModule.couldNotGenerateInsight": "Impossible de générer une analyse pour le moment. Veuillez réessayer.",
   "medicationsModule.noMedicinesForTheHousehold": "Aucun médicament n'a encore été ajouté pour le foyer.",
   "childLoginActions.couldNotRemoveTheLogin": "Impossible de supprimer la connexion enfant. Actualise et réessaie.",
   "childAccessManager.removeLogin": "Supprimer la connexion",

@@ -17216,6 +17216,7 @@
   "behaviorModule.onlyTheNotesYouLogged": "Solo se muestran las notas de comportamiento que registraste. Las demás notas están reservadas para padres, adultos y cuidadores.",
   "behaviorModule.keptForParentsAndCaregivers": "Las notas de comportamiento las llevan los padres y cuidadores de tu familia",
   "behaviorModule.keptForParentsAndCaregiversBody": "Una nota sobre cómo está alguien la leen un padre o madre, un adulto o un cuidador del hogar, y quien la escribió.",
+  "behaviorModule.couldNotGenerateInsight": "Ahora mismo no se ha podido generar una valoración. Inténtalo de nuevo.",
   "medicationsModule.noMedicinesForTheHousehold": "Todavía no se han añadido medicamentos para el hogar.",
   "childLoginActions.couldNotRemoveTheLogin": "No se pudo quitar el acceso infantil. Actualiza e inténtalo de nuevo.",
   "childAccessManager.removeLogin": "Quitar acceso",
