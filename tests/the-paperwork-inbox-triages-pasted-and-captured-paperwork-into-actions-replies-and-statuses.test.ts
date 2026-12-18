@@ -310,6 +310,34 @@ describe('the paperwork inbox', () => {
     expect(buttonNames(torn)).toEqual(['Mark done', 'Archive']);
   });
 
+  it('a guest, who is view-only, reads the inbox and is offered nothing that writes to it', async () => {
+    Object.assign(h.app, { role: 'guest' });
+    let tree: ReactNode = screen();
+    expect(titles(tree)).toEqual(['Museum trip slip', 'Clinic invoice', 'Half a scanned letter']);
+    // The four chips, and nothing else: no Add paperwork, no action, draft or status button.
+    expect(buttonNames(tree)).toEqual(['Needs action3', 'In progress1', 'Done1', 'Archived1']);
+    // What was already made is still read.
+    expect(text(actionLine(card(tree, 'bill'), 'Make the payment'))).toContain('Reminder set');
+    expect(text(card(tree, 'slip'))).toContain('Sign and return · by 2026-10-13');
+
+    // A reply drafted earlier is reading, not writing: it can still be opened and copied.
+    tree = await show(tree, 'Done');
+    expect(buttonNames(card(tree, 'flyer'))).toEqual(['View AI reply']);
+    await click(byName(card(tree, 'flyer'), 'View AI reply', 'button'));
+    expect(text(card(screen(), 'flyer'))).toContain('Stored reply: we will be there.');
+    expect(buttonNames(card(screen(), 'flyer'))).toEqual(['Hide AI reply', 'Copy reply']);
+    tree = await show(screen(), 'Archived');
+    expect(buttonNames(card(tree, 'old'))).toEqual([]);
+    expect([server.add, server.materialize, server.setStatus, server.draft].map((action) => action.mock.calls.length)).toEqual([0, 0, 0, 0]);
+  });
+
+  it('every other role keeps the Add paperwork button', () => {
+    Object.assign(h.app, { role: 'caregiver' });
+    expect(buttonNames(screen())).toContain('Add paperwork');
+    Object.assign(h.app, { role: 'teen' });
+    expect(buttonNames(screen())).toContain('Add paperwork');
+  });
+
   describe('one tap per extracted action', () => {
     it('CONTROL-5FDBA326D012 "Add to calendar" and "Remind me" each send their own action of the slip, and the line then reads On calendar or Reminder set', async () => {
       let slip = card(screen(), 'slip');
@@ -407,6 +435,21 @@ describe('the paperwork inbox', () => {
       await settle();
       expect(h.toasts.error).toEqual([t('actions.aiIsnTConfiguredYet')]);
       expect(h.toasts.success).toEqual([]);
+      expect(byName(card(screen(), 'slip'), 'Draft reply with AI', 'button').props.disabled).toBe(false);
+    });
+
+    it('CONTROL-C237036DF7EA a draft that fails outright is said, and the button comes back instead of reading "Drafting…" for good', async () => {
+      server.draft.mockImplementation(async () => { throw new Error('The assistant could not be reached'); });
+      await click(byName(card(screen(), 'slip'), 'Draft reply with AI', 'button'));
+      expect(h.toasts.error).toEqual(['The assistant could not be reached']);
+      expect(h.toasts.success).toEqual([]);
+      const again = byName(card(screen(), 'slip'), 'Draft reply with AI', 'button');
+      expect(again.props.disabled).toBe(false);
+      expect(buttonNames(screen())).not.toContain('Drafting…');
+      // A throw with no message of its own still says something.
+      server.draft.mockImplementation(async () => { throw new Error(''); });
+      await click(again);
+      expect(h.toasts.error[1]).toBe(t('globalError.somethingWentWrong'));
       expect(byName(card(screen(), 'slip'), 'Draft reply with AI', 'button').props.disabled).toBe(false);
     });
 
@@ -600,6 +643,29 @@ describe('the paperwork inbox', () => {
       expect(text(tree)).toContain('from Ms. Okafor');
       expect(chipCount(tree, 'Needs action')).toBe('4');
       expect(h.toasts.error).toEqual([]);
+    });
+
+    it('CONTROL-51AD11069174 a letter pasted while another chip is open is shown: the inbox comes back to Needs action', async () => {
+      let tree: ReactNode = await show(screen(), 'Archived');
+      await click(byName(tree, 'Add paperwork', 'button'));
+      tree = screen();
+      expect(titles(tree)).toEqual(['Last year’s notice']);
+      await paste(tree, { text: 'Recorder concert note', sender: 'Mr. Abara' });
+      expect(server.add).toHaveBeenCalledTimes(1);
+      tree = screen();
+      expect(composerIsOpen(tree)).toBe(false);
+      expect(titles(tree)).toContain('Recorder concert note');
+      expect(titles(tree)).not.toContain('Last year’s notice');
+    });
+
+    it('CONTROL-DEFAF64551BC a refused paste leaves the reader on the chip they were on', async () => {
+      server.add.mockImplementation(async () => ({ ok: false, error: t('actionRefusal.notAllowed') }));
+      let tree: ReactNode = await show(screen(), 'Archived');
+      await click(byName(tree, 'Add paperwork', 'button'));
+      await paste(screen(), { text: 'Recorder concert note', sender: '' });
+      tree = screen();
+      expect(composerIsOpen(tree)).toBe(true);
+      expect(titles(tree)).toEqual(['Last year’s notice']);
     });
 
     it('CONTROL-51AD11069174 a save that lands after the reader has moved on closes the form but does not pull their focus back', async () => {
