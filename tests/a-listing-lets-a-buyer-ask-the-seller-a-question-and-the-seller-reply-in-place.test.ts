@@ -126,6 +126,12 @@ describe('a buyer asks the seller a question', () => {
     expect(h.toasts.error).toEqual([]);
     tree = screen({ isOwner: false });
     expect(askBox(tree).props.value).toBe('');
+    // The sent question is on the listing: marketplace_questions is not in the
+    // realtime publication, so nothing but the component's own re-read shows it.
+    expect(has(tree, 'Is the stroller still available?')).toBe(true);
+    expect(text(tree)).toContain('Questions (1)');
+    expect(has(tree, 'Awaiting the seller’s reply…')).toBe(true);
+    expect(has(tree, 'No questions yet')).toBe(false);
   });
 
   it('CONTROL-AB086F0AB7FB a failed ask shows the database error and keeps what the buyer typed', async () => {
@@ -236,6 +242,11 @@ describe('the seller answers inline', () => {
     });
     expect(h.toasts.success).toEqual(['Answer posted']);
     expect(h.toasts.error).toEqual([]);
+    // The posted answer replaces the answer box on the seller's screen.
+    tree = screen({ isOwner: true });
+    expect(has(tree, 'Yes, until Sunday.')).toBe(true);
+    expect(answerBoxes(tree)).toHaveLength(0);
+    expect(forms(tree)).toHaveLength(0);
   });
 
   it('CONTROL-8D99060B8DAD an answer the database refused, or that touched no row, is reported as not saved', async () => {

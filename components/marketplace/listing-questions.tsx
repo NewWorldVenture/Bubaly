@@ -54,6 +54,9 @@ export function ListingQuestions({ listingId, isOwner, canAsk = true }: {
     if (error) { toastError(describeDbError(error)); return; }
     setAsking('');
     success(t('listingQuestions.questionSent'));
+    // marketplace_questions is not in the realtime publication: without this
+    // re-read the question just sent never appears on the listing.
+    void refresh();
   }
 
   const rows = questions ?? [];
@@ -100,7 +103,7 @@ export function ListingQuestions({ listingId, isOwner, canAsk = true }: {
                   </div>
                 </div>
               ) : isOwner ? (
-                <AnswerForm question={q} onAnswered={() => success(t('listingQuestions.answerPosted'))} onError={toastError} answererId={meId} />
+                <AnswerForm question={q} onAnswered={() => { success(t('listingQuestions.answerPosted')); void refresh(); }} onError={toastError} answererId={meId} />
               ) : (
                 <p className="mt-1.5 text-xs text-muted">{t('listingQuestions.awaitingTheSellerSReply')}</p>
               )}
