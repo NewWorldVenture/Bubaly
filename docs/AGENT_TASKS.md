@@ -36,13 +36,13 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
 | Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
-| Call screening | Account A | #1245 | Open | Applied: `20261218162505` |
+| Call screening | Account A | #1245 merged 21:04 UTC, reverted 21:07 (production builds ran out of memory); re-landed without the /guardian/demo page as #1291, 21:42 UTC | Live on bubaly.com (deploy READY). Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on`. The production build is close to Vercel's memory limit (local peak about 6.2 GB): a heads-up for whoever owns deploy health | Applied: `20261218162505` |
 | Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |
 | Mobile fixes | Account A | #1273 | Open | None |
 | Snap a photo | Account A | #1252 | Open | None |
 | Growth work | Account A | #1233, #1234, #1235, #1258, #1259, #1260, #1263, #1264, #1271, #1272 | Open drafts | None |
 | The security access fix (171 tables) | Account A | See Account A's "Harden Bubaly security and tests" work; #1225 is related | Applied live on 2026-12-18 | Applied |
-| Missing live database updates: batches 1 and 2 of 5 applied | Account A, batch 1 claimed 20:40 UTC, batch 2 20:36 UTC on 2026-12-18 | None (repo files applied as-is) | Batch 1 live 20:45 UTC: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482. Batch 2 live 20:37 UTC: 0213, 0276, 0300, 0429 + 3 enum values from 0001 (20261218203634). Batches 3 to 5 wait on the owner. | Applied: those files, ledger rows under their own numbers (created_by claude-batch1/2-20261218). Restore points: schemas bubaly_restore_batch1_20261218, bubaly_restore_batch2_20261218 |
+| Missing live database updates: batches 1 to 3 of 5 applied | Account A, batches 1 to 3 claimed and applied 2026-12-18 20:30 to 20:55 UTC | None (repo files applied as-is) | Batch 1: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482. Batch 2: 0213, 0276, 0300, 0429 + enum values (20261218203634). Batch 3: 0260, 0266, 0290, 0292, 0301, 0302, 0303, 0322-0325, 0327-0330, 0332, 0333, 0336, 0338-0340, 0352, 0376, 0380, 0387, 0388, 0391, 0407, 0430, 0432, 0438, 0453 + 0335's anon grant step. Held: 0426 (needs a live-only families policy dropped, waits on the owner), 0450. Batches 4 and 5 wait on the owner. | Applied: those files, ledger rows under their own numbers (created_by claude-batchN-20261218). Restore points: schemas bubaly_restore_batch1/2/3_20261218 |
 | Bot server (Oracle) and the Bubaly_Bot repo | Handed to Account C, 2026-12-18 20:20 UTC | Bubaly_Bot #6, #8, #9, #10 merged | See "Handover to C" | Bot database only |
 
 ## Account B
