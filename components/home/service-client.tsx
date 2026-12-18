@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/home/field';
+import { useConfirm } from '@/components/ui/confirm';
 import { EmptyState } from '@/components/ui/states';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { useFamilyClock } from '@/components/i18n/use-format';
@@ -31,19 +32,30 @@ export function ServiceClient({ records, assets }: { records: ServiceRecord[]; a
   const money = (dollars: number) => formatCents(Math.round(dollars * 100), 'USD', locale.code);
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page. Opening or leaving the dialog starts
+  // clean, so neither is shown for the other's action.
+  const openDialog = () => { clear(); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  // Nothing on this page brings a deleted visit back: ask first, naming it.
+  const remove = async (r: ServiceRecord) => {
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name: r.title }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;
+    start(async () => { await run(() => deleteServiceRecordAction(r.id)); });
+  };
   const assetName = (id: string | null) => assets.find((a) => a.id === id)?.name ?? null;
   const totalSpend = records.reduce((s, r) => s + (Number(r.cost) || 0), 0);
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{t('serviceClient.serviceLog')}</h1>
           <p className="text-sm text-muted">{t('serviceClient.aCompleteRepairAmpMaintenanceHistory')}</p>
         </div>
-        <Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('serviceClient.logService')}</Button>
+        <Button onClick={openDialog}><Plus className="h-4 w-4" /> {t('serviceClient.logService')}</Button>
       </div>
 
       {records.length > 0 && (
@@ -54,7 +66,7 @@ export function ServiceClient({ records, assets }: { records: ServiceRecord[]; a
       )}
 
       {records.length === 0 ? (
-        <EmptyState icon={Wrench} title={t('serviceClient.noServiceHistoryYet')} description={t('serviceClient.logRepairsAndMaintenanceAs')} action={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('serviceClient.logService')}</Button>} />
+        <EmptyState icon={Wrench} title={t('serviceClient.noServiceHistoryYet')} description={t('serviceClient.logRepairsAndMaintenanceAs')} action={<Button onClick={openDialog}><Plus className="h-4 w-4" /> {t('serviceClient.logService')}</Button>} />
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border">
           <table className="w-full min-w-[560px] text-sm">
@@ -69,7 +81,7 @@ export function ServiceClient({ records, assets }: { records: ServiceRecord[]; a
                   <td className="px-3 py-2 text-muted">{fmtDate(r.service_date)}</td>
                   <td className="px-3 py-2">{r.cost != null ? money(Number(r.cost)) : '—'}</td>
                   <td className="px-3 py-2">{r.next_due_on ? <Badge tone="warning">{fmtDate(r.next_due_on)}</Badge> : '—'}</td>
-                  <td className="px-3 py-2 text-right"><button aria-label={t('a11y.delete')} onClick={() => start(async () => { await run(() => deleteServiceRecordAction(r.id)); })} className="text-muted hover:text-danger"><Trash2 className="h-4 w-4" /></button></td>
+                  <td className="px-3 py-2 text-right"><button aria-label={t('a11y.delete')} onClick={() => remove(r)} className="text-muted hover:text-danger"><Trash2 className="h-4 w-4" /></button></td>
                 </tr>
               ))}
             </tbody>
@@ -77,7 +89,7 @@ export function ServiceClient({ records, assets }: { records: ServiceRecord[]; a
         </div>
       )}
 
-      <Modal open={open} onClose={() => setOpen(false)} title={t('serviceClient.logAService')}>
+      <Modal open={open} onClose={closeDialog} title={t('serviceClient.logAService')}>
         <form action={(fd) => start(async () => { if (await run(() => saveServiceRecordAction(fd))) setOpen(false); })} className="space-y-3">
           <Field label={t('serviceClient.whatWasDone')}><Input name="title" required placeholder={t('serviceClient.hvacAnnualTuneUp')} /></Field>
           <div className="grid grid-cols-2 gap-3">
@@ -92,7 +104,8 @@ export function ServiceClient({ records, assets }: { records: ServiceRecord[]; a
           </div>
           <Field label={t('serviceClient.nextDueOptional')}><Input type="date" name="next_due_on" /></Field>
           <Field label={t('serviceClient.notes')}><Textarea name="description" rows={2} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t('serviceClient.cancel')}</Button><Button type="submit" loading={pending}>{t('serviceClient.save')}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{t('serviceClient.cancel')}</Button><Button type="submit" loading={pending}>{t('serviceClient.save')}</Button></div>
         </form>
       </Modal>
     </div>

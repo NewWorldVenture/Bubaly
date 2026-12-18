@@ -21,6 +21,7 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const actions = vi.hoisted(() => ({ save: vi.fn(), remove: vi.fn() }));
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 vi.mock('react', async (original) => {
   const react = (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks) as {
@@ -45,6 +46,10 @@ vi.mock('@/components/i18n/locale-provider', async () => (await import('./helper
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
+// What the shared confirm dialog was asked, answered with `h.confirmAnswer`.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/ui/badge', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/states', async () => (await import('./helpers/module-harness')).ui);
 
@@ -75,6 +80,8 @@ beforeEach(() => {
   vi.setSystemTime(new Date('2026-10-10T23:30:00Z'));
   resetHookSlots(h.hooks);
   h.timeZone = 'America/Los_Angeles';
+  h.confirmAnswer = true;
+  asked.length = 0;
   records = [TUNE_UP, FLUSH];
   assets = [FURNACE, HEATER];
   actions.save.mockReset().mockResolvedValue(undefined);
@@ -187,6 +194,45 @@ describe('the home service log', () => {
     expect(actions.remove).toHaveBeenLastCalledWith('rec-1');
     const after = screen();
     expect(alerts(after).map((node) => text(node))).toEqual(['Could not delete that service.']);
+  });
+
+  it('CONTROL-746A6A2FD33F a row’s Delete asks first, naming the visit, and a declined ask deletes nothing', async () => {
+    h.confirmAnswer = false;
+    await click(byName(rowOf(screen(), 'Tank flush'), 'Delete', 'button'));
+    expect(asked).toEqual([{ title: 'Delete “Tank flush”?', body: 'This can’t be undone.', confirmLabel: 'Delete' }]);
+    expect(actions.remove).not.toHaveBeenCalled();
+    expect(has(screen(), 'Tank flush')).toBe(true);
+
+    h.confirmAnswer = true;
+    await click(byName(rowOf(screen(), 'Tank flush'), 'Delete', 'button'));
+    expect(asked).toHaveLength(2);
+    expect(actions.remove).toHaveBeenCalledWith('rec-2');
+  });
+
+  it('CONTROL-E89BCCAFBD53 a refused save is said inside the dialog, and leaving the dialog clears it', async () => {
+    actions.save.mockRejectedValueOnce(new Error('Could not save that service.'));
+    const tree = await openDialog();
+    await submitDialog(tree, new Map([[field(tree, 'What was done'), 'Roof patch']]));
+    const failed = screen();
+    // The dialog covers the page: the reason has to be in it to be read.
+    const inDialog = alerts(dialog(failed)!.props.children as ReactNode);
+    expect(inDialog.map((node) => text(node))).toEqual(['Could not save that service.']);
+    expect(alerts(failed)).toHaveLength(1);
+
+    (dialog(failed)!.props.onClose as () => void)();
+    const closed = screen();
+    expect(dialog(closed)).toBeUndefined();
+    expect(alerts(closed)).toHaveLength(0);
+    // Opened again, it starts clean.
+    expect(alerts(await openDialog())).toHaveLength(0);
+  });
+
+  it('CONTROL-746A6A2FD33F a refused delete’s reason does not follow the member into the dialog', async () => {
+    actions.remove.mockRejectedValueOnce(new Error('Could not delete that service.'));
+    await click(byName(rowOf(screen(), 'HVAC tune-up'), 'Delete', 'button'));
+    expect(alerts(screen()).map((node) => text(node))).toEqual(['Could not delete that service.']);
+    const opened = await openDialog();
+    expect(alerts(opened)).toHaveLength(0);
   });
 
   it('CONTROL-E89BCCAFBD53 the dialog’s own close removes it without saving', async () => {
