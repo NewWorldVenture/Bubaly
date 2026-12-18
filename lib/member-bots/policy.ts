@@ -4,7 +4,7 @@
 // after this file says yes), so this is the boundary for edits. The database
 // adds its own floor: a CHECK for every choice and a trigger that refuses a
 // level above the role's cap or a parent's limit
-// (20261218170000_every_member_gets_a_personal_bot.sql).
+// (20261218174500_every_member_gets_a_personal_bot.sql).
 //
 //   the member      their own bot: name, face, tone, what it helps with, its
 //                   level up to their ceiling, and their consent to share busy

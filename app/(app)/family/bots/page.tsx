@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Bot, ChevronRight, Sparkles } from 'lucide-react';
+import { Bot, ChevronRight, Network, Sparkles } from 'lucide-react';
 import { getTranslations } from '@/lib/i18n/server';
 import { roleLabel } from '@/lib/constants/roles';
 import { firstName } from '@/lib/utils/format';
@@ -31,9 +31,14 @@ export default async function FamilyBotsPage() {
         title={t('navLabel.familyBots')}
         description={parent ? t('memberBots.pageDescription') : t('memberBots.pageDescriptionSelf')}
         action={
-          <Link href="/family/members" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
-            {t('navLabel.familyMembers')}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/family/members" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
+              {t('navLabel.familyMembers')}
+            </Link>
+            <Link href="/family/access" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
+              <Network className="h-4 w-4" aria-hidden /> {t('navLabel.accessMap')}
+            </Link>
+          </div>
         }
       />
       <SectionCard title={parent ? t('memberBots.everyonesBots') : t('memberBots.yourBot')}>

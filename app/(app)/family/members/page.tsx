@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Bot, UsersRound, Settings, Cake } from 'lucide-react';
+import { Bot, Network, UsersRound, Settings, Cake } from 'lucide-react';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { isManager, roleLabel, type MemberRole } from '@/lib/constants/roles';
@@ -55,6 +55,9 @@ export default async function FamilyMembersPage() {
                 /family/bots shows a parent the whole family's, anyone else theirs. */}
             <Link href="/family/bots" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
               <Bot className="h-4 w-4" /> {t('navLabel.familyBots')}
+            </Link>
+            <Link href="/family/access" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
+              <Network className="h-4 w-4" /> {t('navLabel.accessMap')}
             </Link>
             {manager && (
               <Link href="/dashboard/settings#members" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white">

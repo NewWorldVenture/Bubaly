@@ -6798,9 +6798,9 @@ local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
 
-### `20261218170000` — every member gets a personal bot — unapplied
+### `20261218174500` — every member gets a personal bot — unapplied
 
-`20261218170000_every_member_gets_a_personal_bot.sql`, on top of
+`20261218174500_every_member_gets_a_personal_bot.sql`, on top of
 `20261218150000`. Adds to `family_os_member_bots` what the member sets up
 (`avatar`, `tone`, `focus_areas`), a parent's controls for a child's or teen's
 bot (`permission_ceiling`, `member_can_edit`), when it was set up

@@ -235,7 +235,7 @@ const MEMBER_COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#
  * write still goes through the caller's own session, so fm_insert
  * (manager-gated) stays the boundary, and the roles offered are the ones this
  * manager may give. The database makes the new member's bot as the row lands
- * (20261218170000); ensureMemberBot makes it here too if that trigger could
+ * (20261218174500); ensureMemberBot makes it here too if that trigger could
  * not, so the screen can go straight on to setting the bot up.
  */
 export async function addFamilyMemberAction(input: {

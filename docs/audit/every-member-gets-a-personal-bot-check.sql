@@ -1,6 +1,6 @@
--- ── Every member gets a personal bot (20261218170000) ───────────────────────
+-- ── Every member gets a personal bot (20261218174500) ───────────────────────
 --
--- Companion to 20261218170000_every_member_gets_a_personal_bot. Synthetic
+-- Companion to 20261218174500_every_member_gets_a_personal_bot. Synthetic
 -- family only; everything runs inside one transaction and is rolled back.
 -- Asserts, as the table owner (what the service role does):
 --

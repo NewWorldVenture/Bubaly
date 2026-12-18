@@ -1,5 +1,5 @@
 /**
- * Every member gets a bot they set up themselves (migration 20261218170000,
+ * Every member gets a bot they set up themselves (migration 20261218174500,
  * app/(app)/family/member-actions.ts and bot-actions.ts), driven through the
  * real server actions against the in-memory database:
  *   - a parent adds a member and their bot is there to set up straight away;

@@ -139,7 +139,7 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     const settingsRow = must(settings, 'read the family OS switch') as Row | null;
     if (!familyRow || settingsRow?.enabled !== true) return null;
     // A retired bot belonged to a member who left the family
-    // (20261218170000_every_member_gets_a_personal_bot.sql): it is paused and
+    // (20261218174500_every_member_gets_a_personal_bot.sql): it is paused and
     // its addresses are given up. The Chief of Staff never sends it work, and
     // its old busy-time consent speaks for nobody, so it is dropped here as
     // well as by the active-member filter below. The two can disagree: a

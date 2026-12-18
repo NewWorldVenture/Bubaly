@@ -1,7 +1,7 @@
 /**
  * The bot choices live in two places: lib/member-bots/options.ts, which the
  * screens and the server decide with, and the CHECKs and role functions of
- * migration 20261218170000, which are the floor in the database. A choice
+ * migration 20261218174500, which are the floor in the database. A choice
  * added to one and not the other would either be refused on save or let
  * through unchecked, so this keeps the two lists the same.
  */
@@ -13,7 +13,7 @@ import {
 } from '@/lib/member-bots/options';
 import { PERMISSION_LEVELS } from '@/lib/family-os/types';
 
-const sql = readFileSync(join(process.cwd(), 'supabase/migrations/20261218170000_every_member_gets_a_personal_bot.sql'), 'utf8');
+const sql = readFileSync(join(process.cwd(), 'supabase/migrations/20261218174500_every_member_gets_a_personal_bot.sql'), 'utf8');
 const quoted = (text: string) => [...text.matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const between = (start: string, end: string) => {
   const from = sql.indexOf(start);

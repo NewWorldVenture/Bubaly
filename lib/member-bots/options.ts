@@ -7,7 +7,7 @@
 // child's or teen's bot works inside the limits a parent sets.
 //
 // This file is the single list of choices. The migration
-// 20261218170000_every_member_gets_a_personal_bot.sql repeats the same lists
+// 20261218174500_every_member_gets_a_personal_bot.sql repeats the same lists
 // in its CHECK constraints and role caps; tests/member-bots-options.test.ts
 // keeps the two in step.
 
