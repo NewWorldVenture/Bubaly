@@ -10,7 +10,7 @@ import { reactBrowserScripts } from './helpers/react-browser';
 const { react, reactDom } = reactBrowserScripts('development');
 const sdk = fs.readFileSync(path.join(path.dirname(require.resolve('@supabase/supabase-js/package.json')), 'dist/umd/supabase.js'), 'utf8');
 const icons = fs.readFileSync(path.join(path.dirname(require.resolve('lucide-react/package.json')), 'dist/umd/lucide-react.min.js'), 'utf8');
-const isolated = new Set(['react','react-dom','lucide-react','@/components/app/app-context','@/components/i18n/locale-provider','@/components/i18n/use-format','@/components/ui/toast','@/components/ai/ai-insight','@/components/messages/bot-note','@/components/messages/bot-mode','@/components/messages/bot-client','@/lib/utils/format','@/lib/storage/use-family-media','@/components/media/family-media-img']);
+const isolated = new Set(['react','react-dom','lucide-react','@/components/app/app-context','@/components/i18n/locale-provider','@/components/i18n/use-format','@/components/ui/toast','@/components/ai/ai-insight','@/lib/utils/format','@/lib/storage/use-family-media','@/components/media/family-media-img']);
 const modules: Record<string,{source:string;imports:Record<string,string>}> = {};
 function collect(filename:string):string {
   const id=path.resolve([filename,`${filename}.ts`,`${filename}.tsx`,path.join(filename,'index.ts')].find(f=>fs.existsSync(f)&&fs.statSync(f).isFile())??filename);
@@ -73,8 +73,6 @@ async function fixture(page:Page,holdA:boolean){
       '@/components/i18n/use-format':{useFormat:()=>fmt,useFamilyClock:()=>({dayKeyOf:iso=>iso.slice(0,10),todayKey:()=> '2026-10-02',wallKey:()=> '2026-10-01',addDays:x=>x,wallToday:()=>new Date('2026-10-02')})},
       '@/lib/utils/format':{firstName:name=>name.split(' ')[0],initials:name=>name.slice(0,2),createFormat:()=>fmt},
       '@/components/ui/toast':{useToast:()=>toast},'@/components/ai/ai-insight':{AiInsight:()=>null},
-      '@/components/messages/bot-note':{BotNote:()=>null},'@/components/messages/bot-mode':{BotModeControl:()=>null},
-      '@/components/messages/bot-client':{useBotActions:()=>new Map(),wakeMemberBots:()=>{}},
       '@/lib/storage/use-family-media':{useFamilyMediaUrls:()=>()=>undefined},'@/components/media/family-media-img':{FamilyMediaImg:props=>h('div',{role:'img','aria-label':props.alt})}};
     function load(id){if(id in mocks)return mocks[id];if(loaded[id])return loaded[id].exports;const item=sources[id];if(!item)throw new Error('Unexpected module '+id);const m=loaded[id]={exports:{}};new Function('require','module','exports','process',item.source)(name=>load(item.imports[name]),m,m.exports,process);return m.exports;}
     const readers=load(entries['lib/messages/reads.ts']),original=readers.readMessageWindow;

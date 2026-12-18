@@ -37,8 +37,6 @@ export const REALTIME_TABLES: ReadonlySet<string> = new Set([
   'watchlist_votes',
   // 0269 — the surfaces where two people plausibly act at the same second.
   ...TRANCHE_0269_ENTRIES(),
-  // 20261218160000 — a member bot's note in the family chat and its undo state.
-  'family_chat_bot_actions',
 ]);
 
 /** 0269's tranche, named separately so the reason for each is reviewable. */

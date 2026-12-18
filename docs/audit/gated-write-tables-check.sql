@@ -112,9 +112,7 @@ declare
     'trust_scores', 'vacation_activity_logs', 'vacation_activity_tickets',
     'vacation_audit_logs', 'vacation_checklists', 'vacation_destinations',
     'vacation_notifications', 'wallet_buckets', 'wallet_goals', 'wallet_rules',
-    'wallet_transactions', 'watchlist_votes',
-    -- 20261218160000: a member's own bot setting in a family chat
-    'family_chat_bot_settings'
+    'wallet_transactions', 'watchlist_votes'
   ];
   added   text[];
   removed text[];

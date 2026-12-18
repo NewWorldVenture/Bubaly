@@ -86,9 +86,6 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
   guardian: ['guardian_communications', 'guardian_contacts', 'guardian_member_profiles', 'guardian_routing_rules'],
   marketplace: ['marketplace_follows', 'marketplace_listings', 'marketplace_offers', 'marketplace_saved_searches', 'marketplace_saves', 'marketplace_stores'],
   wellbeing: ['family_signals', 'family_stress_signals', 'workload_snapshots'],
-  // A member bot's actions in the family chat and its per-conversation switch;
-  // the notes themselves are chat messages.
-  memberBots: ['family_chat_bot_actions', 'family_chat_bot_settings'],
   ai: [
     'agent_activity', 'ai_feedback', 'autopilot_suggestions', 'daily_insights', 'family_ai_recommendations',
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',

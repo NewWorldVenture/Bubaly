@@ -171,9 +171,6 @@ async function start(page: Page, refused = false) {
       '@/components/media/family-media-img': { FamilyMediaImg: () => { throw new Error('Unexpected synthetic attachment render'); } },
       '@/components/ai/ai-insight': { AiInsight: () => null },
       '@/components/messages/gif-picker': { GifPicker: () => { throw new Error('Unexpected synthetic GIF workflow'); } },
-      '@/components/messages/bot-note': { BotNote: () => null },
-      '@/components/messages/bot-mode': { BotModeControl: () => null },
-      '@/components/messages/bot-client': { useBotActions: () => new Map(), wakeMemberBots: () => {} },
       '@/components/ui/avatar': { Avatar: props => React.createElement('span', null, props.name) },
     };
 
