@@ -12,7 +12,9 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, Check, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useTranslations } from '@/components/i18n/locale-provider';
+import { useHydrationSafeFormat } from '@/components/i18n/use-format';
+import type { Format } from '@/lib/utils/format';
 import { trackOnboarding } from '@/lib/analytics/onboarding-track';
 import { addTryPreviewItemsAction, type TryPreviewItemResult } from '@/app/onboarding/try-preview-actions';
 import {
@@ -40,16 +42,18 @@ function forgetPreview(): void {
   try { window.localStorage.removeItem(TRY_PREVIEW_STORAGE_KEY); } catch { /* storage unavailable: nothing to forget */ }
 }
 
-/** The date (and time, for a timed event) an item shows, in the reader's language. */
-function itemDetail(item: TryPreviewItem, timeZone: string, locale: string): string {
+/**
+ * The date (and time, for a timed event) an item shows, in the reader's language.
+ * A day is formatted as the DATE it names; a timed event through the shared
+ * zone-aware formatter (components/i18n/use-format.ts).
+ */
+function itemDetail(item: TryPreviewItem, timeZone: string, fmt: Format): string {
   try {
     if (item.kind === 'grocery') return item.quantity ?? '';
     const mapped = mapTryPreviewItem(item, timeZone);
-    if (mapped.kind === 'event' && !mapped.allDay) {
-      return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(mapped.startsAt));
-    }
+    if (mapped.kind === 'event' && !mapped.allDay) return fmt.fmtDateTime(mapped.startsAt);
     const day = mapped.kind === 'event' ? mapped.startsAt.slice(0, 10) : mapped.kind === 'task' ? mapped.dueDate : null;
-    return day ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`)) : '';
+    return day ? fmt.fmtDate(day) : '';
   } catch {
     return '';
   }
@@ -57,7 +61,7 @@ function itemDetail(item: TryPreviewItem, timeZone: string, locale: string): str
 
 export function TryPreviewCarryOver({ familyId, telemetryUser = null }: { familyId: string | null; telemetryUser?: string | null }) {
   const tr = useTranslations();
-  const locale = useLocale();
+  const fmt = useHydrationSafeFormat();
   const [preview, setPreview] = useState<TryPreview | null>(null);
   const [selected, setSelected] = useState<boolean[]>([]);
   const [busy, setBusy] = useState(false);
@@ -169,7 +173,7 @@ export function TryPreviewCarryOver({ familyId, telemetryUser = null }: { family
       <ul className="mt-3 space-y-1" aria-label={tr('onboardingTryPreview.itemsLabel')}>
         {items.map((item, i) => {
           const kind = mapTryPreviewItem(item, preview.timeZone).kind;
-          const detail = itemDetail(item, preview.timeZone, locale.code);
+          const detail = itemDetail(item, preview.timeZone, fmt);
           return (
             <li key={i}>
               <label className="flex cursor-pointer items-start gap-3 rounded-lg px-1 py-1.5 hover:bg-brand/10">
