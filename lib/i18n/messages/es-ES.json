@@ -11867,6 +11867,7 @@
   "quickActions.resetAllMembersDashboardsToDefault": "Restablecer los paneles de todos los miembros a los valores por defecto",
   "quickActions.resetEveryFamilyMemberS": "¿Restablecer el panel de todos los miembros de la familia al valor por defecto?",
   "quickActions.resetToDefault": "Restablecer al valor por defecto",
+  "quickActions.resetYourDashboardToDefault": "¿Restablecer tu panel al valor por defecto?",
   "quickActions.save": "Guardar",
   "quickActions.savedAsTheFamilyDefault": "Guardado como valor por defecto de la familia",
   "quickActions.searchFeatures": "Buscar funciones…",

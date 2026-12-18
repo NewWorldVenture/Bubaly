@@ -8,7 +8,8 @@
 //
 // The REAL DashboardQuickActions, rendered with tests/helpers/module-harness.tsx.
 // Only module boundaries are replaced: the customize server actions, the router,
-// toast, the locale provider (real en-US catalogue), next/link and the Modal
+// toast, the confirm dialog (it records the question and answers as the test
+// says), the locale provider (real en-US catalogue), next/link and the Modal
 // shell (a plain dialog element carrying its title and onClose).
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -28,6 +29,7 @@ const actions = vi.hoisted(() => ({
   resetAllLayoutsAction: vi.fn(),
 }));
 const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+const ask = vi.hoisted(() => vi.fn<(request: { title: string; body?: string; confirmLabel?: string }) => Promise<boolean>>());
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
@@ -35,6 +37,7 @@ vi.mock('@/components/i18n/locale-provider', async () => (await import('./helper
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => ask }));
 vi.mock('@/app/(app)/dashboard/customize-actions', () => actions);
 
 const { DashboardQuickActions } = await import('@/components/dashboard/quick-actions');
@@ -55,6 +58,7 @@ beforeEach(() => {
   h.toasts = { success: [], error: [] };
   router.refresh.mockReset();
   for (const action of Object.values(actions)) action.mockReset().mockResolvedValue({ ok: true });
+  ask.mockReset().mockResolvedValue(true);
   confirmNative.mockReset().mockReturnValue(true);
   vi.stubGlobal('confirm', confirmNative);
   props = { fixed: FIXED_FEATURES, primaryKeys: START, available: FREE, locked: PAID, canCustomize: true, canManage: true, settings: SETTINGS };
@@ -342,6 +346,74 @@ describe('the dashboard quick actions', () => {
       expect(actions.saveDashboardLayoutAction).not.toHaveBeenCalled();
     });
 
+    it('CONTROL-5D0D3239E81A the Reset button asks before it deletes the saved layout, and a "no" leaves the layout and the edits alone', async () => {
+      let tree: ReactNode = await edit();
+      await click(byName(tree, t('itemAction.remove', { name: 'Shopping' }), 'button'));
+      tree = screen();
+
+      ask.mockResolvedValueOnce(false);
+      await click(byName(tree, t('quickActions.reset'), 'button'));
+      expect(ask).toHaveBeenCalledTimes(1);
+      expect(ask).toHaveBeenCalledWith({ title: 'Reset your dashboard to the default?', body: t('confirm.cannotBeUndone'), confirmLabel: t('quickActions.reset') });
+      expect(actions.resetDashboardLayoutAction).not.toHaveBeenCalled();
+      expect(router.refresh).not.toHaveBeenCalled();
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      tree = screen();
+      expect(buttonNames(tree).slice(0, 4)).toEqual(EDIT_BAR);
+      expect(editorTiles(tree)).toEqual(['Calendar', 'Tasks']);
+
+      await click(byName(tree, t('quickActions.reset'), 'button'));
+      expect(ask).toHaveBeenCalledTimes(2);
+      expect(actions.resetDashboardLayoutAction).toHaveBeenCalledTimes(1);
+    });
+
+    it('CONTROL-5D0D3239E81A after a reset the screen shows the saved tiles again and then the default the refresh brings, never the abandoned edits', async () => {
+      let tree: ReactNode = await edit();
+      await click(byName(tree, t('itemAction.remove', { name: 'Shopping' }), 'button'));
+      tree = screen();
+      expect(editorTiles(tree)).toEqual(['Calendar', 'Tasks']);
+
+      await click(byName(tree, t('quickActions.reset'), 'button'));
+      expect(h.toasts.success).toEqual([t('quickActions.resetToDefault')]);
+      // The removal was never saved, so it is not what the dashboard holds.
+      expect(shownTiles(screen())).toEqual(['Calendar', 'Shopping', 'Tasks']);
+
+      // router.refresh() re-renders the page with the tier default.
+      expect(router.refresh).toHaveBeenCalledTimes(1);
+      props = { ...props, primaryKeys: ['notes', 'photos', 'contacts', 'wallet'] };
+      tree = screen();
+      expect(shownTiles(tree)).toEqual(['Notes', 'Photos', 'Contacts', 'Wallet']);
+      expect(hrefOf(tree, 'Wallet')).toBe('/wallet');
+      // And the editor opens on those tiles, not on the ones from before.
+      expect(editorTiles(await edit())).toEqual(['Notes', 'Photos', 'Contacts', 'Wallet']);
+    });
+
+    it('a layout the page is refreshed with replaces the tiles on screen, but not the edits of an open editor', async () => {
+      expect(shownTiles(screen())).toEqual(['Calendar', 'Shopping', 'Tasks']);
+      // A parent locked the family to its default, or reset everyone: the next render carries other tiles.
+      props = { ...props, primaryKeys: ['meals', 'weather'] };
+      expect(shownTiles(screen())).toEqual(['Meals', 'Weather']);
+
+      let tree: ReactNode = await edit();
+      await click(byName(tree, t('itemAction.remove', { name: 'Meals' }), 'button'));
+      props = { ...props, primaryKeys: ['habits', 'journal'] };
+      tree = screen();
+      expect(editorTiles(tree)).toEqual(['Weather']);
+      await click(byName(tree, t('quickActions.save'), 'button'));
+      expect(actions.saveDashboardLayoutAction).toHaveBeenCalledWith({ featureKeys: ['weather'] });
+      // What was saved stays on screen until the refresh confirms it.
+      expect(shownTiles(screen())).toEqual(['Weather']);
+      props = { ...props, primaryKeys: ['weather'] };
+      expect(shownTiles(screen())).toEqual(['Weather']);
+
+      // Cancel goes back to the layout the page holds now.
+      tree = await edit();
+      await click(byName(tree, t('quickActions.moveUp'), 'button'));
+      props = { ...props, primaryKeys: ['weather', 'recipes'] };
+      await click(byName(screen(), t('quickActions.cancel'), 'button'));
+      expect(shownTiles(screen())).toEqual(['Weather', 'Recipes']);
+    });
+
     it('CONTROL-EF4F785B3772 the Set family default button publishes the edited tiles as the family default, for a parent only, and reports a refusal', async () => {
       let tree: ReactNode = await edit();
       await click(byName(tree, t('itemAction.remove', { name: 'Tasks' }), 'button'));
@@ -476,13 +548,17 @@ describe('the dashboard quick actions', () => {
       const toggles = () => [byName(dialog(tree, FAMILY_TITLE), ALLOW, 'button'), byName(dialog(tree, FAMILY_TITLE), LOCK, 'button')];
       expect(toggles().map((toggle) => toggle.props.type)).toEqual(['button', 'button']);
       expect(toggles().map(trackOn)).toEqual([true, false]);
+      // Each says it is a switch and whether it is on, not only by its colour.
+      expect(toggles().map((toggle) => [toggle.props.role, toggle.props['aria-checked']])).toEqual([['switch', true], ['switch', false]]);
       await click(toggles()[0]);
       await click(toggles()[1]);
       tree = screen();
       expect(toggles().map(trackOn)).toEqual([false, true]);
+      expect(toggles().map((toggle) => toggle.props['aria-checked'])).toEqual([false, true]);
       await click(toggles()[0]);
       tree = screen();
       expect(toggles().map(trackOn)).toEqual([true, true]);
+      expect(toggles().map((toggle) => toggle.props['aria-checked'])).toEqual([true, true]);
     });
 
     it('CONTROL-278FA2817C4A the "Allow children to customize" switch turns child customization off in what Save sends', async () => {

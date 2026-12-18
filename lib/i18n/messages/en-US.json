@@ -12042,6 +12042,7 @@
   "quickActions.resetAllMembersDashboardsToDefault": "Reset all members’ dashboards to default",
   "quickActions.resetEveryFamilyMemberS": "Reset every family member’s dashboard to the default?",
   "quickActions.resetToDefault": "Reset to default",
+  "quickActions.resetYourDashboardToDefault": "Reset your dashboard to the default?",
   "quickActions.save": "Save",
   "quickActions.savedAsTheFamilyDefault": "Saved as the family default",
   "quickActions.searchFeatures": "Search features…",
