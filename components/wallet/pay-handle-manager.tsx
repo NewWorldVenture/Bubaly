@@ -25,6 +25,9 @@ export function PayHandleManager({ handles, childOptions, canManage, baseUrl }: 
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
+  const thrownMessage = (err: unknown) =>
+    err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong');
+
   const normalized = normalizeHandle(handle);
   const err = handle ? handleError(handle) : null;
   const canSubmit = !!normalized && !err && !saving;
@@ -32,8 +35,17 @@ export function PayHandleManager({ handles, childOptions, canManage, baseUrl }: 
   async function claim() {
     if (!canSubmit) return;
     setSaving(true);
-    const res = await claimPayHandleAction({ childWalletId: target || null, handle: normalized });
-    setSaving(false);
+    // A server action that THROWS (a dropped connection, a refused session)
+    // used to skip setSaving(false): Claim spun forever and nothing was said.
+    // Report it and keep what was typed.
+    let res: Awaited<ReturnType<typeof claimPayHandleAction>>;
+    try {
+      res = await claimPayHandleAction({ childWalletId: target || null, handle: normalized });
+    } catch (err) {
+      return toastError(thrownMessage(err));
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not claim that Pay-ID');
     success(t('wallet.payIdIsYours', { handle: normalized }));
     setHandle(''); setTarget('');
@@ -48,7 +60,12 @@ export function PayHandleManager({ handles, childOptions, canManage, baseUrl }: 
 
   async function release(id: string) {
     if (typeof window !== 'undefined' && !window.confirm(t('payHandleManager.releaseThisPayIdThe'))) return;
-    const res = await releasePayHandleAction({ id });
+    let res: Awaited<ReturnType<typeof releasePayHandleAction>>;
+    try {
+      res = await releasePayHandleAction({ id });
+    } catch (err) {
+      return toastError(thrownMessage(err));
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not release');
     success(t('payHandleManager.payIdReleased'));
     router.refresh();

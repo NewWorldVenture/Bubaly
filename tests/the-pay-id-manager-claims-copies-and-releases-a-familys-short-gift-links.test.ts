@@ -170,6 +170,23 @@ describe('the Pay-ID manager', () => {
     expect(has(screen(), 'gifts.example/pay/sunnyfam')).toBe(true);
   });
 
+  it('CONTROL-EB92C4862C0A the Release button reports a release that throws and keeps the list', async () => {
+    action.release.mockImplementation(async () => { throw new Error('Failed to fetch'); });
+    await click(releaseButtons(screen())[1]);
+    expect(action.release).toHaveBeenCalledWith({ id: 'ph-2' });
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    expect(action.refresh).not.toHaveBeenCalled();
+    expect(has(screen(), 'gifts.example/pay/mia_k')).toBe(true);
+  });
+
+  it('CONTROL-EB92C4862C0A a release that throws without a message falls back to the translated generic error', async () => {
+    action.release.mockImplementation(async () => { throw new Error(''); });
+    await click(releaseButtons(screen())[0]);
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(t('globalError.somethingWentWrong')).not.toBe('globalError.somethingWentWrong');
+  });
+
   it('CONTROL-EB92C4862C0A the Release button and the claim form are not offered to someone who cannot manage', () => {
     const tree = screen({ canManage: false });
     expect(releaseButtons(tree)).toEqual([]);
@@ -291,5 +308,36 @@ describe('the Pay-ID manager', () => {
     expect(handleBox(tree).props.value).toBe('taken_one');
     expect(recipient(tree).props.value).toBe('cw-leo');
     expect(claimButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-6D891420DF16 a claim that throws is reported, keeps what was typed and leaves the Claim button usable', async () => {
+    action.claim.mockImplementation(async () => { throw new Error('Failed to fetch'); });
+    let tree = screen();
+    change(recipient(tree), 'cw-mia');
+    tree = screen();
+    change(handleBox(tree), 'mia_gifts');
+    tree = screen();
+
+    await click(claimButton(tree));
+
+    expect(action.claim).toHaveBeenCalledWith({ childWalletId: 'cw-mia', handle: 'mia_gifts' });
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    expect(action.refresh).not.toHaveBeenCalled();
+    tree = screen();
+    expect(handleBox(tree).props.value).toBe('mia_gifts');
+    expect(recipient(tree).props.value).toBe('cw-mia');
+    expect(claimButton(tree).props['data-loading']).toBe(false);
+    expect(claimButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-6D891420DF16 a claim that throws without a message falls back to the translated generic error', async () => {
+    action.claim.mockImplementation(async () => { throw new Error(''); });
+    let tree = screen();
+    change(handleBox(tree), 'ourfamily');
+    tree = screen();
+    await click(claimButton(tree));
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(claimButton(screen()).props.disabled).toBe(false);
   });
 });
