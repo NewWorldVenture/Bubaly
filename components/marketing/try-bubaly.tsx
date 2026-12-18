@@ -147,8 +147,8 @@ function ItemRow({ item, f, t, showKind }: { item: PlanItem; f: Formatters; t: T
           {t(REASON_KEYS[item.reason])}
         </p>
       ) : null}
-      {notes.map((note) => (
-        <p key={note} className="mt-1 text-[11px] italic text-white/55">{note}</p>
+      {notes.map((note, i) => (
+        <p key={i} className="mt-1 text-[11px] italic text-white/55">{note}</p>
       ))}
     </li>
   );
