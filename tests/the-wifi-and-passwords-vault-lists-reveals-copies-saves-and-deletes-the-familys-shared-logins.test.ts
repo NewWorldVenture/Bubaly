@@ -212,6 +212,35 @@ describe('the Wi-Fi & Passwords vault', () => {
       expect(titles(screen())).toEqual(['Home Wi-Fi', 'Netflix', 'Travel card', 'Guest Wi-Fi']);
     });
 
+    it('CONTROL-0BFF4EB3CD80 when the last entry of the filtered category is deleted or moved to another category, the vault shows everything again instead of "No matches"', async () => {
+      db.seed(TABLE, [WIFI, NETFLIX, CARD]);
+      await click(byName(screen(), 'Card (1)', 'button'));
+      expect(titles(screen())).toEqual(['Travel card']);
+
+      // The Card chip leaves with its only entry, so nothing on screen could clear a Card filter.
+      await click(byName(await open(await menu('Travel card'), t('passwords.delete')), t('passwords.delete'), 'button'));
+      expect(db.table(TABLE)).toHaveLength(2);
+      expect(allByName(screen(), /^Card \(/, 'button')).toHaveLength(0);
+      expect(has(screen(), t('passwords.noMatches'))).toBe(false);
+      expect(titles(screen())).toEqual(['Home Wi-Fi', 'Netflix']);
+      expect(byName(screen(), 'All (2)', 'button').props.className).toContain('border-brand ');
+
+      // The same when the only Streaming entry is re-filed as a website.
+      await click(byName(screen(), 'Streaming (1)', 'button'));
+      expect(titles(screen())).toEqual(['Netflix']);
+      await open(await menu('Netflix'), t('passwords.edit'));
+      fill(t('passwords.category'), 'website');
+      await save();
+      expect(stored('cred-netflix')).toMatchObject({ category: 'website' });
+      expect(has(screen(), t('passwords.noMatches'))).toBe(false);
+      expect(titles(screen())).toEqual(['Home Wi-Fi', 'Netflix']);
+      expect(byName(screen(), 'All (2)', 'button').props.className).toContain('border-brand ');
+
+      // A chip picked afterwards filters from a clean start: one click, not two.
+      await click(byName(screen(), 'Website (1)', 'button'));
+      expect(titles(screen())).toEqual(['Netflix']);
+    });
+
     it('CONTROL-143028A2EA2F an empty vault offers Add your first entry, which opens the Add entry dialog', async () => {
       const empty = screen();
       expect(has(empty, t('passwords.noEntriesYet'))).toBe(true);
