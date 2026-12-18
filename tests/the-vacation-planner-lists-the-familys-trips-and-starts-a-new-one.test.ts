@@ -361,6 +361,51 @@ describe('the Vacation Planner front page', () => {
       expect(db.table('vacations').find((row) => row.title === 'At home')).toMatchObject({ is_international: false });
     });
 
+    it('a trip whose Type is International is an international trip: the box shows ticked and locked, and it is saved so', async () => {
+      // The trip service's rule (lib/services/trips: `isInternational ?? kind ===
+      // 'international'`). Saved as not international, the trip got no passport
+      // check and a domestic packing list.
+      await openDialog();
+      fill(t('vacationsList.tripName'), 'Lisbon');
+      const picked = fill(t('vacationsList.type'), 'international');
+      expect(internationalBox(picked).box.props.checked).toBe(true);
+      expect(internationalBox(picked).box.props.disabled).toBe(true);
+
+      await submit(form(picked));
+      expect(db.table('vacations')[0]).toMatchObject({ title: 'Lisbon', kind: 'international', is_international: true });
+
+      // Another type hands the box back, still ticked (a cruise can be abroad),
+      // and it can be unticked again.
+      await openDialog();
+      fill(t('vacationsList.tripName'), 'River cruise');
+      fill(t('vacationsList.type'), 'international');
+      const back = fill(t('vacationsList.type'), 'cruise');
+      expect(internationalBox(back).box.props.checked).toBe(true);
+      expect(Boolean(internationalBox(back).box.props.disabled)).toBe(false);
+      tick(internationalBox(back).box, false);
+      expect(internationalBox(screen()).box.props.checked).toBe(false);
+      await submit(form(screen()));
+      expect(db.table('vacations').find((row) => row.title === 'River cruise')).toMatchObject({ kind: 'cruise', is_international: false });
+    });
+
+    it('an End date before the Start date is refused with the reason, and the same day is a one-day trip', async () => {
+      await openDialog();
+      fill(t('vacationsList.tripName'), 'Backwards');
+      fill(t('vacationsList.startDate'), '2027-04-03');
+      const backwards = fill(t('vacationsList.endDate'), '2027-03-27');
+      await submit(form(backwards));
+      expect(h.toasts).toEqual({ success: [], error: [t('tripsModule.endDateBeforeStart')] });
+      expect(db.table('vacations')).toEqual([]);
+      expect(inserts()).toEqual([]);
+      expect(router.pushed).toEqual([]);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(1);
+      expect(field(after, t('vacationsList.endDate')).props.value).toBe('2027-03-27');
+
+      await submit(form(fill(t('vacationsList.endDate'), '2027-04-03')));
+      expect(db.table('vacations')[0]).toMatchObject({ title: 'Backwards', start_date: '2027-04-03', end_date: '2027-04-03' });
+    });
+
     it('the Destination time zone box stores the proper IANA name, the family zone when blank, and refuses a zone nobody knows', async () => {
       await openDialog();
       expect(field(screen(), t('vacationsList.destinationTimeZone')).props.placeholder).toBe('America/New_York');
