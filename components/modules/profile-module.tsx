@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   User, Settings, Users, Bell, Moon, SunMedium, LogOut,
   ChevronRight, ShieldCheck, CreditCard, HeartPulse, Sparkles,
@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils/cn';
 import { useApp } from '@/components/app/app-context';
 import { SignOutButton } from '@/components/auth/sign-out-button';
 import { useTheme } from '@/components/theme/use-theme';
+import { resolveTheme } from '@/components/theme/theme-core';
 import { roleLabel } from '@/lib/constants/roles';
 import type { Tables } from '@/lib/database.types';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -76,12 +77,22 @@ export function ProfileModule({ member, userEmail, stats, storeListing = null }:
   const t = useTranslations();
   const { family, role, isSuperAdmin } = useApp();
   const { theme, setTheme } = useTheme();
-  const [isDark, setIsDark] = useState(theme !== 'light');
+  // The switch shows the theme in force, not a copy taken on the first render:
+  // useTheme reads the saved choice in an effect, so a copy kept the 'dark'
+  // default and showed a saved light theme as on. 'system' resolves against
+  // the device, read once mounted so the server and first client render agree.
+  const [prefersLight, setPrefersLight] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    setPrefersLight(mq.matches);
+    const onChange = () => setPrefersLight(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const isDark = resolveTheme(theme, prefersLight) === 'dark';
 
   function toggleTheme() {
-    const next = isDark ? 'light' : 'dark';
-    setIsDark(!isDark);
-    setTheme(next);
+    setTheme(isDark ? 'light' : 'dark');
   }
 
   const name = member.display_name ?? userEmail.split('@')[0];
@@ -145,7 +156,10 @@ export function ProfileModule({ member, userEmail, stats, storeListing = null }:
       <div>
         <p className="mb-2 px-1 text-xs font-semibold uppercase tracking-wide text-muted">App</p>
         <Section>
-          <Row icon={Sparkles} label={t('profile.aiEngine')} href="/admin/ai" />
+          {/* The site admin console: its layout sends anyone else to /dashboard. */}
+          {isSuperAdmin && (
+            <Row icon={Sparkles} label={t('profile.aiEngine')} href="/admin/ai" />
+          )}
           <Row icon={LayoutGrid} label={t('profile.more')} href="/dashboard/more" />
           <Row icon={Settings} label={t('profile.allSettings')} href="/dashboard/settings" />
           <div className="flex items-center gap-3 px-4 py-3.5">

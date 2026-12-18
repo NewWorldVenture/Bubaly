@@ -220,6 +220,47 @@ describe('the profile page', () => {
     expect([...htmlClasses]).toEqual(['dark']);
   });
 
+  it('CONTROL-66F2FC3B4F17 the Dark mode switch shows a saved light theme as off, and one tap turns the app dark', async () => {
+    stored.set('bubaly-theme', 'light');
+    let tree = page();
+    let toggle = themeSwitch(tree);
+    expect(toggle.props['aria-checked']).toBe(false);
+    expect(text(tree)).toContain('Light Mode');
+
+    await click(toggle);
+    tree = page();
+    toggle = themeSwitch(tree);
+    expect(stored.get('bubaly-theme')).toBe('dark');
+    expect([...htmlClasses]).toEqual(['dark']);
+    expect(toggle.props['aria-checked']).toBe(true);
+    expect(text(tree)).toContain('Dark Mode');
+  });
+
+  it('CONTROL-66F2FC3B4F17 the Dark mode switch follows the system theme on a light device, and a tap picks dark', async () => {
+    stored.set('bubaly-theme', 'system');
+    osPrefersLight = true;
+    let tree = page();
+    expect(themeSwitch(tree).props['aria-checked']).toBe(false);
+    expect(text(tree)).toContain('Light Mode');
+
+    await click(themeSwitch(tree));
+    tree = page();
+    expect(stored.get('bubaly-theme')).toBe('dark');
+    expect(themeSwitch(tree).props['aria-checked']).toBe(true);
+  });
+
+  it('CONTROL-64C5B194FCCE the AI Engine row, which opens the site admin console, is offered only to a site admin', () => {
+    expect(links(page()).some((a) => a.props.href === '/admin/ai')).toBe(false);
+    expect(text(page())).not.toContain('AI Engine');
+
+    resetHookSlots(h.hooks);
+    setApp({ isSuperAdmin: true });
+    const ai = links(page()).find((a) => a.props.href === '/admin/ai');
+    expect(ai).toBeDefined();
+    expect(text(ai!)).toContain('AI Engine');
+    expect(existsSync('app/(app)/admin/ai/page.tsx')).toBe(true);
+  });
+
   it('CONTROL-C57D587F69F0 Sign out asks first; closing or cancelling the sheet keeps the member signed in', async () => {
     let tree = page();
     expect(dialogOf(tree)).toBeUndefined();
