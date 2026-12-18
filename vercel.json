@@ -9,6 +9,10 @@
       "schedule": "30 12 * * *"
     },
     {
+      "path": "/api/cron/service-capacity",
+      "schedule": "0 13 * * *"
+    },
+    {
       "path": "/api/cron/ai-runs",
       "schedule": "20 9 * * *"
     },
