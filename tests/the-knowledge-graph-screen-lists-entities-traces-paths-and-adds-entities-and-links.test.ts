@@ -394,6 +394,11 @@ describe('the knowledge graph screen', () => {
     expect(byName(fromDana, 'Relationship from entity', 'select').props.value).toBe('e-4');
     expect(has(fromDana, 'Coach Dana —coaches→ Soccer —at→ Riverside Field')).toBe(true);
     expect(has(fromDana, 'Emma —plays→')).toBe(false);
+
+    // Tracing against the links shows each arrow the way its link really goes.
+    change(byName(fromDana, 'Relationship from entity', 'select'), 'e-3');
+    change(byName(screen(), 'Relationship to entity', 'select'), 'e-1');
+    expect(has(screen(), 'Riverside Field ←at— Soccer ←plays— Emma')).toBe(true);
   });
 
   it('CONTROL-913BCA7CB2E8 the "Relationship to entity" select offers every entity and picks where the traced path ends, saying so when there is no path', () => {
