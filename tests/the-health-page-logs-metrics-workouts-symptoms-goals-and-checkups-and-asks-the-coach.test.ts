@@ -337,6 +337,9 @@ describe('Log workout', () => {
     })]);
     expect(h.toasts.success).toEqual([t('healthModule.workoutLogged')]);
     expect(dialogIn(screen(), WORKOUT)).toBeUndefined();
+    // workout_logs is not in the realtime publication: the page shows it itself.
+    expect(has(screen(), 'Swim practice')).toBe(true);
+    expect(has(screen(), t('health.noWorkoutsLogged'))).toBe(false);
   });
 
   it('CONTROL-4465890F6450 a refused workout insert says it failed and keeps the dialog open', async () => {
@@ -389,6 +392,9 @@ describe('Log symptom', () => {
     })]);
     expect(h.toasts.success).toEqual([t('healthModule.symptomLogged')]);
     expect(dialogIn(screen(), SYMPTOM)).toBeUndefined();
+    // symptom_logs is not in the realtime publication: the page shows it itself.
+    expect(has(screen(), 'Fever')).toBe(true);
+    expect(has(screen(), t('health.noSymptomsLogged'))).toBe(false);
   });
 
   it('CONTROL-FFBF2A32A6E8 a refused symptom insert says it failed and keeps the dialog open', async () => {
@@ -419,6 +425,11 @@ describe('a logged symptom can be resolved or deleted', () => {
     expect(typeof db.table('symptom_logs')[0].ended_at).toBe('string');
     expect(h.toasts.success).toEqual([t('healthModule.markedResolved')]);
     expect(h.calls.find((call) => call.table === 'symptom_logs')?.calls).toEqual(['update', 'eq', 'eq', 'select']);
+    // The row on screen is the resolved one: labelled, and no longer offering Mark resolved.
+    const after = screen();
+    expect(has(after, 'Cough')).toBe(true);
+    expect(has(after, t('health.resolved'))).toBe(true);
+    expect(nodes(after).filter((node) => node.type === 'button' && node.props.title === t('health.markResolved'))).toEqual([]);
   });
 
   it('CONTROL-D0F2E097A32B Mark resolved over a row the write did not reach says it failed', async () => {
@@ -429,6 +440,7 @@ describe('a logged symptom can be resolved or deleted', () => {
 
     expect(h.toasts.error).toEqual([t('healthModule.failedToUpdateSymptom')]);
     expect(h.toasts.success).toEqual([]);
+    expect(has(screen(), t('health.resolved'))).toBe(false);
   });
 
   it('CONTROL-0FFA587F2CA1 Delete asks first, and a declined confirm deletes nothing', async () => {
@@ -439,6 +451,7 @@ describe('a logged symptom can be resolved or deleted', () => {
     expect(db.table('symptom_logs')).toHaveLength(1);
     expect(h.toasts.success).toEqual([]);
     expect(h.toasts.error).toEqual([]);
+    expect(has(screen(), 'Cough')).toBe(true);
   });
 
   it('CONTROL-0FFA587F2CA1 Delete, once confirmed, removes the symptom and says so; a delete that reached no row says it failed', async () => {
@@ -447,9 +460,70 @@ describe('a logged symptom can be resolved or deleted', () => {
     await click(remove);
     expect(db.table('symptom_logs')).toEqual([]);
     expect(h.toasts.success).toEqual([t('healthModule.symptomRemoved')]);
+    // The deleted symptom leaves the journal without a reload.
+    expect(has(screen(), 'Cough')).toBe(false);
+    expect(has(screen(), t('health.noSymptomsLogged'))).toBe(true);
 
     await click(remove);
     expect(h.toasts.error).toEqual([t('healthModule.failedToDeleteSymptom')]);
+  });
+});
+
+describe('a saved write shows on the page without a reload', () => {
+  // None of these tables is in the realtime publication, so no channel will
+  // ever re-read them: the page has to show its own write.
+  it('CONTROL-81586E68C8C6 a saved upcoming appointment appears under Upcoming checkups', async () => {
+    expect(has(screen(), t('health.noUpcomingCheckups'))).toBe(true);
+    await click(byName(screen(), new RegExp(`${t('health.addCheckup')}$`), 'button'));
+    change(field(APPT, t('health.title')), 'Dentist');
+    change(field(APPT, t('health.dateTime')), '2099-01-05T15:00');
+    await click(submitButton(APPT, APPT));
+
+    expect(h.toasts.success).toEqual([t('healthModule.appointmentAdded')]);
+    const after = screen();
+    expect(has(after, 'Dentist')).toBe(true);
+    expect(has(after, t('health.noUpcomingCheckups'))).toBe(false);
+  });
+
+  it('CONTROL-8549ACD15891 a metric logged for now appears in the activity summary and the member card', async () => {
+    expect(has(screen(), t('health.noActivityDataYet'))).toBe(true);
+    const header = nodes(screen()).find((node) => node.type === 'header')!;
+    await click(byName(header, new RegExp(`^${t('health.logMetric')}$`), 'button'));
+    change(field(METRIC, t('health.familyMember')), 'member-2');
+    change(field(METRIC, t('health.metricType')), 'heart_rate');
+    change(field(METRIC, t('health.value')), '72');
+    await click(submitButton(METRIC, t('health.logMetric')));
+
+    expect(h.toasts.success).toEqual([t('healthModule.metricLogged')]);
+    const after = screen();
+    expect(has(after, t('health.noActivityDataYet'))).toBe(false);
+    expect(has(after, t('health.noMemberHealthData'))).toBe(false);
+    expect(has(after, `72 ${t('healthDashboard.unitBpm')}`)).toBe(true);
+  });
+
+  it('CONTROL-87CB0014A34D a saved step goal changes the family goal the activity summary counts against', async () => {
+    db.seed('health_metrics', [{ id: 'm-1', family_id: FAMILY, member_id: 'member-1', type: 'steps', value: 1200, unit: 'steps', recorded_at: new Date().toISOString(), created_by: 'user-1' }]);
+    // Two members, 10,000 steps each by default.
+    expect(has(screen(), '1,200 / 20,000')).toBe(true);
+    await click(byName(screen(), new RegExp(`^${t('health.setGoals')}$`), 'button'));
+    change(field(GOAL, t('health.familyMember')), 'member-1');
+    change(field(GOAL, t('health.target')), '6000');
+    await click(submitButton(GOAL, t('healthDashboard.saveGoal')));
+
+    expect(h.toasts.success).toEqual([t('healthModule.goalSaved')]);
+    expect(has(screen(), '1,200 / 16,000')).toBe(true);
+  });
+
+  it('a refused write re-reads nothing', async () => {
+    h.fault = (table, calls) => (table === 'workout_logs' && calls.includes('insert') ? { message: 'denied' } : null);
+    const header = nodes(screen()).find((node) => node.type === 'header')!;
+    await click(byName(header, new RegExp(`^${WORKOUT}$`), 'button'));
+    change(field(WORKOUT, t('health.familyMember')), 'member-1');
+    change(field(WORKOUT, t('health.activity')), 'Run');
+    await click(submitButton(WORKOUT, WORKOUT));
+
+    expect(h.refreshes).toEqual([]);
+    expect(has(screen(), t('health.noWorkoutsLogged'))).toBe(true);
   });
 });
 

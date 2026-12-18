@@ -244,11 +244,14 @@ describe('insurance cards', () => {
     await click(allByName(screen(), t('a11y.delete'), 'button')[0]);
     expect(db.table('insurance_policies')).toHaveLength(1);
     expect(h.toasts.error).toContain(t('medicalRecordsModule.couldNotDelete'));
+    expect(has(screen(), 'Blue Shield')).toBe(true);
 
     h.fault = null;
     await click(allByName(screen(), t('a11y.delete'), 'button')[0]);
     expect(db.table('insurance_policies')).toEqual([]);
     expect(h.toasts.success).toContain(t('medicalRecordsModule.deleted'));
+    // insurance_policies is not in the realtime publication: the card leaves the page here.
+    expect(has(screen(), 'Blue Shield')).toBe(false);
   });
 
   it('CONTROL-8DA7DF35B5C7 the insurance dialog is titled for add or edit and closes from its own close without saving', async () => {
@@ -302,6 +305,9 @@ describe('insurance cards', () => {
       policy_number: 'W123456789', group_number: 'GRP-77', rx_bin: '610502', rx_pcn: 'ADV', rx_group: 'RX7788',
       customer_service_phone: '800-872-3862', effective_date: '2026-01-01', is_primary: false,
     });
+    // The new card is on the page without a reload.
+    expect(has(screen(), 'Aetna')).toBe(true);
+    expect(has(screen(), 'Choice POS II')).toBe(true);
   });
 
   it('CONTROL-F62433AEA1E4 Save Changes on an edited policy updates it, and a failed save keeps the form open and says so', async () => {
@@ -315,11 +321,15 @@ describe('insurance cards', () => {
     expect(h.toasts.error).toContain(t('medicalRecordsModule.couldNotSaveInsurance'));
     expect(hasDialog(screen(), title)).toBe(true);
     expect(db.table('insurance_policies')[0].plan_name).toBe('PPO');
+    expect(has(screen(), 'PPO')).toBe(true);
 
     h.fault = null;
     await click(byName(dialog(screen(), title), t('medicalRecordsModule.saveChanges'), 'button'));
     expect(db.table('insurance_policies')[0].plan_name).toBe('HMO');
     expect(hasDialog(screen(), title)).toBe(false);
+    // The card shows the saved plan without a reload.
+    expect(has(screen(), 'HMO')).toBe(true);
+    expect(has(screen(), 'PPO')).toBe(false);
   });
 
   it('CONTROL-712AD949D668 CONTROL-8012781C5831 the Take photo / Upload control uploads the picked card photo, shows Uploading while it goes, and reports a refused file', async () => {
@@ -408,6 +418,10 @@ describe('doctors', () => {
     expect(db.table('health_providers')).toHaveLength(1);
     expect(db.table('health_providers')[0]).toMatchObject({ id: 'prov-1', specialty: 'Allergist', name: 'Dr. Sarah Patel' });
     expect(h.toasts.success).toContain(k('saved'));
+    // health_providers is not in the realtime publication: the row shows the saved specialty here.
+    expect(hasDialog(screen(), k('edit'))).toBe(false);
+    expect(has(screen(), 'Allergist')).toBe(true);
+    expect(has(screen(), 'Pediatrician')).toBe(false);
   });
 
   it('CONTROL-2A3A6CE85432 a doctor\'s Delete asks first, deletes on yes, keeps on no, and reports a failed delete', async () => {
@@ -421,11 +435,14 @@ describe('doctors', () => {
     await click(allByName(screen(), t('a11y.delete'), 'button')[0]);
     expect(db.table('health_providers')).toHaveLength(1);
     expect(h.toasts.error).toContain(t('medicalRecordsModule.couldNotDelete'));
+    expect(has(screen(), 'Dr. Sarah Patel')).toBe(true);
 
     h.fault = null;
     await click(allByName(screen(), t('a11y.delete'), 'button')[0]);
     expect(db.table('health_providers')).toEqual([]);
     expect(h.toasts.success).toContain(t('medicalRecordsModule.deleted'));
+    // The deleted doctor leaves the page without a reload.
+    expect(has(screen(), 'Dr. Sarah Patel')).toBe(false);
   });
 
   it('CONTROL-BD6857A7E44E the doctor dialog is titled Add Doctor and closes from its own close without saving', async () => {
@@ -476,6 +493,9 @@ describe('doctors', () => {
       practice_name: 'Elm Pediatrics', phone: '555-0199', fax: '555-0198', email: 'office@elm.test', address: '1 Elm St',
       notes: 'Parking behind', is_primary: true,
     });
+    // The new doctor is on the page without a reload.
+    expect(has(screen(), 'Dr. Lee')).toBe(true);
+    expect(has(screen(), 'Elm Pediatrics')).toBe(true);
   });
 
   it('CONTROL-F92D54D6405E a failed Add Doctor keeps the form open and says it could not save', async () => {
@@ -544,6 +564,9 @@ describe('health profiles', () => {
       family_id: FAMILY, member_id: CHILD.id, updated_by: PARENT.user_id,
       ...Object.fromEntries(entries.map(([, value, column]) => [column, value])),
     });
+    // medical_profiles is not in the realtime publication: the member's card shows the save here.
+    const after = screen();
+    for (const shown of ['O-', 'Penicillin', 'Asthma', 'Braces']) expect(has(after, shown), shown).toBe(true);
   });
 
   it('CONTROL-B72E1EC9A0E2 a failed Save Profile keeps the form open and says it could not save', async () => {
@@ -554,6 +577,7 @@ describe('health profiles', () => {
     expect(h.toasts.error).toContain(t('medicalRecordsModule.couldNotSaveProfile'));
     expect(hasDialog(screen(), t('medicalRecords.healthProfile'))).toBe(true);
     expect(db.table('medical_profiles')).toEqual([]);
+    expect(h.refreshes).toEqual([]);
   });
 
   it('the dental notes field appears only on the dental page', async () => {
