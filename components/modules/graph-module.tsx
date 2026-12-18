@@ -27,7 +27,7 @@ import {
 } from '@/lib/graph/reason';
 import { projectTwinAction } from '@/app/(app)/dashboard/graph/twin-actions';
 import type { Tables } from '@/lib/database.types';
-import { useTranslations } from '@/components/i18n/locale-provider';
+import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 type EntityRow = Tables<'graph_entities'>;
 type EdgeRow = Tables<'graph_edges'>;
@@ -37,6 +37,19 @@ const GRAPH_ENTITY_MAX = 4000;
 const GRAPH_EDGE_MAX = 8000;
 
 const KINDS: EntityKind[] = ['person', 'activity', 'place', 'org', 'event', 'item', 'pet', 'topic', 'other'];
+/** What an edge is saved with when the strength field holds no number. */
+const DEFAULT_WEIGHT = 0.8;
+
+/**
+ * The strength a link is saved with: what was typed, held to 0–1. Zero is a
+ * strength a parent can ask for ("this never ripples on"), so only a field
+ * with no number in it falls back to the default.
+ */
+function edgeWeight(typed: string): number {
+  const value = typed.trim() === '' ? NaN : Number(typed);
+  return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : DEFAULT_WEIGHT;
+}
+
 const KIND_STYLE: Record<string, string> = {
   person: 'text-sky-300 bg-sky-500/10 border-sky-500/30',
   activity: 'text-violet-300 bg-violet-500/10 border-violet-500/30',
@@ -51,6 +64,7 @@ const KIND_STYLE: Record<string, string> = {
 
 export function GraphModule() {
   const t = useTranslations();
+  const plural = usePlural();
   const { familyId, userId } = useApp();
   const { success, error: toastError } = useToast();
 
@@ -234,7 +248,7 @@ export function GraphModule() {
                   {topHubs.map((h) => (
                     <li key={h.entity.id} className="flex items-center justify-between text-sm">
                       <button onClick={() => setSelectedId(h.entity.id)} className="truncate hover:underline">{h.entity.name}</button>
-                      <span className="text-xs text-muted">{h.degree} links</span>
+                      <span className="text-xs text-muted">{plural('graphModule.linkCount', h.degree)}</span>
                     </li>
                   ))}
                 </ul>
@@ -408,7 +422,7 @@ function AddEdgeModal({ familyId, userId, entities, onClose, onSaved, onError }:
   const [sourceId, setSourceId] = useState('');
   const [targetId, setTargetId] = useState('');
   const [relation, setRelation] = useState('');
-  const [weight, setWeight] = useState('0.8');
+  const [weight, setWeight] = useState(String(DEFAULT_WEIGHT));
   const [saving, setSaving] = useState(false);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -420,7 +434,7 @@ function AddEdgeModal({ familyId, userId, entities, onClose, onSaved, onError }:
     const sb = createClient();
     const { error } = await sb.from('graph_edges').insert({
       family_id: familyId, source_id: sourceId, target_id: targetId, relation: rel,
-      weight: Math.min(1, Math.max(0, Number(weight) || 0.8)), created_by: userId,
+      weight: edgeWeight(weight), created_by: userId,
     });
     if (error) { setSaving(false); onError(describeDbError(error)); return; }
     // Written. Stay on "Linking…" while the parent reads the link back onto the
