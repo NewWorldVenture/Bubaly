@@ -252,6 +252,18 @@ describe('a child sends chore proof', () => {
     expect(labelled(screen('photo'), 'Your proof', 'input').field.props.multiple).toBe(false);
   });
 
+  it('CONTROL-E23644B1ABA5 the proof picker can be reached from the keyboard and shows where focus is', () => {
+    const { label, field } = labelled(screen('photo'), 'Your proof', 'input');
+    const classes = String(field.props.className ?? '').split(/\s+/);
+    // display:none takes a control out of the tab order; visually hidden keeps it focusable.
+    expect(classes).not.toContain('hidden');
+    expect(classes).toContain('sr-only');
+    expect(field.props.tabIndex === undefined || Number(field.props.tabIndex) >= 0).toBe(true);
+    // The drop zone the child sees is what lights up when the hidden input has focus.
+    const zone = all(label, 'div')[0];
+    expect(String(zone.props.className)).toMatch(/(^|\s)focus-within:ring-2(\s|$)/);
+  });
+
   it('CONTROL-C2012DD9DB88 the note box is labelled Add a note (optional) and asks what to tell the grown-up', () => {
     const { label, field } = labelled(screen('none'), 'Add a note (optional)', 'textarea');
     expect(text(label)).toBe('Add a note (optional)');
