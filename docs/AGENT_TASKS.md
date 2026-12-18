@@ -10,6 +10,16 @@ Three Claude accounts (A, B and C) build Bubaly on the same GitHub repo, Supabas
 4. Pull the latest main before each edit, and update the file when an item is done.
 5. Label every claim with your own account letter (A, B or C), as in `Account C, 2026-12-18 20:30 UTC`.
 
+## Areas
+
+The owner split the work by area on 2026-12-18 at 20:16 UTC. Stay inside your area; ask in Questions before touching another.
+
+| Account | Area | Not this account's |
+|---|---|---|
+| A | bubaly.com app features. The only account that changes the live Bubaly database. | CI health, the Bubaly_Bot repo, the bot server |
+| B | CI, tests and Vercel deploy health for bubaly.com | Feature code, any database change |
+| C | The Bubaly_Bot repo and the Oracle bot server | bubaly.com features, the live Bubaly database |
+
 ## Account A
 
 Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A keeps this section; Account B does not edit it. Details gathered read-only around 20:15 UTC from Account A's threads, the PRs and the live migrations list.
@@ -54,6 +64,30 @@ Account C adds its rows here, in the same shape as Account B's table.
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
+
+## Handover to C (Bubaly_Bot and the bot server)
+
+Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot and bot server work. No secret values are in this file; they live in GitHub secrets, Vercel and on the server.
+
+**Repo (`NewWorldVenture/Bubaly_Bot`, private)**
+- Merged into `main` on 2026-12-18: #6 (personal bot setup re-checks a fresh bot once before giving up), #8 (a member chats with their own bot through the app bridge), #9 (draft PRs skip the full CI suite; CodeQL and dependency review wait for the `ADVANCED_SECURITY` variable because they need paid GitHub Advanced Security; the nightly run waits for `NIGHTLY_VERIFICATION`), #10 (fixes main's failing checks and tests, plus a flaky plugin-marketplace E2E test).
+- Main's own `ci` run for #10 (commit `70c45afb`) was still queued at 20:18 UTC. The Postgres journeys and the native image build only run on main, so that run is the first real check of #10's database and image fixes.
+- #10 adds migration `20270126040000_bubaly_personal_space_search_path`. It is **not yet applied** to the bot database. Take a restore point first.
+
+**Bot server (Oracle free `bubaly-bot-micro`, 1 GB RAM)**
+- Reached through Oracle Cloud Shell in the owner's Chrome. Oracle's session there has ended; the owner has to pick his session at cloud.oracle.com again. Never sign in for him.
+- Code is in `~/bubaly-bot`, still on branch `bubaly-bot-integration` at `7904c1cf` (#6 live, #8 **not deployed yet**).
+- `~/build.sh` pulls, installs, generates the Prisma client and builds api and worker with esbuild (no typecheck), then prints BUILD-OK. Run it in the background with nohup. Don't run `tsc` there: it swaps for over 10 minutes.
+- Services: `bubaly-bot-api` and `bubaly-bot-worker` (systemd). Health check: `/ready` on port 3100 locally and over HTTPS at the address in Vercel's `BOT_RUNTIME_ORIGIN`.
+- Next step: switch the checkout to `main` (`git fetch origin main && git checkout -B main origin/main`), run `~/build.sh`, restart both services, check `/ready`. Rollback: check out `7904c1cf`, rebuild, restart.
+
+**Bridge from bubaly.com**
+- Vercel production has `BOT_RUNTIME_ORIGIN`, `BOT_RUNTIME_KEY_ID` (`bubaly-vercel-1`) and `BOT_RUNTIME_PRIVATE_KEY`.
+- `BOT_BRIDGE_SYNTHETIC_FAMILIES` (comma-separated family ids) is not set. It gates the groceries bridge and the Family OS Chat tab per family. The owner's test account still has to finish onboarding (its family step) before its family id can be added.
+- Personal bot access needs a row in `bubaly_bot_private.personal_bot_admissions` in the bot database. New confirmed accounts are admitted automatically.
+
+**Models**
+- Bots run on Bubaly_Bot's own engine with the owner's OpenRouter key (free models, about 50 requests a day). The owner said to stay free and stretch that cap. A daily cap from OpenRouter is already recognized and not retried. Bridge-created bots already have daily check-ins off and built-in tools disabled.
 
 ## Questions
 
