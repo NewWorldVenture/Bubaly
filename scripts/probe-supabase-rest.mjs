@@ -50,7 +50,9 @@ const probes = [
   ['apikey=service_role + bearer service_role', { apikey: keys.service_role, Authorization: `Bearer ${keys.service_role}` }],
   ['apikey=publishable', { apikey: keys.publishable }],
   ['apikey=publishable + bearer publishable', { apikey: keys.publishable, Authorization: `Bearer ${keys.publishable}` }],
-  // audit-supabase-schema sends opaque sb_secret_ keys as apikey only.
+  // audit-supabase-schema sends an opaque service_role key (sb_secret_…) as
+  // apikey only, with no bearer.
+  ['apikey=service_role', { apikey: keys.service_role }],
   ['apikey=secret', { apikey: keys.secret }],
   ['apikey=secret + bearer secret', { apikey: keys.secret, Authorization: `Bearer ${keys.secret}` }],
 ];

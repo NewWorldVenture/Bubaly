@@ -43,7 +43,7 @@ const getRows = async (resource, label) => {
     rows.push(...page);
     if (page.length < PAGE) return rows;
   }
-  console.error(`${label} returned more than ${MAX_PAGES * PAGE} rows; refusing to page further.`);
+  console.error(`${label} filled all ${MAX_PAGES} pages (${MAX_PAGES * PAGE} rows) without a short page; refusing to page further.`);
   process.exit(1);
 };
 

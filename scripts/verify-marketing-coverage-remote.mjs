@@ -38,7 +38,7 @@ async function getRows(resource, label) {
     rows.push(...page);
     if (page.length < PAGE) return rows;
   }
-  throw new Error(`${label} returned more than ${MAX_PAGES * PAGE} rows; refusing to page further.`);
+  throw new Error(`${label} filled all ${MAX_PAGES} pages (${MAX_PAGES * PAGE} rows) without a short page; refusing to page further.`);
 }
 
 function record(value) {
