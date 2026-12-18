@@ -139,7 +139,6 @@ const STILL_UNCONFIRMED = [
   'components/modules/voting-module.tsx::vote',
   'components/modules/watchlist-module.tsx::castVote',
   'components/modules/weather-module.tsx::removeCity',
-  'components/vacations/trip-packing.tsx::remove',
 ];
 
 // Asks that are still hardcoded English. This list is EMPTY and stays empty: all

@@ -25,7 +25,11 @@ vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/m
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// useConfirm answers h.confirmAnswer and records what it was asked.
+const asked = vi.hoisted(() => [] as { title: string; body?: string }[]);
+vi.mock('@/components/ui/confirm', async () => ({
+  useConfirm: () => async (request: { title: string; body?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
@@ -84,6 +88,7 @@ beforeEach(() => {
   h.db = db;
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true; h.timeZone = 'UTC';
+  asked.splice(0);
   db.seed('vacations', [{
     id: TRIP, family_id: FAMILY, title: 'Lisbon week', kind: 'domestic', is_international: true,
     start_date: '2026-10-20', end_date: '2026-10-24',
@@ -210,6 +215,36 @@ describe('the packing tab', () => {
     expect(has(after, 'Sunscreen')).toBe(false);
     expect(has(after, 'Swimsuit')).toBe(true);
     expect(h.toasts.error).toEqual([]);
+  });
+
+  it('an item’s delete button asks first, naming the item, and declining keeps it', async () => {
+    seedList([
+      { id: 'item-1', name: 'Sunscreen', category: 'toiletries' },
+      { id: 'item-2', name: 'Swimsuit', category: 'beach' },
+    ]);
+    h.confirmAnswer = false;
+    const del = nodes(itemRow(view(), 'Sunscreen')!.props.children as ReactNode).find((n) => n.type === 'button')!;
+
+    await click(del);
+
+    expect(asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Sunscreen' }), body: t('confirm.cannotBeUndone') }]);
+    expect(db.table('vacation_packing_items').map((r) => r.id)).toEqual(['item-1', 'item-2']);
+    expect(has(view(), 'Sunscreen')).toBe(true);
+
+    h.confirmAnswer = true;
+    await click(nodes(itemRow(view(), 'Sunscreen')!.props.children as ReactNode).find((n) => n.type === 'button')!);
+    expect(db.table('vacation_packing_items').map((r) => r.id)).toEqual(['item-2']);
+    expect(has(view(), 'Sunscreen')).toBe(false);
+  });
+
+  it('an item’s delete button is shown on touch and on keyboard focus, not only on hover', () => {
+    seedList([{ id: 'item-1', name: 'Sunscreen', category: 'toiletries' }]);
+    const del = nodes(itemRow(view(), 'Sunscreen')!.props.children as ReactNode).find((n) => n.type === 'button')!;
+    const classes = String(del.props.className).split(/\s+/);
+
+    // display:none (`hidden`) cannot be focused and has no hover on a phone.
+    expect(classes).not.toContain('hidden');
+    expect(classes).toEqual(expect.arrayContaining(['opacity-100', 'sm:opacity-0', 'sm:group-hover:opacity-100', 'focus-visible:opacity-100', 'coarse:opacity-100']));
   });
 
   it('a delete that removes no row says the change was not saved and keeps the item listed', async () => {
