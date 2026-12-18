@@ -28,6 +28,10 @@ export function TripConcierge({ vacationId }: { vacationId: string }) {
   // a second conversation beside the one that failed to load, and the first
   // would look lost. So sending waits until the history is known.
   const [loadFailed, setLoadFailed] = useState(false);
+  // Nor is a history still loading: a question sent before it answers would
+  // carry no conversation id (so the route starts a second conversation) and
+  // the history landing afterwards would replace it on screen.
+  const [loaded, setLoaded] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [building, setBuilding] = useState(false);
@@ -40,6 +44,7 @@ export function TripConcierge({ vacationId }: { vacationId: string }) {
     // And a trip with no conversation yet starts empty, not showing the last one.
     setConversationId(null);
     setMessages([]);
+    setLoaded(false);
     (async () => {
       const sb = createClient();
       const { data: convo, error: convoError } = await sb.from('vacation_ai_conversations').select('id').eq('family_id', familyId).eq('vacation_id', vacationId).order('updated_at', { ascending: false }).limit(1).maybeSingle();
@@ -52,23 +57,26 @@ export function TripConcierge({ vacationId }: { vacationId: string }) {
         if (msgsError) { setLoadFailed(true); return; }
         setMessages((msgs ?? []).filter((m) => m.role === 'user' || m.role === 'assistant') as Msg[]);
       }
+      setLoaded(true);
     })();
     return () => { active = false; };
   }, [familyId, vacationId]);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
 
-  async function send(text: string) {
-    if (!text.trim() || busy || loadFailed) return;
+  // `typed`: the question came from the box, so a failure puts it back there
+  // rather than losing what the family wrote.
+  async function send(text: string, typed = false) {
+    if (!text.trim() || !loaded || busy || loadFailed) return;
     setBusy(true);
     setMessages((m) => [...m, { role: 'user', content: text }]);
     setInput('');
     try {
       const res = await fetch('/api/vacations/ai', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'concierge', vacationId, conversationId, message: text }) });
       const data = await res.json();
-      if (!res.ok) { toastError(data.error || 'Failed'); setMessages((m) => m.slice(0, -1)); }
+      if (!res.ok) { toastError(data.error || 'Failed'); setMessages((m) => m.slice(0, -1)); if (typed) setInput((current) => current || text); }
       else { setConversationId(data.conversationId); setMessages((m) => [...m, { role: 'assistant', content: data.reply }]); }
-    } catch { toastError(t('tripConcierge.networkError')); setMessages((m) => m.slice(0, -1)); }
+    } catch { toastError(t('tripConcierge.networkError')); setMessages((m) => m.slice(0, -1)); if (typed) setInput((current) => current || text); }
     setBusy(false);
   }
 
@@ -111,7 +119,7 @@ export function TripConcierge({ vacationId }: { vacationId: string }) {
             <Sparkles className="mx-auto h-8 w-8 text-brand-text/60" />
             <p className="mt-2 text-sm text-muted">{t('tripConcierge.yourPersonalTravelAgentAskAnything')}</p>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {QUICK.map((q) => <button key={q} onClick={() => send(q)} className="rounded-xl border border-border bg-elevated/40 p-3 text-left text-sm hover:border-brand/40">{q}</button>)}
+              {QUICK.map((q) => <button key={q} type="button" onClick={() => send(q)} disabled={!loaded} className="rounded-xl border border-border bg-elevated/40 p-3 text-left text-sm hover:border-brand/40 disabled:opacity-60">{q}</button>)}
             </div>
           </div>
         ) : (
@@ -127,10 +135,10 @@ export function TripConcierge({ vacationId }: { vacationId: string }) {
         )}
       </div>
 
-      <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-center gap-2">
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('tripConcierge.askYourConcierge')} disabled={busy || loadFailed}
+      <form onSubmit={(e) => { e.preventDefault(); send(input, true); }} className="flex items-center gap-2">
+        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={t('tripConcierge.askYourConcierge')} disabled={busy || loadFailed || !loaded}
           className="h-11 flex-1 rounded-xl border border-border bg-surface/60 px-4 text-sm focus-ring" />
-        <Button type="submit" size="icon" loading={busy} disabled={!input.trim() || loadFailed} aria-label={t('a11y.send')}><Send className="h-4 w-4" aria-hidden /></Button>
+        <Button type="submit" size="icon" loading={busy} disabled={!input.trim() || loadFailed || !loaded} aria-label={t('a11y.send')}><Send className="h-4 w-4" aria-hidden /></Button>
       </form>
     </div>
   );

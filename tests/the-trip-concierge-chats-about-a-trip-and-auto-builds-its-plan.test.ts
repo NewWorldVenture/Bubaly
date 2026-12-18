@@ -230,6 +230,29 @@ describe('the trip concierge', () => {
     expect(bodies()[1]).toEqual({ action: 'concierge', vacationId: TRIP, conversationId: 'convo-new', message: 'Do we need a booking?' });
   });
 
+  it('CONTROL-F38E3FA2CD01 a quick prompt pressed while the history is still loading waits for it instead of starting a second conversation', async () => {
+    seedConversation();
+    let open!: () => void;
+    gate = new Promise<void>((resolve) => { open = resolve; });
+    const loading = screen();
+    // The empty state is on screen while the read is in flight.
+    const prompt = byName(loading, QUICK[2], 'button');
+    replies = [{ status: 200, body: { conversationId: 'convo-new', reply: 'Visit the aquarium.' } }];
+    await click(prompt);
+    expect(prompt.props.disabled).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    open();
+    await settle();
+    const loaded = screen();
+    expect(bubbles(loaded)).toEqual(['Is the museum open on Monday?', 'It is closed on Mondays.']);
+    // Once it is known, asking continues the family's existing conversation.
+    change(chatInput(loaded), 'And on Tuesday?');
+    await submit(form(screen()));
+    expect(bodies()).toEqual([{ action: 'concierge', vacationId: TRIP, conversationId: CONVO, message: 'And on Tuesday?' }]);
+    expect(bubbles(screen())).toEqual(['Is the museum open on Monday?', 'It is closed on Mondays.', 'And on Tuesday?', 'Visit the aquarium.']);
+  });
+
   it('CONTROL-544A09EB5DEF submitting the chat form sends the typed question in the existing conversation and shows the reply', async () => {
     seedConversation();
     const tree = await mounted();
@@ -260,7 +283,7 @@ describe('the trip concierge', () => {
     expect(chatInput(after).props.disabled).toBe(false);
   });
 
-  it('CONTROL-544A09EB5DEF a refused or failed question is reported and taken off the screen', async () => {
+  it('CONTROL-544A09EB5DEF a refused or failed question is reported, taken off the screen, and the typed text is kept to try again', async () => {
     const tree = await mounted();
     change(chatInput(tree), 'Plan a beach day');
     replies = [{ status: 502, body: { error: 'AI is temporarily unavailable.' } }];
@@ -268,13 +291,15 @@ describe('the trip concierge', () => {
     expect(h.toasts.error).toEqual(['AI is temporarily unavailable.']);
     let after = screen();
     expect(bubbles(after)).toEqual([]);
+    expect(chatInput(after).props.value).toBe('Plan a beach day');
+    expect(sendButton(after).props.disabled).toBe(false);
 
-    change(chatInput(after), 'Plan a beach day');
     replies = [];
-    await submit(form(screen()));
+    await submit(form(after));
     expect(h.toasts.error).toEqual(['AI is temporarily unavailable.', t('tripConcierge.networkError')]);
     after = screen();
     expect(bubbles(after)).toEqual([]);
+    expect(chatInput(after).props.value).toBe('Plan a beach day');
     expect(bodies().map((b) => b.message)).toEqual(['Plan a beach day', 'Plan a beach day']);
   });
 
