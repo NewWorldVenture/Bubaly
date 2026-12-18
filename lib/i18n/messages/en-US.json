@@ -11475,6 +11475,8 @@
   "planningModule.urgency.soon": "Coming up",
   "planningModule.urgency.later": "On the horizon",
   "planningModule.couldNotGenerate": "Could not generate plans",
+  "planningModule.dismissPlanQ": "Dismiss “{name}”?",
+  "planningModule.dismissPlanBody": "It won’t be prepared again when you generate plans, and its steps go with it.",
   "platform.archive": "Archive",
   "platform.body": "Body",
   "platform.couldNotLoadTheMarketing": "Could not load the marketing platform control center. Refresh and try again.",

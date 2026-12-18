@@ -11293,6 +11293,8 @@
   "planning.prepPlansReadyMany": "{count} voorbereidingsplannen klaar",
   "planningModule.addATripABirthday": "Voeg een reis, een verjaardag of een document met een vervaldatum toe en genereer plannen. De assistent rekent vanaf elke datum terug naar stappen met een tijd en een volgorde.",
   "planningModule.couldNotGenerate": "Plannen konden niet worden gemaakt",
+  "planningModule.dismissPlanQ": "“{name}” negeren?",
+  "planningModule.dismissPlanBody": "Het wordt niet opnieuw voorbereid wanneer je plannen maakt, en de stappen verdwijnen mee.",
   "planningModule.couldNotLoadPrepPlans": "Kon de voorbereidingsplannen niet laden. Ververs en probeer het opnieuw.",
   "planningModule.nothingOnTheHorizonYet": "Nog niets in zicht — voeg een reis, verjaardag of documentdatum toe.",
   "planningModule.planDismissed": "Plan afgewezen",

@@ -11295,6 +11295,8 @@
   "planning.prepPlansReadyMany": "{count} plans de préparation prêts",
   "planningModule.addATripABirthday": "Ajoutez un voyage, un anniversaire ou un document avec une date d’expiration, puis générez des plans. L’assistant remonte le temps depuis chaque date pour en faire des étapes datées et ordonnées.",
   "planningModule.couldNotGenerate": "Impossible de générer les plans",
+  "planningModule.dismissPlanQ": "Ignorer « {name} » ?",
+  "planningModule.dismissPlanBody": "Il ne sera plus préparé lorsque vous générerez des plans, et ses étapes disparaîtront avec lui.",
   "planningModule.couldNotLoadPrepPlans": "Impossible de charger les plans de préparation. Actualisez et réessayez.",
   "planningModule.nothingOnTheHorizonYet": "Rien à l’horizon pour l’instant — ajoutez un voyage, un anniversaire ou une date de document.",
   "planningModule.planDismissed": "Plan écarté",

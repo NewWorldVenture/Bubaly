@@ -11294,6 +11294,8 @@
   "planning.prepPlansReadyMany": "{count} planos de preparação prontos",
   "planningModule.addATripABirthday": "Acrescente uma viagem, um aniversário ou um documento com data de validade e gere planos. O assistente trabalha para trás a partir de cada data, transformando-a em passos ordenados e com hora.",
   "planningModule.couldNotGenerate": "Não foi possível gerar os planos",
+  "planningModule.dismissPlanQ": "Ignorar «{name}»?",
+  "planningModule.dismissPlanBody": "Não voltará a ser preparado quando gerar planos, e os seus passos desaparecem com ele.",
   "planningModule.couldNotLoadPrepPlans": "Não foi possível carregar os planos de preparação. Atualize e tente novamente.",
   "planningModule.nothingOnTheHorizonYet": "Ainda nada no horizonte — adicione uma viagem, um aniversário ou a data de um documento.",
   "planningModule.planDismissed": "Plano descartado",

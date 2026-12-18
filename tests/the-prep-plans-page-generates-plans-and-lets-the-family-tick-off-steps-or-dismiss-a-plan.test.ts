@@ -25,13 +25,17 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const generatePrepPlansAction = vi.hoisted(() => vi.fn());
+// What useConfirm() was asked, so a test can read the question the person saw.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/module-harness')).realtimeQueryModule(h));
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
@@ -80,6 +84,7 @@ beforeEach(() => {
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true; h.timeZone = TZ;
   generatePrepPlansAction.mockReset();
+  asked.length = 0;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
@@ -267,5 +272,70 @@ describe('the Prep Plans page', () => {
     const chargers = link(stepRow(tree, 'Pack chargers'));
     expect(chargers.props.href).toBe('#');
     expect(String(chargers.props.className)).toContain('line-through');
+  });
+
+  it('plans the assistant just generated appear on the page without a reload', async () => {
+    // The real action writes the rows on the server and answers a count.
+    generatePrepPlansAction.mockImplementationOnce(async () => {
+      seedPlans();
+      return { ok: true, plans: 2 };
+    });
+    let tree = screen();
+    expect(has(tree, t('planning.nothingToPrepYet'))).toBe(true);
+    await click(allByName(tree, 'Generate plans', 'button')[1]);
+    tree = screen();
+    expect(has(tree, t('planning.nothingToPrepYet'))).toBe(false);
+    expect(text(card(tree, 'Lisbon trip'))).toContain('in 3 days · 1/2 done');
+    expect(text(card(tree, 'Ben’s birthday'))).toContain('today');
+  });
+
+  it('a generate request that fails outright gives the button back and says so', async () => {
+    seedPlans();
+    generatePrepPlansAction.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(headerGenerate(screen()), 'Generate plans', 'button'));
+    const tree = screen();
+    expect(byName(headerGenerate(tree), 'Generate plans', 'button').props.disabled).toBe(false);
+    expect(allByName(tree, 'Looking ahead…', 'button')).toEqual([]);
+    expect(h.toasts.error).toEqual([t('planningModule.couldNotGenerate')]);
+  });
+
+  it('dismissing a plan asks first, keeps it when the person cancels, and takes it off the page when they confirm', async () => {
+    seedPlans();
+    h.confirmAnswer = false;
+    await click(byName(card(screen(), 'Lisbon trip'), t('planning.dismissPlan'), 'button'));
+    expect(asked).toEqual([{
+      title: t('planningModule.dismissPlanQ', { name: 'Lisbon trip' }),
+      body: t('planningModule.dismissPlanBody'),
+      confirmLabel: t('planning.dismissPlan'),
+    }]);
+    expect(asked[0].title).toBe('Dismiss “Lisbon trip”?');
+    expect(plan('plan-trip').status).toBe('active');
+    expect(h.toasts.success).toEqual([]);
+    expect(has(screen(), 'Lisbon trip')).toBe(true);
+    h.confirmAnswer = true;
+    await click(byName(card(screen(), 'Lisbon trip'), t('planning.dismissPlan'), 'button'));
+    expect(asked).toHaveLength(2);
+    expect(plan('plan-trip').status).toBe('dismissed');
+    const tree = screen();
+    expect(has(tree, 'Lisbon trip')).toBe(false);
+    expect(has(tree, 'Book airport parking')).toBe(false);
+    expect(text(card(tree, 'Ben’s birthday'))).toContain('today');
+    expect(h.toasts.success).toEqual([t('planningModule.planDismissed')]);
+  });
+
+  it('ticking a step off shows it done on the page, and unticking shows it open again', async () => {
+    seedPlans();
+    await click(checkbox(stepRow(screen(), 'Book airport parking')));
+    let tree = screen();
+    let row = stepRow(tree, 'Book airport parking');
+    expect(checkbox(row).props['aria-label']).toBe(t('uiText.markNotDone'));
+    expect(String(link(row).props.className)).toContain('line-through');
+    expect(text(card(tree, 'Lisbon trip'))).toContain('2/2 done');
+    await click(checkbox(stepRow(tree, 'Pack chargers')));
+    tree = screen();
+    row = stepRow(tree, 'Pack chargers');
+    expect(checkbox(row).props['aria-label']).toBe(t('uiText.markDone'));
+    expect(String(link(row).props.className)).not.toContain('line-through');
+    expect(text(card(tree, 'Lisbon trip'))).toContain('1/2 done');
   });
 });

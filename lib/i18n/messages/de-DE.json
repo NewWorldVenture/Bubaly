@@ -11293,6 +11293,8 @@
   "planning.prepPlansReadyMany": "{count} Vorbereitungspläne bereit",
   "planningModule.addATripABirthday": "Fügen Sie eine Reise, einen Geburtstag oder ein Dokument mit Ablaufdatum hinzu und lassen Sie Pläne erzeugen. Der Assistent rechnet von jedem Datum rückwärts in zeitlich geordnete Schritte.",
   "planningModule.couldNotGenerate": "Pläne konnten nicht erstellt werden",
+  "planningModule.dismissPlanQ": "„{name}“ verwerfen?",
+  "planningModule.dismissPlanBody": "Er wird beim Erstellen neuer Pläne nicht wieder vorbereitet, und seine Schritte verschwinden mit ihm.",
   "planningModule.couldNotLoadPrepPlans": "Fehler beim Laden: die Vorbereitungspläne. Bitte aktualisieren und erneut versuchen.",
   "planningModule.nothingOnTheHorizonYet": "Noch nichts in Sicht – fügen Sie eine Reise, einen Geburtstag oder ein Dokumentdatum hinzu.",
   "planningModule.planDismissed": "Plan verworfen",
