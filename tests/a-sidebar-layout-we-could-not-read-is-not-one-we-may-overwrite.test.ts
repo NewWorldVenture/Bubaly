@@ -45,6 +45,8 @@ vi.mock('react', async (original) => ({
 }));
 vi.mock('@/app/(app)/dashboard/navigation-actions', () => ({ loadSidebarPrefs: mocks.load, saveSidebarNavAction: mocks.save }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: mocks.success, error: mocks.error }) }));
+// Reset asks first; the member says yes, so each case reaches the write gate under test.
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 vi.mock('@/components/i18n/locale-provider', async () => {
   const { SOURCE_MESSAGES, translate } = await import('@/lib/i18n/messages');
   return { useFamilyTimeZone: () => undefined, useTranslations: () => (key: string, vars?: Record<string, string | number>) => translate(SOURCE_MESSAGES, key, vars) };

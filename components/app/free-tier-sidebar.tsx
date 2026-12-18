@@ -27,6 +27,7 @@ import {
 } from '@/lib/navigation/customize';
 import { Modal } from '@/components/ui/modal';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { ServiceTooltip, useServiceDescriptions } from '@/components/services/service-tooltip';
 import { cn } from '@/lib/utils/cn';
 import { loadSidebarPrefs, saveSidebarNavAction } from '@/app/(app)/dashboard/navigation-actions';
@@ -186,21 +187,30 @@ function useSidebarNav() {
   }, [childMap, loaded, t]);
 
   /** Reset the whole sidebar to the plan default — top-level keys AND every
-   *  group's sub-page layout — matching the Settings › Navigation Choices reset. */
-  const resetToDefault = useCallback((): Promise<{ ok: boolean; error?: string }> => {
-    if (!loaded) return Promise.resolve({ ok: false, error: t('outcomeDiscovery.navigationUnavailable') });
+   *  group's sub-page layout — matching the Settings › Navigation Choices reset.
+   *  A reset the server refuses puts the member's layout back (screen, cache and
+   *  broadcast): left on the defaults, the next pin would save defaults + pin
+   *  wholesale over the layout the server still holds. */
+  const resetToDefault = useCallback(async (): Promise<{ ok: boolean; error?: string }> => {
+    if (!loaded) return { ok: false, error: t('outcomeDiscovery.navigationUnavailable') };
+    const show = (nav: string[], children: NavChildMap) => {
+      setKeysState(nav);
+      setChildMap(children);
+      try {
+        window.localStorage.setItem(SIDEBAR_NAV_STORAGE_KEY, JSON.stringify(nav));
+        window.localStorage.setItem(SIDEBAR_NAV_CHILDREN_STORAGE_KEY, JSON.stringify(children));
+      } catch { /* ignore */ }
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(SIDEBAR_NAV_EVENT, { detail: { nav, children } }));
+      }
+    };
+    const previous = { nav: keys, children: childMap };
     const clean = [...DEFAULT_SIDEBAR_NAV_KEYS];
-    setKeysState(clean);
-    setChildMap({});
-    try {
-      window.localStorage.setItem(SIDEBAR_NAV_STORAGE_KEY, JSON.stringify(clean));
-      window.localStorage.setItem(SIDEBAR_NAV_CHILDREN_STORAGE_KEY, JSON.stringify({}));
-    } catch { /* ignore */ }
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent(SIDEBAR_NAV_EVENT, { detail: { nav: clean, children: {} } }));
-    }
-    return saveSidebarNavAction({ keys: clean, children: {} });
-  }, [loaded, t]);
+    show(clean, {});
+    const res = await saveSidebarNavAction({ keys: clean, children: {} });
+    if (!res.ok) show(previous.nav, previous.children);
+    return res;
+  }, [keys, childMap, loaded, t]);
 
   const items = useMemo(
     () => resolveNavKeys(keys, DEFAULT_SIDEBAR_NAV_KEYS, ALL_SERVICES_KEYS)
@@ -358,6 +368,7 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
   const t = useTranslations();
   const { familyId, userId, unreadMessages, role, isSuperAdmin, planLevel, featureTiers } = useApp();
   const { error: toastError, success } = useToast();
+  const askConfirm = useConfirm();
   const [allOpen, setAllOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const liveUnread = useLiveUnread(unreadMessages, familyId, userId);
@@ -413,12 +424,14 @@ export function FreeTierSidebar({ onLocked }: { onLocked: (item: NavItem) => voi
 
   const reset = useCallback(async () => {
     if (isDefaultLayout) return;
+    // One tap here discards the member's whole layout, sub-pages included.
+    if (!(await askConfirm({ title: t('navigationChoices.resetQ'), body: t('navigationChoices.resetBody') }))) return;
     setBusy(true);
     const res = await resetToDefault();
     setBusy(false);
     if (!res.ok) { toastError(res.error ?? 'Could not reset your sidebar.'); return; }
     success(t('freeTierSidebar.sidebarResetToYourPlan'));
-  }, [isDefaultLayout, resetToDefault, toastError, success, t]);
+  }, [isDefaultLayout, askConfirm, resetToDefault, toastError, success, t]);
 
   return (
     <>

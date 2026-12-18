@@ -340,4 +340,44 @@ describe('the sidebar', () => {
     m.pathname = '/dashboard/settings/profile';
     expect(String(byName(rail(screen()), 'Settings', 'a').props.className)).toContain('bg-brand/15');
   });
+
+  it('Reset asks before it replaces the member’s layout, and keeps the layout when they decline', async () => {
+    const opened = await allServices(await mounted());
+    h.confirmAnswer = false;
+    await click(byName(openDialog(opened), 'Reset', 'button'));
+    expect(m.asked).toEqual([{
+      title: 'Reset your sidebar to the default layout?',
+      body: 'Your order, the destinations you removed and every sub-page change will be replaced by the default layout.',
+    }]);
+    expect(m.save).not.toHaveBeenCalled();
+    const kept = screen();
+    expect(railHrefs(kept)).toContain('/dashboard/notes');
+    expect(railHrefs(kept)).not.toContain('/dashboard/calendar');
+    expect(h.toasts.success).toEqual([]);
+
+    h.confirmAnswer = true;
+    await click(byName(openDialog(kept), 'Reset', 'button'));
+    expect(m.asked).toHaveLength(2);
+    expect(lastSave()).toEqual({ keys: DEFAULT_SIDEBAR_NAV_KEYS, children: {} });
+    expect(railHrefs(screen())).not.toContain('/dashboard/notes');
+  });
+
+  it('a reset the server refuses puts the member’s layout back on the rail, so the next pin is added to it and not to the defaults', async () => {
+    const SUB_PAGES = { '/dashboard/meals': ['/dashboard/recipes'] };
+    m.load.mockResolvedValue({ nav: REAL_LAYOUT, children: SUB_PAGES });
+    const opened = await allServices(await mounted());
+    m.save.mockResolvedValueOnce({ ok: false, error: 'Saving is down' });
+
+    await click(byName(openDialog(opened), 'Reset', 'button'));
+    expect(h.toasts.error).toEqual(['Saving is down']);
+    const after = screen();
+    expect(railHrefs(after)).toContain('/dashboard/notes');
+    expect(railHrefs(after)).not.toContain('/home');
+    expect(JSON.parse(storage.get(SIDEBAR_NAV_STORAGE_KEY)!)).toEqual(REAL_LAYOUT);
+    expect(broadcasts.at(-1)).toEqual({ nav: REAL_LAYOUT, children: SUB_PAGES });
+    expect(byName(openDialog(after), 'Reset', 'button').props.disabled).toBe(false);
+
+    await click(byName(openDialog(after), 'Pin Pets to sidebar', 'button'));
+    expect(lastSave()).toEqual({ keys: [...REAL_LAYOUT, '/dashboard/pets'] });
+  });
 });
