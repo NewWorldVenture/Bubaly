@@ -575,4 +575,110 @@ describe('the family knowledge base', () => {
     resetHookSlots(h.hooks);
     expect(labels(screen())).toEqual(['Shoe size', 'Wi-Fi password']);
   });
+
+  // ── what the screen shows after a write ────────────────────────────────────
+  // `family_facts` has no realtime event, so the page itself has to re-read.
+
+  it('a fact that was just added is on the list, and an edited fact shows its new value', async () => {
+    seed(SHOE);
+    await openAdd();
+    change(field(screen(), 'Label'), 'Dentist');
+    change(field(screen(), 'Value'), 'Dr. Ito');
+    change(field(screen(), 'Category'), 'contact');
+    await submit(form(screen()));
+    expect(h.toasts.success).toEqual(['Saved to family memory']);
+    expect(labels(screen())).toEqual(['Dentist', 'Shoe size']);
+    expect(text(row(screen(), 'Dentist'))).toContain('Dr. Ito');
+
+    const open = await openEdit('Shoe size');
+    change(field(open, 'Value'), 'US 3');
+    change(field(screen(), 'Label'), 'Shoe size (school)');
+    await submit(form(screen()));
+    expect(h.toasts.success).toEqual(['Saved to family memory', 'Updated']);
+    expect(labels(screen())).toEqual(['Dentist', 'Shoe size (school)']);
+    expect(text(row(screen(), 'Shoe size (school)'))).toContain('US 3');
+    expect(text(screen())).not.toContain('US 2');
+
+    // A refused save re-reads nothing and leaves the list as it was.
+    const reads = h.refreshes.length;
+    actions.saveFactAction.mockResolvedValueOnce({ ok: false, error: 'Could not save that memory.' });
+    await openAdd();
+    change(field(screen(), 'Label'), 'Refused');
+    change(field(screen(), 'Value'), 'Nope');
+    await submit(form(screen()));
+    expect(h.refreshes).toHaveLength(reads);
+    expect(labels(screen())).toEqual(['Dentist', 'Shoe size (school)']);
+  });
+
+  it('a pinned fact moves to the top of its category and its button becomes Unpin, and unpinning puts it back', async () => {
+    seed(SHOE, BOOTS);
+    expect(labels(screen())).toEqual(['Boot size', 'Shoe size']);
+    await click(byName(row(screen(), 'Shoe size'), 'Pin', 'button'));
+    expect(labels(screen())).toEqual(['Shoe size', 'Boot size']);
+    expect(allByName(row(screen(), 'Shoe size'), 'Pin', 'button')).toHaveLength(0);
+    expect(String(row(screen(), 'Shoe size').props.className)).toContain('border-brand/30');
+
+    await click(byName(row(screen(), 'Shoe size'), 'Unpin', 'button'));
+    expect(actions.setFactPinnedAction.mock.calls).toEqual([['fact-shoe', true], ['fact-shoe', false]]);
+    expect(labels(screen())).toEqual(['Boot size', 'Shoe size']);
+    expect(byName(row(screen(), 'Shoe size'), 'Pin', 'button').props.title).toBe('Pin');
+  });
+
+  it('a removed fact leaves the list, and a refused removal leaves it there', async () => {
+    seed(SHOE, DOCTOR);
+    actions.forgetFactAction.mockResolvedValueOnce({ ok: false, error: 'Could not remove that memory.' });
+    await click(byName(row(screen(), 'Shoe size'), 'Remove', 'button'));
+    expect(labels(screen())).toEqual(['Pediatrician', 'Shoe size']);
+    expect(h.refreshes).toEqual([]);
+
+    await click(byName(row(screen(), 'Shoe size'), 'Remove', 'button'));
+    expect(h.toasts.success).toEqual(['Removed']);
+    expect(labels(screen())).toEqual(['Pediatrician']);
+    expect(text(screen())).not.toContain('US 2');
+  });
+
+  it('a search or filter that matches nothing says No matches, not that nothing has been saved', async () => {
+    seed(SHOE, DOCTOR);
+    const search = () => nodes(screen()).filter((node) => node.type === 'input' && node.props.placeholder === 'Search facts…')[0];
+    change(search(), 'zebra');
+    const none = screen();
+    expect(rows(none)).toHaveLength(0);
+    expect(text(none)).toContain('No matches');
+    expect(text(none)).toContain('Try a different search or clear the filter.');
+    expect(text(none)).not.toContain('Nothing saved yet');
+    // Only the header's Add remains; nothing invites a "first" fact.
+    expect(allByName(none, 'Add a fact', 'button')).toHaveLength(1);
+
+    change(search(), '');
+    await click(byName(screen(), 'Ben', 'button'));
+    expect(text(screen())).toContain('No matches');
+    expect(text(screen())).not.toContain('Nothing saved yet');
+    await click(byName(screen(), 'Everyone', 'button'));
+    expect(labels(screen())).toEqual(['Pediatrician', 'Shoe size']);
+    expect(text(screen())).not.toContain('No matches');
+  });
+
+  it('a copy the browser refuses says so and shows no tick', async () => {
+    seed(SHOE);
+    clipboard.writeText.mockRejectedValueOnce(new Error('NotAllowedError'));
+    await click(byName(row(screen(), 'Shoe size'), 'Copy value', 'button'));
+    expect(h.toasts.error).toEqual(['Could not copy']);
+    const icons = nodes(byName(row(screen(), 'Shoe size'), 'Copy value', 'button')).map((node) => node.type);
+    expect(icons).toContain(Copy);
+    expect(icons).not.toContain(Check);
+  });
+
+  it('each filter chip says whether it is the selected one', async () => {
+    seed(SHOE, PIZZA);
+    const pressed = () => Object.fromEntries(nodes(screen())
+      .filter((node) => node.type === 'button' && String(node.props.className).includes('text-xs'))
+      .map((node) => [text(node), node.props['aria-pressed']]));
+    expect(Object.keys(pressed())).toHaveLength(4 + 1 + FACT_CATEGORY_ORDER.length);
+    expect(Object.entries(pressed()).filter(([, on]) => on === true).map(([name]) => name)).toEqual(['Everyone', 'All']);
+    expect(Object.values(pressed()).filter((on) => on === false)).toHaveLength(12);
+    await click(byName(screen(), 'Ben', 'button'));
+    await click(byName(screen(), 'Preferences', 'button'));
+    expect(Object.entries(pressed()).filter(([, on]) => on === true).map(([name]) => name)).toEqual(['Ben', 'Preferences']);
+    expect(nodes(screen()).filter((node) => node.type === 'button' && String(node.props.className).includes('text-xs')).every((node) => node.props.type === 'button')).toBe(true);
+  });
 });

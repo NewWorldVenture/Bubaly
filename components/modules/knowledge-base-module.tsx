@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
-import { createClient } from '@/lib/supabase/client';
 import { forgetFactAction, saveFactAction, setFactPinnedAction } from '@/app/(app)/dashboard/knowledge/actions';
 import { describeDbError } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
@@ -51,7 +50,7 @@ export function KnowledgeBaseModule() {
   const [saving, setSaving] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const { data: facts, loading, error } = useRealtimeQuery<Fact>({
+  const { data: facts, loading, error, refresh } = useRealtimeQuery<Fact>({
     table: 'family_facts', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('family_facts').select('*').eq('family_id', familyId),
   });
@@ -94,28 +93,33 @@ export function KnowledgeBaseModule() {
     });
     setSaving(false);
     if (!res.ok) { toastError(res.error); return; }
+    // `family_facts` is not in the realtime publication, so nothing re-reads
+    // the list for us: without this the new or edited fact stayed off screen
+    // until a reload, under a toast that said it was saved.
+    await refresh();
     success(form.id ? 'Updated' : 'Saved to family memory');
     setModalOpen(false);
   }
 
   async function remove(f: Fact) {
     if (!(await askConfirm({ title: t('knowledgeBase.forgetQ', { name: f.label }), body: t('knowledgeBase.forgetBody') }))) return;
-    const sb = createClient();
     const res = await forgetFactAction(f.id);
     if (!res.ok) { toastError(res.error); return; }
+    await refresh();
     success(t('knowledgeBaseModule.removed'));
   }
 
   async function togglePin(f: Fact) {
     const res = await setFactPinnedAction(f.id, !f.is_pinned);
-    if (!res.ok) toastError(res.error);
+    if (!res.ok) { toastError(res.error); return; }
+    await refresh();
   }
 
   async function copyValue(f: Fact) {
     try {
       await navigator.clipboard.writeText(f.value);
       setCopiedId(f.id); setTimeout(() => setCopiedId((c) => (c === f.id ? null : c)), 1500);
-    } catch { /* clipboard unavailable — no-op */ }
+    } catch { toastError(t('passwordsModule.couldNotCopy')); }
   }
 
   if (loading) return <SkeletonList count={6} />;
@@ -162,7 +166,12 @@ export function KnowledgeBaseModule() {
       </div>
 
       {visible.length === 0 ? (
-        <EmptyState icon={Brain} title={t('knowledgeBase.nothingSavedYet')}
+        // Facts exist but the search or the chips hide them all: say so, rather
+        // than "Nothing saved yet" and an invitation to add a first fact.
+        readable.length > 0 ? (
+          <EmptyState icon={Search} title={t('passwords.noMatches')}
+            description={t('passwordsModule.tryADifferentSearchOr')} />
+        ) : <EmptyState icon={Brain} title={t('knowledgeBase.nothingSavedYet')}
           description={t('knowledgeBaseModule.captureTheFactsYouAlways')}
           action={canWrite ? <Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('knowledgeBase.addAFact')}</Button> : undefined} />
       ) : (
@@ -244,7 +253,7 @@ export function KnowledgeBaseModule() {
 
 function Chip({ active, onClick, subtle, children }: { active: boolean; onClick: () => void; subtle?: boolean; children: React.ReactNode }) {
   return (
-    <button onClick={onClick}
+    <button type="button" onClick={onClick} aria-pressed={active}
       className={cn('rounded-lg border px-2.5 py-1 text-xs font-medium transition',
         active ? 'border-brand bg-brand text-white'
           : subtle ? 'border-border bg-surface/50 text-muted hover:text-fg'
