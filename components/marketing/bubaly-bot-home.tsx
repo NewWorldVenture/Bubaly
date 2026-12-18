@@ -60,7 +60,7 @@ export async function BotChatMockup({ className }: { className?: string }) {
   return (
     <figure className={cn('relative mx-auto isolate w-full', className)}>
       <div aria-hidden="true" className="pointer-events-none absolute -inset-12 -z-10 rounded-full bg-violet-600/25 blur-[70px]" />
-      <div className="dark overflow-hidden rounded-[2rem] border border-white/12 bg-[#080e18] shadow-[0_40px_80px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.06)]">
+      <div className="dark overflow-hidden rounded-[2rem] border border-white/[0.12] bg-[#080e18] shadow-[0_40px_80px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.06)]">
         {/* Header */}
         <div className="flex items-center gap-3 border-b border-white/8 px-5 py-4">
           <span
@@ -132,7 +132,7 @@ export async function BotCapabilities() {
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {BOT_CAPABILITIES.map(({ id, icon: Icon }) => (
             <li key={id} className="showcase-card min-w-0 p-5">
-              <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-violet-500/12 text-violet-300">
+              <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-xl bg-violet-500/[0.12] text-violet-300">
                 <Icon className="h-5 w-5" />
               </span>
               <h3 className="mt-4 text-base font-bold text-white">{t(`botHome.cap.${id}.title`)}</h3>
@@ -190,7 +190,7 @@ export async function BotStudioBand() {
   const t = await getTranslations();
   return (
     <Container className="max-w-[1440px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10">
-      <section aria-labelledby="bot-studio-title" className="grid items-center gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-10 lg:grid-cols-[1fr_1fr]">
+      <section aria-labelledby="bot-studio-title" className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-10 lg:grid-cols-2">
         <div>
           <span className="inline-block rounded-full border border-amber-300/40 px-3 py-1 text-xs font-bold text-amber-200">{t('botHome.studioBadge')}</span>
           <p className="mt-4 text-xs font-bold uppercase tracking-[.17em] text-violet-300">{t('botHome.studioEyebrow')}</p>
