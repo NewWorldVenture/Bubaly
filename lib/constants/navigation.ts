@@ -80,7 +80,6 @@ export const APP_NAV_GROUPS: NavGroup[] = [
       { href: '/dashboard/family-operating-index', label: 'Operating Index', icon: Gauge, minLevel: 0 },
       { href: '/dashboard/outcomes', label: 'Outcomes', icon: Wand2, minLevel: 0 },
       { href: '/dashboard/agents', label: 'Family Assistant', icon: Bot, minLevel: 0 },
-      { href: '/bot-studio', label: 'Bot Studio', icon: Bot, minLevel: 0 },
       { href: '/dashboard/graph', label: 'Reasoning Graph', icon: GitBranch, minLevel: 0 },
       { href: '/dashboard/decisions', label: 'Decision Engine', icon: Scale, minLevel: 0 },
       { href: '/dashboard/prep-plans', label: 'Prep Plans', icon: CalendarClock, minLevel: 0 },

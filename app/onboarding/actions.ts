@@ -456,7 +456,7 @@ export async function finalizeOnboardingAction(input: {
   // An uncertain runtime write must be reconciled by that service, not replaced.
   if (personalRuntimeConfig() && await personalBotEligible(auth.user)) {
     try { await ensureAuthenticatedPersonalBot(); }
-    catch { return { ok: false, error: 'Your bot setup is unconfirmed. Please retry onboarding.' }; }
+    catch { return { ok: false, error: t('botSetup.actionUnconfirmed') }; }
   }
 
   const { profile, family, details, members, appearance, calendarImport } = parsed.data;

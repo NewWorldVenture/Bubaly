@@ -54,7 +54,7 @@ import { behaviorForDomain, DEFAULT_AI_SETTINGS, effectiveRisk } from '@/lib/ai/
 import { loadAISettings } from '@/lib/services/ai-settings';
 import { getTranslations } from '@/lib/i18n/server';
 import { getTool } from './registry';
-import { admitRuntimeTool, confirmRuntimeEffect, type RuntimeAdmission } from '@/lib/bubaly-runtime/dispatch-client';
+import { admitRuntimeTool, confirmRuntimeEffect, runtimeToolApplies, type RuntimeAdmission } from '@/lib/bubaly-runtime/dispatch-client';
 import type { ToolDefinition, ToolOutcome } from './types';
 
 type DB = SupabaseClient<Database>;
@@ -762,7 +762,10 @@ export async function executeTool(
     return { status: 'ok', data: validated.data, summary: tool.summarize(input, validated.data), toolCallId: null };
   }
 
+  // Only a family an operator enrolled in the runtime bridge sends this call
+  // to Bubaly Bot. Every other family's write runs here exactly as before.
   let runtimeAdmission: RuntimeAdmission | null = null;
+  if (runtimeToolApplies(callScope, tool.name)) {
   try {
     const admitted = await admitRuntimeTool(callScope, tool.name, input);
     runtimeAdmission = admitted;
@@ -779,6 +782,7 @@ export async function executeTool(
     }
   } catch {
     return { status: 'error', error: 'Your bot has not confirmed this task yet. Retry the same request.', retryable: true, toolCallId: null };
+  }
   }
 
   // ── 4. Idempotency ───────────────────────────────────────────────────────

@@ -53,14 +53,15 @@ export default async function HomePage() {
             <Pill icon={Sparkles}>{t('root.lessManagingLifeMoreLivingIt')}</Pill>
 
             <h1 className="mt-6 text-[clamp(2.6rem,10vw,4.1rem)] font-extrabold leading-[1.03] tracking-[-0.038em] lg:text-[4.25rem]">
-              Meet your<br />
-              <GradientText>Bubaly Bot.</GradientText>
+              {t('homeHero.titleLine1')}<br />
+              {t('homeHero.titleLine2')}<br />
+              <GradientText>{t('homeHero.titleAccent')}</GradientText>
             </h1>
 
             <p className="mx-auto mt-5 max-w-[540px] text-[15px] leading-6 text-white/70 sm:text-base sm:leading-7 lg:mx-0">{t('homeHero.body')}</p>
 
             <div className="mt-7 flex flex-col items-stretch gap-3 xs:flex-row xs:items-center xs:justify-center lg:justify-start">
-              <PrimaryLink href="/signup">Create your Bubaly Bot</PrimaryLink>
+              <PrimaryLink href="/signup">{t('root.startFreeTrial')}</PrimaryLink>
               <WatchDemoLink href="#handled">{t('homeHero.seeAHandledWeek')}</WatchDemoLink>
             </div>
             <p className="mx-auto mt-4 max-w-[540px] text-xs leading-5 text-white/55 lg:mx-0">{t('homeHero.firstBriefPromise')}</p>
@@ -70,8 +71,7 @@ export default async function HomePage() {
           </div>
 
           {/* Right — phone mockup */}
-          <div className="order-2 flex flex-col items-center justify-center overflow-hidden py-4 lg:items-end lg:overflow-visible lg:py-0">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-white/60">Example workflow</p>
+          <div className="order-2 flex justify-center overflow-hidden py-4 lg:justify-end lg:overflow-visible lg:py-0">
             <HeroPhoneMockup className="w-full max-w-[278px] sm:max-w-[306px] lg:max-w-[320px]" />
           </div>
         </section>

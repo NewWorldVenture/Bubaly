@@ -9,6 +9,10 @@ on:
       - '.github/workflows/bubaly-confirmed-admission-fixture.yml'
       - 'scripts/ci-personal-bot-admission.mjs'
       - 'audit/bubaly-personal-admission/personal_bot_admissions.draft.sql'
+      - 'scripts/ci-reserve-supabase-ports.mjs'
+      - 'scripts/ci-dedupe-migration-versions.mjs'
+      - 'scripts/ci-recurring-bill-anchor-fixture.mjs'
+      - 'scripts/ci-stage-app-lock-private-storage.mjs'
 
 permissions:
   contents: read

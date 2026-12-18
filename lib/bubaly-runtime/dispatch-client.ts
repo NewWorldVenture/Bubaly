@@ -17,13 +17,25 @@ type Input = { list_id?: string | null; items?: { name: string; quantity?: strin
   item?: string | null; name?: string | null; quantity?: string | null };
 type Stored = { operation_key: string; operation: Operation; operation_hash: string; runtime_task_id: string | null };
 
+/** The families an operator has enrolled in the runtime bridge. Empty means
+ * nobody is enrolled, and every AI write keeps the app's own path. */
+function enrolledFamilies() {
+  return new Set((process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES ?? '').split(',').map(value => value.trim()).filter(Boolean));
+}
+
+/** Whether this call belongs to the runtime bridge at all. Only an enrolled
+ * family's grocery addition does; once it does, the bridge fails closed (no
+ * local fallback), including when the runtime configuration is missing. */
+export function runtimeToolApplies(scope: Pick<ServiceScope, 'familyId'>, name: string) {
+  return name === 'groceries.addItems' && enrolledFamilies().has(scope.familyId);
+}
+
 /** No fallback to local task execution after dispatch uncertainty. The app
  * still owns the current membership/trust gate and canonical domain receipt. */
 export async function admitRuntimeTool(scope: ServiceScope, name: string, rawInput: unknown) {
   const config = personalRuntimeConfig();
   if (!config) throw new Error('Bot runtime is not configured');
-  const families = new Set((process.env.BOT_BRIDGE_SYNTHETIC_FAMILIES ?? '').split(',').map(value => value.trim()));
-  if (!families.has(scope.familyId) || name !== 'groceries.addItems' || !scope.userId || !scope.memberId ||
+  if (!runtimeToolApplies(scope, name) || !scope.userId || !scope.memberId ||
       !scope.runId || !scope.stepId || !scope.requestId || (scope.role !== 'parent' && scope.role !== 'adult')) throw new Error('Runtime operation is outside the enabled synthetic profile');
   const admin = createServiceClient();
   const { data: member, error: memberError } = await admin.from('family_members').select('id,role')

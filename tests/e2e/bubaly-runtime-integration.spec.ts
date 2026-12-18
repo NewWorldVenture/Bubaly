@@ -10,11 +10,9 @@ test('original signup confirmation owns one private runtime bot and persists Stu
   },{timeout:90_000}).toBe(true);
   if(process.env.BUBALY_APP_SHA) expect(await request.get('/api/build-info',{timeout:60_000}).then(r=>r.json())).toEqual({revision:process.env.BUBALY_APP_SHA});
   const email = `bbi-${info.project.name}-${Date.now()}@synthetic.test`;
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Bubaly Bot');
-  const cta = page.getByRole('link', { name: 'Create your Bubaly Bot', exact: true }).first();
-  await expect(cta).toBeInViewport();
-  await cta.click();
+  // The public homepage keeps its released hero until Bubaly Bot opens to
+  // every family, so the journey starts at the normal signup page.
+  await page.goto('/signup', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Continue with email', exact: true }).click();
   await page.locator('[name=fullName]').fill('Synthetic Integration Tester');
   await page.locator('[name=email]').fill(email);
