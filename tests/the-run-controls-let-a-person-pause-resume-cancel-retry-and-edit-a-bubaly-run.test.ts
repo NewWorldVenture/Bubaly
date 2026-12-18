@@ -250,6 +250,21 @@ describe('pause, resume and cancel', () => {
 });
 
 describe('a step that failed', () => {
+  it('CONTROL-CBBC6DDDD0B7 only the step being retried shows as working; the other failed step is held but not spinning', async () => {
+    const answer = deferred<Awaited<ReturnType<typeof ControlRunAction>>>();
+    boundary.control.mockReturnValue(answer.promise);
+    await click(byName(mount({ state: 'failed', failedSteps: FAILED }), 'Try again: Remind Sam at 7am', 'button'));
+    const waiting = screen();
+    expect(byName(waiting, 'Try again: Remind Sam at 7am', 'button').props).toMatchObject({ disabled: true, 'data-loading': true });
+    expect(byName(waiting, 'Try again: Text the carpool group', 'button').props).toMatchObject({ disabled: true, 'data-loading': false });
+
+    answer.resolve(done('rerun', 'Trying that step again.'));
+    await settle();
+    const after = screen();
+    expect(byName(after, 'Try again: Remind Sam at 7am', 'button').props).toMatchObject({ disabled: false, 'data-loading': false });
+    expect(byName(after, 'Try again: Text the carpool group', 'button').props).toMatchObject({ disabled: false, 'data-loading': false });
+  });
+
   it('CONTROL-CBBC6DDDD0B7 each Try again button is named for its step and re-runs that step only', async () => {
     boundary.control.mockResolvedValueOnce(done('rerun', 'Trying that step again.'));
     const tree = mount({ state: 'partially_completed', failedSteps: FAILED });
@@ -269,6 +284,51 @@ describe('a step that failed', () => {
     expect(h.toasts.error).toEqual(['That step already ran.']);
     expect(boundary.refresh).toHaveBeenCalledTimes(1);
     expect(byName(screen(), 'Try again: Text the carpool group', 'button').props.disabled).toBe(false);
+  });
+});
+
+describe('a request that never gets an answer', () => {
+  const dropped = () => Promise.reject(new TypeError('Failed to fetch'));
+
+  it('CONTROL-CDAB36DC8242 a pause that cannot reach the server says so and gives every button back', async () => {
+    boundary.control.mockImplementation(dropped);
+    await click(byName(mount({ state: 'executing', failedSteps: FAILED }), 'Pause', 'button'));
+    expect(boundary.control).toHaveBeenCalledWith(RUN, 'pause', {});
+    expect(h.toasts).toEqual({ success: [], error: ['Something went wrong'] });
+    expect(boundary.refresh).not.toHaveBeenCalled();
+    const after = screen();
+    expect(buttons(after)).toHaveLength(4);
+    expect(buttons(after).map((node) => [node.props.disabled, node.props['data-loading']])).toEqual([[false, false], [false, false], [false, false], [false, false]]);
+  });
+
+  it('CONTROL-4719CB32924A a cancel that cannot reach the server says so and does not leave the confirmation stuck open', async () => {
+    boundary.control.mockImplementation(dropped);
+    await click(byName(mount(), 'Cancel', 'button'));
+    await click(byName(dialog(screen(), 'Cancel this?'), 'Cancel the run', 'button'));
+    expect(h.toasts).toEqual({ success: [], error: ['Something went wrong'] });
+    expect(boundary.refresh).not.toHaveBeenCalled();
+    const after = screen();
+    expect(dialogs(after, 'Cancel this?')).toHaveLength(0);
+    expect(byName(after, 'Cancel', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-80DE4282BEEC an edit that cannot reach the server says so and keeps the dialog open, with what was typed, ready to send again', async () => {
+    editStep.mockImplementationOnce(() => Promise.reject(new TypeError('Failed to fetch')));
+    mount({ editableSteps: EDITABLE });
+    type(fieldLabelled(await openEdit('Put shin guards on the shopping list'), 'Item'), 'Shin guards, size S');
+    await submit(form(screen()));
+    expect(h.toasts).toEqual({ success: [], error: ['Something went wrong'] });
+    expect(boundary.refresh).not.toHaveBeenCalled();
+    const still = dialog(screen(), 'Change this step');
+    expect(fieldLabelled(still, 'Item').props.value).toBe('Shin guards, size S');
+    expect(byName(still, 'Save & continue', 'button').props).toMatchObject({ disabled: false, 'data-loading': false });
+    expect(byName(still, 'Cancel', 'button').props.disabled).toBe(false);
+
+    editStep.mockResolvedValueOnce({ ok: true, data: { requeuedSteps: 1 } });
+    await submit(form(screen()));
+    expect(editStep).toHaveBeenLastCalledWith('step-list', { item: 'Shin guards, size S' });
+    expect(dialogs(screen(), 'Change this step')).toHaveLength(0);
+    expect(h.toasts.success).toEqual(['Saved — Bubaly will redo that step.']);
   });
 });
 
