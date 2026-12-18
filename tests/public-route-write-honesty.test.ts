@@ -129,7 +129,10 @@ describe('the blog unsubscribe says only what it can support', () => {
     // problem rather than fixed it.
     const page = readFileSync('app/(marketing)/blog/page.tsx', 'utf8');
     expect(page).toContain("params.unsubscribed === 'error'");
-    expect(page).toMatch(/you may still receive blog emails/i);
+    // The copy lives in the message files now, so every language says it.
+    expect(page).toContain("t('blog.unsubscribeFailed')");
+    const messages = JSON.parse(readFileSync('lib/i18n/messages/en-US.json', 'utf8')) as Record<string, string>;
+    expect(messages['blog.unsubscribeFailed']).toMatch(/you may still (receive|get) blog emails/i);
   });
 });
 
