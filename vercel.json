@@ -85,6 +85,10 @@
       "schedule": "45 6 * * *"
     },
     {
+      "path": "/api/cron/marketing-bots",
+      "schedule": "40 5 * * *"
+    },
+    {
       "path": "/api/cron/model-refresh",
       "schedule": "0 4 * * *"
     },
