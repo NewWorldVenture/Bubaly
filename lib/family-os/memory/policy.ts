@@ -309,7 +309,7 @@ export function isRecallable(
   return row.consent_state === 'confirmed' && !isExpired(row, now) && !supersededIds.has(row.id);
 }
 
-/** Confidence as the twin memory migration (20261218170000) stores it: an integer 0..100; a person's own words default to 100, an agent's to 50. */
+/** Confidence as the twin memory migration (20261218184500) stores it: an integer 0..100; a person's own words default to 100, an agent's to 50. */
 export function clampConfidence(value: number | null | undefined, fallback: number): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
   return Math.min(100, Math.max(0, Math.round(value)));

@@ -26,7 +26,7 @@ export function InviteEmail({
           You&apos;ve been invited to join {familyName}
         </h1>
         <p style={{ color: '#94a0b8', lineHeight: 1.6, marginBottom: 24 }}>
-          {inviterName} has invited you to join their family on Bubaly as a <strong style={{ color: '#edf0f7' }}>{role}</strong>. Bubaly helps families coordinate schedules, chores, meals, and more — all in one place.
+          {inviterName} has invited you to join their family on Bubaly as a <strong style={{ color: '#edf0f7' }}>{role}</strong>. Bubaly keeps the family&apos;s schedules, chores, meals and more in one place, and Bubaly Bot, the family&apos;s chief of staff, handles the routine work.
         </p>
 
         <a

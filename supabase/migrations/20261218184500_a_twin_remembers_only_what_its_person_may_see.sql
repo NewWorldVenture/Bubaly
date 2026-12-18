@@ -1,4 +1,4 @@
--- Bubaly :: 20261218170000 - a digital twin remembers only what its person may see
+-- Bubaly :: 20261218184500 - a digital twin remembers only what its person may see
 -- ----------------------------------------------------------------------------
 -- Spec section 9, "Digital twin memory": a scoped, long-term memory for the
 -- family's agents (the Chief of Staff and each member's twin), with vector
@@ -182,7 +182,7 @@ create table if not exists public.member_memories (
 );
 
 comment on table public.member_memories is
-  'Digital twin memory (spec section 9, 20261218170000): family, private and guardians-scoped memories with optional 384-d embeddings. Read rules: may_read_member_memory; agent rules: lib/family-os/memory/policy.ts.';
+  'Digital twin memory (spec section 9, 20261218184500): family, private and guardians-scoped memories with optional 384-d embeddings. Read rules: may_read_member_memory; agent rules: lib/family-os/memory/policy.ts.';
 
 -- Btree indexes lead with family_id (docs/audit/family-scoped-index-check.sql).
 create index if not exists member_memories_family_recent_idx
@@ -556,22 +556,22 @@ grant execute on function public.touch_member_memories(uuid, uuid[]) to authenti
 do $$
 begin
   if not (select relrowsecurity from pg_class where oid = 'public.member_memories'::regclass) then
-    raise exception '20261218170000: row level security is not enabled on member_memories';
+    raise exception '20261218184500: row level security is not enabled on member_memories';
   end if;
   if (select count(*) from pg_policies
        where schemaname = 'public' and tablename = 'member_memories'
          and policyname in ('member_memories_select', 'member_memories_insert',
                             'member_memories_update', 'member_memories_delete')) <> 4 then
-    raise exception '20261218170000: member_memories does not carry its four policies';
+    raise exception '20261218184500: member_memories does not carry its four policies';
   end if;
   if exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
               where n.nspname = 'public' and p.proname = 'match_member_memories' and p.prosecdef) then
-    raise exception '20261218170000: match_member_memories must run as the caller so RLS decides what it returns';
+    raise exception '20261218184500: match_member_memories must run as the caller so RLS decides what it returns';
   end if;
   if has_function_privilege('anon', 'public.member_memory_keeps_its_place()', 'execute')
      or has_function_privilege('authenticated', 'public.member_memory_keeps_its_place()', 'execute') then
-    raise exception '20261218170000: member_memory_keeps_its_place is executable by a client role';
+    raise exception '20261218184500: member_memory_keeps_its_place is executable by a client role';
   end if;
-  raise notice '20261218170000 OK: member_memories is family/private/guardians scoped by RLS, agent rows start as proposals, and match_member_memories runs as its caller';
+  raise notice '20261218184500 OK: member_memories is family/private/guardians scoped by RLS, agent rows start as proposals, and match_member_memories runs as its caller';
 end
 $$;

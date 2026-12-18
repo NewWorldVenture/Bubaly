@@ -578,7 +578,7 @@ export interface Database {
         { id?: string; family_id: string; member_id?: string | null; category?: string; label: string; value: string; notes?: string | null; is_pinned?: boolean; source?: string; confidence?: number | null; expires_at?: string | null; created_by?: string | null },
         Partial<{ member_id: string | null; category: string; label: string; value: string; notes: string | null; is_pinned: boolean; confidence: number | null; expires_at: string | null }>
       >;
-      // the twin memory migration (20261218170000), digital twin memory (lib/family-os/memory). `embedding` is pgvector's
+      // the twin memory migration (20261218184500), digital twin memory (lib/family-os/memory). `embedding` is pgvector's
       // text form ('[0.1,…]', 384 values) as PostgREST reads and writes it.
       // family_id, owner_member_id, source and created_by are pinned by the
       // member_memory_keeps_its_place trigger, so the Update shape omits them;
@@ -1652,7 +1652,7 @@ export interface Database {
       marketing_email_campaigns: T<
         { id: string; campaign_id: string | null; segment_id: string | null; subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; segment_id?: string | null; subject?: string; preview_text?: string | null; body_html?: string; from_name?: string | null; status?: string; scheduled_at?: string | null; sent_at?: string | null; recipients?: number; opens?: number; clicks?: number; bounces?: number; unsubscribes?: number; provider_ref?: string | null; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json }>
+        Partial<{ subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json; deleted_at: string | null }>
       >;
       marketing_content_items: T<
         { id: string; campaign_id: string | null; title: string; kind: string; channel: string | null; brief: string | null; body: string | null; status: string; publish_at: string | null; metadata: Json; created_by: string | null; updated_by: string | null; deleted_at: string | null } & Stamps,
@@ -1697,7 +1697,7 @@ export interface Database {
       marketing_social_posts: T<
         { id: string; campaign_id: string | null; platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; platform?: string; content?: string; link?: string | null; status?: string; scheduled_at?: string | null; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json }>
+        Partial<{ platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json; deleted_at: string | null }>
       >;
       library_feeds: T<
         { id: string; family_id: string; kind: string; title: string; feed_url: string; site_url: string | null; image_url: string | null; author: string | null; description: string | null; last_fetched_at: string | null; last_error: string | null; created_by: string | null } & Stamps,
@@ -1737,7 +1737,7 @@ export interface Database {
       marketing_ad_campaigns: T<
         { id: string; campaign_id: string | null; platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; platform?: string; name: string; objective?: string | null; budget_cents?: number; spend_cents?: number; impressions?: number; clicks?: number; conversions?: number; utm?: Json; status?: string; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json }>
+        Partial<{ platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json; deleted_at: string | null }>
       >;
       marketing_automation_workflows: T<
         { id: string; name: string; trigger: string; steps: Json; status: string; run_count: number; metadata: Json; created_by: string | null; updated_by: string | null; deleted_at: string | null } & Stamps,
@@ -2804,14 +2804,14 @@ export interface Database {
           p_kind: 'event' | 'reminder'; p_container: string; p_external: string; p_fields: Json; p_hash: string };
         Returns: Json;
       };
-      // the twin memory migration (20261218170000): semantic recall over member_memories. security invoker, so RLS
+      // the twin memory migration (20261218184500): semantic recall over member_memories. security invoker, so RLS
       // decides what it can return; exact cosine ranking within one family and
       // one embedding model. `p_embedding` is pgvector's text form.
       match_member_memories: {
         Args: { p_family_id: string; p_embedding: string; p_model: string; p_agent?: string | null; p_limit?: number; p_min_similarity?: number };
         Returns: { id: string; family_id: string; owner_member_id: string | null; subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding_model: string | null; confidence: number; source: 'user' | 'agent' | 'import'; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; supersedes_id: string | null; expires_at: string | null; confirmed_by: string | null; confirmed_at: string | null; created_by: string | null; created_at: string; updated_at: string; last_recalled_at: string | null; similarity: number }[];
       };
-      // the twin memory migration (20261218170000): stamps last_recalled_at on rows the caller may read; returns how many.
+      // the twin memory migration (20261218184500): stamps last_recalled_at on rows the caller may read; returns how many.
       touch_member_memories: { Args: { p_family_id: string; p_ids: string[] }; Returns: number };
       count_family_ai_requests_month: {
         Args: { p_family_id: string; p_month_start: string };

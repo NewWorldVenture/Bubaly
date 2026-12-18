@@ -6776,9 +6776,31 @@ behavior. Neither is production compatibility evidence.
 prerequisites, then test a31st-day bill through February and back to March31
 using synthetic data in the designated acceptance environment.
 
-### `20261218170000` — a digital twin remembers only what its person may see — unapplied
+### `20261218150000` — the family OS runs behind a family switch — unapplied
 
-`20261218170000_a_twin_remembers_only_what_its_person_may_see.sql` (spec
+`20261218150000_family_os_runs_behind_a_family_switch.sql` (roadmap phase 1 of
+`docs/architecture/family-os-bubaly-bot.md`). Adds seven tables for Bubaly, the
+family Chief of Staff, and each member's bot: `family_os_settings` (the
+per-family switch, off by default; the migration writes no row),
+`family_os_member_bots` (a bot's level, pause and the member's consent to share
+busy time), `family_os_workflows`, `family_os_approvals`,
+`family_os_event_links` (which plan made a `calendar_events` row and who it is
+for), `family_os_notifications` and `family_os_audit`. Members only read
+(settings: the family; bots: managers and the member; plans, approvals and
+links: managers and the members named; notices: managers and the recipient;
+audit: managers); every write is the server's, through the service role, after
+`lib/family-os/policy.ts` has authorized the member. Triggers refuse a row that
+names a member or links a plan or event of another family. Additive only: no
+existing table, policy or function changes. Timestamp-named so it cannot take a
+legacy number another change is waiting for. Probe:
+`docs/audit/family-os-runs-behind-a-family-switch-check.sql` (passes on the
+local harness, and fails when the member-family trigger, the write revoke or
+the audit read rule is removed). Nothing turns the family OS on until a
+`family_os_settings` row is written with `enabled = true` for a family.
+
+### `20261218184500` — a digital twin remembers only what its person may see — unapplied
+
+`20261218184500_a_twin_remembers_only_what_its_person_may_see.sql` (spec
 section 9, digital twin memory). **Not applied**; the owner applies it in the
 normal manual release. New table `member_memories`: family, private and
 guardians scopes, the spec's ten memory categories, consent state (an agent's
