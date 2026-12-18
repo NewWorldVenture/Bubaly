@@ -137,6 +137,20 @@ describe('the /ai Ask -> Act demo', () => {
     expect(chat(tree)).toContain(M['aiShowcase.leaveByReminder']);
   });
 
+  it('CONTROL-EB39FA1737BA pressing a sample prompt keeps it on screen even when no hover or focus reached the rail first', async () => {
+    let tree = view();
+    // A click from voice control, switch access or a script: no mouseenter and
+    // no focus on the rail, only the button's own click.
+    await click(byName(tree, PROMPTS[4], 'button'));
+    tree = view();
+    expect(pressed(tree)).toEqual([PROMPTS[4]]);
+    vi.advanceTimersByTime(4200 * 3);
+    tree = view();
+    expect(pressed(tree)).toEqual([PROMPTS[4]]);
+    expect(chat(tree)).toContain(M['aiShowcase.changeHvacFilter']);
+    expect(chat(tree)).not.toContain(PROMPTS[5]);
+  });
+
   it('CONTROL-B1D7553417BD pointing at the prompt rail stops the rotation so the visitor can read and choose', () => {
     let tree = view();
     vi.advanceTimersByTime(4200);
