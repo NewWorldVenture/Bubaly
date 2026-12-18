@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { OFFICE_DAY, OFFICE_TILES } from '@/components/marketing/family-office-home';
+import { OFFICE_DAY, OFFICE_ORBIT, OFFICE_TILES } from '@/components/marketing/family-office-home';
 import { AGENTS } from '@/lib/agents/roster';
 import { HIGH_STAKES_AI_DOMAINS } from '@/lib/trust/engine';
 import { FAMILY_EMAIL_MIN_PLAN_LEVEL } from '@/lib/constants/plans';
@@ -23,12 +23,12 @@ describe('the homepage leads with the family office', () => {
     expect(hero).toContain("t('officeHome.titleLine1')");
     expect(hero).toContain('<PrimaryLink href="/signup">');
     expect(hero).toContain('href="#a-day"');
-    expect(hero).toContain('<OfficeCommandCenter');
+    expect(hero).toContain('<OfficeOrbit');
     expect(band).toContain('id="a-day"');
   });
 
   it('keeps the sections in order', () => {
-    const order = ['<OfficeCommandCenter', '<OfficePromiseStrip />', '<FamilyOfficeMap />', '<DayWithBubaly />', '<OfficeEverythingGrid />', '<DecisionsBand />', '<BotChatMockup', '<HeroOutcomes />', '<SwitchingBand />', '<SocialProofBand />', '<OfficeFinalCta />', '<MarketingAeoSection'];
+    const order = ['<OfficeOrbit', '<OfficePromiseStrip />', '<FamilyOfficeMap />', '<DayWithBubaly />', '<OfficeEverythingGrid />', '<DecisionsBand />', '<BotChatMockup', '<HeroOutcomes />', '<SwitchingBand />', '<SocialProofBand />', '<OfficeFinalCta />', '<MarketingAeoSection'];
     const positions = order.map((tag) => page.indexOf(tag));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -96,13 +96,17 @@ describe('the specialists come from the roster', () => {
 });
 
 describe('the samples are labelled and the approval is enforced', () => {
-  it('badges the hero mock and the sample day as illustrative', () => {
-    expect(band.match(/t\('handledProof\.sampleBadge'\)/g)?.length).toBeGreaterThanOrEqual(2);
+  it('badges the sample day as illustrative', () => {
+    expect(band.match(/t\('handledProof\.sampleBadge'\)/g)?.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('shows a money change in the hero, and money always waits for a parent', () => {
+  it('promises in the hero that money waits for a parent, and the trust engine agrees', () => {
     expect(HIGH_STAKES_AI_DOMAINS).toContain('finances');
-    expect(en['officeHome.mock.approvalTitle']).toMatch(/budget/i);
+    expect(en['officeHome.body']).toMatch(/money/i);
+  });
+
+  it('labels every area around the bot in the hero', () => {
+    for (const { id } of OFFICE_ORBIT) expect(en[`officeHome.orbit.${id}`], id).toBeTruthy();
   });
 
   it('has a title, time and body for every hour of the sample day', () => {

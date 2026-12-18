@@ -18,9 +18,9 @@ import { BotChatMockup, BotHowItWorks } from '@/components/marketing/bubaly-bot-
 import {
   DayWithBubaly,
   FamilyOfficeMap,
-  OfficeCommandCenter,
   OfficeEverythingGrid,
   OfficeFinalCta,
+  OfficeOrbit,
   OfficePromiseStrip,
 } from '@/components/marketing/family-office-home';
 import type { Metadata } from 'next';
@@ -36,7 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // The homepage sells the family office: Bubaly Bot as the family's chief of
-// staff. Section order: the hero with Bubaly Bot sorting a sample morning →
+// staff. Section order: the hero with everything the family juggles around one
+// chief of staff →
 // four promises → how the office is organised (outside world, chief of staff,
 // parents, a bot per member, specialists) → a sample day → everything it runs,
 // each tile marked with what it needs → what it does alone and what always
@@ -50,7 +51,7 @@ export default async function HomePage() {
   return (
     <PageWrap>
       <SiteStructuredData />
-      {/* ── 1. Hero: a chief of staff for the family ── */}
+      {/* ── 1. Hero: everything the family juggles, handled in one place ── */}
       <Container className="max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 sm:pt-12 lg:px-10 lg:pt-10">
         <section className="grid grid-cols-1 items-center gap-12 lg:min-h-[640px] lg:grid-cols-2 lg:gap-10">
           <div className="order-1 text-center lg:text-left">
@@ -74,7 +75,7 @@ export default async function HomePage() {
           </div>
 
           <div className="order-2 flex justify-center lg:justify-end">
-            <OfficeCommandCenter className="max-w-[460px]" />
+            <OfficeOrbit className="max-w-[520px]" />
           </div>
         </section>
       </Container>

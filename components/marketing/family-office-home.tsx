@@ -33,6 +33,7 @@ import {
   Monitor,
   Network,
   PhoneCall,
+  PiggyBank,
   ShieldCheck,
   ShieldAlert,
   Sparkles,
@@ -102,102 +103,74 @@ function StatusBadge({ status, label }: { status: TileStatus; label: string }) {
 
 /* ───────────────────────── Hero visual ───────────────────────── */
 
-/** The hero's right side: Bubaly Bot sorting what came in this morning. */
-export async function OfficeCommandCenter({ className }: { className?: string }) {
+/** The areas Bubaly Bot keeps in one place, drawn around it in the hero. */
+export const OFFICE_ORBIT = [
+  { id: 'inbox', icon: Inbox },
+  { id: 'calendar', icon: CalendarClock },
+  { id: 'meals', icon: UtensilsCrossed },
+  { id: 'budgets', icon: PiggyBank },
+  { id: 'sitters', icon: UserRoundCheck },
+  { id: 'care', icon: HeartPulse },
+  { id: 'birthdays', icon: Cake },
+  { id: 'tree', icon: Network },
+] as const satisfies readonly { id: string; icon: LucideIcon }[];
+
+/**
+ * The hero's visual: everything the family juggles, around one chief of staff.
+ * Phones get the bot over a two-column grid of chips (nothing to pan or pinch);
+ * from sm up the same chips orbit the bot.
+ */
+export async function OfficeOrbit({ className }: { className?: string }) {
   const t = await getTranslations();
-  const incoming = [
-    { id: 'school', icon: Mail },
-    { id: 'chat', icon: MessageSquareText },
-    { id: 'spam', icon: ShieldAlert },
-  ] as const;
+  const bot = { background: PALETTES.violet.background, color: PALETTES.violet.foreground };
   return (
-    <figure className={cn('relative mx-auto isolate w-full', className)}>
-      <div aria-hidden="true" className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-violet-600/25 blur-[80px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-6 -z-10 h-48 w-48 rounded-full bg-sky-500/20 blur-[70px]" />
-      <div className="dark overflow-hidden rounded-[1.75rem] border border-white/[0.12] bg-[#080e18]/95 shadow-[0_40px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.05)] backdrop-blur">
-        <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-          <span
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full"
-            style={{ background: PALETTES.violet.background, color: PALETTES.violet.foreground }}
-          >
-            <BotSymbol value="spark" size={24} />
+    <div className={cn('w-full', className)}>
+      <div className="sm:hidden">
+        <div className="mx-auto flex w-fit flex-col items-center gap-2">
+          <span className="grid h-20 w-20 place-items-center rounded-[1.5rem] shadow-[0_0_50px_rgba(124,58,237,0.55)]" style={bot}>
+            <BotSymbol value="spark" size={44} />
           </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-white">{BOT_NAME}</p>
-            <p className="flex items-center gap-1.5 text-[11px] text-white/60">
-              <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-emerald-400 motion-reduce:animate-none" />
-              {t('officeHome.mock.subtitle')}
-            </p>
-          </div>
-          <SampleBadge className="ml-auto">{t('handledProof.sampleBadge')}</SampleBadge>
+          <span className="text-sm font-bold text-white">{t('officeHome.orbit.phoneLabel')}</span>
         </div>
-
-        <div className="space-y-5 px-4 py-5 sm:px-5">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">{t('officeHome.mock.incomingLabel')}</p>
-            <ul className="mt-2 space-y-2">
-              {incoming.map(({ id, icon: Icon }, i) => (
-                <li
-                  key={id}
-                  className="flex animate-fade-in-up items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-3 py-2.5 motion-reduce:animate-none"
-                  style={{ animationDelay: `${150 + i * 300}ms` }}
-                >
-                  <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-white/45">{t(`officeHome.mock.in.${id}.source`)}</p>
-                    <p className="text-[13px] leading-5 text-white/90">{t(`officeHome.mock.in.${id}.text`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div
-            className="flex animate-fade-in items-center gap-2 text-[11px] font-semibold text-violet-200 motion-reduce:animate-none"
-            style={{ animationDelay: '1050ms' }}
-          >
-            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-r from-transparent to-violet-400/50" />
-            <Sparkles aria-hidden="true" className="h-3.5 w-3.5" />
-            {t('officeHome.mock.sorting')}
-            <span aria-hidden="true" className="h-px flex-1 bg-gradient-to-l from-transparent to-violet-400/50" />
-          </div>
-
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/50">{t('officeHome.mock.doneLabel')}</p>
-            <ul className="mt-2 space-y-2">
-              {incoming.map(({ id }, i) => (
-                <li
-                  key={id}
-                  className="flex animate-fade-in-up items-start gap-2.5 text-[13px] leading-5 text-white/85 motion-reduce:animate-none"
-                  style={{ animationDelay: `${1300 + i * 300}ms` }}
-                >
-                  <span aria-hidden="true" className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-emerald-500/20 text-emerald-300">
-                    <Check className="h-3 w-3" />
-                  </span>
-                  {t(`officeHome.mock.done.${id}`)}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div
-            className="animate-fade-in-up rounded-2xl border border-amber-300/30 bg-[#1d1a12] p-4 motion-reduce:animate-none"
-            style={{ animationDelay: '2300ms' }}
-          >
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-200">
-              <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
-              {t('botHome.mockApprovalNote')}
-            </p>
-            <p className="mt-2 text-[13px] font-semibold leading-5 text-white">{t('officeHome.mock.approvalTitle')}</p>
-            <div aria-hidden="true" className="mt-3 flex gap-2">
-              <span className="rounded-lg bg-white px-3 py-1.5 text-[12px] font-bold text-slate-900">{t('botHome.mockApprove')}</span>
-              <span className="rounded-lg border border-white/20 px-3 py-1.5 text-[12px] font-semibold text-white/80">{t('botHome.mockDecline')}</span>
-            </div>
-          </div>
-        </div>
+        <ul className="mt-5 grid grid-cols-2 gap-2">
+          {OFFICE_ORBIT.map(({ id, icon: Icon }, i) => (
+            <li key={id} className="flex min-w-0 animate-fade-in items-center gap-2 rounded-xl border border-white/15 bg-[#0b1220]/90 px-3 py-2.5 text-xs font-semibold text-white/90 motion-reduce:animate-none" style={{ animationDelay: `${100 * i}ms` }}>
+              <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-sky-300" />
+              <span className="min-w-0 leading-tight">{t(`officeHome.orbit.${id}`)}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-white/55">{t('botHome.mockCaption')}</figcaption>
-    </figure>
+      <div className="relative mx-auto hidden aspect-square w-full max-w-[520px] sm:block">
+        <div aria-hidden="true" className="absolute inset-[12%] rounded-full border border-dashed border-violet-300/30" />
+        <div aria-hidden="true" className="absolute inset-[28%] rounded-full border border-white/10" />
+        <div aria-hidden="true" className="absolute inset-[30%] rounded-full bg-violet-600/30 blur-[60px]" />
+        <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 text-center">
+          <span className="grid h-24 w-24 place-items-center rounded-[1.75rem] shadow-[0_0_60px_rgba(124,58,237,0.55)]" style={bot}>
+            <BotSymbol value="spark" size={52} />
+          </span>
+          <span className="text-sm font-bold text-white">{t('officeHome.orbit.botName')}</span>
+          <span className="text-[11px] text-white/60">{t('officeHome.orbit.botRole')}</span>
+        </div>
+        <ul>
+          {OFFICE_ORBIT.map(({ id, icon: Icon }, i) => {
+            const angle = (i / OFFICE_ORBIT.length) * 2 * Math.PI - Math.PI / 2;
+            const x = 50 + 36 * Math.cos(angle);
+            const y = 50 + 38 * Math.sin(angle);
+            return (
+              <li
+                key={id}
+                className="absolute flex w-max max-w-[9.5rem] -translate-x-1/2 -translate-y-1/2 animate-fade-in items-center gap-2 rounded-full border border-white/15 bg-[#0b1220]/90 px-3 py-2 text-xs font-semibold leading-tight text-white/90 shadow-lg motion-reduce:animate-none"
+                style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${150 * i}ms` }}
+              >
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-sky-300" />
+                <span className="min-w-0">{t(`officeHome.orbit.${id}`)}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
   );
 }
 
