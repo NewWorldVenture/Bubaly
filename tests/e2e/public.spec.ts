@@ -33,20 +33,14 @@ test('protected dashboard redirects anonymous users to login', async ({ page }) 
   await expect(page).toHaveURL(/\/login/);
 });
 
-// The homepage was rebuilt around the family office (#1251), which retired the
-// Family of Bots band. Its sections are pinned by id: the office map, a sample
-// day and everything Bubaly runs, each with its own visible heading, then the
-// closing sign-up link, all without sideways scroll on every device project.
-test('the family office homepage tells its story without horizontal overflow', async ({ page }) => {
+test('the family office map tells one clearly labeled story without horizontal overflow', async ({ page }) => {
   await navigatePublicHome(page);
-  await expect(page.locator('h1').first()).toBeVisible();
-  for (const id of ['how-it-works', 'a-day', 'everything']) {
-    const section = page.locator(`section#${id}`);
-    await expect(section, `#${id} is on the homepage`).toHaveCount(1);
-    await section.scrollIntoViewIfNeeded();
-    await expect(section.locator('h2').first()).toBeVisible();
-    await expect(section.locator('h2').first()).not.toHaveText('');
-  }
+  const section = page.getByRole('region', { name: 'One chief of staff. A whole team behind it.' });
+  await expect(section).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Bubaly Bot, your chief of staff', exact: true })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'A personal bot for every member', exact: true })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Specialists on call', exact: true })).toBeVisible();
+  await expect(section.getByText('Coming soon', { exact: true }).first()).toBeVisible();
   await expect(page.locator('a[href="/signup"]').first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth
     <= document.documentElement.clientWidth + 1)).toBe(true);
