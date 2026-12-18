@@ -59,7 +59,7 @@ export function RenewalsModule() {
   const [form, setForm] = useState(blank);
   const [saving, setSaving] = useState(false);
 
-  const { data: renewals, loading, error } = useRealtimeQuery<Renewal>({
+  const { data: renewals, loading, error, refresh } = useRealtimeQuery<Renewal>({
     table: 'renewals', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('renewals').select('*').eq('family_id', familyId).order('expires_at'),
   });
@@ -108,18 +108,26 @@ export function RenewalsModule() {
     setSaving(false);
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // `renewals` is not in the realtime publication, so nothing re-reads the
+    // list for us: without this the saved renewal is not on screen.
+    await refresh();
     success(form.id ? 'Renewal updated' : 'Renewal added');
     setModalOpen(false);
   }
 
-  // Mark renewed → roll the expiry forward a year and keep it active.
+  // Mark renewed → roll the expiry forward a year and keep it active. One
+  // that lapsed over a year ago moves on to its next anniversary still ahead:
+  // a single year would leave it under Expired while the toast says renewed.
   async function markRenewed(r: Renewal) {
+    let next = rollForward(r.expires_at, 12);
+    while (next < tk) next = rollForward(next, 12);
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('renewals').update({
-      expires_at: rollForward(r.expires_at, 12), status: 'active',
+      expires_at: next, status: 'active',
     }).eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('renewalsModule.renewedForAnotherYear'));
   }
 
@@ -129,6 +137,7 @@ export function RenewalsModule() {
     const { data: rows, error: err } = await sb.from('renewals').delete().eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('renewalsModule.renewalDeleted'));
   }
 

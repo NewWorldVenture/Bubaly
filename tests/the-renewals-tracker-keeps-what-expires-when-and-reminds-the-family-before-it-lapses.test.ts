@@ -18,6 +18,7 @@ import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
+import { isRealtimePublished } from '@/lib/realtime/published-tables';
 import { describeDbError } from '@/lib/supabase/errors';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { FAMILY } from './helpers/household-fixtures';
@@ -615,5 +616,88 @@ describe('the renewals tracker', () => {
       expect(editing).toHaveLength(1);
       expect(text(editing[0])).toBe('Save changes');
     });
+  });
+});
+
+// SCREEN-AFTER-WRITE
+describe('the list on screen after a write', () => {
+  it('renewals is not streamed, so only the module\'s own re-read can update the list', () => {
+    expect(isRealtimePublished('renewals')).toBe(false);
+  });
+
+  it('an added renewal is in the list, under its urgency, as soon as it is saved', async () => {
+    db.seed('renewals', [SOON]);
+    await openAdd();
+    await submit(form(filled('Passport — Ada', '2027-06-30')));
+
+    const tree = screen();
+    expect(h.toasts.success).toEqual(['Renewal added']);
+    expect(has(tree, 'Passport — Ada')).toBe(true);
+    expect(headings(tree)).toEqual(['Expiring soon (1)', 'Upcoming (1)']);
+    expect(stats(tree)).toEqual([2, 1, 0]);
+  });
+
+  it('an edited renewal shows its new name and date as soon as it is saved', async () => {
+    db.seed('renewals', [SOON]);
+    await click(byName(screen(), t('renewals.edit'), 'button'));
+    change(field(screen(), t('renewals.whatExpires')), 'Driving licence (Ada)');
+    change(field(screen(), t('renewals.expiresOn')), '2026-10-01');
+    await submit(form(screen()));
+
+    const tree = screen();
+    expect(has(tree, 'Driving licence (Ada)')).toBe(true);
+    expect(headings(tree)).toEqual(['Expired (1)']);
+    expect(has(tree, `${t('renewals.expires')} Oct 1, 2026 · 9d ago`)).toBe(true);
+    expect(stats(tree)).toEqual([1, 0, 1]);
+  });
+
+  it('a renewal marked renewed shows next year\'s date and leaves Expiring soon at once', async () => {
+    db.seed('renewals', [SOON, LATER]);
+    await click(allByName(screen(), t('renewals.markRenewed'), 'button')[0]);
+
+    const tree = screen();
+    expect(h.toasts.success).toEqual([t('renewalsModule.renewedForAnotherYear')]);
+    expect(headings(tree)).toEqual(['Upcoming (2)']);
+    expect(has(tree, `${t('renewals.expires')} Oct 25, 2027 · in 380d`)).toBe(true);
+    expect(has(tree, 'Oct 25, 2026')).toBe(false);
+    expect(stats(tree)).toEqual([2, 0, 0]);
+  });
+
+  it('a deleted renewal is gone from the list when the toast says it was deleted', async () => {
+    db.seed('renewals', [SOON, LATER]);
+    await click(allByName(screen(), t('renewals.delete'), 'button')[0]);
+
+    const tree = screen();
+    expect(h.toasts.success).toEqual([t('renewalsModule.renewalDeleted')]);
+    expect(has(tree, 'Driving licence')).toBe(false);
+    expect(has(tree, 'Boiler warranty')).toBe(true);
+    expect(allByName(tree, t('renewals.delete'), 'button')).toHaveLength(1);
+  });
+});
+
+// RENEWED-MEANS-NOT-EXPIRED
+describe('marking a long-lapsed renewal renewed', () => {
+  it('moves it on to its next anniversary still ahead, so it is not left under Expired with a toast saying it was renewed', async () => {
+    // Lapsed fourteen months ago: one year on would still be two months gone.
+    db.seed('renewals', [{ id: 'ren-old', title: 'Passport — Ada', expires_at: '2025-08-10', reminder_days: 30, category: 'passport' }]);
+    expect(headings(screen())).toEqual(['Expired (1)']);
+
+    await click(byName(screen(), t('renewals.markRenewed'), 'button'));
+
+    expect(stored('ren-old')).toMatchObject({ expires_at: '2027-08-10', status: 'active' });
+    expect(h.toasts).toEqual({ success: [t('renewalsModule.renewedForAnotherYear')], error: [] });
+    const tree = screen();
+    expect(headings(tree)).toEqual(['Upcoming (1)']);
+    expect(stats(tree)).toEqual([1, 0, 0]);
+  });
+
+  it('one that lapsed days ago, or is renewed early, still moves exactly one year on from its own date', async () => {
+    db.seed('renewals', [LAPSED, LATER]);
+    const marks = allByName(screen(), t('renewals.markRenewed'), 'button');
+    expect(marks).toHaveLength(2);
+    await click(marks[0]);
+    await click(marks[1]);
+    expect(stored('ren-lapsed')).toMatchObject({ expires_at: '2027-09-30' });
+    expect(stored('ren-later')).toMatchObject({ expires_at: '2028-03-01' });
   });
 });
