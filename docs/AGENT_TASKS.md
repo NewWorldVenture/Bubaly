@@ -28,7 +28,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 |---|---|---|---|---|
 | The fix for main's unit tests | Account A | #1267 | Open | None |
 | Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
-| The family email inbox and Resend setup | Account A | #1262 merged | Live | None listed |
+| The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
 | Family chat bots | Account A | #1253 | Open | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349` |
 | Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
 | Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194147`, `20261218194206` |
@@ -51,10 +51,11 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
-| PERF-001: the settings page draws its profile card in the first paint | Account B, 2026-12-18 20:10 UTC | #1162 | Open draft, on hold. #1273 (mobile fixes) changes `components/marketing/profile-nudge.tsx` and #1238 (guest passes) changes `app/(app)/dashboard/settings/page.tsx`. This PR waits until both have merged, then takes main and reruns CI before it merges. | None |
+| PERF-001: the settings page draws its profile card in the first paint | Released | #1162 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Account A or the owner decides whether to take it. | None |
 | PERF-001: the admin console prefetches a link on intent, not on load | Released | None. The commit was never pushed and was lost with an old container. | Stopped. #1273 changes `components/admin/admin-shell.tsx`, and #1243 (marketing bots) changed `app/(app)/admin/marketing/marketing-subnav.tsx`. | None |
 | PERF-001: the grocery list holds its layout while it loads | Released | None. The change was lost uncommitted. | Stopped: grocery is Account A's growth work (#1258 changes `components/modules/shopping-module.tsx`). | None |
-| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Account B, 2026-12-18 20:13 UTC | Not opened yet | In progress: `components/concierge/working-on.tsx` only | None |
+| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Released | #1276 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Tests pass; Account A or the owner decides whether to take it. | None |
+| CI queue: the per-feature SQL runtime workflows skip draft PRs (they still run when a PR is marked ready and on every push to main) | Account B, 2026-12-18 20:20 UTC | Not opened yet | In progress: `.github/workflows/*-runtime.yml` and the two messaging workflows only | None |
 | Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
 | Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
 
@@ -75,6 +76,7 @@ Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot a
 - Merged into `main` on 2026-12-18: #6 (personal bot setup re-checks a fresh bot once before giving up), #8 (a member chats with their own bot through the app bridge), #9 (draft PRs skip the full CI suite; CodeQL and dependency review wait for the `ADVANCED_SECURITY` variable because they need paid GitHub Advanced Security; the nightly run waits for `NIGHTLY_VERIFICATION`), #10 (fixes main's failing checks and tests, plus a flaky plugin-marketplace E2E test).
 - Main's own `ci` run for #10 (commit `70c45afb`) was still queued at 20:18 UTC. The Postgres journeys and the native image build only run on main, so that run is the first real check of #10's database and image fixes.
 - #10 adds migration `20270126040000_bubaly_personal_space_search_path`. It is **not yet applied** to the bot database. Take a restore point first.
+- **#7 (Account A, family OS thread, added 2026-12-18 20:23 UTC): the signed `propose` action that the bubaly.com specialist agents call.** It is open, based on `bubaly-bot-integration`, not `main`, so switch its base to `main` and merge `main` in before merging. Its CI was green on 2026-12-18 except Dependency review, which isn't supported on this repo and fails on its base too (#9 now gates it). It adds no database change. Account C merges and deploys it. Set `FAMILY_OS_SPECIALISTS_ON_RUNTIME=1` in Vercel only after #7 is live on the bot server. Until then the bubaly.com specialists run on their offline engine, and bubaly.com #1250 waits on this.
 
 **Bot server (Oracle free `bubaly-bot-micro`, 1 GB RAM)**
 - Reached through Oracle Cloud Shell in the owner's Chrome. Oracle's session there has ended; the owner has to pick his session at cloud.oracle.com again. Never sign in for him.
