@@ -12,6 +12,7 @@ import { Image as ImageIcon, Plus, X, Check, Sparkles, Loader2, ArrowLeft, Camer
 import { useApp } from '@/components/app/app-context';
 import { progressBarA11y } from '@/lib/ui/a11y';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Button } from '@/components/ui/button';
 import { Input, Field, Textarea } from '@/components/ui/input';
 import { CameraCapture } from '@/components/ui/camera-capture';
@@ -28,6 +29,7 @@ export function CreateMemory() {
   const router = useRouter();
   const { familyId, userId } = useApp();
   const { error: toastError, success } = useToast();
+  const confirm = useConfirm();
   const fileRef = useRef<HTMLInputElement>(null);
   const journey = useJourney('add_memory');
 
@@ -162,6 +164,8 @@ export function CreateMemory() {
   // then return to the form (picks/title/note are still in state) so nothing is lost.
   async function undo() {
     if (undoing) return;
+    // It deletes what was just saved — rows and files — so it asks first.
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name: title.trim() }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;
     setUndoing(true);
     const supabase = createClient();
     const ids = created.map((c) => c.id);

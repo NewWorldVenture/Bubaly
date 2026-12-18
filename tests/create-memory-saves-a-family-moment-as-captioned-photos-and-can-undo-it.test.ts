@@ -22,6 +22,8 @@ const io = vi.hoisted(() => ({
   refreshed: 0,
   // While set, every upload waits for it: the save is visibly in flight.
   gate: null as Promise<void> | null,
+  // Every question useConfirm() was asked, in order.
+  asked: [] as { title: string; body?: string; confirmLabel?: string }[],
   journey: { start: () => {}, step: () => {}, complete: (() => {}) as () => void, abandon: () => {} },
 }));
 
@@ -51,7 +53,12 @@ vi.mock('@/lib/supabase/client', async () => {
 });
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The harness confirm, recording what it was asked.
+vi.mock('@/components/ui/confirm', async () => {
+  const { confirmModule } = await import('./helpers/module-harness');
+  const ask = confirmModule(h).useConfirm();
+  return { useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { io.asked.push(request); return ask(); } };
+});
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
@@ -82,7 +89,7 @@ beforeEach(() => {
   h.storage = { objects: new Map(), refused: new Set() };
   h.toasts = { success: [], error: [] };
   h.confirmAnswer = true;
-  io.push = []; io.refreshed = 0; io.gate = null;
+  io.push = []; io.refreshed = 0; io.gate = null; io.asked = [];
   io.journey.complete = vi.fn();
   vi.spyOn(URL, 'createObjectURL').mockImplementation((file) => `blob:${(file as File).name}`);
   vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
@@ -319,6 +326,8 @@ describe('the Memory created screen', () => {
     expect(undo.props.disabled).toBe(false);
     await click(undo);
 
+    // It asked first, naming the memory, in the reader's language.
+    expect(io.asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Snow day' }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }]);
     expect(db.table('family_photos')).toHaveLength(0);
     expect([...(h.storage.objects.get('family-media') ?? [])]).toEqual([]);
     expect(h.toasts.success).toEqual([t('createMemory.memoryUndoneNothingWasSaved')]);
@@ -336,6 +345,23 @@ describe('the Memory created screen', () => {
     expect(db.table('family_photos')).toHaveLength(1);
     expect(h.toasts.error).toHaveLength(1);
     expect(h.toasts.success).toEqual([]);
+    const tree = screen();
+    expect(has(tree, t('createMemory.memoryCreated'))).toBe(true);
+    expect(byName(tree, 'Undo — remove this memory', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-F99B239F654B Undo asks first, and saying no keeps the memory, its files and the Created screen', async () => {
+    await savedMemory(['stay.jpg'], 'Birthday');
+    const objects = [...(h.storage.objects.get('family-media') ?? [])];
+    expect(objects).toHaveLength(1);
+    h.confirmAnswer = false;
+    await click(byName(screen(), 'Undo — remove this memory', 'button'));
+
+    expect(io.asked.map((r) => r.title)).toEqual([t('confirm.deleteNamed', { name: 'Birthday' })]);
+    expect(db.table('family_photos')).toHaveLength(1);
+    expect([...(h.storage.objects.get('family-media') ?? [])]).toEqual(objects);
+    expect(h.toasts.success).toEqual([]);
+    expect(h.toasts.error).toEqual([]);
     const tree = screen();
     expect(has(tree, t('createMemory.memoryCreated'))).toBe(true);
     expect(byName(tree, 'Undo — remove this memory', 'button').props.disabled).toBe(false);
