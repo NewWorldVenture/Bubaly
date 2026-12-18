@@ -107,8 +107,8 @@ const options = (select: Node) => nodes(select).filter((node) => node.type === '
 /** The document's row on screen: its name's card, with its buttons. */
 function card(tree: ReactNode, name: string): Node {
   const found = nodes(tree).find((node) => node.type === 'div'
+    && typeof node.props.className === 'string' && node.props.className.includes('rounded-xl')
     && nodes(node).some((inner) => inner.type === 'button')
-    && nodes(node).filter((inner) => inner.type === 'p').length === 2
     && nodes(node).some((inner) => inner.type === 'p' && text(inner) === name));
   if (!found) throw new Error(`no document called ${name} on screen`);
   return found;
@@ -162,8 +162,9 @@ describe('the tax vault', () => {
     expect(has(tree, `${t('taxVault.deductibleLogged')} ${usd(15_000, 'en-US')}`)).toBe(true);
     expect(text(tree).split(t('taxVault.deductibleLogged'))).toHaveLength(2);
     const w2 = text(card(tree, W2.name));
-    expect(w2).toContain(`W-2 · ${usd(8_500_000, 'en-US')} · Ben · `);
-    expect(text(card(tree, OLD.name))).not.toContain('$');
+    // The filed date carries its year: the vault keeps documents for years.
+    expect(w2).toBe(`${W2.name}W-2 · ${usd(8_500_000, 'en-US')} · Ben · Feb 3, 2026`);
+    expect(text(card(tree, OLD.name))).toBe(`${OLD.name}Return · Apr 1, 2024`);
   });
 
   it('CONTROL-9CE701C636CF the Add document button opens a blank dialog on the family\'s current tax year', async () => {
@@ -244,6 +245,12 @@ describe('the tax vault', () => {
       expect(bucket()).toEqual([]);
       expect(saved().map((row) => row.id)).toEqual(['doc-gift', 'doc-clinic', 'doc-old']);
       expect(h.toasts.success).toEqual([t('taxVaultModule.deleted')]);
+      // And the screen shows it gone: the vault's table sends no realtime events.
+      const after = screen();
+      expect(has(after, W2.name)).toBe(false);
+      expect(has(after, GIFT.name)).toBe(true);
+      expect(allByName(after, t('taxVault.delete'), 'button')).toHaveLength(3);
+      expect(yearHeadings(after)[0]).toMatch(/^2025 · 2\b/);
     });
 
     it('CONTROL-88FCF02392F7 the download icon is decoration inside the named download button', () => {
@@ -289,7 +296,28 @@ describe('the tax vault', () => {
       expect(bucket()).toEqual([saved()[0].storage_path]);
       expect(h.toasts.success).toEqual([t('taxVaultModule.documentSaved')]);
       expect(h.toasts.error).toEqual([]);
-      expect(dialogs(screen())).toHaveLength(0);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      // The vault shows the new document without a reload, with a way to open its file.
+      expect(has(after, t('taxVault.noTaxDocumentsYet'))).toBe(false);
+      expect(yearHeadings(after)).toHaveLength(1);
+      expect(yearHeadings(after)[0]).toMatch(/^2025 · 1\b/);
+      expect(text(card(after, '1099-INT Globex'))).toContain(`1099 · ${usd(123_456, 'en-US')} · Ben · `);
+      expect(allByName(card(after, '1099-INT Globex'), t('taxVault.download'), 'button')).toHaveLength(1);
+    });
+
+    it('a blank name is refused out loud, and nothing is filed or uploaded', async () => {
+      await openForm();
+      typeName('   ');
+      change(field(screen(), t('taxVault.fileOptionalStoredPrivately')), [{ name: 'orphan.pdf', size: 1024, type: 'application/pdf' }]);
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([t('actions.enterAName')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(saved()).toEqual([]);
+      expect(bucket()).toEqual([]);
+      expect(dialogs(screen())).toHaveLength(1);
     });
 
     it('a document with only a name is filed under this year as a receipt, with nothing else', async () => {
