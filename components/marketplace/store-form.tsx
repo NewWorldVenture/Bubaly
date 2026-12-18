@@ -21,7 +21,17 @@ export function StoreForm({ initial }: { initial: StoreSeed | null }) {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     startTransition(async () => {
-      const res = await upsertStoreAction(form);
+      // A server action that THROWS (a dropped connection, a refused session)
+      // used to escape the transition: no toast, and the route error boundary
+      // replaced the form, taking what was typed with it. Say it and keep the
+      // form as it was.
+      let res: Awaited<ReturnType<typeof upsertStoreAction>>;
+      try {
+        res = await upsertStoreAction(form);
+      } catch (err) {
+        toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+        return;
+      }
       if (res.ok) success(initial ? 'Store updated' : 'Your store is live 🎉');
       else toastError(res.error);
     });

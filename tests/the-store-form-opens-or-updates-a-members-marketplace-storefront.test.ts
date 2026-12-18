@@ -116,6 +116,38 @@ describe('the marketplace store form', () => {
     expect(submitButton(tree, 'Create store').props.disabled).toBe(false);
   });
 
+  it('CONTROL-DE77AC9191DE a save that throws is reported, keeps what was typed and leaves the button usable', async () => {
+    action.upsert.mockImplementation(async () => { throw new Error('Failed to fetch'); });
+    let tree = screen(null);
+    change(field(tree, t('store.storeName')), 'Nursery Nook');
+    tree = screen(null);
+    change(field(tree, t('store.tagline')), 'Cots and changing tables');
+    tree = screen(null);
+
+    await submit(form(tree));
+
+    expect(action.upsert).toHaveBeenCalledWith({ name: 'Nursery Nook', tagline: 'Cots and changing tables', description: '', emoji: '' });
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    tree = screen(null);
+    expect(field(tree, t('store.storeName')).props.value).toBe('Nursery Nook');
+    expect(field(tree, t('store.tagline')).props.value).toBe('Cots and changing tables');
+    expect(submitButton(tree, 'Create store').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-DE77AC9191DE a save that throws without a message falls back to the translated generic error', async () => {
+    action.upsert.mockImplementation(async () => { throw new Error(''); });
+    let tree = screen(SAVED);
+    change(field(tree, t('store.emoji')), '🧺');
+    tree = screen(SAVED);
+
+    await submit(form(tree));
+
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(t('globalError.somethingWentWrong')).not.toBe('globalError.somethingWentWrong');
+    expect(field(screen(SAVED), t('store.emoji')).props.value).toBe('🧺');
+  });
+
   it('CONTROL-A9ADAF987910 the Store name box is required, shows the saved name and sends what the member types as the name', async () => {
     let tree = screen(SAVED);
     const name = field(tree, t('store.storeName'));
