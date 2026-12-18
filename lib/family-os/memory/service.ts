@@ -1,5 +1,5 @@
 // Digital twin memory service (spec section 9): remember, consent, correct,
-// recall, forget, sweep and export — over 0487's `member_memories`.
+// recall, forget, sweep and export — over the twin memory migration's `member_memories`.
 //
 // Every query names `family_id` explicitly, whichever client the scope holds
 // (lib/services/types.ts: the RLS-bound client and the service client both flow

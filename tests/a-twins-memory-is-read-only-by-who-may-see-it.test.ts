@@ -1,6 +1,6 @@
 // Digital twin memory (spec section 9), the rules in lib/family-os/memory/policy.ts.
 //
-// The same rules are 0487's RLS for a PERSON; the agent rules exist only here,
+// The same rules are the twin memory migration's RLS for a PERSON; the agent rules exist only here,
 // because the Chief of Staff and every specialist run as the person they act
 // for and the database cannot tell them apart. So this matrix is the agent
 // boundary, not a restatement of one.
@@ -236,7 +236,7 @@ describe('what may be written, and in which consent state', () => {
     expect(decideWrite(target({ scope: 'guardians', ownerMemberId: 'm-adult', ownerRole: 'adult' }), actor('adult'))).toEqual({ ok: false, reason: 'guardians_need_minor' });
   });
 
-  it('refuses the shapes 0487 refuses', () => {
+  it('refuses the shapes the twin memory migration (20261218170000) refuses', () => {
     expect(decideWrite(target(), actor('guest'))).toEqual({ ok: false, reason: 'guest_household' });
     expect(decideWrite(target({ ownerMemberId: 'm-parent', ownerRole: 'parent' }), actor('parent'))).toEqual({ ok: false, reason: 'scope_owner' });
     expect(decideWrite(target({ scope: 'private' }), actor('parent'))).toEqual({ ok: false, reason: 'scope_owner' });
@@ -245,7 +245,7 @@ describe('what may be written, and in which consent state', () => {
     expect(decideWrite(target({ familyId: 'fam-2' }), actor('parent'))).toEqual({ ok: false, reason: 'wrong_family' });
   });
 
-  it('agent lists are validated and normalised the way 0487\'s CHECK reads them', () => {
+  it('agent lists are validated and normalised the way the twin memory migration (20261218170000)\'s CHECK reads them', () => {
     expect(normalizeAgentIds(['Health_Agent', 'health_agent', 'chief_of_staff'])).toEqual(['health_agent', 'chief_of_staff']);
     expect(normalizeAgentIds(null)).toEqual([]);
     expect(normalizeAgentIds(['bad id'])).toBeNull();

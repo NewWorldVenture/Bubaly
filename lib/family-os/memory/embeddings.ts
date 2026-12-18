@@ -4,7 +4,7 @@
 // PURE: no runtime imports. The HTTP adapter (which needs a key and the
 // network) lives in ./embeddings-server.ts behind `server-only`.
 //
-// 0487 stores `extensions.vector(384)`, so every provider here produces 384
+// the twin memory migration (20261218170000) stores `extensions.vector(384)`, so every provider here produces 384
 // dimensions, and `embedding_model` records which one made a vector: vectors
 // from two models are never compared (match_member_memories filters on it).
 

@@ -9,7 +9,7 @@
 //   EMBEDDINGS_MODEL      the model name to request
 //
 // All three must be set, or none is used. The endpoint is asked for 384
-// dimensions (0487's column) and every vector it returns is checked: a model
+// dimensions (the twin memory migration's column) and every vector it returns is checked: a model
 // that answers with any other length is refused, never truncated or padded,
 // because a vector from another space would rank memories by noise.
 //

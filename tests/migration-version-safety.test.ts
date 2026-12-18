@@ -524,13 +524,11 @@ describe('Supabase migration filename safety', () => {
     // audience: lib/autopilot/audience.ts's rule as RESTRICTIVE SELECT and
     // UPDATE policies on autopilot_suggestions, a pin on the columns that
     // decide who reads a card (kind, source_kind, family_id), and a backfill
-    // of legacy insurance cards' member. 0487 (spec section 9) is the digital
-    // twin memory store: member_memories with family / private / guardians
-    // scopes, pgvector embeddings and match_member_memories. 0488 is next.
+    // of legacy insurance cards' member. 0487 is free.
     // Preserve main's owner allocation map above that: bill anchor 0488 and
     // feed claim 0490 remain held in supabase/reserved. Approval, AI privacy
     // and atomic sync candidates are held at 0492-0494.
-    expect(audit.nextVersion).toBe('0488');
+    expect(audit.nextVersion).toBe('0487');
   });
 
   // A hole below the high-water mark is not a free number: `supabase db push`

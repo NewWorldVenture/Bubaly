@@ -4,7 +4,7 @@
 // PURE ON PURPOSE. This file imports nothing at runtime, so the rules can be
 // run by any harness (and by the browser, should a screen want to grey out a
 // button), and so the service can apply exactly the same function to every row
-// the database hands it. The database half is 0487's RLS
+// the database hands it. The database half is the twin memory migration's RLS
 // (`may_read_member_memory`, `may_change_member_memory`,
 // `may_add_member_memory`); this file restates it and adds the one thing RLS
 // cannot see — WHICH AGENT is asking, because every agent runs as the person it
@@ -67,11 +67,11 @@ export type ConsentState = (typeof CONSENT_STATES)[number];
 /** The family's generalist agent. It gets no wider reach than any other agent. */
 export const CHIEF_OF_STAFF_AGENT = 'chief_of_staff';
 
-/** Agent ids as 0487's CHECK accepts them. */
+/** Agent ids as the twin memory migration's CHECK accepts them. */
 export const AGENT_ID_PATTERN = /^[a-z][a-z0-9_]{0,63}$/;
 export const MAX_AGENT_IDS = 16;
 
-/** Mirrors 0487's content CHECK (the service writes at most this much). */
+/** Mirrors the twin memory migration's content CHECK (the service writes at most this much). */
 export const MAX_MEMORY_CONTENT = 2000;
 
 export type MemberRole = 'parent' | 'adult' | 'teen' | 'child' | 'caregiver' | 'guest';
@@ -142,7 +142,7 @@ function isSelf(viewer: MemoryViewer, memberId: string | null): boolean {
   return Boolean(viewer.memberId) && memberId !== null && viewer.memberId === memberId;
 }
 
-/** The person-level read rule: 0487's `may_read_member_memory`, for the viewer's own role. */
+/** The person-level read rule: the twin memory migration's `may_read_member_memory`, for the viewer's own role. */
 export function personMayRead(row: MemoryAccessRow, viewer: MemoryViewer): boolean {
   if (row.family_id !== viewer.familyId) return false;
   // A system run (service role) is not a person; it reads what RLS would not
@@ -194,7 +194,7 @@ export function mayRead(row: MemoryAccessRow, viewer: MemoryViewer): boolean {
   return isSelf(viewer, row.owner_member_id) || namesAgent(row, agent);
 }
 
-/** 0487's `may_change_member_memory`: readable, and a household row is a manager's, its author's or its subject's. */
+/** the twin memory migration's `may_change_member_memory`: readable, and a household row is a manager's, its author's or its subject's. */
 export function personMayChange(row: MemoryAccessRow, viewer: MemoryViewer): boolean {
   if (!personMayRead(row, viewer)) return false;
   if (viewer.role === 'system') return true;
@@ -253,7 +253,7 @@ export type WriteDecision =
 
 /**
  * May this actor file this memory, and in which consent state? The structural
- * half is 0487's `may_add_member_memory`; the consent half is this module's:
+ * half is the twin memory migration's `may_add_member_memory`; the consent half is this module's:
  * an agent, an assistant turn or a run with nobody in it only ever PROPOSES.
  */
 export function decideWrite(target: WriteTarget, actor: WriteActor): WriteDecision {
@@ -309,7 +309,7 @@ export function isRecallable(
   return row.consent_state === 'confirmed' && !isExpired(row, now) && !supersededIds.has(row.id);
 }
 
-/** Confidence as 0487 stores it: an integer 0..100; a person's own words default to 100, an agent's to 50. */
+/** Confidence as the twin memory migration (20261218170000) stores it: an integer 0..100; a person's own words default to 100, an agent's to 50. */
 export function clampConfidence(value: number | null | undefined, fallback: number): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
   return Math.min(100, Math.max(0, Math.round(value)));

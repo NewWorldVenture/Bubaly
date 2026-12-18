@@ -1,4 +1,4 @@
-// 0487: the database half of digital twin memory. The Database CI job replays
+// 20261218170000: the database half of digital twin memory. The Database CI job replays
 // it on pgvector/pgvector:pg16 and runs its self-check; this file holds the
 // text to the rules lib/family-os/memory/policy.ts restates, so the two cannot
 // drift apart unnoticed.
@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { MEMORY_CATEGORIES, MEMORY_SCOPES, CONSENT_STATES, MEMORY_SOURCES } from '@/lib/family-os/memory/policy';
 import { EMBEDDING_DIMENSIONS } from '@/lib/family-os/memory/embeddings';
 
-const sql = readFileSync('supabase/migrations/0487_a_twin_remembers_only_what_its_person_may_see.sql', 'utf8');
+const sql = readFileSync('supabase/migrations/20261218170000_a_twin_remembers_only_what_its_person_may_see.sql', 'utf8');
 const code = sql.replace(/--[^\n]*/g, '');
 
 function fn(name: string): string {
@@ -17,7 +17,7 @@ function fn(name: string): string {
   return code.slice(start, end);
 }
 
-describe('0487 member_memories', () => {
+describe('20261218170000 member_memories', () => {
   it('is additive: it creates, and drops nothing but its own policies and trigger', () => {
     expect(code).toMatch(/create table if not exists public\.member_memories/);
     expect(code).not.toMatch(/drop\s+table/i);

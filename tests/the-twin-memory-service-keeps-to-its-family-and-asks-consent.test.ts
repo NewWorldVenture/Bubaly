@@ -4,7 +4,7 @@
 // The stand-in has NO row level security, on purpose: every row of every
 // family and scope is handed back to the service, so what these tests see is
 // the service's own boundary — the explicit family filter and the policy it
-// re-applies to each row — not 0487's RLS doing the work for it.
+// re-applies to each row — not the twin memory migration's RLS doing the work for it.
 import { describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
@@ -103,7 +103,7 @@ function fakeDb(memories: Row[] = [], opts: { leakyMatch?: Row[] } = {}) {
     const superseded = new Set(tables.member_memories
       .filter((r) => r.consent_state === 'confirmed' && r.supersedes_id)
       .map((r) => r.supersedes_id));
-    // 0487's function, minus RLS: family, model, confirmed, unexpired, agent list, not superseded.
+    // the twin memory migration's function, minus RLS: family, model, confirmed, unexpired, agent list, not superseded.
     const hits = tables.member_memories
       .filter((r) => r.family_id === args.p_family_id && r.embedding && r.embedding_model === args.p_model)
       .filter((r) => r.consent_state === 'confirmed' && !(r.expires_at && Date.parse(String(r.expires_at)) <= NOW.getTime()))
