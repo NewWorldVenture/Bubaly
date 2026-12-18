@@ -150,7 +150,7 @@ describe('the wizard frame', () => {
   it('CONTROL-E92EFE0F8834 the Review family plans link goes to pricing when a calendar connection was unavailable and no plan is under review', () => {
     const tree = drive({ calendarStatus: 'unavailable' }).show();
     const link = links(tree).find((node) => node.props.href === '/pricing');
-    expect(link && text(link)).toBe('Review family plans');
+    expect(link && text(link)).toBe('See the plan and pricing');
   });
 
   it('the Review family plans link is not offered with a plan already under review, or without the unavailable status', () => {
@@ -1082,7 +1082,7 @@ describe('the celebration screen', () => {
     await finishFrom(d, 'pin');
     expect(api.push).not.toHaveBeenCalled();
 
-    await d.press('Review selected plan');
+    await d.press('Review your plan');
     expect(api.push.mock.calls).toEqual([['/dashboard/billing?view=manage&reviewPlan=plus_annual']]);
     expect(api.refresh).toHaveBeenCalledTimes(1);
   });
@@ -1091,7 +1091,7 @@ describe('the celebration screen', () => {
     resumeAt('pin');
     const d = drive();
     await finishFrom(d, 'pin');
-    expect(allByName(d.show(), 'Review selected plan', 'button')).toEqual([]);
+    expect(allByName(d.show(), 'Review your plan', 'button')).toEqual([]);
     expect(allByName(d.show(), 'Start exploring', 'button')).toHaveLength(1);
   });
 
