@@ -54,14 +54,14 @@ describe('the family hub', () => {
     expect(messages.at(-1)?.body).toContain('Family dinner is on the family calendar');
   });
 
-  it('gives every member a bot: a child without one gets one that only recommends and shares nothing', async () => {
+  it('gives every member a bot: a child without one gets one that only observes and shares nothing', async () => {
     const store = new InMemoryFamilyOsStore();
     const base = withMember(demoFamily(), { id: 'kid', familyId: 'x', name: 'Emma', role: 'child', shareFreeBusyWithChiefOfStaff: false });
     store.addFamily({ ...base, members: base.members.map((m) => ({ ...m, familyId: base.id })) });
     const result = await createChiefOfStaff({ store, now: () => NOW }).handleRequest({ familyId: base.id, requestedBy: 'kid', text: ASK });
     expect(result.status).toBe('awaiting_approval');
     const kidBot = (await store.getFamily(base.id))?.memberBots.find((b) => b.memberId === 'kid');
-    expect(kidBot).toMatchObject({ permissionLevel: 'recommend', paused: false });
+    expect(kidBot).toMatchObject({ permissionLevel: 'observe', paused: false });
     const kidTrail = (await store.listMessages(base.id, { memberId: 'kid' })).map((m) => m.edge);
     expect(kidTrail).toEqual(['member_to_bot', 'bot_to_chief', 'chief_to_bot', 'bot_to_member']);
   });

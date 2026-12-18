@@ -77,9 +77,12 @@ export function mayShareFreeBusy(member: FamilyMember, bot: MemberBot | undefine
 /** Is this member's request an idea for the parents rather than their own plan? */
 export const asksAsSuggestion = (member: FamilyMember) => member.role !== 'parent' && member.role !== 'adult';
 
-/** The level a new member bot starts at: children's and teens' bots only recommend. */
+/** The level a new member bot starts at: a teen's only recommends, a child's only observes. */
 export function defaultBotLevel(member: FamilyMember): MemberBot['permissionLevel'] {
-  return member.role === 'parent' || member.role === 'adult' ? 'draft' : 'recommend';
+  // Matches member_bot_role_default() in 20261218170000_every_member_gets_a_personal_bot
+  // (#1237), so a bot made here and one made by that trigger start the same way.
+  if (member.role === 'parent' || member.role === 'adult') return 'draft';
+  return member.role === 'teen' ? 'recommend' : 'observe';
 }
 
 /** Who may approve: adults and parents of the family, the requester included. */

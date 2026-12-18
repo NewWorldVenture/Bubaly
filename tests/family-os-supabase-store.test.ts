@@ -97,7 +97,7 @@ describe('family OS on Supabase storage', () => {
     const request = await chief.handleRequest({ familyId: DEMO_FAMILY_ID, requestedBy: KID_ID, text: ASK });
     expect(request.status).toBe('awaiting_approval');
     expect(db.table('family_os_member_bots').find((b) => b.member_id === KID_ID)).toMatchObject({
-      family_id: DEMO_FAMILY_ID, display_name: "Leo's Bubaly", permission_level: 'recommend', paused: false, share_free_busy: false,
+      family_id: DEMO_FAMILY_ID, display_name: "Leo's Bubaly", permission_level: 'observe', paused: false, share_free_busy: false,
     });
     const rows = db.table('family_os_messages');
     expect(rows.length).toBeGreaterThan(0);
