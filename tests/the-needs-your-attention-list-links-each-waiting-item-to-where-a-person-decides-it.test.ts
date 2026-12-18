@@ -48,7 +48,7 @@ vi.mock('@/app/(app)/dashboard/needs-you/actions', () => ({
 }));
 vi.mock('@/lib/family/actions', () => ({
   deleteFamilyRecord: async () => ({ ok: true }),
-  setRecommendationStatus: async (id: string, status: string) => { boundary.recommendations.push([id, status]); },
+  setRecommendationStatus: async (id: string, status: string) => { boundary.recommendations.push([id, status]); return { ok: true as const }; },
   resolveAutomationRun: async () => ({ ok: true }),
 }));
 
