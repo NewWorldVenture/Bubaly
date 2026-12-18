@@ -228,4 +228,18 @@ describe('the admin account actions menu', () => {
     const reopened = await openMenu();
     expect(byName(reopened, BAN, 'button').props.disabled).toBe(false);
   });
+
+  it('CONTROL-78AD273474FC "Ban account" whose request is lost says the account was not updated and frees the menu', async () => {
+    actions.adminSetUserBanAction.mockRejectedValueOnce(new Error('network lost'));
+    const tree = await openMenu();
+    await click(byName(tree, BAN, 'button'));
+    expect(actions.adminSetUserBanAction).toHaveBeenCalledExactlyOnceWith('user-7f3a', true);
+    expect(h.toasts.error).toEqual([t('actions.couldNotUpdateThatUser')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    expect(menuOpen(show())).toBe(false);
+    const reopened = await openMenu();
+    expect(byName(reopened, BAN, 'button').props.disabled).toBe(false);
+    expect(byName(reopened, RESET, 'button').props.disabled).toBe(false);
+  });
 });

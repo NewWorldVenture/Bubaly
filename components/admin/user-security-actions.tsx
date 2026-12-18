@@ -39,9 +39,16 @@ export function UserSecurityActions({ userId, email, banned }: { userId: string;
   async function toggleBan() {
     if (!confirm(banned ? 'Lift the ban on this account?' : 'Ban this account? They will be unable to sign in until you reverse it.')) return;
     setBusy(true);
-    const res = await adminSetUserBanAction(userId, !banned);
-    setBusy(false);
-    setOpen(false);
+    let res: Awaited<ReturnType<typeof adminSetUserBanAction>>;
+    try {
+      res = await adminSetUserBanAction(userId, !banned);
+    } catch {
+      // A lost request must not leave the menu locked with no word of it.
+      return toastError(t('actions.couldNotUpdateThatUser'));
+    } finally {
+      setBusy(false);
+      setOpen(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(banned ? 'Ban lifted' : 'Account banned');
     router.refresh();
