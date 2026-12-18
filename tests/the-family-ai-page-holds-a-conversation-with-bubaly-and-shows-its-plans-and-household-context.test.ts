@@ -77,6 +77,8 @@ const CONV_B = '22222222-2222-4222-8222-222222222222';
 const CONV_BEN = '33333333-3333-4333-8333-333333333333';
 const STORAGE_KEY = assistantConversationKey('user-1', FAMILY);
 
+const CHIP_KEYS = ['assistantModule.chip.whatsHappeningToday', 'assistantModule.chip.planDinners', 'assistantModule.chip.addSoccerPractice', 'assistantModule.chip.createChores', 'assistantModule.chip.summarizeOurWeek'];
+
 const TASKS = {
   kind: 'task_group', title: 'Saturday chores',
   tasks: [
@@ -487,6 +489,14 @@ describe('the Family AI page', () => {
       tree = await press(byName(panel(tree, 'chat'), week, 'button'));
 
       expect(ai.requests.map((request) => request.body.message)).toEqual(['Hello', today, week]);
+
+      // While Bubaly is still answering, a chip is off rather than a tap that does nothing.
+      ai.reply = pending;
+      change(composer(panel(tree, 'chat'), 'bar'), 'Plan the school run');
+      tree = await press(sendButton(panel(screen(), 'chat')));
+      expect(CHIP_KEYS.map((key) => byName(panel(tree, 'chat'), t(key), 'button').props.disabled)).toEqual([true, true, true, true, true]);
+      tree = await press(startsWith(tree, t('assistantModule.session.stop')));
+      expect(CHIP_KEYS.map((key) => byName(panel(tree, 'chat'), t(key), 'button').props.disabled)).toEqual([false, false, false, false, false]);
       const bubbles = text(panel(tree, 'chat'));
       expect(bubbles.split(today).length - 1).toBeGreaterThanOrEqual(2); // the chip, and the member's own bubble
       expect(nodes(panel(tree, 'chat')).filter((node) => typeof node.props.className === 'string' && node.props.className.includes('bg-brand px-4') && text(node) === week)).toHaveLength(1);
@@ -616,7 +626,9 @@ describe('the Family AI page', () => {
 
       tree = await press(fresh);
       expect(has(tree, t('assistant.whatCanIHelpYouWith'))).toBe(true);
-      expect(has(panel(tree, 'chat'), 'Plan a picnic for Sunday')).toBe(false);
+      // The old thread is gone; its title stays only as a saved chat to come back to.
+      expect(nodes(panel(tree, 'chat')).filter((node) => typeof node.props.className === 'string' && node.props.className.includes('bg-brand px-4') && text(node) === 'Plan a picnic for Sunday')).toEqual([]);
+      expect(savedTitles(panel(tree, 'chat'))).toEqual(['Plan a picnic for Sunday']);
       expect(composer(panel(tree, 'chat'), 'hero').props.value).toBe('');
       const second = session.get(STORAGE_KEY);
       expect(second).toMatch(/^[0-9a-f-]{36}$/);
@@ -759,6 +771,27 @@ describe('the Family AI page', () => {
       // A message sent now joins the conversation that is open.
       await say(tree, 'And tomorrow?');
       expect(ai.requests[0].body).toEqual({ conversationId: CONV_A, message: 'And tomorrow?' });
+    });
+
+    it('CONTROL-DD5FD52FF750 on a phone, the saved chats can be opened from the Chat tab before anything is sent', async () => {
+      seedSavedConversations();
+      let tree: ReactNode = await mount();
+      const chat = () => panel(screen(), 'chat');
+      // The welcome composer is there, and so is the saved-chat switcher above it.
+      expect(composer(chat(), 'hero')).toBeTruthy();
+      expect(historyToggle(chat())).toBeTruthy();
+      expect(historyList(chat()).props.hidden).toBe(true);
+      expect(has(chat(), t('assistant.yourConversationWithBubalyShowsUp'))).toBe(false);
+
+      await click(historyToggle(chat()));
+      expect(historyList(chat()).props.hidden).toBe(false);
+      expect(savedTitles(chat())).toEqual(['Dinner ideas', 'Soccer schedule']);
+
+      tree = await press(startsWith(historyList(chat()), 'Soccer schedule'));
+      expect(has(panel(tree, 'chat'), 'Saturday at nine.')).toBe(true);
+      expect(has(tree, t('assistant.whatCanIHelpYouWith'))).toBe(false);
+      expect(session.get(STORAGE_KEY)).toBe(CONV_B);
+      expect(ai.requests).toEqual([]);
     });
 
     it('CONTROL-DD5FD52FF750 a tab that had a conversation open comes back to it', async () => {
@@ -915,10 +948,15 @@ describe('the Family AI page', () => {
         { id: 'e-3', title: 'Science fair', starts_at: '2026-10-12T17:30:00Z', all_day: false, created_at: '2026-10-01T00:00:00Z' },
         { id: 'e-4', title: 'School holiday', starts_at: '2026-10-16T00:00:00Z', all_day: true, created_at: '2026-10-01T00:00:00Z' },
       ] satisfies RailEvent[];
+      // Due means due by the end of the family's today: overdue and later today
+      // count; tomorrow's, an undated one, a done one and another family's do not.
       db.seed('chore_assignments', [
-        { id: 'c-1', family_id: FAMILY, status: 'todo' }, { id: 'c-2', family_id: FAMILY, status: 'in_progress' },
-        { id: 'c-3', family_id: FAMILY, status: 'todo' }, { id: 'c-4', family_id: FAMILY, status: 'done' },
-        { id: 'c-5', family_id: 'another-family', status: 'todo' },
+        { id: 'c-1', family_id: FAMILY, status: 'todo', due_at: '2026-10-10T23:30:00.000Z' },
+        { id: 'c-2', family_id: FAMILY, status: 'in_progress', due_at: '2026-10-08T12:00:00.000Z' },
+        { id: 'c-3', family_id: FAMILY, status: 'todo', due_at: '2026-10-11T00:30:00.000Z' },
+        { id: 'c-6', family_id: FAMILY, status: 'todo', due_at: null },
+        { id: 'c-4', family_id: FAMILY, status: 'done', due_at: '2026-10-10T12:00:00.000Z' },
+        { id: 'c-5', family_id: 'another-family', status: 'todo', due_at: '2026-10-10T12:00:00.000Z' },
       ]);
       db.seed('reminders', [
         { id: 'r-1', family_id: FAMILY, is_done: false, remind_at: '2026-10-10T20:00:00Z' },
@@ -938,7 +976,7 @@ describe('the Family AI page', () => {
         return text(nodes(tile).find((node) => node.type === 'p'));
       };
       expect(glance(t('assistantModule.glance.eventsToday'))).toBe('2');
-      expect(glance(t('assistantModule.glance.tasksDue'))).toBe('3');
+      expect(glance(t('assistantModule.glance.tasksDue'))).toBe('2');
       expect(glance(t('assistantModule.glance.remindersDue'))).toBe('1');
       expect(glance(t('assistantModule.glance.activeMeds'))).toBe('4');
       const coming = nodes(context()).filter((node) => node.type === 'li' && (has(node, 'Science fair') || has(node, 'School holiday'))).map((node) => text(node));
@@ -957,6 +995,21 @@ describe('the Family AI page', () => {
       expect(panel(tree, 'chat').props.hidden).toBe(false);
       expect(tab(tree, 'chat').props['aria-selected']).toBe(true);
       expect(has(panel(tree, 'chat'), 'Sure. All set.')).toBe(true);
+    });
+
+    it('CONTROL-97FFB8A0591A Tasks due ends the day on the family’s clock, not the device’s', async () => {
+      // 15:00 UTC is 08:00 in Los Angeles; the family's day ends at 07:00 UTC tomorrow.
+      h.timeZone = 'America/Los_Angeles';
+      db.seed('chore_assignments', [
+        { id: 'c-1', family_id: FAMILY, status: 'todo', due_at: '2026-10-11T05:00:00.000Z' },
+        { id: 'c-2', family_id: FAMILY, status: 'todo', due_at: '2026-10-11T06:59:00.000Z' },
+        { id: 'c-3', family_id: FAMILY, status: 'todo', due_at: '2026-10-11T07:30:00.000Z' },
+        { id: 'c-4', family_id: FAMILY, status: 'todo', due_at: null },
+      ]);
+      let tree: ReactNode = await mount();
+      tree = await press(tab(tree, 'context'));
+      const tile = nodes(panel(tree, 'context')).find((node) => node.type === 'div' && String(node.props.className).includes('rounded-xl') && has(node, t('assistantModule.glance.tasksDue')))!;
+      expect(text(nodes(tile).find((node) => node.type === 'p'))).toBe('2');
     });
 
     it('CONTROL-97FFB8A0591A a failed context read is an error with a retry, never a row of zeros', async () => {
