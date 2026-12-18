@@ -2633,6 +2633,7 @@
   "autopilotPanel.bubalyQueuesItForOneTapApproval": "Bubaly le met en file pour une validation en un geste",
   "autopilotPanel.bubalyWillAskBeforeExecuting": "Bubaly demandera avant d'exécuter",
   "autopilotPanel.couldNotReadTheAutopilotQueue": "Nous n'avons pas pu lire la file du pilote automatique.",
+  "autopilotPanel.couldNotReadTheAutopilotSetting": "Nous n'avons pas pu lire le réglage du pilote automatique.",
   "autopilotPanel.couldNotReadWhatBubalyHandled": "Nous n’avons pas pu lire les plans enregistrés comme terminés.",
   "autopilotPanel.dismiss": "Ignorer",
   "autopilotPanel.doIt": "Faites-le",

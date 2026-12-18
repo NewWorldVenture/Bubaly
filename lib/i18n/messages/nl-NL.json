@@ -2633,6 +2633,7 @@
   "autopilotPanel.bubalyQueuesItForOneTapApproval": "Bubaly zet het klaar voor goedkeuring met één tik",
   "autopilotPanel.bubalyWillAskBeforeExecuting": "Bubaly vraagt het eerst voordat er iets wordt uitgevoerd",
   "autopilotPanel.couldNotReadTheAutopilotQueue": "We konden de wachtrij van de automatische piloot niet lezen.",
+  "autopilotPanel.couldNotReadTheAutopilotSetting": "We konden de instelling van de automatische piloot niet lezen.",
   "autopilotPanel.couldNotReadWhatBubalyHandled": "We konden de geregistreerde voltooide plannen niet lezen.",
   "autopilotPanel.dismiss": "Sluiten",
   "autopilotPanel.doIt": "Doe het",

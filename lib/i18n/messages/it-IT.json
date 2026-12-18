@@ -2633,6 +2633,7 @@
   "autopilotPanel.bubalyQueuesItForOneTapApproval": "Bubaly lo mette in coda per l'approvazione con un tocco",
   "autopilotPanel.bubalyWillAskBeforeExecuting": "Bubaly chiederà prima di eseguire",
   "autopilotPanel.couldNotReadTheAutopilotQueue": "Non siamo riusciti a leggere la coda del pilota automatico.",
+  "autopilotPanel.couldNotReadTheAutopilotSetting": "Non siamo riusciti a leggere l'impostazione del pilota automatico.",
   "autopilotPanel.couldNotReadWhatBubalyHandled": "Non siamo riusciti a leggere i piani registrati come completati.",
   "autopilotPanel.dismiss": "Ignora",
   "autopilotPanel.doIt": "Fallo",

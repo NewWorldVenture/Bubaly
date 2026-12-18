@@ -2701,6 +2701,7 @@
   "autopilotPanel.bubalyQueuesItForOneTapApproval": "Bubaly queues it for one-tap approval",
   "autopilotPanel.bubalyWillAskBeforeExecuting": "Bubaly will ask before executing",
   "autopilotPanel.couldNotReadTheAutopilotQueue": "We could not read the Autopilot queue.",
+  "autopilotPanel.couldNotReadTheAutopilotSetting": "We could not read the Autopilot setting.",
   "autopilotPanel.couldNotReadWhatBubalyHandled": "We could not read the recorded completed plans.",
   "autopilotPanel.dismiss": "Dismiss",
   "autopilotPanel.doIt": "Do it",

@@ -187,6 +187,44 @@ describe('the Autopilot panel', () => {
     expect(allByName(tree, 'Dismiss', 'button')).toHaveLength(0);
   });
 
+  it('CONTROL-2E5FD7016186 a setting that could not be read is not shown as Ask first, and Ask first can still be chosen', async () => {
+    // The live policy is Auto-pilot, but the read of it is refused.
+    db.table('trust_policies')[0].effect = 'allow';
+    faultOn = (table) => (table === 'trust_policies' ? fail : null);
+    actions.setConciergeAutopilotAction.mockResolvedValueOnce({ ok: true });
+    const tree = await opened();
+    expect(has(tree, t('autopilotPanel.couldNotReadTheAutopilotSetting'))).toBe(true);
+    for (const label of ['Auto-pilot', 'Ask first', 'Off']) expect(selected(dial(tree, label))).toBe(false);
+    expect(text(header(tree))).not.toContain('Ask first');
+    expect(text(header(tree))).not.toContain('Auto-pilot');
+    // The queue itself read fine and still shows.
+    expect(has(tree, 'Book the dentist')).toBe(true);
+
+    faultOn = null;
+    await click(dial(tree, 'Ask first'));
+    expect(actions.setConciergeAutopilotAction).toHaveBeenCalledWith('ask');
+    expect(h.toasts.success).toEqual(['Bubaly will ask before executing']);
+    const after = draw();
+    expect(selected(dial(after, 'Ask first'))).toBe(true);
+    expect(text(header(after))).toContain('Ask first');
+    expect(has(after, t('autopilotPanel.couldNotReadTheAutopilotSetting'))).toBe(false);
+  });
+
+  it('CONTROL-0AF0950A8E46 Try again re-reads a setting that failed to load and then shows the level in force', async () => {
+    db.table('trust_policies')[0].effect = 'deny';
+    faultOn = (table) => (table === 'trust_policies' ? fail : null);
+    const tree = await opened();
+    const alert = nodes(tree).find((n) => n.props.role === 'alert')!;
+    expect(text(alert)).toContain(t('autopilotPanel.couldNotReadTheAutopilotSetting'));
+    faultOn = null;
+    await click(byName(alert, 'Try again', 'button'));
+    await settle();
+    const after = draw();
+    expect(nodes(after).some((n) => n.props.role === 'alert')).toBe(false);
+    expect(selected(dial(after, 'Off'))).toBe(true);
+    expect(text(header(after))).toContain('Off');
+  });
+
   it('CONTROL-C3B0FFF33BE3 Do it approves that queued run, toasts the outcome and re-reads the queue', async () => {
     const tree = await opened();
     const doIts = allByName(tree, 'Do it', 'button');

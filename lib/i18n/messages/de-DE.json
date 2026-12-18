@@ -2633,6 +2633,7 @@
   "autopilotPanel.bubalyQueuesItForOneTapApproval": "Bubaly stellt es zur Freigabe mit einem Tipp bereit",
   "autopilotPanel.bubalyWillAskBeforeExecuting": "Bubaly fragt vor der Ausführung nach",
   "autopilotPanel.couldNotReadTheAutopilotQueue": "Die Autopilot-Warteschlange konnte nicht gelesen werden.",
+  "autopilotPanel.couldNotReadTheAutopilotSetting": "Die Autopilot-Einstellung konnte nicht gelesen werden.",
   "autopilotPanel.couldNotReadWhatBubalyHandled": "Die erfassten abgeschlossenen Pläne konnten nicht gelesen werden.",
   "autopilotPanel.dismiss": "Ausblenden",
   "autopilotPanel.doIt": "Ausführen",

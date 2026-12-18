@@ -45,7 +45,9 @@ export function AutopilotPanel({ className }: { className?: string }) {
   const { familyId, role } = useApp();
   const { success, error: toastError } = useToast();
   const manager = isManager(role);
-  const [level, setLevel] = useState<AutopilotLevel>('ask');
+  // null: the live setting could not be read. The dial then marks no level
+  // rather than presenting the default as the one in force.
+  const [level, setLevel] = useState<AutopilotLevel | null>('ask');
   const [runs, setRuns] = useState<Run[]>([]);
   const [handled, setHandled] = useState<MetricCount>(null);
   const [undated, setUndated] = useState<MetricCount>(null);
@@ -91,22 +93,24 @@ export function AutopilotPanel({ className }: { className?: string }) {
         setReadFailed(false);
         setRuns((runRows.data ?? []) as Run[]);
       }
-      // The read above is now narrowed to the ONE live system row 0302 permits,
-      // which is what stops this showing the wrong level: with two rows present
-      // the single-row read failed and dialLevel(undefined) rendered the
-      // DEFAULT, so a parent saw one setting while another was in force. A
-      // failure here is now only a genuine read failure, and it is logged
-      // rather than swallowed. It still falls back to the default rather than
-      // saying "unknown", because saying so needs copy in eleven languages and
-      // inventing those is worse than the gap it closes.
-      if (policy.error) console.error('[autopilot-panel] autopilot policy read failed', policy.error);
-      setLevel(dialLevel(policy.data?.effect));
+      // The read above is narrowed to the ONE live system row 0302 permits. A
+      // failure here is a genuine read failure: it is logged and the level is
+      // shown as unread, never as the default. Rendering the default made a
+      // parent see "Ask first" while Auto-pilot was in force, and the dial then
+      // refused a tap on "Ask first" as a no-op.
+      if (policy.error) {
+        console.error('[autopilot-panel] autopilot policy read failed', policy.error);
+        setLevel(null);
+      } else {
+        setLevel(dialLevel(policy.data?.effect));
+      }
       setHandled(handledCount.total);
       setUndated(handledCount.undatedCompletedRuns);
     } catch (error) {
       if (!isCurrent()) return;
       console.error('[autopilot-panel] autopilot read failed', error);
       setReadFailed(true);
+      setLevel(null);
       setHandled(null);
       setUndated(null);
     }
@@ -170,14 +174,14 @@ export function AutopilotPanel({ className }: { className?: string }) {
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2 text-sm font-bold">
             {t('autopilot.autopilot')}
-            <span className={cn(
+            {level !== null && <span className={cn(
               'rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide',
               level === 'auto' ? 'bg-emerald-500/15 text-emerald-300'
                 : level === 'ask' ? 'bg-amber-500/15 text-amber-300'
                 : 'bg-white/[0.08] text-muted',
             )}>
               {t(LEVELS.find((l) => l.key === level)?.labelKey ?? 'autopilotPanel.askFirst')}
-            </span>
+            </span>}
             {!readFailed && queued.length > 0 && (
               <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
                 {t('autopilotPanel.nWaiting', { count: queued.length })}
@@ -196,10 +200,13 @@ export function AutopilotPanel({ className }: { className?: string }) {
 
       {open && (
         <div className="mt-4 space-y-4">
-          {readFailed && (
+          {(readFailed || level === null) && (
             <div role="alert" className="flex items-start gap-2 rounded-xl border border-danger/30 bg-danger/5 px-3 py-2 text-xs">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-danger" />
-              <span className="min-w-0 flex-1 text-danger">{t('autopilotPanel.couldNotReadTheAutopilotQueue')}</span>
+              <span className="min-w-0 flex-1 text-danger">
+                {level === null && <span className="block">{t('autopilotPanel.couldNotReadTheAutopilotSetting')}</span>}
+                {readFailed && <span className="block">{t('autopilotPanel.couldNotReadTheAutopilotQueue')}</span>}
+              </span>
               <button type="button" onClick={() => void load()} className="font-semibold text-danger underline">
                 {t('autopilotPanel.tryAgain')}
               </button>
