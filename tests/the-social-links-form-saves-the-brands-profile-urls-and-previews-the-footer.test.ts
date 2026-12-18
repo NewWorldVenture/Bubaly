@@ -227,7 +227,7 @@ describe('the social links form', () => {
     expect(field(tree, 'Facebook').props.value).toBe(STORED.facebook);
   });
 
-  it('CONTROL-2EE7D91111F5 a field the server rejects is marked on screen and reported in an error toast', async () => {
+  it('CONTROL-2EE7D91111F5 a field the server rejects is marked on screen and named by its platform label in the toast', async () => {
     let tree = view();
     type(field(tree, 'Facebook'), 'http://facebook.com/bubaly-plain');
     tree = view();
@@ -236,13 +236,27 @@ describe('the social links form', () => {
     expect(posted()).toMatchObject({ facebook: 'http://facebook.com/bubaly-plain' });
     tree = view();
     expect(h.toasts.success).toEqual([]);
-    expect(h.toasts.error).toHaveLength(1);
-    expect(h.toasts.error[0]).toMatch(/^Saved, but .+ was not a valid https URL and is not published\.$/);
+    // Named as the admin sees the field (Facebook), not by its internal key.
+    expect(h.toasts.error).toEqual(['Saved, but Facebook was not a valid https URL and is not published.']);
     expect(field(tree, 'Facebook').props['aria-invalid']).toBe(true);
     // Editing the rejected field clears the server's mark.
     type(field(tree, 'Facebook'), 'https://www.facebook.com/bubaly-secure');
     tree = view();
     expect(field(tree, 'Facebook').props['aria-invalid']).toBe(false);
+  });
+
+  it('CONTROL-2EE7D91111F5 two rejected fields are both named by their platform labels, X included', async () => {
+    let tree = view();
+    type(field(tree, 'X'), 'x.com/bubaly-no-scheme');
+    type(field(tree, 'TikTok'), 'http://tiktok.com/@bubaly-plain');
+    tree = view();
+    save.mockResolvedValueOnce({ ok: true, saved: { ...STORED }, rejected: ['x', 'tiktok'], revision: 'rev-2' } satisfies SaveSocialLinksResult);
+    await clickSave(tree);
+    expect(posted()).toMatchObject({ x: 'x.com/bubaly-no-scheme', tiktok: 'http://tiktok.com/@bubaly-plain' });
+    tree = view();
+    expect(h.toasts.error).toEqual(['Saved, but X, TikTok was not a valid https URL and is not published.']);
+    expect(field(tree, 'X').props['aria-invalid']).toBe(true);
+    expect(field(tree, 'TikTok').props['aria-invalid']).toBe(true);
   });
 
   it('CONTROL-B0CC5401C933 the Save social links button is the form submit, and is disabled with a spinner while saving', async () => {
