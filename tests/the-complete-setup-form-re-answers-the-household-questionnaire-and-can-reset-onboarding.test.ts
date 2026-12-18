@@ -13,7 +13,7 @@ import { Check, Loader2 } from 'lucide-react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
-import { byName, change, click, has, nodes, render, text, type Node } from './helpers/module-harness';
+import { byName, change, click, has, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
@@ -246,5 +246,24 @@ describe('the complete-setup questionnaire', () => {
     expect(h.toasts.error).toEqual(['Could not reset onboarding']);
     expect(io.refresh).not.toHaveBeenCalled();
     expect(resetButton().props.disabled).toBe(false);
+  });
+
+  it('a save that cannot reach the server says it was not saved and frees the button', async () => {
+    io.save.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(saveButton()).catch(() => {});
+    await settle();
+    expect(h.toasts.error).toEqual(['Could not save your setup']);
+    expect(saveButton().props.disabled).toBe(false);
+    expect(icon(saveButton(), Loader2)).toBe(false);
+    expect(io.push).not.toHaveBeenCalled();
+  });
+
+  it('a reset that cannot reach the server says it did not reset and frees the button', async () => {
+    io.reset.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(resetButton()).catch(() => {});
+    await settle();
+    expect(h.toasts.error).toEqual(['Could not reset onboarding']);
+    expect(resetButton().props.disabled).toBe(false);
+    expect(io.refresh).not.toHaveBeenCalled();
   });
 });
