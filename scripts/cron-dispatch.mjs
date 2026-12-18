@@ -84,6 +84,9 @@ export const SCHEDULES = {
   // ahead (lib/billing/renewal-notice.ts). Daily is all it needs.
   '/api/cron/renewal-notices': '0 15 * * *',
   '/api/cron/admin-digest': '30 12 * * *',
+  // Daily early warning when an outside service nears its limit (8 AM New York
+  // in winter). Claims each alert before sending, so a mirrored tick is quiet.
+  '/api/cron/service-capacity': '0 13 * * *',
   // AI run continuation: the executor resumes runs parked on a time budget,
   // released by an approval, or abandoned by a dead worker. Five minutes is
   // the shortest the dispatcher ticks, and /api/cron/ai-runs boxes its own
