@@ -20,9 +20,9 @@ This branch enables a signed private runtime peer, dark-launched: with no enroll
 |---|---|---|
 | Web, browser public build | NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_APP_URL | No (anon key is public; enforce RLS) |
 | Web, server | SUPABASE_SERVICE_ROLE_KEY, BOT_RUNTIME_PRIVATE_KEY | Yes |
-| Web, server | BOT_RUNTIME_ORIGIN, BOT_RUNTIME_KEY_ID, BOT_BRIDGE_SYNTHETIC_FAMILIES | No |
+| Web, server | BOT_RUNTIME_ORIGIN, BOT_RUNTIME_KEY_ID, BOT_BRIDGE_SYNTHETIC_FAMILIES, BOT_BRIDGE_ENROLLMENT, BOT_BRIDGE_ENVIRONMENT | No |
 | Native API, server | DATABASE_URL, BOT_LIFECYCLE_DATABASE_URL, BETTER_AUTH_SECRET, ENCRYPTION_KEY, SCREEN_PROXY_SECRET | Yes; use distinct required security domains |
-| Native API, server | BOT_APP_PUBLIC_KEYS, BOT_BRIDGE_SYNTHETIC_FAMILIES, BETTER_AUTH_URL, API_RUN_EXECUTION, API_HOST, API_PORT, API_URL, WEB_ORIGIN, WAKEUP_DRIVER, AGENT_RUNTIME, DATA_DIR, SANDBOX_PROVIDER, SIGNUPS_ENABLED | No |
+| Native API, server | BOT_APP_PUBLIC_KEYS, BOT_BRIDGE_SYNTHETIC_FAMILIES, BOT_BRIDGE_ENROLLMENT, BOT_BRIDGE_ENVIRONMENT, BETTER_AUTH_URL, API_RUN_EXECUTION, API_HOST, API_PORT, API_URL, WEB_ORIGIN, WAKEUP_DRIVER, AGENT_RUNTIME, DATA_DIR, SANDBOX_PROVIDER, SIGNUPS_ENABLED | No |
 | Native worker, server | DATABASE_URL, ENCRYPTION_KEY, BETTER_AUTH_SECRET, SCREEN_PROXY_SECRET | Yes; share only where native architecture requires |
 | Native worker, server | WAKEUP_DRIVER, AGENT_RUNTIME, DATA_DIR, SANDBOX_PROVIDER; DB_POOL_MAX, GRAPHILE_WORKER_CONCURRENCY, chosen model/provider configuration | No; provider credentials are separately secret |
 | Native migration job | DATABASE_MIGRATION_URL, DATABASE_URL, BOT_LIFECYCLE_DATABASE_URL | Yes; migration-owner URL only in job |
@@ -47,7 +47,11 @@ Run `BUBALY_INTEGRATION_FIXTURE=... npx playwright test -c playwright.bot-integr
 
 Local fixes necessary for this sandbox included a consistent `localhost` web origin, the normal GoTrue JWT issuer setting, gateway CORS/HEAD forwarding, and creating the Graphile schema before provisioning its runtime grants. Authentication checks were retained.
 
-The canonical AI write gate sends a call to the runtime only for a family listed in `BOT_BRIDGE_SYNTHETIC_FAMILIES`, and only its `groceries.addItems`. Every other family and tool keeps the app's own path, so a deployment without the runtime behaves exactly as before. For an enrolled call the bridge fails closed: missing peer configuration rejects the write before any domain effect, existing request retries retain their key, and an unavailable peer or unconfirmed receipt never enables local execution. `tests/bubaly-runtime-required.test.ts` covers the missing-configuration denial and which calls the bridge takes.
+The canonical AI write gate sends `groceries.addItems` (up to 10 items) and `tasks.createTodo` to the runtime for two kinds of family. A family listed in `BOT_BRIDGE_SYNTHETIC_FAMILIES` is an operator's rehearsal and needs no setting. Any other family goes to the runtime only when the deployment sets `BOT_BRIDGE_ENROLLMENT=family-opt-in` and a parent of that family has turned the bot on (`public.bubaly_bot_family_bridge.enabled`, written only by `POST /api/bot/bridge` after a parent check). No row means off. Every other family and tool keeps the app's own path, so a deployment without the runtime behaves exactly as before. If the family's setting cannot be read, the call does nothing and asks the person to retry, rather than guessing either way. For a runtime call the bridge fails closed: missing peer configuration rejects the write before any domain effect, existing request retries retain their key, and an unavailable peer or unconfirmed receipt never enables local execution.
+
+Both peers set `BOT_BRIDGE_ENVIRONMENT` to the same value (`production` in production) and pin the same policy revision `family-enrollment-1`. Turning on opt-in in production is a separate, deliberate step: set `BOT_BRIDGE_ENROLLMENT=family-opt-in` on the web app and the native API together, after the runtime is reachable. To stop the bot for everyone at once, unset it on the web app; every family falls back to the app's own path on the next request.
+
+`tests/bubaly-runtime-required.test.ts` covers the missing-configuration denial and which calls the bridge takes; `tests/bubaly-runtime-operation.test.ts` covers the operation schema and the pinned hashes; `tests/bubaly-bot-family-bridge-route.test.ts` covers the parent setting.
 
 
 ## Account and family erasure

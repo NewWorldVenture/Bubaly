@@ -54,7 +54,7 @@ import { behaviorForDomain, DEFAULT_AI_SETTINGS, effectiveRisk } from '@/lib/ai/
 import { loadAISettings } from '@/lib/services/ai-settings';
 import { getTranslations } from '@/lib/i18n/server';
 import { getTool } from './registry';
-import { admitRuntimeTool, confirmRuntimeEffect, runtimeToolApplies, type RuntimeAdmission } from '@/lib/bubaly-runtime/dispatch-client';
+import { admitRuntimeTool, confirmRuntimeEffect, runtimeRoute, RuntimeRequestError, type RuntimeAdmission } from '@/lib/bubaly-runtime/dispatch-client';
 import type { ToolDefinition, ToolOutcome } from './types';
 
 type DB = SupabaseClient<Database>;
@@ -762,10 +762,15 @@ export async function executeTool(
     return { status: 'ok', data: validated.data, summary: tool.summarize(input, validated.data), toolCallId: null };
   }
 
-  // Only a family an operator enrolled in the runtime bridge sends this call
-  // to Bubaly Bot. Every other family's write runs here exactly as before.
+  // Only a family an operator enrolled for a rehearsal, or whose parent turned
+  // Bubaly Bot on where the deployment allows it, sends this call to the bot.
+  // Every other family's write runs here exactly as before.
   let runtimeAdmission: RuntimeAdmission | null = null;
-  if (runtimeToolApplies(callScope, tool.name)) {
+  const route = await runtimeRoute(callScope, tool.name);
+  if (route === 'unavailable') {
+    return { status: 'error', error: 'Bubaly could not check your bot setting, so it did nothing. Try again in a moment.', retryable: true, toolCallId: null };
+  }
+  if (route === 'runtime') {
   try {
     const admitted = await admitRuntimeTool(callScope, tool.name, input);
     runtimeAdmission = admitted;
@@ -780,7 +785,8 @@ export async function executeTool(
       if (currentGate.kind === 'unverified') return { status: 'error', error: currentGate.reason, retryable: true, toolCallId: null };
       if (currentGate.kind === 'pending') return { status: 'pending_approval', approvalId: currentGate.approvalId, summary: currentGate.summary, toolCallId: null };
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof RuntimeRequestError) return { status: 'error', error: error.message, retryable: false, toolCallId: null };
     return { status: 'error', error: 'Your bot has not confirmed this task yet. Retry the same request.', retryable: true, toolCallId: null };
   }
   }

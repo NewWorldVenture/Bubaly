@@ -17998,7 +17998,7 @@
     {
       "filename": "20261217120000_bubaly_runtime_operations.sql",
       "version": "20261217120000",
-      "sha256": "d4008fbdb95fa1266bb337190be684af6dfbf6c1d394de91c5344d62c916a9b4",
+      "sha256": "2d9fe022e026688d97a2463a09354c5ca440a41e8feaa9c2c1ca9e59f5099b3a",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18022,15 +18022,19 @@
           "line": 23
         },
         {
+          "statement": "DROP TRIGGER",
+          "line": 34
+        },
+        {
           "statement": "REVOKE",
-          "line": 36
+          "line": 37
         }
       ]
     },
     {
       "filename": "20261217120100_personal_bot_admission.sql",
       "version": "20261217120100",
-      "sha256": "9b97f64a879a51963fc4c3613f7b29636d64c051c4fa39ff689e4e31baedd08e",
+      "sha256": "c663dbc3d9d008affde17b70f361127392e3061fb5aafa424dfc3deb9e0266aa",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18054,16 +18058,48 @@
           "line": 51
         },
         {
+          "statement": "DROP TRIGGER",
+          "line": 54
+        },
+        {
           "statement": "SECURITY DEFINER",
-          "line": 65
+          "line": 66
         },
         {
           "statement": "REVOKE",
-          "line": 76
+          "line": 77
         },
         {
           "statement": "GRANT",
-          "line": 77
+          "line": 78
+        }
+      ]
+    },
+    {
+      "filename": "20261218120000_bubaly_bot_family_bridge.sql",
+      "version": "20261218120000",
+      "sha256": "82831671396be84bb93ca39d3c0e3570fe57e67304114b97eabd7e6a28185730",
+      "newAgainstProduction": null,
+      "reviewFlags": [
+        {
+          "statement": "ALTER TABLE",
+          "line": 11
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 15
+        },
+        {
+          "statement": "REVOKE",
+          "line": 20
+        },
+        {
+          "statement": "GRANT",
+          "line": 21
+        },
+        {
+          "statement": "GRANT",
+          "line": 22
         }
       ]
     }

@@ -322,6 +322,16 @@
       "target": "private fixture; see rollout for production selection"
     },
     {
+      "name": "BOT_BRIDGE_ENROLLMENT",
+      "secret": false,
+      "target": "web and native API; off unless family-opt-in"
+    },
+    {
+      "name": "BOT_BRIDGE_ENVIRONMENT",
+      "secret": false,
+      "target": "web and native API; same value on both peers"
+    },
+    {
       "name": "BOT_LIFECYCLE_DATABASE_URL",
       "secret": true,
       "target": "private fixture; see rollout for production selection"
