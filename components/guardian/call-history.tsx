@@ -8,7 +8,7 @@ import { ROUTING_MODE_LABEL_KEYS, type RoutingMode } from '@/lib/guardian/pipeli
 import { SCAM_TYPE_LABEL_KEYS } from '@/lib/guardian/scam';
 import { formatPhone } from '@/lib/guardian/phone';
 import { useTranslations } from '@/components/i18n/locale-provider';
-import { useFormat } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
 import { safeWebLink } from '@/lib/utils/safe-link';
 
 type Communication = {
@@ -63,6 +63,10 @@ export function CallHistory({ communications }: { communications: Communication[
   // The date follows the reader, not the browser: toLocaleDateString() with no
   // argument takes whatever the machine reports (I18N-002).
   const { fmtDate } = useFormat();
+  // The day a row is filed under is the family's day, the same clock its time
+  // is printed on. `toDateString()` answered with the device's day, so a late
+  // call could sit under the wrong date next to a time from the next one.
+  const { dayKeyOf } = useFamilyClock();
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'all' | 'calls' | 'sms' | 'scams' | 'blocked'>('all');
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -80,12 +84,12 @@ export function CallHistory({ communications }: { communications: Communication[
     return true;
   });
 
-  // Group by date
+  // Group by the family's day
   const groups: Map<string, Communication[]> = new Map();
   for (const comm of filtered) {
-    const date = new Date(comm.started_at).toDateString();
-    if (!groups.has(date)) groups.set(date, []);
-    groups.get(date)!.push(comm);
+    const day = dayKeyOf(comm.started_at);
+    if (!groups.has(day)) groups.set(day, []);
+    groups.get(day)!.push(comm);
   }
 
   return (
@@ -129,11 +133,11 @@ export function CallHistory({ communications }: { communications: Communication[
             : t('callHistory.noCommunicationsMatchYourFilter')}
         </div>
       ) : (
-        Array.from(groups.entries()).map(([date, comms]) => (
-          <div key={date} className="rounded-2xl border border-border bg-surface/40 overflow-hidden">
+        Array.from(groups.entries()).map(([day, comms]) => (
+          <div key={day} className="rounded-2xl border border-border bg-surface/40 overflow-hidden">
             <div className="border-b border-border bg-surface/60 px-4 py-2">
               <p className="text-xs font-semibold text-muted uppercase tracking-wide">
-                {fmtDate(date, 'EEEE, MMMM d')}
+                {fmtDate(comms[0].started_at, 'EEEE, MMMM d')}
               </p>
             </div>
             <div className="divide-y divide-border">
@@ -207,7 +211,9 @@ export function CallHistory({ communications }: { communications: Communication[
                           <p className="text-xs text-fg bg-surface rounded-lg p-2">{comm.body}</p>
                         </div>
                       )}
-                      {comm.call_recording_url && (
+                      {/* Only a web link becomes a link: anything else drew a
+                          "Play Recording" with no href, a control that did nothing. */}
+                      {safeWebLink(comm.call_recording_url) && (
                         <a
                           href={safeWebLink(comm.call_recording_url) ?? undefined}
                           target="_blank"

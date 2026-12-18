@@ -220,4 +220,24 @@ describe('the Guardian call history', () => {
     tree = screen();
     expect(allByName(tree, /Play Recording/, 'a')).toHaveLength(0);
   });
+
+  it('files a call under the FAMILY\'s day, the same day its printed time belongs to, whatever zone the device is in', () => {
+    // 12:00 UTC on 18 December is 02:00 on 19 December at UTC+14. Every device
+    // zone the suite runs in (UTC, Los Angeles, Tokyo) still calls it the 18th.
+    h.timeZone = 'Pacific/Kiritimati';
+    const tree = screen([comm({ id: 'k1', from_name: 'Night Owl', summary: 'Late call', started_at: '2026-12-18T12:00:00.000Z' })]);
+    const headings = nodes(tree).filter((node) => node.type === 'p' && String(node.props.className).includes('uppercase tracking-wide')).map(text);
+    expect(text(rowFor(tree, 'Night Owl'))).toContain('02:00 AM');
+    expect(headings).toEqual(['Saturday, December 19']);
+  });
+
+  it('draws no Play Recording link for a recording address that is not a web link', async () => {
+    let tree = screen([comm({ id: 'u1', from_name: 'Odd Caller', summary: 'Strange recording', call_recording_url: 'javascript:alert(1)' })]);
+    await click(rowFor(tree, 'Odd Caller'));
+    tree = screen([comm({ id: 'u1', from_name: 'Odd Caller', summary: 'Strange recording', call_recording_url: 'javascript:alert(1)' })]);
+    // The row is open (its details show) but no dead, href-less link is drawn.
+    expect(has(tree, 'Strange recording')).toBe(true);
+    expect(nodes(tree).filter((node) => node.type === 'a')).toHaveLength(0);
+    expect(has(tree, 'Play Recording')).toBe(false);
+  });
 });
