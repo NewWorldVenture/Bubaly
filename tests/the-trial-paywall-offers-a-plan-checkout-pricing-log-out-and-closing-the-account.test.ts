@@ -254,4 +254,19 @@ describe('the trial paywall', () => {
     expect(h.toasts.success).toEqual([t('trialPaywallGate.yourAccountIsClosedYour')]);
     expect(mocks.reload).toHaveBeenCalledTimes(1);
   });
+  it('CONTROL-66A23A76642F a close that cannot reach the server says so and leaves the plans and Close account usable', async () => {
+    mocks.closeAccountAction.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(closeButton(screen()));
+    expect(mocks.closeAccountAction).toHaveBeenCalledTimes(1);
+    expect(h.toasts.error).toEqual([t('account.couldNotCloseTheAccount')]);
+    expect(mocks.reload).not.toHaveBeenCalled();
+
+    const after = screen();
+    expect(closeButton(after).props.disabled).toBe(false);
+    // The paywall is not stuck: a plan can still be chosen.
+    mocks.fetch.mockResolvedValueOnce(reply(200, { url: 'https://checkout.stripe.test/c/plus' }));
+    await click(chooseIn(planRow(after, t('trialPaywallGate.familyPlus'))));
+    expect(sentBody(0)).toEqual({ plan: 'plus_annual' });
+    expect(location.href).toBe('https://checkout.stripe.test/c/plus');
+  });
 });
