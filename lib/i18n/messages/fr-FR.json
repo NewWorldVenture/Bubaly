@@ -17978,5 +17978,8 @@
   "guardianBotNumber.readFailed": "Impossible de vérifier le numéro du bot de ce membre. Veuillez réessayer.",
   "guardianBotNumber.noNumber": "Le bot de ce membre n'a aucun numéro à libérer.",
   "guardianBotNumber.notBoughtByBubaly": "Bubaly n'a pas acheté ce numéro, il n'y a donc rien à libérer.",
-  "guardianBotNumber.releaseFirst": "C'est un vrai numéro acheté par Bubaly. Libérez-le dans « De vrais numéros de téléphone pour les bots » avant de le modifier."
+  "guardianBotNumber.releaseFirst": "C'est un vrai numéro acheté par Bubaly. Libérez-le dans « De vrais numéros de téléphone pour les bots » avant de le modifier.",
+  "screen.aParentTakesCareOfThis": "C’est un parent qui s’en occupe. Je vous mets en relation maintenant.",
+  "screen.iLlPassYourMessageOn": "Je transmets votre message tout de suite. Laissez-le après le bip, s’il vous plaît.",
+  "screen.leaveYourMessageRecorded": "Laissez votre message après le bip. Il sera enregistré. Appuyez sur une touche quand vous avez terminé."
 }

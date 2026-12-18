@@ -297,7 +297,7 @@ export async function POST(req: NextRequest) {
         }
         return finish(wrapTwiml(
           twimlSay(parent
-            ? 'This is something a parent takes care of. I’m connecting you to them now.'
+            ? tr('screen.aParentTakesCareOfThis')
             : (responseText || tr('screen.connectingYouNowOneMoment'))),
           // The bot's own number as caller ID, so a forwarded-back ring is
           // recognised as the bot's and not put through again.
@@ -343,11 +343,11 @@ export async function POST(req: NextRequest) {
       // A caller the bot meant to put through but is taking a message from
       // instead must not hear the model's "connecting you now".
       twimlSay(action === 'transfer'
-        ? 'I’ll pass your message on right away. Please leave it after the tone.'
+        ? tr('screen.iLlPassYourMessageOn')
         : (responseText || tr('screen.thankYouILlPass'))),
       twimlRecord({
         action: `${BASE_URL}/api/guardian/status/voicemail?commId=${sess.communication_id ?? ''}`,
-        text: 'Please leave your message after the tone. It will be recorded. Press any key when done.',
+        text: tr('screen.leaveYourMessageRecorded'),
         maxLength: 120,
       }),
     ));

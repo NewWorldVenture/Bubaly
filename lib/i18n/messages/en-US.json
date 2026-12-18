@@ -17978,5 +17978,8 @@
   "guardianBotNumber.readFailed": "Couldn't check this member's bot number. Please try again.",
   "guardianBotNumber.noNumber": "This member's bot has no number to release.",
   "guardianBotNumber.notBoughtByBubaly": "Bubaly didn't buy this number, so there's nothing to release.",
-  "guardianBotNumber.releaseFirst": "This is a real number Bubaly bought. Release it in “Real phone numbers for bots” before changing it."
+  "guardianBotNumber.releaseFirst": "This is a real number Bubaly bought. Release it in “Real phone numbers for bots” before changing it.",
+  "screen.aParentTakesCareOfThis": "This is something a parent takes care of. I’m connecting you to them now.",
+  "screen.iLlPassYourMessageOn": "I’ll pass your message on right away. Please leave it after the tone.",
+  "screen.leaveYourMessageRecorded": "Please leave your message after the tone. It will be recorded. Press any key when done."
 }

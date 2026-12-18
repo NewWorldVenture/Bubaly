@@ -17978,5 +17978,8 @@
   "guardianBotNumber.readFailed": "Het botnummer van dit gezinslid kon niet worden gecontroleerd. Probeer het opnieuw.",
   "guardianBotNumber.noNumber": "De bot van dit gezinslid heeft geen nummer om vrij te geven.",
   "guardianBotNumber.notBoughtByBubaly": "Bubaly heeft dit nummer niet gekocht, dus er is niets om vrij te geven.",
-  "guardianBotNumber.releaseFirst": "Dit is een echt nummer dat Bubaly heeft gekocht. Geef het vrij bij ‘Echte telefoonnummers voor bots’ voordat je het wijzigt."
+  "guardianBotNumber.releaseFirst": "Dit is een echt nummer dat Bubaly heeft gekocht. Geef het vrij bij ‘Echte telefoonnummers voor bots’ voordat je het wijzigt.",
+  "screen.aParentTakesCareOfThis": "Dit regelt een ouder. Ik verbind u nu door.",
+  "screen.iLlPassYourMessageOn": "Ik geef uw bericht meteen door. Spreek het in na de toon.",
+  "screen.leaveYourMessageRecorded": "Spreek uw bericht in na de toon. Het wordt opgenomen. Druk op een toets als u klaar bent."
 }
