@@ -17468,5 +17468,9 @@
   "renewalNotice.billingLink": "Facturering openen",
   "renewalNotice.noRefund": "Jaarabonnementen worden vooraf betaald en worden niet terugbetaald.",
   "renewalNotice.unauthorized": "Niet geautoriseerd",
-  "renewalNotice.failed": "Verlengingsberichten konden niet worden verwerkt."
+  "renewalNotice.failed": "Verlengingsberichten konden niet worden verwerkt.",
+  "pricingSinglePlan.heroSubtitle": "Probeer alles in Bubaly 5 dagen gratis, zonder creditcard. Ga daarna door per maand of per jaar.",
+  "pricingSinglePlan.trialLead": "Vijf dagen van ons, daarna kies je per maand of per jaar. Geen verrassingen.",
+  "pricingSinglePlan.trialStartDesc": "Alles in Bubaly voor 5 dagen, zonder creditcard.",
+  "pricingSinglePlan.trialAfterDesc": "Je account wordt vergrendeld. Log op elk moment weer in en kies per maand of per jaar om alles te ontgrendelen."
 }

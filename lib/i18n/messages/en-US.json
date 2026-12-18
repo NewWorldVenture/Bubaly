@@ -17468,5 +17468,9 @@
   "renewalNotice.billingLink": "Open billing",
   "renewalNotice.noRefund": "Yearly plans are paid up front and are non-refundable.",
   "renewalNotice.unauthorized": "Unauthorized",
-  "renewalNotice.failed": "Renewal notices could not be processed."
+  "renewalNotice.failed": "Renewal notices could not be processed.",
+  "pricingSinglePlan.heroSubtitle": "Try everything in Bubaly free for 5 days, no credit card needed. Then keep going monthly or yearly.",
+  "pricingSinglePlan.trialLead": "Five days on the house, then choose monthly or yearly. No surprises.",
+  "pricingSinglePlan.trialStartDesc": "Everything in Bubaly for 5 days, with no credit card required.",
+  "pricingSinglePlan.trialAfterDesc": "Your account locks. Log back in anytime and choose monthly or yearly to unlock it all."
 }

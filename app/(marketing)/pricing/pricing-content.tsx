@@ -142,9 +142,12 @@ function WhySwitch() {
           <div key={key} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <div className="flex items-center justify-between gap-2">
               <Icon className="h-6 w-6 text-violet-300" aria-hidden />
-              <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1', HI_BADGE[tier])}>
-                {tr(HI_TIER_LABEL[tier])}
-              </span>
+              {/* One plan includes everything, so a tier badge would only confuse. */}
+              {!SINGLE_PLAN_MODE && (
+                <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1', HI_BADGE[tier])}>
+                  {tr(HI_TIER_LABEL[tier])}
+                </span>
+              )}
             </div>
             <p className="mt-3 text-sm font-bold">{tr(titleKey)}</p>
             <p className="mt-1 text-xs leading-relaxed text-white/65">{tr(descKey)}</p>
@@ -167,6 +170,16 @@ const TRIAL_STEPS: { icon: React.ReactNode; title: string; desc: string }[] = [
     desc: 'pricingContent.closeYourAccountAnytimeWe' },
 ];
 
+// One plan: the trial unlocks the whole plan, and there is no tier to step down to.
+const SINGLE_PLAN_TRIAL_STEPS: { icon: React.ReactNode; title: string; desc: string }[] = [
+  { icon: <Sparkles className="h-5 w-5 text-violet-300" />, title: 'pricingContent.startFree',
+    desc: 'pricingSinglePlan.trialStartDesc' },
+  { icon: <Lock className="h-5 w-5 text-violet-300" />, title: 'pricingContent.after5Days',
+    desc: 'pricingSinglePlan.trialAfterDesc' },
+  { icon: <Archive className="h-5 w-5 text-violet-300" />, title: 'pricingContent.yoursToKeep',
+    desc: 'pricingContent.closeYourAccountAnytimeWe' },
+];
+
 function HowTrialWorks() {
   const tr = useTranslations();
   return (
@@ -174,10 +187,10 @@ function HowTrialWorks() {
       <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
         <h2 className="text-center text-xl font-black sm:text-2xl">{tr('pricingPricingContent.howYourFreeTrialWorks')}</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/60">
-          {tr('pricingPricingContent.fiveDaysOnTheHouseThen')}
+          {tr(SINGLE_PLAN_MODE ? 'pricingSinglePlan.trialLead' : 'pricingPricingContent.fiveDaysOnTheHouseThen')}
         </p>
-        <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TRIAL_STEPS.map((s, i) => (
+        <ol className={cn('mt-7 grid gap-3 sm:grid-cols-2', SINGLE_PLAN_MODE ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
+          {(SINGLE_PLAN_MODE ? SINGLE_PLAN_TRIAL_STEPS : TRIAL_STEPS).map((s, i) => (
             <li key={s.title} className="relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <span className="absolute right-3 top-3 text-xs font-black text-white/25">{i + 1}</span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-500/10 ring-1 ring-violet-400/25">{s.icon}</span>
@@ -529,7 +542,7 @@ export function PricingContent({
             {tr('pricingPricingContent.bubalyPricing')}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-white/65 sm:mt-5 sm:text-lg">
-            {tr('pricingPricingContent.getFullFamilyBasicAccessFree')}
+            {tr(SINGLE_PLAN_MODE ? 'pricingSinglePlan.heroSubtitle' : 'pricingPricingContent.getFullFamilyBasicAccessFree')}
           </p>
 
           <div className="mt-6 flex justify-center sm:mt-7">

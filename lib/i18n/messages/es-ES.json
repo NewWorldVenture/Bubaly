@@ -17468,5 +17468,9 @@
   "renewalNotice.billingLink": "Abrir facturación",
   "renewalNotice.noRefund": "Los planes anuales se pagan por adelantado y no son reembolsables.",
   "renewalNotice.unauthorized": "No autorizado",
-  "renewalNotice.failed": "No se pudieron procesar los avisos de renovación."
+  "renewalNotice.failed": "No se pudieron procesar los avisos de renovación.",
+  "pricingSinglePlan.heroSubtitle": "Prueba todo Bubaly gratis durante 5 días, sin tarjeta de crédito. Después, sigue con el pago mensual o anual.",
+  "pricingSinglePlan.trialLead": "Cinco días por nuestra cuenta; luego eliges mensual o anual. Sin sorpresas.",
+  "pricingSinglePlan.trialStartDesc": "Todo Bubaly durante 5 días, sin tarjeta de crédito.",
+  "pricingSinglePlan.trialAfterDesc": "Tu cuenta se bloquea. Vuelve a entrar cuando quieras y elige mensual o anual para desbloquearlo todo."
 }
