@@ -223,6 +223,7 @@ function sendFixture({ defer = '' as 'message' | 'upload' | 'check' | 'remove' |
       sending: false, editMessage: renderedDraft.edit, sendFlight, uploadFlight, sendRequest, sendIds, drafts, myName: 'Synthetic', createClient: () => db,
       tr: (key: string) => key, describeDbError: (error: { message: string }) => error.message, toastError: (value: unknown) => effects.push({ kind: 'toast', value }),
       setSending: (value: unknown) => effects.push({ kind: 'sending', value }), acceptMessage: (value: unknown) => effects.push({ kind: 'accept', value }),
+      wakeMemberBots: (value: unknown) => effects.push({ kind: 'bots', value }),
       clearConfirmedDraft,
       setText: (value: string) => effects.push({ kind: 'draft', value }), setReplyTo: (value: unknown) => effects.push({ kind: 'reply', value }), setEditMessage: (value: unknown) => effects.push({ kind: 'edit', value }),
       inputRef: { current: null }, bottomRef: { current: null }, requestAnimationFrame: () => {}, setShowGifPicker: () => effects.push({ kind: 'gif' }),
@@ -271,6 +272,8 @@ describe('render-owned text/edit/GIF/attachment sends through the actual SDK', (
     else if (action === 'file') await current.sendFile(new File(['synthetic'], 'note.txt', { type: 'text/plain' }));
     else await current.sendMessage(submit);
     expect(test.effects.filter(e => e.kind === 'accept')).toHaveLength(1); expect(test.effects.some(e => e.kind === 'toast')).toBe(false);
+    // Only a new text message wakes the members' bots; an edit, a GIF or a file does not.
+    expect(test.effects.filter(e => e.kind === 'bots')).toHaveLength(action === 'text' ? 1 : 0);
   });
   it('blocks two text submissions before rerender', async () => {
     const test = sendFixture({ defer: 'message' }), current = test.render(), first = current.sendMessage(submit), second = current.sendMessage(submit);
