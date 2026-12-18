@@ -11,10 +11,10 @@
 //
 // Neither table is in the realtime publication (lib/realtime/published-tables.ts),
 // so nothing here calls `deliver`: the list on screen changes only when the
-// module itself re-reads.
+// module itself updates it after a write it saw confirmed.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { getRawMessages, SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { CARE_KINDS, PET_SPECIES } from '@/lib/pets/care';
 import { describeDbError } from '@/lib/supabase/errors';
@@ -417,7 +417,7 @@ describe('the pets screen', () => {
 
       confirmAnswer = false;
       await click(remove);
-      expect(confirmPrompts).toEqual([t('petsModule.removeThisPetAndAll')]);
+      expect(confirmPrompts).toEqual([t('petsModule.removeThisPetItsCareRecords')]);
       expect(writesTo('pets')).toHaveLength(0);
       expect(dialogTitles(screen())).toEqual(['Rex']);
 
@@ -454,6 +454,137 @@ describe('the pets screen', () => {
       expect(dialogs(after)).toHaveLength(0);
       expect(h.calls).toHaveLength(0);
       expect(has(after, 'Rex')).toBe(true);
+    });
+  });
+
+  describe('the screen shows its own writes without a reload', () => {
+    it('a pet just added is on the screen, with the pets that were already there', async () => {
+      seedHousehold();
+      await typeAndSubmit(await openAddPet(), t('pets.name'), 'name', 'Biscuit', { species: 'bird', breed: 'Cockatiel' });
+
+      const after = screen();
+      expect(h.toasts).toEqual({ success: [t('petsModule.petAdded')], error: [] });
+      expect(text(byName(after, /Biscuit/, 'button'))).toContain('Bird · Cockatiel');
+      expect(has(after, '3 pets')).toBe(true);
+      expect(has(after, 'Rex')).toBe(true);
+      expect(has(after, 'Miso')).toBe(true);
+      // And the card opens the new pet's own, empty, detail.
+      const [dialog] = dialogs(await press(after, /Biscuit/));
+      expect(dialog.props['aria-label']).toBe('Biscuit');
+      expect(has(dialog, t('pets.noCareRecordsYet'))).toBe(true);
+    });
+
+    it('a pet whose save the database refused is not put on the screen', async () => {
+      const tree = await openAddPet();
+      h.fault = failing('pets', 'insert');
+      await typeAndSubmit(tree, t('pets.name'), 'name', 'Waffles');
+
+      expect(h.toasts).toEqual({ success: [], error: [failed] });
+      expect(nodes(screen()).filter((node) => node.type === 'button' && /Waffles/.test(text(node)))).toHaveLength(0);
+    });
+
+    it('a care record just added shows in Upcoming care, on the pet\'s card and in its history', async () => {
+      seedHousehold();
+      const before = screen();
+      expect(has(before, 'Miso: Flea drops')).toBe(false);
+
+      await typeAndSubmit(await openAddCare(/Miso/), t('pets.title'), 'title', 'Flea drops', { kind: 'medication', next_due: '2026-10-20' });
+
+      const after = screen();
+      expect(h.toasts).toEqual({ success: [t('petsModule.careRecordAdded')], error: [] });
+      expect(has(after, 'Miso: Flea drops')).toBe(true);
+      expect(text(byName(after, /Miso/, 'button'))).toContain('Due Oct 20, 2026');
+      const [dialog] = dialogs(await press(after, /Miso/));
+      const shown = text(dialog);
+      expect(shown).toContain('Flea drops');
+      expect(shown).toContain(`${t('pets.next')} Oct 20, 2026`);
+      // Newest first, above the visit that was already on file.
+      expect(shown.indexOf('Flea drops')).toBeLessThan(shown.indexOf('Dental check'));
+      expect(allByName(dialog, t('pets.deleteRecord'), 'button')).toHaveLength(2);
+    });
+
+    it('a deleted care record leaves the open detail, and the delete says so', async () => {
+      seedHousehold();
+      const detail = await openDetail(/Rex/);
+      const [, nailTrim] = allByName(dialogs(detail)[0], t('pets.deleteRecord'), 'button');
+
+      // Refused at the confirm, then by the database: the record stays listed and nothing claims success.
+      h.confirmAnswer = false;
+      await click(nailTrim);
+      h.confirmAnswer = true;
+      h.fault = failing('pet_care_records', 'delete');
+      await click(nailTrim);
+      expect(has(dialogs(screen())[0], 'Nail trim')).toBe(true);
+      expect(h.toasts).toEqual({ success: [], error: [failed] });
+
+      h.fault = null;
+      await click(nailTrim);
+
+      const [dialog] = dialogs(screen());
+      expect(dialog.props['aria-label']).toBe('Rex');
+      expect(has(dialog, 'Nail trim')).toBe(false);
+      expect(has(dialog, 'Rabies shot')).toBe(true);
+      expect(allByName(dialog, t('pets.deleteRecord'), 'button')).toHaveLength(1);
+      expect(h.toasts).toEqual({ success: [t('petsModule.careRecordDeleted')], error: [failed] });
+      expect(t('petsModule.careRecordDeleted')).toBe('Care record deleted');
+    });
+
+    it('a removed pet leaves the grid and takes its upcoming care off the screen; a refused removal leaves it there', async () => {
+      seedHousehold();
+      const before = screen();
+      expect(has(before, 'Rex: Rabies shot')).toBe(true);
+      expect(has(before, '2 pets')).toBe(true);
+      const remove = byName(dialogs(await openDetail(/Rex/))[0], t('pets.removePet'), 'button');
+
+      h.fault = failing('pets', 'update');
+      await click(remove);
+      expect(text(byName(screen(), /Labrador/, 'button'))).toContain('Rex');
+
+      h.fault = null;
+      await click(remove);
+
+      const after = screen();
+      expect(h.toasts.success).toEqual([t('petsModule.petRemoved')]);
+      expect(dialogs(after)).toHaveLength(0);
+      expect(has(after, 'Rex')).toBe(false);
+      expect(has(after, 'Rabies shot')).toBe(false);
+      expect(has(after, '1 pet ')).toBe(true);
+      expect(text(byName(after, /Miso/, 'button'))).toContain('Cat · Siamese');
+    });
+  });
+
+  describe('what the detail and the remove confirmation say', () => {
+    it('a pet weighing 0 shows "0 kg", not a stray 0, and a pet with no weight shows none', async () => {
+      db.seed('pets', [
+        { id: 'zero', name: 'Zero', species: 'fish', weight_kg: 0, created_at: '2026-03-01T00:00:00Z' },
+        { id: 'none', name: 'Nobody', species: 'fish', created_at: '2026-03-02T00:00:00Z' },
+      ]);
+
+      const zero = text(dialogs(await openDetail(/Zero/))[0]);
+      expect(zero).toContain('0 kg');
+      expect(zero.replace('0 kg', '')).not.toMatch(/\d/);
+
+      const none = text(dialogs(await openDetail(/Nobody/))[0]);
+      expect(none).not.toContain('kg');
+      expect(none).not.toMatch(/\d/);
+    });
+
+    it('the remove confirmation says the care records are kept, which is what happens, in every translated language', async () => {
+      seedHousehold();
+      const remove = byName(dialogs(await openDetail(/Rex/))[0], t('pets.removePet'), 'button');
+      await click(remove);
+
+      expect(confirmPrompts).toEqual(['Remove this pet? Its care records are kept, not deleted.']);
+      expect(db.table('pets').find((row) => row.id === 'rex')).toMatchObject({ is_active: false });
+      expect(db.table('pet_care_records').filter((row) => row.pet_id === 'rex')).toHaveLength(2);
+
+      const translated = (['de-DE', 'en-US', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const)
+        .map((locale) => [locale, getRawMessages(locale) as Record<string, string>] as const);
+      const prompts = translated.map(([, catalogue]) => catalogue['petsModule.removeThisPetItsCareRecords']);
+      for (const prompt of prompts) expect(prompt).toMatch(/\?/);
+      expect(new Set(prompts).size).toBe(7);
+      // The sentence that promised the records were removed is gone from every catalogue.
+      for (const [, catalogue] of translated) expect(catalogue).not.toHaveProperty(['petsModule.removeThisPetAndAll']);
     });
   });
 
