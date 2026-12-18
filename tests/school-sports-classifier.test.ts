@@ -451,7 +451,7 @@ describe('what gets proposed', () => {
       { body: 'School: sign and return the permission slip by Sept 14.' },
       { body: 'Soccer: the fee of $75 is due Sept 30.' },
       { body: 'Practice: bring cleats.' },
-      { body: 'The school bus pick-up moves to 8am on Sept 20.' },
+      { body: 'The school bus leaves at 8am on Sept 20.' },
       { body: 'Practice is cancelled.' },
       { body: 'The school newsletter is attached.' },
     ];

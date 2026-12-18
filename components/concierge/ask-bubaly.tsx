@@ -20,6 +20,7 @@ import { ArrowRight, CheckCircle2, Loader2, MessageCircleQuestion, Sparkles } fr
 import { NAV_CATALOG } from '@/lib/constants/navigation';
 import { routeCommand } from '@/lib/command-bar/route';
 import { answerAIRequest, submitAIRequest, type AIRequestResponse } from '@/lib/ai/chat-request';
+import { createRequestAttempt } from '@/lib/ai/request-attempt';
 import { moduleFromPathname, suggestedPromptsFor } from '@/lib/concierge/suggested-prompts';
 import { MicButton } from '@/components/voice/mic-button';
 import { useToast } from '@/components/ui/toast';
@@ -60,6 +61,8 @@ export function AskBubaly({ variant = 'hero', conversationId = null, entityIds, 
   const [inline, setInline] = useState<Inline | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const answerRef = useRef<HTMLInputElement>(null);
+  const requestAttempt = useRef<ReturnType<typeof createRequestAttempt> | null>(null);
+  if (!requestAttempt.current) requestAttempt.current = createRequestAttempt();
   const suggestions = useMemo(() => suggestedPromptsFor(pathname), [pathname]);
   const moduleName = useMemo(() => moduleFromPathname(pathname), [pathname]);
 
@@ -104,7 +107,7 @@ export function AskBubaly({ variant = 'hero', conversationId = null, entityIds, 
     setBusy(true);
     setError(null);
     try {
-      handle(await submitAIRequest({
+      handle(await requestAttempt.current!.send({
         text: query,
         conversationId,
         context: moduleName || entityIds?.length ? { ...(moduleName ? { module: moduleName } : {}), ...(entityIds?.length ? { entityIds } : {}) } : null,

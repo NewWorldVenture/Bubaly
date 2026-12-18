@@ -264,13 +264,14 @@ function appLockClientScopes(source: string): { component: string; fullScope: bo
 /**
  * Which pages a provider declaring the WHOLE catalogue governs.
  *
- * `app/(app)` and `app/onboarding` mount `ScopedLocaleProvider namespaces="all"`
+ * `app/(app)`, `app/onboarding` and `app/bot-studio` (reached from onboarding)
+ * mount `ScopedLocaleProvider namespaces="all"`
  * deliberately — behind a login, where there is no crawler and no first-visit
  * cost, and where t() is called with a non-literal argument in 96 places, so no
  * static analysis could prove a subset complete. Those pages are outside this
  * file's concern and the control below says so by name rather than by silence.
  */
-const UNSCOPED_BY_DESIGN = /^app\/(\(app\)|onboarding)\//;
+const UNSCOPED_BY_DESIGN = /^app\/(\(app\)|onboarding|bot-studio)\//;
 
 // The control that was missing, and the reason this file passed for so long
 // while three of its four surfaces were half-walked.

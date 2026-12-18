@@ -1,5 +1,16 @@
 # Bubaly — Roadmap Build TODO
 
+## Bubaly Bot family concierge
+
+- [x] Map existing UI, auth, durable planner, approvals and verification in [the architecture notes](docs/BUBALY_CONCIERGE_ARCHITECTURE.md).
+- [x] Share authenticated member admission across JSON and server-action Ask transports, keeping existing gates.
+- [ ] Verify a signed-in grocery request through the durable run and independent receipt; prove retries do not duplicate effects.
+- [ ] Bind the single bot-first experience to all eligible ingress and preserve old routes; independently verify desktop/phone.
+- [ ] Assign one durable personal bot per eligible account; support optional avatar/name, household linking, and distinct personal contacts.
+- [ ] Bind verified shared phone/email intake to the household concierge and exercise scoped school/doctor follow-up with synthetic data.
+- [ ] Verify exact reviewed release revisions and rollback; obtain applicable deployment approval before production changes.
+
+
 ## Production Readiness Audit Control Plane
 
 - Audit started: 2026-07-15 08:04:04 -04:00

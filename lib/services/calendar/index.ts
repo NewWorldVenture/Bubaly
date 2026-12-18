@@ -1136,13 +1136,14 @@ export async function rescheduleAfter(
   eventId: string,
   input: { startsAt: string },
   week?: OccurrenceEdit,
+  expected?: Pick<CalendarEvent, 'id' | 'starts_at' | 'ends_at' | 'updated_at'>,
 ): Promise<ServiceResult<CalendarEvent>> {
   const startsAt = normalizeCalendarWriteInstant(input.startsAt, scope.tz);
   if (!startsAt) return fail('That new time could not be understood.', { code: SERVICE_CODES.invalidInput });
 
   const { data: existing, error: readError } = await scope.db
     .from('calendar_events')
-    .select('id, title, starts_at, ends_at, all_day, recurrence, recurrence_until')
+    .select('id, title, starts_at, ends_at, all_day, recurrence, recurrence_until, updated_at')
     .eq('id', eventId)
     .eq('family_id', scope.familyId)
     .maybeSingle();
@@ -1152,6 +1153,12 @@ export async function rescheduleAfter(
   }
   if (!existing) return fail('That event could not be found.', { code: SERVICE_CODES.notFound });
 
+  if (expected && (existing.id !== expected.id || existing.all_day || existing.recurrence !== 'none'
+    || existing.recurrence_until !== null || existing.updated_at !== expected.updated_at
+    || !sameCalendarInstant(existing.starts_at, expected.starts_at)
+    || !sameCalendarInstant(existing.ends_at, expected.ends_at))) {
+    return fail('This event changed since it was reviewed. Nothing was moved.', { code: SERVICE_CODES.notFound });
+  }
   if (!validEventRange(existing.starts_at, existing.ends_at, existing.all_day)) {
     return fail('Choose valid event date boundaries.', { code: SERVICE_CODES.invalidInput });
   }
@@ -1160,10 +1167,16 @@ export async function rescheduleAfter(
     startsAt: input.startsAt,
     endsAt: duration === null ? null : formatExactInstant(parseExactInstant(startsAt) + duration),
   };
-  if (!week) return applyEventUpdate(scope, eventId, patch, existing);
+  if (expected) {
+    return applyEventUpdate(scope, eventId, patch, { ...existing, updated_at: expected.updated_at,
+      rule: { recurrence: existing.recurrence, recurrence_until: existing.recurrence_until } });
+  }
+  // Do not add stricter row-version matching to existing unguarded callers.
+  const { updated_at: _currentVersion, ...clock } = existing;
+  if (!week) return applyEventUpdate(scope, eventId, patch, clock);
   const mapped = forSeriesOccurrence(existing, patch, week, scope.tz);
   if (!mapped.ok) return mapped;
-  return applyWeekUpdate(scope, eventId, mapped.data, { ...existing, rule: { recurrence: existing.recurrence, recurrence_until: existing.recurrence_until } });
+  return applyWeekUpdate(scope, eventId, mapped.data, { ...clock, rule: { recurrence: existing.recurrence, recurrence_until: existing.recurrence_until } });
 }
 
 // ─── RSVPs ──────────────────────────────────────────────────────────────────
