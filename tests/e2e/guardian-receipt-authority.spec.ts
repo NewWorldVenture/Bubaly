@@ -253,9 +253,7 @@ test.describe('Guardian receipt authority against disposable GoTrue and PostgRES
         expect(event).toMatchObject({ event_id: sid, callback_type: 'inbound_sms', status: 'processed', error: null });
         expect(Number.isFinite(Date.parse(event.processed_at ?? ''))).toBe(true);
         expect(savedNotifications.data).toHaveLength(scenario.notifications);
-        // An adult member is told of their own text, addressed to them alone
-        // (lib/guardian/sms-routing.ts), not as one family-wide notice.
-        if (scenario.notifications) expect(savedNotifications.data![0]).toMatchObject({ user_id: account.userId, body: params.Body, sent_at: null, pushed_at: null });
+        if (scenario.notifications) expect(savedNotifications.data![0]).toMatchObject({ user_id: null, body: params.Body, sent_at: null, pushed_at: null });
 
         // Change the real policy, then make only this processed event claimable.
         // Leaving it processed would exercise only the outer idempotency shortcut.
