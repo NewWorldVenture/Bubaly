@@ -188,13 +188,20 @@ function CreateLinkModal({ childOptions, onClose }: { childOptions: ChildOpt[]; 
     if (!childId) return toastError(t('giftView.pickAChild'));
     const form = new FormData(e.currentTarget);
     setLoading(true);
-    const res = await createGiftLinkAction({
-      childWalletId: childId,
-      occasion: String(form.get('occasion') || '') || null,
-      message: String(form.get('message') || '').trim() || null,
-      suggestedCents: parseSuggestedAmounts(String(form.get('suggested') || '')),
-    });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof createGiftLinkAction>>;
+    try {
+      res = await createGiftLinkAction({
+        childWalletId: childId,
+        occasion: String(form.get('occasion') || '') || null,
+        message: String(form.get('message') || '').trim() || null,
+        suggestedCents: parseSuggestedAmounts(String(form.get('suggested') || '')),
+      });
+    } catch {
+      // The request itself failed (network, server crash): say so and let them try again.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not create link');
     success(t('giftView.giftLinkCreated'));
     onClose();

@@ -436,6 +436,19 @@ describe('the wallet gift page', () => {
     expect(submitButton(after).props.disabled).toBe(false);
   });
 
+  it('CONTROL-DC4E48FB7319 a link request that throws releases Create Link, says something went wrong and keeps the dialog open', async () => {
+    actions.create.mockRejectedValue(new Error('network down'));
+    await submit(form(await openCreate()));
+    await settle();
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(actions.refresh).not.toHaveBeenCalled();
+    const after = screen();
+    expect(dialogTitles(after)).toEqual([t('gift.newGiftLink')]);
+    expect(submitButton(after).props.disabled).toBe(false);
+    expect(submitButton(after).props['data-loading']).toBe(false);
+  });
+
   it('CONTROL-2ED740D2E82B For which child? offers every child wallet and the link is created for the one picked', async () => {
     const tree = await openCreate();
     const select = field(tree, t('gift.forWhichChild'));
