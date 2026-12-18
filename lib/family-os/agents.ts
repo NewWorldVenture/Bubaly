@@ -95,10 +95,18 @@ export function resumeAgentBehavior(
   return next;
 }
 
-/** Plain words for a state, for badges and screen readers. */
+/** Catalogue keys for a state's plain words, for badges and screen readers. */
 export const AGENT_STATE_LABEL: Record<AgentState, string> = {
-  active: 'Active',
-  limited: 'Partly paused',
-  paused: 'Paused: suggests only',
-  off: 'Off',
+  active: 'familyOsAgents.stateActive',
+  limited: 'familyOsAgents.statePartlyPaused',
+  paused: 'familyOsAgents.statePaused',
+  off: 'familyOsAgents.stateOff',
 };
+
+/** Catalogue keys for a bot's name and purpose; `name`/`purpose` above stay as the English source. */
+export function agentNameKey(agent: Pick<SpecialistAgent, 'key'>): string {
+  return `familyOsAgents.${agent.key}Name`;
+}
+export function agentPurposeKey(agent: Pick<SpecialistAgent, 'key'>): string {
+  return `familyOsAgents.${agent.key}Purpose`;
+}

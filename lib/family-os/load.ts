@@ -26,6 +26,9 @@ import {
 type DB = SupabaseClient<Database>;
 
 /** A section's data, or why it is missing. `null` data with an error is "could not load", never "none". */
+/** The reader's catalogue, so what this reads is labelled in their language. */
+export type Translate = (key: string, params?: Record<string, string | number>) => string;
+
 export type Section<T> = { data: T; error: null } | { data: null; error: string };
 
 const ok = <T,>(data: T): Section<T> => ({ data, error: null });
@@ -68,11 +71,11 @@ async function readMembers(db: DB, familyId: string): Promise<Section<DashboardM
     .select('id, display_name, role, color, avatar_url, user_id')
     .eq('family_id', familyId).eq('is_active', true)
     .order('created_at', { ascending: true }));
-  if (res.error) return failed('Could not load the family members.');
+  if (res.error) return failed('familyOsLoad.couldNotLoadMembers');
   return ok((res.data ?? []) as DashboardMember[]);
 }
 
-async function readCommunications(db: DB, familyId: string): Promise<Section<CommunicationItem[]>> {
+async function readCommunications(db: DB, familyId: string, t: Translate): Promise<Section<CommunicationItem[]>> {
   const [chat, calls, bubalyCalls, inbox] = await settleAll([
     db.from('family_messages').select('id, sender_name, content, kind, created_at')
       .eq('family_id', familyId).is('deleted_at', null).order('created_at', { ascending: false }).limit(10),
@@ -86,16 +89,16 @@ async function readCommunications(db: DB, familyId: string): Promise<Section<Com
   // The family chat and call log are the core of this section. The inbox is
   // optional: 0214 (Bubaly's own email and number) is not applied everywhere,
   // and a table that is not there yet is "no inbox yet", not a failure.
-  if (chat.error && calls.error) return failed('Could not load communications.');
+  if (chat.error && calls.error) return failed('familyOsLoad.couldNotLoadCommunications');
   const items: CommunicationItem[] = [];
   for (const m of chat.data ?? []) {
-    items.push({ id: `chat:${m.id}`, kind: 'family_chat', title: m.sender_name ?? 'Family member', detail: m.kind === 'text' || !m.kind ? m.content : `Sent a ${m.kind}`, at: m.created_at, href: '/dashboard/messages' });
+    items.push({ id: `chat:${m.id}`, kind: 'family_chat', title: m.sender_name ?? t('familyOsLoad.familyMember'), detail: m.kind === 'text' || !m.kind ? m.content : t('familyOsLoad.sentAnAttachment', { kind: m.kind }), at: m.created_at, href: '/dashboard/messages' });
   }
   for (const c of calls.data ?? []) {
-    items.push({ id: `call:${c.id}`, kind: 'call', title: `${c.direction === 'outbound' ? 'Call to' : 'Call from'} ${c.caller_name ?? c.caller_number ?? 'unknown caller'}`, detail: c.ai_summary ?? c.status, at: c.received_at, href: '/dashboard/front-desk' });
+    items.push({ id: `call:${c.id}`, kind: 'call', title: t(c.direction === 'outbound' ? 'familyOsLoad.callTo' : 'familyOsLoad.callFrom', { name: c.caller_name ?? c.caller_number ?? t('familyOsLoad.unknownCaller') }), detail: c.ai_summary ?? c.status, at: c.received_at, href: '/dashboard/front-desk' });
   }
   for (const c of bubalyCalls.data ?? []) {
-    items.push({ id: `concierge:${c.id}`, kind: 'bubaly_call', title: `Bubaly call to ${c.callee_name ?? 'a business'}`, detail: c.outcome ?? `${c.goal} (${c.status})`, at: c.created_at, href: '/dashboard/concierge-calls' });
+    items.push({ id: `concierge:${c.id}`, kind: 'bubaly_call', title: t('familyOsLoad.bubalyCallTo', { name: c.callee_name ?? t('familyOsLoad.aBusiness') }), detail: c.outcome ?? `${c.goal} (${c.status})`, at: c.created_at, href: '/dashboard/concierge-calls' });
   }
   if (inbox.error && !isMissingRelationError(inbox.error)) {
     console.error('[family-os] inbox read failed', inbox.error);
@@ -103,7 +106,7 @@ async function readCommunications(db: DB, familyId: string): Promise<Section<Com
   {
     for (const m of inbox.error ? [] : inbox.data ?? []) {
       const kind = m.channel === 'sms' ? 'inbox_sms' : m.channel === 'voice' ? 'inbox_voice' : 'inbox_email';
-      items.push({ id: `inbox:${m.id}`, kind, title: m.subject ?? m.from_addr ?? 'Message to the family', detail: m.ai_summary, at: m.occurred_at, href: '/dashboard/contact-center' });
+      items.push({ id: `inbox:${m.id}`, kind, title: m.subject ?? m.from_addr ?? t('familyOsLoad.messageToTheFamily'), detail: m.ai_summary, at: m.occurred_at, href: '/dashboard/contact-center' });
     }
   }
   return ok(mergeCommunications(items));
@@ -112,11 +115,11 @@ async function readCommunications(db: DB, familyId: string): Promise<Section<Com
 async function readIdentity(db: DB, familyId: string): Promise<Section<IdentityStatus>> {
   const res = await settle(db.from('family_contact_channels')
     .select('email_local, phone_number, provisioning_status').eq('family_id', familyId).maybeSingle());
-  if (res.error && !isMissingRelationError(res.error)) return failed('Could not load the family address and number.');
+  if (res.error && !isMissingRelationError(res.error)) return failed('familyOsLoad.couldNotLoadAddress');
   return ok(familyIdentity(res.error ? null : res.data));
 }
 
-export async function loadFamilyOs(ctx: UserContext, db: DB, now: Date = new Date()): Promise<FamilyOsSnapshot> {
+export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: Date = new Date()): Promise<FamilyOsSnapshot> {
   const familyId = ctx.active.familyId;
   const tz = ctx.active.family.timezone || 'UTC';
   const scope = scopeFromUserContext(ctx, db);
@@ -126,25 +129,25 @@ export async function loadFamilyOs(ctx: UserContext, db: DB, now: Date = new Dat
 
   const [members, settings, events, conflicts, todos, reminders, approvals, activity, communications, identity] = await Promise.all([
     readMembers(db, familyId),
-    loadAISettings(scope).then((r) => (r.ok ? ok(r.data) : failed<AISettings>('Could not load what Bubaly may do.'))),
-    searchEvents(scope, { from: start, to: end, limit: 100 }).then((r) => (r.ok ? ok(r.data) : failed<CalendarEvent[]>('Could not load the calendar.'))),
+    loadAISettings(scope).then((r) => (r.ok ? ok(r.data) : failed<AISettings>('familyOsLoad.couldNotLoadSettings'))),
+    searchEvents(scope, { from: start, to: end, limit: 100 }).then((r) => (r.ok ? ok(r.data) : failed<CalendarEvent[]>('familyOsLoad.couldNotLoadCalendar'))),
     findConflicts(scope, { from: start, to: end }).then((r) => (r.ok
       ? ok(r.data.conflicts.map((c) => ({ assigneeId: c.assigneeId, eventIds: c.eventIds, startsAt: c.startsAt })))
-      : failed<Array<{ assigneeId: string; eventIds: string[]; startsAt: string }>>('Could not check for clashes.'))),
+      : failed<Array<{ assigneeId: string; eventIds: string[]; startsAt: string }>>('familyOsLoad.couldNotCheckClashes'))),
     settle(db.from('todo_items').select('id, title, assigned_to_id, due_date, priority', { count: 'exact' })
       .eq('family_id', familyId).eq('is_done', false)
       .order('due_date', { ascending: true, nullsFirst: false }).limit(8))
-      .then((r) => (r.error ? failed<{ items: OpenTodo[]; total: number }>('Could not load the to-dos.')
+      .then((r) => (r.error ? failed<{ items: OpenTodo[]; total: number }>('familyOsLoad.couldNotLoadToDos')
         : ok({ items: (r.data ?? []) as OpenTodo[], total: r.count ?? (r.data ?? []).length }))),
     settle(db.from('reminders').select('id, title, remind_at, member_id')
       .eq('family_id', familyId).eq('is_done', false).gte('remind_at', now.toISOString())
       .order('remind_at', { ascending: true }).limit(6))
-      .then((r) => (r.error ? failed<UpcomingReminder[]>('Could not load the reminders.') : ok((r.data ?? []) as UpcomingReminder[]))),
-    listPending(scope).then((r) => (r.ok ? ok(r.data) : failed<ApprovalCardData[]>('Could not load the approvals.'))),
+      .then((r) => (r.error ? failed<UpcomingReminder[]>('familyOsLoad.couldNotLoadReminders') : ok((r.data ?? []) as UpcomingReminder[]))),
+    listPending(scope).then((r) => (r.ok ? ok(r.data) : failed<ApprovalCardData[]>('familyOsLoad.couldNotLoadApprovals'))),
     settle(db.from('agent_activity').select('id, agent, title, detail, href, status, severity, member_id, created_at')
       .eq('family_id', familyId).order('created_at', { ascending: false }).limit(15))
-      .then((r) => (r.error ? failed<ActivityRow[]>('Could not load what the bots have done.') : ok((r.data ?? []) as ActivityRow[]))),
-    readCommunications(db, familyId),
+      .then((r) => (r.error ? failed<ActivityRow[]>('familyOsLoad.couldNotLoadActivity') : ok((r.data ?? []) as ActivityRow[]))),
+    readCommunications(db, familyId, t),
     readIdentity(db, familyId),
   ]);
 

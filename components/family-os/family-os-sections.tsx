@@ -15,7 +15,7 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils/cn';
-import { SPECIALIST_AGENTS, agentState, AGENT_STATE_LABEL, type AgentState } from '@/lib/family-os/agents';
+import { SPECIALIST_AGENTS, agentState, agentNameKey, agentPurposeKey, AGENT_STATE_LABEL, type AgentState } from '@/lib/family-os/agents';
 import { groupByDay, memberBotEligibility, memberColor, type CommunicationItem, type DashboardMember } from '@/lib/family-os/dashboard';
 import type { FamilyOsSnapshot, Section } from '@/lib/family-os/load';
 
@@ -26,14 +26,16 @@ export type Fmt = {
   dayKeyOf: (iso: string) => string;
   /** A role in the reader's language (lib/constants/roles roleLabel). */
   roleName: (role: string) => string;
+  /** The reader's catalogue (lib/i18n/messages), for every word these sections show. */
+  t: (key: string, params?: Record<string, string | number>) => string;
 };
 
 const linkCls = 'focus-ring text-sm font-medium text-brand-text hover:underline';
 
-function SectionError({ message }: { message: string }) {
+function SectionError({ message, tr }: { message: string; tr: Fmt['t'] }) {
   return (
     <p role="alert" className="flex items-center gap-2 rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
-      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden /> {message} Refresh to try again.
+      <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden /> {tr(message)} {tr('familyOsSections.refreshToTryAgain')}
     </p>
   );
 }
@@ -49,15 +51,15 @@ function SectionCard({ title, icon: Icon, href, hrefLabel, children, className }
     <Card className={cn('space-y-3', className)}>
       <CardHeader className="mb-0 sm:mb-0">
         <CardTitle className="flex items-center gap-2"><Icon className="h-4 w-4 text-brand-text" aria-hidden />{title}</CardTitle>
-        {href && <Link href={href} className={linkCls}>{hrefLabel ?? 'Open'}</Link>}
+        {href && <Link href={href} className={linkCls}>{hrefLabel}</Link>}
       </CardHeader>
       {children}
     </Card>
   );
 }
 
-function withSection<T>(section: Section<T>, render: (data: T) => React.ReactNode) {
-  return section.error !== null ? <SectionError message={section.error} /> : render(section.data);
+function withSection<T>(tr: Fmt['t'], section: Section<T>, render: (data: T) => React.ReactNode) {
+  return section.error !== null ? <SectionError message={section.error} tr={tr} /> : render(section.data);
 }
 
 const STATE_TONE: Record<AgentState, 'success' | 'warning' | 'neutral' | 'danger'> = {
@@ -82,42 +84,43 @@ function Tile({ label, value, href, tone }: { label: string; value: number | nul
 }
 
 export function HomeSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt }) {
+  const tr = fmt.t;
   const names = memberNameMap(snap.members);
   const todays = (snap.events.data ?? []).filter((e) => fmt.dayKeyOf(e.starts_at) === snap.todayKey);
   const approvals = snap.approvals.data;
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile label="On today" value={snap.events.error ? null : todays.length} href="/dashboard/family-os?tab=calendar" />
-        <Tile label="Waiting on you" value={approvals ? approvals.length : null} href="/dashboard/needs-you" tone="warning" />
-        <Tile label="Open to-dos" value={snap.todos.data ? snap.todos.data.total : null} href="/dashboard/todos" />
-        <Tile label="Clashes this week" value={snap.conflicts.data ? snap.conflicts.data.length : null} href="/dashboard/family-os?tab=calendar" tone="warning" />
+        <Tile label={tr('familyOsSections.onToday')} value={snap.events.error ? null : todays.length} href="/dashboard/family-os?tab=calendar" />
+        <Tile label={tr('familyOsSections.waitingOnYou')} value={approvals ? approvals.length : null} href="/dashboard/needs-you" tone="warning" />
+        <Tile label={tr('familyOsSections.openToDos')} value={snap.todos.data ? snap.todos.data.total : null} href="/dashboard/todos" />
+        <Tile label={tr('familyOsSections.clashesThisWeek')} value={snap.conflicts.data ? snap.conflicts.data.length : null} href="/dashboard/family-os?tab=calendar" tone="warning" />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <SectionCard title="Today's schedule" icon={CalendarDays} href="/dashboard/calendar" hrefLabel="Calendar">
-          {withSection(snap.events, () => todays.length === 0 ? <Empty>Nothing on the family calendar today.</Empty> : (
+        <SectionCard title={tr('familyOsSections.todaySSchedule')} icon={CalendarDays} href="/dashboard/calendar" hrefLabel={tr('familyOsSections.calendar')}>
+          {withSection(tr, snap.events, () => todays.length === 0 ? <Empty>{tr('familyOsSections.nothingOnTheFamilyCalendar')}</Empty> : (
             <ul className="space-y-2">
               {todays.map((e) => <EventRow key={`${e.id}:${e.starts_at}`} event={e} member={e.assignee_id ? names.get(e.assignee_id) : undefined} fmt={fmt} />)}
             </ul>
           ))}
         </SectionCard>
 
-        <SectionCard title="Pending approvals" icon={ShieldCheck} href="/dashboard/needs-you" hrefLabel="Review all">
-          {withSection(snap.approvals, (list) => list.length === 0 ? <Empty>Nothing is waiting for a yes.</Empty> : (
+        <SectionCard title={tr('familyOsSections.pendingApprovals')} icon={ShieldCheck} href="/dashboard/needs-you" hrefLabel={tr('familyOsSections.reviewAll')}>
+          {withSection(tr, snap.approvals, (list) => list.length === 0 ? <Empty>{tr('familyOsSections.nothingIsWaitingForA')}</Empty> : (
             <ul className="space-y-2">
               {list.slice(0, 5).map((a) => (
                 <li key={a.id} className="rounded-lg border border-border px-3 py-2">
                   <p className="text-sm font-medium">{a.title}</p>
-                  <p className="text-xs text-muted">{a.agent ?? 'Bubaly'} · asked {fmt.fmtTimeAgo(a.requestedAt)}{a.expiresAt ? ` · expires ${fmt.fmtDate(a.expiresAt, 'MMM d')}` : ''}</p>
+                  <p className="text-xs text-muted">{a.agent ?? 'Bubaly'} · {tr('familyOsSections.askedAgo', { when: fmt.fmtTimeAgo(a.requestedAt) })}{a.expiresAt ? ` · ${tr('familyOsSections.expiresOn', { date: fmt.fmtDate(a.expiresAt, 'MMM d') })}` : ''}</p>
                 </li>
               ))}
             </ul>
           ))}
         </SectionCard>
 
-        <SectionCard title="Reminders" icon={Sparkles} href="/dashboard/reminders" hrefLabel="All reminders">
-          {withSection(snap.reminders, (list) => list.length === 0 ? <Empty>No reminders coming up.</Empty> : (
+        <SectionCard title={tr('familyOsSections.reminders')} icon={Sparkles} href="/dashboard/reminders" hrefLabel={tr('familyOsSections.allReminders')}>
+          {withSection(tr, snap.reminders, (list) => list.length === 0 ? <Empty>{tr('familyOsSections.noRemindersComingUp')}</Empty> : (
             <ul className="space-y-1.5">
               {list.map((r) => (
                 <li key={r.id} className="flex items-baseline justify-between gap-3 text-sm">
@@ -129,33 +132,33 @@ export function HomeSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt })
           ))}
         </SectionCard>
 
-        <SectionCard title="Open tasks" icon={ClipboardList} href="/dashboard/todos" hrefLabel="All to-dos">
-          {withSection(snap.todos, ({ items, total }) => items.length === 0 ? <Empty>No open to-dos.</Empty> : (
+        <SectionCard title={tr('familyOsSections.openTasks')} icon={ClipboardList} href="/dashboard/todos" hrefLabel={tr('familyOsSections.allToDos')}>
+          {withSection(tr, snap.todos, ({ items, total }) => items.length === 0 ? <Empty>{tr('familyOsSections.noOpenToDos')}</Empty> : (
             <>
               <ul className="space-y-1.5">
                 {items.map((t) => (
                   <li key={t.id} className="flex items-baseline justify-between gap-3 text-sm">
                     <span className="min-w-0 truncate">{t.title}</span>
                     <span className="shrink-0 text-xs text-muted">
-                      {t.assigned_to_id ? names.get(t.assigned_to_id)?.display_name ?? '' : 'Anyone'}
-                      {t.due_date ? ` · due ${fmt.fmtDate(`${t.due_date}T12:00:00Z`, 'MMM d')}` : ''}
+                      {t.assigned_to_id ? names.get(t.assigned_to_id)?.display_name ?? '' : tr('familyOsSections.anyone')}
+                      {t.due_date ? ` · ${tr('familyOsSections.dueOn', { date: fmt.fmtDate(`${t.due_date}T12:00:00Z`, 'MMM d') })}` : ''}
                     </span>
                   </li>
                 ))}
               </ul>
-              {total > items.length && <p className="text-xs text-muted">{total - items.length} more on the to-do list.</p>}
+              {total > items.length && <p className="text-xs text-muted">{tr('familyOsSections.moreOnTheToDoList', { count: total - items.length })}</p>}
             </>
           ))}
         </SectionCard>
 
-        <SectionCard title="Recent communications" icon={MessageSquare} href="/dashboard/family-os?tab=communications" hrefLabel="All">
-          {withSection(snap.communications, (list) => list.length === 0 ? <Empty>No messages or calls yet.</Empty> : (
+        <SectionCard title={tr('familyOsSections.recentCommunications')} icon={MessageSquare} href="/dashboard/family-os?tab=communications" hrefLabel={tr('familyOsSections.all')}>
+          {withSection(tr, snap.communications, (list) => list.length === 0 ? <Empty>{tr('familyOsSections.noMessagesOrCallsYet')}</Empty> : (
             <CommunicationList items={list.slice(0, 5)} fmt={fmt} />
           ))}
         </SectionCard>
 
-        <SectionCard title="Family status" icon={UserRound} href="/dashboard/family-os?tab=members" hrefLabel="Members">
-          {withSection(snap.members, (members) => members.length === 0 ? <Empty>No active members.</Empty> : (
+        <SectionCard title={tr('familyOsSections.familyStatus')} icon={UserRound} href="/dashboard/family-os?tab=members" hrefLabel={tr('familyOsSections.members')}>
+          {withSection(tr, snap.members, (members) => members.length === 0 ? <Empty>{tr('familyOsSections.noActiveMembers')}</Empty> : (
             <ul className="space-y-2">
               {members.map((m) => {
                 const mine = todays.filter((e) => e.assignee_id === m.id).length;
@@ -164,7 +167,7 @@ export function HomeSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt })
                   <li key={m.id} className="flex items-center gap-3">
                     <Avatar name={m.display_name} color={memberColor(m)} src={m.avatar_url} size={28} />
                     <span className="min-w-0 flex-1 truncate text-sm font-medium">{m.display_name}</span>
-                    <span className="text-xs text-muted">{mine} today{snap.todos.data ? ` · ${todos} to-do${todos === 1 ? '' : 's'} shown` : ''}</span>
+                    <span className="text-xs text-muted">{tr('familyOsSections.countToday', { count: mine })}{snap.todos.data ? ` · ${tr('familyOsSections.toDosShown', { count: todos })}` : ''}</span>
                   </li>
                 );
               })}
@@ -179,14 +182,15 @@ export function HomeSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt })
 type EventLike = { title: string; starts_at: string; all_day: boolean | null; location?: string | null };
 
 function EventRow({ event, member, fmt, children }: { event: EventLike; member?: DashboardMember; fmt: Fmt; children?: React.ReactNode }) {
+  const tr = fmt.t;
   return (
     <li className="flex items-start gap-3">
       <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: member ? memberColor(member) : 'rgb(var(--muted))' }} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{event.title}</p>
         <p className="text-xs text-muted">
-          {event.all_day ? 'All day' : fmt.fmtTime(event.starts_at)}
-          {' · '}{member ? member.display_name : 'Whole family'}
+          {event.all_day ? tr('familyOsSections.allDay') : fmt.fmtTime(event.starts_at)}
+          {' · '}{member ? member.display_name : tr('familyOsSections.wholeFamily')}
           {event.location ? ` · ${event.location}` : ''}
         </p>
       </div>
@@ -223,14 +227,15 @@ function CommunicationList({ items, fmt }: { items: CommunicationItem[]; fmt: Fm
 // ─── Family members ─────────────────────────────────────────────────────────
 
 const BOT_ELIGIBILITY_TEXT = {
-  eligible: 'Personal bot: ready to set up',
-  needs_login: 'Personal bot: needs their own login first',
-  held_for_child: 'Personal bot: a parent sets this up',
-  not_offered: 'Personal bot: not offered for this role',
+  eligible: 'familyOsSections.personalBotReadyToSet',
+  needs_login: 'familyOsSections.personalBotNeedsTheirOwn',
+  held_for_child: 'familyOsSections.personalBotAParentSets',
+  not_offered: 'familyOsSections.personalBotNotOfferedFor',
 } as const;
 
 export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; fmt: Fmt; canManage: boolean }) {
-  return withSection(snap.members, (members) => members.length === 0 ? <Empty>No active members.</Empty> : (
+  const tr = fmt.t;
+  return withSection(tr, snap.members, (members) => members.length === 0 ? <Empty>{tr('familyOsSections.noActiveMembers')}</Empty> : (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {members.map((m) => {
         const weekEvents = (snap.events.data ?? []).filter((e) => e.assignee_id === m.id);
@@ -246,22 +251,22 @@ export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapsho
               </div>
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
-              <dt className="text-muted"><Bot className="inline h-3.5 w-3.5" aria-hidden /> Bot</dt>
-              <dd>{BOT_ELIGIBILITY_TEXT[memberBotEligibility(m)]}</dd>
-              <dt className="text-muted"><Mail className="inline h-3.5 w-3.5" aria-hidden /> Email</dt>
-              <dd className="text-muted">Not set up yet</dd>
-              <dt className="text-muted"><Phone className="inline h-3.5 w-3.5" aria-hidden /> Phone</dt>
-              <dd className="text-muted">Not set up yet</dd>
-              <dt className="text-muted"><CalendarDays className="inline h-3.5 w-3.5" aria-hidden /> Calendar</dt>
-              <dd>{snap.events.error ? '—' : `${weekEvents.length} this week`}{next ? ` · next ${fmt.fmtDate(next.starts_at, 'EEE')} ${next.all_day ? '' : fmt.fmtTime(next.starts_at)}` : ''}</dd>
-              <dt className="text-muted"><ClipboardList className="inline h-3.5 w-3.5" aria-hidden /> Tasks</dt>
-              <dd>{snap.todos.error ? '—' : `${todos.length} open shown`}</dd>
+              <dt className="text-muted"><Bot className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.bot')}</dt>
+              <dd>{tr(BOT_ELIGIBILITY_TEXT[memberBotEligibility(m)])}</dd>
+              <dt className="text-muted"><Mail className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.email')}</dt>
+              <dd className="text-muted">{tr('familyOsSections.notSetUpYet')}</dd>
+              <dt className="text-muted"><Phone className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.phone')}</dt>
+              <dd className="text-muted">{tr('familyOsSections.notSetUpYet')}</dd>
+              <dt className="text-muted"><CalendarDays className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.calendar')}</dt>
+              <dd>{snap.events.error ? '—' : tr('familyOsSections.countThisWeek', { count: weekEvents.length })}{next ? ` · ${tr('familyOsSections.nextOn', { when: `${fmt.fmtDate(next.starts_at, 'EEE')} ${next.all_day ? '' : fmt.fmtTime(next.starts_at)}`.trim() })}` : ''}</dd>
+              <dt className="text-muted"><ClipboardList className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.tasks')}</dt>
+              <dd>{snap.todos.error ? '—' : tr('familyOsSections.openShown', { count: todos.length })}</dd>
             </dl>
             <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-2">
-              <Link className={linkCls} href={`/dashboard/calendar?member=${m.id}`}>Calendar</Link>
-              <Link className={linkCls} href="/dashboard/messages">Messages</Link>
-              <Link className={linkCls} href="/dashboard/knowledge">Preferences</Link>
-              {canManage && <Link className={linkCls} href="/dashboard/trust">Permissions</Link>}
+              <Link className={linkCls} href={`/dashboard/calendar?member=${m.id}`}>{tr('familyOsSections.calendar')}</Link>
+              <Link className={linkCls} href="/dashboard/messages">{tr('familyOsSections.messages')}</Link>
+              <Link className={linkCls} href="/dashboard/knowledge">{tr('familyOsSections.preferences')}</Link>
+              {canManage && <Link className={linkCls} href="/dashboard/trust">{tr('familyOsSections.permissions')}</Link>}
             </div>
           </Card>
         );
@@ -273,6 +278,7 @@ export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapsho
 // ─── AI Bot Center ──────────────────────────────────────────────────────────
 
 export function BotsSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; fmt: Fmt; canManage: boolean }) {
+  const tr = fmt.t;
   const names = memberNameMap(snap.members);
   const settings = snap.settings.data;
   const identity = snap.identity.data;
@@ -287,36 +293,36 @@ export function BotsSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; 
             <span className="grid h-11 w-11 place-items-center rounded-full bg-brand/15 text-brand-text"><Sparkles className="h-5 w-5" aria-hidden /></span>
             <div>
               <p className="font-semibold">Bubaly</p>
-              <p className="text-xs text-muted">{snap.familyName}&apos;s Chief of Staff</p>
+              <p className="text-xs text-muted">{tr('familyOsSections.chiefOfStaffFor', { family: snap.familyName })}</p>
             </div>
           </div>
-          {withSection(snap.settings, (s) => (
-            <Badge tone={s.enabled ? 'success' : 'danger'}>{s.enabled ? 'On' : 'Off: takes no action'}</Badge>
+          {withSection(tr, snap.settings, (s) => (
+            <Badge tone={s.enabled ? 'success' : 'danger'}>{s.enabled ? tr('familyOsSections.on') : tr('familyOsSections.offTakesNoAction')}</Badge>
           ))}
         </div>
         <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm sm:grid-cols-3">
-          <div><dt className="text-xs text-muted">Family email</dt><dd>{identity?.email.live ? identity.email.address : 'Not set up yet'}</dd></div>
-          <div><dt className="text-xs text-muted">Family phone</dt><dd>{identity?.phone.live ? identity.phone.number : 'Not set up yet'}</dd></div>
-          <div><dt className="text-xs text-muted">Default autonomy</dt><dd>{settings ? AUTONOMY_LABEL[settings.behavior] : '—'}</dd></div>
+          <div><dt className="text-xs text-muted">{tr('familyOsSections.familyEmail')}</dt><dd>{identity?.email.live ? identity.email.address : tr('familyOsSections.notSetUpYet')}</dd></div>
+          <div><dt className="text-xs text-muted">{tr('familyOsSections.familyPhone')}</dt><dd>{identity?.phone.live ? identity.phone.number : tr('familyOsSections.notSetUpYet')}</dd></div>
+          <div><dt className="text-xs text-muted">{tr('familyOsSections.defaultAutonomy')}</dt><dd>{settings ? tr(AUTONOMY_LABEL[settings.behavior]) : '—'}</dd></div>
         </dl>
-        {canManage && <Link href="/dashboard/family-os/controls" className={linkCls}>Pause bots, permissions and memory</Link>}
+        {canManage && <Link href="/dashboard/family-os/controls" className={linkCls}>{tr('familyOsSections.pauseBotsPermissionsAndMemory')}</Link>}
       </Card>
 
-      <SectionCard title="Personal bots" icon={UserRound}>
-        {withSection(snap.members, (members) => (
+      <SectionCard title={tr('familyOsSections.personalBots')} icon={UserRound}>
+        {withSection(tr, snap.members, (members) => (
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {members.map((m) => (
               <li key={m.id} className="flex items-center gap-3 rounded-lg border border-border px-3 py-2">
                 <Avatar name={m.display_name} color={memberColor(m)} src={m.avatar_url} size={28} />
-                <span className="min-w-0 flex-1 truncate text-sm font-medium">{m.display_name}&apos;s bot</span>
-                <span className="text-xs text-muted">{BOT_ELIGIBILITY_TEXT[memberBotEligibility(m)].replace('Personal bot: ', '')}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium">{tr('familyOsSections.memberBot', { name: m.display_name })}</span>
+                <span className="text-xs text-muted">{tr(BOT_SHORT_TEXT[memberBotEligibility(m)])}</span>
               </li>
             ))}
           </ul>
         ))}
       </SectionCard>
 
-      <SectionCard title="Specialist agents" icon={Bot} href={canManage ? '/dashboard/family-os/controls' : undefined} hrefLabel="Manage">
+      <SectionCard title={tr('familyOsSections.specialistAgents')} icon={Bot} href={canManage ? '/dashboard/family-os/controls' : undefined} hrefLabel={tr('familyOsSections.manage')}>
         <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {SPECIALIST_AGENTS.map((agent) => {
             const state = settings ? agentState(settings, agent) : null;
@@ -324,11 +330,11 @@ export function BotsSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; 
             return (
               <li key={agent.key} className="rounded-lg border border-border p-3" data-testid={`family-os-agent-${agent.key}`}>
                 <div className="flex items-center justify-between gap-2">
-                  <Link href={agent.href} className="focus-ring font-medium hover:underline">{agent.name}</Link>
-                  {state && <Badge tone={STATE_TONE[state]}>{AGENT_STATE_LABEL[state]}</Badge>}
+                  <Link href={agent.href} className="focus-ring font-medium hover:underline">{tr(agentNameKey(agent))}</Link>
+                  {state && <Badge tone={STATE_TONE[state]}>{tr(AGENT_STATE_LABEL[state])}</Badge>}
                 </div>
-                <p className="mt-1 text-xs text-muted">{agent.purpose}</p>
-                <p className="mt-1.5 text-xs">{tools > 0 ? `${tools} action${tools === 1 ? '' : 's'} Bubaly can take here` : 'No actions connected yet'}</p>
+                <p className="mt-1 text-xs text-muted">{tr(agentPurposeKey(agent))}</p>
+                <p className="mt-1.5 text-xs">{tools > 0 ? tr('familyOsSections.actionsBubalyCanTake', { count: tools }) : tr('familyOsSections.noActionsConnectedYet')}</p>
               </li>
             );
           })}
@@ -336,19 +342,19 @@ export function BotsSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; 
       </SectionCard>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <SectionCard title="Pending approvals" icon={ShieldCheck} href="/dashboard/needs-you" hrefLabel="Review">
-          {withSection(snap.approvals, () => approvals.length === 0 ? <Empty>Nothing is waiting for a yes.</Empty> : (
+        <SectionCard title={tr('familyOsSections.pendingApprovals')} icon={ShieldCheck} href="/dashboard/needs-you" hrefLabel={tr('familyOsSections.review')}>
+          {withSection(tr, snap.approvals, () => approvals.length === 0 ? <Empty>{tr('familyOsSections.nothingIsWaitingForA')}</Empty> : (
             <ul className="space-y-1.5">{approvals.slice(0, 6).map((a) => <li key={a.id} className="text-sm">{a.title}<span className="text-xs text-muted"> · {a.agent ?? 'Bubaly'}</span></li>)}</ul>
           ))}
         </SectionCard>
-        <SectionCard title="Agent activity" icon={CheckCircle2} href="/dashboard/activity" hrefLabel="Full history">
-          {withSection(snap.activity, () => activity.length === 0 ? <Empty>No bot activity recorded yet.</Empty> : (
+        <SectionCard title={tr('familyOsSections.agentActivity')} icon={CheckCircle2} href="/dashboard/activity" hrefLabel={tr('familyOsSections.fullHistory')}>
+          {withSection(tr, snap.activity, () => activity.length === 0 ? <Empty>{tr('familyOsSections.noBotActivityRecordedYet')}</Empty> : (
             <>
-              <p className="text-xs text-muted">{done.length} of the last {activity.length} marked done.</p>
+              <p className="text-xs text-muted">{tr('familyOsSections.doneOfLast', { done: done.length, total: activity.length })}</p>
               <ul className="space-y-1.5">
                 {activity.slice(0, 8).map((a) => (
                   <li key={a.id} className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="min-w-0 truncate">{a.title}<span className="text-xs text-muted"> · {a.agent}{a.member_id && names.get(a.member_id) ? ` for ${names.get(a.member_id)!.display_name}` : ''}</span></span>
+                    <span className="min-w-0 truncate">{a.title}<span className="text-xs text-muted"> · {a.agent}{a.member_id && names.get(a.member_id) ? ` ${tr('familyOsSections.forMember', { name: names.get(a.member_id)!.display_name })}` : ''}</span></span>
                     <span className="shrink-0 text-xs text-muted">{fmt.fmtTimeAgo(a.created_at)}</span>
                   </li>
                 ))}
@@ -361,52 +367,60 @@ export function BotsSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; 
   );
 }
 
-const AUTONOMY_LABEL = { recommend: 'Suggests only', prepare: 'Prepares, you approve', execute: 'Acts within your rules' } as const;
+const BOT_SHORT_TEXT = {
+  eligible: 'familyOsSections.readyToSetUp',
+  needs_login: 'familyOsSections.needsTheirOwnLoginFirst',
+  held_for_child: 'familyOsSections.aParentSetsThisUp',
+  not_offered: 'familyOsSections.notOfferedForThisRole',
+} as const;
+
+const AUTONOMY_LABEL = { recommend: 'familyOsSections.suggestsOnly', prepare: 'familyOsSections.preparesYouApprove', execute: 'familyOsSections.actsWithinYourRules' } as const;
 
 // ─── Family calendar ────────────────────────────────────────────────────────
 
 export function CalendarSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt }) {
+  const tr = fmt.t;
   const names = memberNameMap(snap.members);
   const clashIds = new Set((snap.conflicts.data ?? []).flatMap((c) => c.eventIds));
   return (
     <div className="space-y-4">
-      {withSection(snap.members, (members) => (
-        <ul className="flex flex-wrap gap-3" aria-label="Who each color is">
+      {withSection(tr, snap.members, (members) => (
+        <ul className="flex flex-wrap gap-3" aria-label={tr('familyOsSections.whoEachColorIs')}>
           {members.map((m) => (
             <li key={m.id} className="flex items-center gap-1.5 text-xs">
               <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: memberColor(m) }} />{m.display_name}
             </li>
           ))}
-          <li className="flex items-center gap-1.5 text-xs"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-muted" />Whole family</li>
+          <li className="flex items-center gap-1.5 text-xs"><span aria-hidden className="h-2.5 w-2.5 rounded-full bg-muted" />{tr('familyOsSections.wholeFamily')}</li>
         </ul>
       ))}
       {snap.conflicts.error === null && snap.conflicts.data.length > 0 && (
         <p className="flex items-center gap-2 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-sm text-warning">
           <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
-          {snap.conflicts.data.length} clash{snap.conflicts.data.length === 1 ? '' : 'es'} this week:{' '}
+          {tr('familyOsSections.clashesThisWeekCount', { count: snap.conflicts.data.length })}{' '}
           {snap.conflicts.data.map((c) => names.get(c.assigneeId)?.display_name ?? 'someone').join(', ')} double-booked.
         </p>
       )}
-      {snap.conflicts.error !== null && <SectionError message={snap.conflicts.error} />}
+      {snap.conflicts.error !== null && <SectionError message={snap.conflicts.error} tr={tr} />}
       <Card className="space-y-4">
         <CardHeader className="mb-0 sm:mb-0">
-          <CardTitle>Next 7 days</CardTitle>
+          <CardTitle>{tr('familyOsSections.next7Days')}</CardTitle>
           <div className="flex gap-4">
-            <Link href="/dashboard/calendar" className={linkCls}>Full calendar</Link>
-            <Link href="/dashboard/assistant" className={linkCls}>Find a time</Link>
+            <Link href="/dashboard/calendar" className={linkCls}>{tr('familyOsSections.fullCalendar')}</Link>
+            <Link href="/dashboard/assistant" className={linkCls}>{tr('familyOsSections.findATime')}</Link>
           </div>
         </CardHeader>
-        {withSection(snap.events, (events) => events.length === 0 ? <Empty>Nothing on the family calendar this week.</Empty> : (
+        {withSection(tr, snap.events, (events) => events.length === 0 ? <Empty>{tr('familyOsSections.nothingOnTheFamilyCalendar2')}</Empty> : (
           <div className="space-y-4">
             {groupByDay(events, fmt.dayKeyOf).map(({ day, events: list }) => (
               <section key={day}>
                 <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
-                  {day === snap.todayKey ? 'Today' : fmt.fmtDate(`${day}T12:00:00Z`, 'EEEE, MMM d')}
+                  {day === snap.todayKey ? tr('familyOsSections.today') : fmt.fmtDate(`${day}T12:00:00Z`, 'EEEE, MMM d')}
                 </h3>
                 <ul className="space-y-2">
                   {list.map((e) => (
                     <EventRow key={`${e.id}:${e.starts_at}`} event={e} member={e.assignee_id ? names.get(e.assignee_id) : undefined} fmt={fmt}>
-                      {clashIds.has(e.id) && <Badge tone="warning">Clash</Badge>}
+                      {clashIds.has(e.id) && <Badge tone="warning">{tr('familyOsSections.clash')}</Badge>}
                     </EventRow>
                   ))}
                 </ul>
@@ -422,26 +436,27 @@ export function CalendarSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fm
 // ─── Communications ─────────────────────────────────────────────────────────
 
 export function CommunicationsSection({ snap, fmt }: { snap: FamilyOsSnapshot; fmt: Fmt }) {
+  const tr = fmt.t;
   return (
     <div className="space-y-4">
       <Card className="space-y-2">
-        <CardTitle className="flex items-center gap-2"><Inbox className="h-4 w-4 text-brand-text" aria-hidden />Family inbox</CardTitle>
-        {withSection(snap.identity, (id) => (
+        <CardTitle className="flex items-center gap-2"><Inbox className="h-4 w-4 text-brand-text" aria-hidden />{tr('familyOsSections.familyInbox')}</CardTitle>
+        {withSection(tr, snap.identity, (id) => (
           <p className="text-sm text-muted">
             {id.email.live || id.phone.live
-              ? `Bubaly answers ${[id.email.live ? id.email.address : null, id.phone.live ? id.phone.number : null].filter(Boolean).join(' and ')} for the family.`
-              : 'The family email address and phone number are not set up yet. Family chat and calls already show here.'}
+              ? tr('familyOsSections.bubalyAnswersFor', { addresses: [id.email.live ? id.email.address : null, id.phone.live ? id.phone.number : null].filter(Boolean).join(' · ') })
+              : tr('familyOsSections.familyAddressNotSetUp')}
           </p>
         ))}
         <div className="flex flex-wrap gap-x-4 gap-y-1">
-          <Link href="/dashboard/messages" className={linkCls}>Family chat</Link>
-          <Link href="/dashboard/contact-center" className={linkCls}>Family inbox</Link>
-          <Link href="/dashboard/front-desk" className={linkCls}>Call history</Link>
-          <Link href="/dashboard/concierge-calls" className={linkCls}>Calls Bubaly made</Link>
+          <Link href="/dashboard/messages" className={linkCls}>{tr('familyOsSections.familyChat')}</Link>
+          <Link href="/dashboard/contact-center" className={linkCls}>{tr('familyOsSections.familyInbox')}</Link>
+          <Link href="/dashboard/front-desk" className={linkCls}>{tr('familyOsSections.callHistory')}</Link>
+          <Link href="/dashboard/concierge-calls" className={linkCls}>{tr('familyOsSections.callsBubalyMade')}</Link>
         </div>
       </Card>
-      <SectionCard title="Communication activity" icon={MessageSquare}>
-        {withSection(snap.communications, (list) => list.length === 0 ? <Empty>No messages or calls yet.</Empty> : <CommunicationList items={list} fmt={fmt} />)}
+      <SectionCard title={tr('familyOsSections.communicationActivity')} icon={MessageSquare}>
+        {withSection(tr, snap.communications, (list) => list.length === 0 ? <Empty>{tr('familyOsSections.noMessagesOrCallsYet')}</Empty> : <CommunicationList items={list} fmt={fmt} />)}
       </SectionCard>
     </div>
   );
