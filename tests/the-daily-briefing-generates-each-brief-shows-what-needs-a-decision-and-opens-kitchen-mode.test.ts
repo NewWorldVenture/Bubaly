@@ -478,4 +478,48 @@ describe('the daily briefing', () => {
     expect(has(tree, 'Next: Swim practice at 3:00 PM')).toBe(true);
     expect(has(tree, 'Put the bins out')).toBe(true);
   });
+
+  it('CONTROL-C364790F68C2 CONTROL-66D767C983D2 in a site admin\'s preview nothing generates on its own and the Generate button is live, not stuck on Generating…', async () => {
+    fetchMock.mockResolvedValueOnce(refused(403, { error: 'This family\'s plan does not include the daily briefing.' }));
+    let tree: ReactNode = await mounted({ preview: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(nodes(tree).find((node) => node.props.role === 'status')?.props.children).toContain('previewing this as a site admin');
+    expect(has(tree, 'Generating…')).toBe(false);
+    expect(has(tree, 'Analyzing your family data with AI')).toBe(false);
+    const generate = byName(tree, /^Generate Morning Briefing$/, 'button');
+    expect(generate.props.type).toBe('button');
+    expect(generate.props.disabled).toBe(false);
+
+    // Pressed on purpose, it asks; the route's refusal is what the admin reads.
+    await click(generate);
+    tree = screen({ preview: true });
+    expect(requested()).toEqual([{ url: '/api/ai/briefing', method: 'POST', type: 'morning' }]);
+    expect(has(tree, 'This family\'s plan does not include the daily briefing.')).toBe(true);
+    expect(byName(tree, /^Generate Morning Briefing$/, 'button').props.disabled).toBe(false);
+
+    // Another tab in the preview does not generate on its own either.
+    await click(byName(tree, /^Evening$/, 'button'));
+    tree = screen({ preview: true });
+    expect(byName(tree, /^Generate Evening Recap$/, 'button').props.disabled).toBe(false);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-31BEC792E150 when Kitchen Mode cannot load, Exit Kitchen Mode still leads back to the brief', async () => {
+    answerEachKind();
+    h.rows.calendar_events = [];
+    h.rows.reminders = [];
+    h.readErrors.reminders = 'reminders unavailable';
+    let tree: ReactNode = await mounted();
+    await click(byName(tree, /^Kitchen Mode$/, 'button'));
+    tree = screen();
+    expect(has(tree, 'Could not load Kitchen Mode context. Refresh and try again.')).toBe(true);
+    const exit = byName(tree, /^Exit Kitchen Mode$/, 'button');
+    expect(exit.props.type).toBe('button');
+    await click(exit);
+    tree = screen();
+    expect(has(tree, 'Could not load Kitchen Mode context.')).toBe(false);
+    expect(has(tree, 'morning brief 1')).toBe(true);
+    expect(tabs(tree)).toHaveLength(4);
+    expect(requested().map((r) => r.type)).toEqual(['morning']);
+  });
 });
