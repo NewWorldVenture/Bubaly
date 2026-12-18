@@ -124,7 +124,7 @@ export function HostEvent({ event, viewer }: { event: HostedEventView; viewer: K
       </Card>
 
       {event.state === 'invited' && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card>
             <CardHeader><CardTitle>{t('linkedFamilies.potluckList')}</CardTitle><UtensilsCrossed className="h-5 w-5 text-muted" aria-hidden /></CardHeader>
             {event.potluck.length === 0 ? <p className="text-sm text-muted">{t('linkedFamilies.noPotluck')}</p> : (
@@ -149,7 +149,7 @@ export function HostEvent({ event, viewer }: { event: HostedEventView; viewer: K
           </Card>
           <Card className="md:col-span-2">
             <CardHeader><CardTitle>{t('linkedFamilies.carpoolTitle')}</CardTitle><Car className="h-5 w-5 text-muted" aria-hidden /></CardHeader>
-            <div className="grid gap-3 text-sm sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('linkedFamilies.seatsOffered')}</p>
                 {event.carpool.offers.length === 0 ? <p className="text-muted">{t('linkedFamilies.none')}</p>

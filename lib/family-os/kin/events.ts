@@ -32,6 +32,7 @@ import { memberBotFreeBusy } from '../chief-of-staff';
 import type { CalendarEvent, Family, FamilyMember, ProposedSlot } from '../types';
 import { activeLinkBetween, isManager, managerIds, type KinDeps, type Result } from './links';
 import { cleanText, MAX_SLOTS } from './protocol';
+import { createFormat } from '@/lib/utils/format';
 import type {
   GuestFamily, InviteAudience, KinMessage, KinPayload, ReceivedInvite, RsvpResponse, SharedEvent, SharedExtras,
   SignupItem, SignupKind, SlotAnswer,
@@ -49,10 +50,11 @@ export type KinContext = KinDeps & { send: Send };
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
+// The notices these build are English prose stored as a record that both families read,
+// so they use the shared formatter in English, bound to the family's own zone.
 function fmtSlot(startMs: number, endMs: number, tz: string): string {
-  const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: tz }).format(startMs);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
-  return `${day}, ${time.format(startMs)} to ${time.format(endMs)}`;
+  const f = createFormat('en-US', undefined, tz);
+  return `${f.fmtDate(new Date(startMs), 'EEEE, MMMM d')}, ${f.fmtTime(new Date(startMs))} to ${f.fmtTime(new Date(endMs))}`;
 }
 
 /** Who an audience means inside one family. Each family applies it to its own members. */
@@ -681,7 +683,7 @@ export async function guestReceives(ctx: KinContext, message: KinMessage) {
       note: p.note, extras: p.extras,
     } as ReceivedInvite;
     await ctx.kin.upsertReceivedInvite(invite);
-    const due = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: family.timezone }).format(Date.parse(p.rsvpBy));
+    const due = createFormat('en-US', undefined, family.timezone).fmtDate(new Date(Date.parse(p.rsvpBy)), 'EEEE, MMMM d');
     const lists = [p.extras.potluck.length ? 'a potluck list' : '', p.extras.gifts.length ? 'a wish list' : ''].filter(Boolean);
     await notice(ctx, family.id, managers,
       `${p.hostLabel} invited your family to ${p.title}, ${p.slot.label}. Who's coming? They'd like to know by ${due}.`

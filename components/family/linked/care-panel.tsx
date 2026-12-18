@@ -163,7 +163,7 @@ function AskingSide({ linked, asking }: { linked: LinkedFamilyOption[]; asking: 
       )}
       {linked.length === 0 ? <p className="text-sm text-muted">{t('linkedFamilies.linkFirst')}</p> : (
         <form
-          className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
           onSubmit={(e) => {
             e.preventDefault();
             run(() => requestCareAccessAction(linkId, ref.trim()), { success: t('linkedFamilies.askedForYes', { ref: ref.trim() }), onDone: () => setRef('') });

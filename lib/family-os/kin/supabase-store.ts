@@ -36,6 +36,7 @@ import { TenantMismatchError } from '../store';
 import { FamilyOsStoreError } from '../supabase-store';
 import type { ProposedSlot } from '../types';
 import type { KinStore } from './store';
+import { settleAll } from '@/lib/supabase/settle';
 import {
   CARE_TOPICS, KIN_SCOPES,
   type CareAnswer, type CareCheckinRecord, type CareGrant, type CareSource, type CareTopic, type GuestFamily,
@@ -607,7 +608,7 @@ async function takenOn(db: Db, familyId: string, memberId: string, dayKey: strin
   const weekday = new Date(`${dayKey}T00:00:00Z`).getUTCDay();
   if (!Number.isFinite(weekday)) return 'unknown';
 
-  const [family, meds] = await Promise.all([
+  const [family, meds] = await settleAll([
     db.from('families').select('id, timezone').eq('id', familyId).maybeSingle(),
     db.from('medications').select('id, family_id, member_id, is_active').eq('family_id', familyId).eq('member_id', memberId).eq('is_active', true),
   ]);
@@ -623,7 +624,7 @@ async function takenOn(db: Db, familyId: string, memberId: string, dayKey: strin
 
   const { start, end } = zonedDayBoundsMs(dayKey, timezone);
   if (!Number.isFinite(start) || !Number.isFinite(end)) return 'unknown';
-  const [schedules, doses] = await Promise.all([
+  const [schedules, doses] = await settleAll([
     db.from('medication_schedules').select('id, family_id, medication_id, time_of_day, days_of_week, starts_on, ends_on, last_taken_at')
       .eq('family_id', familyId).in('medication_id', medIds),
     db.from('medication_doses').select('family_id, medication_id, schedule_id, scheduled_for, taken_at, status')

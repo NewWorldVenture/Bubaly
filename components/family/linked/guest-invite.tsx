@@ -115,7 +115,7 @@ function RsvpForm({ invite, members, canAct }: { invite: InviteView; members: Ki
           {coming && (
             <fieldset className="space-y-2">
               <legend className="text-sm font-medium">{t('linkedFamilies.whoIsComing')}</legend>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {members.map((m) => (
                   <label key={m.id} className="flex items-center gap-2 rounded-xl border border-border p-3 text-sm">
                     <input type="checkbox" className="h-4 w-4 rounded border-border" checked={who.includes(m.id)}
@@ -131,7 +131,7 @@ function RsvpForm({ invite, members, canAct }: { invite: InviteView; members: Ki
             {() => <Textarea value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
           </Field>
           {coming && (
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Field label={t('linkedFamilies.seatsWeCanOffer')}>
                 {() => <Select value={offerSeats} onChange={(e) => setOfferSeats(Number(e.target.value))}>{SEATS.map((n) => <option key={n} value={n}>{n}</option>)}</Select>}
               </Field>
@@ -201,7 +201,7 @@ export function GuestInvite({ invite, members, viewer }: { invite: InviteView; m
       {polling && <PollAnswer invite={invite} canAct={canAct} />}
       {invited && <RsvpForm invite={invite} members={members} canAct={canAct} />}
       {invited && (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <SignupList invite={invite} kind="potluck" canAct={canAct} />
           <SignupList invite={invite} kind="gift" canAct={canAct} />
         </div>

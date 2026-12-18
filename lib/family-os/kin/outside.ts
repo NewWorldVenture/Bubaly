@@ -24,6 +24,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { TenantMismatchError } from '../store';
 import type { KinStore } from './store';
 import type { OutsideGuest, RsvpResponse, SharedEvent } from './types';
+import { createFormat } from '@/lib/utils/format';
 
 export const RSVP_BASE_URL = 'https://bubaly.com/rsvp';
 export const MAX_OUTSIDE_GUESTS_PER_EVENT = 30;
@@ -76,7 +77,7 @@ function normalizeAddress(channel: OutsideGuest['channel'], raw: string): string
 
 function validTimeZone(tz: string): boolean {
   try {
-    new Intl.DateTimeFormat('en-US', { timeZone: tz });
+    new Intl.DateTimeFormat('en-CA', { timeZone: tz });
     return true;
   } catch {
     return false;
@@ -86,9 +87,8 @@ function validTimeZone(tz: string): boolean {
 function formatSlotTime(startsAt: string, endsAt: string, tz: string): string {
   const startMs = Date.parse(startsAt);
   const endMs = Date.parse(endsAt);
-  const day = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: tz }).format(startMs);
-  const time = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
-  return `${day}, ${time.format(startMs)} to ${time.format(endMs)}`;
+  const f = createFormat('en-US', undefined, tz);
+  return `${f.fmtDate(new Date(startMs), 'EEEE, MMMM d')}, ${f.fmtTime(new Date(startMs))} to ${f.fmtTime(new Date(endMs))}`;
 }
 
 async function loadHostEvent(store: KinStore, hostFamilyId: string, eventId: string): Promise<SharedEvent | null> {

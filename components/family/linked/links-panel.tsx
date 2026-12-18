@@ -207,7 +207,7 @@ export function LinksPanel({ viewer, links }: { viewer: KinViewer; links: LinkVi
   }
   return (
     <div className="space-y-5">
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <MakeCode />
         <EnterCode />
       </div>

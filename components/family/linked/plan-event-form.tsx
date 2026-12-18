@@ -108,7 +108,7 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
         <Field label={t('linkedFamilies.eventTitle')} required>
           {() => <Input value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder={t('linkedFamilies.eventTitlePlaceholder')} />}
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('linkedFamilies.firstDay')} error={daysError} required>
             {() => <Input type="date" value={from} min={today} onChange={(e) => setFrom(e.target.value)} />}
           </Field>
@@ -116,7 +116,7 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
             {() => <Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />}
           </Field>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('linkedFamilies.earliestStart')} error={windowError}>
             {() => (
               <Select value={startHour} onChange={(e) => setStartHour(Number(e.target.value))}>
@@ -148,7 +148,7 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
         </Field>
         <fieldset className="space-y-2">
           <legend className="text-sm font-medium">{t('linkedFamilies.whichFamilies')}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {linked.map((l) => (
               <label key={l.linkId} className="flex items-center gap-2 rounded-xl border border-border p-3 text-sm">
                 <input
@@ -163,7 +163,7 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
         <Field label={t('linkedFamilies.noteForGuests')} hint={t('linkedFamilies.noteForGuestsHint')}>
           {() => <Textarea value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('linkedFamilies.potluckList')} hint={t('linkedFamilies.onePerLine')}>
             {() => <Textarea value={potluck} onChange={(e) => setPotluck(e.target.value)} />}
           </Field>
