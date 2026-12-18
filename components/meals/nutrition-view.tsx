@@ -175,7 +175,9 @@ function LogModal({ members, defaultMember, familyId, userId, today, onLogged, o
   // inactive member, would be saved and then shown under no tab at all.
   const choices = members.filter((m) => m.is_active || m.id === defaultMember);
 
-  const num = (x: string) => { const n = parseFloat(x); return Number.isFinite(n) ? n : 0; };
+  // No amount on a log is below zero: a negative one (the field's min stops it
+  // in a browser, not on every path) is saved as 0, never taken off the day.
+  const num = (x: string) => { const n = parseFloat(x); return Number.isFinite(n) ? Math.max(0, n) : 0; };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -204,12 +206,12 @@ function LogModal({ members, defaultMember, familyId, userId, today, onLogged, o
           <Field label={t('nutrition.date')}>{(id) => <Input id={id} type="date" value={v.logged_on} onChange={(e) => setV({ ...v, logged_on: e.target.value })} />}</Field>
         </div>
         <div className="grid grid-cols-4 gap-3">
-          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type="number" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder="320" />}</Field>
-          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder="12" />}</Field>
-          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder="45" />}</Field>
-          <Field label={t('nutrition.fat')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder="8" />}</Field>
+          <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type="number" min="0" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder="320" />}</Field>
+          <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type="number" min="0" inputMode="decimal" step="0.1" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder="12" />}</Field>
+          <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type="number" min="0" inputMode="decimal" step="0.1" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder="45" />}</Field>
+          <Field label={t('nutrition.fat')}>{(id) => <Input id={id} type="number" min="0" inputMode="decimal" step="0.1" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder="8" />}</Field>
         </div>
-        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type="number" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder="250" />}</Field>
+        <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type="number" min="0" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder="250" />}</Field>
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="outline" onClick={onClose}>{t('nutrition.cancel')}</Button>
           <Button type="submit" loading={saving} disabled={!v.item.trim()}>{t('nutritionView.log')}</Button>

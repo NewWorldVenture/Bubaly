@@ -574,6 +574,25 @@ describe('the nutrition tracker', () => {
       expect(total(after, t('nutrition.water'))).toBe('1.0L');
     });
 
+    it('CONTROL-8D409330F4EF CONTROL-477DD4F5D2B3 Calories and Water refuse a negative amount: the fields start at 0 and a negative one is saved as 0', async () => {
+      db.seed('nutrition_logs', [OATS]);
+      const open = await openLog();
+      // The browser will not submit a number below a field's min…
+      expect(field(open, t('nutrition.calories')).props.min).toBe('0');
+      expect(field(open, t('nutrition.waterMl')).props.min).toBe('0');
+
+      // …and a save that gets one anyway does not take calories or water off the day.
+      fill(t('nutrition.calories'), '-300');
+      fill(t('nutrition.waterMl'), '-250');
+      fill(t('nutrition.foodItem'), 'Typo');
+      await send();
+
+      expect(logged().find((row) => row.item === 'Typo')).toMatchObject({ calories: 0, water_ml: 0 });
+      const after = screen();
+      expect(total(after, t('nutrition.calories'))).toBe('300');
+      expect(total(after, t('nutrition.water'))).toBe('0.3L');
+    });
+
     it('CONTROL-B96C35711AFC Cancel is not a submit, and closes the dialog without saving what was typed', async () => {
       await openLog();
       fill(t('nutrition.foodItem'), 'Never mind');
