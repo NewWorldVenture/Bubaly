@@ -214,6 +214,13 @@ describe('the list of upcoming events', () => {
     expect(dialogTitles(after)).toEqual(['Plan departure · Recital']);
     expect(has(dialogs(after)[0], 'Arrive by Wed, Oct 14, 7:00 PM')).toBe(true);
   });
+
+  it('an all-day event is listed on its own date, with no time', () => {
+    // Stored at UTC midnight of Saturday the 17th: Friday 5 PM on this family's clock.
+    const tree = screen();
+    expect(has(tree, 'Cannon Beach · Sat, Oct 17 Research')).toBe(true);
+    expect(has(tree, 'Fri, Oct 16')).toBe(false);
+  });
 });
 
 describe('researching a destination', () => {
@@ -351,6 +358,16 @@ describe('researching a destination', () => {
     expect(byName(after, 'Research this destination').props.disabled).toBe(false);
   });
 
+  it('a save that never reaches the server says so and gives Save trip back', async () => {
+    io.saveTripPlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(await researched(), t('tripIntel.saveTrip')));
+    const after = screen();
+    expect(h.toasts).toEqual({ success: [], error: [t('tripIntelModule.networkProblemPleaseTryAgain')] });
+    expect(byName(after, t('tripIntel.saveTrip')).props.disabled).toBe(false);
+    expect(has(after, RECS.overview)).toBe(true);
+    expect(io.refreshes).toBe(0);
+  });
+
   it('CONTROL-566D582678BC Back returns from the recommendations to the form', async () => {
     const results = await researched();
     expect(allByName(results, 'Research this destination')).toHaveLength(0);
@@ -435,6 +452,7 @@ describe('saved trip research', () => {
     deleting.resolve({ ok: true });
     await running;
 
+    expect(io.confirms).toEqual([{ title: 'Delete “Summer cabin”?', body: t('confirm.cannotBeUndone') }]);
     expect(io.deleteTripPlan.mock.calls).toEqual([[{ id: 'trip-2' }]]);
     expect(io.deleteDeparturePlan).not.toHaveBeenCalled();
     expect(h.toasts.success).toEqual([t('tripIntelModule.removed')]);
@@ -449,6 +467,24 @@ describe('saved trip research', () => {
     expect(h.toasts).toEqual({ success: [], error: ['Could not delete that trip plan.'] });
     expect(io.refreshes).toBe(0);
     expect(allByName(screen(), t('tripIntel.remove'))[2].props.disabled).toBe(false);
+  });
+
+  it('a saved trip is kept when the question "Delete?" is answered no', async () => {
+    h.confirmAnswer = false;
+    await click(allByName(screen(), t('tripIntel.remove'))[2]);
+    expect(io.confirms).toEqual([{ title: 'Delete “Spring break”?', body: t('confirm.cannotBeUndone') }]);
+    expect(io.deleteTripPlan).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(io.refreshes).toBe(0);
+    expect(allByName(screen(), t('tripIntel.remove'))[2].props.disabled).toBe(false);
+  });
+
+  it('a removal that never reaches the server says so and gives the button back', async () => {
+    io.deleteTripPlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(allByName(screen(), t('tripIntel.remove'))[2]);
+    expect(h.toasts).toEqual({ success: [], error: [t('tripIntelModule.networkProblemPleaseTryAgain')] });
+    expect(allByName(screen(), t('tripIntel.remove'))[2].props.disabled).toBe(false);
+    expect(io.refreshes).toBe(0);
   });
 
   it('a list that could not be read is said to be unread', () => {
@@ -498,6 +534,20 @@ describe('planning a departure', () => {
 
     resetHookSlots(h.hooks);
     expect(homeField(await openDeparture(1)).props.value).toBe(HOME);
+  });
+
+  it('a starting point edited after calculating withdraws the old leave-by time until it is checked again', async () => {
+    const before = await calculated();
+    expect(has(dialogs(before)[0], 'Leave by5:06 PM')).toBe(true);
+    change(homeField(before), 'Pier 70, Bellingham');
+
+    const edited = screen();
+    expect(homeField(edited).props.value).toBe('Pier 70, Bellingham');
+    // The 5:06 was measured from Tacoma: it is not offered, or saved, for Bellingham.
+    expect(has(dialogs(edited)[0], t('tripIntel.leaveBy'))).toBe(false);
+    expect(allByName(edited, t('tripIntel.addLdquoHeadOutRdquoTo'))).toHaveLength(0);
+    expect(allByName(edited, 'Calculate when to leave')).toHaveLength(1);
+    expect(io.saveDeparturePlan).not.toHaveBeenCalled();
   });
 
   it('an empty starting point is asked for before anything is looked up', async () => {
@@ -604,6 +654,17 @@ describe('planning a departure', () => {
     expect(has(after, 'Drive76 min')).toBe(true);
   });
 
+  it('a forecast that cannot be fetched still gives a leave-by time, without the weather', async () => {
+    io.fetchForecast.mockRejectedValueOnce(new Error('timeout'));
+    const after = await calculated();
+    // 60 of road, 10 to park, 5 early, no rain: 75 before 6:30 PM.
+    expect(has(dialogs(after)[0], 'Leave by5:15 PM')).toBe(true);
+    expect(has(after, 'Weather delay')).toBe(false);
+    expect(byName(after, 'Recheck').props.disabled).toBe(false);
+    await click(addToCalendar(after));
+    expect(io.saveDeparturePlan.mock.calls[0][0]).toMatchObject({ weatherDelayMinutes: 0, weatherSummary: null, driveSeconds: 2400 });
+  });
+
   it('an address that cannot be found is reported, and nothing is calculated', async () => {
     change(homeField(await openDeparture()), 'nowhere at all');
     await click(byName(screen(), 'Calculate when to leave'));
@@ -638,6 +699,16 @@ describe('planning a departure', () => {
     expect(h.toasts.success).toEqual([t('tripIntelModule.addedToYourCalendarWe')]);
     expect(dialogs(screen())).toHaveLength(0);
     expect(io.refreshes).toBe(1);
+  });
+
+  it('a departure save that never reaches the server says so and gives the button back', async () => {
+    io.saveDeparturePlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(addToCalendar(await calculated()));
+    const after = screen();
+    expect(h.toasts).toEqual({ success: [], error: [t('tripIntelModule.networkProblemPleaseTryAgain')] });
+    expect(addToCalendar(after).props.disabled).toBe(false);
+    expect(dialogTitles(after)).toEqual(['Plan departure · Dinner at the market']);
+    expect(io.refreshes).toBe(0);
   });
 
   it('a departure that could not be saved says why and keeps the plan open', async () => {
@@ -691,6 +762,25 @@ describe('a saved departure', () => {
     expect(allByName(screen(), t('tripIntel.refreshLiveIntel'))[1].props.disabled).toBe(false);
   });
 
+  it('a refresh keeps the stored weather when the forecast cannot be fetched', async () => {
+    io.fetchForecast.mockRejectedValueOnce(new Error('timeout'));
+    props = { ...props, departurePlans: [{ ...DEPARTURE, weatherDelayMinutes: 4, weatherSummary: '🌫️ Fog, 55°/47°' }] };
+    await click(byName(screen(), t('tripIntel.refreshLiveIntel')));
+    expect(io.refreshDeparturePlan.mock.calls).toEqual([[{
+      id: 'departure-1', driveSeconds: 2400, trafficFactor: 1.5, weatherDelayMinutes: 4, weatherSummary: '🌫️ Fog, 55°/47°',
+    }]]);
+    expect(h.toasts).toEqual({ success: [t('tripIntelModule.updatedWithLiveTrafficWeather')], error: [] });
+    expect(io.refreshes).toBe(1);
+  });
+
+  it('a refresh that never reaches the server says so and gives the button back', async () => {
+    io.refreshDeparturePlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(allByName(screen(), t('tripIntel.refreshLiveIntel'))[0]);
+    expect(h.toasts).toEqual({ success: [], error: [t('tripIntelModule.networkProblemPleaseTryAgain')] });
+    expect(allByName(screen(), t('tripIntel.refreshLiveIntel'))[0].props.disabled).toBe(false);
+    expect(io.refreshes).toBe(0);
+  });
+
   it('CONTROL-A1884CB366C9 Remove on a saved departure deletes that plan and reloads the page', async () => {
     const deleting = deferred<ActionResult>();
     io.deleteDeparturePlan.mockImplementationOnce(() => deleting.promise);
@@ -702,6 +792,7 @@ describe('a saved departure', () => {
     deleting.resolve({ ok: true });
     await running;
 
+    expect(io.confirms).toEqual([{ title: 'Delete “Recital”?', body: t('confirm.cannotBeUndone') }]);
     expect(io.deleteDeparturePlan.mock.calls).toEqual([[{ id: 'departure-2' }]]);
     expect(io.deleteTripPlan).not.toHaveBeenCalled();
     expect(h.toasts.success).toEqual([t('tripIntelModule.removed')]);
@@ -715,5 +806,22 @@ describe('a saved departure', () => {
     expect(h.toasts).toEqual({ success: [], error: ['Could not remove that reminder.'] });
     expect(io.refreshes).toBe(0);
     expect(allByName(screen(), t('tripIntel.remove'))[0].props.disabled).toBe(false);
+  });
+
+  it('a saved departure is kept when the question "Delete?" is answered no', async () => {
+    h.confirmAnswer = false;
+    await click(allByName(screen(), t('tripIntel.remove'))[0]);
+    expect(io.confirms).toEqual([{ title: 'Delete “Dinner at the market”?', body: t('confirm.cannotBeUndone') }]);
+    expect(io.deleteDeparturePlan).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(io.refreshes).toBe(0);
+  });
+
+  it('a departure removal that never reaches the server says so and gives the button back', async () => {
+    io.deleteDeparturePlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(allByName(screen(), t('tripIntel.remove'))[0]);
+    expect(h.toasts).toEqual({ success: [], error: [t('tripIntelModule.networkProblemPleaseTryAgain')] });
+    expect(allByName(screen(), t('tripIntel.remove'))[0].props.disabled).toBe(false);
+    expect(io.refreshes).toBe(0);
   });
 });
