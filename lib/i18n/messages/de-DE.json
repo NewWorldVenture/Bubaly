@@ -12277,7 +12277,6 @@
   "recipesModule.linkDialogTitle": "Rezept aus einem Link importieren",
   "recipesModule.linkDialogDescription": "Füge den Link zu einem Rezept auf einer öffentlichen Kochseite ein. Du siehst es, bevor etwas gespeichert wird.",
   "recipesModule.linkLabel": "Rezept-Link",
-  "recipesModule.linkPlaceholder": "https://…",
   "recipesModule.linkRead": "Rezept lesen",
   "recipesModule.linkCouldNotRead": "Dieser Link konnte nicht gelesen werden. Bitte versuche es erneut.",
   "recipesModule.linkCouldNotSave": "Das Rezept konnte nicht gespeichert werden. Bitte versuche es erneut.",

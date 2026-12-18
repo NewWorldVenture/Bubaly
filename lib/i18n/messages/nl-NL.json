@@ -12277,7 +12277,6 @@
   "recipesModule.linkDialogTitle": "Een recept importeren via een link",
   "recipesModule.linkDialogDescription": "Plak een link naar een recept op een openbare kookwebsite. Je ziet het voordat er iets wordt opgeslagen.",
   "recipesModule.linkLabel": "Link naar het recept",
-  "recipesModule.linkPlaceholder": "https://…",
   "recipesModule.linkRead": "Recept lezen",
   "recipesModule.linkCouldNotRead": "Die link kon niet worden gelezen. Probeer het opnieuw.",
   "recipesModule.linkCouldNotSave": "Het recept kon niet worden opgeslagen. Probeer het opnieuw.",

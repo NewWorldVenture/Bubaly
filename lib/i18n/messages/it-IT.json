@@ -12279,7 +12279,6 @@
   "recipesModule.linkDialogTitle": "Importa una ricetta da un link",
   "recipesModule.linkDialogDescription": "Incolla il link di una ricetta da qualsiasi sito di cucina pubblico. La vedrai prima che venga salvato qualcosa.",
   "recipesModule.linkLabel": "Link della ricetta",
-  "recipesModule.linkPlaceholder": "https://…",
   "recipesModule.linkRead": "Leggi la ricetta",
   "recipesModule.linkCouldNotRead": "Impossibile leggere quel link. Riprova.",
   "recipesModule.linkCouldNotSave": "Impossibile salvare la ricetta. Riprova.",

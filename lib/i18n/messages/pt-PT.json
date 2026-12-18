@@ -12278,7 +12278,6 @@
   "recipesModule.linkDialogTitle": "Importar uma receita a partir de uma ligação",
   "recipesModule.linkDialogDescription": "Cole a ligação de uma receita de qualquer site de culinária público. Verá a receita antes de algo ser guardado.",
   "recipesModule.linkLabel": "Ligação da receita",
-  "recipesModule.linkPlaceholder": "https://…",
   "recipesModule.linkRead": "Ler receita",
   "recipesModule.linkCouldNotRead": "Não foi possível ler essa ligação. Tente novamente.",
   "recipesModule.linkCouldNotSave": "Não foi possível guardar a receita. Tente novamente.",

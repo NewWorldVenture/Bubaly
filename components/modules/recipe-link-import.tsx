@@ -23,6 +23,9 @@ import {
 } from '@/app/(app)/dashboard/recipes/link-actions';
 import type { Tables } from '@/lib/database.types';
 
+/** The same in every language: a web address is not translated. */
+const LINK_PLACEHOLDER = 'https://…';
+
 type Recipe = Tables<'family_recipes'>;
 
 /** Failures where typing the ingredients in is the useful next step. */
@@ -96,7 +99,7 @@ export function RecipeLinkImport({ onClose, onSaved, onAddToGroceries }: {
           <Field label={tr('recipesModule.linkLabel')}>
             {(id) => (
               <Input id={id} type="url" inputMode="url" autoComplete="off" autoFocus value={url}
-                onChange={(e) => setUrl(e.target.value)} placeholder={tr('recipesModule.linkPlaceholder')} />
+                onChange={(e) => setUrl(e.target.value)} placeholder={LINK_PLACEHOLDER} />
             )}
           </Field>
           <Button type="submit" loading={reading} disabled={!url.trim() || saving !== null} className="w-full">

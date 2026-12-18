@@ -12454,7 +12454,6 @@
   "recipesModule.linkDialogTitle": "Import a recipe from a link",
   "recipesModule.linkDialogDescription": "Paste a link to a recipe on any public cooking site. You’ll see it before anything is saved.",
   "recipesModule.linkLabel": "Recipe link",
-  "recipesModule.linkPlaceholder": "https://…",
   "recipesModule.linkRead": "Read recipe",
   "recipesModule.linkCouldNotRead": "Couldn’t read that link. Please try again.",
   "recipesModule.linkCouldNotSave": "Couldn’t save that recipe. Please try again.",
