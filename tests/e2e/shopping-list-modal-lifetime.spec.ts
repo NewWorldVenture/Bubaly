@@ -7,7 +7,7 @@ const root=process.env.BUBALY_SHOPPING_UI_SOURCE_ROOT || process.cwd();
 const origin='https://shopping-list-lifetime-fixture.invalid';
 const {react,reactDom}=reactBrowserScripts('development');
 const sdk=fs.readFileSync(path.join(path.dirname(require.resolve('@supabase/supabase-js/package.json')),'dist/umd/supabase.js'),'utf8');
-const files=['components/modules/shopping-module.tsx','components/ui/modal.tsx','components/ui/input.tsx','components/ui/button.tsx','components/ui/states.tsx','components/ui/states-client.tsx','components/app/page-header.tsx','components/ui/badge.tsx','lib/a11y/use-dialog-behavior.ts','lib/supabase/errors.ts','lib/ui/a11y.ts','lib/groceries/add-summary.ts','lib/grocery/retailers.ts','lib/i18n/grocery-category.ts'];
+const files=['components/modules/shopping-module.tsx','components/ui/modal.tsx','components/ui/input.tsx','components/ui/button.tsx','components/ui/states.tsx','components/ui/states-client.tsx','components/app/page-header.tsx','components/ui/badge.tsx','lib/a11y/use-dialog-behavior.ts','lib/supabase/errors.ts','lib/ui/a11y.ts','lib/groceries/add-summary.ts','lib/grocery/retailers.ts','lib/i18n/grocery-category.ts','lib/constants/roles.ts','lib/utils/safe-link.ts'];
 const definitions=Object.fromEntries(files.map(file=>['@/'+file.replace(/\.tsx?$/,''),ts.transpileModule(fs.readFileSync(path.join(root,file),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React}}).outputText]));
 const messages=JSON.parse(fs.readFileSync(path.join(root,'lib/i18n/messages/en-US.json'),'utf8'));
 async function fixture(page:Page,initialMode='healthy',seedNames:string[]=[],strict=false,bought?:'healthy'|'held'|'partial'){
@@ -83,7 +83,7 @@ async function fixture(page:Page,initialMode='healthy',seedNames:string[]=[],str
    '@/lib/supabase/client':{createClient:()=>sb},
    '@/lib/hooks/use-realtime-query':{useRealtimeQuery:opts=>{const [state,set]=React.useState({data:[],loading:true,error:null});const refresh=async()=>{const result=await opts.fetcher(sb);set({data:result.data||[],loading:false,error:result.error})};React.useEffect(()=>{void refresh()},opts.deps||[opts.table,opts.familyId]);return {...state,refresh}}},
    '@/lib/hooks/use-action':{useAction:()=>({run:async(key,fn)=>fn(),isPending:()=>false})},
-   '@/app/(app)/dashboard/grocery/actions':{addGroceryItemsAction:denied,clearCheckedGroceriesAction:denied,recordShoppingTripAction:${bought ? 'async input=>{try{return await window.__shoppingTrip(input)}finally{window.__tripSettled++}}' : 'denied'},removeGroceryItemAction:denied,setGroceryItemCheckedAction:denied},
+   '@/app/(app)/dashboard/grocery/actions':{addGroceryItemsAction:denied,clearCheckedGroceriesAction:denied,recordShoppingTripAction:${bought ? 'async input=>{try{return await window.__shoppingTrip(input)}finally{window.__tripSettled++}}' : 'denied'},removeGroceryItemAction:denied,sendGroceryListToInstacartAction:denied,setGroceryItemCheckedAction:denied},
    '@/components/ai/ai-insight':{AiInsight:Empty},
   };
   function load(name){if(externals[name])return externals[name];if(cache[name])return cache[name].exports;if(!defs[name])throw Error('Undeclared dependency '+name);const module={exports:{}};cache[name]=module;const localRequire=child=>load(child.startsWith('.')?name.slice(0,name.lastIndexOf('/')+1)+child.slice(2):child);new Function('module','exports','require','React',defs[name])(module,module.exports,localRequire,React);return module.exports;}
