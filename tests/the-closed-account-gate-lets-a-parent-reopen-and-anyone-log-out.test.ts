@@ -141,6 +141,20 @@ describe('the closed-account gate', () => {
     expect(allByName(back, 'Reopen my account')).toHaveLength(1);
   });
 
+  it('"Reopen my account" that fails outright says it could not reopen and lets the parent try again', async () => {
+    state.reopen.mockRejectedValueOnce(new Error('network down'));
+    await click(reopenButton(draw()));
+    expect(h.toasts.error).toEqual(['Could not reopen the account.']);
+    expect(state.reload).not.toHaveBeenCalled();
+    const again = reopenButton(draw());
+    expect(has(again, 'Reopen my account')).toBe(true);
+    expect(again.props.disabled).toBe(false);
+    state.reopen.mockResolvedValueOnce({ ok: true });
+    await click(again);
+    expect(state.reopen).toHaveBeenCalledTimes(2);
+    expect(state.reload).toHaveBeenCalledTimes(1);
+  });
+
   it('a member who may not reopen is told to ask a parent and offered no reopen button', () => {
     const tree = draw({ canReopen: false });
     expect(allByName(tree, /^(Reopen my account|Reopening…)$/)).toHaveLength(0);
