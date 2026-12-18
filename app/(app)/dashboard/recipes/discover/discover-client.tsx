@@ -33,8 +33,10 @@ export function DiscoverClient() {
     setResults(null);
     try {
       const res = await fetch(`/api/recipes/search?q=${encodeURIComponent(query)}`);
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error ?? t('discoverClient.searchFailed'));
+      // A gateway timeout or a sign-in redirect answers a page, not the route's
+      // JSON: that is a failed search, not a parser error to show the member.
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json) throw new Error(json?.error ?? t('discoverClient.searchFailed'));
       setResults(json.recipes ?? []);
       // Some sources answered and some did not: what is shown is not everything.
       if (json.partial === true) toastError(t('discoverClient.someSourcesUnavailable'));
@@ -51,10 +53,16 @@ export function DiscoverClient() {
     const key = `${r.sourceProvider}:${r.sourceRecipeId}`;
     setSavingId(key);
     startTransition(async () => {
-      const res = await saveDiscoveredRecipe({ provider: r.sourceProvider, sourceRecipeId: r.sourceRecipeId });
-      setSavingId(null);
-      if (res.ok) { setSaved((s) => ({ ...s, [key]: true })); success(res.already ? 'Already in your vault' : 'Saved to your family vault'); }
-      else toastError(res.error);
+      try {
+        const res = await saveDiscoveredRecipe({ provider: r.sourceProvider, sourceRecipeId: r.sourceRecipeId });
+        if (res.ok) { setSaved((s) => ({ ...s, [key]: true })); success(res.already ? 'Already in your vault' : 'Saved to your family vault'); }
+        else toastError(res.error);
+      } catch (err) {
+        // The action never answered (the network dropped): say so and free the button.
+        toastError(describeDbError(err, t('actions.couldNotSaveTheRecipe')));
+      } finally {
+        setSavingId(null);
+      }
     });
   }
 

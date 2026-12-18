@@ -205,4 +205,31 @@ describe('the recipe finder', () => {
     expect(allByName(tree, 'Saved', 'button')).toHaveLength(2);
     expect(saveButtons(tree).every((b) => b.props.disabled === true)).toBe(true);
   });
+  it('a search answered with a page that is not JSON says the search failed, not a JSON parser error', async () => {
+    // A gateway timeout or a sign-in redirect answers HTML, not the route's JSON.
+    fetchMock.mockResolvedValueOnce(new Response('<html>504 Gateway Time-out</html>', { status: 504, headers: { 'content-type': 'text/html' } }));
+    let tree: ReactNode = await searchFor('tacos');
+    expect(h.toasts.error).toEqual([t('discoverClient.searchFailed')]);
+    expect(has(tree, t('dashboardRecipesDiscoverDiscoverClient.noRecipesFoundTryAnotherSearch'))).toBe(false);
+    expect(byName(tree, 'Search', 'button').props.disabled).toBe(false);
+
+    fetchMock.mockResolvedValueOnce(new Response('<html>Sign in</html>', { status: 200, headers: { 'content-type': 'text/html' } }));
+    tree = await searchFor('tacos');
+    expect(h.toasts.error).toEqual([t('discoverClient.searchFailed'), t('discoverClient.searchFailed')]);
+    expect(has(tree, t('dashboardRecipesDiscoverDiscoverClient.searchThousandsOfFreeRecipesAnd'))).toBe(true);
+  });
+
+  it('a save whose server action throws (the network dropped) reports it and frees the button', async () => {
+    fetchMock.mockResolvedValueOnce(answer(200, { recipes: [TACOS] }));
+    let tree: ReactNode = await searchFor('tacos');
+    action.save.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(saveButtons(tree)[0]);
+    expect(action.save).toHaveBeenCalledWith({ provider: 'themealdb', sourceRecipeId: '52901' });
+    expect(h.toasts.error).toHaveLength(1);
+    expect(h.toasts.error[0]).not.toBe('Failed to fetch');
+    expect(h.toasts.success).toEqual([]);
+    tree = screen();
+    expect(saveButtons(tree)[0].props.disabled).toBe(false);
+    expect(has(saveButtons(tree)[0], 'Save to vault')).toBe(true);
+  });
 });
