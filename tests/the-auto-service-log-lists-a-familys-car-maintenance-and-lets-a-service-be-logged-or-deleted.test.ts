@@ -132,8 +132,6 @@ function row(tree: ReactNode, title: string): Node {
   return rows[0];
 }
 const cells = (rowNode: Node) => inside(rowNode).filter((node) => node.type === 'td').map((node) => text(node));
-/** A row without its date column: what was done, the car, the odometer, the cost, the actions. */
-const facts = (rowNode: Node) => cells(rowNode).filter((_, column) => column !== 2);
 const logButtons = (tree: ReactNode) => allByName(tree, t('serviceClient.logService'), 'button');
 /** Open the dialog from the header's Log service button. */
 async function openDialog(): Promise<ReactNode> {
@@ -152,11 +150,11 @@ describe('the auto service log', () => {
     expect(dialogs(tree)).toHaveLength(0);
     expect(alerts(tree)).toEqual([]);
     expect(text(tree)).toContain(t('serviceClient.serviceLog'));
-    expect(facts(row(tree, 'Brake pads'))).toEqual(['Brake padsMain St Garage', 'Blue van', '52,300 mi', '$189.99', '']);
-    expect(facts(row(tree, 'Oil change'))).toEqual(['Oil change', '2020 Honda Civic', '30,100 mi', '$45', '']);
+    // A history runs over years, so each date carries its year.
+    expect(cells(row(tree, 'Brake pads'))).toEqual(['Brake padsMain St Garage', 'Blue van', 'Sep 20, 2026', '52,300 mi', '$189.99', '']);
+    expect(cells(row(tree, 'Oil change'))).toEqual(['Oil change', '2020 Honda Civic', 'Aug 2, 2026', '30,100 mi', '$45', '']);
     // No odometer, no cost, and a car that is no longer listed: dashes, not blanks or "null".
-    expect(facts(row(tree, 'Wiper blades'))).toEqual(['Wiper blades', '—', '—', '—', '']);
-    expect(cells(row(tree, 'Brake pads'))[2]).toContain('Sep 20');
+    expect(cells(row(tree, 'Wiper blades'))).toEqual(['Wiper blades', '—', 'Dec 31, 2025', '—', '—', '']);
     expect(text(tree)).toContain(t('serviceClient.totalLoggedAmount', { amount: '$234.99' }));
     expect(text(tree)).not.toContain(t('serviceClient.noServiceHistory'));
   });
@@ -192,6 +190,7 @@ describe('the auto service log', () => {
     const remove = byName(row(screen(), 'Oil change'), t('a11y.delete'), 'button');
     expect(remove.props['aria-label']).toBe('Delete');
     await click(remove);
+    expect(asked).toEqual([{ title: 'Delete “Oil change”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }]);
     expect(actions.deleteAutoServiceAction.mock.calls).toEqual([['svc-2']]);
     expect(actions.saveAutoServiceAction).not.toHaveBeenCalled();
     expect(alerts(screen())).toEqual([]);
@@ -200,6 +199,23 @@ describe('the auto service log', () => {
     await click(byName(row(screen(), 'Brake pads'), t('a11y.delete'), 'button'));
     expect(actions.deleteAutoServiceAction.mock.calls).toEqual([['svc-2'], ['svc-1']]);
     expect(alerts(screen())).toEqual(['Could not delete that record.']);
+  });
+
+  it('the Delete button on a row asks first, naming the service, and deletes nothing when the answer is no', async () => {
+    h.confirmAnswer = false;
+    await click(byName(row(screen(), 'Brake pads'), t('a11y.delete'), 'button'));
+    expect(asked).toEqual([{ title: 'Delete “Brake pads”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }]);
+    expect(actions.deleteAutoServiceAction).not.toHaveBeenCalled();
+    expect(alerts(screen())).toEqual([]);
+  });
+
+  it('a refused delete is not still on screen once the Log a service dialog is opened', async () => {
+    actions.deleteAutoServiceAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+    await click(byName(row(screen(), 'Brake pads'), t('a11y.delete'), 'button'));
+    expect(alerts(screen())).toEqual(['Could not delete that record.']);
+    const tree = await openDialog();
+    expect(dialogs(tree)).toHaveLength(1);
+    expect(alerts(tree)).toEqual([]);
   });
 
   describe('the Log a service dialog', () => {
@@ -242,12 +258,27 @@ describe('the auto service log', () => {
       const refused = screen();
       expect(dialogs(refused)).toHaveLength(1);
       expect(alerts(refused)).toEqual(['Could not save that service.']);
+      // In the dialog, which covers the page: not behind it.
+      expect(alerts(formIn(refused))).toEqual(['Could not save that service.']);
 
       await post(formIn(refused), new Map([[field(formIn(refused), t('serviceClient.whatWasDone')), 'Tyre rotation']]));
       expect(actions.saveAutoServiceAction).toHaveBeenCalledTimes(2);
       const saved = screen();
       expect(dialogs(saved)).toHaveLength(0);
       expect(alerts(saved)).toEqual([]);
+    });
+
+    it('a refused save is not still on screen after the dialog is cancelled, nor when it is opened again', async () => {
+      const { form, title } = await openForm();
+      actions.saveAutoServiceAction.mockRejectedValueOnce(new Error('Could not save that service.'));
+      await post(form, new Map([[title, 'Tyre rotation']]));
+      const refused = screen();
+      expect(alerts(refused)).toEqual(['Could not save that service.']);
+      await click(byName(formIn(refused), t('serviceClient.cancel'), 'button'));
+      const closed = screen();
+      expect(dialogs(closed)).toHaveLength(0);
+      expect(alerts(closed)).toEqual([]);
+      expect(alerts(await openDialog())).toEqual([]);
     });
 
     it('CONTROL-F87C7E538483 the What was done field is required and is saved as the service title', async () => {
@@ -293,13 +324,17 @@ describe('the auto service log', () => {
       expect(posted().provider).toBe('Quick Lube on 5th');
     });
 
-    it('CONTROL-DA0C83B74F4F the Cost field is a number saved as the cost', async () => {
+    it('CONTROL-DA0C83B74F4F the Cost field takes dollars and cents, never below zero, and is saved as the cost', async () => {
       const { form, title } = await openForm();
       const cost = field(form, t('serviceClient.cost'));
       expect(cost.props.type).toBe('number');
       expect(cost.props.name).toBe('cost');
-      await post(form, new Map([[title, 'Alignment'], [cost, '129']]));
-      expect(posted().cost).toBe('129');
+      // Without a step the browser refuses 129.95 ("nearest values are 129 and 130").
+      expect(cost.props.step).toBe('0.01');
+      expect(cost.props.min).toBe('0');
+      expect(cost.props.inputMode).toBe('decimal');
+      await post(form, new Map([[title, 'Alignment'], [cost, '129.95']]));
+      expect(posted().cost).toBe('129.95');
     });
 
     it('CONTROL-337100CB8DD6 the Mileage field is a number that cannot go below zero, saved as the odometer reading', async () => {
@@ -321,11 +356,12 @@ describe('the auto service log', () => {
       expect(posted().next_due_on).toBe('2027-04-15');
     });
 
-    it('CONTROL-F6B1AADDC8FE the Next due (mileage) field is a number saved as the next due mileage', async () => {
+    it('CONTROL-F6B1AADDC8FE the Next due (mileage) field is a number that cannot go below zero, saved as the next due mileage', async () => {
       const { form, title } = await openForm();
       const nextMileage = field(form, t('serviceClient.nextDueMileage'));
       expect(nextMileage.props.type).toBe('number');
       expect(nextMileage.props.name).toBe('next_due_mileage');
+      expect(nextMileage.props.min).toBe('0');
       await post(form, new Map([[title, 'Alignment'], [nextMileage, '58000']]));
       expect(posted().next_due_mileage).toBe('58000');
     });
