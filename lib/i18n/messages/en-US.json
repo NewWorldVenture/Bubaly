@@ -15714,6 +15714,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Could not load utility bills. Refresh and try again.",
   "utilitiesModule.deleteThisBill": "Delete this bill?",
   "utilitiesModule.deleted": "Deleted",
+  "utilitiesModule.enterTheBillAmount": "Enter the bill amount.",
   "utilitiesModule.logBillsToMonitorCosts": "Log bills to monitor costs and spot increases over time.",
   "utilitySavings.addAFewUtilityBills": "Add a few utility bills first so we can analyse your costs.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Too many utility-savings requests. Please try again shortly.",

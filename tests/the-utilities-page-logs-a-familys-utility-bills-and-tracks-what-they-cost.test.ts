@@ -221,6 +221,12 @@ describe('the utilities page', () => {
     expect(db.table('utility_bills').map((r) => r.id).sort()).toEqual(['bill-e1', 'bill-e2']);
     expect(h.toasts.success).toEqual([t('utilitiesModule.deleted')]);
     expect(h.toasts.error).toEqual([]);
+    // The bill leaves the screen at once, and the run-rate drops by its amount.
+    const after = screen();
+    expect(billRow(after, 'Water · $40.00')).toBeUndefined();
+    expect(billRow(after, 'Electric · $120.00')).toBeTruthy();
+    expect(text(after)).not.toContain('$160.00');
+    expect(text(after)).toContain('$120.00/mo');
   });
 
   it('CONTROL-DF7B41C81510 Delete reports a refused or failed delete instead of claiming it', async () => {
@@ -256,7 +262,32 @@ describe('the utilities page', () => {
       provider: 'Lakeside Water', usage: 12.5, unit: 'kgal', note: 'Leak in July',
     });
     expect(h.toasts.success).toEqual([t('utilitiesModule.billAdded')]);
-    expect(dialogs(screen())).toHaveLength(0);
+    const after = screen();
+    expect(dialogs(after)).toHaveLength(0);
+    // The new bill is on the screen at once: its row, its card and the run-rate.
+    expect(billRow(after, 'Water · $87.65')).toBeTruthy();
+    expect(text(after)).toContain('12.5kgal');
+    expect(has(after, t('utilities.noUtilityBillsYet'))).toBe(false);
+  });
+
+  it('CONTROL-C268A6F78BDA the Amount field refuses a blank amount out loud and saves nothing', async () => {
+    await openAddDialog();
+    change(field(screen(), t('utilities.provider')), 'City Power');
+    expect(field(screen(), t('utilities.amount')).props.value).toBe('');
+    await submit(form(screen()));
+    expect(inserts()).toHaveLength(0);
+    expect(db.table('utility_bills')).toHaveLength(0);
+    expect(h.toasts.error).toEqual([t('utilitiesModule.enterTheBillAmount')]);
+    expect(t('utilitiesModule.enterTheBillAmount')).toBe('Enter the bill amount.');
+    expect(h.toasts.success).toEqual([]);
+    // The dialog stays open with what the user typed, and can be saved once the amount is in.
+    expect(dialogs(screen())).toHaveLength(1);
+    expect(field(screen(), t('utilities.provider')).props.value).toBe('City Power');
+    expect(submitButton(screen()).props.disabled).toBe(false);
+    change(field(screen(), t('utilities.amount')), '0');
+    await submit(form(screen()));
+    expect(db.table('utility_bills')).toHaveLength(1);
+    expect(db.table('utility_bills')[0].amount_cents).toBe(0);
   });
 
   it('CONTROL-EB2C539C012A the add-bill form keeps the dialog open and says why when the save fails', async () => {

@@ -15502,6 +15502,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Não foi possível carregar as contas de serviços. Atualize e tente novamente.",
   "utilitiesModule.deleteThisBill": "Eliminar esta fatura?",
   "utilitiesModule.deleted": "Eliminado",
+  "utilitiesModule.enterTheBillAmount": "Introduza o valor da fatura.",
   "utilitiesModule.logBillsToMonitorCosts": "Registe faturas para acompanhar custos e detetar aumentos ao longo do tempo.",
   "utilitySavings.addAFewUtilityBills": "Adicione primeiro algumas faturas de serviços para podermos analisar os seus custos.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Demasiados pedidos de poupança em serviços. Tente novamente em breve.",

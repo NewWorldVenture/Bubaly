@@ -15503,6 +15503,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Impossible de charger les factures de services. Actualisez et réessayez.",
   "utilitiesModule.deleteThisBill": "Supprimer cette facture ?",
   "utilitiesModule.deleted": "Supprimé",
+  "utilitiesModule.enterTheBillAmount": "Saisissez le montant de la facture.",
   "utilitiesModule.logBillsToMonitorCosts": "Enregistrez les factures pour surveiller les coûts et repérer les hausses dans le temps.",
   "utilitySavings.addAFewUtilityBills": "Ajoutez d’abord quelques factures de services pour que nous puissions analyser vos coûts.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Trop de demandes d’économies sur les services. Veuillez réessayer dans un instant.",

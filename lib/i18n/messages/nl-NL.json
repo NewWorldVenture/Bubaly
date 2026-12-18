@@ -15501,6 +15501,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Kon de nutsrekeningen niet laden. Ververs en probeer het opnieuw.",
   "utilitiesModule.deleteThisBill": "Deze rekening verwijderen?",
   "utilitiesModule.deleted": "Verwijderd",
+  "utilitiesModule.enterTheBillAmount": "Vul het bedrag van de rekening in.",
   "utilitiesModule.logBillsToMonitorCosts": "Leg rekeningen vast om kosten te volgen en stijgingen op tijd te zien.",
   "utilitySavings.addAFewUtilityBills": "Voeg eerst een paar nutsrekeningen toe zodat we je kosten kunnen analyseren.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Te veel verzoeken om besparing op nutsvoorzieningen. Probeer het zo dadelijk opnieuw.",

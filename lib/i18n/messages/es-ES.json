@@ -15503,6 +15503,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Error al cargar las facturas de suministros. Actualiza y vuelve a intentarlo.",
   "utilitiesModule.deleteThisBill": "¿Eliminar esta factura?",
   "utilitiesModule.deleted": "Eliminado",
+  "utilitiesModule.enterTheBillAmount": "Introduce el importe de la factura.",
   "utilitiesModule.logBillsToMonitorCosts": "Registra facturas para vigilar los costes y detectar subidas con el tiempo.",
   "utilitySavings.addAFewUtilityBills": "Añade antes algunas facturas de suministros para que podamos analizar tus costes.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Demasiadas solicitudes de ahorro en suministros. Inténtalo de nuevo en breve.",

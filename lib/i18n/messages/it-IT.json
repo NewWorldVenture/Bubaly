@@ -15503,6 +15503,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Impossibile caricare le bollette. Aggiorna e riprova.",
   "utilitiesModule.deleteThisBill": "Eliminare questa bolletta?",
   "utilitiesModule.deleted": "Eliminato",
+  "utilitiesModule.enterTheBillAmount": "Inserisci l'importo della bolletta.",
   "utilitiesModule.logBillsToMonitorCosts": "Registra le bollette per monitorare i costi e notare gli aumenti nel tempo.",
   "utilitySavings.addAFewUtilityBills": "Aggiungi prima qualche bolletta così possiamo analizzare i tuoi costi.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Troppe richieste di risparmio sulle utenze. Riprova tra poco.",

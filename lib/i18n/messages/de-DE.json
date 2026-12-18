@@ -15501,6 +15501,7 @@
   "utilitiesModule.couldNotLoadUtilityBills": "Fehler beim Laden: die Nebenkostenrechnungen. Bitte aktualisieren und erneut versuchen.",
   "utilitiesModule.deleteThisBill": "Diese Rechnung löschen?",
   "utilitiesModule.deleted": "Gelöscht",
+  "utilitiesModule.enterTheBillAmount": "Geben Sie den Rechnungsbetrag ein.",
   "utilitiesModule.logBillsToMonitorCosts": "Erfassen Sie Rechnungen, um Kosten zu überwachen und Anstiege im Zeitverlauf zu erkennen.",
   "utilitySavings.addAFewUtilityBills": "Fügen Sie zuerst ein paar Versorgungsrechnungen hinzu, damit wir Ihre Kosten analysieren können.",
   "utilitySavings.tooManyUtilitySavingsRequests": "Zu viele Anfragen zu Einsparungen bei Versorgungskosten. Bitte versuchen Sie es in Kürze erneut.",
