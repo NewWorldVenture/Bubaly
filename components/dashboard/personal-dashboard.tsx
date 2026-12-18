@@ -299,7 +299,9 @@ export async function PersonalDashboard({ ctx }: { ctx: UserContext }) {
             <ul className="space-y-3">
               {myChores.map((t) => {
                 const chore = choreById.get(t.chore_id);
-                const isToday = t.due_at ? t.due_at.slice(0, 10) === start.toISOString().slice(0, 10) : false;
+                // The FAMILY's day: comparing UTC dates marked a chore due this
+                // evening (already tomorrow in UTC) as not today outside UTC.
+                const isToday = t.due_at ? dayKeyInTz(new Date(t.due_at), timezone) === todayKey : false;
                 return (
                   <li key={t.id} className="flex items-center gap-3">
                     <div className="h-4 w-4 shrink-0 rounded-full border-2 border-border" />

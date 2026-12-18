@@ -214,4 +214,34 @@ describe('the personal dashboard', () => {
     expect(byName(kid, 'My Chores', 'a').props.href).toBe('/dashboard/chores');
     expect(allByName(kid, 'Tasks & Chores', 'a')).toHaveLength(0);
   });
+
+  // My Tasks marked a chore "Due today" by comparing the UTC date of due_at
+  // with the UTC date of the family's midnight. Outside UTC a chore due this
+  // evening was not marked and one due yesterday evening was.
+  it.each([
+    // 12:00 on 13 Oct in Tokyo: midnight is 2026-10-12T15:00Z.
+    { zone: 'Asia/Tokyo', now: '2026-10-13T03:00:00Z', today: '2026-10-13T09:00:00Z', yesterday: '2026-10-12T09:00:00Z' },
+    // 13:00 on 13 Oct in Los Angeles: this evening is already 14 Oct in UTC.
+    { zone: 'America/Los_Angeles', now: '2026-10-13T20:00:00Z', today: '2026-10-14T03:00:00Z', yesterday: '2026-10-13T03:00:00Z' },
+  ])('a chore due later today in the family\'s zone ($zone) is marked Due today, and one due yesterday evening is not', async ({ zone, now, today, yesterday }) => {
+    vi.setSystemTime(new Date(now));
+    const db = h.db as ReturnType<typeof createInMemorySupabase>;
+    db.seed('chores', [
+      { id: 'chore-tonight', family_id: FAMILY, title: 'Feed the cat tonight', points: 1 },
+      { id: 'chore-last-night', family_id: FAMILY, title: 'Water the plants last night', points: 1 },
+    ]);
+    db.seed('chore_assignments', [
+      { id: 'as-90', family_id: FAMILY, member_id: CAREGIVER, chore_id: 'chore-tonight', status: 'todo', due_at: today, points_awarded: null, submitted_at: null },
+      { id: 'as-91', family_id: FAMILY, member_id: CAREGIVER, chore_id: 'chore-last-night', status: 'todo', due_at: yesterday, points_awarded: null, submitted_at: null },
+    ]);
+    const tasks = panel(await dashboard('caregiver', CAREGIVER, zone), 'My Tasks');
+    const row = (title: string) => {
+      const items = nodes(tasks).filter((node) => node.type === 'li' && text(node).includes(title));
+      expect(items).toHaveLength(1);
+      return text(items[0]);
+    };
+    expect(row('Feed the cat tonight')).toContain('Due today');
+    expect(row('Water the plants last night')).not.toContain('Due today');
+    expect(row('Water the plants last night')).toContain('To do');
+  });
 });
