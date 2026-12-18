@@ -18078,7 +18078,7 @@
     {
       "filename": "20261218130000_member_bot_identities.sql",
       "version": "20261218130000",
-      "sha256": "1d0b467c047fa869f097e03864ccd4e7b4353b471e72d7dca0d565be16a03e0c",
+      "sha256": "7e4e975f6d5a3d9ff62a5ee3d010b05b2aff40773d2fb54915e51e71a01ffe73",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18102,48 +18102,52 @@
           "line": 75
         },
         {
-          "statement": "CREATE UNIQUE INDEX",
-          "line": 79
+          "statement": "CREATE INDEX",
+          "line": 78
         },
         {
-          "statement": "ALTER TABLE",
+          "statement": "CREATE UNIQUE INDEX",
           "line": 82
         },
         {
           "statement": "ALTER TABLE",
-          "line": 83
+          "line": 85
+        },
+        {
+          "statement": "ALTER TABLE",
+          "line": 86
         },
         {
           "statement": "SECURITY DEFINER",
-          "line": 91
+          "line": 94
         },
         {
           "statement": "REVOKE",
-          "line": 103
+          "line": 106
         },
         {
           "statement": "GRANT",
-          "line": 104
-        },
-        {
-          "statement": "DROP POLICY",
           "line": 107
         },
         {
           "statement": "DROP POLICY",
-          "line": 113
+          "line": 110
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 116
         },
         {
           "statement": "REVOKE",
-          "line": 118
+          "line": 121
         },
         {
           "statement": "GRANT",
-          "line": 119
+          "line": 122
         },
         {
           "statement": "GRANT",
-          "line": 120
+          "line": 123
         }
       ]
     }

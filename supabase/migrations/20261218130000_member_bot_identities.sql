@@ -74,6 +74,9 @@ create table if not exists public.member_bot_inbox (
 );
 create index if not exists idx_member_bot_inbox_member_time
   on public.member_bot_inbox (member_id, occurred_at desc);
+-- Deleting a family removes its member mail; this keeps that from scanning the table.
+create index if not exists idx_member_bot_inbox_family
+  on public.member_bot_inbox (family_id);
 -- A full unique index, so PostgREST upserts can name it as their conflict target.
 -- Rows without a provider reference stay distinct, because nulls never collide.
 create unique index if not exists uq_member_bot_inbox_provider_ref
