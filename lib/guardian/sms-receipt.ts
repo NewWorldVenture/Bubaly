@@ -4,8 +4,6 @@ import { z } from 'zod';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
 import { formatPhone } from './phone';
-import { SCREENING_INTENTS } from './handoff';
-import { MAX_MEMBER_NAME_CHARS, MAX_ROUTING_GUARDIANS } from './sms-routing';
 
 type Client = SupabaseClient<Database>;
 type Options = { signal?: AbortSignal };
@@ -27,63 +25,19 @@ const decisionSchema = z.object({
   scam_type: z.string().nullable(), scam_confidence: z.number().int().min(0).max(100),
 }).strict();
 const storedInputSchema = inputSchema.extend({ version: z.literal(1), communicationId: uuid }).strict();
-/** A user id as `family_members.user_id` holds it; bounded and one line, compared exactly. */
-const userId = z.string().min(1).max(64).regex(/^[^\x00-\x1f\x7f]+$/);
-const person = z.object({ memberId: uuid, userId }).strict();
-const line = (max: number) => z.string().max(max).regex(/^[^\x00-\x1f\x7f]*$/);
-/**
- * Version 2: who is told about this text, decided once and frozen with the
- * decision (lib/guardian/sms-routing.ts). The inputs are kept for the record;
- * `deliveries` is what is written and what completion verifies, so a retry or
- * the recovery job writes exactly the rows the first attempt chose, whatever
- * the family's roles or settings have become since.
- */
-const routingSchema = z.object({
-  /** Unguessable to anyone who cannot read this receipt (managers only): seeds the notification ids. */
-  seed: uuid,
-  stage: z.enum(['adult', 'teen', 'child']),
-  memberUserId: userId.nullable(),
-  memberName: line(MAX_MEMBER_NAME_CHARS).min(1),
-  parents: z.array(person).max(MAX_ROUTING_GUARDIANS),
-  adults: z.array(person).max(MAX_ROUTING_GUARDIANS),
-  knownContact: z.boolean(), knownReachDirectly: z.boolean(), teenUnknownMayConnect: z.boolean(),
-  classification: z.object({
-    action: z.enum(['transfer', 'voicemail', 'hang_up', 'notify']), urgency: z.enum(['low', 'medium', 'high', 'emergency']),
-    risk: z.enum(['safe', 'suspicious', 'likely_scam', 'definite_scam']), intent: z.enum(SCREENING_INTENTS),
-    needsParent: z.boolean(), summary: line(280),
-  }).strict().nullable(),
-  handoff: line(64).min(1),
-  deliveries: z.array(z.object({
-    // A title carries the sender's contact name, which nothing upstream bounds
-    // (the decision's from_name is not bounded either); the body is a bounded preview.
-    memberId: uuid.nullable(), userId: userId.nullable(), title: z.string().min(1).max(65_536), body: z.string().max(512).nullable(),
-    urgent: z.boolean(),
-  }).strict().refine(delivery => (delivery.userId === null) === (delivery.memberId === null))).max(MAX_ROUTING_GUARDIANS + 2)
-    .refine(deliveries => new Set(deliveries.map(delivery => delivery.userId ?? '')).size === deliveries.length),
-}).strict();
-const completedAt = z.string().refine(value => Number.isFinite(Date.parse(value)));
-const outputSchema = z.union([
-  z.discriminatedUnion('phase', [
-    z.object({ version: z.literal(1), revision: uuid, phase: z.literal('captured'), decision: z.null() }).strict(),
-    z.object({ version: z.literal(1), revision: uuid, phase: z.literal('decided'), decision: decisionSchema }).strict(),
-    z.object({ version: z.literal(1), revision: uuid, phase: z.literal('completed'), decision: decisionSchema, completedAt }).strict(),
-  ]),
-  // A capture carries no decision, so it stays version 1; the decision makes it version 2.
-  z.discriminatedUnion('phase', [
-    z.object({ version: z.literal(2), revision: uuid, phase: z.literal('decided'), decision: decisionSchema, routing: routingSchema }).strict(),
-    z.object({ version: z.literal(2), revision: uuid, phase: z.literal('completed'), decision: decisionSchema, routing: routingSchema, completedAt }).strict(),
-  ]),
+const outputSchema = z.discriminatedUnion('phase', [
+  z.object({ version: z.literal(1), revision: uuid, phase: z.literal('captured'), decision: z.null() }).strict(),
+  z.object({ version: z.literal(1), revision: uuid, phase: z.literal('decided'), decision: decisionSchema }).strict(),
+  z.object({ version: z.literal(1), revision: uuid, phase: z.literal('completed'), decision: decisionSchema,
+    completedAt: z.string().refine(value => Number.isFinite(Date.parse(value))) }).strict(),
 ]);
 const NULL_METADATA = ['requested_by', 'requested_by_member_id', 'run_id', 'plan_step_id', 'request_id', 'conversation_id', 'message_id', 'locked_at', 'duration_ms', 'error'] as const;
 const COLUMNS = 'id,family_id,tool_name,actor_kind,requested_by,requested_by_member_id,run_id,plan_step_id,request_id,conversation_id,message_id,inputs,outputs,state,attempt,locked_at,duration_ms,error,idempotency_key,resource_table,resource_id,finished_at,created_at,updated_at';
 export type GuardianSmsReceiptInput = z.infer<typeof inputSchema>;
 export type GuardianSmsDecision = z.infer<typeof decisionSchema>;
-export type GuardianSmsRouting = z.infer<typeof routingSchema>;
 export type GuardianSmsReceipt = {
   id: string; revision: string; input: GuardianSmsReceiptInput; communicationId: string; decision: GuardianSmsDecision | null;
   phase: 'captured' | 'decided' | 'completed'; completedAt: string | null;
-  /** 1: one family-wide notice (receipts decided before per-person routing). 2: `routing.deliveries`. */
-  version: 1 | 2; routing: GuardianSmsRouting | null;
 };
 export class GuardianSmsReceiptUnavailableError extends Error {
   constructor() { super('Guardian SMS receipt unavailable'); this.name = 'GuardianSmsReceiptUnavailableError'; }
@@ -103,41 +57,6 @@ export function guardianSmsNotificationId(receiptId: string): string {
   const hex = createHash('sha256').update(`${uuid.parse(receiptId).toLowerCase()}:guardian-sms:notification`).digest('hex');
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }
-/** Version 2: one stable row id per receipt AND recipient, unguessable without the receipt's seed. */
-export function guardianSmsDeliveryId(receiptId: string, seed: string, recipientUserId: string | null): string {
-  const key = `${uuid.parse(receiptId).toLowerCase()}:${uuid.parse(seed).toLowerCase()}:guardian-sms:notification:${recipientUserId === null ? 'family' : `user:${userId.parse(recipientUserId)}`}`;
-  const hex = createHash('sha256').update(key).digest('hex');
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
-}
-export type GuardianSmsDelivery = {
-  id: string; memberId: string | null; userId: string | null; title: string; body: string | null; urgent: boolean;
-};
-/**
- * Exactly the notification rows this decided receipt owes, for the lane to
- * write and for completion to verify. Version 1 keeps its one family-wide
- * notice (and nothing for a blocked text), byte for byte as before; version 2
- * is the frozen routing.
- */
-export function guardianSmsDeliveries(receipt: GuardianSmsReceipt): GuardianSmsDelivery[] {
-  const { input, decision } = receipt;
-  if (!decision) return unavailable();
-  if (receipt.version === 2) {
-    const routing = routingSchema.parse(receipt.routing);
-    return routing.deliveries.map(delivery => ({ id: guardianSmsDeliveryId(receipt.id, routing.seed, delivery.userId), ...delivery }));
-  }
-  if (receipt.routing !== null) return unavailable();
-  // The same test sms-processing applied before it notified: an emergency is
-  // announced whatever its scam score; everything blocked is not announced.
-  const emergency = decision.status === 'escalated';
-  const blocked = !emergency && (decision.status === 'blocked' || decision.routing_mode_used === 'blocked'
-    || decision.scam_detected && decision.scam_confidence >= 80);
-  if (blocked) return [];
-  const preview = input.body.length > 100 ? `${input.body.slice(0, 100)}…` : input.body;
-  const sender = decision.from_name ?? formatPhone(input.from);
-  return [{ id: guardianSmsNotificationId(receipt.id), memberId: null, userId: null,
-    title: (emergency ? `🚨 Emergency text from ${sender}` : `💬 Text from ${sender}`).trim(), body: preview, urgent: emergency }];
-}
-const canonicalRouting = (routing: GuardianSmsRouting | null): string => (routing === null ? 'null' : JSON.stringify(routingSchema.parse(routing)));
 function sameInput(a: GuardianSmsReceiptInput, b: GuardianSmsReceiptInput): boolean {
   return (Object.keys(inputSchema.shape) as Array<keyof GuardianSmsReceiptInput>).every(key => a[key] === b[key]);
 }
@@ -158,8 +77,7 @@ function validate(raw: unknown, input: GuardianSmsReceiptInput): GuardianSmsRece
       ? row.state !== 'reserved' || row.attempt !== 0 || row.finished_at !== null
       : row.state !== 'succeeded' || row.attempt !== 1 || !timestamp(row.finished_at))) return unavailable();
   return { id: expected.id, revision: output.revision, input, communicationId: stored.communicationId, decision: output.decision,
-    phase: output.phase, completedAt: output.phase === 'completed' ? output.completedAt : null,
-    version: output.version, routing: output.version === 2 ? output.routing : null };
+    phase: output.phase, completedAt: output.phase === 'completed' ? output.completedAt : null };
 }
 
 /** One deadline covers read/write/reconciliation; late transports cannot resume the caller. */
@@ -239,30 +157,19 @@ export function captureGuardianSmsReceipt(client: Client, input: GuardianSmsRece
   });
 }
 
-/**
- * Persist the fresh decision before updating the communication; a decided
- * receipt is immutable. With `routing` (the lane always passes it) the receipt
- * becomes version 2 and the routing is frozen with the decision; without it, a
- * version 1 decision as before.
- */
-export function saveGuardianSmsDecision(client: Client, receipt: GuardianSmsReceipt, decision: GuardianSmsDecision,
-  options?: Options & { routing?: GuardianSmsRouting }): Promise<GuardianSmsReceipt> {
+/** Persist the fresh decision before updating the communication; a decided receipt is immutable. */
+export function saveGuardianSmsDecision(client: Client, receipt: GuardianSmsReceipt, decision: GuardianSmsDecision, options?: Options): Promise<GuardianSmsReceipt> {
   return bounded(options, async signal => {
     const input = inputSchema.parse(receipt.input), nextDecision = decisionSchema.parse(decision), pointer = uuid.parse(receipt.communicationId);
-    const nextRouting = options?.routing === undefined ? null : routingSchema.parse(options.routing);
     const expected = identity(input.smsSid);
     if (receipt.id !== expected.id || !uuid.safeParse(receipt.revision).success) return unavailable();
     const current = await read(client, input, signal);
     if (!current || current.communicationId !== pointer) return unavailable();
-    const same = (saved: GuardianSmsReceipt | null) => !!saved && sameDecision(saved.decision, nextDecision)
-      && canonicalRouting(saved.routing) === canonicalRouting(nextRouting);
-    if (current.decision) { if (!same(current)) return unavailable(); return current; }
+    if (current.decision) { if (!sameDecision(current.decision, nextDecision)) return unavailable(); return current; }
     if (current.revision !== receipt.revision || receipt.decision !== null) return unavailable();
     try {
       await request(signal, () => client.from('ai_tool_calls').update({
-        outputs: nextRouting
-          ? { version: 2, revision: randomUUID(), phase: 'decided', decision: nextDecision, routing: nextRouting }
-          : { version: 1, revision: randomUUID(), phase: 'decided', decision: nextDecision },
+        outputs: { version: 1, revision: randomUUID(), phase: 'decided', decision: nextDecision },
         state: 'succeeded', attempt: 1, finished_at: new Date().toISOString(),
       }).eq('id', expected.id).eq('family_id', input.familyId).eq('tool_name', TOOL).eq('actor_kind', 'system')
         .eq('resource_table', 'guardian_communications').eq('resource_id', pointer).eq('state', 'reserved').eq('attempt', 0)
@@ -273,7 +180,7 @@ export function saveGuardianSmsDecision(client: Client, receipt: GuardianSmsRece
         .select('id').retry(false).abortSignal(signal));
     } catch { /* Reconcile a lost response; never replace a competing decision. */ }
     const saved = await read(client, input, signal);
-    if (!saved || saved.communicationId !== pointer || !same(saved)) return unavailable();
+    if (!saved || saved.communicationId !== pointer || !sameDecision(saved.decision, nextDecision)) return unavailable();
     return saved;
   });
 }
@@ -312,43 +219,42 @@ async function verifyCompletion(client: Client, receipt: GuardianSmsReceipt, sig
       .eq('event_id', input.smsSid).limit(2).retry(false).abortSignal(signal)),
   ]);
   const comm = onlyRow(communication), event = onlyRow(callback);
-  const deliveries = guardianSmsDeliveries(receipt);
   if (comm.id !== communicationId || comm.family_id !== input.familyId || comm.member_id !== input.memberId
     || comm.comm_type !== 'sms_inbound' || comm.direction !== 'inbound' || comm.from_number !== input.from
     || comm.to_number !== input.to || comm.body !== input.body || comm.twilio_sms_sid !== input.smsSid
     || !sameDecision(comm as GuardianSmsDecision, decision)
     || event.event_id !== input.smsSid || event.callback_type !== 'inbound_sms' || event.status !== 'processed'
     || event.error !== null || !timestamp(event.received_at) || !timestamp(event.processed_at)) return unavailable();
-  // Exactly the rows the decided receipt owes (guardianSmsDeliveries): none
-  // for a version 1 blocked text; for version 2, the frozen routing's, a scam
-  // report to a minor's parents included. Each is read on the relation and its
-  // own recipient rather than only by the deterministic ID: a matching row
-  // written before recovery (or before the ID scheme) still counts as this one
-  // and must not cause a second alert. But only a row carrying THIS notice's
-  // title is this one. Other notifications legitimately share the
-  // communication (an emergency escalation's push, a screened call's "📞 Call
-  // from …") and reading one of them as a mismatched copy of this notice
-  // failed every completion for ever. A family-wide notice reads family-wide
-  // rows only: a member's session can file rows addressed only to themselves
-  // (0388), and theirs are never this notice. A notice to one person reads only
-  // rows addressed to that person, which nobody but Bubaly and that person can
-  // write.
-  await Promise.all(deliveries.map(async delivery => {
-    const related = relatedRows(await request(signal, () => {
-      const query = client.from('notifications')
-        .select('id,family_id,user_id,type,title,body,related_type,related_id', { count: 'exact' })
-        .eq('family_id', input.familyId).eq('related_type', 'guardian_communications').eq('related_id', communicationId);
-      return (delivery.userId === null ? query.is('user_id', null) : query.eq('user_id', delivery.userId))
-        .limit(RELATED_NOTIFICATIONS).retry(false).abortSignal(signal);
-    }));
-    const mine = related.filter(row => row.title === delivery.title);
-    if (mine.length !== 1) return unavailable();
-    const notification = mine[0];
-    if (!uuid.safeParse(notification.id).success || notification.family_id !== input.familyId || notification.user_id !== delivery.userId
-      || notification.type !== 'system' || notification.title !== delivery.title
-      || notification.body !== (delivery.body?.trim() || null) || notification.related_type !== 'guardian_communications'
-      || notification.related_id !== communicationId) return unavailable();
-  }));
+  // The same test sms-processing applies before it notifies: an emergency is
+  // announced whatever its scam score; everything blocked is not announced.
+  const emergency = decision.status === 'escalated';
+  const blocked = !emergency && (decision.status === 'blocked' || decision.routing_mode_used === 'blocked'
+    || decision.scam_detected && decision.scam_confidence >= 80);
+  if (blocked) return;
+  // The receipt's own notification, read on the relation rather than only by
+  // the deterministic ID: a matching notification written before recovery (or
+  // before the ID scheme) still counts as this one, and must not cause a second
+  // family alert. But only a row carrying THIS notice's title is this one. Other
+  // notifications legitimately share the communication — an emergency
+  // escalation's push, a screened call's "📞 Call from …" — and reading one of
+  // them as a mismatched copy of this notice failed every completion for ever.
+  // Family-wide rows only, as notifyGuardianSms reads them: a member's session
+  // can file rows addressed only to themselves (0388), and theirs under this
+  // communication are never this notice.
+  const preview = input.body.length > 100 ? `${input.body.slice(0, 100)}…` : input.body;
+  const sender = decision.from_name ?? formatPhone(input.from);
+  const title = (emergency ? `🚨 Emergency text from ${sender}` : `💬 Text from ${sender}`).trim();
+  const related = relatedRows(await request(signal, () => client.from('notifications')
+    .select('id,family_id,user_id,type,title,body,related_type,related_id', { count: 'exact' })
+    .eq('family_id', input.familyId).eq('related_type', 'guardian_communications').eq('related_id', communicationId)
+    .is('user_id', null).limit(RELATED_NOTIFICATIONS).retry(false).abortSignal(signal)));
+  const mine = related.filter(row => row.title === title);
+  if (mine.length !== 1) return unavailable();
+  const notification = mine[0];
+  if (!uuid.safeParse(notification.id).success || notification.family_id !== input.familyId || notification.user_id !== null
+    || notification.type !== 'system' || notification.title !== title
+    || notification.body !== (preview.trim() || null) || notification.related_type !== 'guardian_communications'
+    || notification.related_id !== communicationId) return unavailable();
 }
 
 /** Verify every required durable effect, then preserve the decision in a terminal receipt. */
@@ -356,14 +262,11 @@ export function markGuardianSmsCompleted(client: Client, receipt: GuardianSmsRec
   return bounded(options, async signal => {
     const input = inputSchema.parse(receipt.input), pointer = uuid.parse(receipt.communicationId);
     const decision = decisionSchema.parse(receipt.decision), expected = identity(input.smsSid);
-    const routing = receipt.version === 2 ? routingSchema.parse(receipt.routing) : null;
-    if ((receipt.version !== 1 && receipt.version !== 2) || (receipt.version === 1 && receipt.routing !== null)) return unavailable();
     if (receipt.id !== expected.id || !uuid.safeParse(receipt.revision).success
       || !['decided', 'completed'].includes(receipt.phase)
       || (receipt.phase === 'decided' ? receipt.completedAt !== null : !timestamp(receipt.completedAt))) return unavailable();
     const current = await read(client, input, signal);
-    if (!current || current.communicationId !== pointer || !sameDecision(current.decision, decision)
-      || current.version !== receipt.version || canonicalRouting(current.routing) !== canonicalRouting(routing)) return unavailable();
+    if (!current || current.communicationId !== pointer || !sameDecision(current.decision, decision)) return unavailable();
     if (current.phase === 'completed') {
       if (receipt.phase === 'completed' && (receipt.revision !== current.revision || receipt.completedAt !== current.completedAt)) return unavailable();
       await verifyCompletion(client, current, signal);
@@ -373,21 +276,18 @@ export function markGuardianSmsCompleted(client: Client, receipt: GuardianSmsRec
     await verifyCompletion(client, current, signal);
     try {
       await request(signal, () => client.from('ai_tool_calls').update({
-        outputs: routing
-          ? { version: 2, revision: randomUUID(), phase: 'completed', decision, routing, completedAt: new Date().toISOString() }
-          : { version: 1, revision: randomUUID(), phase: 'completed', decision, completedAt: new Date().toISOString() },
+        outputs: { version: 1, revision: randomUUID(), phase: 'completed', decision, completedAt: new Date().toISOString() },
       }).eq('id', expected.id).eq('family_id', input.familyId).eq('tool_name', TOOL).eq('actor_kind', 'system')
         .eq('resource_table', 'guardian_communications').eq('resource_id', pointer).eq('state', 'succeeded').eq('attempt', 1)
         .eq('idempotency_key', expected.key)
         .is('requested_by', null).is('requested_by_member_id', null).is('run_id', null).is('plan_step_id', null)
         .is('request_id', null).is('conversation_id', null).is('message_id', null).is('locked_at', null)
         .is('duration_ms', null).is('error', null)
-        .contains('outputs', { version: current.version, phase: 'decided', revision: current.revision })
+        .contains('outputs', { version: 1, phase: 'decided', revision: current.revision })
         .select('id').retry(false).abortSignal(signal));
     } catch { /* Reconcile a committed terminal transition after a lost response. */ }
     const saved = await read(client, input, signal);
-    if (!saved || saved.communicationId !== pointer || saved.phase !== 'completed' || !sameDecision(saved.decision, decision)
-      || saved.version !== current.version || canonicalRouting(saved.routing) !== canonicalRouting(routing)) return unavailable();
+    if (!saved || saved.communicationId !== pointer || saved.phase !== 'completed' || !sameDecision(saved.decision, decision)) return unavailable();
     return saved;
   });
 }

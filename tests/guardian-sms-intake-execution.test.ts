@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { guardianSmsDeliveryId, guardianSmsNotificationId } from '@/lib/guardian/sms-receipt';
+import { guardianSmsNotificationId } from '@/lib/guardian/sms-receipt';
 import { at } from './helpers/source-order';
 
 const seam = vi.hoisted(() => ({ client: undefined as unknown as SupabaseClient, factory: vi.fn(), pipeline: vi.fn(), scam: vi.fn(), notify: vi.fn(), scope: vi.fn() }));
@@ -67,8 +67,7 @@ beforeEach(() => {
   policyFailure = null;
   receipts = []; lostReceiptWrite = false; beforeReceiptRead = undefined; beforeReceiptWrite = undefined;
   notifications = []; quietHours = null; lostCommunication = false; nullCommunicationReceipt = false; lostNotification = false; profileCount = undefined;
-  // An adult with no login: the one family-wide notice, as before per-person routing (sms-routing.ts rule 6).
-  members = [{ id: MEMBER, family_id: FAMILY, is_active: true, role: 'adult', user_id: null, display_name: 'Synthetic member' }]; beforeNotificationInsert = undefined;
+  members = [{ id: MEMBER, family_id: FAMILY, is_active: true }]; beforeNotificationInsert = undefined;
   lostDecision = false; nullDecisionReceipt = false; emptyDecisionReceipt = false; failDecisionRead = false;
   beforeDecisionUpdate = undefined; beforeCommunicationRead = undefined;
   held = null;
@@ -867,9 +866,7 @@ describe('shared Guardian SMS recovery through the installed PostgREST SDK', () 
     expect(await resume()).toBe('completed');
     release(); expect((await old).status).toBe(503);
     expect(notifications).toHaveLength(1);
-    // A version 2 receipt names one stable id per receipt AND recipient (here the family-wide row of an adult with no login).
-    const routing = (receipts[0].outputs as { routing: { seed: string } }).routing;
-    expect(notifications[0].id).toBe(guardianSmsDeliveryId(String(receipts[0].id), routing.seed, null));
+    expect(notifications[0].id).toBe(guardianSmsNotificationId(String(receipts[0].id)));
     expect(receipts[0].outputs).toMatchObject({ phase: 'completed' }); expect(event?.status).toBe('processed');
     expect(seam.pipeline).toHaveBeenCalledOnce(); expect(seam.scam).toHaveBeenCalledOnce();
   });

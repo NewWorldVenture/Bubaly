@@ -168,9 +168,7 @@ describe('a correctly signed text, end to end', () => {
     expect(comms[0].status, 'the decision was written, not left pending').toBe('received');
     const notices = db.table('notifications');
     expect(notices).toHaveLength(1);
-    // The number is a child's and the sender is unknown, so the text is kept
-    // and told to household A's parent, never to the child or the whole family.
-    expect(notices[0]).toMatchObject({ family_id: FAMILY_A, user_id: 'u-parent-a', related_type: 'guardian_communications', related_id: comms[0].id });
+    expect(notices[0]).toMatchObject({ family_id: FAMILY_A, user_id: null, related_type: 'guardian_communications', related_id: comms[0].id });
     expect(db.table('guardian_callback_events')).toEqual([expect.objectContaining({ callback_type: 'inbound_sms', status: 'processed' })]);
 
     expect(ofFamily('guardian_communications', FAMILY_B)).toEqual([]);

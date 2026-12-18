@@ -138,7 +138,7 @@ describe('the SMS "add to contacts?" suggestion', () => {
   const suggestionsFor = (phone: string) => db.table('guardian_suggestions').filter((row) => (row.evidence as { phone?: string }).phone === phone);
 
   beforeEach(() => {
-    db.seed('family_members', [{ id: MEMBER, family_id: FAMILY, display_name: 'Member', is_active: true, role: 'adult', user_id: null }]);
+    db.seed('family_members', [{ id: MEMBER, family_id: FAMILY, display_name: 'Kid', is_active: true, role: 'child' }]);
     db.seed('guardian_member_profiles', [{ id: PROFILE, family_id: FAMILY, member_id: MEMBER, guardian_phone: GUARDIAN, is_active: true }]);
     seam.pipeline.mockResolvedValue({
       contactId: null, contactName: null, trustLevel: 'unknown', routingMode: 'voicemail_first', spamScore: 0, scamDetected: false, scamType: null,
