@@ -13301,6 +13301,8 @@
   "securityModule.deleted": "Gelöscht",
   "securityModule.logAlarmTriggersCameraEvents": "Alarmauslösungen, Kameraereignisse, Sensormeldungen und Tests erfassen, um einen klaren Sicherheitsnachweis zu haben.",
   "securityModule.logged": "Erfasst",
+  "securityModule.titleRequired": "Geben Sie dem Ereignis einen Titel.",
+  "securityModule.whenRequired": "Wählen Sie aus, wann es passiert ist.",
   "securityModule.stat.critical": "Kritisch",
   "securityModule.stat.open": "Offen",
   "securityModule.stat.resolved": "Gelöst",

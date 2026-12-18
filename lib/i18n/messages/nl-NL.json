@@ -13301,6 +13301,8 @@
   "securityModule.deleted": "Verwijderd",
   "securityModule.logAlarmTriggersCameraEvents": "Leg alarmmeldingen, camerabeelden, sensorwaarschuwingen en tests vast voor een helder veiligheidsdossier.",
   "securityModule.logged": "Vastgelegd",
+  "securityModule.titleRequired": "Geef de gebeurtenis een titel.",
+  "securityModule.whenRequired": "Kies wanneer het gebeurde.",
   "securityModule.stat.critical": "Kritiek",
   "securityModule.stat.open": "Open",
   "securityModule.stat.resolved": "Opgelost",

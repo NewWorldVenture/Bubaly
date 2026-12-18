@@ -13302,6 +13302,8 @@
   "securityModule.deleted": "Eliminado",
   "securityModule.logAlarmTriggersCameraEvents": "Registe disparos do alarme, eventos das câmaras, alertas dos sensores e testes para ter um registo de segurança claro.",
   "securityModule.logged": "Registado",
+  "securityModule.titleRequired": "Dê um título ao evento.",
+  "securityModule.whenRequired": "Escolha quando aconteceu.",
   "securityModule.stat.critical": "Críticas",
   "securityModule.stat.open": "Abertas",
   "securityModule.stat.resolved": "Resolvidas",

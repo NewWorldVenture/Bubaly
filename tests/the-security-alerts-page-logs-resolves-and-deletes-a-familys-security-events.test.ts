@@ -222,6 +222,20 @@ describe('the Security Alerts page', () => {
       expect(h.toasts.error).toEqual([]);
     });
 
+    it('a resolve shows on the screen at once: the event reads resolved, offers Reopen, and leaves the Open tab', async () => {
+      seedEvents();
+      await click(toggleOf(screen(), 'Back door forced'));
+
+      const after = screen();
+      expect(text(rowOf(after, 'Back door forced'))).toContain(' · resolved');
+      expect(toggleOf(after, 'Back door forced').props.title).toBe(t('dialogTitle.reopen'));
+      expect(text(tab(after, /^open/)).trim()).toBe('open (1)');
+      expect(text(after)).toContain('1 open alert');
+
+      await click(tab(screen(), /^open/));
+      expect(titlesShown(screen())).toEqual(['Kitchen smoke alarm']);
+    });
+
     it('a resolve the database refuses says so and leaves the event open', async () => {
       seedEvents();
       h.fault = (table, calls) => (table === TABLE && calls.includes('update') ? fail : null);
@@ -250,6 +264,14 @@ describe('the Security Alerts page', () => {
       expect(storedByTitle('Kitchen smoke alarm')).toHaveLength(0);
       expect(storedByTitle('Back door forced')).toHaveLength(1);
       expect(h.toasts.success).toEqual([t('securityModule.deleted')]);
+    });
+
+    it('a deleted event leaves the screen at once', async () => {
+      seedEvents();
+      await click(deleteOf(screen(), 'Kitchen smoke alarm'));
+
+      expect(titlesShown(screen())).toEqual(['Back door forced', 'Monthly siren test']);
+      expect(text(tab(screen(), /^open/)).trim()).toBe('open (1)');
     });
 
     it('a delete the database refuses says so and keeps the event', async () => {
@@ -317,6 +339,44 @@ describe('the Security Alerts page', () => {
       });
       expect(h.toasts.success).toEqual([t('securityModule.logged')]);
       expect(dialogs(screen())).toHaveLength(0);
+    });
+
+    it('a logged event shows in the log at once, in its place among the open ones', async () => {
+      seedEvents();
+      await openNew();
+      titled('Garage door left open');
+      await submit(form(screen()));
+
+      const after = screen();
+      expect(titlesShown(after)).toEqual(['Garage door left open', 'Back door forced', 'Kitchen smoke alarm', 'Monthly siren test']);
+      expect(text(after)).toContain('3 open alerts');
+    });
+
+    it('Log it with no title says a title is needed, and saves nothing', async () => {
+      await openNew();
+      type(field(screen(), t('security.title')), '   ');
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([t('securityModule.titleRequired')]);
+      expect(t('securityModule.titleRequired')).not.toBe('securityModule.titleRequired');
+      expect(db.table(TABLE)).toHaveLength(0);
+      expect(dialogs(screen())).toHaveLength(1);
+      expect(logIt(screen()).props.disabled).toBe(false);
+    });
+
+    it('Log it with the When box emptied says when is needed, and saves nothing', async () => {
+      await openNew();
+      titled('Garage door left open');
+      type(field(screen(), t('security.when')), '');
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([t('securityModule.whenRequired')]);
+      expect(t('securityModule.whenRequired')).not.toBe('securityModule.whenRequired');
+      expect(db.table(TABLE)).toHaveLength(0);
+      expect(dialogs(screen())).toHaveLength(1);
+      expect(logIt(screen()).props.disabled).toBe(false);
     });
 
     it('Log it is pending while the save is on its way, and a second submit does not log twice', async () => {

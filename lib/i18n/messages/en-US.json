@@ -13501,6 +13501,8 @@
   "securityModule.deleted": "Deleted",
   "securityModule.logAlarmTriggersCameraEvents": "Log alarm triggers, camera events, sensor alerts and tests to keep a clear safety record.",
   "securityModule.logged": "Logged",
+  "securityModule.titleRequired": "Give the event a title.",
+  "securityModule.whenRequired": "Choose when it happened.",
   "securityModule.stat.open": "Open",
   "securityModule.stat.critical": "Critical",
   "securityModule.stat.thisWeek": "This week",

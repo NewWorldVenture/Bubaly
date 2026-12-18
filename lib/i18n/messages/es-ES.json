@@ -13303,6 +13303,8 @@
   "securityModule.deleted": "Eliminado",
   "securityModule.logAlarmTriggersCameraEvents": "Registra activaciones de alarma, eventos de cámara, avisos de sensores y pruebas para tener un historial de seguridad claro.",
   "securityModule.logged": "Registrado",
+  "securityModule.titleRequired": "Ponle un título al evento.",
+  "securityModule.whenRequired": "Elige cuándo ocurrió.",
   "securityModule.stat.critical": "Críticas",
   "securityModule.stat.open": "Abiertas",
   "securityModule.stat.resolved": "Resueltas",

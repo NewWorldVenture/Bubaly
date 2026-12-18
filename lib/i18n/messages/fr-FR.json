@@ -13303,6 +13303,8 @@
   "securityModule.deleted": "Supprimé",
   "securityModule.logAlarmTriggersCameraEvents": "Consignez déclenchements d’alarme, événements caméra, alertes de capteurs et tests pour garder un historique de sécurité clair.",
   "securityModule.logged": "Enregistré",
+  "securityModule.titleRequired": "Donnez un titre à l’événement.",
+  "securityModule.whenRequired": "Indiquez quand cela s’est produit.",
   "securityModule.stat.critical": "Critiques",
   "securityModule.stat.open": "Ouvertes",
   "securityModule.stat.resolved": "Résolues",
