@@ -161,3 +161,14 @@ commit;
 -- 10. Live delivery is on for the chat.
 select pg_temp.check((select count(*) from pg_publication_tables where pubname = 'supabase_realtime'
   and tablename in ('family_conversations','family_messages','family_chat_bot_actions')) = 3, 'chat tables are published for live delivery');
+
+-- 11. Leave nothing behind. Other probes assert the schema's own rows, and the
+--     replay rehearsal re-applies 0163's kind check, which a leftover bot note
+--     would violate.
+reset role;
+select set_config('request.jwt.claims', '', false);
+delete from public.families where id in ('f0000000-0000-4fcb-8fcb-000000000001', 'f0000000-0000-4fcb-8fcb-000000000002');
+delete from auth.users where id in ('a0000000-0000-4fcb-8fcb-00000000000a','b0000000-0000-4fcb-8fcb-00000000000b',
+  'c0000000-0000-4fcb-8fcb-00000000000c','d0000000-0000-4fcb-8fcb-00000000000d','e0000000-0000-4fcb-8fcb-00000000000e');
+select pg_temp.check(not exists (select 1 from public.family_messages where kind = 'bot_note')
+  and not exists (select 1 from public.family_chat_bot_actions), 'the synthetic household leaves no bot rows behind');
