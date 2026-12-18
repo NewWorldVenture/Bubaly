@@ -276,6 +276,31 @@ describe('the profile card', () => {
     expect(field(screen(), t('settings.firstName')).props.value).toBe('Ada');
   });
 
+  it('CONTROL-A644803C9084 a saved first name is the name the Family tab lists for you', async () => {
+    // What updateMyProfileAction does on the server: the member row is renamed too.
+    actions.profile.mockImplementation(async ({ firstName }: { firstName: string }) => {
+      await db.from('family_members').update({ display_name: firstName }).eq('user_id', 'user-1');
+      return { ok: true };
+    });
+    change(field(await loaded(), t('settings.firstName')), 'Augusta');
+    await submit(profileForm(screen()));
+    expect(stored(MUM.id).display_name).toBe('Augusta');
+
+    await click(tabNamed(screen(), t('settingsModule.tabFamily')));
+    expect(roster(screen())).toEqual([`Dad${t('trustRole.parent')}`, `Augusta${t('trustRole.parent')}You`, `Kit${t('trustRole.teen')}`]);
+  });
+
+  it('CONTROL-A644803C9084 CONTROL-5F6C2101F288 a save that never reaches the server is reported and Save profile is usable again', async () => {
+    actions.profile.mockRejectedValueOnce(new Error('network down'));
+    await submit(profileForm(await loaded()));
+    expect(h.toasts).toEqual({ success: [], error: [t('errors.thatChangeWasNotSaved')] });
+    expect(submitButton(profileForm(screen())).props).toMatchObject({ disabled: false, 'data-loading': false });
+
+    actions.profile.mockResolvedValue({ ok: true });
+    await submit(profileForm(screen()));
+    expect(h.toasts.success).toEqual([t('settingsModule.profileUpdated')]);
+  });
+
   it('CONTROL-A644803C9084 an account with no profile row yet starts from the member name', async () => {
     db.replace('profiles', []);
     const tree = await loaded();
@@ -439,6 +464,20 @@ describe('the default dashboard card', () => {
     expect(dashboardChoice(after, 'Caregiver Dashboard').props.disabled).toBe(false);
     expect(h.toasts).toEqual({ success: [], error: ['Not signed in'] });
   });
+
+  it('CONTROL-E0BC123ABD50 a choice that never reaches the server is reported, goes back, and can be made again', async () => {
+    actions.dashboard.mockRejectedValueOnce(new Error('network down'));
+    await click(dashboardChoice(await loaded(), 'Family Dashboard'));
+    const after = screen();
+    expect(h.toasts).toEqual({ success: [], error: [t('errors.thatChangeWasNotSaved')] });
+    expect([isChosen(dashboardChoice(after, 'Parent Dashboard')), isChosen(dashboardChoice(after, 'Family Dashboard'))]).toEqual([true, false]);
+    expect([dashboardChoice(after, 'Parent Dashboard').props.disabled, dashboardChoice(after, 'Family Dashboard').props.disabled]).toEqual([false, false]);
+
+    actions.dashboard.mockResolvedValue({ ok: true });
+    await click(dashboardChoice(after, 'Family Dashboard'));
+    expect(isChosen(dashboardChoice(screen(), 'Family Dashboard'))).toBe(true);
+    expect(h.toasts.success).toEqual([t('settingsModule.defaultDashboardUpdated')]);
+  });
 });
 
 describe('the family name card', () => {
@@ -451,6 +490,8 @@ describe('the family name card', () => {
     await submit(nameForm, { name: '  Rivera-Okafor household ' });
     expect(db.table('families').map((f) => [f.id, f.name])).toEqual([[FAMILY, 'Rivera-Okafor household']]);
     expect(h.toasts).toEqual({ success: [t('settingsModule.familyNameUpdated')], error: [] });
+    // The page is reloaded so the box, and the sidebar, take the new name.
+    expect(reload).toHaveBeenCalledTimes(1);
 
     // The database refuses the write.
     faultOn = (table, calls) => (table === 'families' && calls.some((c) => c.method === 'update') ? fail : null);
@@ -463,6 +504,8 @@ describe('the family name card', () => {
     await submit(form(screen()), { name: 'Nobody home' });
     expect(h.toasts.error).toEqual([describeDbError(fail), t('errors.thatChangeWasNotSaved')]);
     expect(h.toasts.success).toHaveLength(1);
+    // Neither failure reloads its own message away.
+    expect(reload).toHaveBeenCalledTimes(1);
   });
 
   it('CONTROL-1B46D94302E1 only a parent is offered the family name form', async () => {
