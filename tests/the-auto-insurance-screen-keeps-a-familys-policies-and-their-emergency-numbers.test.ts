@@ -11,8 +11,9 @@
 // write is what the family would see.
 //
 // Only module boundaries are replaced: the session (requireUserContext), the
-// server Supabase client, next/cache, the locale provider and the UI primitives
-// (plain host elements).
+// server Supabase client, next/cache, the confirm dialog (it answers
+// `h.confirmAnswer` and records what it was asked), the locale provider and the
+// UI primitives (plain host elements).
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -24,13 +25,19 @@ import { resetHookSlots } from './helpers/hook-slots';
 import { FAMILY_A, FAMILY_B, userIdOf } from './helpers/role-callers';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
-const server = vi.hoisted(() => ({ client: null as unknown, revalidated: [] as string[], stale: true }));
+const server = vi.hoisted(() => ({
+  client: null as unknown, revalidated: [] as string[], stale: true,
+  asked: [] as { title: string; body?: string; confirmLabel?: string }[],
+}));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { server.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/ui/states', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/lib/supabase/auth', async () => {
   const { contextFor } = await import('./helpers/role-callers');
@@ -90,6 +97,8 @@ beforeEach(() => {
   server.client = withFaults(db, (table, calls) => faultOn?.(table, calls) ?? null);
   server.revalidated = [];
   server.stale = true;
+  server.asked = [];
+  h.confirmAnswer = true;
   props = { policies: [], vehicles: [] };
   h.timeZone = 'America/New_York';
   vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -426,6 +435,8 @@ describe('the auto insurance screen', () => {
       expect(dialogTitles(after)).toEqual([t('dialogTitle.addPolicy')]);
       expect(alerts(after)).toHaveLength(1);
       expect(alerts(after)[0]).not.toBe('');
+      // The dialog covers the page: the reason is in the dialog, on the form.
+      expect(alerts(form(after))).toEqual(alerts(after));
       expect(has(after, 'Harbor Insurance')).toBe(false);
 
       // The next try goes through, and the complaint goes with it.
@@ -435,6 +446,20 @@ describe('the auto insurance screen', () => {
       expect(dialogs(saved)).toHaveLength(0);
       expect(alerts(saved)).toEqual([]);
       expect(has(saved, 'Harbor Insurance')).toBe(true);
+    });
+
+    it('CONTROL-4199B254A034 CONTROL-BBE0C2857EF2 leaving the dialog after a refused save takes the complaint with it', async () => {
+      const adding = await openAdd();
+      faultOn = (table, calls) => (table === TABLE && writes(calls) ? { code: 'XX000', message: 'database unavailable' } : null);
+      await submit(adding, new Map<Node, string | boolean>([[control(adding, L('provider')), 'Harbor Insurance']]));
+      const refused = await screen();
+      expect(alerts(form(refused))).toHaveLength(1);
+
+      await (dialogs(refused)[0].props.onClose as () => void)();
+
+      const closed = await screen();
+      expect(dialogs(closed)).toHaveLength(0);
+      expect(alerts(closed)).toEqual([]);
     });
 
     it('CONTROL-BBE0C2857EF2 the dialog\'s own close puts it away without saving', async () => {
@@ -579,6 +604,7 @@ describe('the auto insurance screen', () => {
 
       await click(deletes[1]);
 
+      expect(server.asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Zenith Auto' }), body: t('confirm.cannotBeUndone'), confirmLabel: L('delete') }]);
       expect(live().map((row) => row.id).sort()).toEqual(['policy-1', 'policy-b']);
       expect(stored().find((row) => row.id === 'policy-2')).toMatchObject({ updated_by: PARENT });
       expect(server.revalidated).toContain(PAGE);
@@ -587,6 +613,37 @@ describe('the auto insurance screen', () => {
       expect(has(after, 'Acme Mutual')).toBe(true);
       expect(allByName(after, L('delete'), 'button')).toHaveLength(1);
       expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-E869D525E972 the Delete button asks first, naming the policy, and a decline deletes nothing', async () => {
+      db.seed(TABLE, [ACME, ZENITH]);
+      h.confirmAnswer = false;
+
+      await click(allByName(await screen(), L('delete'), 'button')[0]);
+
+      expect(server.asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Acme Mutual' }), body: t('confirm.cannotBeUndone'), confirmLabel: L('delete') }]);
+      expect(live().map((row) => row.id).sort()).toEqual(['policy-1', 'policy-2']);
+      expect(stored().find((row) => row.id === 'policy-1')).toMatchObject({ claims_phone: '+15551230001', provider: 'Acme Mutual' });
+      expect(server.revalidated).toEqual([]);
+      const after = await screen();
+      expect(has(after, 'Acme Mutual')).toBe(true);
+      expect(allByName(after, L('delete'), 'button')).toHaveLength(2);
+      expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-E869D525E972 a refused delete\'s complaint is shown on the page and is not carried into the Add policy dialog', async () => {
+      db.seed(TABLE, [ACME]);
+      const tree = await screen();
+      faultOn = (table, calls) => (table === TABLE && writes(calls) ? { code: 'XX000', message: 'database unavailable' } : null);
+      await click(byName(tree, L('delete'), 'button'));
+      const refused = await screen();
+      expect(alerts(refused)).toHaveLength(1);
+
+      await click(byName(refused, L('addPolicy'), 'button'));
+
+      const adding = await screen();
+      expect(dialogTitles(adding)).toEqual([t('dialogTitle.addPolicy')]);
+      expect(alerts(adding)).toEqual([]);
     });
 
     it('CONTROL-E869D525E972 a delete the database refuses leaves the policy on the screen and says why', async () => {
