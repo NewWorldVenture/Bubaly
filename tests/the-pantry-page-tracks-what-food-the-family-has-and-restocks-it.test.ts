@@ -348,6 +348,91 @@ describe('the pantry page', () => {
     });
   });
 
+  describe('removing asks first', () => {
+    it('the Remove button asks, naming the item, and a declined question removes nothing', async () => {
+      seed(MILK, RICE);
+      h.confirmAnswer = false;
+
+      await click(byName(row(screen(), 'Rice'), t('pantry.remove'), 'button'));
+
+      expect(session.confirms).toEqual([{ title: t('confirm.removeNamed', { name: 'Rice' }), body: t('confirm.cannotBeUndone') }]);
+      expect(session.confirms[0].title).toBe('Remove “Rice”?');
+      expect(stored('rice')).toMatchObject(RICE);
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(has(screen(), 'Rice')).toBe(true);
+
+      h.confirmAnswer = true;
+      await click(byName(row(screen(), 'Rice'), t('pantry.remove'), 'button'));
+      expect(session.confirms).toHaveLength(2);
+      expect(stored('rice')).toBeUndefined();
+      expect(has(screen(), 'Rice')).toBe(false);
+    });
+
+    it('Used it up asks, naming the item, and a declined question removes nothing', async () => {
+      seed(MILK, RICE);
+      h.confirmAnswer = false;
+      const usedUp = (tree: ReactNode) => nodes(card(tree, t('pantry.useItSoon'))).filter((node) => node.type === 'button' && node.props.title === t('pantry.usedItUp'));
+
+      await click(usedUp(screen())[0]);
+
+      expect(session.confirms).toEqual([{ title: t('confirm.removeNamed', { name: 'Milk' }), body: t('confirm.cannotBeUndone') }]);
+      expect(stored('milk')).toMatchObject(MILK);
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(text(card(screen(), t('pantry.useItSoon')))).toContain('Milk');
+
+      h.confirmAnswer = true;
+      await click(usedUp(screen())[0]);
+      expect(stored('milk')).toBeUndefined();
+      expect(has(screen(), 'Milk')).toBe(false);
+    });
+  });
+
+  describe('when the server cannot be reached at all', () => {
+    const offline = () => new TypeError('Failed to fetch');
+
+    it('the − and + buttons say the item could not be updated and leave the count alone', async () => {
+      seed(MILK);
+      session.down = offline();
+
+      await click(byName(row(screen(), 'Milk'), t('pantry.decrease'), 'button'));
+      await click(byName(row(screen(), 'Milk'), t('pantry.increase'), 'button'));
+
+      const reason = describeDbError(session.down, t('actions.couldNotUpdateThatItem'));
+      expect(reason).toMatch(/\S/);
+      expect(h.toasts.error).toEqual([reason, reason]);
+      expect(stored('milk')).toMatchObject({ quantity: 2 });
+      expect(text(row(screen(), 'Milk'))).toContain('2 gal');
+    });
+
+    it('the Remove and Used it up buttons say the item could not be removed and keep it', async () => {
+      seed(MILK);
+      session.down = offline();
+
+      await click(byName(row(screen(), 'Milk'), t('pantry.remove'), 'button'));
+      await click(nodes(card(screen(), t('pantry.useItSoon'))).filter((node) => node.type === 'button' && node.props.title === t('pantry.usedItUp'))[0]);
+
+      const reason = describeDbError(session.down, t('actions.couldNotRemoveThatItem'));
+      expect(h.toasts.error).toEqual([reason, reason]);
+      expect(h.toasts.success).toEqual([]);
+      expect(stored('milk')).toMatchObject(MILK);
+      expect(has(screen(), 'Milk')).toBe(true);
+    });
+
+    it('Restock all and Add all to grocery list say the items could not be added', async () => {
+      seed(MILK, RICE);
+      const down = offline();
+      grocery.add.mockRejectedValue(down);
+
+      await click(byName(card(screen(), t('pantry.useItSoon')), new RegExp(t('pantry.restockAll')), 'button'));
+      await click(byName(card(screen(), t('pantry.runningLow')), new RegExp(t('pantry.addAllToGroceryList')), 'button'));
+
+      const reason = describeDbError(down, t('actions.couldNotAddThoseItems'));
+      expect(h.toasts.error).toEqual([reason, reason]);
+      expect(h.toasts.success).toEqual([]);
+      expect(grocery.add).toHaveBeenCalledTimes(2);
+    });
+  });
+
   describe('the item editor', () => {
     it('CONTROL-E94AD5D6AED5 the dialog is titled for adding or editing and its own close dismisses it without saving', async () => {
       seed(MILK);
