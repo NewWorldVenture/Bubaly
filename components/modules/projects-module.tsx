@@ -501,8 +501,8 @@ function ProjectDetail({ project, familyId, userId, members, contractors, materi
         </div>
 
         <div className="flex items-center gap-2 border-b border-border" role="tablist">
-          <button role="tab" aria-selected={tab === 'materials'} onClick={() => setTab('materials')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'materials' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.materials')}{mt.count})</button>
-          <button role="tab" aria-selected={tab === 'quotes'} onClick={() => setTab('quotes')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'quotes' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.quotes')}{quotes.length})</button>
+          <button role="tab" aria-selected={tab === 'materials'} onClick={() => setTab('materials')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'materials' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.materialsTab', { count: mt.count })}</button>
+          <button role="tab" aria-selected={tab === 'quotes'} onClick={() => setTab('quotes')} className={cn('-mb-px border-b-2 px-3 py-2 text-sm coarse:min-h-11', tab === 'quotes' ? 'border-brand text-brand-text' : 'border-transparent text-muted hover:text-fg')}>{tr('projects.quotesTab', { count: quotes.length })}</button>
           <span className="ml-auto flex items-center gap-1 pb-1">
             {tab === 'materials' && templates.length > 0 && <Button size="sm" variant="secondary" onClick={suggestMaterials} loading={suggesting}><Wand2 className="h-3.5 w-3.5" /> {tr('projects.suggest')}</Button>}
             {tab === 'materials' ? <Button size="sm" onClick={() => setMaterialForm({ open: true, material: null })}><Plus className="h-3.5 w-3.5" /> {tr('projects.material')}</Button> : <Button size="sm" onClick={() => setQuoteForm({ open: true, quote: null })}><Plus className="h-3.5 w-3.5" /> {tr('projects.quote')}</Button>}
@@ -521,7 +521,7 @@ function ProjectDetail({ project, familyId, userId, members, contractors, materi
                     <p className={cn('truncate text-sm', m.is_purchased && 'text-muted line-through')}>{m.name} <span className="text-xs text-muted">×{m.quantity}{m.unit ? ` ${m.unit}` : ''}</span></p>
                     <p className="text-[11px] text-muted">{money(materialLineCents(m))}{m.is_purchased && m.actual_cost_cents !== null && m.est_cost_cents !== null && m.actual_cost_cents !== m.est_cost_cents ? ` (est. ${money(Math.round(m.est_cost_cents * m.quantity))})` : ''}{m.store ? ` · ${m.store}` : ''}</p>
                   </div>
-                  {m.url && <a href={safeWebLink(m.url) ?? undefined} target="_blank" rel="noreferrer" aria-label={tr('projects.openLink')} className="rounded-lg p-1.5 text-muted hover:text-fg"><ExternalLink className="h-4 w-4" /></a>}
+                  {safeWebLink(m.url) && <a href={safeWebLink(m.url) ?? undefined} target="_blank" rel="noreferrer" aria-label={tr('projects.openLink')} className="rounded-lg p-1.5 text-muted hover:text-fg"><ExternalLink className="h-4 w-4" /></a>}
                   <button onClick={() => setMaterialForm({ open: true, material: m })} aria-label={tr('itemAction.edit', { name: m.name })} className="rounded-lg p-1.5 text-muted hover:text-fg"><Pencil className="h-4 w-4" /></button>
                   <button onClick={() => deleteMaterial(m)} aria-label={tr('itemAction.delete', { name: m.name })} className="rounded-lg p-1.5 text-muted hover:text-rose-400"><Trash2 className="h-4 w-4" /></button>
                 </li>

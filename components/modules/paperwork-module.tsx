@@ -18,6 +18,7 @@ import {
   draftPaperworkReplyAction,
 } from '@/app/(app)/dashboard/paperwork/actions';
 import { useToast } from '@/components/ui/toast';
+import { useApp } from '@/components/app/app-context';
 import { reportRefusal } from '@/lib/auth/step-up-client';
 import { refusalForThrown } from '@/lib/actions/refusal';
 import { cn } from '@/lib/utils/cn';
@@ -70,6 +71,10 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
   // each action's amount, for the member looking at it (I18N-003).
   const reader: PaperworkReader = { locale: useLocale().code, t };
   const router = useRouter();
+  // A guest is view-only (roles.ts, 0464): every action below refuses one, so
+  // the inbox does not offer a guest what it would only refuse. Reading a
+  // reply that was drafted earlier is not a write and stays.
+  const readOnly = useApp().role === 'guest';
   const [filter, setFilter] = useState<(typeof FILTERS)[number]['key']>('needs_action');
   const [composerOpen, setComposerOpen] = useState(false);
   const composerToggle = useRef<HTMLButtonElement>(null);
@@ -82,12 +87,21 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
   const draftReply = (itemId: string) => {
     setBusyKey(`draft:${itemId}`);
     startTransition(async () => {
-      const res = await draftPaperworkReplyAction(itemId);
-      setBusyKey(null);
-      if (res.ok) { setDrafts((d) => ({ ...d, [itemId]: res.draft })); setOpenDraft(itemId); success(t('paperworkModule.aiDraftedAReply')); }
-      // A refusal for the two-step code carries `stepUp`; reportRefusal shows
-      // the sentence and takes the family to the code page, and back here.
-      else reportRefusal(res, toastError);
+      // The draft action answers its refusals, but the call itself can still
+      // throw (the session ended, the request never arrived). Uncaught, that
+      // skipped `setBusyKey(null)`: the button read "Drafting…", disabled, for
+      // good, and nothing was said — as materialize and setStatus once did.
+      try {
+        const res = await draftPaperworkReplyAction(itemId);
+        if (res.ok) { setDrafts((d) => ({ ...d, [itemId]: res.draft })); setOpenDraft(itemId); success(t('paperworkModule.aiDraftedAReply')); }
+        // A refusal for the two-step code carries `stepUp`; reportRefusal shows
+        // the sentence and takes the family to the code page, and back here.
+        else reportRefusal(res, toastError);
+      } catch (err) {
+        toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+      } finally {
+        setBusyKey(null);
+      }
     });
   };
   const copyDraft = async (text: string) => {
@@ -154,14 +168,14 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
           <p className="mt-1 max-w-xl text-sm text-muted">{t('paperworkModule.pasteAnySlipFormOr')}</p>
           {ownOnly && <p className="mt-1 max-w-xl text-xs text-muted">{t('householdMoney.onlyWhatYouAdded')}</p>}
         </div>
-        <button
+        {!readOnly && <button
           ref={composerToggle}
           onClick={() => setComposerOpen((v) => !v)}
           className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 coarse:min-h-11"
         >
           {composerOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {composerOpen ? 'Close' : 'Add paperwork'}
-        </button>
+        </button>}
       </header>
 
       {/* Composer */}
@@ -172,8 +186,11 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
             the toggle that opened it rather than letting it fall to <body> —
             but only while that composer still holds it, so a late save never
             pulls focus from wherever the reader has gone since. A save from a
-            composer already closed does neither: it must not close a new one. */}
-        <Composer onDone={(ownsFocus) => { setComposerOpen(false); if (ownsFocus) composerToggle.current?.focus(); }} />
+            composer already closed does neither: it must not close a new one.
+            The letter is filed under Needs action, so that is the chip the
+            inbox shows next, as a captured file's does: pasted from any other
+            chip, it used to close the form onto a list the letter was not in. */}
+        <Composer onDone={(ownsFocus) => { setComposerOpen(false); setFilter('needs_action'); if (ownsFocus) composerToggle.current?.focus(); }} />
       </div>}
 
       {/* Filter chips */}
@@ -275,7 +292,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                               <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-emerald-400">
                                 <Check className="h-3 w-3" /> {a.materialized_as === 'calendar_event' ? 'On calendar' : 'Reminder set'}
                               </span>
-                            ) : (
+                            ) : !readOnly && (
                               <button
                                 onClick={() => materialize(it.id, i)}
                                 disabled={pending && busy}
@@ -296,6 +313,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                   {!partial && it.status !== 'archived' && (() => {
                     const draft = drafts[it.id] ?? draftFromMeta(it.meta);
                     const drafting = busyKey === `draft:${it.id}`;
+                    if (readOnly && !draft) return null;
                     return (
                       <div className="mt-3">
                         <button
@@ -320,7 +338,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                   })()}
 
                   {/* Row actions */}
-                  <div className="mt-3 flex items-center gap-2">
+                  {!readOnly && <div className="mt-3 flex items-center gap-2">
                     {it.status !== 'done' && it.status !== 'archived' && (
                       <button onClick={() => setStatus(it.id, 'done')} disabled={busyItem}
                         className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
@@ -338,7 +356,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                         <RotateCcw className="h-3.5 w-3.5" /> {t('paperwork.reopen')}
                       </button>
                     )}
-                  </div>
+                  </div>}
                 </div>
               </div>
             </article>

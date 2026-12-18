@@ -2,6 +2,7 @@ name: Move-date SQL runtime
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - '.github/workflows/move-date-recalculation-runtime.yml'
@@ -21,7 +22,8 @@ concurrency:
 jobs:
   postgres-contract:
     name: PostgreSQL move-date transaction contract
-    if: github.repository == 'NewWorldVenture/Bubaly' && github.event.pull_request.head.repo.full_name == github.repository
+    # Draft PRs skip this job (it queued ~40 Postgres runs per push); marking the PR ready runs it.
+    if: ${{ !github.event.pull_request.draft && (github.repository == 'NewWorldVenture/Bubaly' && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:

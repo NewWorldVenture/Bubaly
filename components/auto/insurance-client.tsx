@@ -16,6 +16,7 @@ import { Modal } from '@/components/ui/modal';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/home/field';
 import { EmptyState } from '@/components/ui/states';
+import { useConfirm } from '@/components/ui/confirm';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { useFamilyClock } from '@/components/i18n/use-format';
 import { formatCents } from '@/lib/wallet/ledger';
@@ -85,23 +86,36 @@ export function InsuranceClient({ policies, vehicles, ownOnly = false }: { polic
   const [editing, setEditing] = useState<Policy | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page: one message, in the place being looked
+  // at. Opening or leaving the dialog starts clean, so neither is shown for the
+  // other's action.
+  const openDialog = (policy: Policy | null) => { clear(); setEditing(policy); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  // A delete blanks the policy's numbers and nothing restores it: ask first.
+  const remove = async (p: Policy) => {
+    const name = p.provider ?? p.policy_number ?? t('insuranceClient.autoInsurance');
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('insuranceClient.delete') }))) return;
+    start(async () => { await run(() => deletePolicyAction(p.id)); });
+  };
   const vName = (id: string | null) => { const v = vehicles.find((x) => x.id === id); return v ? vehicleLabel(v) : null; };
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-sm font-semibold">{t('insuranceClient.autoInsurance')}</h2>
           <p className="text-xs text-muted">{t('insuranceClient.fullPolicyDetailsPlusAOne')}</p>
           {ownOnly && <p className="text-xs text-muted">{t('householdMoney.onlyWhatYouAdded')}</p>}
         </div>
-        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('insuranceClient.addPolicy')}</Button>
+        <Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('insuranceClient.addPolicy')}</Button>
       </div>
 
       {policies.length === 0 ? (
-        <EmptyState icon={ShieldCheck} title={t('insuranceClient.noPoliciesYet')} description={t('insuranceClient.addYourAutoPolicySo')} action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('insuranceClient.addPolicy')}</Button>} />
+        <EmptyState icon={ShieldCheck} title={t('insuranceClient.noPoliciesYet')} description={t('insuranceClient.addYourAutoPolicySo')} action={<Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('insuranceClient.addPolicy')}</Button>} />
       ) : (
         <div className="space-y-3">
           {policies.map((p) => {
@@ -132,8 +146,8 @@ export function InsuranceClient({ policies, vehicles, ownOnly = false }: { polic
                 {isOpen && <PolicyDetails policy={p} />}
 
                 <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                  <button onClick={() => { setEditing(p); setOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('insuranceClient.edit')}</button>
-                  <button onClick={() => start(async () => { await run(() => deletePolicyAction(p.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('insuranceClient.delete')}</button>
+                  <button onClick={() => openDialog(p)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('insuranceClient.edit')}</button>
+                  <button onClick={() => remove(p)} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('insuranceClient.delete')}</button>
                 </div>
               </Card>
             );
@@ -143,7 +157,7 @@ export function InsuranceClient({ policies, vehicles, ownOnly = false }: { polic
 
       <p className="inline-flex items-start gap-1 text-[11px] text-muted"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {t('insuranceClient.storedPrivatelyForYourFamilyOnly')}</p>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('dialogTitle.editPolicy') : t('dialogTitle.addPolicy')}>
+      <Modal open={open} onClose={closeDialog} title={editing ? t('dialogTitle.editPolicy') : t('dialogTitle.addPolicy')}>
         <form action={(fd) => start(async () => { if (await run(() => savePolicyAction(fd))) setOpen(false); })} className="space-y-3">
           {editing && <input type="hidden" name="id" value={editing.id} />}
           <div className="grid grid-cols-2 gap-3">
@@ -176,7 +190,8 @@ export function InsuranceClient({ policies, vehicles, ownOnly = false }: { polic
             <label className="mt-6 flex items-center gap-2 text-sm"><input type="checkbox" name="is_active" defaultChecked={editing?.is_active ?? true} /> {t('insuranceClient.activePolicy')}</label>
           </div>
           <Field label={t('insuranceClient.notes')}><Textarea name="notes" rows={2} defaultValue={editing?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t('insuranceClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{t('insuranceClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add policy'}</Button></div>
         </form>
       </Modal>
     </div>

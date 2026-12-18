@@ -550,8 +550,11 @@ function CallDetail({ call, familyId, userId, onClose }: {
   const st = STATUS_CONFIG[call.status] ?? STATUS_CONFIG.screened;
   const cls = CLASS_CONFIG[call.classification] ?? CLASS_CONFIG.unknown;
   const actions = call.action_items as string[];
-  const [addedItems, setAddedItems] = useState<Set<number>>(new Set());
-  const [busyItem, setBusyItem] = useState<number | null>(null);
+  // Keyed by CALL AND INDEX for the same reason as `reminderIds` below: this
+  // instance outlives a change of `call`, so an index alone would carry one
+  // call's "Added" onto the next call's item in the same position.
+  const [addedItems, setAddedItems] = useState<Set<string>>(new Set());
+  const [busyItem, setBusyItem] = useState<string | null>(null);
   // One submission id per action item, keyed by CALL AND INDEX — not index alone.
   //
   // `<CallDetail call={selected} />` is rendered without a `key`, so selecting a
@@ -562,12 +565,13 @@ function CallDetail({ call, familyId, userId, onClose }: {
   // the exact failure the idempotency key is here to prevent, caused by the key.
   const reminderIds = useRef<Record<string, string>>({});
 
-  const callerLabel = call.contact?.name ?? call.caller_name ?? call.caller_number ?? 'caller';
+  const callerLabel = call.contact?.name ?? call.caller_name ?? call.caller_number ?? tr('frontDesk.unknownCaller');
 
   // One-tap: turn a call action item into a family reminder.
   async function addReminder(text: string, i: number) {
     if (busyItem !== null) return;
-    setBusyItem(i);
+    const itemKey = `${call.id}:${i}`;
+    setBusyItem(itemKey);
     // One id per action item, so tapping the same item again after a failure is
     // the same reminder while a different item is a different one.
     // Through the service. The raw insert sent `status: 'pending'` and, off the
@@ -583,7 +587,7 @@ function CallDetail({ call, familyId, userId, onClose }: {
     });
     setBusyItem(null);
     if (!result.ok) { toastError(result.error); return; }
-    setAddedItems(prev => new Set(prev).add(i));
+    setAddedItems(prev => new Set(prev).add(itemKey));
     success(tr('frontDeskModule.addedToReminders'));
   }
 
@@ -647,7 +651,7 @@ function CallDetail({ call, familyId, userId, onClose }: {
             </div>
             <div className="space-y-1.5">
               {actions.map((a, i) => {
-                const added = addedItems.has(i);
+                const added = addedItems.has(`${call.id}:${i}`);
                 return (
                   <div key={i} className="flex items-center gap-2 rounded-lg bg-amber-500/10 border border-amber-500/20 px-3 py-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-400 flex-shrink-0" />
@@ -656,7 +660,7 @@ function CallDetail({ call, familyId, userId, onClose }: {
                       className={cn('flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-semibold transition flex-shrink-0',
                         added ? 'text-green-400' : 'bg-amber-500/15 text-amber-400 hover:bg-amber-500/25')}>
                       {added ? <><Check className="h-3 w-3" /> {tr('frontDesk.added')}</>
-                        : busyItem === i ? <Loader2 className="h-3 w-3 animate-spin" />
+                        : busyItem === `${call.id}:${i}` ? <Loader2 className="h-3 w-3 animate-spin" />
                         : <><Bell className="h-3 w-3" /> {tr('frontDesk.remind')}</>}
                     </button>
                   </div>
