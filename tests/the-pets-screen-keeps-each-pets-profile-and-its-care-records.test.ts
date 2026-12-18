@@ -21,6 +21,7 @@ import { describeDbError } from '@/lib/supabase/errors';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { allByName, byName, click, form, has, nodes, render, submit, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { at } from './helpers/source-order';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 
@@ -342,8 +343,8 @@ describe('the pets screen', () => {
       expect(shown).toContain('Allergic to chicken');
       expect(shown).toContain('Sep 1, 2026 · 1 ml');
       expect(shown).toContain(`${t('pets.next')} Sep 1, 2027`);
-      expect(shown.indexOf('Rabies shot')).toBeGreaterThan(-1);
-      expect(shown.indexOf('Nail trim')).toBeGreaterThan(shown.indexOf('Rabies shot'));
+      expect(at(shown, 'Rabies shot')).toBeGreaterThan(-1);
+      expect(at(shown, 'Nail trim')).toBeGreaterThan(at(shown, 'Rabies shot'));
       expect(shown).not.toContain('Dental check');
       expect(allByName(dialog, t('pets.deleteRecord'), 'button')).toHaveLength(2);
     });
@@ -499,7 +500,7 @@ describe('the pets screen', () => {
       expect(shown).toContain('Flea drops');
       expect(shown).toContain(`${t('pets.next')} Oct 20, 2026`);
       // Newest first, above the visit that was already on file.
-      expect(shown.indexOf('Flea drops')).toBeLessThan(shown.indexOf('Dental check'));
+      expect(at(shown, 'Flea drops')).toBeLessThan(at(shown, 'Dental check'));
       expect(allByName(dialog, t('pets.deleteRecord'), 'button')).toHaveLength(2);
     });
 
