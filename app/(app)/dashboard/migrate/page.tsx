@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import { Import, ShieldCheck, Zap, History } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, Import, ShieldCheck, Zap, History } from 'lucide-react';
 import { requireFeature } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/app/page-header';
 import { MigrateWizard } from '@/components/migrate/migrate-wizard';
+import { PasteAnything } from '@/components/migrate/paste-anything';
 import { competitorByKey } from '@/lib/migrate/competitors';
 import { getFormat } from '@/lib/utils/format-server';
 import { ErrorState } from '@/components/ui/states';
@@ -17,8 +19,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = 'force-dynamic';
 
-export default async function MigratePage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+
+export default async function MigratePage({ searchParams }: { searchParams: SearchParams }) {
   const t = await getTranslations();
+  const params = await searchParams;
+  // Opened from setup ("Switching from another app?"): say where they are and
+  // give them the way back. Any other value is ignored.
+  const fromOnboarding = one(params.from) === 'onboarding';
+  // ?app=ohai opens that app's steps directly; an unknown key shows the list.
+  const appKey = one(params.app);
+  const initialSource = appKey && competitorByKey(appKey) ? appKey : undefined;
   const ctx = await requireFeature('/dashboard/migrate');
   // The family's zone, not the server's. These were the bare exports, which
   // format in the RUNTIME's zone — UTC on Vercel — so this page printed
@@ -40,6 +53,14 @@ export default async function MigratePage() {
 
   return (
     <div className="space-y-5">
+      {fromOnboarding && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-brand/5 px-4 py-3 text-sm">
+          <p>{t('dashboardMigrate.welcomeFromSetup')}</p>
+          <Link href="/onboarding" className="inline-flex items-center gap-1 font-medium text-brand-text">
+            <ArrowLeft className="h-4 w-4" aria-hidden /> {t('dashboardMigrate.backToSetup')}
+          </Link>
+        </div>
+      )}
       <PageHeader
         title={t('dashboardMigrate.switchToBubaly')}
         description={t('migrate.bringYourCalendarListsAnd')}
@@ -61,7 +82,9 @@ export default async function MigratePage() {
         ))}
       </div>
 
-      <MigrateWizard />
+      <MigrateWizard initialSource={initialSource} />
+
+      <PasteAnything familyId={ctx.active.familyId} timeZone={tz} open={Boolean(initialSource && competitorByKey(initialSource)?.pasteFirst)} />
 
       {importsError && <ErrorState message={t('dashboardMigrate.couldNotLoadYourRecentImports')} />}
 
@@ -76,7 +99,7 @@ export default async function MigratePage() {
               const total = Object.values(counts).reduce((a, b) => a + (b as number), 0);
               return (
                 <li key={row.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <span className="font-medium">{comp?.name ?? meta.source ?? t('dashboardMigrate.anImport')}</span>
+                  <span className="font-medium">{comp?.key === 'other' ? t('switchFrom.other.name') : comp?.name ?? meta.source ?? t('dashboardMigrate.anImport')}</span>
                   <span className="text-muted">{t('dashboardMigrate.itemsImported', { count: total })}</span>
                   <span className="ml-auto text-xs text-muted">{fmtRelative(row.created_at)}</span>
                 </li>
