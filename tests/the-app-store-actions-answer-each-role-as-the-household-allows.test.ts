@@ -1,16 +1,15 @@
 // The Family App Store's three writes, called as each member of a household
 // and with another household's app ids.
 //
-// THE POLICY. Nothing in the role model narrows the App Store: the page
-// (app/(app)/dashboard/app-store/page.tsx) renders an Install / Installed
-// toggle (components/appstore/install-button.tsx) for every signed-in member,
-// /dashboard/app-store is neither manager-only navigation nor a guest-withheld
-// area (lib/auth/guest-scope.ts), and family_app_installs' live policies are
-// `is_family_member(family_id)` for every command (0165_family_app_store.sql:63-73)
-// plus 0420's restrictive "only a released app" guard on insert and update
-// (0420_only_a_released_app_installs.sql:36-56). So every role of household A
-// may install, enable/disable and remove an app FOR HOUSEHOLD A; nobody may
-// touch household B's installs; and only a published or beta app installs.
+// THE POLICY. Installed apps are a household-wide setting, so only a parent
+// or adult of household A may install, enable/disable or remove an app FOR
+// HOUSEHOLD A. A teen, child (by password or kid login), caregiver or guest is
+// refused by the action itself with a sentence, before any read or write
+// (app/(app)/dashboard/app-store/actions.ts). Nobody may touch household B's
+// installs, and only a published or beta app installs: family_app_installs'
+// live policies are `is_family_member(family_id)` for every command
+// (0165_family_app_store.sql:63-73) plus 0420's restrictive "only a released
+// app" guard on insert and update (0420_only_a_released_app_installs.sql:36-56).
 //
 // WHAT IS ASSERTED, per role: the action's reply AND the install rows read back
 // — A's row written (or toggled, or removed) exactly as promised, B's left as
@@ -54,6 +53,9 @@ const CALLERS: Caller[] = [
   // A child signed in with a kid PIN: the same membership, a child-login address.
   { role: 'child', member: 'aaaaaaaa-1111-4000-8000-000000000009', user: 'aaaaaaaa-2222-4000-8000-000000000009', email: `kid@${CHILD_LOGIN_EMAIL_DOMAIN}` },
 ];
+const MANAGERS = CALLERS.filter((c) => c.role === 'parent' || c.role === 'adult');
+const NOT_MANAGERS = CALLERS.filter((c) => !MANAGERS.includes(c));
+const ONLY_MANAGERS = 'actions.onlyAParentOrAdultCanManageApps';
 const label = (c: Caller) => (c.email.endsWith(CHILD_LOGIN_EMAIL_DOMAIN) ? 'child (kid login)' : c.role);
 
 let db: InMemorySupabase;
@@ -88,7 +90,7 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('installAppAction', () => {
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-7B3C7D2E6998 a %s of household A installs a published app for A only', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-7B3C7D2E6998 a %s of household A installs a published app for A only', async (_l, c) => {
     signInAs(c);
     const before = installs(FAMILY_B);
 
@@ -102,12 +104,12 @@ describe('installAppAction', () => {
   });
 
   it('ACTION-7B3C7D2E6998 a beta app installs too', async () => {
-    signInAs(CALLERS[2]);
+    signInAs(MANAGERS[1]);
     expect(await installAppAction(APP_BETA)).toEqual({ ok: true });
     expect(installs(FAMILY_A).map((r) => r.app_id)).toEqual([APP_BETA]);
   });
 
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-7B3C7D2E6998 a %s cannot install an app that is not released, and nothing is written', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-7B3C7D2E6998 a %s cannot install an app that is not released, and nothing is written', async (_l, c) => {
     signInAs(c);
     const before = structuredClone(db.table('family_app_installs'));
 
@@ -140,7 +142,7 @@ describe('toggleAppAction', () => {
     db.seed('family_app_installs', [{ family_id: FAMILY_A, app_id: APP_PUBLISHED, installed_by: CALLERS[0].member, enabled: true }]);
   });
 
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-497B5F6177F1 a %s of household A turns A’s install off and on, and B’s is untouched', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-497B5F6177F1 a %s of household A turns A’s install off and on, and B’s is untouched', async (_l, c) => {
     signInAs(c);
     const before = installs(FAMILY_B);
 
@@ -153,7 +155,7 @@ describe('toggleAppAction', () => {
     expect(installs(FAMILY_B)).toEqual(before);
   });
 
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-497B5F6177F1 a %s naming an app only household B installed is refused and neither household changes', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-497B5F6177F1 a %s naming an app only household B installed is refused and neither household changes', async (_l, c) => {
     signInAs(c);
     const before = structuredClone(db.table('family_app_installs'));
 
@@ -169,7 +171,7 @@ describe('uninstallAppAction', () => {
     db.seed('family_app_installs', [{ family_id: FAMILY_A, app_id: APP_PUBLISHED, installed_by: CALLERS[0].member, enabled: true }]);
   });
 
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-76DF090DECE9 a %s of household A removes A’s install and only A’s', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-76DF090DECE9 a %s of household A removes A’s install and only A’s', async (_l, c) => {
     signInAs(c);
     const before = installs(FAMILY_B);
 
@@ -180,7 +182,7 @@ describe('uninstallAppAction', () => {
     expect(installs(FAMILY_B).map((r) => r.app_id)).toEqual([APP_PUBLISHED, APP_ONLY_B]);
   });
 
-  it.each(CALLERS.map((c) => [label(c), c] as const))('ACTION-76DF090DECE9 a %s naming an app only household B installed is refused and neither household changes', async (_l, c) => {
+  it.each(MANAGERS.map((c) => [label(c), c] as const))('ACTION-76DF090DECE9 a %s naming an app only household B installed is refused and neither household changes', async (_l, c) => {
     signInAs(c);
     const before = structuredClone(db.table('family_app_installs'));
 
@@ -194,5 +196,28 @@ describe('uninstallAppAction', () => {
     const before = structuredClone(db.table('family_app_installs'));
     await expect(uninstallAppAction(APP_PUBLISHED)).rejects.toThrow('redirect:/login');
     expect(db.table('family_app_installs')).toEqual(before);
+  });
+});
+
+describe('only a parent or adult changes the household’s apps', () => {
+  beforeEach(() => {
+    db.seed('family_app_installs', [{ family_id: FAMILY_A, app_id: APP_BETA, installed_by: CALLERS[0].member, enabled: true }]);
+  });
+
+  it.each(NOT_MANAGERS.map((c) => [label(c), c] as const))('ACTION-7B3C7D2E6998 ACTION-497B5F6177F1 ACTION-76DF090DECE9 a %s is refused by all three, and neither household changes', async (_l, c) => {
+    signInAs(c);
+    const before = structuredClone(db.table('family_app_installs'));
+
+    expect(await installAppAction(APP_PUBLISHED)).toEqual({ ok: false, error: ONLY_MANAGERS });
+    expect(await toggleAppAction(APP_BETA, false)).toEqual({ ok: false, error: ONLY_MANAGERS });
+    expect(await uninstallAppAction(APP_BETA)).toEqual({ ok: false, error: ONLY_MANAGERS });
+
+    expect(db.table('family_app_installs')).toEqual(before);
+    expect(mocks.revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('every role is covered: two managers and five members who are refused', () => {
+    expect(MANAGERS.map(label)).toEqual(['parent', 'adult']);
+    expect(NOT_MANAGERS.map(label)).toEqual(['teen', 'child', 'caregiver', 'guest', 'child (kid login)']);
   });
 });
