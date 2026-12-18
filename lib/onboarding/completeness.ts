@@ -68,7 +68,9 @@ const PIECES: Array<{ key: string; label: string; href: string; weight: number; 
   { key: 'name',          label: 'Add your name',                    href: '/dashboard/setup',           weight: 15, done: (s) => s.hasName },
   { key: 'questionnaire', label: 'Tell us about your family',        href: '/dashboard/setup',           weight: 25, done: (s) => s.hasQuestionnaire },
   { key: 'goals',         label: 'Pick what you want help with',     href: '/dashboard/setup',           weight: 15, done: (s) => s.hasGoals },
-  { key: 'value',         label: 'Connect your calendar',            href: '/dashboard/setup',           weight: 20, done: (s) => s.valueEngaged },
+  // Connecting happens on the sync page; this page has no calendar control, so
+  // pointing here sent a family that finished later round in a circle.
+  { key: 'value',         label: 'Connect your calendar',            href: '/dashboard/sync',            weight: 20, done: (s) => s.valueEngaged },
   { key: 'members',       label: 'Add your family',                  href: '/dashboard/family-access',   weight: 15, done: (s) => s.memberCount >= 1 },
   { key: 'pin',           label: 'Protect your profile with a PIN',  href: '/dashboard/settings',        weight: 10, done: (s) => s.hasPin },
 ];

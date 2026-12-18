@@ -3,12 +3,15 @@
 // Onboarding keeps form details in a resumable draft until Finish. Optional
 // calendar Connect first claims an owned family and stores a dormant connection
 // so OAuth can return to the unfinished wizard. Finish imports the reviewed data.
-//   1) Profile   — avatar, name, age, colour
-//   2) Family    — name your shared space (timezone auto-detected)
-//   3) About     — household makeup, goals, how they found us
+//   1) You & family — name + family name, pre-filled (timezone auto-detected);
+//                     photo, age and colour behind an optional toggle
+//   2) Value     — bring in a calendar, or come from another app (skippable)
+//   3) About     — household makeup, goals, how they found us (skippable)
 //   4) Members   — add people or invite by email (skippable)
 //   5) PIN       — optional App Lock (skippable)
 //   6) Done      — a celebratory summary → straight to the dashboard
+// Every screen offers "Finish later" once the first one is filled in: it saves
+// the family at once and leaves the rest to /dashboard/setup.
 // All flow logic (steps, progress, validation, draft→payload) lives in the pure,
 // tested lib/onboarding/flow.ts; this file is the renderer.
 
@@ -17,7 +20,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ShieldCheck, Users, Sparkles, ArrowRight, ArrowLeft, Eye, EyeOff, Check, Loader2,
-  Lock, Home, Plus, X, Mail, UserPlus, Minus, PartyPopper, KeyRound,
+  Lock, Home, Plus, X, Mail, UserPlus, Minus, PartyPopper, KeyRound, Import, ChevronDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AvatarPicker } from '@/components/ui/avatar-picker';
@@ -32,6 +35,7 @@ import {
   progressPct, stepCounter, nextStep, prevStep, isFirstStep,
   isLastFormStep, canAdvance, suggestFamilyName, emptyDraft, buildFinalizePayload,
   serializeDraftState, parseDraftState, DRAFT_STORAGE_KEY,
+  isOptionalStep, canFinishLater, FINISH_LATER_EVENT, MIGRATE_FROM_ONBOARDING, FINISH_SETUP_HREF,
   type OnboardingStep, type OnboardingDraft,
 } from '@/lib/onboarding/flow';
 import { finalizeOnboardingAction, previewCalendarImportAction, type UnsentInvite } from '@/app/onboarding/actions';
@@ -52,8 +56,7 @@ const isLikelyEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((s ?? '')
 
 // Display labels stay separate from the flow model and persisted option values.
 const STEP_COPY: Record<Exclude<OnboardingStep, 'done'>, { title: string; subtitle: string }> = {
-  profile: { title: 'onboardingWizard.createProfileTitle', subtitle: 'onboardingCopy.profileSubtitle' },
-  family: { title: 'onboardingCopy.familyTitle', subtitle: 'onboardingCopy.familySubtitle' },
+  profile: { title: 'onboardingCopy.youAndYourFamilyTitle', subtitle: 'onboardingCopy.youAndYourFamilySubtitle' },
   value: { title: 'onboardingCopy.valueTitle', subtitle: 'onboardingCopy.valueSubtitle' },
   about: { title: 'onboardingCopy.aboutTitle', subtitle: 'onboardingCopy.aboutSubtitle' },
   members: { title: 'onboardingCopy.membersTitle', subtitle: 'onboardingCopy.membersSubtitle' },
@@ -98,12 +101,15 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
 
   const [step, setStep] = useState<OnboardingStep>('profile');
   const [storedDraft, setDraft] = useState<OnboardingDraft>(() =>
-    emptyDraft({ name: initialName, lastName: initialLastName, color: MEMBER_COLORS[0], familyName: suggestFamilyName(initialName) }));
+    emptyDraft({ name: initialName, lastName: initialLastName, color: MEMBER_COLORS[0], familyName: suggestFamilyName(initialName, initialLastName) }));
   const [calendarDraftOwner, setCalendarDraftOwner] = useState(calendarOwner);
   // A new owner cannot render or submit the previous owner's imported contents,
   // including the render before the clearing effect has committed.
   const draft = useMemo(() => calendarDraftOwner === calendarOwner ? storedDraft : { ...storedDraft, importedEvents: [], importSource: '', calendarReceipt: undefined }, [calendarDraftOwner, calendarOwner, storedDraft]);
   const [familyNameTouched, setFamilyNameTouched] = useState(false);
+  // Set when the family left with "Finish later": Done then points them at
+  // /dashboard/setup for the rest.
+  const [finishedLater, setFinishedLater] = useState(false);
   const [savingOwner, setSavingOwner] = useState<typeof screenOwner | null>(null);
   const saving = savingOwner === screenOwner;
   // The server-computed first brief (timeline · clashes · dinner ideas · time
@@ -163,7 +169,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
   // during the same commit (the restore sets familyNameTouched a beat later).
   useEffect(() => {
     if (!hydrated) return;
-    if (!familyNameTouched) setDraft((d) => ({ ...d, familyName: suggestFamilyName(d.name) }));
+    if (!familyNameTouched) setDraft((d) => ({ ...d, familyName: suggestFamilyName(d.name, d.lastName) }));
   }, [hydrated, draft.name, familyNameTouched]);
 
   useEffect(() => { trackOnboarding('profile', 'started', telemetryUser); }, [telemetryUser]);
@@ -188,23 +194,41 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
     firstStepRun.current = false;
   }, [step, current, total, stepTitle, tr]);
 
-  async function finish() {
+  // `submitted` is the draft to save when the caller just changed it (a state
+  // update would land after this closure reads `draft`); `then` is where to go
+  // once saved, honoured only when Done has nothing else to show them.
+  async function finish(submitted: OnboardingDraft = draft, then?: string) {
     if (!mounted.current || currentScreen.current !== screenOwner || finishing.current === screenOwner) return;
     finishing.current = screenOwner;
     setSavingOwner(screenOwner);
     try {
-    const res = await finalizeOnboardingAction(buildFinalizePayload(draft), expectedOwner);
+    const res = await finalizeOnboardingAction(buildFinalizePayload(submitted), expectedOwner);
     if (!mounted.current || currentScreen.current !== screenOwner) return;
     if (!res.ok) { toastError(res.error ?? tr('actions.couldNotFinishSettingUp2')); return; }
-    setDoneResult({ owner: calendarOwner, brief: res.data?.brief ?? null, unsentInvites: res.data?.unsentInvites ?? [] });
+    const unsentInvites = res.data?.unsentInvites ?? [];
+    setDoneResult({ owner: calendarOwner, brief: res.data?.brief ?? null, unsentInvites });
     trackOnboarding('done', 'completed', telemetryUser);
     try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch { /* ignore */ }
     setStep('done');
+    // A selected plan to review, or invites that did not go out, keep them on Done.
+    if (then && !isReviewPlan(reviewPlan) && unsentInvites.length === 0) { router.push(then); router.refresh(); }
     } catch { if (mounted.current && currentScreen.current === screenOwner) toastError(tr('actions.couldNotFinishSettingUp2')); }
     finally {
       if (finishing.current === screenOwner) finishing.current = null;
       if (mounted.current && currentScreen.current === screenOwner) setSavingOwner(null);
     }
+  }
+
+  // "Finish later": save the family now with what is filled in, from any screen
+  // once the first one is done, and leave the rest to /dashboard/setup. Leaving
+  // About this way is not answering it, as with Skip.
+  function finishLater(then?: string) {
+    if (saving || !canFinishLater(step, draft)) return;
+    const submitted = step === 'about' ? { ...draft, aboutAnswered: false } : draft;
+    if (step === 'about') update({ aboutAnswered: false });
+    trackOnboarding(FINISH_LATER_EVENT, 'step', telemetryUser, then ? { from: step, to: 'migrate' } : { from: step });
+    setFinishedLater(true);
+    void finish(submitted, then);
   }
 
   function advance() {
@@ -254,14 +278,23 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
           </div>
         )}
 
-        {step === 'profile' && <ProfilePanel draft={draft} update={update} onEnter={advance} />}
-        {step === 'family' && (
-          <FamilyPanel draft={draft} onEnter={advance}
-            onChange={(v) => { setFamilyNameTouched(true); update({ familyName: v }); }} />
-        )}
+        {step === 'profile' && <ProfilePanel draft={draft} update={update} onEnter={advance}
+          onFamilyNameChange={(v) => { setFamilyNameTouched(true); update({ familyName: v }); }} />}
         {step === 'value' && <ValuePanel key={`${calendarOwner.userId}:${calendarOwner.familyId}`} draft={draft} update={update} calendarProviders={calendarProviders} calendarAccountId={calendarAccountId} calendarStatus={calendarStatus} reviewPlan={reviewPlan} expectedOwner={expectedOwner}
           scope={calendarOwner} consentScope={screenOwner} disclosure={calendarNotice?.owner === calendarOwner && calendarNotice.events === draft.importedEvents ? calendarNotice.disclosure : undefined}
           onDisclosure={noteCalendar} />}
+        {step === 'value' && (
+          <section className="mt-4 rounded-2xl border border-border p-4" aria-labelledby="onboarding-switch-title">
+            <h2 id="onboarding-switch-title" className="flex items-center gap-2 text-sm font-semibold">
+              <Import className="h-4 w-4 text-brand-text" /> {tr('onboardingCopy.comingFromAnotherApp')}
+            </h2>
+            <p className="mt-1 text-xs text-muted">{tr('onboardingCopy.comingFromAnotherAppBody')}</p>
+            <Button variant="secondary" className="mt-3 w-full" disabled={saving || !canFinishLater(step, draft)}
+              onClick={() => finishLater(MIGRATE_FROM_ONBOARDING)}>
+              {tr('onboardingCopy.bringMyThingsOver')} <ArrowRight className="h-4 w-4" />
+            </Button>
+          </section>
+        )}
         {step === 'about' && <AboutPanel draft={draft} update={update} />}
         {step === 'members' && <MembersPanel draft={draft} update={update} />}
         {step === 'pin' && <PinPanel draft={draft} update={update} firstName={firstName} />}
@@ -269,6 +302,14 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
           onReview={isReviewPlan(reviewPlan) ? () => { if (mounted.current && currentScreen.current === screenOwner) { router.push(reviewBillingPath(reviewPlan)); router.refresh(); } } : undefined}
           onGo={() => { if (mounted.current && currentScreen.current === screenOwner) { router.push('/dashboard'); router.refresh(); } }} />}
       </div>
+
+      {/* After "Finish later", Done points back at the rest of setup. */}
+      {step === 'done' && finishedLater && (
+        <Link href={FINISH_SETUP_HREF}
+          className="mt-3 flex min-h-11 items-center justify-center gap-1.5 text-sm font-medium text-brand-text underline-offset-2 hover:underline">
+          {tr('onboardingCopy.finishTheRestAnytime')} <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      )}
 
       {step !== 'done' && (
         <div className="mt-8">
@@ -284,41 +325,78 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
               {!saving && !isLastFormStep(step) && <ArrowRight className="h-4 w-4" />}
             </Button>
           </div>
-          {(step === 'value' || step === 'about' || step === 'members' || step === 'pin') && (
-            <button type="button" disabled={saving}
-              onClick={() => {
-                // Skip bypasses the step's advance gate. On PIN, finish directly —
-                // buildFinalizePayload already drops any partial/invalid PIN.
-                if (step === 'pin') { void finish(); return; }
-                if (step === 'about') update({ aboutAnswered: false });
-                const next = nextStep(step); trackOnboarding(next, 'step', telemetryUser); setStep(next);
-              }}
-              className="mt-3 w-full text-center text-sm font-medium text-muted transition hover:text-fg disabled:opacity-50">
-              {step === 'pin' ? tr('onboardingCopy.skipPin')
-                : step === 'value' ? tr('onboardingCopy.skipCalendar')
-                : tr('onboardingCopy.skipForNow')}
-            </button>
-          )}
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4">
+            {isOptionalStep(step) && (
+              <button type="button" disabled={saving}
+                onClick={() => {
+                  // Skip bypasses the step's advance gate. On PIN, finish directly —
+                  // buildFinalizePayload already drops any partial/invalid PIN. It is
+                  // the last screen, so skipping it is finishing later.
+                  if (step === 'pin') { finishLater(); return; }
+                  if (step === 'about') update({ aboutAnswered: false });
+                  const next = nextStep(step); trackOnboarding(next, 'step', telemetryUser); setStep(next);
+                }}
+                className="min-h-11 px-2 text-center text-sm font-medium text-muted transition hover:text-fg disabled:opacity-50">
+                {step === 'pin' ? tr('onboardingCopy.skipPin')
+                  : step === 'value' ? tr('onboardingCopy.skipCalendar')
+                  : tr('onboardingCopy.skipForNow')}
+              </button>
+            )}
+            {/* Finish later: save the family now and leave every step after this
+                one to /dashboard/setup. PIN has it above (skipping the last step). */}
+            {step !== 'pin' && (
+              <button type="button" disabled={saving || !canFinishLater(step, draft)} onClick={() => finishLater()}
+                className="min-h-11 px-2 text-center text-sm font-semibold text-brand-text transition hover:underline disabled:opacity-50">
+                {tr('onboardingCopy.finishLater')}
+              </button>
+            )}
+          </div>
         </div>
       )}
     </div>
   );
 }
 
-// ─── Step 1: Profile ──────────────────────────────────────────────────────────
-function ProfilePanel({ draft, update, onEnter }: { draft: OnboardingDraft; update: (p: Partial<OnboardingDraft>) => void; onEnter: () => void }) {
+// ─── Step 1: You and your family ─────────────────────────────────────────────
+// The one required screen. Name and family name arrive filled in (sign-up name,
+// family name from the last name) and the time zone comes from the browser, so
+// most parents only check it and go. Photo, age and colour are optional and
+// stay folded away unless asked for.
+function ProfilePanel({ draft, update, onEnter, onFamilyNameChange }: {
+  draft: OnboardingDraft; update: (p: Partial<OnboardingDraft>) => void; onEnter: () => void; onFamilyNameChange: (v: string) => void;
+}) {
   const tr = useTranslations();
+  const [personalise, setPersonalise] = useState(false);
+  const tzLabel = draft.timezone && draft.timezone !== 'UTC' ? draft.timezone.replace(/_/g, ' ') : tr('onboardingCopy.localTime');
   return (
     <div>
-      <div className="flex justify-center">
-        <AvatarPicker displayName={draft.name || tr('onboardingCopy.you')} defaultValue={draft.avatarUrl} onChange={(v) => update({ avatarUrl: v })} />
-      </div>
-      <div className="mt-6 space-y-4">
+      <div className="space-y-4">
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{tr('onboardingCopy.yourName')} <span className="text-brand-text">*</span></span>
           <input value={draft.name} onChange={(e) => update({ name: e.target.value })} autoFocus placeholder={tr('onboardingWizard.jordan')}
             aria-required="true" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />
         </label>
+        <label className="block">
+          <span className="mb-1 block text-sm font-medium">{tr('onboardingWizard.familyName')} <span className="text-brand-text">*</span></span>
+          <input value={draft.familyName} onChange={(e) => onFamilyNameChange(e.target.value)} placeholder={tr('onboardingCopy.familyPlaceholder')}
+            aria-required="true" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />
+          <span className="mt-1 block text-xs text-muted">{tr('onboardingWizard.thisIsYourSharedSpaceEveryone')}</span>
+        </label>
+        <div className="flex items-center gap-2 rounded-xl border border-border bg-bg/40 px-3 py-2.5 text-xs text-muted">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand-text" />
+          <span>{tr('onboardingCopy.timezoneNotice', { timezone: tzLabel })}</span>
+        </div>
+      </div>
+
+      <button type="button" aria-expanded={personalise} aria-controls="onboarding-personalise" onClick={() => setPersonalise((v) => !v)}
+        className="mt-4 flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-1 text-left text-sm font-medium text-muted transition hover:text-fg">
+        <span>{tr('onboardingCopy.personaliseOptional')}</span>
+        <ChevronDown className={cn('h-4 w-4 shrink-0 transition', personalise && 'rotate-180')} />
+      </button>
+      <div id="onboarding-personalise" hidden={!personalise} className="mt-2 space-y-4">
+        <div className="flex justify-center">
+          <AvatarPicker displayName={draft.name || tr('onboardingCopy.you')} defaultValue={draft.avatarUrl} onChange={(v) => update({ avatarUrl: v })} />
+        </div>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{tr('onboardingCopy.howOldAreYou')} <span className="font-normal text-muted">{tr('conciergeCalls.optional')}</span></span>
           <select value={draft.age} onChange={(e) => update({ age: e.target.value })} className={inputCls}>
@@ -338,29 +416,6 @@ function ProfilePanel({ draft, update, onEnter }: { draft: OnboardingDraft; upda
             ))}
           </div>
         </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Step 2: Family ───────────────────────────────────────────────────────────
-function FamilyPanel({ draft, onChange, onEnter }: { draft: OnboardingDraft; onChange: (v: string) => void; onEnter: () => void }) {
-  const tr = useTranslations();
-  const tzLabel = draft.timezone && draft.timezone !== 'UTC' ? draft.timezone.replace(/_/g, ' ') : tr('onboardingCopy.localTime');
-  return (
-    <div>
-      <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl text-white" aria-hidden="true" style={{ backgroundColor: draft.color || MEMBER_COLORS[0] }}>
-        <Home className="h-8 w-8" />
-      </div>
-      <label className="block">
-        <span className="mb-1 block text-sm font-medium">{tr('onboardingWizard.familyName')} <span className="text-brand-text">*</span></span>
-        <input value={draft.familyName} onChange={(e) => onChange(e.target.value)} autoFocus placeholder={tr('onboardingCopy.familyPlaceholder')}
-          aria-required="true" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />
-      </label>
-      <p className="mt-2 text-xs text-muted">{tr('onboardingWizard.thisIsYourSharedSpaceEveryone')}</p>
-      <div className="mt-5 flex items-center gap-2 rounded-xl border border-border bg-bg/40 px-3 py-2.5 text-xs text-muted">
-        <Sparkles className="h-3.5 w-3.5 shrink-0 text-brand-text" />
-        <span>{tr('onboardingCopy.timezoneNotice', { timezone: tzLabel })}</span>
       </div>
     </div>
   );
@@ -387,7 +442,7 @@ function Stepper({ label, value, onChange, min = 0, max = 20 }: { label: string;
   );
 }
 
-// ─── Step 3: Value — import a calendar, see the instant payoff ─────────────────
+// ─── Step 2: Value — import a calendar, see the instant payoff ─────────────────
 function ValuePanel({ draft, update, calendarProviders, calendarAccountId, calendarStatus, reviewPlan, expectedOwner, scope, consentScope, disclosure, onDisclosure }: {
   draft: OnboardingDraft; update: (p: Partial<OnboardingDraft>) => void; calendarProviders: CalendarProvider[]; calendarAccountId?: string; calendarStatus?: string;
   reviewPlan?: ReviewPlan | null; expectedOwner?: OnboardingOwner;

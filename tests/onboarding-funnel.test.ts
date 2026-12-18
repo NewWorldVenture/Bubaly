@@ -4,8 +4,10 @@ import {
   type OnboardingEventLike,
 } from '@/lib/analytics/onboarding';
 
-// 3 sessions through the 7-step flow (profile → family → value → about → members
-// → pin → done): s1 completes, s2 drops at pin, s3 drops at profile.
+// 3 sessions through the 6-step flow (profile → value → about → members → pin →
+// done): s1 completes, s2 drops at pin, s3 drops at profile. The `family` rows
+// are from runs before the family name moved onto the first screen; the funnel
+// no longer has that step, so they count toward nothing.
 const events: OnboardingEventLike[] = [
   { session_id: 's1', step: 'profile', phase: 'started', duration_ms: 0, created_at: '2026-07-01T00:00:00Z' },
   { session_id: 's1', step: 'family', phase: 'step', duration_ms: 2000, created_at: '2026-07-01T00:00:02Z' },
@@ -27,7 +29,7 @@ describe('summarizeOnboardingFunnel', () => {
   it('counts distinct sessions reaching each step', () => {
     const f = summarizeOnboardingFunnel(events);
     const byKey = Object.fromEntries(f.steps.map((s) => [s.key, s.reached]));
-    expect(byKey).toEqual({ profile: 3, family: 2, value: 2, about: 2, members: 2, pin: 2, done: 1 });
+    expect(byKey).toEqual({ profile: 3, value: 2, about: 2, members: 2, pin: 2, done: 1 });
   });
 
   it('computes reach rate relative to the first step', () => {
@@ -38,7 +40,7 @@ describe('summarizeOnboardingFunnel', () => {
 
   it('computes drop-off between consecutive steps', () => {
     const f = summarizeOnboardingFunnel(events);
-    expect(f.steps.find((s) => s.key === 'family')!.droppedFromPrev).toBe(1); // 3 → 2
+    expect(f.steps.find((s) => s.key === 'value')!.droppedFromPrev).toBe(1); // 3 → 2
     expect(f.steps.find((s) => s.key === 'done')!.droppedFromPrev).toBe(1);   // 2 → 1
     expect(f.steps.find((s) => s.key === 'profile')!.droppedFromPrev).toBe(0);
   });

@@ -96,9 +96,9 @@ test.describe('Ask Bubaly concierge loop', () => {
     await page.getByRole('button', { name: 'Sign in' }).click();
 
     await expect(page).toHaveURL(/\/onboarding$/);
-    await expect(page.getByRole('heading', { name: 'Create your profile' })).toBeVisible();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByRole('heading', { name: 'Name your family' })).toBeVisible();
+    // Name and family name share the first screen; the family name is pre-filled
+    // from the sign-up name, and the test names its own.
+    await expect(page.getByRole('heading', { name: 'You and your family' })).toBeVisible();
     await page.getByLabel('Family name').fill('Rivera Concierge Family');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByRole('heading', { name: 'See your week come together' })).toBeVisible();

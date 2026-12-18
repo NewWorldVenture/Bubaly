@@ -22,13 +22,17 @@ function runId(): { session: string; startedAt: number } {
   return { session, startedAt };
 }
 
-/** Record one onboarding step. `userId` is passed once known (post-signup). */
-export function trackOnboarding(step: string, phase: OnboardingPhase, userId: string | null = null): void {
+/**
+ * Record one onboarding step. `userId` is passed once known (post-signup).
+ * `meta` lands in the row's jsonb `meta` column (0133), e.g. which screen a
+ * "Finish later" tap came from; it is left off the row when not given.
+ */
+export function trackOnboarding(step: string, phase: OnboardingPhase, userId: string | null = null, meta?: Record<string, string>): void {
   try {
     const { session, startedAt } = runId();
     void createClient()
       .from('onboarding_events')
-      .insert({ user_id: userId, session_id: session, step, phase, duration_ms: Date.now() - startedAt })
+      .insert({ user_id: userId, session_id: session, step, phase, duration_ms: Date.now() - startedAt, ...(meta ? { meta } : {}) })
       .then(() => {}, () => {}); // swallow
   } catch {
     /* never throw from telemetry */
