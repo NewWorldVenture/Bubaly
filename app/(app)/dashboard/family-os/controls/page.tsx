@@ -4,35 +4,45 @@
 // Everything on this page is read from the family's own rows. Nothing here is
 // sample data: an empty list says it is empty.
 import type { Metadata } from 'next';
+import { getTranslations } from '@/lib/i18n/server';
 import Link from 'next/link';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { loadAISettings } from '@/lib/services/ai-settings';
 import { isManager } from '@/lib/constants/roles';
-import { DOMAIN_LABELS, CAPABILITY_LABELS, type Capability, type TrustDomain } from '@/lib/trust/engine';
-import { SPECIALIST_AGENTS, agentState } from '@/lib/family-os/agents';
+import { DOMAIN_LABELS, CAPABILITY_LABELS } from '@/lib/trust/engine';
+import { SPECIALIST_AGENTS, agentNameKey, agentState } from '@/lib/family-os/agents';
 import { loadAiMemoryAction } from '@/app/(app)/dashboard/settings/ai-actions';
-import { FamilyOsControls, type ControlsData } from '@/components/family-os/controls';
+import { FamilyOsControls, type ControlsData } from '@/components/family-os/family-os-controls';
 
-export const metadata: Metadata = { title: 'Bot controls' };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return { title: t('familyOsControlsPage.botControls') };
+}
 export const dynamic = 'force-dynamic';
 
-function domainLabel(domain: string): string {
-  return (DOMAIN_LABELS as Record<string, string>)[domain as TrustDomain] ?? domain;
+// The same catalogue words the Trust console shows for a domain and a
+// capability (components/modules/trust-module.tsx), so a permission reads the
+// same on both pages.
+type Tr = (key: string, params?: Record<string, string | number>) => string;
+const camel = (snake: string) => snake.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
+function domainLabel(t: Tr, domain: string): string {
+  return Object.hasOwn(DOMAIN_LABELS, domain) ? t(`trustDomain.${camel(domain)}`) : domain;
 }
-function capabilityLabel(capability: string): string {
-  return (CAPABILITY_LABELS as Record<string, string>)[capability as Capability] ?? capability;
+function capabilityLabel(t: Tr, capability: string): string {
+  return Object.hasOwn(CAPABILITY_LABELS, capability) ? t(`trustCapability.${capability}`) : capability;
 }
 
 export default async function FamilyOsControlsPage() {
+  const t = await getTranslations();
   const ctx = await requireUserContext();
   if (!isManager(ctx.active.role)) {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4" data-testid="family-os-controls-denied">
-        <h1 className="text-2xl font-semibold">Bot controls</h1>
-        <p className="text-muted">Only a parent or adult in the family can pause bots, revoke permissions or delete what Bubaly remembers.</p>
-        <Link href="/dashboard/family-os" className="text-brand-text underline">Back to Family OS</Link>
+        <h1 className="text-2xl font-semibold">{t('familyOsControlsPage.botControls')}</h1>
+        <p className="text-muted">{t('familyOsControlsPage.onlyAParentOrAdult')}</p>
+        <Link href="/dashboard/family-os" className="text-brand-text underline">{t('familyOsControlsPage.backToFamilyOs')}</Link>
       </div>
     );
   }
@@ -51,34 +61,34 @@ export default async function FamilyOsControlsPage() {
     loadAiMemoryAction(),
   ]);
 
-  const names = new Map<string, string>((members.data ?? []).map((m) => [m.id as string, (m.display_name as string) ?? 'Family member']));
-  const nameOf = (id: string | null | undefined) => (id ? names.get(id) ?? 'A former member' : 'Someone');
+  const names = new Map<string, string>((members.data ?? []).map((m) => [m.id as string, (m.display_name as string) ?? t('familyOsLoad.familyMember')]));
+  const nameOf = (id: string | null | undefined) => (id ? names.get(id) ?? t('familyOsControlsPage.aFormerMember') : t('familyOsControlsPage.someone'));
 
   const data: ControlsData = {
     bubaly: settings.ok
       ? { ok: true, enabled: settings.data.enabled, memoryEnabled: settings.data.memoryEnabled }
-      : { ok: false, error: 'Could not read the bot settings. Refresh to try again.' },
+      : { ok: false, error: t('familyOsControlsPage.couldNotReadTheBot') },
     agents: settings.ok
       ? SPECIALIST_AGENTS.map((a) => ({
-          key: a.key, name: a.name,
-          areas: a.domains.map(domainLabel).join(', '),
+          key: a.key, name: t(agentNameKey(a)),
+          areas: a.domains.map((d) => domainLabel(t, d)).join(', '),
           state: agentState(settings.data, a),
         }))
       : [],
     grants: grants.error
-      ? { ok: false, error: 'Could not read permission grants. Refresh to try again.' }
+      ? { ok: false, error: t('familyOsControlsPage.couldNotReadPermissionGrants') }
       : { ok: true, items: (grants.data ?? []).map((g) => ({
           id: g.id as string, memberId: g.member_id as string, memberName: nameOf(g.member_id as string),
-          domain: g.domain as string, domainLabel: domainLabel(g.domain as string),
-          capability: g.capability as string, capabilityLabel: capabilityLabel(g.capability as string),
+          domain: g.domain as string, domainLabel: domainLabel(t, g.domain as string),
+          capability: g.capability as string, capabilityLabel: capabilityLabel(t, g.capability as string),
           effect: g.effect === 'deny' ? 'deny' : 'allow',
         })) },
     delegations: delegations.error
-      ? { ok: false, error: 'Could not read shared access. Refresh to try again.' }
+      ? { ok: false, error: t('familyOsControlsPage.couldNotReadSharedAccess') }
       : { ok: true, items: (delegations.data ?? []).map((d) => ({
           id: d.id as string,
           from: nameOf(d.from_member_id as string), to: nameOf(d.to_member_id as string),
-          areas: ((d.domains as string[] | null) ?? []).map(domainLabel).join(', '),
+          areas: ((d.domains as string[] | null) ?? []).map((d) => domainLabel(t, d)).join(', '),
           reason: (d.reason as string | null) ?? null,
           expiresAt: d.expires_at as string,
         })) },
@@ -90,9 +100,9 @@ export default async function FamilyOsControlsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4" data-testid="family-os-controls">
       <header className="space-y-1">
-        <Link href="/dashboard/family-os?tab=bots" className="text-sm text-muted hover:text-fg">Family OS</Link>
-        <h1 className="text-2xl font-semibold">Bot controls</h1>
-        <p className="text-muted">Pause any bot, take back a permission, or delete what Bubaly has learned. Each change takes effect on the next thing a bot tries to do.</p>
+        <Link href="/dashboard/family-os?tab=bots" className="text-sm text-muted hover:text-fg">{t('familyOsControlsPage.familyOs')}</Link>
+        <h1 className="text-2xl font-semibold">{t('familyOsControlsPage.botControls')}</h1>
+        <p className="text-muted">{t('familyOsControlsPage.pauseAnyBotTakeBack')}</p>
       </header>
       <FamilyOsControls data={data} />
     </div>

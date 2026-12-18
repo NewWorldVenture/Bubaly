@@ -5,6 +5,7 @@
 // the one new action for pausing a specialist bot. After a change the page is
 // re-read from the server, so what shows is what was saved, not a guess.
 import { useState, useTransition } from 'react';
+import { useTranslations } from '@/components/i18n/locale-provider';
 import { useRouter } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -34,12 +35,12 @@ const STATE_TONE: Record<AgentState, 'success' | 'warning' | 'neutral' | 'danger
 type Outcome = { ok: true; message?: string } | { ok: false; error: string };
 
 /** The trust actions return `{ ok: boolean; error?: string }`. */
-async function strict(p: Promise<{ ok: boolean; error?: string }>): Promise<Outcome> {
+async function strict(p: Promise<{ ok: boolean; error?: string }>, fallback: string): Promise<Outcome> {
   const r = await p;
-  return r.ok ? { ok: true } : { ok: false, error: r.error ?? 'That did not go through. Nothing was changed.' };
+  return r.ok ? { ok: true } : { ok: false, error: r.error ?? fallback };
 }
 
-function useRun() {
+function useRun(t: (key: string, params?: Record<string, string | number>) => string) {
   const router = useRouter();
   const toast = useToast();
   const [pending, start] = useTransition();
@@ -56,7 +57,7 @@ function useRun() {
           toast.error(res.error);
         }
       } catch {
-        toast.error('That did not go through. Nothing was changed.');
+        toast.error(t('familyOsControls.didNotGoThrough'));
       } finally {
         setBusy(null);
       }
@@ -70,7 +71,8 @@ function LoadError({ message }: { message: string }) {
 }
 
 export function FamilyOsControls({ data }: { data: ControlsData }) {
-  const { run, busyId } = useRun();
+  const t = useTranslations();
+  const { run, busyId } = useRun(t);
   const confirm = useConfirm();
   const { fmtDate } = useFormat();
 
@@ -79,12 +81,12 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
       {/* Bubaly as a whole */}
       <Card>
         <CardHeader>
-          <CardTitle>Bubaly Chief of Staff</CardTitle>
-          <CardDescription>Turning Bubaly off stops every bot from acting. Your data stays where it is.</CardDescription>
+          <CardTitle>{t('familyOsControls.bubalyChiefOfStaff')}</CardTitle>
+          <CardDescription>{t('familyOsControls.turningBubalyOffStopsEvery')}</CardDescription>
         </CardHeader>
         {data.bubaly.ok ? (
           <div className="flex flex-wrap items-center gap-3 px-6 pb-6">
-            <Badge tone={data.bubaly.enabled ? 'success' : 'danger'}>{data.bubaly.enabled ? 'On' : 'Off'}</Badge>
+            <Badge tone={data.bubaly.enabled ? 'success' : 'danger'}>{data.bubaly.enabled ? t('familyOsControls.on') : t('familyOsControls.off')}</Badge>
             <Button
               size="sm"
               variant={data.bubaly.enabled ? 'danger' : 'primary'}
@@ -93,14 +95,14 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
               data-testid="toggle-bubaly"
               onClick={async () => {
                 const turningOff = (data.bubaly as { enabled: boolean }).enabled;
-                if (turningOff && !(await confirm({ title: 'Turn off every Bubaly bot?', body: 'No bot will take any action until you turn Bubaly back on.', confirmLabel: 'Turn off' }))) return;
+                if (turningOff && !(await confirm({ title: t('familyOsControls.turnOffEveryBubalyBot'), body: t('familyOsControls.noBotWillTakeAny'), confirmLabel: t('familyOsControls.turnOff') }))) return;
                 run('bubaly', async () => {
                   const r = await saveAISettingsAction({ enabled: !turningOff });
                   return r.ok ? { ok: true } : r;
-                }, turningOff ? 'Bubaly is off. No bot will act until you turn it back on.' : 'Bubaly is back on.');
+                }, turningOff ? t('familyOsControls.bubalyIsOff') : t('familyOsControls.bubalyIsBackOn'));
               }}
             >
-              {data.bubaly.enabled ? 'Turn off all bots' : 'Turn Bubaly on'}
+              {data.bubaly.enabled ? t('familyOsControls.turnOffAllBots') : t('familyOsControls.turnBubalyOn')}
             </Button>
           </div>
         ) : (
@@ -111,11 +113,11 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
       {/* Specialist bots */}
       <Card>
         <CardHeader>
-          <CardTitle>Pause a bot</CardTitle>
-          <CardDescription>A paused bot can still suggest things, but it takes no action on its own.</CardDescription>
+          <CardTitle>{t('familyOsControls.pauseABot')}</CardTitle>
+          <CardDescription>{t('familyOsControls.aPausedBotCanStill')}</CardDescription>
         </CardHeader>
         <ul className="divide-y divide-border px-6 pb-4" data-testid="agent-controls">
-          {data.agents.length === 0 && <li className="py-3 text-sm text-muted">Bot settings could not be read, so nothing can be paused right now.</li>}
+          {data.agents.length === 0 && <li className="py-3 text-sm text-muted">{t('familyOsControls.botSettingsCouldNotBe')}</li>}
           {data.agents.map((a) => {
             const paused = a.state === 'paused';
             return (
@@ -125,16 +127,16 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
                   <p className="text-xs text-muted">{a.areas}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge tone={STATE_TONE[a.state]}>{AGENT_STATE_LABEL[a.state]}</Badge>
+                  <Badge tone={STATE_TONE[a.state]}>{t(AGENT_STATE_LABEL[a.state])}</Badge>
                   {a.state !== 'off' && (
                     <Button
                       size="sm"
                       variant="outline"
                       loading={busyId === `agent:${a.key}`}
                       disabled={busyId !== null}
-                      onClick={() => run(`agent:${a.key}`, () => setAgentPausedAction({ agentKey: a.key, paused: !paused }), paused ? `${a.name} is back on.` : `${a.name} is paused.`)}
+                      onClick={() => run(`agent:${a.key}`, () => setAgentPausedAction({ agentKey: a.key, paused: !paused }), paused ? t('familyOsControls.agentBackOn', { name: a.name }) : t('familyOsControls.agentPaused', { name: a.name }))}
                     >
-                      {paused ? 'Resume' : 'Pause'}
+                      {paused ? t('familyOsControls.resume') : t('familyOsControls.pause')}
                     </Button>
                   )}
                 </div>
@@ -147,30 +149,28 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
       {/* Permissions */}
       <Card>
         <CardHeader>
-          <CardTitle>Revoke permissions</CardTitle>
-          <CardDescription>Special permissions given to one person, and access one person shared with another.</CardDescription>
+          <CardTitle>{t('familyOsControls.revokePermissions')}</CardTitle>
+          <CardDescription>{t('familyOsControls.specialPermissionsGivenToOne')}</CardDescription>
         </CardHeader>
         <div className="space-y-4 px-6 pb-6">
           {data.grants.ok ? (
             data.grants.items.length === 0 ? (
-              <p className="text-sm text-muted">No one has a special permission. Everyone uses the normal access for their role.</p>
+              <p className="text-sm text-muted">{t('familyOsControls.noOneHasASpecial')}</p>
             ) : (
               <ul className="divide-y divide-border" data-testid="grant-controls">
                 {data.grants.items.map((g) => (
                   <li key={g.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <p className="text-sm">
                       <span className="font-medium">{g.memberName}</span>{' '}
-                      {g.effect === 'allow' ? 'may' : 'may not'} {g.capabilityLabel.toLowerCase()} in {g.domainLabel}
+                      {t(g.effect === 'allow' ? 'familyOsControls.grantAllow' : 'familyOsControls.grantDeny', { capability: g.capabilityLabel, domain: g.domainLabel })}
                     </p>
                     <Button
                       size="sm"
                       variant="outline"
                       loading={busyId === `grant:${g.id}`}
                       disabled={busyId !== null}
-                      onClick={() => run(`grant:${g.id}`, () => strict(setPermissionGrantAction({ memberId: g.memberId, domain: g.domain, capability: g.capability, effect: 'clear' })), `${g.memberName}'s permission is removed.`)}
-                    >
-                      Revoke
-                    </Button>
+                      onClick={() => run(`grant:${g.id}`, () => strict(setPermissionGrantAction({ memberId: g.memberId, domain: g.domain, capability: g.capability, effect: 'clear' }), t('familyOsControls.didNotGoThrough')), t('familyOsControls.permissionRemoved', { name: g.memberName }))}
+                    >{t('familyOsControls.revoke')}</Button>
                   </li>
                 ))}
               </ul>
@@ -179,24 +179,22 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
 
           {data.delegations.ok ? (
             data.delegations.items.length === 0 ? (
-              <p className="text-sm text-muted">No one is sharing access with anyone right now.</p>
+              <p className="text-sm text-muted">{t('familyOsControls.noOneIsSharingAccess')}</p>
             ) : (
               <ul className="divide-y divide-border" data-testid="delegation-controls">
                 {data.delegations.items.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div className="min-w-0 text-sm">
-                      <p><span className="font-medium">{d.from}</span> shares {d.areas || 'access'} with <span className="font-medium">{d.to}</span></p>
-                      <p className="text-xs text-muted">Until {fmtDate(d.expiresAt)}{d.reason ? ` · ${d.reason}` : ''}</p>
+                      <p>{t('familyOsControls.sharesWith', { from: d.from, areas: d.areas || t('familyOsControls.access'), to: d.to })}</p>
+                      <p className="text-xs text-muted">{t('familyOsControls.untilDate', { date: fmtDate(d.expiresAt) })}{d.reason ? ` · ${d.reason}` : ''}</p>
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
                       loading={busyId === `del:${d.id}`}
                       disabled={busyId !== null}
-                      onClick={() => run(`del:${d.id}`, () => strict(revokeDelegationAction({ id: d.id })), `${d.to} no longer has ${d.from}'s access.`)}
-                    >
-                      Revoke
-                    </Button>
+                      onClick={() => run(`del:${d.id}`, () => strict(revokeDelegationAction({ id: d.id }), t('familyOsControls.didNotGoThrough')), t('familyOsControls.accessRevoked', { to: d.to, from: d.from }))}
+                    >{t('familyOsControls.revoke')}</Button>
                   </li>
                 ))}
               </ul>
@@ -208,13 +206,13 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
       {/* Memory */}
       <Card>
         <CardHeader>
-          <CardTitle>What Bubaly remembers</CardTitle>
-          <CardDescription>Things Bubaly learned about your family. Deleting one means Bubaly will not use it again.</CardDescription>
+          <CardTitle>{t('familyOsControls.whatBubalyRemembers')}</CardTitle>
+          <CardDescription>{t('familyOsControls.thingsBubalyLearnedAboutYour')}</CardDescription>
         </CardHeader>
         <div className="space-y-4 px-6 pb-6">
           {data.bubaly.ok && (
             <div className="flex flex-wrap items-center gap-3">
-              <Badge tone={data.bubaly.memoryEnabled ? 'success' : 'neutral'}>{data.bubaly.memoryEnabled ? 'Learning is on' : 'Learning is off'}</Badge>
+              <Badge tone={data.bubaly.memoryEnabled ? 'success' : 'neutral'}>{data.bubaly.memoryEnabled ? t('familyOsControls.learningIsOn') : t('familyOsControls.learningIsOff')}</Badge>
               <Button
                 size="sm"
                 variant="outline"
@@ -225,16 +223,16 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
                   run('memory-toggle', async () => {
                     const r = await saveAISettingsAction({ memoryEnabled: next });
                     return r.ok ? { ok: true } : r;
-                  }, next ? 'Bubaly will remember what it learns.' : 'Bubaly will stop learning new things.');
+                  }, next ? t('familyOsControls.willRemember') : t('familyOsControls.willStopLearning'));
                 }}
               >
-                {data.bubaly.memoryEnabled ? 'Stop learning' : 'Start learning'}
+                {data.bubaly.memoryEnabled ? t('familyOsControls.stopLearning') : t('familyOsControls.startLearning')}
               </Button>
             </div>
           )}
           {data.memory.ok ? (
             data.memory.items.length === 0 ? (
-              <p className="text-sm text-muted">Bubaly has not saved anything about your family yet.</p>
+              <p className="text-sm text-muted">{t('familyOsControls.bubalyHasNotSavedAnything')}</p>
             ) : (
               <>
                 <ul className="divide-y divide-border" data-testid="memory-controls">
@@ -242,17 +240,15 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
                     <li key={`${m.kind}:${m.id}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
                       <div className="min-w-0 text-sm">
                         <p><span className="font-medium">{m.label}</span>: {m.value}</p>
-                        <p className="text-xs text-muted">{m.category}{m.kind === 'suggestion' ? ' · waiting for your OK' : ''}</p>
+                        <p className="text-xs text-muted">{m.category}{m.kind === 'suggestion' ? ` · ${t('familyOsControls.waitingForYourOk')}` : ''}</p>
                       </div>
                       <Button
                         size="sm"
                         variant="outline"
                         loading={busyId === `mem:${m.id}`}
                         disabled={busyId !== null}
-                        onClick={() => run(`mem:${m.id}`, () => forgetAiMemoryAction({ id: m.id, kind: m.kind }), 'Deleted. Bubaly will not use that again.')}
-                      >
-                        Delete
-                      </Button>
+                        onClick={() => run(`mem:${m.id}`, () => forgetAiMemoryAction({ id: m.id, kind: m.kind }), t('familyOsControls.deletedOne'))}
+                      >{t('familyOsControls.delete')}</Button>
                     </li>
                   ))}
                 </ul>
@@ -263,15 +259,13 @@ export function FamilyOsControls({ data }: { data: ControlsData }) {
                   disabled={busyId !== null}
                   data-testid="clear-memory"
                   onClick={async () => {
-                    if (!(await confirm({ title: 'Delete everything Bubaly learned?', body: 'This cannot be undone. Things your family typed in yourselves are kept.', confirmLabel: 'Delete all' }))) return;
+                    if (!(await confirm({ title: t('familyOsControls.deleteEverythingBubalyLearned2'), body: t('familyOsControls.thisCannotBeUndoneThings'), confirmLabel: t('familyOsControls.deleteAll') }))) return;
                     run('memory-clear', async () => {
                       const r = await clearAiMemoryAction();
-                      return r.ok ? { ok: true, message: `Deleted ${r.facts + r.suggestions} things Bubaly had learned.` } : r;
-                    }, 'Deleted.');
+                      return r.ok ? { ok: true, message: t('familyOsControls.deletedCount', { count: r.facts + r.suggestions }) } : r;
+                    }, t('familyOsControls.deleted'));
                   }}
-                >
-                  Delete everything Bubaly learned
-                </Button>
+                >{t('familyOsControls.deleteEverythingBubalyLearned')}</Button>
               </>
             )
           ) : <LoadError message={data.memory.error} />}

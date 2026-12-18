@@ -6,6 +6,7 @@
 // (lib/family-os/load.ts). Nothing is sample data, and a section that could
 // not be read says so instead of looking empty.
 import type { Metadata } from 'next';
+import { getTranslations } from '@/lib/i18n/server';
 import Link from 'next/link';
 import { SlidersHorizontal } from 'lucide-react';
 import { requireUserContext } from '@/lib/supabase/auth';
@@ -21,24 +22,28 @@ import { loadFamilyOs } from '@/lib/family-os/load';
 import { DASHBOARD_TABS, parseTab, type DashboardTab } from '@/lib/family-os/dashboard';
 import {
   BotsSection, CalendarSection, CommunicationsSection, HomeSection, MembersSection, type Fmt,
-} from '@/components/family-os/sections';
+} from '@/components/family-os/family-os-sections';
 
-export const metadata: Metadata = { title: 'Family OS' };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations();
+  return { title: t('navLabel.familyOs') };
+}
 export const dynamic = 'force-dynamic';
 
 const TAB_LABEL: Record<DashboardTab, string> = {
-  home: 'Home',
-  members: 'Family Members',
-  bots: 'AI Bot Center',
-  calendar: 'Family Calendar',
-  communications: 'Communications',
+  home: 'familyOs.home',
+  members: 'familyOs.familyMembers',
+  bots: 'familyOs.aiBotCenter',
+  calendar: 'familyOs.familyCalendar',
+  communications: 'familyOs.communications',
 };
 
 export default async function FamilyOsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const t = await getTranslations();
   const [{ tab: rawTab }, ctx, { locale, messages }] = await Promise.all([searchParams, requireUserContext(), getLocaleContext()]);
   const tab = parseTab(rawTab);
   const db = await createServer();
-  const snap = await loadFamilyOs(ctx, db);
+  const snap = await loadFamilyOs(ctx, db, (key, params) => translate(messages, key, params));
   const base = createFormat(locale.code, (key, params) => translate(messages, key, params), snap.timezone);
   const fmt: Fmt = {
     fmtDate: base.fmtDate,
@@ -46,6 +51,7 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
     fmtTimeAgo: (value) => base.fmtTimeAgo(value),
     dayKeyOf: (iso) => dayKeyInTz(new Date(iso), snap.timezone),
     roleName: (role) => roleLabel((key) => translate(messages, key), role),
+    t: (key, params) => translate(messages, key, params),
   };
   const canManage = isManager(ctx.active.role);
 
@@ -54,18 +60,17 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
       <header className="space-y-3">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-brand-text">Bubaly Family OS</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-text">{t('familyOs.bubalyFamilyOs')}</p>
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{snap.familyName}</h1>
           </div>
           {canManage && (
             <Link href="/dashboard/family-os/controls"
               className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated">
-              <SlidersHorizontal className="h-4 w-4" aria-hidden /> Bot controls
-            </Link>
+              <SlidersHorizontal className="h-4 w-4" aria-hidden />{' '}{t('familyOs.botControls')}</Link>
           )}
         </div>
         <HomeAskBar />
-        <nav aria-label="Family OS sections" className="-mx-1 overflow-x-auto">
+        <nav aria-label={t('familyOs.familyOsSections')} className="-mx-1 overflow-x-auto">
           <ul className="flex min-w-max gap-1 px-1">
             {DASHBOARD_TABS.map((key) => (
               <li key={key}>
@@ -77,7 +82,7 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
                     key === tab ? 'bg-brand text-white' : 'text-muted hover:bg-elevated hover:text-fg',
                   )}
                 >
-                  {TAB_LABEL[key]}
+                  {t(TAB_LABEL[key])}
                 </Link>
               </li>
             ))}
@@ -85,7 +90,7 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
         </nav>
       </header>
 
-      <h2 className="sr-only">{TAB_LABEL[tab]}</h2>
+      <h2 className="sr-only">{t(TAB_LABEL[tab])}</h2>
       {tab === 'home' && <HomeSection snap={snap} fmt={fmt} />}
       {tab === 'members' && <MembersSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'bots' && <BotsSection snap={snap} fmt={fmt} canManage={canManage} />}
