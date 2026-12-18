@@ -25,7 +25,7 @@ export default async function SnapPage() {
       <SnapButton variant="hero" />
       <ul className="space-y-2 text-sm text-muted">
         <li>School flyers and sports schedules go on the calendar with a reminder.</li>
-        <li>Bills get a reminder before they're due. Receipts are logged as expenses.</li>
+        <li>Bills get a reminder before they&apos;re due. Receipts are logged as expenses.</li>
         <li>Shopping lists and empty boxes go on the grocery list. Whiteboard to-dos go to the right person.</li>
         <li>Anything that costs money, needs a signature or is about health waits for a parent on an approval card.</li>
       </ul>
