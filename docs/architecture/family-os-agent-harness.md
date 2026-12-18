@@ -84,3 +84,34 @@ unchanged. No migration.
 - A regression set of family requests (clear, missing day, malformed engine
   answer, provider timeout, double approval) run on every engine or model
   change, measured as cost per accepted result rather than cost per call.
+
+## Part two: the Grok Bot playbook (December 18)
+
+Daniel shared a third post, a step-by-step playbook for running a team of
+bots. Bubaly already had most of its structure: one Chief of Staff the family
+talks to, a bot per member, no bot-to-bot messages, five permission levels from
+`observe` to `preauthorized` (`PERMISSION_LEVELS`), the specialists' hard
+limits (#1230), and briefings that stay quiet when there is nothing to say
+(#1229). The parts it did not have are in six more files:
+
+| Playbook idea | File | What it does |
+| --- | --- | --- |
+| No proof, no done | `proof.ts` | `judgeProof` marks a result complete only when every check line passed with a source a person could open ("verified" is not a source). `proveThenReport` makes one correction pass on failed lines only, never guesses at unknown ones, and otherwise returns needs_review with the exact issues. |
+| Draw the line at reversibility | `reversibility.ts` | Five levels (read, prepare, edit, external, irreversible). `gateFor` maps a level and a member bot's permission to run, run_logged, ask_first or refuse; outside and permanent actions never run alone, even preauthorized. `validateProposal` refuses a bare "Approve?" and needs what, who, why, source, cost and consequence; `proposalLines` writes the three lines for the approval card. |
+| Typed forks | `forks.ts` | Route, check, done and guard questions with fixed menus built from what exists right now. An off-menu answer is sent back once, then the fork takes its careful default (a person, verify more, incomplete). The guard menu has no "allow" when the action must ask first. `decideWhich` asks whether any option is worth doing before asking which. |
+| Quiet routines, scheduled from the deadline | `routines.ts` | `checkCadence` flags a routine that runs more often than anyone uses it, or past the free OpenRouter budget. `runOutcome` stays silent when nothing changed, posts one message (what happened, what Bubaly did, what it needs) when something did, and names the failed step when one fails. |
+| Cap retries and keep finished work | `batch.ts` | `runBatch` runs items in dependency order, saves each as it finishes, retries an item once only when something specific changed, and leaves the rest finished when one fails. |
+| Weekly review | `review.ts` | `weeklyReview` gives each routine a row (fired, posted, silent, stopped, guessed, used, reworked, ignored, approvals waiting) and a keep, fix, pause or ask recommendation, plus one output to check by hand. |
+
+Not taken from the post: its decision-model product, desktop app and paid
+plans. The ideas need none of them, and Bubaly stays on free services.
+
+Wiring, for the threads that own these parts:
+
+- Chief of Staff (#1239, #1249): run `proveThenReport` before a plan reaches a
+  parent; use `buildMenu('route', ...)` with the specialists that are on.
+- Specialists (#1230, #1250): put `gateFor` in front of `decideCall` so a
+  tool's reversibility caps what the agent's level allows.
+- Approvals (#1227): render `proposalLines` on the approval card.
+- Briefings (#1229): keep the last fingerprint per person and use
+  `runOutcome` so an unchanged briefing is not sent twice.
