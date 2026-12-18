@@ -7972,6 +7972,8 @@
   "homework.subject": "Oggetto",
   "homework.unassigned": "Non assegnato",
   "homeworkModule.addAssignmentsToTrackDue": "Aggiungi compiti per seguire scadenze e progressi di ogni studente.",
+  "homeworkModule.allDoneBody": "Ogni compito è finito. Spunta «Mostra completati» per vederli.",
+  "homeworkModule.allDoneTitle": "Tutti i compiti sono fatti",
   "homeworkModule.homeworkDeleted": "Compito eliminato",
   "homeworkModule.keepEveryAssignmentOnTrack": "Tieni ogni compito sotto controllo: per studente, per scadenza, con avvisi per i ritardi.",
   "homeworkModule.titleIsRequired": "Il titolo è obbligatorio",

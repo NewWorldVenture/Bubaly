@@ -183,6 +183,25 @@ describe('the homework board with nothing on it', () => {
   });
 });
 
+describe('the homework board with everything finished', () => {
+  it('says all the homework is done rather than showing a blank board, and Show completed lists it', async () => {
+    db.seed(TABLE, [
+      homework('hw-done', 'Science poster', { member_id: CY, status: 'done', completed_at: '2026-10-10T16:00:00Z' }),
+      homework('hw-sub', 'Book report', { member_id: BO, status: 'submitted', completed_at: '2026-10-09T16:00:00Z' }),
+    ]);
+    const tree = await show();
+    expect(headings(tree)).toEqual([]);
+    expect(has(tree, t('homeworkModule.allDoneTitle'))).toBe(true);
+    expect(has(tree, t('homeworkModule.allDoneBody'))).toBe(true);
+    expect(has(tree, t('homework.noHomeworkYet'))).toBe(false);
+
+    tick(showCompletedBox(tree), true);
+    const shown = await show();
+    expect(headings(shown)).toEqual(['Completed (2)']);
+    expect(has(shown, t('homeworkModule.allDoneTitle'))).toBe(false);
+  });
+});
+
 describe('the homework board', () => {
   beforeEach(seedBoard);
 

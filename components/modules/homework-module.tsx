@@ -247,6 +247,9 @@ export function HomeworkModule() {
         <EmptyState icon={BookOpen} title={t('homework.noHomeworkYet')}
           description={t('homeworkModule.addAssignmentsToTrackDue')}
           action={readOnly ? undefined : <Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('homework.addHomework')}</Button>} />
+      ) : !showDone && visible.every((h) => !OPEN_STATUSES.includes(h.status)) ? (
+        // Everything is finished and finished work is hidden: say so, not a blank board.
+        <EmptyState icon={Check} title={t('homeworkModule.allDoneTitle')} description={t('homeworkModule.allDoneBody')} />
       ) : (
         <div className="space-y-6">
           {buckets.map((bucket) => {

@@ -7973,6 +7973,8 @@
   "homework.subject": "Assunto",
   "homework.unassigned": "Sem atribuição",
   "homeworkModule.addAssignmentsToTrackDue": "Adicione trabalhos para acompanhar prazos e progresso de cada aluno.",
+  "homeworkModule.allDoneBody": "Todas as tarefas estão concluídas. Assinale «Mostrar concluídos» para as ver.",
+  "homeworkModule.allDoneTitle": "Todos os trabalhos de casa estão feitos",
   "homeworkModule.homeworkDeleted": "Trabalho de casa eliminado",
   "homeworkModule.keepEveryAssignmentOnTrack": "Mantenha cada trabalho no rumo — por aluno, por prazo, com alertas de atraso.",
   "homeworkModule.titleIsRequired": "O título é obrigatório",

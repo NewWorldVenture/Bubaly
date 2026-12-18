@@ -7972,6 +7972,8 @@
   "homework.subject": "Betreff",
   "homework.unassigned": "Nicht zugewiesen",
   "homeworkModule.addAssignmentsToTrackDue": "Aufgaben hinzufügen, um Abgabetermine und Fortschritt je Kind zu verfolgen.",
+  "homeworkModule.allDoneBody": "Jede Aufgabe ist abgeschlossen. Setzen Sie ein Häkchen bei „Erledigte anzeigen“, um sie zu sehen.",
+  "homeworkModule.allDoneTitle": "Alle Hausaufgaben sind erledigt",
   "homeworkModule.homeworkDeleted": "Hausaufgabe gelöscht",
   "homeworkModule.keepEveryAssignmentOnTrack": "Jede Aufgabe im Blick – nach Kind, nach Abgabetermin, mit Warnungen bei Überfälligem.",
   "homeworkModule.titleIsRequired": "Ein Titel ist erforderlich",

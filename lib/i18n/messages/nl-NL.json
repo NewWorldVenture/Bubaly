@@ -7972,6 +7972,8 @@
   "homework.subject": "Onderwerp",
   "homework.unassigned": "Niet toegewezen",
   "homeworkModule.addAssignmentsToTrackDue": "Voeg opdrachten toe om inleverdata en voortgang per leerling te volgen.",
+  "homeworkModule.allDoneBody": "Elke opdracht is klaar. Vink ‘Voltooide tonen’ aan om ze te zien.",
+  "homeworkModule.allDoneTitle": "Al het huiswerk is af",
   "homeworkModule.homeworkDeleted": "Huiswerk verwijderd",
   "homeworkModule.keepEveryAssignmentOnTrack": "Houd elke opdracht op koers — per leerling, per inleverdatum, met waarschuwingen bij te laat.",
   "homeworkModule.titleIsRequired": "Titel is verplicht",

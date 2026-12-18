@@ -7972,6 +7972,8 @@
   "homework.subject": "Objet",
   "homework.unassigned": "Non attribué",
   "homeworkModule.addAssignmentsToTrackDue": "Ajoutez des devoirs pour suivre les dates de rendu et l’avancement de chaque élève.",
+  "homeworkModule.allDoneBody": "Chaque devoir est terminé. Cochez « Afficher les terminés » pour les voir.",
+  "homeworkModule.allDoneTitle": "Tous les devoirs sont faits",
   "homeworkModule.homeworkDeleted": "Devoir supprimé",
   "homeworkModule.keepEveryAssignmentOnTrack": "Gardez chaque devoir sous contrôle — par élève, par date de rendu, avec alertes de retard.",
   "homeworkModule.titleIsRequired": "Le titre est obligatoire",

@@ -8155,6 +8155,8 @@
   "homework.subject": "Subject",
   "homework.unassigned": "Unassigned",
   "homeworkModule.addAssignmentsToTrackDue": "Add assignments to track due dates and progress for each student.",
+  "homeworkModule.allDoneBody": "Every assignment is finished. Tick Show completed to see them.",
+  "homeworkModule.allDoneTitle": "All homework is done",
   "homeworkModule.homeworkDeleted": "Homework deleted",
   "homeworkModule.keepEveryAssignmentOnTrack": "Keep every assignment on track — by student, by due date, with overdue alerts.",
   "homeworkModule.titleIsRequired": "Title is required",
