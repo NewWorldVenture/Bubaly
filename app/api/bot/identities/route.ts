@@ -10,6 +10,7 @@ import { readBoundedRequestJson, MAX_SMALL_JSON_BYTES } from '@/lib/server/bound
 import { resolveFamilyPlanLevel } from '@/lib/server/plan';
 import { getUserContext } from '@/lib/supabase/auth';
 import { createServiceClient } from '@/lib/supabase/server';
+import { settleAll } from '@/lib/supabase/settle';
 
 export const runtime = 'nodejs';
 
@@ -44,12 +45,12 @@ export async function GET() {
   if (!who) return NextResponse.json({ ok: false, code: 'unauthenticated' }, { status: 401, headers: noStore });
   try {
     const admin = createServiceClient();
-    const [channel, members, identities] = await Promise.all([
+    const [channel, members] = await settleAll([
       admin.from('family_contact_channels').select('email_local,phone_number,provisioning_status').eq('family_id', who.familyId).maybeSingle(),
       admin.from('family_members').select('id,display_name,role').eq('family_id', who.familyId).eq('is_active', true).order('created_at'),
-      listMemberIdentities(admin, who.familyId),
     ]);
     if (channel.error || members.error) throw new Error('Family context unavailable');
+    const identities = await listMemberIdentities(admin, who.familyId);
     // The family's adults see every member's address, as they see the family's.
     // Teens and children see their own.
     const seesAll = who.role === 'parent' || who.role === 'adult';

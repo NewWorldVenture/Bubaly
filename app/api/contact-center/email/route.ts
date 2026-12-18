@@ -37,6 +37,7 @@ import {
 import { finishEmailReply, reserveEmailReply } from '@/lib/contact-center/email-reply';
 import { runConcierge } from '@/lib/contact-center/concierge';
 import { routeMemberBotMessage } from '@/lib/contact-center/member-bots';
+import { parseMemberRecipient } from '@/lib/contact-center/member-address';
 // Aliased: this file already has a MAX_BODY, and it is a different limit —
 // that one bounds the whole REQUEST (1 MB), this one bounds the body FIELD a
 // receipt will accept (8 KB). Importing it unaliased silently swapped the
@@ -193,17 +194,20 @@ export async function POST(req: NextRequest) {
   const body = (pick(fields, 'text', 'body-plain', 'stripped-text', 'plain') || pick(fields, 'html', 'body-html')).slice(0, MAX_RECEIPT_BODY);
   const messageId = pick(fields, 'Message-Id', 'message-id', 'messageId').slice(0, MAX_PROVIDER_REF) || null;
 
+  // Nothing in the household is read until a bubaly recipient is known: a
+  // family address (`smith@bubaly.com`) or a member bot's (`smith+dan@...`).
+  const local = parseRecipientLocal(to);
+  if (!local && !parseMemberRecipient(to)) return NextResponse.json({ ok: true, skipped: 'no bubaly recipient' });
+
   const admin = createServiceClient();
-  // A member bot's own address (`smith+dan@bubaly.com`) goes to that member's
-  // private inbox and nowhere else, so it is settled before the family's routing.
+  // A member bot's own address goes to that member's private inbox and nowhere
+  // else, so it is settled before the family's routing.
   const member = await routeMemberBotMessage(admin, {
     channel: 'email', to, from, subject, body: body || subject || '', providerRef: messageId,
   });
   if (member.kind === 'error') return new NextResponse('Routing temporarily unavailable', { status: 503 });
   if (member.kind === 'filed') return NextResponse.json({ ok: true, routed: 'member_bot' });
   if (member.kind === 'dropped') return NextResponse.json({ ok: true, skipped: 'unknown address' });
-
-  const local = parseRecipientLocal(to);
   if (!local) return NextResponse.json({ ok: true, skipped: 'no bubaly recipient' });
 
   const routed = await resolveFamilyByEmailLocalResult(admin, local);

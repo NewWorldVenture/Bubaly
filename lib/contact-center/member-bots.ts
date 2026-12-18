@@ -1,6 +1,7 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { createServiceClient } from '@/lib/supabase/server';
+import { escapeLike } from '@/lib/supabase/escape-like';
 import { toE164 } from './phone';
 import {
   canMove, memberEmailAddress, memberTag, numberedTag, parseMemberRecipient,
@@ -40,14 +41,17 @@ export async function listMemberIdentities(admin: Admin, familyId: string): Prom
 }
 
 /** Gives up the member's current address or number of this kind, if any. */
-async function releaseSlot(admin: Admin, memberId: string, kind: IdentityKind, provider: PhoneProvider | null) {
+async function releaseSlot(admin: Admin, familyId: string, memberId: string, kind: IdentityKind, provider: PhoneProvider | null) {
   const { data, error } = await db(admin).from('member_bot_identities').select('id,status,provider,provider_ref')
-    .eq('member_id', memberId).eq('kind', kind).in('status', LIVE);
+    .eq('family_id', familyId).eq('member_id', memberId).eq('kind', kind).in('status', LIVE);
   if (error) throw new MemberBotError('unavailable', 'Member bot addresses are unavailable');
   for (const row of (data ?? []) as { id: string; status: IdentityStatus; provider: string; provider_ref: string | null }[]) {
     if (kind === 'phone' && row.provider_ref && provider && row.provider === provider.id) await provider.releaseNumber(row.provider_ref);
+    // The status guard means a row another request already moved on is left
+    // as that request set it, so an empty result is not a failure here.
     const released = await db(admin).from('member_bot_identities')
-      .update({ status: 'released', released_at: new Date().toISOString() }).eq('id', row.id).eq('status', row.status);
+      .update({ status: 'released', released_at: new Date().toISOString() }).eq('id', row.id).eq('status', row.status)
+      .select('id');
     if (released.error) throw new MemberBotError('unavailable', 'Could not release the old address');
   }
 }
@@ -73,7 +77,7 @@ export async function requestMemberIdentity(admin: Admin, input: {
   const found = member.data as { id: string; display_name: string; is_active: boolean } | null;
   if (!found || found.is_active === false) throw new MemberBotError('not_a_member', 'That person is not in this family');
   const provider = input.kind === 'phone' && input.mode === 'live' ? livePhoneProvider() : null;
-  await releaseSlot(admin, input.memberId, input.kind, provider);
+  await releaseSlot(admin, input.familyId, input.memberId, input.kind, provider);
   const base = { family_id: input.familyId, member_id: input.memberId, kind: input.kind, requested_by: input.requestedBy };
 
   if (input.kind === 'email') {
@@ -123,16 +127,17 @@ export async function releaseMemberIdentity(admin: Admin, familyId: string, iden
   if (error) throw new MemberBotError('unavailable', 'Member bot addresses are unavailable');
   const row = data as { id: string; member_id: string; kind: IdentityKind } | null;
   if (!row) throw new MemberBotError('not_found', 'That address is not in use');
-  await releaseSlot(admin, row.member_id, row.kind, row.kind === 'phone' ? livePhoneProvider() : null);
+  await releaseSlot(admin, familyId, row.member_id, row.kind, row.kind === 'phone' ? livePhoneProvider() : null);
   return row;
 }
 
 /** Moves an identity on, refusing any step the lifecycle does not allow. */
 async function move(admin: Admin, identity: { id: string; status: IdentityStatus }, to: IdentityStatus, extra: Record<string, unknown> = {}) {
   if (!canMove(identity.status, to)) return false;
-  const { error } = await db(admin).from('member_bot_identities').update({ status: to, ...extra })
-    .eq('id', identity.id).eq('status', identity.status);
-  return !error;
+  // Guarded on the status it was read in: true only when this call moved it.
+  const { data, error } = await db(admin).from('member_bot_identities').update({ status: to, ...extra })
+    .eq('id', identity.id).eq('status', identity.status).select('id');
+  return !error && (data ?? []).length > 0;
 }
 
 export type MemberRouting =
@@ -166,7 +171,7 @@ export async function routeMemberBotMessage(admin: Admin, message: {
   }
   const kind: IdentityKind = message.channel === 'email' ? 'email' : 'phone';
   const { data, error } = await db(admin).from('member_bot_identities')
-    .select('id,family_id,member_id,status,provider_ref').eq('kind', kind).ilike('address', address.replace(/[\\%_]/g, '\\$&'))
+    .select('id,family_id,member_id,status,provider_ref').eq('kind', kind).ilike('address', escapeLike(address))
     .in('status', ['demo', 'provisioning', 'active']).limit(2);
   if (error) return { kind: 'error' };
   const rows = (data ?? []) as { id: string; family_id: string; member_id: string; status: IdentityStatus; provider_ref: string | null }[];

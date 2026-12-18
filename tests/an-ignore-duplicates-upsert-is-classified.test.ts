@@ -30,6 +30,7 @@ const CLASSIFIED: Record<string, { count: number; how: string }> = {
   'app/onboarding/actions.ts': { count: 1, how: '.select() + readback of the existing token on a duplicate' },
   'lib/chores/server.ts': { count: 1, how: '.select(): returns only newly earned badges' },
   'lib/planning/prep-server.ts': { count: 1, how: 'idempotent regeneration; reports plans, not steps' },
+  'lib/contact-center/member-bots.ts': { count: 2, how: 'inbox: .select() reports inserted, and a redelivery reads back the existing row; report: one per inbox row, a duplicate IS the goal state and reports nothing' },
   'lib/contact-center/urgent-delivery.ts': { count: 1, how: 'readback: verifies the notification identity' },
   'lib/marketing/automation-events.ts': { count: 1, how: '.select() claim, then reads the existing run on a duplicate' },
   'lib/marketing/platform.ts': { count: 1, how: '.select(): an embedding counts and checks only the chunks it inserted; one an overlapping run inserted first is reported skipped and left to that run (RV62-EMBED-OVERLAP-DUPLICATE-KEY)' },

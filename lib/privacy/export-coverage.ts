@@ -86,6 +86,7 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
   guardian: ['guardian_communications', 'guardian_contacts', 'guardian_member_profiles', 'guardian_routing_rules'],
   marketplace: ['marketplace_follows', 'marketplace_listings', 'marketplace_offers', 'marketplace_saved_searches', 'marketplace_saves', 'marketplace_stores'],
   wellbeing: ['family_signals', 'family_stress_signals', 'workload_snapshots'],
+  memberBots: ['member_bot_identities', 'member_bot_inbox', 'chief_of_staff_reports'],
   ai: [
     'agent_activity', 'ai_feedback', 'autopilot_suggestions', 'daily_insights', 'family_ai_recommendations',
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',

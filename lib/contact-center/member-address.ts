@@ -43,7 +43,7 @@ export function memberEmailAddress(familyLocal: string, tag: string): string {
 export function parseMemberRecipient(toHeader: string | null | undefined):
   { address: string; familyLocal: string; tag: string } | null {
   if (!toHeader) return null;
-  const re = new RegExp(`(?<![a-z0-9._+-])([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)\\+([a-z0-9-]{1,${TAG_MAX}})@${BUBALY_DOMAIN.replace('.', '\\.')}(?![a-z0-9.-])`, 'i');
+  const re = new RegExp(`(?<![a-z0-9._+-])([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)\\+([a-z0-9-]{1,${TAG_MAX}})@${BUBALY_DOMAIN.replace('.', '\\.')}(?![a-z0-9-]|\\.[a-z0-9])`, 'i');
   const match = toHeader.match(re);
   if (!match) return null;
   const familyLocal = match[1].toLowerCase();
