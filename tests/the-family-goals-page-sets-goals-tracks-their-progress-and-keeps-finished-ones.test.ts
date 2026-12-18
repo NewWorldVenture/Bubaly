@@ -192,7 +192,7 @@ const press = (node: Node, key: string) => {
 
 describe('the Family Goals page', () => {
   describe('the list', () => {
-    it('shows goals under way first and finished ones under Completed, each with its progress and target day', () => {
+    it('shows goals under way first and finished ones under Completed, each with its progress and its target day and year', () => {
       seedGoals();
       const tree = screen();
       const shown = text(tree);
@@ -202,9 +202,9 @@ describe('the Family Goals page', () => {
       expect(at(shown, 'Read twenty books')).toBeLessThan(at(shown, t('goals.completed')));
       expect(at(shown, t('goals.completed'))).toBeLessThan(at(shown, 'Run a 5k'));
       expect(text(card(tree, 'Save for Lisbon'))).toContain('Flights and a flat');
-      expect(text(card(tree, 'Save for Lisbon'))).toContain('Dec 1');
+      expect(text(card(tree, 'Save for Lisbon'))).toContain('Dec 1, 2026');
       expect(text(card(tree, 'Save for Lisbon'))).toContain('25%');
-      expect(text(card(tree, 'Run a 5k'))).toContain('Sep 1');
+      expect(text(card(tree, 'Run a 5k'))).toContain('Sep 1, 2026');
       expect(text(card(tree, 'Run a 5k'))).toContain('100%');
     });
 
@@ -274,7 +274,7 @@ describe('the Family Goals page', () => {
       expect(text(card(screen(), 'Learn to swim'))).toContain('Lessons at the town pool');
     });
 
-    it('the Target date field is a date picker, and the day picked is saved and shown on the card', async () => {
+    it('the Target date field is a date picker, and the day picked is saved and shown with its year', async () => {
       const tree = await openNew();
       const target = field(tree, t('goals.targetDate'));
       expect(target.props.type).toBe('date');
@@ -283,7 +283,7 @@ describe('the Family Goals page', () => {
       await submit(form(tree), { title: 'Visit Grandma', [String(target.props.name)]: '2027-03-14' });
 
       expect(storedByTitle('Visit Grandma')).toEqual([expect.objectContaining({ target_date: '2027-03-14' })]);
-      expect(text(card(screen(), 'Visit Grandma'))).toContain('Mar 14');
+      expect(text(card(screen(), 'Visit Grandma'))).toContain('Mar 14, 2027');
     });
 
     it('a goal with no title is refused with "Title is required" and nothing is saved', async () => {
@@ -314,6 +314,23 @@ describe('the Family Goals page', () => {
       expect(h.toasts).toEqual({ success: [], error: [t('goalsModule.pickATargetDateIn')] });
       expect(db.table('goals')).toEqual([]);
       expect(dialogs(screen())).toHaveLength(1);
+    });
+
+    it('a new goal can be due today on the family’s calendar, whatever day the device is on, but not yesterday', async () => {
+      // 10 PM on Tuesday the 13th in New York; already the 14th in UTC and Tokyo.
+      vi.setSystemTime(new Date('2026-10-14T02:00:00.000Z'));
+      const tree = await openNew();
+      const target = field(tree, t('goals.targetDate'));
+      expect(target.props.name).toBe('target_date');
+
+      await submit(form(tree), { title: 'Yesterday', [String(target.props.name)]: '2026-10-12' });
+      expect(h.toasts).toEqual({ success: [], error: [t('goalsModule.pickATargetDateIn')] });
+      expect(db.table('goals')).toEqual([]);
+
+      await submit(form(screen()), { title: 'Finish the fence', [String(target.props.name)]: '2026-10-13' });
+      expect(h.toasts.error).toEqual([t('goalsModule.pickATargetDateIn')]);
+      expect(storedByTitle('Finish the fence')).toEqual([expect.objectContaining({ target_date: '2026-10-13' })]);
+      expect(text(card(screen(), 'Finish the fence'))).toContain('Oct 13, 2026');
     });
 
     it('a save the database refuses says so, keeps the form open and adds nothing to the page', async () => {
@@ -396,7 +413,7 @@ describe('the Family Goals page', () => {
       expect(dialogs(after)).toHaveLength(0);
       expect(has(after, 'Save for Lisbon')).toBe(false);
       expect(text(card(after, 'Save for Porto'))).toContain('Train tickets');
-      expect(text(card(after, 'Save for Porto'))).toContain('Feb 20');
+      expect(text(card(after, 'Save for Porto'))).toContain('Feb 20, 2027');
     });
 
     it('Cancel is a plain button that closes the form and saves nothing', async () => {
@@ -521,6 +538,32 @@ describe('the Family Goals page', () => {
       expect(has(after, 'Read twenty books')).toBe(true);
     });
 
+    it('asks “Delete “Save for Lisbon”?” first, and a No keeps the goal and sends nothing', async () => {
+      seedGoals();
+      h.confirmAnswer = false;
+
+      await click(deleteOf(screen(), 'Save for Lisbon'));
+
+      expect(asked).toEqual([{ title: 'Delete “Save for Lisbon”?', body: 'This can’t be undone.' }]);
+      expect(asked[0]).toEqual({ title: t('confirm.deleteNamed', { name: 'Save for Lisbon' }), body: t('confirm.cannotBeUndone') });
+      expect(serverWrites).toEqual([]);
+      expect(db.table('goals')).toHaveLength(3);
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      const after = screen();
+      expect(has(after, 'Save for Lisbon')).toBe(true);
+      expect(deleteOf(after, 'Save for Lisbon').props.disabled).toBe(false);
+    });
+
+    it('asks once, naming the goal, and a Yes removes it', async () => {
+      seedGoals();
+
+      await click(deleteOf(screen(), 'Run a 5k'));
+
+      expect(asked).toEqual([{ title: 'Delete “Run a 5k”?', body: 'This can’t be undone.' }]);
+      expect(serverWrites).toEqual(['delete']);
+      expect(db.table('goals').map((row) => row.id).sort()).toEqual(['g-read', 'g-trip']);
+    });
+
     it('is disabled on that goal alone while the delete is on its way', async () => {
       seedGoals();
       let release = () => {};
@@ -560,6 +603,30 @@ describe('the Family Goals page', () => {
 
       await click(step(tree, 'Save for Lisbon', 50));
       expect(stored('g-trip')).toMatchObject({ progress: 50 });
+    });
+  });
+
+  describe('a guest or a caregiver, whose goal changes the household refuses', () => {
+    it.each(['guest', 'caregiver'])('a %s reads the goals and is offered no New goal, no edit, no progress step and no delete', async (role) => {
+      seedGoals();
+      as(role);
+      const tree = screen();
+
+      expect(text(card(tree, 'Save for Lisbon'))).toContain('Flights and a flat');
+      expect(text(card(tree, 'Save for Lisbon'))).toContain(`${t('goals.progress')}25%`);
+      expect(text(card(tree, 'Run a 5k'))).toContain(`${t('goals.progress')}100%`);
+      expect(nodes(tree).filter((n) => n.type === 'button')).toEqual([]);
+      expect(nodes(tree).filter((n) => n.props.role === 'button' || n.props.onClick || n.props.onKeyDown || n.props.tabIndex !== undefined)).toEqual([]);
+      expect(dialogs(tree)).toHaveLength(0);
+    });
+
+    it.each(['guest', 'caregiver'])('a %s with no goals to read sees "No goals yet" with no New goal under it', async (role) => {
+      as(role);
+      const tree = screen();
+
+      expect(has(tree, t('goals.noGoalsYet'))).toBe(true);
+      expect(allByName(tree, t('goals.newGoal'), 'button')).toEqual([]);
+      expect(nodes(tree).filter((n) => n.type === 'button')).toEqual([]);
     });
   });
 
