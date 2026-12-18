@@ -256,6 +256,46 @@ describe('the kid logins list', () => {
     expect(router.refresh).toHaveBeenCalledTimes(1);
   });
 
+  it('Cancel closes the reset row without saving, clears the typed PIN, and brings back Remove login', async () => {
+    await click(byName(screen(), 'Reset PIN', 'button'));
+    let tree = screen();
+    change(field(tree, 'New PIN for Zoe'), '5555');
+    tree = screen();
+    expect(allByName(tree, "Remove Zoe's kid login", 'button')).toHaveLength(0);
+
+    const cancel = byName(tree, "Cancel resetting Zoe's PIN", 'button');
+    expect(text(cancel)).toBe('Cancel');
+    await click(cancel);
+    tree = screen();
+    expect(allByName(tree, 'New PIN for Zoe')).toHaveLength(0);
+    expect(byName(tree, "Remove Zoe's kid login", 'button').props.disabled).toBe(false);
+    expect(actions.resetChildPinAction).not.toHaveBeenCalled();
+
+    // Reopened, the row starts empty rather than holding the abandoned PIN.
+    await click(byName(tree, 'Reset PIN', 'button'));
+    tree = screen();
+    expect(field(tree, 'New PIN for Zoe').props.value).toBe('');
+  });
+
+  it('Cancel closes the create row without creating a login, and Create login can open it again', async () => {
+    await click(byName(screen(), 'Create login', 'button'));
+    let tree = screen();
+    change(field(tree, '4-digit PIN'), '1357');
+    tree = screen();
+
+    const cancel = byName(tree, 'Cancel creating a login for Milo', 'button');
+    expect(text(cancel)).toBe('Cancel');
+    await click(cancel);
+    tree = screen();
+    expect(allByName(tree, 'Username')).toHaveLength(0);
+    expect(allByName(tree, 'Create a login for Milo')).toHaveLength(0);
+    expect(actions.createChildLoginAction).not.toHaveBeenCalled();
+
+    await click(byName(tree, 'Create login', 'button'));
+    tree = screen();
+    expect(field(tree, '4-digit PIN').props.value).toBe('');
+  });
+
   it('says there is no one to give a login to, and warns when the server secret is missing', () => {
     expect(text(screen([]))).toContain('No family members to give a login to yet.');
     expect(text(screen([MILO], false))).toContain('CHILD_LOGIN_SECRET');

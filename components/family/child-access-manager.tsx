@@ -60,6 +60,12 @@ function CreateRow({ member }: { member: AccessMember }) {
       <Button onClick={create} disabled={!valid || busy} aria-label={t('childAccessManager.createLoginFor', { name: member.display_name })} className="h-9 px-3 text-xs">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
       </Button>
+      {/* A way back out: without it a mistaken tap left the row open for good. */}
+      <button type="button" onClick={() => { setOpen(false); setPin(''); }} disabled={busy}
+        aria-label={t('childAccessManager.cancelCreateLoginFor', { name: member.display_name })}
+        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted transition hover:text-fg">
+        {t('childAccessManager.cancel')}
+      </button>
     </div>
   );
 }
@@ -104,6 +110,13 @@ function ResetRow({ member }: { member: AccessMember }) {
           <Button onClick={reset} disabled={!isValidPin(pin) || busy} aria-label={t('childAccessManager.savePinFor', { name: member.display_name })} className="h-9 px-3 text-xs">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t('childAccessManager.save')}
           </Button>
+          {/* Without this the row could only be left by saving a new PIN, and
+              Remove login stayed hidden while it was open. */}
+          <button type="button" onClick={() => { setOpen(false); setPin(''); }} disabled={busy}
+            aria-label={t('childAccessManager.cancelResetPinFor', { name: member.display_name })}
+            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-muted transition hover:text-fg">
+            {t('childAccessManager.cancel')}
+          </button>
         </>
       ) : (
         <>
