@@ -11,7 +11,7 @@
 import { existsSync } from 'node:fs';
 import { createElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { allByName, has, render, settle, text, type Node } from './helpers/module-harness';
+import { allByName, has, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
@@ -121,5 +121,36 @@ describe('an invite that cannot be used says why and offers a way to the dashboa
     expect(has(tree, 'This invite is invalid or has expired. Ask whoever invited you to send a new one.')).toBe(true);
     expect(link(tree, 'Go to dashboard').props.href).toBe('/dashboard');
     expect(actions.rpc).not.toHaveBeenCalled();
+  });
+});
+
+describe('each of these controls is one link, not a button inside a link', () => {
+  // A11Y-001: a Link wrapped around a Button put a <button> inside an <a>:
+  // invalid HTML, two tab stops for one action, and a button covering its own
+  // link. Each control is a single link wearing the button look.
+  const one = (tree: ReturnType<typeof screen>, name: string) => {
+    const control = link(tree, name);
+    expect(nodes(control).filter((node) => node.type === 'button'), name).toHaveLength(0);
+    expect(nodes(tree).filter((node) => node.type === 'button'), 'buttons on screen').toHaveLength(0);
+    expect(allByName(tree, name), name).toHaveLength(1);
+    return String(control.props.className);
+  };
+
+  it('CONTROL-9178B65A9A14 CONTROL-8FD0D9B86A95 "Sign in" and "Create account" are single links styled as primary and secondary buttons', async () => {
+    const tree = await mounted();
+    const signIn = one(tree, 'Sign in');
+    expect(signIn).toContain('bg-brand');
+    expect(signIn).toContain('w-full');
+    const create = one(tree, 'Create account');
+    expect(create).toContain('border-border');
+    expect(create).toContain('w-full');
+  });
+
+  it('CONTROL-DD4A1C5AFFF1 "Go to dashboard" is a single link styled as a secondary button', async () => {
+    nav.token = '';
+    const tree = await mounted();
+    const dashboard = one(tree, 'Go to dashboard');
+    expect(dashboard).toContain('border-border');
+    expect(dashboard).toContain('mt-6');
   });
 });

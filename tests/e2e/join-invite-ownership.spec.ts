@@ -11,7 +11,7 @@ import { reactBrowserScripts } from './helpers/react-browser';
 const scripts = reactBrowserScripts('development');
 const isolated = new Set([
   'react', 'next/link', 'next/navigation', 'lucide-react',
-  '@/components/ui/button', '@/components/ui/states',
+  '@/components/ui/button', '@/components/ui/button-link', '@/components/ui/states',
   '@/components/i18n/locale-provider', '@/lib/supabase/client',
   '@/app/(auth)/actions', '@/app/join/actions',
 ]);
@@ -98,6 +98,7 @@ async function fixture(page: Page, options: Options = {}) {
         if(children===translate('joinInvite.acceptInvitation'))latestAccept=props.onClick;
         return h('button',{...props,disabled:props.disabled||loading},children);
       }},
+      '@/components/ui/button-link':{ButtonLink:({children,variant,size,...props})=>h('a',props,children)},
       '@/components/ui/states':{LoadingBlock:({label})=>h('p',{role:'status'},label||'Loading')},
       '@/components/i18n/locale-provider':{useTranslations:()=>React.useContext(translations)},
       '@/lib/supabase/client':{createClient:()=>db},
