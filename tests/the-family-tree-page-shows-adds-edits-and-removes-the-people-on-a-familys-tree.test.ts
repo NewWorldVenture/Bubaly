@@ -291,7 +291,7 @@ describe('the tree view', () => {
     const holder = nodes(sam).find((node) => node.type === 'div' && kids(node).includes(view))!;
     const classes = cls(holder).split(/\s+/);
     expect(classes).not.toContain('hidden');
-    expect(classes).toEqual(expect.arrayContaining(['group-hover:opacity-100', 'group-focus-within:opacity-100', '[@media(hover:none)]:opacity-100']));
+    expect(classes).toEqual(expect.arrayContaining(['opacity-100', 'sm:opacity-0', 'sm:group-hover:opacity-100', 'group-focus-within:opacity-100', 'coarse:opacity-100']));
   });
 
   it('the View button on a line opens that person’s details', async () => {

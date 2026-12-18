@@ -451,7 +451,7 @@ export function VotingModule() {
             <div className="grid grid-cols-2 gap-3">
               <Field label={tr('voting.category')}>{(id) => <Select id={id} value={form.decision_category} onChange={(e) => setForm({ ...form, decision_category: e.target.value })}>{CATEGORIES.map((v) => <option key={v} value={v}>{categoryLabel(tr, v)}</option>)}</Select>}</Field>
               <Field label={tr('voting.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}><option value="single">{tr('voting.singleChoice')}</option><option value="multi">{tr('voting.multipleChoice')}</option></Select>}</Field>
-              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type="number" min="0" step="0.01" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>
+              <Field label={tr('voting.budgetCapOptional')}>{(id) => <Input id={id} type="number" inputMode="decimal" min="0" step="0.01" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder={tr('voting.usesYourBudgetIfBlank')} />}</Field>
               <Field label={tr('voting.closesOptional')}>{(id) => <Input id={id} type="datetime-local" value={form.closes_at} onChange={(e) => setForm({ ...form, closes_at: e.target.value })} />}</Field>
             </div>
             <Field label={tr('voting.requiredTagsOptionalCommaSeparated')}>{(id) => <Input id={id} value={form.required_tags} onChange={(e) => setForm({ ...form, required_tags: e.target.value })} placeholder={tr('voting.vegetarianGlutenFree')} />}</Field>
@@ -468,7 +468,7 @@ export function VotingModule() {
                         {form.options.length > 2 && <button type="button" onClick={() => setForm({ ...form, options: form.options.filter((_, j) => j !== i) })} className="text-muted hover:text-danger" aria-label={tr('voting.removeOption')}><Trash2 className="h-4 w-4" /></button>}
                       </div>
                       <div className="mt-2 grid grid-cols-3 gap-2">
-                        <Input type="number" min="0" step="0.01" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={tr('voting.optionNCost', { n: i + 1 })} />
+                        <Input type="number" inputMode="decimal" min="0" step="0.01" value={opt.cost} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], cost: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.cost')} aria-label={tr('voting.optionNCost', { n: i + 1 })} />
                         <Input type="number" min="0" max="2147483647" value={opt.travel} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], travel: e.target.value }; setForm({ ...form, options: o }); }} placeholder={tr('voting.travelMin')} aria-label={tr('voting.optionNTravel', { n: i + 1 })} />
                         <Input value={opt.tags} onChange={(e) => { const o = [...form.options]; o[i] = { ...o[i], tags: e.target.value }; setForm({ ...form, options: o }); }} placeholder="tags" aria-label={tr('voting.optionNTags', { n: i + 1 })} />
                       </div>

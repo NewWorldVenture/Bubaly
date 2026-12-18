@@ -420,7 +420,7 @@ function TreeBranch({
         )}
 
         {/* Faded, not removed: a display:none button cannot be tabbed to, and a touch screen has no hover. */}
-        <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
+        <div className="flex shrink-0 gap-1 opacity-100 sm:opacity-0 transition-opacity sm:group-hover:opacity-100 group-focus-within:opacity-100 coarse:opacity-100">
           <button aria-label={t('familyTree.view')} onClick={() => onView(node)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg" title={t('familyTree.view')}>
             <Eye className="h-3.5 w-3.5" />
           </button>
