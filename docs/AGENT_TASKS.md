@@ -57,6 +57,7 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 | PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Account B, 2026-12-18 20:13 UTC | Not opened yet | In progress: `components/concierge/working-on.tsx` only | None |
 | Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
 | Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
+| Held SQL 0530–0534 (recommendations, household insights, one emergency at a time, invites, telemetry): source files, probes, runtime workflows and ledger rows only | Account B, 2026-12-18 20:35 UTC (session `ppwrkl`) | #1165 | Merging once CI is green on main's latest. Nothing is applied to any database: the held files stay held for the owner. | None |
 
 ## Account C
 
