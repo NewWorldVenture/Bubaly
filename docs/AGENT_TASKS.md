@@ -28,7 +28,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 |---|---|---|---|---|
 | The fix for main's unit tests | Account A | #1267 | Open | None |
 | Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
-| The family email inbox and Resend setup | Account A | #1262 merged | Live | None listed |
+| The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
 | Family chat bots | Account A | #1253 | Open | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349` |
 | Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
 | Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194147`, `20261218194206` |
