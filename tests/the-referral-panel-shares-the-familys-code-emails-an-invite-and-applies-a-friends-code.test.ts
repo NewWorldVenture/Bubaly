@@ -243,6 +243,22 @@ describe('the referral panel', () => {
     expect(byName(tree, 'Send invite', 'button').props.disabled).toBe(false);
   });
 
+  it('CONTROL-803F37727ADB an invite that never reaches the server says so, keeps the address and frees the button', async () => {
+    server.send.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    change(emailInput(panel()), 'offline@example.org');
+    await submit(form(panel()));
+    await settle();
+    expect(server.send).toHaveBeenCalledWith('offline@example.org');
+    // Not thrown to the route error boundary, which would replace the page.
+    expect(server.thrown).toEqual([]);
+    expect(h.toasts.error).toEqual([t('referralActions.couldNotSendEmail')]);
+    expect(h.toasts.success).toEqual([]);
+    const tree = panel();
+    expect(emailInput(tree).props.value).toBe('offline@example.org');
+    const button = byName(tree, 'Send invite', 'button');
+    expect(button.props.disabled).toBe(false);
+  });
+
   it('CONTROL-70161B65B8D4 the email form is not offered while the program is paused, or to a member who cannot manage', () => {
     const paused = panel({ enabled: false });
     expect(text(paused)).toContain('The referral program is currently paused.');
@@ -300,6 +316,20 @@ describe('the referral panel', () => {
     expect(h.toasts.error).toEqual(['We could not find that code.']);
     expect(h.toasts.success).toEqual([]);
     expect(codeInput(panel()).props.value).toBe('NOPE-0000');
+  });
+
+  it('CONTROL-33B4C67E1C01 a code that never reaches the server says so, keeps the code and frees Apply', async () => {
+    server.apply.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    change(codeInput(panel()), 'away-1234');
+    await click(byName(panel(), 'Apply', 'button'));
+    await settle();
+    expect(server.apply).toHaveBeenCalledWith('AWAY-1234');
+    expect(server.thrown).toEqual([]);
+    expect(h.toasts.error).toEqual([t('referralActions.couldNotApplyCode')]);
+    expect(h.toasts.success).toEqual([]);
+    const tree = panel();
+    expect(codeInput(tree).props.value).toBe('AWAY-1234');
+    expect(byName(tree, 'Apply', 'button').props.disabled).toBe(false);
   });
 
   it('CONTROL-33B4C67E1C01 the code box is not offered to a family already referred or to a member who cannot manage', () => {
