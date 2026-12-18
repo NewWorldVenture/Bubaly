@@ -25,7 +25,17 @@ export function AlertComposer() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     start(async () => {
-      const res = await createSavedSearchAction({ query, kind, category, maxPrice });
+      // A server action that THROWS (a dropped connection, a refused session)
+      // used to escape the transition: no toast, and the error went to the
+      // route boundary, taking the typed criteria with it. Say it and keep
+      // the form as it was.
+      let res: Awaited<ReturnType<typeof createSavedSearchAction>>;
+      try {
+        res = await createSavedSearchAction({ query, kind, category, maxPrice });
+      } catch (err) {
+        toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+        return;
+      }
       if (!res.ok) { toastError(res.error); return; }
       setQuery(''); setKind(''); setCategory(''); setMaxPrice('');
       success(t('alertComposer.alertSavedWeLlMatch'));

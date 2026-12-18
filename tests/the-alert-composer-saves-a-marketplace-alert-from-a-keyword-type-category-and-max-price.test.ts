@@ -103,6 +103,39 @@ describe('the marketplace alert composer', () => {
     expect(field(screen(), t('alertComposer.keyword')).props.value).toBe('crib');
   });
 
+  it('CONTROL-7CC019B173A5 a save that throws is reported, keeps what was typed and leaves the button usable', async () => {
+    action.create.mockImplementation(async () => { throw new Error('Failed to fetch'); });
+    let tree = screen();
+    change(field(tree, t('alertComposer.keyword')), 'stroller');
+    tree = screen();
+    change(field(tree, t('alertComposer.maxPrice')), '80');
+    tree = screen();
+
+    await submit(form(tree));
+
+    expect(action.create).toHaveBeenCalledWith({ query: 'stroller', kind: '', category: '', maxPrice: '80' });
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    expect(action.refresh).not.toHaveBeenCalled();
+    tree = screen();
+    expect(field(tree, t('alertComposer.keyword')).props.value).toBe('stroller');
+    expect(field(tree, t('alertComposer.maxPrice')).props.value).toBe('80');
+    expect(createButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-7CC019B173A5 a save that throws without a message falls back to the translated generic error', async () => {
+    action.create.mockImplementation(async () => { throw new Error(''); });
+    let tree = screen();
+    change(field(tree, t('alertComposer.type')), 'free');
+    tree = screen();
+
+    await submit(form(tree));
+
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(t('globalError.somethingWentWrong')).not.toBe('globalError.somethingWentWrong');
+    expect(field(screen(), t('alertComposer.type')).props.value).toBe('free');
+  });
+
   it('CONTROL-C868C09FF8AC the Keyword box, under its label, sends what the member types as the query', async () => {
     let tree = screen();
     const keyword = field(tree, t('alertComposer.keyword'));
