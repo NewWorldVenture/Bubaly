@@ -120,6 +120,8 @@ const ADOPTED: [string, string, string][] = [
   // A logged leftover: its name, the meal it came from, where it is and its
   // eat-by date go with the row, on a button next to "Freeze".
   ['components/modules/kitchen-dashboard.tsx', 'remove', 'confirm.removeNamed'],
+  // A saved plan, with its notes and the AI's suggestion, behind a bare bin icon.
+  ['components/modules/concierge-module.tsx', 'deletePlan', 'confirm.deleteNamed'],
 ];
 
 // Still unconfirmed, and deliberately so: each deletes a row a person re-enters

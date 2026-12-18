@@ -332,6 +332,23 @@ describe('the concierge', () => {
       expect(sendButton(screen()).props.disabled).toBe(false);
     });
 
+    it('CONTROL-A127F9784937 a message the AI route refuses shows the route’s own reason, not a generic one', async () => {
+      await startChat(t('conciergeModule.kind.getaway.label'));
+      fetchMock.mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({ error: 'Too many AI requests. Please wait a moment.' }) });
+      await say('Two nights near the coast');
+      expect(h.toasts.error).toEqual(['Too many AI requests. Please wait a moment.']);
+
+      // A refusal that carries no reason, or no JSON at all, still falls back to the generic line.
+      fetchMock.mockResolvedValueOnce({ ok: false, status: 500, json: async () => ({}) });
+      await say('Hello?');
+      fetchMock.mockResolvedValueOnce({ ok: false, status: 502, json: async () => { throw new SyntaxError('Unexpected token <'); } });
+      await say('Hello again?');
+      expect(h.toasts.error).toEqual([
+        'Too many AI requests. Please wait a moment.',
+        t('conciergeModule.couldNotReachTheConcierge'), t('conciergeModule.couldNotReachTheConcierge'),
+      ]);
+    });
+
     it('CONTROL-D8E72D658861 the chat Back button is named, returns to the home view and drops the conversation', async () => {
       await startChat(t('conciergeModule.kind.getaway.label'));
       aiReplies('How about Cascais?');
@@ -381,6 +398,23 @@ describe('the concierge', () => {
         .toEqual([t('conciergeModule.kind.getaway.label'), `${t('conciergeModule.kind.getaway.label')}planning`]);
     });
 
+    it('CONTROL-92AEEEEDB77B a double tap on Save Plan saves one plan, not two', async () => {
+      await startChat(t('conciergeModule.kind.getaway.label'));
+      aiReplies('How about Cascais?');
+      const save = byName(await say('Two nights near the coast'), t('concierge.savePlan'), 'button');
+
+      await Promise.all([click(save), click(save)]);
+
+      expect(plans()).toHaveLength(1);
+      expect(h.toasts.success).toEqual([t('conciergeModule.planSaved')]);
+
+      // And the guard lets go: the next conversation can be saved too.
+      await startChat(t('conciergeModule.kind.party.label'));
+      aiReplies('Balloons?');
+      await click(byName(await say('A tenth birthday'), t('concierge.savePlan'), 'button'));
+      expect(plans().map((row) => row.kind)).toEqual(['getaway', 'party']);
+    });
+
     it('CONTROL-92AEEEEDB77B a plan the database refuses is reported and the conversation stays open', async () => {
       await startChat(t('conciergeModule.kind.getaway.label'));
       aiReplies('How about Cascais?');
@@ -395,6 +429,11 @@ describe('the concierge', () => {
       const still = screen();
       expect(has(still, 'How about Cascais?')).toBe(true);
       expect(composer(still)).toBeTruthy();
+
+      // Trying again once the database answers saves it.
+      faultOn = null;
+      await click(byName(still, t('concierge.savePlan'), 'button'));
+      expect(plans()).toHaveLength(1);
     });
   });
 
@@ -458,6 +497,100 @@ describe('the concierge', () => {
       expect(has(card, 'Stay near the tram line')).toBe(true);
       expect(has(card, t('planWriteBacks.makeItHappen'))).toBe(true);
       expect(detailOpen(opened)).toBe(true);
+    });
+
+    it('CONTROL-FD55713F9856 a plan with a zero budget shows no stray figure in its row or its card', async () => {
+      db.seed('concierge_plans', [
+        { ...DINNER, id: 'plan-free', title: 'Free picnic', budget_cents: 0 },
+        { ...DINNER, id: 'plan-open', title: 'Open picnic', budget_cents: null },
+      ]);
+      expect(text(planRow(column(screen(), 'module-main'), 'Free picnic'))).toBe('Free picnicidea');
+
+      // The card of the zero-budget plan reads exactly like the card of one with no budget.
+      const free = text(column(await openPlan('module-main', 'Free picnic'), 'module-sidebar')).replace('Free picnic', '');
+      const open = text(column(await openPlan('module-main', 'Open picnic'), 'module-sidebar')).replace('Open picnic', '');
+      expect(free).toBe(open);
+    });
+
+    it('CONTROL-FF1EED27CDA4 opening another plan while one is open shows the other plan’s own status, and moves that plan from it', async () => {
+      db.seed('concierge_plans', [LISBON, DINNER]);
+      const first = await openPlan('module-main', 'Lisbon weekend');
+      expect(statusSelect(first).props.value).toBe('planning');
+
+      // Without going Back: the active list is still on screen beside the card.
+      const second = await openPlan('module-main', 'Anniversary dinner');
+      expect(has(column(second, 'module-sidebar'), 'Chez Nous')).toBe(true);
+      expect(statusSelect(second).props.value).toBe('idea');
+
+      change(statusSelect(second), 'booked');
+      await settle();
+      expect(actions.planAcceptedAction).toHaveBeenCalledWith('plan-b', 'idea', 'booked');
+      expect(plan('plan-b')).toMatchObject({ status: 'booked' });
+      expect(plan('plan-a')).toMatchObject({ status: 'planning' });
+      expect(statusSelect(screen()).props.value).toBe('booked');
+
+      // And back again: each card shows what its own plan now says.
+      expect(statusSelect(await openPlan('module-main', 'Lisbon weekend')).props.value).toBe('planning');
+      expect(statusSelect(await openPlan('module-main', 'Anniversary dinner')).props.value).toBe('booked');
+    });
+
+    it('CONTROL-FF1EED27CDA4 on a phone the open plan card takes the place of the home view, and Back brings the home view back', async () => {
+      db.seed('concierge_plans', [LISBON]);
+      // Below the lg breakpoint the sidebar is hidden, so the card must not live only there.
+      const home = screen();
+      expect(classes(column(home, 'module-sidebar'))).toEqual(expect.arrayContaining(['hidden', 'lg:flex']));
+      expect(classes(column(home, 'module-main'))).not.toContain('hidden');
+
+      const opened = await openPlan('module-main', 'Lisbon weekend');
+      expect(classes(column(opened, 'module-sidebar'))).not.toContain('hidden');
+      expect(classes(column(opened, 'module-sidebar'))).toContain('flex');
+      // The home view steps aside on a phone and stays beside the card on a desktop.
+      expect(classes(column(opened, 'module-main'))).toEqual(expect.arrayContaining(['hidden', 'lg:flex']));
+
+      await click(byName(column(opened, 'module-sidebar'), t('concierge.back'), 'button'));
+      const closed = screen();
+      expect(classes(column(closed, 'module-sidebar'))).toEqual(expect.arrayContaining(['hidden', 'lg:flex']));
+      expect(classes(column(closed, 'module-main'))).not.toContain('hidden');
+    });
+
+    it('CONTROL-08AF1F0DD250 the plan card Delete button is named, asks first, and removes the plan only on a yes', async () => {
+      db.seed('concierge_plans', [LISBON, DINNER]);
+      const opened = await openPlan('module-main', 'Lisbon weekend');
+      const del = byName(column(opened, 'module-sidebar'), t('a11y.delete'), 'button');
+      expect(del.props['aria-label']).toBe('Delete');
+
+      h.confirmAnswer = false;
+      await click(del);
+      expect(asked).toEqual([{ title: 'Delete “Lisbon weekend”?', body: t('confirm.cannotBeUndone') }]);
+      expect(plans()).toHaveLength(2);
+      expect(detailOpen(screen())).toBe(true);
+
+      h.confirmAnswer = true;
+      await click(byName(column(screen(), 'module-sidebar'), t('a11y.delete'), 'button'));
+      expect(asked).toHaveLength(2);
+      expect(plans().map((row) => row.id)).toEqual(['plan-b']);
+      const after = screen();
+      expect(detailOpen(after)).toBe(false);
+      expect(planRows(column(after, 'module-main'), 'Lisbon weekend')).toHaveLength(0);
+      expect(planRows(column(after, 'module-sidebar'), 'Lisbon weekend')).toHaveLength(0);
+      expect(planRows(column(after, 'module-main'), 'Anniversary dinner')).toHaveLength(1);
+      expect(h.toasts.error).toEqual([]);
+    });
+
+    it('CONTROL-08AF1F0DD250 a delete the database refuses, or that reached no row, is reported and the plan card stays open', async () => {
+      db.seed('concierge_plans', [LISBON]);
+      const opened = await openPlan('module-main', 'Lisbon weekend');
+      faultOn = (table, calls) => (table === 'concierge_plans' && calls.some((c) => c.method === 'delete') ? fail : null);
+      await click(byName(column(opened, 'module-sidebar'), t('a11y.delete'), 'button'));
+      expect(h.toasts.error).toEqual([failed]);
+      expect(plans()).toHaveLength(1);
+      expect(detailOpen(screen())).toBe(true);
+
+      faultOn = null;
+      db.replace('concierge_plans', []);
+      await click(byName(column(screen(), 'module-sidebar'), t('a11y.delete'), 'button'));
+      expect(h.toasts.error).toEqual([failed, t('errors.thatChangeWasNotSaved')]);
+      expect(detailOpen(screen())).toBe(true);
     });
 
     it('CONTROL-46FE26551372 the plan card Back button is named and returns the sidebar to the list', async () => {
