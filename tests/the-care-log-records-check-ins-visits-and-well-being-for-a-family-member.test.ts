@@ -146,6 +146,8 @@ describe('the care log records check-ins, visits and well-being for a family mem
     expect(logged[0]).toMatchObject({ family_id: FAMILY, member_id: ADA.id, logged_by: ADA.id, created_by: 'user-1' });
     expect(Date.parse(logged[0].occurred_at as string)).toBeGreaterThanOrEqual(before - 1000);
     expect(h.toasts.success).toEqual([t('careModule.typeLogged', { type: t('careModule.logTypeCall') })]);
+    // The screen shows it: a second entry (with its own Edit) joins the timeline.
+    expect(allByName(screen(), t('care.edit'), 'button')).toHaveLength(2);
   });
 
   it('CONTROL-7CED5432EE73 a quick-log the database refuses says so and records nothing', async () => {
@@ -186,6 +188,9 @@ describe('the care log records check-ins, visits and well-being for a family mem
     expect(row('entry-ada')).toMatchObject({ note: 'Brought soup and bread', log_type: 'visit', wellbeing: 4 });
     expect(h.toasts.success).toEqual([t('careModule.entryUpdated')]);
     expect(dialog()).toBeUndefined();
+    // The timeline shows the saved note, not the one it replaced.
+    const after = screen();
+    expect(has(after, 'Brought soup and bread')).toBe(true);
   });
 
   it('CONTROL-64940AFCCEA1 the delete button asks first, keeps the entry on a decline and deletes it on a yes', async () => {
@@ -201,6 +206,10 @@ describe('the care log records check-ins, visits and well-being for a family mem
     await click(byName(screen(), t('care.delete'), 'button'));
     expect(row('entry-ada')).toBeUndefined();
     expect(h.toasts.success).toEqual([t('careModule.entryDeleted')]);
+    // The deleted entry leaves the screen: the log is empty for Ada again.
+    const after = screen();
+    expect(has(after, 'Brought soup')).toBe(false);
+    expect(has(after, t('careModule.noCareLoggedFor', { name: 'Ada' }))).toBe(true);
   });
 
   it('CONTROL-3A1DE723488B closing the entry dialog dismisses it without saving', async () => {
@@ -223,6 +232,8 @@ describe('the care log records check-ins, visits and well-being for a family mem
     expect(added[0]).toMatchObject({ family_id: FAMILY, member_id: ADA.id, log_type: 'check_in', wellbeing: null, note: null, logged_by: ADA.id, created_by: 'user-1' });
     expect(h.toasts.success).toEqual([t('careModule.careLogged')]);
     expect(dialog()).toBeUndefined();
+    // The screen shows the new entry beside the old one.
+    expect(allByName(screen(), t('care.edit'), 'button')).toHaveLength(2);
   });
 
   it('CONTROL-548FEBCE19B6 a save the database refuses shows the error and keeps the dialog open', async () => {
