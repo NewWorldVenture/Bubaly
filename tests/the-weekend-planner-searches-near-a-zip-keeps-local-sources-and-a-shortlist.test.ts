@@ -444,6 +444,22 @@ describe('the weekend planner', () => {
       expect(h.toasts.success).toHaveLength(1);
     });
 
+    it('CONTROL-B105A66F17D2 a source just added is in the list and the active count, without a reload', async () => {
+      db.seed('weekend_feeds', [LIBRARY]);
+      await openSources();
+      expect(feedRows(screen())).toHaveLength(1);
+
+      typeSource('City calendar', 'https://city.example/events.ics');
+      await submit(feedForm(screen()));
+
+      expect(h.toasts.success).toEqual([t('weekendModule.sourceAdded')]);
+      const after = screen();
+      expect(feedRows(after)).toHaveLength(2);
+      expect(has(feedRow(after, 'City calendar'), 'https://city.example/events.ics')).toBe(true);
+      expect(feedBox(feedRow(after, 'City calendar')).props.checked).toBe(true);
+      expect(text(sourcesToggle(after)).trim()).toBe('Local sources (2 active)');
+    });
+
     it('CONTROL-892D9BEF507D the name box holds what is typed and is saved trimmed as the source\'s name', async () => {
       const open = await openSources();
       const name = labelInput(open);
@@ -555,6 +571,24 @@ describe('the weekend planner', () => {
       expect(h.toasts.success).toEqual(['Updated']);
     });
 
+    it('CONTROL-65B7E7E07CA8 a status just picked is what the shortlist and the event card show, without a reload', async () => {
+      db.seed('weekend_events', [PUMPKIN]);
+      db.seed('weekend_plans', [PLAN]);
+      const before = screen();
+      expect(has(eventCard(before, 'Pumpkin patch'), 'Interested')).toBe(true);
+
+      change(statusSelect(before), 'going');
+      await settle();
+
+      expect(h.toasts.success).toEqual(['Updated']);
+      const after = screen();
+      expect(statusSelect(after).props.value).toBe('going');
+      const badge = one(nodes(one(shortlistRows(after), 'shortlist row')).filter((node) => node.type === 'span'), 'status badge');
+      expect(text(badge)).toBe('Going');
+      expect(has(eventCard(after, 'Pumpkin patch'), 'Going')).toBe(true);
+      expect(has(eventCard(after, 'Pumpkin patch'), 'Interested')).toBe(false);
+    });
+
     it('CONTROL-3E6EAD2FC59F a shortlisted event\'s Remove button asks by name first, deletes the plan, and reports a failed or refused removal', async () => {
       db.seed('weekend_events', [PUMPKIN]);
       db.seed('weekend_plans', [PLAN]);
@@ -588,6 +622,21 @@ describe('the weekend planner', () => {
       expect(asked).toHaveLength(4);
     });
 
+    it('CONTROL-3E6EAD2FC59F a plan just removed leaves the shortlist, and its event can be saved again, without a reload', async () => {
+      db.seed('weekend_events', [PUMPKIN]);
+      db.seed('weekend_plans', [PLAN]);
+      const before = screen();
+      expect(shortlistRows(before)).toHaveLength(1);
+      expect(allByName(before, 'Save', 'button')).toHaveLength(0);
+
+      await click(byName(one(shortlistRows(before), 'shortlist row'), 'Remove', 'button'));
+
+      expect(h.toasts.success).toEqual([t('weekendModule.removed')]);
+      const after = screen();
+      expect(shortlistRows(after)).toHaveLength(0);
+      expect(has(after, 'Your shortlist')).toBe(false);
+      expect(allByName(eventCard(after, 'Pumpkin patch'), 'Save', 'button')).toHaveLength(1);
+    });
   });
 
   describe('what is on', () => {
@@ -625,6 +674,23 @@ describe('the weekend planner', () => {
       expect(db.table('weekend_plans')).toHaveLength(1);
       expect(db.table('weekend_plans')[0]).toMatchObject({ family_id: FAMILY, event_id: 'event-near', status: 'interested', created_by: 'user-1' });
       expect(h.toasts.success).toEqual(['Saved to plans']);
+    });
+
+    it('CONTROL-066FA74C0B47 an event just saved is on the shortlist and its card says Interested, without a reload', async () => {
+      db.seed('weekend_events', [PUMPKIN, event('event-other', 'Corn maze', '2026-10-18T18:00:00Z')]);
+
+      await click(byName(eventCard(screen(), 'Pumpkin patch'), 'Save', 'button'));
+
+      expect(h.toasts.success).toEqual(['Saved to plans']);
+      const after = screen();
+      expect(has(after, 'Your shortlist (1)')).toBe(true);
+      expect(has(one(shortlistRows(after), 'shortlist row'), 'Pumpkin patch')).toBe(true);
+      expect(statusSelect(after).props.value).toBe('interested');
+      // The saved card offers no second Save (a second tap would be a second plan); the other card still does.
+      expect(allByName(eventCard(after, 'Pumpkin patch'), 'Save', 'button')).toHaveLength(0);
+      expect(has(eventCard(after, 'Pumpkin patch'), 'Interested')).toBe(true);
+      expect(allByName(eventCard(after, 'Corn maze'), 'Save', 'button')).toHaveLength(1);
+      expect(db.table('weekend_plans')).toHaveLength(1);
     });
 
     it('CONTROL-002F00CC436F an event\'s Tickets link opens the event\'s page in a new tab, and an event without a page has no link', async () => {
