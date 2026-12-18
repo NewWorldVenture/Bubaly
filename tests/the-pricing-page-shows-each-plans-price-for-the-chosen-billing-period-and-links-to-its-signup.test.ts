@@ -181,6 +181,20 @@ describe('the pricing page', () => {
     expect(existsSync('app/(marketing)/contact/page.tsx')).toBe(true);
   });
 
+  it('the billing toggle tells assistive technology which period is selected, not only by colour', async () => {
+    let tree = page();
+    expect(byName(tree, 'Yearly', 'button').props['aria-pressed']).toBe(true);
+    expect(byName(tree, 'Monthly', 'button').props['aria-pressed']).toBe(false);
+    expect(byName(tree, 'Monthly', 'button').props.type).toBe('button');
+    expect(byName(tree, 'Yearly', 'button').props.type).toBe('button');
+
+    await click(byName(tree, 'Monthly', 'button'));
+    tree = page();
+    expect(byName(tree, 'Monthly', 'button').props['aria-pressed']).toBe(true);
+    expect(byName(tree, 'Yearly', 'button').props['aria-pressed']).toBe(false);
+    expect(text(card(tree, 'Family Basic'))).toContain('$12.04');
+  });
+
   it('returning to the tab refreshes the plan grid at most once a minute', () => {
     const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
     page();

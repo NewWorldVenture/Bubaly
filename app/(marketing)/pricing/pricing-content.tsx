@@ -548,13 +548,17 @@ export function PricingContent({
           <div className="mt-6 flex justify-center sm:mt-7">
             <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 text-sm">
               <button
+                type="button"
                 onClick={() => setPeriod('monthly')}
+                aria-pressed={period === 'monthly'}
                 className={cn('inline-flex items-center justify-center rounded-full px-5 py-2 font-bold transition coarse:min-h-11 sm:px-6', period === 'monthly' ? 'bg-violet-600 text-brand-fg' : 'text-white/65 hover:text-white')}
               >
                 {tr('pricingPricingContent.monthly')}
               </button>
               <button
+                type="button"
                 onClick={() => setPeriod('yearly')}
+                aria-pressed={period === 'yearly'}
                 className={cn('inline-flex items-center justify-center rounded-full px-5 py-2 font-bold transition coarse:min-h-11 sm:px-6', period === 'yearly' ? 'bg-violet-600 text-brand-fg' : 'text-white/65 hover:text-white')}
               >
                 {tr('pricingPricingContent.yearly')}
