@@ -131,7 +131,7 @@ export class MockSpecialistEngine implements SpecialistEngine {
   }
 }
 
-/** Today there is only the mock. The runtime engine replaces it once the Bubaly_Bot bridge carries proposals. */
+/** The offline engine. ./runtime-server picks the runtime engine instead when it is switched on and the person may use it. */
 export function defaultSpecialistEngine(): SpecialistEngine {
   return new MockSpecialistEngine();
 }

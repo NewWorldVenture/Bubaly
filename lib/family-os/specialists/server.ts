@@ -6,6 +6,7 @@ import { executeTool } from '@/lib/ai/tools/execute';
 import { listTools } from '@/lib/ai/tools/registry';
 import { loadAISettings } from '@/lib/services/ai-settings';
 import { defaultSpecialistEngine, type SpecialistEngine } from './engine';
+import { specialistEngineFor } from './runtime-server';
 import type { SpecialistLevel } from './guardrails';
 import {
   runApprovedProposal, runSpecialist,
@@ -33,7 +34,7 @@ export async function runSpecialistForFamily(
   if (!settings.ok) return { error: 'Couldn’t read your family’s Bubaly settings, so nothing was done.' };
   return runSpecialist(
     { scope, agentKey, text, grantedLevel, settings: settings.data, timezone: scope.tz },
-    deps(engine),
+    deps(engine ?? await specialistEngineFor(scope)),
   );
 }
 
