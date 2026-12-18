@@ -26,7 +26,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
-| The fix for main's unit tests | Account A | #1267 | Open | None |
+| The fix for main's unit tests | Account A | #1267 | Closed 2026-12-18 22:20 UTC: main already has all of it (through #1246 and B's CI work, typecheck cap 8,192 MB), so nothing was left to merge | None |
 | Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
 | The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
 | Family chat bots | Account A | #1253 | Open | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349` |
