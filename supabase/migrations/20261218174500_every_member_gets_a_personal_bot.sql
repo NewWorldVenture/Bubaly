@@ -179,6 +179,14 @@ create trigger family_os_member_bots_within_limits
   for each row execute function public.family_os_member_bot_within_limits();
 
 -- ── 2–4. the bot follows its member ─────────────────────────────────────────
+-- A member row whose id is rewritten (fixtures and audit probes do this to
+-- the creator's row) carries its bot along, as a delete already does.
+alter table public.family_os_member_bots
+  drop constraint if exists family_os_member_bots_member_id_fkey;
+alter table public.family_os_member_bots
+  add constraint family_os_member_bots_member_id_fkey
+    foreign key (member_id) references public.family_members(id) on delete cascade on update cascade;
+
 -- Security definer: members and invitees write family_members through their
 -- own sessions, and have no write grant on the bot table (20261218150000).
 create or replace function public.family_members_keep_member_bot()
