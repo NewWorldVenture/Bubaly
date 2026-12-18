@@ -1,0 +1,282 @@
+'use client';
+
+// The interactive half of Family OS → Bot controls. Every button calls an
+// action that already owns its table (settings/ai-actions, dashboard/trust) or
+// the one new action for pausing a specialist bot. After a change the page is
+// re-read from the server, so what shows is what was saved, not a guess.
+import { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
+import { useFormat } from '@/components/i18n/use-format';
+import { AGENT_STATE_LABEL, type AgentState } from '@/lib/family-os/agents';
+import { saveAISettingsAction, forgetAiMemoryAction, clearAiMemoryAction } from '@/app/(app)/dashboard/settings/ai-actions';
+import { setPermissionGrantAction, revokeDelegationAction } from '@/app/(app)/dashboard/trust/actions';
+import { setAgentPausedAction } from '@/app/(app)/dashboard/family-os/controls/actions';
+
+type Loaded<T> = ({ ok: true } & T) | { ok: false; error: string };
+
+export type ControlsData = {
+  bubaly: Loaded<{ enabled: boolean; memoryEnabled: boolean }>;
+  agents: { key: string; name: string; areas: string; state: AgentState }[];
+  grants: Loaded<{ items: { id: string; memberId: string; memberName: string; domain: string; domainLabel: string; capability: string; capabilityLabel: string; effect: 'allow' | 'deny' }[] }>;
+  delegations: Loaded<{ items: { id: string; from: string; to: string; areas: string; reason: string | null; expiresAt: string }[] }>;
+  memory: Loaded<{ items: { id: string; kind: 'fact' | 'suggestion'; label: string; value: string; category: string }[] }>;
+};
+
+const STATE_TONE: Record<AgentState, 'success' | 'warning' | 'neutral' | 'danger'> = {
+  active: 'success', limited: 'warning', paused: 'neutral', off: 'danger',
+};
+
+type Outcome = { ok: true; message?: string } | { ok: false; error: string };
+
+/** The trust actions return `{ ok: boolean; error?: string }`. */
+async function strict(p: Promise<{ ok: boolean; error?: string }>): Promise<Outcome> {
+  const r = await p;
+  return r.ok ? { ok: true } : { ok: false, error: r.error ?? 'That did not go through. Nothing was changed.' };
+}
+
+function useRun() {
+  const router = useRouter();
+  const toast = useToast();
+  const [pending, start] = useTransition();
+  const [busy, setBusy] = useState<string | null>(null);
+  const run = (id: string, fn: () => Promise<Outcome>, success: string) => {
+    setBusy(id);
+    start(async () => {
+      try {
+        const res = await fn();
+        if (res.ok) {
+          toast.success(res.message ?? success);
+          router.refresh();
+        } else {
+          toast.error(res.error);
+        }
+      } catch {
+        toast.error('That did not go through. Nothing was changed.');
+      } finally {
+        setBusy(null);
+      }
+    });
+  };
+  return { run, busyId: pending ? busy : null };
+}
+
+function LoadError({ message }: { message: string }) {
+  return <p role="alert" className="text-sm text-danger">{message}</p>;
+}
+
+export function FamilyOsControls({ data }: { data: ControlsData }) {
+  const { run, busyId } = useRun();
+  const confirm = useConfirm();
+  const { fmtDate } = useFormat();
+
+  return (
+    <div className="space-y-6">
+      {/* Bubaly as a whole */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Bubaly Chief of Staff</CardTitle>
+          <CardDescription>Turning Bubaly off stops every bot from acting. Your data stays where it is.</CardDescription>
+        </CardHeader>
+        {data.bubaly.ok ? (
+          <div className="flex flex-wrap items-center gap-3 px-6 pb-6">
+            <Badge tone={data.bubaly.enabled ? 'success' : 'danger'}>{data.bubaly.enabled ? 'On' : 'Off'}</Badge>
+            <Button
+              size="sm"
+              variant={data.bubaly.enabled ? 'danger' : 'primary'}
+              loading={busyId === 'bubaly'}
+              disabled={busyId !== null}
+              data-testid="toggle-bubaly"
+              onClick={async () => {
+                const turningOff = (data.bubaly as { enabled: boolean }).enabled;
+                if (turningOff && !(await confirm({ title: 'Turn off every Bubaly bot?', body: 'No bot will take any action until you turn Bubaly back on.', confirmLabel: 'Turn off' }))) return;
+                run('bubaly', async () => {
+                  const r = await saveAISettingsAction({ enabled: !turningOff });
+                  return r.ok ? { ok: true } : r;
+                }, turningOff ? 'Bubaly is off. No bot will act until you turn it back on.' : 'Bubaly is back on.');
+              }}
+            >
+              {data.bubaly.enabled ? 'Turn off all bots' : 'Turn Bubaly on'}
+            </Button>
+          </div>
+        ) : (
+          <div className="px-6 pb-6"><LoadError message={data.bubaly.error} /></div>
+        )}
+      </Card>
+
+      {/* Specialist bots */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Pause a bot</CardTitle>
+          <CardDescription>A paused bot can still suggest things, but it takes no action on its own.</CardDescription>
+        </CardHeader>
+        <ul className="divide-y divide-border px-6 pb-4" data-testid="agent-controls">
+          {data.agents.length === 0 && <li className="py-3 text-sm text-muted">Bot settings could not be read, so nothing can be paused right now.</li>}
+          {data.agents.map((a) => {
+            const paused = a.state === 'paused';
+            return (
+              <li key={a.key} className="flex flex-wrap items-center justify-between gap-3 py-3" data-testid={`agent-${a.key}`}>
+                <div className="min-w-0">
+                  <p className="font-medium">{a.name}</p>
+                  <p className="text-xs text-muted">{a.areas}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge tone={STATE_TONE[a.state]}>{AGENT_STATE_LABEL[a.state]}</Badge>
+                  {a.state !== 'off' && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      loading={busyId === `agent:${a.key}`}
+                      disabled={busyId !== null}
+                      onClick={() => run(`agent:${a.key}`, () => setAgentPausedAction({ agentKey: a.key, paused: !paused }), paused ? `${a.name} is back on.` : `${a.name} is paused.`)}
+                    >
+                      {paused ? 'Resume' : 'Pause'}
+                    </Button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+
+      {/* Permissions */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Revoke permissions</CardTitle>
+          <CardDescription>Special permissions given to one person, and access one person shared with another.</CardDescription>
+        </CardHeader>
+        <div className="space-y-4 px-6 pb-6">
+          {data.grants.ok ? (
+            data.grants.items.length === 0 ? (
+              <p className="text-sm text-muted">No one has a special permission. Everyone uses the normal access for their role.</p>
+            ) : (
+              <ul className="divide-y divide-border" data-testid="grant-controls">
+                {data.grants.items.map((g) => (
+                  <li key={g.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <p className="text-sm">
+                      <span className="font-medium">{g.memberName}</span>{' '}
+                      {g.effect === 'allow' ? 'may' : 'may not'} {g.capabilityLabel.toLowerCase()} in {g.domainLabel}
+                    </p>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      loading={busyId === `grant:${g.id}`}
+                      disabled={busyId !== null}
+                      onClick={() => run(`grant:${g.id}`, () => strict(setPermissionGrantAction({ memberId: g.memberId, domain: g.domain, capability: g.capability, effect: 'clear' })), `${g.memberName}'s permission is removed.`)}
+                    >
+                      Revoke
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : <LoadError message={data.grants.error} />}
+
+          {data.delegations.ok ? (
+            data.delegations.items.length === 0 ? (
+              <p className="text-sm text-muted">No one is sharing access with anyone right now.</p>
+            ) : (
+              <ul className="divide-y divide-border" data-testid="delegation-controls">
+                {data.delegations.items.map((d) => (
+                  <li key={d.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <div className="min-w-0 text-sm">
+                      <p><span className="font-medium">{d.from}</span> shares {d.areas || 'access'} with <span className="font-medium">{d.to}</span></p>
+                      <p className="text-xs text-muted">Until {fmtDate(d.expiresAt)}{d.reason ? ` · ${d.reason}` : ''}</p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      loading={busyId === `del:${d.id}`}
+                      disabled={busyId !== null}
+                      onClick={() => run(`del:${d.id}`, () => strict(revokeDelegationAction({ id: d.id })), `${d.to} no longer has ${d.from}'s access.`)}
+                    >
+                      Revoke
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )
+          ) : <LoadError message={data.delegations.error} />}
+        </div>
+      </Card>
+
+      {/* Memory */}
+      <Card>
+        <CardHeader>
+          <CardTitle>What Bubaly remembers</CardTitle>
+          <CardDescription>Things Bubaly learned about your family. Deleting one means Bubaly will not use it again.</CardDescription>
+        </CardHeader>
+        <div className="space-y-4 px-6 pb-6">
+          {data.bubaly.ok && (
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge tone={data.bubaly.memoryEnabled ? 'success' : 'neutral'}>{data.bubaly.memoryEnabled ? 'Learning is on' : 'Learning is off'}</Badge>
+              <Button
+                size="sm"
+                variant="outline"
+                loading={busyId === 'memory-toggle'}
+                disabled={busyId !== null}
+                onClick={() => {
+                  const next = !(data.bubaly as { memoryEnabled: boolean }).memoryEnabled;
+                  run('memory-toggle', async () => {
+                    const r = await saveAISettingsAction({ memoryEnabled: next });
+                    return r.ok ? { ok: true } : r;
+                  }, next ? 'Bubaly will remember what it learns.' : 'Bubaly will stop learning new things.');
+                }}
+              >
+                {data.bubaly.memoryEnabled ? 'Stop learning' : 'Start learning'}
+              </Button>
+            </div>
+          )}
+          {data.memory.ok ? (
+            data.memory.items.length === 0 ? (
+              <p className="text-sm text-muted">Bubaly has not saved anything about your family yet.</p>
+            ) : (
+              <>
+                <ul className="divide-y divide-border" data-testid="memory-controls">
+                  {data.memory.items.map((m) => (
+                    <li key={`${m.kind}:${m.id}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                      <div className="min-w-0 text-sm">
+                        <p><span className="font-medium">{m.label}</span>: {m.value}</p>
+                        <p className="text-xs text-muted">{m.category}{m.kind === 'suggestion' ? ' · waiting for your OK' : ''}</p>
+                      </div>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        loading={busyId === `mem:${m.id}`}
+                        disabled={busyId !== null}
+                        onClick={() => run(`mem:${m.id}`, () => forgetAiMemoryAction({ id: m.id, kind: m.kind }), 'Deleted. Bubaly will not use that again.')}
+                      >
+                        Delete
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  size="sm"
+                  variant="danger"
+                  loading={busyId === 'memory-clear'}
+                  disabled={busyId !== null}
+                  data-testid="clear-memory"
+                  onClick={async () => {
+                    if (!(await confirm({ title: 'Delete everything Bubaly learned?', body: 'This cannot be undone. Things your family typed in yourselves are kept.', confirmLabel: 'Delete all' }))) return;
+                    run('memory-clear', async () => {
+                      const r = await clearAiMemoryAction();
+                      return r.ok ? { ok: true, message: `Deleted ${r.facts + r.suggestions} things Bubaly had learned.` } : r;
+                    }, 'Deleted.');
+                  }}
+                >
+                  Delete everything Bubaly learned
+                </Button>
+              </>
+            )
+          ) : <LoadError message={data.memory.error} />}
+        </div>
+      </Card>
+    </div>
+  );
+}
