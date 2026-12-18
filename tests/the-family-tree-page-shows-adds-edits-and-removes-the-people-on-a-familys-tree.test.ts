@@ -6,6 +6,11 @@
 // click, type, pick, submit; and the outcome is read back from the database
 // row, the screen and the toasts.
 //
+// The table is not in the realtime publication, so the screen changes only
+// when the page re-reads it: every write below is followed by an assertion on
+// what the screen then shows. A removal is asked through the app's confirm
+// dialog, naming the person; the browser's own confirm() must stay unused.
+//
 // The REAL FamilyTreeModule, rendered with tests/helpers/module-harness.tsx
 // against an InMemorySupabase. Only module boundaries are replaced: the
 // realtime hook, the Supabase client, app context, toast, confirm, the locale
@@ -19,14 +24,19 @@ import { byName, change, click, form, has, nodes, render, settle, submit, text, 
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
-/** Every question the page asked before a destructive step. */
-const asked = vi.hoisted(() => [] as string[]);
+/** Every question the page asked before a destructive step, through the app's own confirm dialog. */
+const asked = vi.hoisted(() => [] as { title: string; body?: string }[]);
+/** Anything asked through the browser's own confirm(), which the page must not use. */
+const nativeAsked = vi.hoisted(() => [] as string[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/module-harness')).realtimeQueryModule(h));
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
@@ -76,9 +86,8 @@ beforeEach(() => {
     { id: 'member-2', display_name: 'Maria B.', role: 'adult', is_active: true, color: null, birthday: null },
   ];
   (h.app as unknown as { role: string }).role = 'parent';
-  asked.length = 0;
-  // The page asks with the browser's own dialog.
-  vi.stubGlobal('confirm', (question: string) => { asked.push(question); return h.confirmAnswer; });
+  asked.length = 0; nativeAsked.length = 0;
+  vi.stubGlobal('confirm', (question: string) => { nativeAsked.push(question); return true; });
   db.seed(TABLE, [ROSE, MARIA, LEO, SAM]);
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
@@ -126,6 +135,9 @@ const submitButton = (tree: ReactNode): Node => {
   expect(found, 'one submit button in the form').toHaveLength(1);
   return found[0];
 };
+/** The four tiles above the tree: people, generations, living, deceased. */
+const counts = (tree: ReactNode) => nodes(tree).filter((node) => node.type === 'div' && cls(node).includes('p-4 text-center')).map((node) => text(node));
+const removeQuestion = (name: string) => ({ title: t('confirm.removeNamed', { name }), body: t('confirm.cannotBeUndone') });
 const addTitle = () => t('dialogTitle.addToFamilyTree');
 const editTitle = () => t('dialogTitle.editPerson');
 
@@ -268,6 +280,20 @@ describe('the tree view', () => {
     expect(field(tree, t('familyTree.parentInTree'), 'select').props.value).toBe('node-maria');
   });
 
+  it('the View, Edit and Remove buttons on a line are named and stay reachable without a mouse', () => {
+    const sam = line(screen(), 'Uncle Sam');
+    const view = titled(sam, t('familyTree.view'));
+    expect(view.props['aria-label']).toBe(t('familyTree.view'));
+    expect(titled(sam, t('familyTree.edit')).props['aria-label']).toBe(t('familyTree.edit'));
+    expect(titled(sam, t('familyTree.remove')).props['aria-label']).toBe(t('familyTree.remove'));
+    // Their holder is never display:none (which no keyboard or touch screen can
+    // get past); it is shown on focus and wherever there is no hover.
+    const holder = nodes(sam).find((node) => node.type === 'div' && kids(node).includes(view))!;
+    const classes = cls(holder).split(/\s+/);
+    expect(classes).not.toContain('hidden');
+    expect(classes).toEqual(expect.arrayContaining(['group-hover:opacity-100', 'group-focus-within:opacity-100', '[@media(hover:none)]:opacity-100']));
+  });
+
   it('the View button on a line opens that person’s details', async () => {
     await click(titled(line(screen(), 'Grandma Rose'), t('familyTree.view')));
     const tree = screen();
@@ -295,16 +321,25 @@ describe('the tree view', () => {
   it('the Remove button on a line asks first and then takes that person off the tree', async () => {
     h.confirmAnswer = false;
     await click(titled(line(screen(), 'Uncle Sam'), t('familyTree.remove')));
-    expect(asked).toHaveLength(1);
+    // Asked in the app's own dialog, naming the person.
+    expect(asked).toEqual([removeQuestion('Uncle Sam')]);
+    expect(nativeAsked).toEqual([]);
     expect(row('node-sam')).toBeDefined();
     expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(lines(screen())).toHaveLength(2);
 
     h.confirmAnswer = true;
     await click(titled(line(screen(), 'Uncle Sam'), t('familyTree.remove')));
-    expect(asked).toHaveLength(2);
+    expect(asked).toEqual([removeQuestion('Uncle Sam'), removeQuestion('Uncle Sam')]);
+    expect(nativeAsked).toEqual([]);
     expect(row('node-sam')).toBeUndefined();
     expect(db.table(TABLE).map((node) => node.id)).toEqual(['node-rose', 'node-maria', 'node-leo']);
     expect(h.toasts).toEqual({ success: [t('familyTreeModule.removed')], error: [] });
+    // And the person leaves the screen without a reload.
+    const tree = screen();
+    expect(has(tree, 'Uncle Sam')).toBe(false);
+    expect(lines(tree)).toHaveLength(1);
+    expect(counts(tree)[0]).toBe(`3${t('familyTree.people')}`);
   });
 });
 
@@ -325,14 +360,21 @@ describe('the generations view', () => {
     await click(byName(screen(), t('familyTree.generations')));
     h.confirmAnswer = false;
     await click(byName(card(screen(), 'Leo'), t('a11y.delete')));
-    expect(asked).toHaveLength(1);
+    expect(asked).toEqual([removeQuestion('Leo')]);
+    expect(nativeAsked).toEqual([]);
     expect(row('node-leo')).toBeDefined();
+    expect(has(screen(), 'Leo')).toBe(true);
 
     h.confirmAnswer = true;
     await click(byName(card(screen(), 'Leo'), t('a11y.delete')));
+    expect(nativeAsked).toEqual([]);
     expect(row('node-leo')).toBeUndefined();
     expect(db.table(TABLE)).toHaveLength(3);
     expect(h.toasts).toEqual({ success: [t('familyTreeModule.removed')], error: [] });
+    // And the card leaves the screen without a reload.
+    const tree = screen();
+    expect(has(tree, 'Leo')).toBe(false);
+    expect(nodes(tree).filter((node) => node.type === 'h3').map((node) => text(node))).toEqual(['Elders · 2 people', 'Parents · 1 person']);
   });
 
   it('a delete the database refuses says why and keeps the person', async () => {
@@ -352,6 +394,8 @@ describe('the generations view', () => {
     db.replace(TABLE, db.table(TABLE).filter((node) => node.id !== 'node-leo'));
     await click(byName(card(tree, 'Leo'), t('a11y.delete')));
     expect(h.toasts).toEqual({ success: [], error: [t('errors.thatChangeWasNotSaved')] });
+    // The screen is re-read, so it stops offering someone who is not there.
+    expect(has(screen(), 'Leo')).toBe(false);
   });
 });
 
@@ -419,7 +463,12 @@ describe('the add and edit form', () => {
       birth_year: null, death_year: null, birth_place: null, bio: null, member_id: null,
     });
     expect(h.toasts).toEqual({ success: [t('familyTreeModule.addedToFamilyTree')], error: [] });
-    expect(dialogs(screen())).toHaveLength(0);
+    // The new person is on the tree without a reload.
+    const tree = screen();
+    expect(dialogs(tree)).toHaveLength(0);
+    expect(text(line(tree, 'Nonna Pia'))).toBe('Nonna PiaOther');
+    expect(lines(tree)).toHaveLength(3);
+    expect(counts(tree)[0]).toBe(`5${t('familyTree.people')}`);
   });
 
   it('submitting the edit form saves the changes to that person only and closes the form', async () => {
@@ -432,7 +481,20 @@ describe('the add and edit form', () => {
     expect(row('node-maria')).toMatchObject({ name: 'Maria Rossi', birth_year: 1969, relationship: 'parent', parent_node_id: 'node-rose', member_id: 'member-2' });
     expect(row('node-rose')).toMatchObject({ name: 'Grandma Rose', birth_year: 1940 });
     expect(h.toasts).toEqual({ success: [t('familyTreeModule.updated')], error: [] });
-    expect(dialogs(screen())).toHaveLength(0);
+    // The card shows the change without a reload.
+    const tree = screen();
+    expect(dialogs(tree)).toHaveLength(0);
+    expect(text(card(tree, 'Maria Rossi'))).toContain('Parent · b. 1969');
+    expect(nodes(tree).filter((node) => node.type === 'p' && text(node) === 'Maria')).toHaveLength(0);
+  });
+
+  it('an edit that leaves the name blank is refused and the person keeps their name', async () => {
+    await openEdit('Maria');
+    change(field(screen(), t('familyTree.name'), 'input'), '   ');
+    await submit(form(screen()));
+    expect(row('node-maria')).toMatchObject({ name: 'Maria' });
+    expect(h.toasts).toEqual({ success: [], error: [t('actions.nameIsRequired')] });
+    dialog(screen(), editTitle());
   });
 
   it('an add the database refuses says why and keeps the form open with what was typed', async () => {
@@ -517,6 +579,11 @@ describe('the add and edit form', () => {
     await submit(form(screen()));
     expect(row('node-maria')).toMatchObject({ parent_node_id: 'node-sam' });
     expect(h.toasts).toEqual({ success: [t('familyTreeModule.updated')], error: [] });
+    // On screen she now hangs below Sam: Rose has no children left, Sam has one.
+    await click(byName(screen(), t('familyTree.tree')));
+    const tree = screen();
+    expect(text(line(tree, 'Grandma Rose'))).toBe('Grandma RoseGrandparent· 1940–2015†');
+    expect(text(line(tree, 'Uncle Sam'))).toBe('Uncle SamAunt / Uncle1');
   });
 
   it('the Birth year field saves the year typed', async () => {
