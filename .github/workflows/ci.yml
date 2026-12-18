@@ -173,8 +173,10 @@ jobs:
           # fda9dcfc ("Ineffective mark-compacts near heap limit", exit 134)
           # after passing at the same cap on the heads before it: the checked
           # program has grown to the cap. It runs alone after the build, on a
-          # 16 GB runner, so it gets 6,144 MB.
-          NODE_OPTIONS: --max-old-space-size=6144
+          # 16 GB runner, so it got 6,144 MB — and on 2026-12-18 it ran out
+          # there too (PR #1256, after main's admin growth and marketing bots
+          # landed). 8,192 MB still leaves half the runner free.
+          NODE_OPTIONS: --max-old-space-size=8192
 
   mobile:
     # The Expo app (mobile/) is its own npm project sharing design/tokens.json
