@@ -2511,6 +2511,7 @@
   "appLockSettings.chooseAPinToLock": "Kies een PIN om de app te vergrendelen.",
   "appLockSettings.enterItAgainToConfirm": "Voer hem nogmaals in ter bevestiging.",
   "appNotFound.home": "Home",
+  "appNotFound.goBack": "Terug",
   "appNotFound.backToWallet": "Terug naar portemonnee",
   "appNotFound.description": "Het is misschien verwijderd, of de link is verouderd. Al het andere staat precies waar je het hebt gelaten.",
   "appNotFound.title": "Dat konden we niet vinden",

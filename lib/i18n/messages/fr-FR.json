@@ -2511,6 +2511,7 @@
   "appLockSettings.chooseAPinToLock": "Choisissez un PIN pour verrouiller l'app.",
   "appLockSettings.enterItAgainToConfirm": "Saisissez-le à nouveau pour confirmer.",
   "appNotFound.home": "Accueil",
+  "appNotFound.goBack": "Retour",
   "appNotFound.backToWallet": "Retour au portefeuille",
   "appNotFound.description": "Il a peut-être été supprimé, ou le lien n’est plus à jour. Tout le reste est exactement là où vous l’avez laissé.",
   "appNotFound.title": "Nous ne l’avons pas trouvé",

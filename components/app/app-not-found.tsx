@@ -27,7 +27,10 @@ export async function AppNotFound({
   // read English in every language (page audit, signed-in sweep).
   title ??= t('appNotFound.title');
   description ??= t('appNotFound.description');
-  backLabel ??= t('notFound.goToDashboard');
+  // "Go to dashboard" only names the dashboard. Most callers pass just their
+  // section (/kids, /dashboard/contacts, the campaigns list), and that link
+  // said "Go to dashboard" while it went somewhere else.
+  backLabel ??= backHref === '/dashboard' ? t('notFound.goToDashboard') : t('appNotFound.goBack');
   return (
     <div className="flex min-h-[60dvh] flex-col items-center justify-center px-6 text-center">
       <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand/15 text-brand-text">

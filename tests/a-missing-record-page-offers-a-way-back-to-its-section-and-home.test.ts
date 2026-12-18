@@ -67,6 +67,30 @@ describe('a missing record page', () => {
     expect(allByName(walletTree, 'Go to dashboard')).toHaveLength(0);
   });
 
+  it('CONTROL-D50F095C0D30 the primary back control does not call a link to another section the dashboard', async () => {
+    // Most callers pass only their section, e.g. a kid's missing chore
+    // (app/(app)/kids/submit/[assignmentId]/page.tsx) or a missing campaign
+    // (app/(app)/admin/marketing/campaigns/[id]/page.tsx). Their link must not
+    // promise the dashboard while it goes to /kids or the campaigns list.
+    const kidsTree = await page({ backHref: '/kids' });
+    const kids = nodes(kidsTree).filter((node) => node.type === 'a')[0];
+    expect(kids.props.href).toBe('/kids');
+    expect(routeExists('/kids')).toBe(true);
+    expect(text(kids)).toBe('Go back');
+    expect(allByName(kidsTree, 'Go to dashboard')).toHaveLength(0);
+    expect(byName(kidsTree, 'Go back', 'a')).toBe(kids);
+
+    const campaignsTree = await page({ backHref: '/admin/marketing/campaigns' });
+    const campaigns = byName(campaignsTree, 'Go back', 'a');
+    expect(campaigns.props.href).toBe('/admin/marketing/campaigns');
+    expect(routeExists('/admin/marketing/campaigns')).toBe(true);
+    expect(allByName(campaignsTree, 'Go to dashboard')).toHaveLength(0);
+
+    // The dashboard itself keeps its own name.
+    const dashboardTree = await page({});
+    expect(byName(dashboardTree, 'Go to dashboard', 'a').props.href).toBe('/dashboard');
+  });
+
   it('CONTROL-E691C671657B CONTROL-18BC3A8BCCE5 the Home control is one named outline link to the home page', async () => {
     const tree = await page({ backHref: '/wallet', backLabel: 'Back to Wallet' });
     const links = nodes(tree).filter((node) => node.type === 'a');
