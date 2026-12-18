@@ -16,6 +16,7 @@
 import 'server-only';
 import { isManager } from '@/lib/constants/roles';
 import { searchEvents } from '@/lib/services/calendar';
+import { listCommentsForEvents } from '@/lib/services/calendar/comments';
 import { listDocuments } from '@/lib/services/documents';
 import { getMembers, getPreferences } from '@/lib/services/family';
 import { listTransactions } from '@/lib/services/finances';
@@ -217,7 +218,15 @@ async function readSection(scope: ServiceScope, key: ExportSectionKey): Promise<
       const beyond = await rowsBeyondWindow(scope, 'calendar_events',
         `starts_at.lt.${normalizeCalendarWindowInstant(window.from, scope.tz)},starts_at.gt.${normalizeCalendarWindowInstant(window.to, scope.tz)}`);
       if (!beyond.ok) return beyond;
-      return { ok: true, data: { data: r.data, count: r.data.length, window, beyondWindow: beyond.data } };
+      // The comments family members left on these events ("I'll drive"),
+      // carried on each event. A read that fails fails the section; a read
+      // that came back full marks it truncated, as a capped count does.
+      const comments = await listCommentsForEvents(scope, r.data.map((e) => e.id));
+      if (!comments.ok) return comments;
+      const byEvent = new Map<string, typeof comments.data.comments>();
+      for (const c of comments.data.comments) byEvent.set(c.event_id, [...(byEvent.get(c.event_id) ?? []), c]);
+      const events = r.data.map((e) => ({ ...e, comments: byEvent.get(e.id) ?? [] }));
+      return { ok: true, data: { data: events, count: events.length, window, beyondWindow: beyond.data, capped: comments.data.capped } };
     }
     case 'todos': {
       const r = await searchTodos(scope, { limit: 200 });

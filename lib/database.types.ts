@@ -770,6 +770,12 @@ export interface Database {
         { id?: string; event_id: string; family_id: string; member_id: string; status?: string },
         Partial<{ status: string }>
       >;
+      // 20261218214500: never edited — no client UPDATE grant, so no Update fields.
+      event_comments: T<
+        { id: string; family_id: string; event_id: string; author_member_id: string | null; author_id: string | null; body: string; idempotency_key: string | null; created_at: string },
+        { id?: string; family_id: string; event_id: string; author_member_id?: string | null; author_id?: string | null; body: string; idempotency_key?: string | null },
+        never
+      >;
       family_dates: T<
         { id: string; family_id: string; member_id: string | null; title: string; kind: string; event_date: string; notes: string | null; remind_days: number; created_by: string | null } & Stamps,
         { id?: string; family_id: string; member_id?: string | null; title: string; kind?: string; event_date: string; notes?: string | null; remind_days?: number; created_by?: string | null },

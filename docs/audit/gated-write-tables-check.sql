@@ -61,6 +61,8 @@ declare
   recorded text[] := array[
     -- 0478 (goals) and 0479 (family_reminders, todo_items), 2026-10-10
     'family_reminders', 'goals', 'todo_items',
+    -- 20261218214500: a comment on an event is deleted by its author or a manager
+    'event_comments',
     -- rls sweep 2026-10-10 (0481)
     'dashboard_layout_events', 'dining_out', 'expense_split_shares', 'family_announcements', 'family_dates',
     'family_food_scores', 'family_poll_options', 'meal_nutrition', 'meal_vote_options', 'meal_votes',

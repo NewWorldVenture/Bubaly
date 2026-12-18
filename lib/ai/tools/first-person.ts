@@ -21,7 +21,7 @@ import { createHash } from 'node:crypto';
 import type { Database } from '@/lib/database.types';
 import { getTool } from '@/lib/ai/tools/registry';
 
-export const SPEAKS_FOR_THE_REQUESTER: ReadonlySet<string> = new Set(['messages.sendFamilyMessage', 'messages.createAnnouncement', 'calendar.rsvp']);
+export const SPEAKS_FOR_THE_REQUESTER: ReadonlySet<string> = new Set(['messages.sendFamilyMessage', 'messages.createAnnouncement', 'calendar.rsvp', 'calendar.addEventComment']);
 
 /** Whether this tool (by canonical name or alias — chat files `rsvp_to_event`, `create_announcement`) speaks for the requester. */
 export function speaksForTheRequester(name: string | null | undefined): boolean {
