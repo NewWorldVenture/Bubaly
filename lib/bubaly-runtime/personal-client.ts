@@ -25,7 +25,7 @@ export function createPersonalRuntimeClient(config: PersonalRuntimeConfig, send:
   const key = createPrivateKey(config.privateKey);
   if (key.asymmetricKeyType !== 'ed25519' || !/^[\w-]{1,64}$/.test(config.keyId)) throw new Error('Invalid bot runtime signer');
 
-  async function request<T>(action: 'ensure' | 'read' | 'save' | 'identity' | 'receipt', authority: PersonalAuthority, payload: unknown = null): Promise<T> {
+  async function request<T>(action: 'ensure' | 'read' | 'save' | 'identity' | 'receipt' | 'chat' | 'reply' | 'history', authority: PersonalAuthority, payload: unknown = null): Promise<T> {
     const path = '/api/bubaly/personal/' + action;
     const body = JSON.stringify({ ...authority, payload });
     const now = Math.floor(Date.now() / 1000);
@@ -50,5 +50,11 @@ export function createPersonalRuntimeClient(config: PersonalRuntimeConfig, send:
     save: (authority: PersonalAuthority, value: SaveRequest) => request<unknown>('save', authority, value),
     identity: (authority: PersonalAuthority) => request<{ runtimeActorId: string; runtimeSpaceId: string; runtimeBotId: string; agentId: string }>('identity', authority),
     receipt: (authority: PersonalAuthority, value: unknown) => request<{ kind: string; operationKey: string; runtimeTaskId: string; receiptHash: string }>('receipt', authority, value),
+    /** The member's message to their own bot. The bot server picks the bound bot. */
+    chat: (authority: PersonalAuthority, value: { text: string; clientNonce: string }) => request<unknown>('chat', authority, value),
+    /** More of the bot's reply to an earlier message. */
+    reply: (authority: PersonalAuthority, value: { taskId: string }) => request<unknown>('reply', authority, value),
+    /** Recent lines between the member and their own bot. */
+    history: (authority: PersonalAuthority) => request<unknown>('history', authority),
   };
 }

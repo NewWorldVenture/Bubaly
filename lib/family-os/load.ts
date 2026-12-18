@@ -126,17 +126,14 @@ async function readIdentity(db: DB, familyId: string): Promise<Section<IdentityS
  * not applied everywhere yet; a table that is not there means no bot has an
  * address yet, which the tree shows as "not set up", never as a failure.
  */
-async function readBotIdentities(db: DB, familyId: string): Promise<Section<BotIdentityRow[]>> {
-  // Not in the generated types until its migration is applied, so this one read is untyped.
-  const res = await settle((db as unknown as SupabaseClient).from('member_bot_identities')
-    .select('member_id, kind, address, status')
-    .eq('family_id', familyId)
-    .in('status', ['demo', 'requested', 'provisioning', 'active']));
-  if (res.error) {
-    if (isMissingRelationError(res.error)) return ok([]);
-    return failed('familyOsLoad.couldNotLoadBotAddresses');
-  }
-  return ok((res.data ?? []) as BotIdentityRow[]);
+/**
+ * A bot's own email and phone rows come with the personal-addresses work
+ * (member_bot_identities, draft PR #1224), whose table is not in this repo's
+ * migrations yet. Until it lands, every bot shows its state with no address,
+ * never a made-up one. Swap this for the real read when that table ships.
+ */
+async function readBotIdentities(): Promise<Section<BotIdentityRow[]>> {
+  return ok([]);
 }
 
 export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: Date = new Date()): Promise<FamilyOsSnapshot> {
@@ -169,7 +166,7 @@ export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: 
       .then((r) => (r.error ? failed<ActivityRow[]>('familyOsLoad.couldNotLoadActivity') : ok((r.data ?? []) as ActivityRow[]))),
     readCommunications(db, familyId, t),
     readIdentity(db, familyId),
-    readBotIdentities(db, familyId),
+    readBotIdentities(),
   ]);
 
   return {

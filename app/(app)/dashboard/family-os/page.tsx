@@ -18,6 +18,9 @@ import { dayKeyInTz } from '@/lib/services/scope';
 import { isManager, roleLabel } from '@/lib/constants/roles';
 import { cn } from '@/lib/utils/cn';
 import { HomeAskBar } from '@/components/dashboard/home-ask-bar';
+import { BotChat } from '@/components/family-os/bot-chat';
+import { readBotChatState } from '@/lib/family-os/bot-chat-access';
+import type { BotChatState } from '@/lib/bubaly-runtime/personal-chat';
 import { loadFamilyOs } from '@/lib/family-os/load';
 import { DASHBOARD_TABS, parseTab, type DashboardTab } from '@/lib/family-os/dashboard';
 import {
@@ -32,6 +35,7 @@ export const dynamic = 'force-dynamic';
 
 const TAB_LABEL: Record<DashboardTab, string> = {
   home: 'familyOs.home',
+  chat: 'botChat.tab',
   tree: 'familyTree.tab',
   members: 'familyOs.familyMembers',
   bots: 'familyOs.aiBotCenter',
@@ -44,7 +48,10 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
   const [{ tab: rawTab }, ctx, { locale, messages }] = await Promise.all([searchParams, requireUserContext(), getLocaleContext()]);
   const tab = parseTab(rawTab);
   const db = await createServer();
-  const snap = await loadFamilyOs(ctx, db, (key, params) => translate(messages, key, params));
+  const [snap, chatState] = await Promise.all([
+    loadFamilyOs(ctx, db, (key, params) => translate(messages, key, params)),
+    tab === 'chat' ? readBotChatState(ctx.active.familyId).catch((): BotChatState => 'unavailable') : null,
+  ]);
   const base = createFormat(locale.code, (key, params) => translate(messages, key, params), snap.timezone);
   const fmt: Fmt = {
     fmtDate: base.fmtDate,
@@ -93,11 +100,30 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
 
       <h2 className="sr-only">{t(TAB_LABEL[tab])}</h2>
       {tab === 'home' && <HomeSection snap={snap} fmt={fmt} />}
+      {tab === 'chat' && chatState && (chatState === 'ready' ? <BotChat /> : <BotChatClosed state={chatState} t={fmt.t} canManage={canManage} />)}
       {tab === 'tree' && <FamilyTreeSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'members' && <MembersSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'bots' && <BotsSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'calendar' && <CalendarSection snap={snap} fmt={fmt} />}
       {tab === 'communications' && <CommunicationsSection snap={snap} fmt={fmt} />}
     </div>
+  );
+}
+
+const CLOSED_COPY: Record<Exclude<BotChatState, 'ready'>, string> = {
+  not_offered: 'botChat.notOffered',
+  family_off: 'botChat.familyOff',
+  not_eligible: 'botChat.notEligible',
+  unavailable: 'botChat.unavailable',
+};
+
+/** Why the chat is closed, in plain words, and who can open it. */
+function BotChatClosed({ state, t, canManage }: { state: Exclude<BotChatState, 'ready'>; t: Fmt['t']; canManage: boolean }) {
+  return (
+    <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6" data-testid="bot-chat-closed" data-state={state}>
+      <h3 className="font-semibold">{t('botChat.title')}</h3>
+      <p className="mt-2 text-sm text-muted">{t(CLOSED_COPY[state])}</p>
+      {state === 'family_off' && <p className="mt-2 text-sm text-muted">{t(canManage ? 'botChat.familyOffParent' : 'botChat.familyOffMember')}</p>}
+    </section>
   );
 }

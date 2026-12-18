@@ -84,8 +84,9 @@ describe('family tree: shape', () => {
   it('is a tab on the Family OS page, read from real rows', () => {
     expect(DASHBOARD_TABS).toContain('tree');
     const load = readFileSync('lib/family-os/load.ts', 'utf8');
-    expect(load).toContain("from('member_bot_identities')");
-    expect(load).toContain('isMissingRelationError(res.error)) return ok([])');
+    // No query names a table the migrations do not create: the addresses arrive with that table.
+    expect(load).not.toContain("from('member_bot_identities')");
+    expect(load).toContain('async function readBotIdentities(): Promise<Section<BotIdentityRow[]>> {\n  return ok([]);');
     const sections = readFileSync('components/family-os/family-os-sections.tsx', 'utf8');
     expect(sections).toContain('buildFamilyTree(members, snap.settings.data, snap.botIdentities.data ?? [])');
   });
