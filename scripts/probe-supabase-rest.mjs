@@ -6,6 +6,7 @@
 // `db:audit:schema` explains itself in the same log instead of costing
 // another CI cycle. Run: node scripts/probe-supabase-rest.mjs
 import nextEnv from '@next/env';
+import { isKeySafeUrl } from './lib/key-safe-url.mjs';
 
 const { loadEnvConfig } = nextEnv;
 loadEnvConfig(process.cwd());
@@ -40,6 +41,7 @@ console.log(`URL: ${url || 'EMPTY'}`);
 for (const [name, value] of Object.entries(keys)) console.log(`${name.padEnd(13)} ${shape(value)}`);
 
 if (!url) { console.log('No URL — skipping probes.'); process.exit(0); }
+if (!isKeySafeUrl(url)) { console.log('URL is not https or localhost — not sending keys; skipping probes.'); process.exit(0); }
 
 const probes = [
   ['no headers', {}],

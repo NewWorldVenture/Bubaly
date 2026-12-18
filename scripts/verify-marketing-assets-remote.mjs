@@ -1,4 +1,5 @@
 import nextEnv from '@next/env';
+import { isKeySafeUrl } from './lib/key-safe-url.mjs';
 
 nextEnv.loadEnvConfig(process.cwd());
 
@@ -7,6 +8,10 @@ const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!url || !key) {
   console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.');
+  process.exit(1);
+}
+if (!isKeySafeUrl(url)) {
+  console.error('NEXT_PUBLIC_SUPABASE_URL must be https (plain http only on localhost) with no embedded credentials.');
   process.exit(1);
 }
 
