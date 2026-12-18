@@ -181,4 +181,21 @@ describe('the accident help screen', () => {
     expect(byName(tree, HELP, 'button').props.disabled).toBe(false);
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
+
+  it('CONTROL-DF28FE1EBF0E an error reply that is not JSON (a gateway timeout page) says the request failed, not that the network did', async () => {
+    fetchMock.mockResolvedValueOnce(new Response('<html><body>504 Gateway Timeout</body></html>', { status: 504, headers: { 'content-type': 'text/html' } }));
+    let tree = screen();
+    change(labelled(tree, 'What happened?', 'textarea'), SITUATION);
+    tree = screen();
+    await click(byName(tree, HELP, 'button'));
+    tree = screen();
+    expect(text(tree)).toContain('Request failed.');
+    expect(text(tree)).not.toContain('Network error.');
+    expect(byName(tree, HELP, 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-34B76897C094 the What happened textarea stops at the 1500 characters the assistant reads, instead of the rest being cut silently', () => {
+    const area = labelled(screen(), 'What happened?', 'textarea');
+    expect(area.props.maxLength).toBe(1500);
+  });
 });
