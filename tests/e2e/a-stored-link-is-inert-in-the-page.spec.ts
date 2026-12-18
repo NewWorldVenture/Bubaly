@@ -141,19 +141,20 @@ test.describe('SEC-006: a stored link is rendered only as a web link', () => {
     await insert('family_favorites', [...HOSTILE, SAFE].map((ref_url, i) => ({ family_id: account!.familyId, name: names[i], kind: 'recipe', ref_url })));
     await expectInert(page, '/dashboard/favorites',
       () => page.locator('div', { hasText: names[3] }).getByText('Open').locator('xpath=ancestor-or-self::a[1]').last(),
-      () => page.locator('a:not([href^="http"])', { hasText: /^\s*Open\s*$/ }));
-    // And as a member types it: the form saves it, and it is still inert.
+      // A stored link that is not a web address is shown as its text, not
+      // offered as an "Open" link: each hostile row's text is what is clicked.
+      () => page.getByText(/^\s*(javascript|data):/i));
+    await expect(page.locator('a:not([href^="http"])', { hasText: /^\s*Open\s*$/ })).toHaveCount(0);
+    // And as a member types it: the form refuses it, and nothing is stored.
     await page.getByRole('button', { name: 'Add favorite' }).first().click();
     const dialog = page.getByRole('dialog', { name: 'Add favorite' });
     await dialog.getByRole('textbox', { name: 'Name' }).fill('Typed favorite');
     await dialog.getByRole('textbox', { name: /^Link/ }).fill(HOSTILE[0]);
     await dialog.getByRole('button', { name: 'Add', exact: true }).click();
-    await expect(dialog).toBeHidden();
-    await expect.poll(async () => (await admin().from('family_favorites').select('ref_url')
-      .eq('family_id', account!.familyId).eq('name', 'Typed favorite')).data, { message: 'the form stored the link as typed' })
-      .toEqual([{ ref_url: HOSTILE[0] }]);
-    await page.reload();
-    await expect(page.getByText('Typed favorite')).toBeVisible();
+    await expect(page.getByText('That link isn’t a web address. Use one that starts with https://, or leave it empty.')).toBeVisible();
+    await expect(dialog).toBeVisible();
+    expect((await admin().from('family_favorites').select('ref_url')
+      .eq('family_id', account!.familyId).eq('name', 'Typed favorite')).data, 'the form refused the link and stored nothing').toEqual([]);
     expect(await activeContentHrefs(page)).toEqual([]);
   });
 
