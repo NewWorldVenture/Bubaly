@@ -217,7 +217,7 @@ describe('step 1 — which app the family is leaving', () => {
     expect(text(tree)).toContain('Look in the app’s settings for words like Export, Share calendar, iCal, ICS or CSV.');
     expect(OTHER_SOURCE.key).toBe('other');
     expect(COMPETITORS.filter((c) => text(tree).includes(c.name))).toEqual([]);
-    expect(COMPETITORS.flatMap((c) => c.steps).filter((step) => text(tree).includes(step))).toEqual([]);
+    expect(COMPETITORS.flatMap((c) => c.steps ?? []).filter((step) => text(tree).includes(step))).toEqual([]);
 
     tree = await choose(CALENDAR);
     await click(byName(tree, 'Review 2 items', 'button'));
