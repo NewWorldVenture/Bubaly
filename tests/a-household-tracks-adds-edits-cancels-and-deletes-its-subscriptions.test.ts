@@ -264,6 +264,8 @@ describe('subscription tracking', () => {
       expect(stored(NETFLIX.id)).toMatchObject({ last_used: '2026-10-13', status: 'active', cost_cents: 1599 });
       expect(stored(GYM.id)).toMatchObject({ last_used: '2026-09-30' });
       expect(h.toasts).toEqual({ success: [t('subscriptionsModule.markedUsedToday')], error: [] });
+      expect(text(row(screen(), NETFLIX.id))).not.toContain(t('subscriptionsModule.usage.unknown'));
+      expect(text(row(screen(), NETFLIX.id))).toContain('Oct 13');
     });
 
     it('CONTROL-3F9C67C5879A a failed or refused mark-used is reported and not toasted as done', async () => {
@@ -293,10 +295,14 @@ describe('subscription tracking', () => {
       expect(stored(NETFLIX.id)).toMatchObject({ status: 'canceled', name: 'Netflix', cost_cents: 1599 });
       expect(stored(GYM.id)).toMatchObject({ status: 'paused' });
       expect(stored(OLD_PAPER.id)).toMatchObject({ status: 'canceled' });
+      expect(allByName(row(screen(), NETFLIX.id), 'Reactivate', 'button')).toHaveLength(1);
+      expect(markUsedButtons(row(screen(), NETFLIX.id))).toHaveLength(0);
 
       await click(byName(row(tree, OLD_PAPER.id), 'Reactivate', 'button'));
       expect(stored(OLD_PAPER.id)).toMatchObject({ status: 'active' });
       expect(stored(GYM.id)).toMatchObject({ status: 'paused' });
+      expect(allByName(row(screen(), OLD_PAPER.id), 'Cancel', 'button')).toHaveLength(1);
+      expect(markUsedButtons(row(screen(), OLD_PAPER.id))).toHaveLength(1);
       expect(h.toasts.error).toEqual([]);
     });
 
@@ -341,6 +347,7 @@ describe('subscription tracking', () => {
       expect(db.table(TABLE)).toHaveLength(2);
       expect(h.toasts).toEqual({ success: ['Updated'], error: [] });
       expect(dialogs(screen())).toHaveLength(0);
+      expect(text(row(screen(), GYM.id))).toContain('$275.50');
     });
 
     it('CONTROL-F994D7B0BFEB the bin asks first, and deletes only that subscription on a yes', async () => {
@@ -363,6 +370,7 @@ describe('subscription tracking', () => {
       expect(confirmSpy).toHaveBeenCalledTimes(2);
       expect(db.table(TABLE).map((r) => r.id)).toEqual([GYM.id]);
       expect(h.toasts).toEqual({ success: [t('subscriptionsModule.deleted')], error: [] });
+      expect(has(screen(), 'Netflix')).toBe(false);
       expect(has(screen(), 'Gym')).toBe(true);
     });
 
@@ -413,6 +421,7 @@ describe('subscription tracking', () => {
       expect(stored(MEDIA.id)).toMatchObject({ cost_cents: 1800, name: 'Example Media', cadence: 'monthly', category: 'Music', status: 'trial', next_charge: '2026-11-15', last_used: '2026-10-01', note: 'Keep this note' });
       expect(stored(NETFLIX.id)).toMatchObject({ cost_cents: 1599 });
       expect(h.toasts).toEqual({ success: ['Updated'], error: [] });
+      expect(text(row(screen(), MEDIA.id))).toContain('$18.00');
     });
   });
 
@@ -453,6 +462,8 @@ describe('subscription tracking', () => {
       expect(h.toasts).toEqual({ success: ['Added'], error: [] });
       const after = screen();
       expect(dialogs(after)).toHaveLength(0);
+      expect(has(after, 'Hulu')).toBe(true);
+      expect(has(after, '$7.99/mo')).toBe(true);
     });
 
     it('CONTROL-963029CD5E2C a failed or refused save is reported and the dialog keeps the draft', async () => {
@@ -486,6 +497,7 @@ describe('subscription tracking', () => {
       expect(writes()).toHaveLength(0);
       expect(db.table(TABLE)).toHaveLength(0);
       expect(h.toasts.success).toEqual([]);
+      expect(h.toasts.error).toEqual([t('actions.nameIsRequired')]);
       const still = screen();
       expect(dialogs(still)).toHaveLength(1);
       expect(submitButton(still).props.disabled).toBe(false);
@@ -735,6 +747,8 @@ describe('subscription tracking', () => {
       const after = screen();
       expect(dialogs(after)).toHaveLength(0);
       // Now tracked, it is on the list and no longer offered as a candidate.
+      expect(nodes(after).filter((node) => node.type === 'div' && node.key === saved[0].id)).toHaveLength(1);
+      expect(nodes(after).filter((node) => node.type === 'summary').map((node) => text(node).includes('Cloud Box'))).toEqual([false]);
 
       // A hand-started Add after that is not labelled as an expense draft.
       const fresh = await openAdd();
