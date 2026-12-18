@@ -139,6 +139,25 @@ describe('Fridge Chef', () => {
       expect(nodes(tree).filter((n) => n.type === 'h3')).toHaveLength(0);
       expect(byName(tree, 'Try another photo', 'button').props.disabled).toBe(false);
     });
+    it('the photo input clears its pick, so the same photo can be chosen again after a failed scan', async () => {
+      fetchMock = vi.fn()
+        .mockRejectedValueOnce(new TypeError('offline'))
+        .mockResolvedValueOnce(Response.json({ recipes: [STIR_FRY] }));
+      vi.stubGlobal('fetch', fetchMock);
+      // The browser fires change only when the input's value changes: a pick
+      // left in place makes choosing the same photo again do nothing.
+      const target = { value: 'C:\\fakepath\\fridge.jpg', files: [photo()] };
+      await (photoInput(screen()).props.onChange as (event: unknown) => unknown)({ target });
+      await flush();
+      expect(h.toasts.error).toEqual([t('fridgeChef.somethingWentWrongReadingThe')]);
+      expect(target.value).toBe('');
+
+      target.value = 'C:\\fakepath\\fridge.jpg';
+      await (photoInput(screen()).props.onChange as (event: unknown) => unknown)({ target });
+      await flush();
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(has(screen(), 'Garlic stir-fry')).toBe(true);
+    });
   });
 
   it('CONTROL-954335CE479F the Snap your fridge button opens the photo picker, says it is reading while a scan runs, then offers another photo', async () => {
@@ -248,6 +267,22 @@ describe('Fridge Chef', () => {
       expect(added.props.disabled).toBe(true);
       const other = byName(card(after, 'Garlic stir-fry'), 'Add 2 to grocery', 'button');
       expect(other.props.disabled).toBe(false);
+    });
+
+    it('Add to grocery does not say Added when the family\'s allergies kept every item off the list', async () => {
+      const tree = await scanned([OMELETTE, STIR_FRY],
+        Response.json({ added: 0, skipped: 0, swapped: [{ from: 'feta', to: null }] }),
+        Response.json({ added: 0, skipped: 2 }));
+      await click(byName(card(tree, 'Herb omelette'), 'Add 1 to grocery', 'button'));
+      expect(bodies()[1]).toEqual({ addToGrocery: ['feta'] });
+      expect(h.toasts.error).toEqual([t('fridgeChef.leftOffForAllergies', { names: 'feta' })]);
+      const after = screen();
+      expect(allByName(card(after, 'Herb omelette'), t('fridgeChef.addedToGrocery'))).toHaveLength(0);
+      expect(byName(card(after, 'Herb omelette'), 'Add 1 to grocery', 'button').props.disabled).toBe(false);
+
+      // Control: items already on the list ARE on it, so that card says so.
+      await click(byName(card(after, 'Garlic stir-fry'), 'Add 2 to grocery', 'button'));
+      expect(byName(card(screen(), 'Garlic stir-fry'), t('fridgeChef.addedToGrocery'), 'button').props.disabled).toBe(true);
     });
 
     it('Add to grocery shows the route\'s refusal and leaves the card ready to try again', async () => {
