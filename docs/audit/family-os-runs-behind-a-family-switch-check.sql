@@ -112,6 +112,11 @@ begin
   exception when check_violation then null; end;
   begin
     insert into public.family_os_approvals (family_id, workflow_id, title, summary, requested_by_member_id, approver_member_ids, options, expires_at)
+      values (fam, wf2, 't', 's', adult, array[parent, stranger], '[{"label":"x"}]', now() + interval '1 day');
+    failures := array_append(failures, 'an approval named an approver from another family');
+  exception when check_violation then null; end;
+  begin
+    insert into public.family_os_approvals (family_id, workflow_id, title, summary, requested_by_member_id, approver_member_ids, options, expires_at)
       values (fam, wf_other, 't', 's', adult, array[parent], '[{"label":"x"}]', now());
     failures := array_append(failures, 'an approval linked to another family''s workflow');
   exception when check_violation then null; end;
