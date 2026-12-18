@@ -270,7 +270,32 @@ describe('the admin review row', () => {
     expect(remove.props['aria-label']).toBe('Delete');
     expect(buttons(tree).at(-1)).toBe(remove);
     await click(remove);
+    expect(asks).toHaveLength(1);
     expect(actions.deleteReviewAction).toHaveBeenCalledTimes(1);
     expect(actions.deleteReviewAction).toHaveBeenCalledWith('review-7');
+  });
+
+  it('the Delete button asks first, naming the review, and deletes nothing when the admin cancels', async () => {
+    h.confirmAnswer = false;
+    await click(deleteButton(row(PENDING)));
+    expect(asks).toEqual([{ title: 'Delete “Keeps our week straight”?', body: 'This can’t be undone.', confirmLabel: 'Delete' }]);
+    expect(actions.deleteReviewAction).not.toHaveBeenCalled();
+  });
+
+  it('the Delete question names an untitled review by its author', async () => {
+    h.confirmAnswer = false;
+    await click(deleteButton(row({ ...PENDING, title: null })));
+    expect(asks.map((ask) => ask.title)).toEqual(['Delete “Grace Hopper”?']);
+    expect(actions.deleteReviewAction).not.toHaveBeenCalled();
+  });
+
+  it('the Delete button cannot send a second delete while the first is in flight', async () => {
+    let finish: () => void = () => {};
+    actions.deleteReviewAction.mockImplementation(() => new Promise<void>((resolve) => { finish = resolve; }));
+    await click(deleteButton(row(PENDING)));
+    expect(deleteButton(row(PENDING)).props.disabled).toBe(true);
+    finish();
+    await settle();
+    expect(actions.deleteReviewAction).toHaveBeenCalledTimes(1);
   });
 });
