@@ -118,11 +118,17 @@ export async function deleteVehicleAction(id: string) {
 export async function saveLicenseAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // The licence form has no status field, so defaulting a missing one to
+  // 'active' on an edit reset whatever the row held (correcting the expiry
+  // date on a suspended licence made it active again). As for policies below:
+  // the default belongs to a new licence only; an edit writes a status only
+  // when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     member_id: str(fd, 'member_id'), holder_name: str(fd, 'holder_name') ?? 'Driver', license_number: str(fd, 'license_number'),
     state: str(fd, 'state'), license_class: str(fd, 'license_class'), endorsements: str(fd, 'endorsements'),
     restrictions: str(fd, 'restrictions'), issued_on: str(fd, 'issued_on'), expires_on: str(fd, 'expires_on'),
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'driver_licenses', id, row, familyId, userId, 'Could not save that license.');
   revalidate('/dashboard/auto', '/dashboard/auto/licenses');
@@ -137,10 +143,16 @@ export async function deleteLicenseAction(id: string) {
 export async function saveRegistrationAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // The registration form has no status field, so defaulting a missing one to
+  // 'active' on an edit reset whatever the row held (a renewal date corrected
+  // on an expired registration made it active again). As for policies below:
+  // the default belongs to a new registration only; an edit writes a status
+  // only when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     vehicle_id: str(fd, 'vehicle_id'), plate: str(fd, 'plate'), state: str(fd, 'state'),
     registered_on: str(fd, 'registered_on'), expires_on: str(fd, 'expires_on'), fee: num(fd, 'fee'),
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'vehicle_registrations', id, row, familyId, userId, 'Could not save that registration.');
   revalidate('/dashboard/auto', '/dashboard/auto/registration');

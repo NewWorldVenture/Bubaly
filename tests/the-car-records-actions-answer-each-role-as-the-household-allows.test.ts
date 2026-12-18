@@ -112,7 +112,9 @@ const KINDS: Kind[] = [
     fields: { holder_name: 'Pat Example', license_number: 'D-0001', state: 'NY' },
     written: { holder_name: 'Pat Example', license_number: 'D-0001', state: 'NY', status: 'active' },
     scrubbed: ['license_number', 'notes'],
-    seed: () => ({ holder_name: 'Holder', license_number: 'D-SEEDED', notes: 'kept', member_id: null }),
+    // `status` is `not null default 'active'` (0037), so a stored licence always
+    // holds one; an edit keeps it, since the licence form sends no status.
+    seed: () => ({ holder_name: 'Holder', license_number: 'D-SEEDED', notes: 'kept', member_id: null, status: 'active' }),
     edits: true,
   },
   {
@@ -121,7 +123,9 @@ const KINDS: Kind[] = [
     fields: { plate: 'NEW-123', state: 'NY', fee: '80' },
     written: { plate: 'NEW-123', state: 'NY', fee: 80, status: 'active' },
     scrubbed: ['plate', 'notes'],
-    seed: () => ({ plate: 'OLD-999', notes: 'kept' }),
+    // `status` is `not null default 'active'` (0037), so a stored registration always
+    // holds one; an edit keeps it, since the registration form sends no status.
+    seed: () => ({ plate: 'OLD-999', notes: 'kept', status: 'active' }),
     edits: true,
   },
   {
@@ -265,6 +269,34 @@ describe.each(KINDS.filter((k) => k.edits))('editing a $name', (kind) => {
     const before = snapshot();
     await expect(kind.save(form({ ...kind.fields, id: rowId(kind, A, 2) }))).rejects.toMatchObject({ digest: 'ACTION_REFUSED:notSaved' });
     expect(snapshot()).toEqual(before);
+  });
+});
+
+// The licence and registration forms (components/auto/licenses-client.tsx,
+// registration-client.tsx) have no status field, so a save from them carries
+// none. The vehicle and rental forms do send one and are not covered here.
+describe.each(KINDS.filter((k) => k.name === 'licence' || k.name === 'registration'))('the stored status of a $name', (kind) => {
+  it(`${kind.saveId} an edit that sends no status keeps the status the row holds`, async () => {
+    signInAs('parent');
+    const id = rowId(kind, A);
+    const held = db.table(kind.table).find((r) => r.id === id);
+    if (!held) throw new Error('the seeded row is missing');
+    held.status = 'suspended';
+    await expect(kind.save(form({ ...kind.fields, id }))).resolves.toBeUndefined();
+    expect(db.table(kind.table).find((r) => r.id === id)).toMatchObject({ ...kind.written, status: 'suspended', updated_by: userOf('parent') });
+  });
+
+  it(`${kind.saveId} an edit that does send a status writes it`, async () => {
+    signInAs('parent');
+    const id = rowId(kind, A);
+    await expect(kind.save(form({ ...kind.fields, id, status: 'expired' }))).resolves.toBeUndefined();
+    expect(db.table(kind.table).find((r) => r.id === id)).toMatchObject({ ...kind.written, status: 'expired' });
+  });
+
+  it(`${kind.saveId} a new record sent without a status starts out active`, async () => {
+    signInAs('parent');
+    await expect(kind.save(form(kind.fields))).resolves.toBeUndefined();
+    expect(familyRows(kind.table, A).at(-1)).toMatchObject({ ...kind.written, status: 'active' });
   });
 });
 
