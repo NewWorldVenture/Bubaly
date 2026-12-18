@@ -336,4 +336,59 @@ describe('the decision simulator', () => {
     expect(nodes(card()).filter((node) => node.type === 'a')).toHaveLength(0);
     expect(allByName(card(), t('decisionSimulator.openTheCalendarToRearrange'))).toHaveLength(0);
   });
+
+  it('CONTROL-543FD6C1B692 CONTROL-078624866AA7 the day and time typed are read on the family clock, whatever zone the device is in', async () => {
+    h.timeZone = 'America/New_York';
+    change(field(card(), 'Day', 'input'), '2026-12-24');
+    // 16:00 in New York in December is 21:00 UTC.
+    expect((await simulate()).startsAt).toBe('2026-12-24T21:00:00.000Z');
+
+    change(field(card(), t('decisionSimulator.start'), 'input'), '07:15');
+    expect((await simulate()).startsAt).toBe('2026-12-24T12:15:00.000Z');
+
+    // A July day is on daylight time: the same reading is an hour earlier in UTC.
+    change(field(card(), 'Day', 'input'), '2026-07-04');
+    expect((await simulate()).startsAt).toBe('2026-07-04T11:15:00.000Z');
+  });
+
+  it('CONTROL-078624866AA7 a cleared Start time is sent as no start, so the server can ask for one, instead of the button doing nothing', async () => {
+    actions.simulateDecisionAction.mockResolvedValue({
+      verdict: 'conflict', headline: 'Fill in a title, time and duration to simulate.', impacts: [{ severity: 'blocker', title: 'Incomplete decision' }],
+    } satisfies SimResult);
+    change(field(card(), t('decisionSimulator.what'), 'input'), 'Swim meet');
+    change(field(card(), 'Day', 'input'), '2026-12-24');
+    change(field(card(), t('decisionSimulator.start'), 'input'), '');
+    expect(field(card(), t('decisionSimulator.start'), 'input').props.value).toBe('');
+
+    expect((await simulate()).startsAt).toBe('');
+    expect(text(card())).toContain('Fill in a title, time and duration to simulate.');
+  });
+
+  it('CONTROL-485FE6B41299 a spend that breaks the budget shows the conflict without a link to the calendar', async () => {
+    actions.simulateDecisionAction.mockResolvedValue({
+      verdict: 'conflict', headline: 'This puts Vacation over budget.', impacts: [{ severity: 'blocker', title: 'Over by $120' }],
+    } satisfies SimResult);
+    await click(spendTab(card()));
+    change(field(card(), t('decisionSimulator.amount'), 'input'), '900');
+    await simulate();
+    const tree = card();
+    expect(text(tree)).toContain('This puts Vacation over budget.');
+    expect(text(tree)).toContain('Over by $120');
+    expect(nodes(tree).filter((node) => node.type === 'a')).toHaveLength(0);
+  });
+
+  it('CONTROL-485FE6B41299 a run that could not reach the server shows its message without a link to the calendar', async () => {
+    actions.simulateDecisionAction.mockRejectedValue(new Error('network down'));
+    change(field(card(), t('decisionSimulator.what'), 'input'), 'Swim meet');
+    change(field(card(), 'Day', 'input'), '2026-12-24');
+    await simulate();
+    const tree = card();
+    expect(text(tree)).toContain('Could not run the simulation. Try again.');
+    expect(nodes(tree).filter((node) => node.type === 'a')).toHaveLength(0);
+
+    // The next run that does clash gets its link back.
+    actions.simulateDecisionAction.mockResolvedValue(CLASH);
+    await simulate();
+    expect(byName(card(), t('decisionSimulator.openTheCalendarToRearrange'), 'a').props.href).toBe('/dashboard/calendar');
+  });
 });
