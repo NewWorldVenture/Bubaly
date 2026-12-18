@@ -434,9 +434,13 @@ describe('the family marketplace board', () => {
 
     it('a Remove the database fails, refuses, or turns into a withdrawal says which, and keeps the photo', async () => {
       const photo = `${USER}/bike.png`;
-      db.seed('marketplace_listings', [{ ...BIKE, photo_url: `${ORIGIN}/storage/v1/object/public/${BUCKET}/${photo}` }]);
-      h.storage.objects.set(BUCKET, new Set([photo]));
-      const remove = () => click(byName(keyed(screen(), 'l-bike'), t('marketplace.remove'), 'button'));
+      const lampPhoto = `${USER}/lamp.png`;
+      db.seed('marketplace_listings', [
+        { ...BIKE, photo_url: `${ORIGIN}/storage/v1/object/public/${BUCKET}/${photo}` },
+        { id: 'l-lamp', member_id: 'member-1', title: 'Lamp', kind: 'free', photo_url: `${ORIGIN}/storage/v1/object/public/${BUCKET}/${lampPhoto}`, created_at: '2026-09-01T00:00:00Z' },
+      ]);
+      h.storage.objects.set(BUCKET, new Set([photo, lampPhoto]));
+      const remove = (id = 'l-bike') => click(byName(keyed(screen(), id), t('marketplace.remove'), 'button'));
 
       faultOn = (table, calls) => (wrote('marketplace_listings', 'delete')(table, calls) ? fail : null);
       await remove();
@@ -448,16 +452,18 @@ describe('the family marketplace board', () => {
       await remove();
       expect(rpcCalls).toEqual([{ name: 'marketplace_set_listing_status', args: { p_listing: 'l-bike', p_status: 'withdrawn' } }]);
       expect(h.toasts.success).toEqual([t('marketplaceModule.keptAndWithdrawn')]);
-      expect(listingRows()).toHaveLength(1);
-      expect(stored()).toEqual([photo]);
+      expect(listingRows()).toHaveLength(2);
+      expect(listingRows().find((row) => row.id === 'l-bike')).toMatchObject({ status: 'withdrawn' });
+      expect(stored()).toEqual([photo, lampPhoto]);
 
       // RLS filters the delete to zero rows: not "Removed".
       faultOn = null;
-      listingRows()[0].family_id = 'another-family';
-      await remove();
+      listingRows().find((row) => row.id === 'l-lamp')!.family_id = 'another-family';
+      await remove('l-lamp');
       expect(h.toasts.error).toEqual([failed, t('errors.thatChangeWasNotSaved')]);
       expect(h.toasts.success).toHaveLength(1);
-      expect(stored()).toEqual([photo]);
+      expect(listingRows()).toHaveLength(2);
+      expect(stored()).toEqual([photo, lampPhoto]);
     });
 
     it('CONTROL-1C82E3ECFE01 the reach-out button sends interest at the price shown for a sale or rental and a claim for the rest, once', async () => {
@@ -870,6 +876,99 @@ describe('the family marketplace board', () => {
       expect(listingRows()[0]).toMatchObject({ status: 'available' });
       expect(h.toasts.success).toEqual([t('marketplaceModule.offerDeclined')]);
       expect(nodes(dialogs(screen())[0]).filter((node) => node.type === 'button').map((node) => node.props.disabled)).toContain(false);
+    });
+  });
+
+  // marketplace_listings and marketplace_offers are not in the realtime
+  // publication, so nothing re-reads the board for it: the screen shows a write
+  // only if the handler that made it reads the lists back.
+  describe('the board shows each write without a reload', () => {
+    it('a posted listing is on the board when the toast says it was posted', async () => {
+      seedBoard();
+      await submit(form(await postDialog('Scooter')));
+      expect(h.toasts.success).toEqual([t('marketplaceModule.postedToTheFamilyMarketplace')]);
+      const tree = screen();
+      expect(board(tree)).toEqual(['Scooter', 'Balance bike', 'Cordless drill', 'Picture books', 'Car seat']);
+      expect(has(tree, '5 available · 5 shown')).toBe(true);
+      expect(text(keyed(tree, String(posted()!.id)))).toContain('Ada (you)');
+    });
+
+    it('an edited listing shows its new title and price', async () => {
+      seedBoard();
+      await click(byName(keyed(screen(), 'l-bike'), t('marketplace.edit'), 'button'));
+      change(field(screen(), t('marketplace.whatIsIt')), 'Racing bike');
+      change(field(screen(), 'Price ($)'), '60');
+      await submit(form(screen()));
+      expect(h.toasts.success).toEqual([t('marketplaceModule.listingUpdated')]);
+      const tree = screen();
+      expect(board(tree)).toEqual(['Racing bike', 'Cordless drill', 'Picture books', 'Car seat']);
+      expect(text(keyed(tree, 'l-bike'))).toContain('$60');
+    });
+
+    it('a removed listing leaves the board, and so does one that was withdrawn instead', async () => {
+      seedBoard();
+      db.seed('marketplace_listings', [{ id: 'l-lamp', member_id: 'member-1', title: 'Lamp', kind: 'free', created_at: '2026-09-01T00:00:00Z' }]);
+      await click(byName(keyed(screen(), 'l-bike'), t('marketplace.remove'), 'button'));
+      expect(h.toasts.success).toEqual([t('marketplaceModule.removed')]);
+      expect(board(screen())).toEqual(['Cordless drill', 'Picture books', 'Car seat', 'Lamp']);
+
+      faultOn = (table, calls) => (wrote('marketplace_listings', 'delete')(table, calls)
+        ? { code: '42501', message: 'This listing has records held by others; it is withdrawn, not removed' } : null);
+      await click(byName(keyed(screen(), 'l-lamp'), t('marketplace.remove'), 'button'));
+      expect(h.toasts.success).toEqual([t('marketplaceModule.removed'), t('marketplaceModule.keptAndWithdrawn')]);
+      expect(board(screen())).toEqual(['Cordless drill', 'Picture books', 'Car seat']);
+    });
+
+    it('a withdrawn listing leaves the board', async () => {
+      seedBoard();
+      await click(byName(keyed(screen(), 'l-bike'), t('marketplace.withdraw'), 'button'));
+      expect(h.toasts.success).toEqual([t('marketplaceModule.listingWithdrawn')]);
+      const tree = screen();
+      expect(board(tree)).toEqual(['Cordless drill', 'Picture books', 'Car seat']);
+      expect(has(tree, '3 available · 3 shown')).toBe(true);
+    });
+
+    it('a listing the viewer just reached out about says so and no longer offers the button', async () => {
+      seedBoard();
+      await click(byName(keyed(screen(), 'l-drill'), "I'm interested", 'button'));
+      await click(byName(keyed(screen(), 'l-books'), 'Claim it', 'button'));
+      const tree = screen();
+      expect(buttonTexts(keyed(tree, 'l-drill'))).toEqual([]);
+      expect(text(keyed(tree, 'l-drill'))).toContain('Interest sent');
+      expect(buttonTexts(keyed(tree, 'l-books'))).toEqual([]);
+      expect(text(keyed(tree, 'l-books'))).toContain('Claim sent');
+      // The one not reached out about still offers it.
+      expect(buttonTexts(keyed(tree, 'l-seat'))).toEqual(['I have this']);
+      expect(offerRows()).toHaveLength(2);
+    });
+
+    it('an accepted offer shows the listing as claimed by that member, with no offers left to review', async () => {
+      db.seed('marketplace_listings', [BIKE]);
+      db.seed('marketplace_offers', [OFFER, { id: 'o-2', listing_id: 'l-bike', member_id: 'member-3', kind: 'interest' }]);
+      await click(byName(keyed(screen(), 'l-bike'), '2 offers', 'button'));
+      await click(byName(keyed(dialogs(screen())[0], 'o-1'), t('marketplace.accept'), 'button'));
+      const tree = screen();
+      expect(text(keyed(tree, 'l-bike'))).toContain(`${t('marketplace.claimedBy')} Ben`);
+      expect(allByName(keyed(tree, 'l-bike'), /offer/, 'button')).toHaveLength(0);
+      expect(has(tree, '0 available · 1 shown')).toBe(true);
+    });
+
+    it('a declined offer leaves the dialog and the count on the card, down to no open offers', async () => {
+      db.seed('marketplace_listings', [BIKE]);
+      db.seed('marketplace_offers', [OFFER, { id: 'o-2', listing_id: 'l-bike', member_id: 'member-3', kind: 'interest' }]);
+      await click(byName(keyed(screen(), 'l-bike'), '2 offers', 'button'));
+      await click(byName(keyed(dialogs(screen())[0], 'o-2'), t('marketplace.decline'), 'button'));
+
+      const one = screen();
+      const [dialog] = dialogs(one);
+      expect(nodes(dialog).filter((node) => node.type === 'li').map((node) => node.key)).toEqual(['o-1']);
+      expect(allByName(keyed(one, 'l-bike'), '1 offer', 'button')).toHaveLength(1);
+
+      await click(byName(keyed(dialog, 'o-1'), t('marketplace.decline'), 'button'));
+      const none = screen();
+      expect(text(dialogs(none)[0])).toBe(t('marketplace.noOpenOffersRightNow'));
+      expect(allByName(keyed(none, 'l-bike'), /offer/, 'button')).toHaveLength(0);
+      expect(h.toasts.success).toEqual([t('marketplaceModule.offerDeclined'), t('marketplaceModule.offerDeclined')]);
     });
   });
 });
