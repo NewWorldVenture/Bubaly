@@ -241,11 +241,11 @@ export default async function SyncProviderPage({
             // so merely opening this page overwrote the state and cleared the
             // calendar-onboarding continuation, and a click went through an
             // RSC fetch that fails cross-origin before falling back.
-            <a href={setup.connectHref} className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg shadow-glow transition hover:brightness-95">
+            <a href={setup.connectHref} className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg shadow-glow transition hover:brightness-95 coarse:min-h-11">
               {t('dashboardSyncAccounts.connect')} {PROVIDER_LABELS[provider]}
             </a>
           )}
-          <a href={setup.docsHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated">
+          <a href={setup.docsHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated coarse:min-h-11">
             {t('dashboardSyncAccounts.providerDocs')} <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>

@@ -1169,7 +1169,7 @@ function MessagesWorkspace() {
           </div>
           <div className="relative">
             <button onClick={() => setFilterOpen((v) => !v)} aria-label={tr('messages.filterConversations')}
-              className={cn('grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:text-fg',
+              className={cn('grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:text-fg coarse:min-h-11 coarse:min-w-11',
                 unreadOnly && 'border-brand/50 text-brand-text')}>
               <SlidersHorizontal className="h-4 w-4" />
             </button>
@@ -1536,16 +1536,16 @@ function MessagesWorkspace() {
 
                 {/* Trailing tools */}
                 <button type="button" onClick={() => fileRef.current?.click()} disabled={uploadingFile || recording || micPending || Boolean(editMessage) || Boolean(failedAttachment)} aria-label={tr('messages.attachFile')}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50">
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
                   {uploadingFile ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}
                 </button>
                 <button type="button" onClick={() => imageRef.current?.click()} disabled={uploadingFile || recording || micPending || Boolean(editMessage) || Boolean(failedAttachment)} aria-label={tr('messages.sendAPhoto')}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50">
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
                   <ImageIcon className="h-4 w-4" />
                 </button>
                 <div className="relative">
                   <button type="button" disabled={recording || micPending} onClick={() => setShowPicker(!showPicker)} aria-label={tr('messages.emoji')} aria-expanded={showPicker}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg">
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg coarse:min-h-11 coarse:min-w-11">
                     <Smile className="h-4 w-4" />
                   </button>
                   {showPicker && (
@@ -1553,7 +1553,7 @@ function MessagesWorkspace() {
                       <div className="grid grid-cols-4 gap-1">
                         {QUICK_EMOJIS.map((e) => (
                           <button key={e} type="button" onClick={() => { const next = draftRef.current.text + e; draftRef.current = { ...draftRef.current, text: next }; setText(next); setShowPicker(false); inputRef.current?.focus(); }}
-                            className="h-8 w-8 rounded-lg text-lg hover:bg-surface transition">{e}</button>
+                            className="h-8 w-8 rounded-lg text-lg hover:bg-surface transition coarse:min-h-11 coarse:min-w-11">{e}</button>
                         ))}
                       </div>
                     </div>
@@ -1561,7 +1561,7 @@ function MessagesWorkspace() {
                 </div>
                 <div className="relative">
                   <button type="button" disabled={recording || micPending || sending || Boolean(editMessage)} onClick={() => { setShowGifPicker((v) => !v); setShowPicker(false); }} aria-label="GIF" aria-expanded={showGifPicker}
-                    className="grid h-8 shrink-0 place-items-center rounded-full px-2 text-[11px] font-bold text-muted transition hover:bg-surface hover:text-fg">
+                    className="grid h-8 shrink-0 place-items-center rounded-full px-2 text-[11px] font-bold text-muted transition hover:bg-surface hover:text-fg coarse:min-h-11">
                     GIF
                   </button>
                   {showGifPicker && <GifPicker onPick={(url, title) => void sendGif(url, title)} onClose={() => setShowGifPicker(false)} />}
@@ -1577,7 +1577,7 @@ function MessagesWorkspace() {
               ) : recording ? (
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button type="button" onClick={() => stopRecording(true)} aria-label={tr('messages.cancelRecording')}
-                    className="grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-rose-400">
+                    className="grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-rose-400 coarse:min-h-11 coarse:min-w-11">
                     <Trash2 className="h-4 w-4" />
                   </button>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-rose-400" aria-live="polite">

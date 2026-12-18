@@ -390,7 +390,7 @@ export function RecipesModule() {
                   </div>
                   {/* Favorite */}
                   <button aria-label={tr('iconAction.favorite')} aria-pressed={Boolean(recipe.is_favorite)} onClick={(e) => { e.stopPropagation(); toggleFavorite(recipe); }}
-                    className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60">
+                    className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60 coarse:min-h-11 coarse:min-w-11">
                     <Heart className={cn('h-4 w-4', recipe.is_favorite && 'fill-red-400 text-red-400')} />
                   </button>
                 </div>
@@ -480,10 +480,10 @@ export function RecipesModule() {
               <span className="text-sm font-semibold">{tr('recipes.servings')}</span>
               <div className="flex items-center gap-3">
                 <button onClick={() => setServingsOverride((s) => Math.max(1, (s ?? viewing.servings) - 1))}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold">−</button>
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold coarse:min-h-11 coarse:min-w-11">−</button>
                 <span className="text-lg font-bold">{servingsOverride ?? viewing.servings}</span>
                 <button onClick={() => setServingsOverride((s) => (s ?? viewing.servings) + 1)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold">+</button>
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border hover:bg-elevated transition text-lg font-bold coarse:min-h-11 coarse:min-w-11">+</button>
               </div>
               <Button variant="outline" size="sm" className="ml-auto" onClick={() => addToGrocery(viewing)}>
                 <ShoppingCart className="h-4 w-4" /> {tr('recipes.addToGroceryList')}

@@ -35,7 +35,7 @@ export default async function AutoOverviewPage() {
         icon={Car}
         title={t('dashboardAuto.setUpYourGarage')}
         description={t('auto.addAVehicleYourDriver')}
-        action={<Link href="/dashboard/auto/vehicles" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg"><Plus className="h-4 w-4" /> {t('dashboardAuto.addAVehicle')}</Link>}
+        action={<Link href="/dashboard/auto/vehicles" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg coarse:min-h-11"><Plus className="h-4 w-4" /> {t('dashboardAuto.addAVehicle')}</Link>}
       />
     );
   }
@@ -68,9 +68,9 @@ export default async function AutoOverviewPage() {
                   </div>
                   {p.coverage_summary && <p className="mt-1 text-xs text-muted">{p.coverage_summary}</p>}
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {p.claims_phone && <a href={`tel:${p.claims_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-danger px-2.5 text-xs font-medium text-danger-fg"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.fileAClaim')}</a>}
-                    {p.roadside_phone && <a href={`tel:${p.roadside_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.roadside')}</a>}
-                    {p.agent_phone && <a href={`tel:${p.agent_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.agent')}</a>}
+                    {p.claims_phone && <a href={`tel:${p.claims_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-danger px-2.5 text-xs font-medium text-danger-fg coarse:min-h-11"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.fileAClaim')}</a>}
+                    {p.roadside_phone && <a href={`tel:${p.roadside_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated coarse:min-h-11"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.roadside')}</a>}
+                    {p.agent_phone && <a href={`tel:${p.agent_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated coarse:min-h-11"><Phone className="h-3.5 w-3.5" />{' '}{t('auto.agent')}</a>}
                   </div>
                 </div>
               ))}
@@ -81,7 +81,7 @@ export default async function AutoOverviewPage() {
         <Card>
           <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold"><AlertTriangle className="h-4 w-4 text-danger" /> {t('dashboardAuto.inAnAccident')}</h2>
           <p className="mb-3 text-sm text-muted">{t('dashboardAuto.stayCalmGetAnAiStep')}</p>
-          <Link href="/dashboard/auto/accident" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg"><Stethoscope className="h-4 w-4" /> {t('dashboardAuto.openAccidentHelp')}</Link>
+          <Link href="/dashboard/auto/accident" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11"><Stethoscope className="h-4 w-4" /> {t('dashboardAuto.openAccidentHelp')}</Link>
           {activeRental && (
             <div className="mt-3 rounded-xl border border-border p-3">
               <p className="text-xs font-medium text-accent">{t('dashboardAuto.activeRental')}</p>

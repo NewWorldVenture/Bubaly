@@ -351,9 +351,9 @@ export function LocatorModule() {
 
           {/* Zoom + locate */}
           <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-1.5">
-            <button onClick={() => setZoom((z) => Math.min(2, +(z + 0.2).toFixed(2)))} aria-label={tr('locator.zoomIn')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated"><Plus className="h-4 w-4" /></button>
-            <button onClick={() => setZoom((z) => Math.max(1, +(z - 0.2).toFixed(2)))} aria-label={tr('locator.zoomOut')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated"><Minus className="h-4 w-4" /></button>
-            <button onClick={shareNow} disabled={updating} aria-label={tr('locator.locateMe')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated">{updating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Navigation className="h-4 w-4" />}</button>
+            <button onClick={() => setZoom((z) => Math.min(2, +(z + 0.2).toFixed(2)))} aria-label={tr('locator.zoomIn')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated coarse:min-h-11 coarse:min-w-11"><Plus className="h-4 w-4" /></button>
+            <button onClick={() => setZoom((z) => Math.max(1, +(z - 0.2).toFixed(2)))} aria-label={tr('locator.zoomOut')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated coarse:min-h-11 coarse:min-w-11"><Minus className="h-4 w-4" /></button>
+            <button onClick={shareNow} disabled={updating} aria-label={tr('locator.locateMe')} className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-bg/70 backdrop-blur hover:bg-elevated coarse:min-h-11 coarse:min-w-11">{updating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Navigation className="h-4 w-4" />}</button>
           </div>
 
           {/* Pins */}
@@ -478,7 +478,7 @@ export function LocatorModule() {
                     <button onClick={() => openEditPlace(p)} aria-label={tr('itemAction.edit', { name: p.name })} className="rounded p-1 text-muted opacity-100 sm:opacity-0 transition sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 hover:text-fg"><Pencil className="h-3.5 w-3.5" /></button>
                   )}
                   <button onClick={() => canManage && toggleGeofence(p)} disabled={!canManage || togglingGeo === p.id} role="switch" aria-checked={p.geofence_enabled} aria-label={tr('locator.toggleGeofence', { name: p.name })}
-                    className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors', p.geofence_enabled ? 'bg-emerald-500' : 'bg-elevated', !canManage && 'opacity-60')}>
+                    className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors coarse:min-h-11', p.geofence_enabled ? 'bg-emerald-500' : 'bg-elevated', !canManage && 'opacity-60')}>
                     <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform', p.geofence_enabled ? 'translate-x-[22px]' : 'translate-x-0.5')} />
                   </button>
                 </div>

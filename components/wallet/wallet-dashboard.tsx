@@ -430,11 +430,11 @@ function ApprovalRow({ approval, canDecide }: { approval: PendingApproval; canDe
       {canDecide && (
         <div className="flex shrink-0 items-center gap-1">
           <button onClick={() => decide('approved')} disabled={busy !== null}
-            className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 transition hover:bg-emerald-500/25 disabled:opacity-50" aria-label={tr('walletDashboard.approve')}>
+            className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-500/15 text-emerald-500 transition hover:bg-emerald-500/25 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11" aria-label={tr('walletDashboard.approve')}>
             <Check className="h-4 w-4" />
           </button>
           <button onClick={() => decide('rejected')} disabled={busy !== null}
-            className="grid h-7 w-7 place-items-center rounded-lg bg-rose-500/15 text-rose-500 transition hover:bg-rose-500/25 disabled:opacity-50" aria-label={tr('walletDashboard.reject')}>
+            className="grid h-7 w-7 place-items-center rounded-lg bg-rose-500/15 text-rose-500 transition hover:bg-rose-500/25 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11" aria-label={tr('walletDashboard.reject')}>
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -221,7 +221,7 @@ function CompleteForm({ orderId, submitLabel, onDone, onError }: { orderId: stri
       <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={tr('handoff.enterCodeToComplete')}
         className="h-9 flex-1 rounded-lg border border-border bg-bg px-3 font-mono text-sm uppercase tracking-widest outline-none focus:border-brand" />
       <button onClick={submit} disabled={pending}
-        className="inline-flex h-9 items-center gap-1 rounded-lg bg-emerald-500/15 px-3 text-xs font-bold text-emerald-600 transition hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-400">
+        className="inline-flex h-9 items-center gap-1 rounded-lg bg-emerald-500/15 px-3 text-xs font-bold text-emerald-600 transition hover:bg-emerald-500/25 disabled:opacity-50 dark:text-emerald-400 coarse:min-h-11">
         {pending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />} {submitLabel}
       </button>
     </div>

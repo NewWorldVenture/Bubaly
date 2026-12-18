@@ -81,7 +81,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
           }
           action={
             connected.length === 0 && canConnect ? (
-              <Link href="/dashboard/social/accounts/connect" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg">
+              <Link href="/dashboard/social/accounts/connect" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg coarse:min-h-11">
                 <Plug className="h-4 w-4" /> {t('dashboardSocialFeed.connectAnAccount')}
               </Link>
             ) : undefined

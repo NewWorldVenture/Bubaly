@@ -89,7 +89,7 @@ export function AdminNotificationBell({ notifications, pendingInviteCount, unrea
         onClick={() => setOpen((v) => !v)}
         aria-label={`Notifications${unread ? ` (${unread} unread)` : ''}`}
         aria-expanded={open}
-        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full glass hover:bg-elevated focus-ring"
+        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full glass hover:bg-elevated focus-ring coarse:min-h-11 coarse:min-w-11"
       >
         <Bell className="h-5 w-5" />
         {badge && (

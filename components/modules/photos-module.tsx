@@ -789,7 +789,7 @@ export function PhotosModule() {
             {/* Close */}
             <button onClick={closeLightbox}
               aria-label={tr('photos.close')}
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-elevated text-fg hover:bg-elevated transition">
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-elevated text-fg hover:bg-elevated transition coarse:min-h-11 coarse:min-w-11">
               <X className="h-5 w-5" />
             </button>
           </div>

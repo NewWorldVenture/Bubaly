@@ -148,7 +148,7 @@ export default async function AuditLogsPage({ searchParams }: Params) {
           <div className="flex gap-1">
             {pageSafe > 1 && (
               <a href={`/admin/audit-logs?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe - 1) })}`}
-                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">‹</a>
+                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">‹</a>
             )}
             {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => i + 1).map((p) => (
               <a key={p} href={`/admin/audit-logs?${new URLSearchParams({ ...hiddenParams, page: String(p) })}`}
@@ -158,7 +158,7 @@ export default async function AuditLogsPage({ searchParams }: Params) {
             ))}
             {pageSafe < totalPages && (
               <a href={`/admin/audit-logs?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe + 1) })}`}
-                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">›</a>
+                className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">›</a>
             )}
           </div>
         </div>

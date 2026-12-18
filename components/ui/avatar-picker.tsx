@@ -102,7 +102,7 @@ export function AvatarPicker({ name = 'avatarUrl', defaultValue = '', displayNam
               type="button"
               onClick={() => setSelected('')}
               aria-label={t('avatarPicker.removeAvatar')}
-              className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-surface shadow-sm transition hover:bg-elevated"
+              className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full border border-border bg-surface shadow-sm transition hover:bg-elevated coarse:min-h-11 coarse:min-w-11"
             >
               <X className="h-3 w-3" />
             </button>
@@ -150,7 +150,7 @@ export function AvatarPicker({ name = 'avatarUrl', defaultValue = '', displayNam
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
           aria-label={uploading ? t('avatarPicker.uploading') : t('avatarPicker.uploadOwnPhoto')}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-border bg-elevated transition hover:bg-surface disabled:opacity-60"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-dashed border-border bg-elevated transition hover:bg-surface disabled:opacity-60 coarse:min-h-11 coarse:min-w-11"
         >
           {uploading ? (
             <Loader2 className="h-4 w-4 animate-spin text-muted" />

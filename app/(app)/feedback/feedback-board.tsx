@@ -257,7 +257,7 @@ function CommentThread({ ideaId }: { ideaId: string }) {
         <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={2000}
           placeholder={t('feedbackFeedbackBoard.addAComment')} className="h-9 flex-1 rounded-lg border border-border bg-bg px-3 text-sm outline-none focus:border-brand" />
         <button type="submit" disabled={pending || !draft.trim()} aria-label={t('feedbackFeedbackBoard.postFeedback')}
-          className="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white transition hover:brightness-95 disabled:opacity-50">
+          className="inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         </button>
       </form>

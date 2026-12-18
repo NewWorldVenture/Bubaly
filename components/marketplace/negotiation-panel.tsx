@@ -264,7 +264,7 @@ function ThreadView({ thread, viewer, askCents, listingId, onDone, onError }: {
                   className={cn('h-9 w-full rounded-lg border border-border bg-bg text-sm outline-none focus:border-brand', unit.padClass)} />
               </div>
               <button onClick={sendCounter} disabled={pending}
-                className="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50">
+                className="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11">
                 {pending ? <Loader2 className="h-3 w-3 animate-spin" /> : <ArrowRight className="h-3 w-3" />} {tr('negotiation.send')}
               </button>
               <button onClick={() => setCountering(false)} className="text-xs text-muted hover:text-fg">{tr('negotiation.cancel')}</button>

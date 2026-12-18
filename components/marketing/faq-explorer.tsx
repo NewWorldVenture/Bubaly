@@ -271,7 +271,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
             <button
               type="button"
               onClick={() => { updateQuery(''); searchRef.current?.focus(); }}
-              className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-white/60 transition hover:bg-white/[0.07] hover:text-white focus-ring"
+              className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-xl text-white/60 transition hover:bg-white/[0.07] hover:text-white focus-ring coarse:min-h-11 coarse:min-w-11"
             >
               <X className="h-5 w-5" aria-hidden />
               <span className="sr-only">{t('faqExplorer.clearSearch')}</span>
@@ -292,7 +292,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80 transition hover:border-violet-400/40 hover:bg-white/[0.06] hover:text-white focus-ring"
+                className="inline-flex min-h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-sm text-white/80 transition hover:border-violet-400/40 hover:bg-white/[0.06] hover:text-white focus-ring coarse:min-h-11"
               >
                 {item.q}
               </a>
@@ -348,7 +348,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
                       href={`#topic-${topic.id}`}
                       aria-current={current ? 'location' : undefined}
                       className={cn(
-                        'flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm transition focus-ring',
+                        'flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-sm transition focus-ring coarse:min-h-11',
                         current ? 'bg-white/[0.06] font-semibold text-white' : 'text-white/60 hover:bg-white/[0.03] hover:text-white',
                       )}
                     >
@@ -379,7 +379,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
               <button
                 type="button"
                 onClick={toggleAll}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2 text-sm font-semibold text-white/75 transition hover:bg-white/[0.045] hover:text-white focus-ring"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 px-3.5 py-2 text-sm font-semibold text-white/75 transition hover:bg-white/[0.045] hover:text-white focus-ring coarse:min-h-11"
               >
                 {allOpen ? t('faqExplorer.collapseAll') : t('faqExplorer.expandAll')}
               </button>
@@ -455,7 +455,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
                                 <Link
                                   key={link.href}
                                   href={link.href}
-                                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1.5 text-sm font-semibold text-brand-text transition hover:bg-violet-500/20 focus-ring"
+                                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1.5 text-sm font-semibold text-brand-text transition hover:bg-violet-500/20 focus-ring coarse:min-h-11"
                                 >
                                   {link.label}<ArrowRight className="h-3.5 w-3.5" aria-hidden />
                                 </Link>
@@ -463,7 +463,7 @@ export function FaqExplorer({ topics, popular }: { topics: FaqTopic[]; popular: 
                               <button
                                 type="button"
                                 onClick={() => copyLink(item.id)}
-                                className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/70 transition hover:bg-white/[0.045] hover:text-white focus-ring"
+                                className="ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/70 transition hover:bg-white/[0.045] hover:text-white focus-ring coarse:min-h-11"
                               >
                                 {copied === item.id
                                   ? <><Check className="h-4 w-4 text-emerald-400" aria-hidden />{t('faqExplorer.linkCopied')}</>

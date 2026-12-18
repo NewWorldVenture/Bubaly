@@ -298,10 +298,10 @@ export function PrivacyCenter() {
             <h3 className="text-sm font-semibold">{t('privacyCenter.deletionTitle')}</h3>
             <p className="mt-0.5 text-xs text-muted">{t('privacyCenter.deletionHelp')}</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link href="/feedback" className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-medium hover:bg-elevated">
+              <Link href="/feedback" className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-medium hover:bg-elevated coarse:min-h-11">
                 {t('privacyCenter.requestDeletion')}
               </Link>
-              <Link href="/dashboard/billing" className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm text-muted hover:text-fg">
+              <Link href="/dashboard/billing" className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-sm text-muted hover:text-fg coarse:min-h-11">
                 {t('privacyCenter.closeInstead')}
               </Link>
             </div>

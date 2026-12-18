@@ -106,7 +106,7 @@ export default async function SocialSettingsPage() {
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" name="auto_hashtags" defaultChecked={settings?.auto_hashtags ?? true} /> {t('dashboardSocialSettings.autoExtractHashtagsIntoVariants')}
           </label>
-          <button disabled={!canManage} className="h-9 rounded-lg bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-50">{t('dashboardSocialSettings.saveSettings')}</button>
+          <button disabled={!canManage} className="h-9 rounded-lg bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-50 coarse:min-h-11">{t('dashboardSocialSettings.saveSettings')}</button>
           {!canManage && <p className="text-[11px] text-muted">{t('dashboardSocialSettings.yourRoleCantChangeSettings')}</p>}
         </form>
       </Card>

@@ -122,7 +122,7 @@ export function BlogLauncher() {
         aria-haspopup="dialog"
         aria-label={t('blogLauncher.readTheBubalyBlog')}
         title={t('blogLauncher.bubalyBlog')}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-elevated hover:text-fg"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11"
       >
         <BookOpen className="h-5 w-5" />
       </button>

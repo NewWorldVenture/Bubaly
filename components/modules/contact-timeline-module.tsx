@@ -117,7 +117,7 @@ export function ContactTimelineModule({
         </div>
         <button
           onClick={() => setComposerOpen((v) => !v)}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 coarse:min-h-11"
         >
           {composerOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {composerOpen ? tr('home.close') : tr('contactTimeline.logTouch')}
@@ -180,7 +180,7 @@ export function ContactTimelineModule({
             <input name="note" placeholder={tr('contactTimeline.noteOptional')}
               className="h-10 flex-1 rounded-xl border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 placeholder:text-muted focus:ring-2" />
             <button type="submit" disabled={pending}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-60">
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-60 coarse:min-h-11">
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />} {tr('contactTimeline.logIt')}
             </button>
           </div>
@@ -272,7 +272,7 @@ function ReconnectDrafter({ contactId, name }: { contactId: string; name: string
         <button
           onClick={() => draft(tone)}
           disabled={pending}
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand/10 px-3 text-xs font-bold text-brand-text ring-1 ring-brand/25 transition hover:bg-brand/20 disabled:opacity-60"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-brand/10 px-3 text-xs font-bold text-brand-text ring-1 ring-brand/25 transition hover:bg-brand/20 disabled:opacity-60 coarse:min-h-11"
         >
           {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
           {tr('contactTimeline.draftAMessageWithAi')}
@@ -288,7 +288,7 @@ function ReconnectDrafter({ contactId, name }: { contactId: string; name: string
                 <button key={t.key}
                   onClick={() => { setTone(t.key); draft(t.key); }}
                   disabled={pending}
-                  className={cn('h-7 rounded-full px-2.5 text-[11px] font-semibold transition disabled:opacity-60',
+                  className={cn('h-7 rounded-full px-2.5 text-[11px] font-semibold transition disabled:opacity-60 coarse:min-h-11',
                     tone === t.key ? 'bg-brand/20 text-brand-text' : 'text-muted hover:bg-elevated')}
                 >
                   {tr(t.labelKey)}
@@ -304,7 +304,7 @@ function ReconnectDrafter({ contactId, name }: { contactId: string; name: string
             <div className="mt-2">
               <p className="text-xs text-rose-300" role="alert">{error}</p>
               <button onClick={() => draft(tone)} disabled={pending}
-                className="mt-2 inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60">
+                className="mt-2 inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
                 {tr('states.tryAgain')}
               </button>
             </div>
@@ -315,11 +315,11 @@ function ReconnectDrafter({ contactId, name }: { contactId: string; name: string
               <p className={cn('mt-2 whitespace-pre-wrap text-sm leading-relaxed', pending ? 'text-muted' : 'text-fg')}>{message}</p>
               <div className="mt-2.5 flex items-center gap-2">
                 <button onClick={copy}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95">
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95 coarse:min-h-11">
                   {copied ? <CheckIcon className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />} {copied ? tr('adminMarketingAssistant.copied') : tr('family.copy')}
                 </button>
                 <button onClick={() => draft(tone)} disabled={pending}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60">
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
                   <RefreshCw className={cn('h-3.5 w-3.5', pending && 'animate-spin')} /> {tr('contactTimeline.regenerate')}
                 </button>
               </div>

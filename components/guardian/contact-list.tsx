@@ -129,7 +129,7 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
         </select>
         <button
           onClick={() => setEditing('new')}
-          className="flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:brightness-95 transition shrink-0"
+          className="flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-semibold text-white hover:brightness-95 transition shrink-0 coarse:min-h-11"
         >
           <Plus className="h-4 w-4" /> {tr('contactList.addContact')}
         </button>

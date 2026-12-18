@@ -165,7 +165,7 @@ export default async function MissionsPage() {
           <h1 className="text-lg font-bold">{t('missions.familyMissions')}</h1>
           <p className="text-xs text-muted">{t('missions.reviewProofApproveRewardsAndKeep')}</p>
         </div>
-        <Link href="/missions/new" className="ml-auto inline-flex h-9 items-center gap-1 rounded-xl bg-brand px-3 text-sm font-medium text-brand-fg">
+        <Link href="/missions/new" className="ml-auto inline-flex h-9 items-center gap-1 rounded-xl bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
           <Plus className="h-4 w-4" /> {t('missions.newMission')}
         </Link>
       </div>

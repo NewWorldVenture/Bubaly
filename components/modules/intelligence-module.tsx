@@ -301,7 +301,7 @@ function Toggle({ on, onClick, disabled, label }: { on: boolean; onClick: () => 
   return (
     <button
       type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={onClick}
-      className={cn('relative h-6 w-11 shrink-0 rounded-full transition', on ? 'bg-emerald-500' : 'bg-muted/30', disabled && 'opacity-60')}
+      className={cn('relative h-6 w-11 shrink-0 rounded-full transition coarse:min-h-11', on ? 'bg-emerald-500' : 'bg-muted/30', disabled && 'opacity-60')}
     >
       <span className={cn('absolute top-0.5 size-5 rounded-full bg-white transition-all', on ? 'left-[22px]' : 'left-0.5')} />
     </button>

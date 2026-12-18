@@ -395,7 +395,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label={t('nav.openMenu')}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-fg transition hover:bg-elevated lg:hidden"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-fg transition hover:bg-elevated lg:hidden coarse:min-h-11 coarse:min-w-11"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -407,7 +407,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {/* Nudge the search bar left of the action cluster for breathing room. */}
           <div className="hidden md:block md:w-4 lg:w-10" aria-hidden />
           <BlogLauncher />
-          <IntentLink href="/feedback" aria-label={t('shell.shareIdea')} title={t('shell.shareIdea')} className="hidden h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-elevated hover:text-fg md:inline-flex">
+          <IntentLink href="/feedback" aria-label={t('shell.shareIdea')} title={t('shell.shareIdea')} className="hidden h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-elevated hover:text-fg md:inline-flex coarse:min-h-11 coarse:min-w-11">
             <Gift className="h-5 w-5" />
           </IntentLink>
           <NotificationBell />
@@ -451,7 +451,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label={t('nav.closeMenu')}
-                className="grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg"
+                className="grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -141,10 +141,10 @@ export function EnablePushButton() {
     return (
       <div className="flex flex-col items-end gap-1">
         <div className="flex items-center gap-2">
-          <button onClick={sendTest} disabled={testing} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60">
+          <button onClick={sendTest} disabled={testing} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">
             {testing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t('enablePushButton.sendTestPush')}
           </button>
-          <button onClick={disable} className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg">
+          <button onClick={disable} className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg coarse:min-h-11">
             <BellRing className="h-4 w-4 text-success" /> {t('enablePushButton.onTurnOff')}
           </button>
         </div>
@@ -155,7 +155,7 @@ export function EnablePushButton() {
   }
   return (
     <div className="flex flex-col items-end gap-1">
-      <button onClick={enable} disabled={state === 'busy'} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60">
+      <button onClick={enable} disabled={state === 'busy'} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">
         {state === 'busy' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bell className="h-4 w-4" />} {t('enablePushButton.enablePushNotifications')}
       </button>
       {pushError && <p role="alert" className="text-xs text-danger">{pushError}</p>}

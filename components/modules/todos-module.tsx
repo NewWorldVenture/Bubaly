@@ -367,7 +367,7 @@ export function TodosModule() {
         ) : (
           <button onClick={() => toggleItem(item)} disabled={busyToggle}
             aria-label={item.is_done ? tr('uiText.markNotDone') : tr('uiText.markDone')}
-            className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition disabled:opacity-60',
+            className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition disabled:opacity-60 coarse:min-h-11 coarse:min-w-11',
               item.is_done ? 'border-success bg-success' : 'border-border hover:border-success/60')}>
             {busyToggle ? <Loader2 className="h-3 w-3 animate-spin text-muted" /> : item.is_done && <Check className="h-3 w-3 text-white" />}
           </button>
@@ -706,7 +706,7 @@ function NewListModal({ familyId, selfId, onClose, onCreated }: {
             <div className="flex gap-2">
               {Object.keys(LIST_COLORS).map((c) => (
                 <button key={c} type="button" onClick={() => setColor(c)} aria-label={tr(LIST_COLOR_NAME_KEYS[c])} aria-pressed={color === c}
-                  className={cn('h-7 w-7 rounded-full', LIST_COLORS[c], color === c && 'ring-2 ring-offset-2 ring-brand')} />
+                  className={cn('h-7 w-7 rounded-full coarse:min-h-11 coarse:min-w-11', LIST_COLORS[c], color === c && 'ring-2 ring-offset-2 ring-brand')} />
               ))}
             </div>
           )}

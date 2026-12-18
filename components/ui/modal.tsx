@@ -82,7 +82,7 @@ export function Modal({
             {headerAction}
             <button
               onClick={onClose}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-elevated hover:text-fg focus-ring"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:bg-elevated hover:text-fg focus-ring coarse:min-h-11 coarse:min-w-11"
               aria-label={t('modal.closeDialog')}
             >
               <X className="h-5 w-5" />

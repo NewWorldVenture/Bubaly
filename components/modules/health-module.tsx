@@ -791,9 +791,9 @@ export function HealthModule() {
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       {s.status === 'active' && (
-                        <button onClick={() => resolveSymptom(s)} title={tr('health.markResolved')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-emerald-300"><CheckCircle2 className="h-4 w-4" /></button>
+                        <button onClick={() => resolveSymptom(s)} title={tr('health.markResolved')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-emerald-300 coarse:min-h-11 coarse:min-w-11"><CheckCircle2 className="h-4 w-4" /></button>
                       )}
-                      <button onClick={() => deleteSymptom(s)} title={tr('health.delete')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-rose-300"><Trash2 className="h-4 w-4" /></button>
+                      <button onClick={() => deleteSymptom(s)} title={tr('health.delete')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-rose-300 coarse:min-h-11 coarse:min-w-11"><Trash2 className="h-4 w-4" /></button>
                     </div>
                   </div>
                 );

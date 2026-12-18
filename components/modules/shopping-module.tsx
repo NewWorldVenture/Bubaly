@@ -223,7 +223,7 @@ export function ShoppingModule() {
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold">{t('shopping.myLists')}</h2>
           <button aria-label={t('a11y.add')} onClick={() => setNewListOpen(true)}
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-brand/15 text-brand-text hover:bg-brand/25 transition">
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-brand/15 text-brand-text hover:bg-brand/25 transition coarse:min-h-11 coarse:min-w-11">
             <Plus className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -386,7 +386,7 @@ export function ShoppingModule() {
                             <div key={item.id}
                               className="group flex items-center gap-3 px-4 py-2.5 hover:bg-elevated/20 transition">
                               <button onClick={() => toggleItem(item)} disabled={isPending(`toggle:${item.id}`)} aria-label={item.is_checked ? t('uiText.uncheckItem') : t('uiText.checkItem')}
-                                className={cn('flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border-2 transition disabled:opacity-60',
+                                className={cn('flex h-5 w-5 flex-shrink-0 items-center justify-center rounded border-2 transition disabled:opacity-60 coarse:min-h-11 coarse:min-w-11',
                                   item.is_checked ? 'border-success bg-success' : 'border-border hover:border-success/50')}>
                                 {isPending(`toggle:${item.id}`) ? <Loader2 className="h-3 w-3 animate-spin text-muted" /> : item.is_checked && <Check className="h-3 w-3 text-fg" />}
                               </button>

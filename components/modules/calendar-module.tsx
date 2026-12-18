@@ -687,7 +687,7 @@ export function CalendarModule() {
               {/* People / member-visibility popover (works on every screen size). */}
               <div className="relative">
                 <button onClick={() => setMemberMenu(v => !v)} aria-label={tr('calendar.memberCalendars')}
-                  className={cn('grid h-9 w-9 place-items-center rounded-full border border-border transition hover:bg-elevated', hiddenMembers.size > 0 && 'text-brand-text')}>
+                  className={cn('grid h-9 w-9 place-items-center rounded-full border border-border transition hover:bg-elevated coarse:min-h-11 coarse:min-w-11', hiddenMembers.size > 0 && 'text-brand-text')}>
                   <Users className="h-4 w-4" />
                 </button>
                 {memberMenu && (

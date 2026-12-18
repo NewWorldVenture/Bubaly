@@ -33,7 +33,7 @@ export async function AccountsLeftConnected({ accounts, plansHref }: LeftConnect
         ))}
       </div>
       {plansHref && (
-        <Link href={plansHref} className="mt-3 inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg">
+        <Link href={plansHref} className="mt-3 inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
           {t('socialLeftConnected.seePlans')}
         </Link>
       )}

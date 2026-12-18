@@ -84,7 +84,7 @@ export function GuardianNumberForm({
             <button
               onClick={save}
               disabled={saving}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand text-white hover:brightness-95 disabled:opacity-50 transition"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand text-white hover:brightness-95 disabled:opacity-50 transition coarse:min-h-11 coarse:min-w-11"
               aria-label={t('guardianNumber.saveGuardianNumber')}
             >
               <Check className="h-4 w-4" />
@@ -92,7 +92,7 @@ export function GuardianNumberForm({
             {phone && (
               <button
                 onClick={() => { setEditing(false); setDraft(phone ?? ''); }}
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-muted hover:bg-surface transition"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border text-muted hover:bg-surface transition coarse:min-h-11 coarse:min-w-11"
                 aria-label={t('guardianNumber.cancel')}
               >
                 <X className="h-4 w-4" />

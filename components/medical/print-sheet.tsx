@@ -76,7 +76,7 @@ function SheetShell({
       {/* Toolbar — excluded from print */}
       <div className="print-hide sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-semibold text-gray-700">
-          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-gray-200" aria-label={t('printSheet.close')}>
+          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-lg hover:bg-gray-200 coarse:min-h-11 coarse:min-w-11" aria-label={t('printSheet.close')}>
             <X className="h-4 w-4" />
           </button>
           {t('printSheet.printPreview')}

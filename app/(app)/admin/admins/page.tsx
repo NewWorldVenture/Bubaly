@@ -291,7 +291,7 @@ export default async function AdminManagementPage({ searchParams }: Params) {
                 <div className="flex gap-1">
                   {pageSafe > 1 && (
                     <a href={`/admin/admins?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe - 1) })}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">‹</a>
+                      className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">‹</a>
                   )}
                   {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => i + 1).map((p) => (
                     <a key={p} href={`/admin/admins?${new URLSearchParams({ ...hiddenParams, page: String(p) })}`}
@@ -301,7 +301,7 @@ export default async function AdminManagementPage({ searchParams }: Params) {
                   ))}
                   {pageSafe < totalPages && (
                     <a href={`/admin/admins?${new URLSearchParams({ ...hiddenParams, page: String(pageSafe + 1) })}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">›</a>
+                      className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">›</a>
                   )}
                 </div>
               </div>

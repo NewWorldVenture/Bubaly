@@ -184,7 +184,7 @@ function BehaviorLog() {
           )}
           {seesEveryNote && <AiInsight kind="behavior" iconOnly />}
           <Link href="/dashboard/independence"
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated">
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-3 text-sm font-semibold text-muted transition hover:text-fg hover:bg-elevated coarse:min-h-11">
             <Award className="h-4 w-4" /> {tr('behavior.independence')}
           </Link>
           {canEdit && <Button onClick={() => setForm(blank(clock.timeZone))}><Plus className="h-4 w-4" /> {tr('behavior.logBehavior')}</Button>}

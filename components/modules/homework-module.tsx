@@ -251,7 +251,7 @@ export function HomeworkModule() {
                     return (
                       <div key={h.id} className={cn('flex items-start gap-3 rounded-xl border p-3.5', overdue ? 'border-rose-500/30 bg-rose-500/[0.03]' : 'border-border bg-surface/50')}>
                         <button onClick={() => cycleStatus(h)} aria-label={t('homework.cycleStatus')}
-                          className={cn('mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg border flex-shrink-0 transition',
+                          className={cn('mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg border flex-shrink-0 transition coarse:min-h-11 coarse:min-w-11',
                             done ? 'bg-emerald-500 border-emerald-500 text-white'
                               : h.status === 'in_progress' ? 'border-amber-500 text-amber-400'
                               : 'border-border text-muted hover:border-brand/50')}>

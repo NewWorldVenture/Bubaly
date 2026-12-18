@@ -333,7 +333,7 @@ export function TripsModule() {
                     {list.map((it) => (
                       <li key={it.id} className="flex items-start gap-2.5 group">
                         <button onClick={() => toggleItem(it)} aria-label={it.is_done ? tr('uiText.markNotDone') : tr('uiText.markDone')}
-                          className={cn('mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded border flex-shrink-0 transition',
+                          className={cn('mt-0.5 inline-flex h-5 w-5 items-center justify-center rounded border flex-shrink-0 transition coarse:min-h-11 coarse:min-w-11',
                             it.is_done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-border hover:border-emerald-500/50')}>
                           {it.is_done && <Check className="h-3.5 w-3.5" />}
                         </button>

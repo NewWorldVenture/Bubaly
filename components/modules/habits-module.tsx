@@ -377,12 +377,12 @@ function HabitCard({ habit, today, logDates, progress, memberName, onToggle, onC
         </div>
         {progress ? (
           <div className="flex flex-shrink-0 items-center gap-1">
-            <button onClick={() => onCount(-1)} aria-label={t('habits.removeOne')} disabled={disabled || progress.count === 0} className={cn('flex h-9 w-9 items-center justify-center rounded-full border-2 border-border text-muted transition hover:border-current disabled:opacity-40', c.text)}><Minus className="h-4 w-4" /></button>
-            <button disabled={disabled} onClick={() => onCount(1)} aria-label={t('habits.addOne')} className={cn('flex h-9 min-w-9 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm font-semibold transition', done ? cn(c.dot, 'border-transparent text-white') : cn('border-border hover:border-current', c.text))}><Plus className="h-4 w-4" />1</button>
+            <button onClick={() => onCount(-1)} aria-label={t('habits.removeOne')} disabled={disabled || progress.count === 0} className={cn('flex h-9 w-9 items-center justify-center rounded-full border-2 border-border text-muted transition hover:border-current disabled:opacity-40 coarse:min-h-11 coarse:min-w-11', c.text)}><Minus className="h-4 w-4" /></button>
+            <button disabled={disabled} onClick={() => onCount(1)} aria-label={t('habits.addOne')} className={cn('flex h-9 min-w-9 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm font-semibold transition coarse:min-h-11 coarse:min-w-11', done ? cn(c.dot, 'border-transparent text-white') : cn('border-border hover:border-current', c.text))}><Plus className="h-4 w-4" />1</button>
           </div>
         ) : (
         <button disabled={disabled} onClick={onToggle} aria-label={t('habits.toggleToday')}
-          className={cn('flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 transition',
+          className={cn('flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 transition coarse:min-h-11 coarse:min-w-11',
             done ? cn(c.dot, 'border-transparent text-white') : cn('border-border text-muted hover:border-current', c.text))}>
           <Check className="h-4 w-4" />
         </button>
@@ -516,7 +516,7 @@ function HabitModal({ habit, members, defaultMemberId, onClose, onSave, blocked,
           <div {...labelledGroup(colorGroupId)} className="flex flex-wrap gap-2">
             {COLORS.map((c) => (
               <button key={c.id} type="button" onClick={() => setColor(c.id)} aria-label={t(c.labelKey)} aria-pressed={color === c.id}
-                className={cn('h-7 w-7 rounded-full transition hover:scale-110', c.dot,
+                className={cn('h-7 w-7 rounded-full transition hover:scale-110 coarse:min-h-11 coarse:min-w-11', c.dot,
                   color === c.id && 'ring-2 ring-white ring-offset-2 ring-offset-bg scale-110')} />
             ))}
           </div>
@@ -549,7 +549,7 @@ function HabitModal({ habit, members, defaultMemberId, onClose, onSave, blocked,
             <div {...labelledGroup(weekdayGroupId)} className="flex gap-1.5">
               {WEEKDAYS.map((d, i) => (
                 <button key={i} type="button" onClick={() => toggleWeekday(i)}
-                  className={cn('h-9 w-9 rounded-full text-sm font-medium transition',
+                  className={cn('h-9 w-9 rounded-full text-sm font-medium transition coarse:min-h-11 coarse:min-w-11',
                     weekdays.includes(i) ? 'bg-brand text-white' : 'bg-surface/60 text-muted hover:bg-elevated')}>
                   {d}
                 </button>

@@ -524,7 +524,7 @@ export function RemindersModule() {
                 <button onClick={() => !completed && complete(reminder)} disabled={completed || isPending(`complete:${reminder.id}`)}
                   aria-label={completed ? tr('remindersModule.stat.completed') : tr('remindersModule.markComplete')}
                   className={cn(
-                    'mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 transition',
+                    'mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 transition coarse:min-h-11 coarse:min-w-11',
                     completed
                       ? 'border-success bg-success text-success-fg'
                       : 'border-border hover:border-success hover:bg-success/10',
@@ -993,7 +993,7 @@ function ReminderModal({ reminder, familyId, userId, members, lists, onClose, on
               {subtasks.map((s) => (
                 <div key={s.id} className="flex items-center gap-2 rounded-lg border border-border bg-surface/40 px-2.5 py-1.5">
                   <button type="button" onClick={() => setSubtasks((cur) => cur.map((x) => x.id === s.id ? { ...x, done: !x.done } : x))}
-                    className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border', s.done ? 'border-success bg-success text-success-fg' : 'border-border')} aria-label={tr('reminders.toggleSubtask')}>
+                    className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border coarse:min-h-11 coarse:min-w-11', s.done ? 'border-success bg-success text-success-fg' : 'border-border')} aria-label={tr('reminders.toggleSubtask')}>
                     {s.done && <Check className="h-3 w-3" />}
                   </button>
                   <span className={cn('flex-1 text-sm', s.done && 'text-muted line-through')}>{s.title}</span>
@@ -1017,7 +1017,7 @@ function ReminderModal({ reminder, familyId, userId, members, lists, onClose, on
               {imageUrl
                 ? (
                   <div className="relative"><FamilyMediaImg src={imageUrl} alt={tr('reminders.reminder')} className="h-16 w-16 rounded-lg object-cover" />
-                    <button type="button" onClick={() => setImageUrl('')} aria-label={tr('reminders.removeImage')} className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-danger text-danger-fg"><X className="h-3 w-3" /></button>
+                    <button type="button" onClick={() => setImageUrl('')} aria-label={tr('reminders.removeImage')} className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-danger text-danger-fg coarse:min-h-11 coarse:min-w-11"><X className="h-3 w-3" /></button>
                   </div>
                 )
                 : <div className="grid h-16 w-16 place-items-center rounded-lg border border-dashed border-border text-muted"><ImageIcon className="h-5 w-5" /></div>}

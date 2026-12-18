@@ -78,7 +78,7 @@ export function AIOrb() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label={t('aiOrb.close')}
-                className="grid h-9 w-9 place-items-center rounded-full bg-elevated text-muted transition hover:text-fg"
+                className="grid h-9 w-9 place-items-center rounded-full bg-elevated text-muted transition hover:text-fg coarse:min-h-11 coarse:min-w-11"
               >
                 <X className="h-5 w-5" />
               </button>

@@ -107,3 +107,22 @@ describe('public pages on a phone (M-046)', () => {
     expect(read('components/brand/logo.tsx')).toContain('sizes="128px"');
   });
 });
+
+describe('every button and link is 44px on touch (M-048)', () => {
+  it('no button or link sized h-5 to h-10 lacks a touch-size escape', () => {
+    // Same scan that found 262 of them: a fixed small height on a <button>, <a>,
+    // <Link> or <IntentLink> needs coarse:min-h-11 (or touch-hit-44) beside it.
+    const tag = /<(?:button|Link|a|IntentLink)\b(?:[^>]|=>)*?className=(?:"([^"]*)"|\{cn\(\s*'([^']*)')/g;
+    const bare: string[] = [];
+    for (const file of [...sources('app'), ...sources('components')]) {
+      if (!file.endsWith('.tsx')) continue;
+      for (const m of read(file).matchAll(tag)) {
+        const c = m[1] ?? m[2] ?? '';
+        if (!/\b(?:min-)?h-(?:[5-9]|10)\b/.test(c)) continue;
+        if (/coarse:min-h-11|min-h-11|\bh-1[12]\b|touch-hit-44|sr-only/.test(c)) continue;
+        bare.push(`${file}: ${c.slice(0, 80)}`);
+      }
+    }
+    expect(bare).toEqual([]);
+  });
+});

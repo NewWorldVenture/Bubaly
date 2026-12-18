@@ -95,9 +95,9 @@ export function WarrantiesClient({ warranties, assets, ownOnly = false }: { warr
 
                 {/* One-tap claim row */}
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg"><Phone className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.callToClaim')}</a>}
-                  {w.claim_url && <a href={safeWebLink(w.claim_url) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated"><ExternalLink className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.fileClaim')}</a>}
-                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated"><Mail className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.email')}</a>}
+                  {w.claim_phone && <a href={`tel:${w.claim_phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg coarse:min-h-11"><Phone className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.callToClaim')}</a>}
+                  {w.claim_url && <a href={safeWebLink(w.claim_url) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated coarse:min-h-11"><ExternalLink className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.fileClaim')}</a>}
+                  {w.claim_email && <a href={`mailto:${w.claim_email}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated coarse:min-h-11"><Mail className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.email')}</a>}
                   {w.document_id && <span className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs text-muted"><FileText className="h-3.5 w-3.5" />{' '}{tr('warrantiesClient.docAttached')}</span>}
                 </div>
 

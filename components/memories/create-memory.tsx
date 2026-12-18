@@ -270,7 +270,7 @@ export function CreateMemory() {
   return (
     <div className="mx-auto w-full max-w-lg px-4 py-6 sm:py-8">
       <div className="mb-6 flex items-center gap-3">
-        <Link href="/dashboard/memories" className="grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg" aria-label={t('createMemory.backToMemories')}>
+        <Link href="/dashboard/memories" className="grid h-9 w-9 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11" aria-label={t('createMemory.backToMemories')}>
           <ArrowLeft className="h-5 w-5" />
         </Link>
         <div>
@@ -288,7 +288,7 @@ export function CreateMemory() {
             <button
               type="button"
               onClick={() => removeAt(i)}
-              className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
+              className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80 coarse:min-h-11 coarse:min-w-11"
               aria-label={t('createMemory.removePhoto')}
             >
               <X className="h-4 w-4" />

@@ -174,7 +174,7 @@ export function HomeMomentCard() {
           <span className="hidden sm:inline">{remindState === 'done' ? t('homeMomentCard.reminderSet') : 'Remind me'}</span>
         </button>
       ) : (
-        <Link href="/dashboard/moments" aria-label={t('homeMoment.openMoments')} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:text-brand-text">
+        <Link href="/dashboard/moments" aria-label={t('homeMoment.openMoments')} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:text-brand-text coarse:min-h-11 coarse:min-w-11">
           <ChevronRight className="h-5 w-5" />
         </Link>
       )}

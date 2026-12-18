@@ -336,7 +336,7 @@ function AllServicesModal({ open, onClose, onLocked, pinned, onTogglePin, onPinA
                             aria-label={t(isPinned ? 'nav.unpinFromSidebar' : 'nav.pinToSidebar', { label: navLabel(t, item.label) })}
                             aria-pressed={isPinned}
                             title={t(isPinned ? 'nav.unpinTitle' : 'nav.pinTitle')}
-                            className="absolute right-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-brand-text disabled:opacity-50"
+                            className="absolute right-1 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-brand-text disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
                           >
                             <Star className={cn('h-4 w-4', isPinned && 'fill-brand text-brand-text')} />
                           </button>

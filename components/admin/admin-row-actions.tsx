@@ -41,7 +41,7 @@ export function AdminRowActions({ adminId, status, email }: { adminId: string; s
       <button ref={triggerRef} aria-label={t('a11y.moreActions')} aria-expanded={open} aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
         disabled={isPending}
-        className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated focus-ring disabled:opacity-50"
+        className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated focus-ring disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
       >
         <MoreHorizontal className="h-4 w-4" />
       </button>

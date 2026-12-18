@@ -38,8 +38,8 @@ function RewardForm({ reward, onDone }: { reward?: Reward; onDone: () => void })
       <label className="space-y-1"><span className="block text-xs font-medium text-muted">{t('adminMarketingLoyaltyRewardEditor.sortOrder')}</span><input type="number" name="sort" defaultValue={reward?.sort ?? 0} className={inputCls} /></label>
       <label className="flex items-center gap-2 self-end pb-2 text-sm"><input type="checkbox" name="is_active" defaultChecked={reward?.is_active ?? true} className="h-4 w-4 rounded border-border" /> {t('adminMarketingLoyaltyRewardEditor.active')}</label>
       <div className="flex items-center gap-2 sm:col-span-2">
-        <button disabled={pending} className="inline-flex h-10 items-center gap-1 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-60">{pending && <Loader2 className="h-4 w-4 animate-spin" />} {t('adminMarketingLoyaltyRewardEditor.saveReward')}</button>
-        <button type="button" onClick={onDone} className="inline-flex h-10 items-center rounded-xl border border-border px-4 text-sm font-medium text-muted">{t('adminMarketingLoyaltyRewardEditor.cancel')}</button>
+        <button disabled={pending} className="inline-flex h-10 items-center gap-1 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">{pending && <Loader2 className="h-4 w-4 animate-spin" />} {t('adminMarketingLoyaltyRewardEditor.saveReward')}</button>
+        <button type="button" onClick={onDone} className="inline-flex h-10 items-center rounded-xl border border-border px-4 text-sm font-medium text-muted coarse:min-h-11">{t('adminMarketingLoyaltyRewardEditor.cancel')}</button>
       </div>
     </form>
   );
@@ -75,7 +75,7 @@ export function AddReward() {
   const [open, setOpen] = useState(false);
   if (open) return <RewardForm onDone={() => setOpen(false)} />;
   return (
-    <button onClick={() => setOpen(true)} className="inline-flex h-10 items-center gap-1 rounded-xl border border-dashed border-border px-4 text-sm font-medium text-muted hover:text-fg">
+    <button onClick={() => setOpen(true)} className="inline-flex h-10 items-center gap-1 rounded-xl border border-dashed border-border px-4 text-sm font-medium text-muted hover:text-fg coarse:min-h-11">
       <Plus className="h-4 w-4" /> {t('adminMarketingLoyaltyRewardEditor.addReward')}
     </button>
   );

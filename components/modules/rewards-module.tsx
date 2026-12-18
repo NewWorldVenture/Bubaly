@@ -289,11 +289,11 @@ export function RewardsModule() {
                     </div>
                   </div>
                   <button onClick={() => decide(red, 'approved')} disabled={busy !== null || !affordable}
-                    className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-lg border border-emerald-500/50 text-emerald-300 text-xs font-medium hover:bg-emerald-500/10 disabled:opacity-40">
+                    className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-lg border border-emerald-500/50 text-emerald-300 text-xs font-medium hover:bg-emerald-500/10 disabled:opacity-40 coarse:min-h-11">
                     <Check className="h-3.5 w-3.5" /> {t('rewards.approve')}
                   </button>
                   <button onClick={() => decide(red, 'rejected')} disabled={busy !== null}
-                    className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-lg border border-rose-500/50 text-rose-300 text-xs font-medium hover:bg-rose-500/10 disabled:opacity-40">
+                    className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-lg border border-rose-500/50 text-rose-300 text-xs font-medium hover:bg-rose-500/10 disabled:opacity-40 coarse:min-h-11">
                     <X className="h-3.5 w-3.5" /> {t('rewards.reject')}
                   </button>
                 </div>

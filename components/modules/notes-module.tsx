@@ -484,7 +484,7 @@ function NoteModal({ note, onClose, onSaved }: {
             {COLOR_SWATCHES.map((c) => (
               <button key={c.id} type="button" onClick={() => setSelectedColor(c.id)} aria-label={t(c.labelKey)} aria-pressed={selectedColor === c.id}
                 className={cn(
-                  'h-5 w-5 rounded-full transition hover:scale-110',
+                  'h-5 w-5 rounded-full transition hover:scale-110 coarse:min-h-11 coarse:min-w-11',
                   c.swatch,
                   selectedColor === c.id && 'ring-2 ring-white ring-offset-1 scale-110',
                 )} />

@@ -269,7 +269,7 @@ export function InventoryModule() {
               {tree.map(({ location, children }) => (
                 <li key={location.id}>
                   <div className="group flex items-center gap-1">
-                    <button onClick={() => setLocationFilter(location.id)} className={cn('flex min-h-9 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm', locationFilter === location.id ? 'bg-brand/15 text-brand-text' : 'hover:bg-elevated')}>
+                    <button onClick={() => setLocationFilter(location.id)} className={cn('flex min-h-9 flex-1 items-center gap-2 rounded-lg px-2 text-left text-sm coarse:min-h-11', locationFilter === location.id ? 'bg-brand/15 text-brand-text' : 'hover:bg-elevated')}>
                       <span>{locationKindMeta(location.kind).emoji}</span><span className="truncate">{location.name}</span><span className="ml-auto text-xs text-muted">{itemsIn(location.id)}</span>
                     </button>
                     <button onClick={() => setLocationForm({ open: true, parent: location, location: null })} aria-label={tr('inventory.addContainerIn', { name: location.name })} className="rounded p-1 text-muted opacity-100 sm:opacity-0 hover:text-fg sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100"><Plus className="h-3.5 w-3.5" /></button>
@@ -280,7 +280,7 @@ export function InventoryModule() {
                     <ul className="ml-4 border-l border-border pl-2">
                       {children.map((c) => (
                         <li key={c.id} className="group flex items-center gap-1">
-                          <button onClick={() => setLocationFilter(c.id)} className={cn('flex min-h-8 flex-1 items-center gap-2 rounded-lg px-2 text-left text-xs', locationFilter === c.id ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>
+                          <button onClick={() => setLocationFilter(c.id)} className={cn('flex min-h-8 flex-1 items-center gap-2 rounded-lg px-2 text-left text-xs coarse:min-h-11', locationFilter === c.id ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>
                             <ChevronRight className="h-3 w-3" /><span className="truncate">{c.name}</span><span className="ml-auto">{itemsIn(c.id)}</span>
                           </button>
                           <button onClick={() => deleteLocation(c)} aria-label={tr('itemAction.delete', { name: c.name })} className="rounded p-1 text-muted opacity-100 sm:opacity-0 hover:text-rose-400 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100"><Trash2 className="h-3 w-3" /></button>
@@ -290,7 +290,7 @@ export function InventoryModule() {
                   )}
                 </li>
               ))}
-              <li><button onClick={() => setLocationFilter('none')} className={cn('flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-sm', locationFilter === 'none' ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>{tr('inventory.noLocation')} <span className="ml-auto text-xs">{owned.filter((i) => !i.location_id).length}</span></button></li>
+              <li><button onClick={() => setLocationFilter('none')} className={cn('flex min-h-9 w-full items-center gap-2 rounded-lg px-2 text-left text-sm coarse:min-h-11', locationFilter === 'none' ? 'bg-brand/15 text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg')}>{tr('inventory.noLocation')} <span className="ml-auto text-xs">{owned.filter((i) => !i.location_id).length}</span></button></li>
             </ul>
           )}
         </div>

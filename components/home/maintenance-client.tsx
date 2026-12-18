@@ -74,7 +74,7 @@ export function MaintenanceClient({
         <Card>
           <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-brand-text" /> {tr('maintenanceClient.aiMaintenanceForecast')}</h2>
           <p className="mb-2 text-xs text-muted">{tr('maintenanceClient.aBudgetAware12MonthOutlook')}</p>
-          <button onClick={runForecast} disabled={forecastBusy || assets.length === 0} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60">
+          <button onClick={runForecast} disabled={forecastBusy || assets.length === 0} className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">
             {forecastBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {tr('maintenanceClient.forecastMyHome')}
           </button>
           {assets.length === 0 && <p className="mt-2 text-xs text-muted">{tr('maintenanceClient.addAssetsInOverviewFirst')}</p>}
@@ -128,7 +128,7 @@ function AssetRow({ asset, canSchedule }: { asset: AssetView; canSchedule: boole
       )}
       <div className="mt-2 flex items-center gap-3">
         {asset.hasCadence ? (canSchedule && (
-          <button onClick={schedule} disabled={pending} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated disabled:opacity-60">
+          <button onClick={schedule} disabled={pending} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
             {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CalendarPlus className="h-3.5 w-3.5" />} {tr('maintenanceClient.scheduleRecommendedMaintenance')}
           </button>
         )) : (

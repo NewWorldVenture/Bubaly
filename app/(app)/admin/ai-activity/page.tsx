@@ -201,7 +201,7 @@ export default async function AdminAIActivityPage({ searchParams }: Params) {
           </span>
           <div className="flex gap-1">
             {page > 1 && (
-              <a href={pageHref(page - 1)} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">‹</a>
+              <a href={pageHref(page - 1)} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">‹</a>
             )}
             {Array.from({ length: Math.min(pageCount, 7) }, (_, i) => i + 1).map((p) => (
               <a key={p} href={pageHref(p)}
@@ -210,7 +210,7 @@ export default async function AdminAIActivityPage({ searchParams }: Params) {
               </a>
             ))}
             {page < pageCount && (
-              <a href={pageHref(page + 1)} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated">›</a>
+              <a href={pageHref(page + 1)} className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-elevated coarse:min-h-11 coarse:min-w-11">›</a>
             )}
           </div>
         </div>

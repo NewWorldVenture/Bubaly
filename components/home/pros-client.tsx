@@ -78,7 +78,7 @@ export function ProsClient({ contractors, initialTrade }: { contractors: Contrac
         {ai && (
           <div className="mt-3 space-y-2">
             <p className="whitespace-pre-wrap rounded-lg border border-border bg-elevated p-3 text-sm">{ai.text}</p>
-            <a href={ai.searchUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg">
+            <a href={ai.searchUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
               <Search className="h-4 w-4" /> {tr('prosClient.searchLocalPros')} <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <p className="text-[11px] text-muted">We don&apos;t have live local listings, so we never invent businesses — this opens a real search you control. Save the ones you pick below.</p>
@@ -102,10 +102,10 @@ export function ProsClient({ contractors, initialTrade }: { contractors: Contrac
               </div>
               {c.notes && <p className="text-sm text-muted">{c.notes}</p>}
               <div className="mt-3 flex flex-wrap gap-2">
-                {c.phone && <a href={`tel:${c.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg"><Phone className="h-3.5 w-3.5" />{' '}{tr('prosClient.call')}</a>}
-                {c.email && <a href={`mailto:${c.email}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated"><Mail className="h-3.5 w-3.5" />{' '}{tr('prosClient.email')}</a>}
-                {c.website && <a href={safeWebLink(c.website) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated"><Globe className="h-3.5 w-3.5" />{' '}{tr('prosClient.site')}</a>}
-                <button aria-label={tr('a11y.delete')} onClick={() => start(async () => { await run(() => deleteContractorAction(c.id)); })} className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /></button>
+                {c.phone && <a href={`tel:${c.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg coarse:min-h-11"><Phone className="h-3.5 w-3.5" />{' '}{tr('prosClient.call')}</a>}
+                {c.email && <a href={`mailto:${c.email}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated coarse:min-h-11"><Mail className="h-3.5 w-3.5" />{' '}{tr('prosClient.email')}</a>}
+                {c.website && <a href={safeWebLink(c.website) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated coarse:min-h-11"><Globe className="h-3.5 w-3.5" />{' '}{tr('prosClient.site')}</a>}
+                <button aria-label={tr('a11y.delete')} onClick={() => start(async () => { await run(() => deleteContractorAction(c.id)); })} className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger coarse:min-h-11"><Trash2 className="h-3.5 w-3.5" /></button>
               </div>
             </Card>
           ))}

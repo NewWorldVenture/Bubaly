@@ -321,7 +321,7 @@ function IdeaAdminCard({ idea, comments, expanded, onToggle, onSuccess, onError 
             type="button" disabled={busy !== null}
             onClick={() => run('pin', () => setIdeaPinnedAction({ ideaId: idea.id, pinned: !idea.pinned }), idea.pinned ? 'Unpinned.' : 'Pinned to top.')}
             title={idea.pinned ? 'Unpin' : 'Pin to top'}
-            className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50"
+            className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
           >
             {idea.pinned ? <PinOff className="h-4 w-4" /> : <Pin className="h-4 w-4" />}
           </button>
@@ -333,7 +333,7 @@ function IdeaAdminCard({ idea, comments, expanded, onToggle, onSuccess, onError 
               }
             }}
             title={t('feedbackAdmin.deleteIdea')}
-            className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-danger/10 hover:text-danger disabled:opacity-50"
+            className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-danger/10 hover:text-danger disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -391,7 +391,7 @@ function IdeaAdminCard({ idea, comments, expanded, onToggle, onSuccess, onError 
             <button
               type="button" disabled={!reply.trim() || busy !== null}
               onClick={async () => { const ok = await run('reply', () => postTeamReplyAction({ ideaId: idea.id, body: reply }), 'Reply posted.'); if (ok) setReply(''); }}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-semibold text-brand-fg transition hover:brightness-95 disabled:opacity-50"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-brand px-3 text-sm font-semibold text-brand-fg transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11"
             >
               {busy === 'reply' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {t('feedbackAdmin.reply')}
             </button>

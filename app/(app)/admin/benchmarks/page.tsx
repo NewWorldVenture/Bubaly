@@ -114,7 +114,7 @@ export default async function AdminBenchmarksPage() {
           <p className="mb-3 text-xs text-muted">{t('adminBenchmarks.exportHint')}</p>
           <a
             href="/api/admin/benchmarks/export"
-            className="inline-flex h-9 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-elevated"
+            className="inline-flex h-9 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium hover:bg-elevated coarse:min-h-11"
           >
             <Download className="h-4 w-4" /> {t('adminBenchmarks.exportCsv')}
           </a>

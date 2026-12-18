@@ -157,7 +157,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
         <button
           ref={composerToggle}
           onClick={() => setComposerOpen((v) => !v)}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 coarse:min-h-11"
         >
           {composerOpen ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           {composerOpen ? 'Close' : 'Add paperwork'}
@@ -183,7 +183,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
             key={f.key}
             onClick={() => setFilter(f.key)}
             className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition',
+              'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition coarse:min-h-11',
               filter === f.key
                 ? 'border-brand bg-brand/15 text-brand-text'
                 : 'border-border text-muted hover:bg-elevated',
@@ -279,7 +279,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                               <button
                                 onClick={() => materialize(it.id, i)}
                                 disabled={pending && busy}
-                                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-brand/15 px-2.5 text-[11px] font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60"
+                                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg bg-brand/15 px-2.5 text-[11px] font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60 coarse:min-h-11"
                               >
                                 {busy ? <Loader2 className="h-3 w-3 animate-spin" />
                                   : isEvent ? <CalendarPlus className="h-3 w-3" /> : <BellPlus className="h-3 w-3" />}
@@ -301,7 +301,7 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                         <button
                           onClick={() => (draft && openDraft !== it.id ? setOpenDraft(it.id) : draft ? setOpenDraft(null) : draftReply(it.id))}
                           disabled={drafting}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 text-xs font-bold text-violet-300 transition hover:bg-violet-500/20 disabled:opacity-60"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 text-xs font-bold text-violet-300 transition hover:bg-violet-500/20 disabled:opacity-60 coarse:min-h-11"
                         >
                           {drafting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                           {drafting ? 'Drafting…' : draft ? (openDraft === it.id ? 'Hide AI reply' : 'View AI reply') : 'Draft reply with AI'}
@@ -323,18 +323,18 @@ export function PaperworkModule({ items, ownOnly = false }: { items: Item[]; own
                   <div className="mt-3 flex items-center gap-2">
                     {it.status !== 'done' && it.status !== 'archived' && (
                       <button onClick={() => setStatus(it.id, 'done')} disabled={busyItem}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60">
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
                         <Check className="h-3.5 w-3.5" /> {t('paperwork.markDone')}
                       </button>
                     )}
                     {it.status !== 'archived' ? (
                       <button onClick={() => setStatus(it.id, 'archived')} disabled={busyItem}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60">
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
                         <Archive className="h-3.5 w-3.5" /> {t('paperwork.archive')}
                       </button>
                     ) : (
                       <button onClick={() => setStatus(it.id, 'needs_action')} disabled={busyItem}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60">
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
                         <RotateCcw className="h-3.5 w-3.5" /> {t('paperwork.reopen')}
                       </button>
                     )}
@@ -430,7 +430,7 @@ function Composer({ onDone }: { onDone: (ownsFocus: boolean) => void }) {
         <button
           type="submit"
           aria-disabled={pending || undefined}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:brightness-95 aria-disabled:opacity-60"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-brand-fg transition hover:brightness-95 aria-disabled:opacity-60 coarse:min-h-11"
         >
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           {t('paperwork.triageIt')}

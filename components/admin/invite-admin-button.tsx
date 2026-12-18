@@ -45,7 +45,7 @@ export function InviteAdminButton() {
   return (
     <>
       <button type="button" onClick={() => { setError(null); setOpen(true); }}
-        className="flex h-9 items-center gap-1.5 self-start rounded-lg bg-brand px-4 text-sm font-semibold text-brand-fg hover:brightness-110 sm:self-auto">
+        className="flex h-9 items-center gap-1.5 self-start rounded-lg bg-brand px-4 text-sm font-semibold text-brand-fg hover:brightness-110 sm:self-auto coarse:min-h-11">
         <Plus className="h-4 w-4" />{' '}{t('admins.inviteAdmin')}
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={t('admins.inviteAdmin')}>

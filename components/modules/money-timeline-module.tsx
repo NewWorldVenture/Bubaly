@@ -173,7 +173,7 @@ export function MoneyTimelineModule({
           <button
             onClick={refresh}
             disabled={busy}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-semibold transition hover:bg-elevated disabled:opacity-60"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-semibold transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11"
           >
             <RefreshCw className={cn('h-4 w-4', busy && 'animate-spin')} /> {t('moneyTimeline.refresh')}
           </button>
@@ -254,7 +254,7 @@ export function MoneyTimelineModule({
                           <button
                             onClick={() => { void act(i, 'acknowledged'); }}
                             disabled={busy}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand/15 px-3 text-xs font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand/15 px-3 text-xs font-bold text-brand-text transition hover:bg-brand/25 disabled:opacity-60 coarse:min-h-11"
                           >
                             <Check className="h-3.5 w-3.5" /> {t('moneyTimeline.gotIt')}
                           </button>
@@ -262,7 +262,7 @@ export function MoneyTimelineModule({
                         <button
                           onClick={() => { void act(i, 'dismissed'); }}
                           disabled={busy}
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-semibold text-muted transition hover:bg-elevated disabled:opacity-60 coarse:min-h-11"
                         >
                           <X className="h-3.5 w-3.5" /> {t('moneyTimeline.dismiss')}
                         </button>
