@@ -6,7 +6,7 @@
 // The REAL ConciergeCallsModule, rendered with tests/helpers/module-harness.tsx.
 // Only module boundaries are replaced: the four server actions (a stand-in
 // server that applies the same role check, validation and status filters to an
-// InMemorySupabase), the browser Supabase client, toast, the locale provider
+// InMemorySupabase), the browser Supabase client, toast, confirm, the locale provider
 // and two UI primitives (plain host elements).
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -21,10 +21,16 @@ const h = await vi.hoisted(async () => (await import('./helpers/module-state')).
 const server = vi.hoisted(() => ({
   requestCallAction: vi.fn(), cancelCallAction: vi.fn(), requeueCallAction: vi.fn(), logCallOutcomeAction: vi.fn(),
 }));
+/** Every question the module put to the person before acting. */
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string; cancelLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+// The harness's confirm answers `h.confirmAnswer`; this one also keeps the question.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: (typeof asked)[number]) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
@@ -86,7 +92,8 @@ beforeEach(() => {
   db = createInMemorySupabase();
   h.db = db;
   h.calls = []; h.fault = null;
-  h.toasts = { success: [], error: [] };
+  h.toasts = { success: [], error: [] }; h.confirmAnswer = true;
+  asked.length = 0;
   role = 'parent';
   initial = [];
   server.requestCallAction.mockReset().mockImplementation(async (input: RequestInput): Promise<Result> => {
@@ -563,6 +570,146 @@ describe('the call queue', () => {
       expect(server.requeueCallAction.mock.calls).toEqual([['call-failed'], ['call-failed']]);
       expect(h.toasts.success).toEqual(['Back in the queue']);
       expect(stored('call-failed')).toMatchObject({ status: 'queued' });
+      expect(stored('call-draft')).toMatchObject({ status: 'draft' });
+    });
+  });
+
+  describe('the list after a write', () => {
+    // concierge_calls is not in the realtime publication, so nothing but the
+    // module itself can bring the list up to date after its own write.
+    const pill = (row: Row) => text(summary(screen(), row));
+    const tiles = () => nodes(screen()).filter((node) => node.type === 'div' && node.props.className === 'min-w-0').map((node) => text(node));
+
+    it('a saved plan is in the list, newest first, by the time the toast says it was saved', async () => {
+      seed([QUEUED]);
+      await click(byName(screen(), 'Request a call', 'button'));
+      await saveWith('Phone (optional)', 'input', '+1 555 010 0042');
+
+      expect(h.toasts.success).toEqual(['Call plan saved.']);
+      expect(cardIds(screen())).toEqual(['call-new', 'call-queued']);
+      expect(text(nodes(screen()).find((node) => node.type === 'div' && node.key === 'call-new'))).toContain('Harbour Vets Queued for a call');
+      expect(tiles()).toEqual(['2Queued', '0Needs you', '0Completed']);
+    });
+
+    it('the first plan a family saves replaces the empty state with the call', async () => {
+      seed([]);
+      await saveWith('For whom', 'input', 'Grandpa Joe');
+
+      expect(cardIds(screen())).toEqual(['call-new']);
+      expect(has(screen(), t('conciergeCallsModule.noCallRequestsYetAdd'))).toBe(false);
+      expect(text(nodes(screen()).find((node) => node.type === 'div' && node.key === 'call-new'))).toContain('Harbour Vets Draft');
+    });
+
+    it('Cancel asks first, naming the call; declined it changes nothing, confirmed the call reads Cancelled and offers nothing more', async () => {
+      seed([DRAFT, QUEUED]);
+      await expandCard(QUEUED);
+
+      h.confirmAnswer = false;
+      await click(byName(card(screen(), QUEUED), 'Cancel', 'button'));
+      expect(asked).toEqual([{
+        title: 'Cancel the call to “Oak Street School”?', body: 'This can’t be undone.',
+        confirmLabel: 'Cancel the call', cancelLabel: 'Keep the call',
+      }]);
+      expect(server.cancelCallAction).not.toHaveBeenCalled();
+      expect(stored('call-queued')).toMatchObject({ status: 'queued' });
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(pill(QUEUED)).toContain('Queued for a call');
+
+      h.confirmAnswer = true;
+      await click(byName(card(screen(), QUEUED), 'Cancel', 'button'));
+      expect(asked).toHaveLength(2);
+      expect(server.cancelCallAction.mock.calls).toEqual([['call-queued']]);
+      expect(h.toasts.success).toEqual(['Call cancelled']);
+      expect(pill(QUEUED)).toContain('Oak Street School Cancelled');
+      const cancelled = card(screen(), QUEUED);
+      expect(allByName(cancelled, 'Cancel', 'button')).toEqual([]);
+      expect(labels(cancelled)).toEqual([]);
+      expect(tiles()).toEqual(['0Queued', '0Needs you', '0Completed']);
+      expect(pill(DRAFT)).toContain('Bright Smiles Dental Draft');
+    });
+
+    it('Try again turns a failed call into a queued one on screen and stops offering Try again', async () => {
+      seed([FAILED, DRAFT]);
+      await expandCard(FAILED);
+      await click(byName(card(screen(), FAILED), 'Try again', 'button'));
+
+      expect(h.toasts.success).toEqual(['Back in the queue']);
+      expect(pill(FAILED)).toContain('Town Hall Queued for a call');
+      const queued = card(screen(), FAILED);
+      expect(allByName(queued, 'Try again', 'button')).toEqual([]);
+      expect(allByName(queued, 'Cancel', 'button')).toHaveLength(1);
+      expect(tiles()).toEqual(['1Queued', '0Needs you', '0Completed']);
+    });
+
+    it('a logged outcome is shown on the call, which reads Done — logged by hand and no longer asks what happened', async () => {
+      seed([PARKED, DRAFT]);
+      const parked = await expandCard(PARKED);
+      change(field(parked, 'Log what happened', 'textarea'), 'Refund is on its way, ref 7781.');
+      await click(byName(card(screen(), PARKED), 'Save outcome', 'button'));
+
+      expect(h.toasts.success).toEqual(['Outcome logged']);
+      expect(pill(PARKED)).toContain('City Water Done — logged by hand');
+      const logged = card(screen(), PARKED);
+      expect(has(logged, 'Refund is on its way, ref 7781.')).toBe(true);
+      expect(labels(logged)).toEqual([]);
+      expect(allByName(logged, 'Cancel', 'button')).toEqual([]);
+      expect(tiles()).toEqual(['0Queued', '0Needs you', '1Completed']);
+    });
+
+    it('keeps the list that is on screen when the re-read after a write fails', async () => {
+      seed([FAILED, DRAFT]);
+      await expandCard(FAILED);
+      h.fault = (table, calls) => (table === 'concierge_calls' && calls.includes('select') ? { message: 'network down' } : null);
+      await click(byName(card(screen(), FAILED), 'Try again', 'button'));
+
+      expect(stored('call-failed')).toMatchObject({ status: 'queued' });
+      expect(cardIds(screen())).toEqual(['call-failed', 'call-draft']);
+      expect(console.error).toHaveBeenCalledWith('[concierge-calls] refresh read failed', expect.objectContaining({ message: 'network down' }));
+    });
+  });
+
+  describe('a request that never reaches the server', () => {
+    // A server action REJECTS when the request cannot be made at all (offline,
+    // a dropped connection). The person is told, and the control works again.
+    const offline = () => Promise.reject(new TypeError('Failed to fetch'));
+    const NETWORK = 'Network problem — check your connection and try again.';
+
+    it('Save the call plan says so, keeps the form and can be pressed again', async () => {
+      seed([]);
+      server.requestCallAction.mockImplementationOnce(offline);
+      await saveWith('For whom', 'input', 'Grandpa Joe');
+
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK] });
+      const after = screen();
+      expect(composerOpen(after)).toBe(true);
+      expect(field(after, 'For whom', 'input').props.value).toBe('Grandpa Joe');
+      expect(byName(after, 'Save the call plan', 'button').props.disabled).toBe(false);
+      expect(byName(after, 'Cancel', 'button').props.disabled).toBe(false);
+    });
+
+    it('Save outcome says so, keeps what was typed and can be pressed again', async () => {
+      seed([FAILED]);
+      const open = await expandCard(FAILED);
+      change(field(open, 'Log what happened', 'textarea'), 'Slot confirmed for the 14th.');
+      server.logCallOutcomeAction.mockImplementationOnce(offline);
+      await click(byName(card(screen(), FAILED), 'Save outcome', 'button'));
+
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK] });
+      const after = card(screen(), FAILED);
+      expect(field(after, 'Log what happened', 'textarea').props.value).toBe('Slot confirmed for the 14th.');
+      expect(byName(after, 'Save outcome', 'button').props.disabled).toBe(false);
+    });
+
+    it('Cancel and Try again say so and leave the call as it was', async () => {
+      seed([DRAFT]);
+      await expandCard(DRAFT);
+      server.cancelCallAction.mockImplementationOnce(offline);
+      await click(byName(card(screen(), DRAFT), 'Cancel', 'button'));
+      server.requeueCallAction.mockImplementationOnce(() => Promise.reject(new Error('')));
+      await click(byName(card(screen(), DRAFT), 'Try again', 'button'));
+
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK, 'Could not save that. Try again.'] });
+      expect(text(summary(screen(), DRAFT))).toContain('Bright Smiles Dental Draft');
       expect(stored('call-draft')).toMatchObject({ status: 'draft' });
     });
   });

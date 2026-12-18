@@ -12,12 +12,14 @@
 // for a person to call, or done and logged by hand. If a provider is integrated
 // later and writes `provider_ref`, the same function starts saying so, from the
 // row, with no copy change here. tests/concierge-calls-honesty.test.ts pins it.
-import { useMemo, useState, useEffect } from 'react';
+import { useCallback, useMemo, useRef, useState, useEffect } from 'react';
 import {
   PhoneCall, Sparkles, ChevronDown, Plus, Loader2, X, RotateCcw, Check, Clock, AlertTriangle, PhoneOutgoing, ClipboardCheck,
 } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { createClient } from '@/lib/supabase/client';
+import { describeDbError } from '@/lib/supabase/errors';
 import { isRealtimePublished } from '@/lib/realtime/published-tables';
 import { PageHeader } from '@/components/app/page-header';
 import { StatTile, MiniEmpty } from '@/components/family/shell';
@@ -59,26 +61,45 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
   const [composerOpen, setComposerOpen] = useState(initialCalls.length === 0);
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  // Realtime: reflect persisted state changes live. A failed refresh keeps the
-  // list already on screen rather than replacing it with a false empty.
+  const askConfirm = useConfirm();
+
+  // A refresh started for the previous family (or before unmount) must not
+  // replace this family's list when it lands (MAIN-F-D09).
+  const liveFamily = useRef<string | null>(null);
+  useEffect(() => {
+    liveFamily.current = familyId;
+    return () => { liveFamily.current = null; };
+  }, [familyId]);
+
+  // Re-read the queue. A failed refresh keeps the list already on screen rather
+  // than replacing it with a false empty. Never rejects.
+  const refresh = useCallback(async () => {
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.from('concierge_calls').select('*')
+        .eq('family_id', familyId).order('created_at', { ascending: false }).limit(100);
+      if (liveFamily.current !== familyId) return;
+      if (error) { console.error('[concierge-calls] refresh read failed', error); return; }
+      if (data) setCalls(data as Call[]);
+    } catch (err) {
+      console.error('[concierge-calls] refresh read failed', err);
+    }
+  }, [familyId]);
+
+  // Realtime: reflect persisted state changes live — once the table is
+  // published. It is not today, so this opens no channel, and the module
+  // re-reads after each of its own writes instead (see below): without that a
+  // saved plan was toasted and never listed, and a cancelled call kept its
+  // Cancel button until the page was reloaded.
   useEffect(() => {
     if (!isRealtimePublished('concierge_calls')) return;
     const supabase = createClient();
-    // A refresh started for the previous family (or before unmount) must not
-    // replace this family's list when it lands (MAIN-F-D09).
-    let active = true;
     const ch = ownChannel(supabase, `concierge_calls:${familyId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'concierge_calls', filter: `family_id=eq.${familyId}` },
-        async () => {
-          const { data, error } = await supabase.from('concierge_calls').select('*')
-            .eq('family_id', familyId).order('created_at', { ascending: false }).limit(100);
-          if (!active) return;
-          if (error) { console.error('[concierge-calls] refresh read failed', error); return; }
-          if (data) setCalls(data as Call[]);
-        })
+        () => { void refresh(); })
       .subscribe();
-    return () => { active = false; void supabase.removeChannel(ch); };
-  }, [familyId]);
+    return () => { void supabase.removeChannel(ch); };
+  }, [familyId, refresh]);
 
   const stats = useMemo(() => {
     const states = calls.map((c) => callDisplayState(c));
@@ -89,13 +110,33 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
     };
   }, [calls]);
 
-  async function onCancel(id: string) {
-    const res = await cancelCallAction(id);
-    if (!res.ok) toastError(res.error); else success(t('conciergeCallsModule.callCancelled'));
+  // A server action REJECTS when the request cannot be made at all (offline, a
+  // dropped connection). Uncaught, the tap did nothing and said nothing.
+  const unreachable = (err: unknown) => toastError(describeDbError(err, t('conciergeCallsModule.couldNotSaveThat')));
+
+  async function onCancel(call: Call) {
+    // A cancelled call cannot be put back in the queue, and this button sits
+    // beside Try again. Ask first, naming the call.
+    if (!(await askConfirm({
+      title: t('conciergeCallsModule.cancelTheCallTo', { name: call.callee_name }),
+      body: t('confirm.cannotBeUndone'),
+      confirmLabel: t('conciergeCallsModule.cancelTheCall'),
+      cancelLabel: t('conciergeCallsModule.keepTheCall'),
+    }))) return;
+    try {
+      const res = await cancelCallAction(call.id);
+      if (!res.ok) { toastError(res.error); return; }
+      await refresh();
+      success(t('conciergeCallsModule.callCancelled'));
+    } catch (err) { unreachable(err); }
   }
   async function onRequeue(id: string) {
-    const res = await requeueCallAction(id);
-    if (!res.ok) toastError(res.error); else success(t('conciergeCallsModule.backInTheQueue'));
+    try {
+      const res = await requeueCallAction(id);
+      if (!res.ok) { toastError(res.error); return; }
+      await refresh();
+      success(t('conciergeCallsModule.backInTheQueue'));
+    } catch (err) { unreachable(err); }
   }
 
   return (
@@ -124,7 +165,7 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
       {composerOpen && (
         <Composer
           onClose={() => setComposerOpen(false)}
-          onCreated={() => { setComposerOpen(false); success(t('conciergeCallsModule.callPlanSaved')); }}
+          onCreated={async () => { await refresh(); setComposerOpen(false); success(t('conciergeCallsModule.callPlanSaved')); }}
         />
       )}
 
@@ -195,11 +236,11 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
                     {brief.successCriteria && <p className="mt-2 text-[11px] text-muted"><span className="font-semibold text-fg/70">{t('conciergeCalls.success')}</span> {brief.successCriteria}</p>}
                   </div>
 
-                  {canLogOutcome(state) && <LogOutcome id={c.id} onLogged={() => success(t('conciergeCallsModule.outcomeLogged'))} />}
+                  {canLogOutcome(state) && <LogOutcome id={c.id} onLogged={async () => { await refresh(); success(t('conciergeCallsModule.outcomeLogged')); }} />}
 
                   <div className="flex flex-wrap gap-2">
                     {['draft', 'queued', 'needs_person', 'needs_you'].includes(state) && (
-                      <button type="button" onClick={() => void onCancel(c.id)}
+                      <button type="button" onClick={() => void onCancel(c)}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-danger hover:border-danger/40">
                         <X className="h-3.5 w-3.5" /> {t('conciergeCalls.cancel')}
                       </button>
@@ -223,7 +264,7 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
 }
 
 /** A parent made the call; this records what happened on the row. */
-function LogOutcome({ id, onLogged }: { id: string; onLogged: () => void }) {
+function LogOutcome({ id, onLogged }: { id: string; onLogged: () => Promise<void> }) {
   const t = useTranslations();
   const { error: toastError } = useToast();
   const [outcome, setOutcome] = useState('');
@@ -231,11 +272,17 @@ function LogOutcome({ id, onLogged }: { id: string; onLogged: () => void }) {
 
   async function submit() {
     setSaving(true);
-    const res = await logCallOutcomeAction(id, outcome);
-    setSaving(false);
-    if (!res.ok) { toastError(res.error); return; }
-    setOutcome('');
-    onLogged();
+    try {
+      const res = await logCallOutcomeAction(id, outcome);
+      if (!res.ok) { toastError(res.error); return; }
+      setOutcome('');
+      await onLogged();
+    } catch (err) {
+      // The request never reached the server: say so, and keep what was typed.
+      toastError(describeDbError(err, t('conciergeCallsModule.couldNotSaveThat')));
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -255,7 +302,7 @@ function LogOutcome({ id, onLogged }: { id: string; onLogged: () => void }) {
   );
 }
 
-function Composer({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
+function Composer({ onClose, onCreated }: { onClose: () => void; onCreated: () => Promise<void> }) {
   const tr = useTranslations();
   const t = useTranslations();
   const { error: toastError } = useToast();
@@ -272,16 +319,22 @@ function Composer({ onClose, onCreated }: { onClose: () => void; onCreated: () =
 
   async function submit() {
     setSaving(true);
-    const res = await requestCallAction({
-      taskKind, calleeName, calleePhone: calleePhone || undefined, calleeCategory, goal,
-      details: {
-        memberName: memberName || undefined, preferredTimes: preferredTimes || undefined,
-        referenceNumber: referenceNumber || undefined, notes: notes || undefined,
-      },
-    });
-    setSaving(false);
-    if (!res.ok) { toastError(res.error); return; }
-    onCreated();
+    try {
+      const res = await requestCallAction({
+        taskKind, calleeName, calleePhone: calleePhone || undefined, calleeCategory, goal,
+        details: {
+          memberName: memberName || undefined, preferredTimes: preferredTimes || undefined,
+          referenceNumber: referenceNumber || undefined, notes: notes || undefined,
+        },
+      });
+      if (!res.ok) { toastError(res.error); return; }
+      await onCreated();
+    } catch (err) {
+      // The request never reached the server: say so, and keep the form.
+      toastError(describeDbError(err, t('conciergeCallsModule.couldNotSaveThat')));
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
