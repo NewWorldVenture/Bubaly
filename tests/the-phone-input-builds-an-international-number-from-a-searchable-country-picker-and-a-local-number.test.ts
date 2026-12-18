@@ -272,4 +272,43 @@ describe('the phone input', () => {
     expect(hidden(tree, 'countryCode')).toBe('CA');
     expect(hidden(tree, 'phone')).toBe('+14165550100');
   });
+
+  it('a full international number typed or pasted into the Phone number field switches to its country instead of gaining a second dial code', () => {
+    let tree = view();
+    expect(hidden(tree, 'countryCode')).toBe('US');
+    change(numberField(tree), '+44 7911 123456');
+    tree = view();
+    expect(trigger(tree).props['aria-label']).toBe('Country: United Kingdom');
+    expect(numberField(tree).props.value).toBe('7911 123456');
+    expect(hidden(tree, 'phone')).toBe('+447911123456');
+    expect(hidden(tree, 'dialCode')).toBe('+44');
+    expect(props.onChange).toHaveBeenLastCalledWith('+447911123456', '+44', 'GB');
+    expect(props.onChange).not.toHaveBeenCalledWith('+1447911123456', '+1', 'US');
+
+    // Typed one key at a time, the country switches once the dial code is complete.
+    resetHookSlots(h.hooks);
+    tree = view();
+    change(numberField(tree), '+3');
+    tree = view();
+    expect(hidden(tree, 'countryCode')).toBe('US');
+    change(numberField(tree), '+35');
+    tree = view();
+    expect(hidden(tree, 'countryCode')).toBe('US');
+    change(numberField(tree), '+353');
+    tree = view();
+    expect(trigger(tree).props['aria-label']).toBe('Country: Ireland');
+    expect(numberField(tree).props.value).toBe('');
+    change(numberField(tree), '85 123 4567');
+    tree = view();
+    expect(hidden(tree, 'phone')).toBe('+353851234567');
+
+    // A +1 number keeps Canada when Canada is already chosen.
+    props = { defaultCountryCode: 'CA', onChange: vi.fn() };
+    resetHookSlots(h.hooks);
+    tree = view();
+    change(numberField(tree), '+1 416 555 0100');
+    tree = view();
+    expect(hidden(tree, 'countryCode')).toBe('CA');
+    expect(hidden(tree, 'phone')).toBe('+14165550100');
+  });
 });
