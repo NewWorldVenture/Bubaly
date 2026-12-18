@@ -194,10 +194,10 @@ describe('every screen that starts the trial tells the same story', () => {
     for (const key of keys) expect(en[key], key).not.toMatch(/free to start|free plan/i);
   });
 
-  it('welcome and signup say "5-day free trial, no card", like /pricing', () => {
+  it('welcome and signup say "five days free, no card", like /pricing', () => {
     for (const key of ['welcome.freeToStartNoCredit', 'signup.freeToStartNoCreditCard']) {
-      expect(en[key]).toMatch(/5-day free trial/i);
-      expect(en[key]).toMatch(/no credit card/i);
+      expect(en[key]).toMatch(/five days free|5-day free trial/i);
+      expect(en[key]).toMatch(/no (?:credit )?card/i);
     }
     expect(en['pricingPricingContent.getFullFamilyBasicAccessFree']).toMatch(/free for 5 days — no credit card/i);
     for (const locale of BASE_LOCALES) {

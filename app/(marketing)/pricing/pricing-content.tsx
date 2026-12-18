@@ -34,6 +34,7 @@ import {
 } from '@/lib/constants/plans';
 import { planIncludes, type PlanDifferenceRow } from '@/lib/marketing/plan-difference';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { isSinglePlanMode, SINGLE_PLAN, singlePlanFeatureKeys } from '@/lib/constants/single-plan';
 import { formatCents } from '@/lib/wallet/ledger';
 
 type Period = BillingPeriod;
@@ -51,6 +52,9 @@ export type PricingCaseStudy = {
 
 const basicSavings = Math.round((1 - BASIC_ANNUAL_CENTS / (BASIC_MONTHLY_CENTS * 12)) * 100);
 const plusSavings  = Math.round((1 - PLUS_ANNUAL_CENTS  / (PLUS_MONTHLY_CENTS  * 12)) * 100);
+// One-plan mode (lib/constants/single-plan.ts): one card, everything included.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
+const SINGLE_PLAN_FEATURES = [{ section: 'pricingSinglePlan.section', items: singlePlanFeatureKeys() }];
 
 // ── Feature lists ──────────────────────────────────────────────────────────
 const FREE_FEATURES = [
@@ -139,9 +143,12 @@ function WhySwitch() {
           <div key={key} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <div className="flex items-center justify-between gap-2">
               <Icon className="h-6 w-6 text-violet-300" aria-hidden />
-              <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1', HI_BADGE[tier])}>
-                {tr(HI_TIER_LABEL[tier])}
-              </span>
+              {/* One plan includes everything, so a tier badge would only confuse. */}
+              {!SINGLE_PLAN_MODE && (
+                <span className={cn('rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ring-1', HI_BADGE[tier])}>
+                  {tr(HI_TIER_LABEL[tier])}
+                </span>
+              )}
             </div>
             <p className="mt-3 text-sm font-bold">{tr(titleKey)}</p>
             <p className="mt-1 text-xs leading-relaxed text-white/65">{tr(descKey)}</p>
@@ -164,6 +171,16 @@ const TRIAL_STEPS: { icon: React.ReactNode; title: string; desc: string }[] = [
     desc: 'pricingContent.closeYourAccountAnytimeWe' },
 ];
 
+// One plan: the trial unlocks the whole plan, and there is no tier to step down to.
+const SINGLE_PLAN_TRIAL_STEPS: { icon: React.ReactNode; title: string; desc: string }[] = [
+  { icon: <Sparkles className="h-5 w-5 text-violet-300" />, title: 'pricingContent.startFree',
+    desc: 'pricingSinglePlan.trialStartDesc' },
+  { icon: <Lock className="h-5 w-5 text-violet-300" />, title: 'pricingContent.after5Days',
+    desc: 'pricingSinglePlan.trialAfterDesc' },
+  { icon: <Archive className="h-5 w-5 text-violet-300" />, title: 'pricingContent.yoursToKeep',
+    desc: 'pricingContent.closeYourAccountAnytimeWe' },
+];
+
 function HowTrialWorks() {
   const tr = useTranslations();
   return (
@@ -171,10 +188,10 @@ function HowTrialWorks() {
       <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
         <h2 className="text-center text-xl font-black sm:text-2xl">{tr('pricingPricingContent.howYourFreeTrialWorks')}</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/60">
-          {tr('pricingPricingContent.fiveDaysOnTheHouseThen')}
+          {tr(SINGLE_PLAN_MODE ? 'pricingSinglePlan.trialLead' : 'pricingPricingContent.fiveDaysOnTheHouseThen')}
         </p>
-        <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TRIAL_STEPS.map((s, i) => (
+        <ol className={cn('mt-7 grid gap-3 sm:grid-cols-2', SINGLE_PLAN_MODE ? 'lg:grid-cols-3' : 'lg:grid-cols-4')}>
+          {(SINGLE_PLAN_MODE ? SINGLE_PLAN_TRIAL_STEPS : TRIAL_STEPS).map((s, i) => (
             <li key={s.title} className="relative flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4">
               <span className="absolute right-3 top-3 text-xs font-black text-white/25">{i + 1}</span>
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-500/10 ring-1 ring-violet-400/25">{s.icon}</span>
@@ -636,7 +653,7 @@ export function PricingContent({
             {tr('pricingPricingContent.bubalyPricing')}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-white/65 sm:mt-5 sm:text-lg">
-            {tr('pricingPricingContent.getFullFamilyBasicAccessFree')}
+            {tr(SINGLE_PLAN_MODE ? 'pricingSinglePlan.heroSubtitle' : 'pricingPricingContent.getFullFamilyBasicAccessFree')}
           </p>
 
           <div className="mt-6 flex justify-center sm:mt-7">
@@ -655,67 +672,89 @@ export function PricingContent({
               </button>
               {yearly && (
                 <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  {tr('pricingPricingContent.saveUpTo')} {basicSavings}%
+                  {tr('pricingPricingContent.saveUpTo')} {SINGLE_PLAN_MODE ? plusSavings : basicSavings}%
                 </span>
               )}
             </div>
           </div>
         </section>
 
-        {/* Plan cards — responsive 1 / 2 / 3 columns */}
-        <section className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          <PlanCard
-            name={tr(trialCopy.labelKey)}
-            goal={tr(trialCopy.goalKey)}
-            icon={<Zap className="h-7 w-7 text-white/60" />}
-            price={tr('pricingContent.free')}
-            priceSub={tr('pricingContent.familyBasicFor5Days')}
-            outcomes={trialCopy.outcomes}
-            cta={tr('pricingContent.startYourFreeTrial')}
-            ctaHref="/signup"
-            prelude={tr('pricingContent.yourFreeTrialIncludesFamily')}
-            featureSections={FREE_FEATURES}
-          />
-
-          <PlanCard
-            name={tr(basicCopy.labelKey)}
-            goal={tr(basicCopy.goalKey)}
-            icon={<Crown className="h-7 w-7 text-yellow-400" />}
-            price={basicPrice}
-            priceSub={basicPriceSub}
-            perDay={basicPerDay}
-            outcomes={basicCopy.outcomes}
-            cta={tr('pricingContent.startFamilyBasic')}
-            ctaHref={`/signup?plan=basic&billing=${period}`}
-            featured
-            badge="MOST POPULAR"
-            prelude={tr('pricingContent.familyBasicAlsoIncludes')}
-            featureSections={BASIC_FEATURES}
-          />
-
-          <PlanCard
-            name={tr(plusCopy.labelKey)}
-            goal={tr(plusCopy.goalKey)}
-            icon={<Sparkles className="h-7 w-7 text-violet-400" />}
-            price={plusPrice}
-            priceSub={plusPriceSub}
-            perDay={plusPerDay}
-            footnote={tr('pricingValue.cancelAnytime')}
-            outcomes={plusCopy.outcomes}
-            cta={tr('pricingContent.startFamily')}
-            ctaHref={`/signup?plan=plus&billing=${period}`}
-            prelude={tr('pricingContent.everythingInFamilyBasicPlus')}
-            featureSections={PLUS_FEATURES}
-          />
-        </section>
+        {SINGLE_PLAN_MODE ? (
+          <section className="mx-auto mt-10 max-w-xl sm:mt-12">
+            <PlanCard
+              name={SINGLE_PLAN.name}
+              goal={tr('pricingSinglePlan.goal')}
+              icon={<Sparkles className="h-7 w-7 text-violet-400" />}
+              price={plusPrice}
+              priceSub={plusPriceSub}
+              perDay={plusPerDay}
+              // The yearly plan is non-refundable (lib/constants/single-plan.ts).
+              footnote={yearly ? tr('pricingSinglePlan.annualNoRefund') : tr('pricingValue.cancelAnytime')}
+              outcomes={plusCopy.outcomes}
+              cta={tr('pricingContent.startYourFreeTrial')}
+              ctaHref={`/signup?plan=plus&billing=${period}`}
+              featured
+              prelude={tr('pricingSinglePlan.prelude')}
+              featureSections={SINGLE_PLAN_FEATURES}
+            />
+          </section>
+        ) : (
+          /* Plan cards — responsive 1 / 2 / 3 columns */
+          <section className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <PlanCard
+              name={tr(trialCopy.labelKey)}
+              goal={tr(trialCopy.goalKey)}
+              icon={<Zap className="h-7 w-7 text-white/60" />}
+              price={tr('pricingContent.free')}
+              priceSub={tr('pricingContent.familyBasicFor5Days')}
+              outcomes={trialCopy.outcomes}
+              cta={tr('pricingContent.startYourFreeTrial')}
+              ctaHref="/signup"
+              prelude={tr('pricingContent.yourFreeTrialIncludesFamily')}
+              featureSections={FREE_FEATURES}
+            />
+  
+            <PlanCard
+              name={tr(basicCopy.labelKey)}
+              goal={tr(basicCopy.goalKey)}
+              icon={<Crown className="h-7 w-7 text-yellow-400" />}
+              price={basicPrice}
+              priceSub={basicPriceSub}
+              perDay={basicPerDay}
+              outcomes={basicCopy.outcomes}
+              cta={tr('pricingContent.startFamilyBasic')}
+              ctaHref={`/signup?plan=basic&billing=${period}`}
+              featured
+              badge="MOST POPULAR"
+              prelude={tr('pricingContent.familyBasicAlsoIncludes')}
+              featureSections={BASIC_FEATURES}
+            />
+  
+            <PlanCard
+              name={tr(plusCopy.labelKey)}
+              goal={tr(plusCopy.goalKey)}
+              icon={<Sparkles className="h-7 w-7 text-violet-400" />}
+              price={plusPrice}
+              priceSub={plusPriceSub}
+              perDay={plusPerDay}
+              footnote={tr('pricingValue.cancelAnytime')}
+              outcomes={plusCopy.outcomes}
+              cta={tr('pricingContent.startFamily')}
+              ctaHref={`/signup?plan=plus&billing=${period}`}
+              prelude={tr('pricingContent.everythingInFamilyBasicPlus')}
+              featureSections={PLUS_FEATURES}
+            />
+          </section>
+        )}
 
         {/* What a family can count on, beside the prices: every line is
             something the code keeps (see PROMISES). */}
         <PlanPromises />
 
         {/* The two paid plans in six plain rows, with the full ~60-row matrix
-            closed underneath it ("See every feature"). */}
-        <PlanDifference rows={planDifference} matrix={featureMatrix} />
+            closed underneath it ("See every feature"). Every feature is in the
+            one plan, so one-plan mode has no difference to show. */}
+        {!SINGLE_PLAN_MODE && <PlanDifference rows={planDifference} matrix={featureMatrix} />}
 
         {/* What you're paying for — the tier matrix and the three-source
             panel, now BELOW the plan cards: the prices are what a visitor
