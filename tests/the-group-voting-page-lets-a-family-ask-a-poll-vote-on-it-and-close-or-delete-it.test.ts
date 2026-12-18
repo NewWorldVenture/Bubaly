@@ -522,7 +522,7 @@ describe('group voting', () => {
     it('CONTROL-1FF24174CB80 the Budget cap field is saved in cents', async () => {
       await startPoll();
       const budget = field(screen(), t('voting.budgetCapOptional'));
-      expect(budget.props).toMatchObject({ type: 'number', min: '0', placeholder: t('voting.usesYourBudgetIfBlank') });
+      expect(budget.props).toMatchObject({ type: 'number', min: '0', step: '0.01', placeholder: t('voting.usesYourBudgetIfBlank') });
       change(budget, '120.50');
       expect(field(screen(), t('voting.budgetCapOptional')).props.value).toBe('120.50');
       const after = await create();
@@ -636,7 +636,7 @@ describe('group voting', () => {
     it('CONTROL-784F62068293 an option\'s cost field is saved in cents for that option', async () => {
       await startPoll();
       const cost = inForm(screen(), 'aria-label', t('voting.optionNCost', { n: 2 }));
-      expect(cost.props).toMatchObject({ type: 'number', min: '0', placeholder: t('voting.cost') });
+      expect(cost.props).toMatchObject({ type: 'number', min: '0', step: '0.01', placeholder: t('voting.cost') });
       change(cost, '45.5');
       expect(inForm(screen(), 'aria-label', t('voting.optionNCost', { n: 2 })).props.value).toBe('45.5');
       expect(inForm(screen(), 'aria-label', t('voting.optionNCost', { n: 1 })).props.value).toBe('');
