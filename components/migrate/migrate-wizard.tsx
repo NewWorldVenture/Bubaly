@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { COMPETITORS, CSV_NAME_COLUMNS, TARGET_LABELS, type Competitor, type ImportTarget } from '@/lib/migrate/competitors';
 import {
-  parseICS, parseCSV, parseVCard, csvToItems, csvToContacts, dedupeContacts,
+  parseICS, parseCSV, parseVCard, csvToItems, csvToNotes, csvToContacts, dedupeContacts,
   type ImportedContact, type ImportedEvent, type CsvTable,
 } from '@/lib/migrate/parse';
 import type { ExistingMember, ResolutionPlan } from '@/lib/migrate/resolve';
@@ -111,7 +111,8 @@ export function MigrateWizard() {
       ...files.filter((f) => f.kind === 'vcf').flatMap((f) => f.contacts ?? []),
       ...files.filter((f) => f.kind === 'csv' && f.target === 'contacts').flatMap((f) => csvToContacts(f.table!)),
     ]);
-    return { events, tasks: pick('tasks'), grocery: pick('grocery'), notes: pick('notes'), contacts };
+    const notes = files.filter((f) => f.kind === 'csv' && f.target === 'notes').flatMap((f) => csvToNotes(f.table!));
+    return { events, tasks: pick('tasks'), grocery: pick('grocery'), notes, contacts };
   }, [files]);
 
   const total = preview.events.length + preview.tasks.length + preview.grocery.length

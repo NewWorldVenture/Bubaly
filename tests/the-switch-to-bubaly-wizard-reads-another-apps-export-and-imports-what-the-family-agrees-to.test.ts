@@ -389,6 +389,21 @@ describe('step 2 — handing over the export files', () => {
     expect(asked.contacts).toEqual([]);
   });
 
+  it('a notes CSV keeps each note’s title apart from its text, and a note with no title column is named by its first line', async () => {
+    await pickApp('OurHome');
+    const titled = file('keep.csv', 'Title,Note\nWifi,The password is on the fridge\n');
+    const untitled = file('memo.csv', 'Note\n"Plumber comes Tuesday\nLet him in through the side gate"\n');
+    await choose(titled, untitled);
+    change(byName(fileRow(view(), 'keep.csv'), 'What is in this file', 'select'), 'notes');
+    change(byName(fileRow(view(), 'memo.csv'), 'What is in this file', 'select'), 'notes');
+    await click(byName(view(), 'Review 2 items', 'button'));
+    const [asked] = actions.prepareImport.mock.calls[0] as [ImportPayload];
+    expect(asked.notes).toEqual([
+      { name: 'Wifi', extra: 'The password is on the fridge' },
+      { name: 'Plumber comes Tuesday', extra: 'Plumber comes Tuesday\nLet him in through the side gate' },
+    ]);
+  });
+
   it('a CSV marked as contacts is read as people, with their email', async () => {
     await pickApp('Cozi');
     await choose(file('address-book.csv', 'Name,Email\nUncle Bo,bo@example.com\n'));
