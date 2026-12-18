@@ -516,6 +516,21 @@ describe('the relationship helper', () => {
       expect(h.toasts.success).toEqual([t('relationshipModule.removed')]);
       expect(writes('relationship_dates')).toHaveLength(0);
     });
+
+    it('a removed date leaves the screen at once, and a refused removal leaves it there', async () => {
+      db.seed('relationship_dates', [ANNIVERSARY, { id: 'date-2', title: 'Bo’s birthday', kind: 'birthday', event_date: '1990-10-20' }]);
+      const remove = byName(card(screen(), 'Our anniversary'), t('relationship.remove'), 'button');
+
+      actions.remove.mockResolvedValueOnce({ ok: false, error: 'That date could not be found' });
+      await click(remove);
+      expect(has(screen(), 'Our anniversary')).toBe(true);
+
+      // No realtime event follows a DELETE on this table: nothing is delivered.
+      await click(remove);
+      expect(h.toasts.success).toEqual([t('relationshipModule.removed')]);
+      expect(has(screen(), 'Our anniversary')).toBe(false);
+      expect(has(screen(), 'Bo’s birthday')).toBe(true);
+    });
   });
 
   describe('the date dialog', () => {
@@ -948,14 +963,35 @@ describe('the relationship helper', () => {
       expect(db.table('relationship_gift_ideas')).toHaveLength(2);
       faultOn = null;
 
+      // A failed delete leaves the card where it was.
+      expect(has(screen(), 'Film camera')).toBe(true);
       await click(first);
       expect(db.table('relationship_gift_ideas').map((r) => r.id)).toEqual(['gift-2']);
       expect(h.toasts.success).toEqual([t('relationshipModule.removed')]);
+      // No realtime event follows a DELETE on this table: the confirmed delete
+      // itself takes the card off the screen, and only that card.
+      expect(has(screen(), 'Film camera')).toBe(false);
+      expect(has(screen(), 'Spa day')).toBe(true);
 
       // Already gone (or refused by RLS): not "Removed" a second time.
       await click(first);
       expect(h.toasts.error).toEqual([failed, notSaved]);
       expect(h.toasts.success).toHaveLength(1);
+    });
+
+    it('a gift card shows who it is for and the occasion, each whenever it is set', () => {
+      db.seed('relationship_gift_ideas', [
+        { id: 'gift-1', title: 'Film camera', for_name: 'Bo', occasion: 'Anniversary' },
+        { id: 'gift-2', title: 'Spa day', occasion: 'Tenth anniversary' },
+        { id: 'gift-3', title: 'Cabin weekend', for_name: 'Sam' },
+        { id: 'gift-4', title: 'Mystery box' },
+      ]);
+      const line = (title: string) => nodes(card(screen(), title))
+        .filter((node) => node.type === 'p' && String(node.props.className).includes('text-xs text-muted')).map((node) => text(node));
+      expect(line('Film camera')).toEqual(['For Bo · Anniversary']);
+      expect(line('Spa day')).toEqual(['Tenth anniversary']);
+      expect(line('Cabin weekend')).toEqual(['For Sam']);
+      expect(line('Mystery box')).toEqual([]);
     });
 
     it('CONTROL-F40BA04ED950 CONTROL-A315E81EF4C9 the View link opens a gift’s safe web address in a new tab and carries no address for an unsafe one', () => {

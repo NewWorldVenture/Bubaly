@@ -77,11 +77,11 @@ export function RelationshipModule() {
   const { familyId, userId, members, selfMember, family } = useApp();
   const { success, error: toastError } = useToast();
 
-  const { data: dates, loading: dl, error: de } = useRealtimeQuery<RDate>({
+  const { data: dates, loading: dl, error: de, setData: setDates } = useRealtimeQuery<RDate>({
     table: 'relationship_dates', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('relationship_dates').select('*').eq('family_id', familyId),
   });
-  const { data: gifts, loading: giftsLoading, error: giftsError } = useRealtimeQuery<Gift_>({
+  const { data: gifts, loading: giftsLoading, error: giftsError, setData: setGifts } = useRealtimeQuery<Gift_>({
     table: 'relationship_gift_ideas', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('relationship_gift_ideas').select('*').eq('family_id', familyId),
   });
@@ -244,6 +244,10 @@ export function RelationshipModule() {
     // pointed at any more.
     const result = await removeRelationshipDateAction(d.id);
     if (!result.ok) { toastError(result.error); return; }
+    // The family_id-filtered channel never hears a DELETE on this table
+    // (DELETE_BLIND_ACCEPTED): the confirmed removal drops the date from the
+    // screen here, or it stays under the "Removed" toast until a reload.
+    setDates((rows) => rows.filter((row) => row.id !== d.id));
     success(t('relationshipModule.removed'));
   }
   async function toggleCalendar(d: RDate) {
@@ -295,6 +299,8 @@ export function RelationshipModule() {
     const { data: removed2, error: err } = await createClient().from('relationship_gift_ideas').delete().eq('id', g.id).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(removed2)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // Same as removeDate: the DELETE never arrives over realtime.
+    setGifts((rows) => rows.filter((row) => row.id !== g.id));
     success(t('relationshipModule.removed'));
   }
   async function saveAiGift(idea: { title: string; reason: string; estimatedPrice: string | null }) {
@@ -562,7 +568,7 @@ export function RelationshipModule() {
                 </div>
                 <p className="mt-2 font-semibold">{g.title}</p>
                 {g.reason && <p className="mt-0.5 text-sm text-muted">{g.reason}</p>}
-                {g.for_name && <p className="mt-0.5 text-xs text-muted">For {g.for_name}{g.occasion ? ` · ${g.occasion}` : ''}</p>}
+                {(g.for_name || g.occasion) && <p className="mt-0.5 text-xs text-muted">{g.for_name ? `For ${g.for_name}` : ''}{g.for_name && g.occasion ? ' · ' : ''}{g.occasion ?? ''}</p>}
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
                   {/* No dollar-sign icon: the formatted amount carries the symbol,
                       where the reader's locale puts it. */}
