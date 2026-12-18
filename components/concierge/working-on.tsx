@@ -10,11 +10,20 @@
 // finishes. Both subscriptions rebuild the SAME read model through the pure
 // `workingRunsFrom`, so what the browser shows a minute later is what the
 // server would render if asked again.
+//
+// One query, two triggers: the list is read by a single `useRealtimeQuery`
+// keyed on the runs table, and a plain channel on the steps table asks that
+// same query to refresh. Two `useRealtimeQuery` readers (one per table) each
+// ran the whole read on mount, so every home load paid for the list twice:
+// four statements where two do (PERF-001).
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, Sparkles } from 'lucide-react';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import type { SupabaseBrowser } from '@/lib/supabase/types';
+import { createClient } from '@/lib/supabase/client';
+import { realtimeChannelFor } from '@/lib/realtime/published-tables';
+import { ownChannel } from '@/lib/realtime/own-channel';
 import { WORKING_RUN_STATES, workingRunsFrom, type WorkingRun, type WorkingRunRow, type WorkingStepRow } from '@/lib/home/today';
 import { StatusBadge } from './status-badge';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -52,19 +61,26 @@ export function WorkingOn({
   const t = useTranslations();
   const [rows, setRows] = useState<WorkingRun[]>(initial);
 
-  const byStep = useRealtimeQuery<WorkingRun>({
-    table: 'ai_plan_steps', familyId, deps: [familyId, 'working'],
-    fetcher: (supabase) => fetchWorking(supabase, familyId),
-  });
-  const byRun = useRealtimeQuery<WorkingRun>({
+  const live = useRealtimeQuery<WorkingRun>({
     table: 'family_automation_runs', familyId, deps: [familyId, 'working'],
     fetcher: (supabase) => fetchWorking(supabase, familyId),
   });
+  const { refresh } = live;
 
-  // Whichever subscription fetched most recently holds the truth: both build
-  // the whole list, so last-write-wins is correct rather than a race.
-  useEffect(() => { if (!byStep.loading && !byStep.error) setRows(byStep.data); }, [byStep.data, byStep.loading, byStep.error]);
-  useEffect(() => { if (!byRun.loading && !byRun.error) setRows(byRun.data); }, [byRun.data, byRun.loading, byRun.error]);
+  // A step finishing changes "7 of 9 steps" without touching its run row, so
+  // step changes re-run the same read. `refresh` itself refuses a stale or
+  // foreign scope, so this channel needs no checks of its own.
+  useEffect(() => {
+    const spec = realtimeChannelFor('ai_plan_steps', familyId);
+    if (!spec) return;
+    const supabase = createClient();
+    const channel = ownChannel(supabase, spec.name)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'ai_plan_steps', filter: spec.filter }, () => { void refresh(); })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [familyId, refresh]);
+
+  useEffect(() => { if (!live.loading && !live.error) setRows(live.data); }, [live.data, live.loading, live.error]);
 
   return (
     <section aria-labelledby="working-on-heading" className={className}>
