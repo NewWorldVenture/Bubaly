@@ -157,26 +157,24 @@ revoke all on function public.family_os_members_in_family(uuid, uuid[]) from pub
 create or replace function public.family_os_keep_members_in_family()
 returns trigger language plpgsql set search_path = public as $$
 declare
-  named uuid[];
+  row_json jsonb := to_jsonb(new);
+  named uuid[] := '{}'::uuid[];
+  col text;
 begin
-  -- One branch per table: a PL/pgSQL expression may only name columns the
-  -- firing table has.
-  if tg_table_name = 'family_os_member_bots' then
-    named := array[new.member_id];
-  elsif tg_table_name in ('family_os_workflows') then
-    named := array[new.requested_by_member_id] || new.attendee_member_ids;
-  elsif tg_table_name = 'family_os_approvals' then
-    named := array[new.requested_by_member_id] || new.attendee_member_ids || new.approver_member_ids;
-    if new.decided_by_member_id is not null then
-      named := named || new.decided_by_member_id;
+  -- Read the member columns through jsonb, so one body serves every table it
+  -- fires on: a PL/pgSQL record field must exist on each firing table, and
+  -- these tables name members in different columns. A column a table does
+  -- not have is simply absent here.
+  foreach col in array array['member_id', 'requested_by_member_id', 'decided_by_member_id', 'to_member_id'] loop
+    if row_json ? col and jsonb_typeof(row_json -> col) = 'string' then
+      named := named || (row_json ->> col)::uuid;
     end if;
-  elsif tg_table_name = 'family_os_event_links' then
-    named := new.attendee_member_ids;
-  elsif tg_table_name = 'family_os_notifications' then
-    named := array[new.to_member_id];
-  else
-    named := '{}'::uuid[];
-  end if;
+  end loop;
+  foreach col in array array['attendee_member_ids', 'approver_member_ids'] loop
+    if jsonb_typeof(row_json -> col) = 'array' then
+      named := named || array(select value::uuid from jsonb_array_elements_text(row_json -> col));
+    end if;
+  end loop;
   if not public.family_os_members_in_family(new.family_id, named) then
     raise exception 'A family OS row may only name members of its own family'
       using errcode = '23514';
