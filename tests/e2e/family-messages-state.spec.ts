@@ -11,7 +11,7 @@ import { reactBrowserScripts } from './helpers/react-browser';
 // exercise React ownership and confirmed rendering, not provider RLS/delivery.
 const { react, reactDom } = reactBrowserScripts('development');
 const icons = fs.readFileSync(path.join(path.dirname(require.resolve('lucide-react/package.json')), 'dist/umd/lucide-react.min.js'), 'utf8');
-const isolated = new Set(['react', 'react-dom', 'lucide-react', '@/components/app/app-context', '@/components/i18n/locale-provider', '@/components/i18n/use-format', '@/components/ui/toast', '@/components/ai/ai-insight', '@/lib/supabase/client', '@/lib/utils/format', '@/lib/storage/use-family-media', '@/components/media/family-media-img']);
+const isolated = new Set(['react', 'react-dom', 'lucide-react', '@/components/app/app-context', '@/components/i18n/locale-provider', '@/components/i18n/use-format', '@/components/ui/toast', '@/components/ai/ai-insight', '@/components/messages/bot-note', '@/components/messages/bot-mode', '@/components/messages/bot-client', '@/lib/supabase/client', '@/lib/utils/format', '@/lib/storage/use-family-media', '@/components/media/family-media-img']);
 const modules: Record<string, { source: string; imports: Record<string, string> }> = {};
 function resolveSource(filename: string) {
   return [filename, `${filename}.ts`, `${filename}.tsx`, path.join(filename, 'index.ts')].find(candidate => fs.existsSync(candidate) && fs.statSync(candidate).isFile()) ?? filename;
@@ -142,6 +142,8 @@ async function fixture(page: Page, { holdA = false, mobile = false, olderHistory
       '@/components/i18n/use-format':{useFormat:()=>fmt,useFamilyClock:()=>clock},
       '@/lib/utils/format':{firstName:name=>name.split(' ')[0],initials:name=>name.slice(0,2),createFormat:()=>fmt},
       '@/components/ui/toast':{useToast:()=>toast},'@/components/ai/ai-insight':{AiInsight:()=>null},
+      '@/components/messages/bot-note':{BotNote:()=>null},'@/components/messages/bot-mode':{BotModeControl:()=>null},
+      '@/components/messages/bot-client':{useBotActions:()=>new Map(),wakeMemberBots:()=>{}},
       '@/lib/supabase/client':{createClient:()=>db},'@/lib/storage/use-family-media':{useFamilyMediaUrls:()=>()=>undefined},
       '@/components/media/family-media-img':{FamilyMediaImg:props=>h('div',{role:'img','aria-label':props.alt,className:props.className})}};
     function load(id){if(id in mocks)return mocks[id];if(loaded[id])return loaded[id].exports;const item=sources[id];if(!item)throw new Error('Unexpected module '+id);const module=loaded[id]={exports:{}};new Function('require','module','exports',item.source)(name=>load(item.imports[name]),module,module.exports);return module.exports;}

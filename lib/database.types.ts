@@ -1394,9 +1394,20 @@ export interface Database {
         Partial<{ name: string | null; avatar_emoji: string | null; description: string | null; is_archived: boolean; member_ids: string[]; participant_ids: string[]; last_message_at: string | null }>
       >;
       family_messages: T<
-        { id: string; conversation_id: string; family_id: string; sender_id: string | null; sender_name: string | null; sender_avatar: string | null; content: string | null; kind: string; attachment_url: string | null; attachment_name: string | null; attachment_mime: string | null; reply_to_id: string | null; reactions: Json; read_by: string[]; is_pinned: boolean; deleted_at: string | null; created_at: string; edited_at: string | null; idempotency_key: string | null },
+        { id: string; conversation_id: string; family_id: string; sender_id: string | null; sender_name: string | null; sender_avatar: string | null; content: string | null; kind: string; attachment_url: string | null; attachment_name: string | null; attachment_mime: string | null; reply_to_id: string | null; reactions: Json; read_by: string[]; is_pinned: boolean; deleted_at: string | null; created_at: string; edited_at: string | null; idempotency_key: string | null; bot_member_id?: string | null; bot_action_id?: string | null },
         { id?: string; conversation_id: string; family_id: string; sender_id?: string | null; sender_name?: string | null; sender_avatar?: string | null; content?: string | null; kind?: string; attachment_url?: string | null; attachment_name?: string | null; attachment_mime?: string | null; reply_to_id?: string | null; reactions?: Json; read_by?: string[]; idempotency_key?: string | null },
         Partial<{ content: string | null; reactions: Json; read_by: string[]; is_pinned: boolean; deleted_at: string | null }>
+      >;
+      // ── A member's bot in the family chat (20261218160000) ──────
+      family_chat_bot_actions: T<
+        { id: string; family_id: string; conversation_id: string; source_message_id: string; member_id: string; kind: string; status: string; summary: string; target_table: string | null; target_id: string | null; approval_request_id: string | null; note_message_id: string | null; dedupe_key: string; payload: Json; created_at: string; updated_at: string; undone_at: string | null; undone_by: string | null },
+        { id?: string; family_id: string; conversation_id: string; source_message_id: string; member_id: string; kind: string; status: string; summary: string; target_table?: string | null; target_id?: string | null; approval_request_id?: string | null; note_message_id?: string | null; dedupe_key: string; payload?: Json },
+        Partial<{ status: string; summary: string; target_table: string | null; target_id: string | null; approval_request_id: string | null; note_message_id: string | null; payload: Json }>
+      >;
+      family_chat_bot_settings: T<
+        { id: string; family_id: string; member_id: string; conversation_id: string | null; mode: string; updated_at: string },
+        { id?: string; family_id: string; member_id: string; conversation_id?: string | null; mode?: string },
+        Partial<{ mode: string }>
       >;
       family_conversation_preferences: T<
         { conversation_id: string; user_id: string; muted: boolean; created_at: string; updated_at: string },
@@ -2869,6 +2880,7 @@ export interface Database {
         Args: { p_family_id: string; p_participant_ids: string[]; p_name?: string | null; p_kind?: string; p_avatar_emoji?: string | null };
         Returns: Database['public']['Tables']['family_conversations']['Row'];
       };
+      undo_family_chat_bot_action: { Args: { p_action_id: string }; Returns: Database['public']['Tables']['family_chat_bot_actions']['Row'] };
       can_access_family_conversation: { Args: { p_conversation_id: string }; Returns: boolean };
       family_conversation_overview: {
         Args: { p_family_id: string };
