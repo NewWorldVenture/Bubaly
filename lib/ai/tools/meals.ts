@@ -13,6 +13,14 @@
 // The legacy `create_meal_plan_entry` action used `meal_name` / `plan_date` /
 // `meal_type`; those keys are accepted on `meals.setSlot` so stored approval
 // payloads keep executing.
+//
+// `recipes.importFromLink` lives here because the family's recipe vault is the
+// meal planner's library (`meals.listRecipes` reads it). It is `medium` risk
+// although it only creates a row, because it makes Bubaly's SERVER open a web
+// page the conversation named: the approval card says which site, so a link a
+// family never saw, slipped into a chat by a pasted message, is not fetched
+// unasked. The page goes through the public-URL guard
+// (lib/recipes/link-import.ts) and only its schema.org Recipe is read.
 import 'server-only';
 import { z } from 'zod';
 import { addFromMealPlan } from '@/lib/services/groceries';
@@ -22,6 +30,9 @@ import {
 import { fail, ok, SERVICE_CODES, type ServiceResult, type ServiceScope } from '@/lib/services/types';
 import { describeDbError } from '@/lib/supabase/errors';
 import { defineTool, plural, type ToolDefinition } from './types';
+import { canonicalRecipeUrl, recipeSourceHost } from '@/lib/recipes/from-link';
+import { readRecipeFromLink, saveLinkedRecipe, type RecipeLinkFailure } from '@/lib/recipes/link-import';
+import { rateLimit } from '@/lib/server/rate-limit';
 
 const MEAL_TYPE_ENUM = ['breakfast', 'lunch', 'dinner', 'snack'] as const;
 const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
@@ -147,6 +158,15 @@ const planEntryInput = z.object({
   ingredients: z.array(ingredientInput).nullish().describe('Only for a new dish; used to build the grocery list'),
 });
 
+/** What the assistant tells the family when a link could not be read. */
+const LINK_FAILURE: Record<RecipeLinkFailure, string> = {
+  invalid_url: 'That does not look like a web link to a recipe page.',
+  unreachable: 'That page could not be opened. Check the link, or paste the ingredients in the recipes page instead.',
+  not_a_page: 'That link is not a web page. It needs the link to the recipe page itself.',
+  too_large: 'That page is too big to read. Paste the ingredients in the recipes page instead.',
+  no_recipe: 'No recipe could be read on that page. Paste the ingredients in the recipes page instead.',
+};
+
 export const mealTools: ToolDefinition[] = [
   defineTool({
     name: 'meals.getMealPlan',
@@ -259,6 +279,80 @@ export const mealTools: ToolDefinition[] = [
           ingredients: r.ingredients.map((i) => i.name),
         })),
       });
+    },
+  }),
+
+  defineTool({
+    name: 'recipes.importFromLink',
+    aliases: ['import_recipe_from_link', 'save_recipe_from_link'],
+    description: "Save a recipe from a public web page into the family's recipes, given the page's link. Reads the recipe the page publishes (name, ingredients, steps, servings, times, photo). Pages without a published recipe cannot be read; ask the family to paste the ingredients instead.",
+    domain: 'meal_planning',
+    capability: 'create',
+    risk: 'medium',
+    readOnly: false,
+    input: z.object({
+      url: z.string().describe('The full https link to the recipe page'),
+    }),
+    output: z.object({
+      id: z.string(),
+      name: z.string(),
+      already_saved: z.boolean(),
+      ingredient_count: z.number(),
+      step_count: z.number(),
+      source: z.string(),
+    }),
+    idempotencyFrom: (input) => {
+      const url = canonicalRecipeUrl(input.url);
+      return url ? `recipes.importFromLink:${url}` : null;
+    },
+    summarize: (_input, output) => (output.already_saved
+      ? `${output.name} was already in your recipes`
+      : `Saved ${output.name} from ${output.source || 'the web'} with ${plural(output.ingredient_count, 'ingredient')}`),
+    consequences: (input) => {
+      const url = canonicalRecipeUrl(input.url);
+      const host = url ? recipeSourceHost(url) : '';
+      return [
+        host ? `Opens ${host} from Bubaly's server to read the recipe on that page.` : "Opens the linked page from Bubaly's server to read its recipe.",
+        'Saves that recipe to your family recipes. Nothing else changes.',
+      ];
+    },
+    resource: (output) => ({ table: 'family_recipes', id: output.id }),
+    execute: async (scope, input) => {
+      if (scope.role === 'guest') return fail('A guest cannot add to the family recipes.', { code: SERVICE_CODES.denied });
+      // One family's assistant cannot turn this into a page crawler.
+      if (!rateLimit(`recipe-link-tool:${scope.familyId}`, { limit: 20, windowMs: 60 * 60_000 }).ok) {
+        return fail('Too many recipe links in the last hour. Try again later.', { code: SERVICE_CODES.denied });
+      }
+      const read = await readRecipeFromLink(input.url);
+      if (!read.ok) return fail(LINK_FAILURE[read.reason], { code: SERVICE_CODES.invalidInput });
+      const saved = await saveLinkedRecipe(scope.db, { familyId: scope.familyId, userId: scope.userId }, read.recipe);
+      if (!saved.ok) {
+        console.error('[tool:recipes.importFromLink] save failed', saved.reason, saved.error);
+        return fail(describeDbError(saved.error, 'Could not save that recipe.'), { code: SERVICE_CODES.db });
+      }
+      return ok({
+        id: saved.recipe.id,
+        // The page's own words, capped: a recipe name, not a place for a page to talk to the model.
+        name: saved.recipe.name.slice(0, 120),
+        already_saved: saved.already,
+        ingredient_count: read.recipe.ingredients.length,
+        step_count: read.recipe.steps.length,
+        source: recipeSourceHost(read.recipe.sourceUrl),
+      });
+    },
+    verify: async (scope, _input, output) => {
+      const { data, error } = await scope.db
+        .from('family_recipes')
+        .select('id')
+        .eq('family_id', scope.familyId)
+        .eq('id', output.id)
+        .maybeSingle();
+      if (error) {
+        console.error('[tool:recipes.importFromLink] verification read failed', error);
+        return fail(describeDbError(error, 'Could not confirm the recipe was saved.'), { code: SERVICE_CODES.db });
+      }
+      const found = Boolean(data);
+      return ok({ verified: found, detail: found ? `${output.name} is in your recipes.` : 'The recipe is not in your recipes.' });
     },
   }),
 
