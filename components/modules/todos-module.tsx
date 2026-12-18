@@ -650,8 +650,11 @@ function SummaryDonut({ summary }: { summary: { total: number; overdue: number; 
   );
 }
 
+/** A callback that may finish now or later. */
+type MaybePromise = void | Promise<void>;
+
 function NewListModal({ familyId, selfId, onClose, onCreated }: {
-  familyId: string; selfId: string | null; onClose: () => void; onCreated: (id: string) => void | Promise<void>;
+  familyId: string; selfId: string | null; onClose: () => void; onCreated: (id: string) => MaybePromise;
 }) {
   const tr = useTranslations();
   const { error: toastError } = useToast();

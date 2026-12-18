@@ -43,7 +43,9 @@ function resultFromScores(ours: string, theirs: string): GameResult | null {
   if (ours.trim() === '' || theirs.trim() === '') return null;
   const a = Number(ours); const b = Number(theirs);
   if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
-  return a > b ? 'win' : a < b ? 'loss' : 'tie';
+  if (a > b) return 'win';
+  if (a < b) return 'loss';
+  return 'tie';
 }
 
 export function SportsModule() {

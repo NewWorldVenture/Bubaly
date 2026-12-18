@@ -53,10 +53,12 @@ describe('the admin shell', () => {
     expect(allByName(tree, 'System Overview', 'a')).toEqual([]);
   });
 
-  it('names the account-menu button and says it opens a menu, closed then open', async () => {
+  it('names the account-menu button and reports it closed then open, without claiming an ARIA menu its panel of links is not', async () => {
     let tree = draw();
     const button = byName(tree, 'Kontomenü', 'button');
-    expect(button.props['aria-haspopup']).toBe('menu');
+    // The panel is plain links, not role="menu" items, so the button must not
+    // say aria-haspopup="menu" (tests/a-popup-is-what-it-says.test.ts).
+    expect(button.props['aria-haspopup']).toBeUndefined();
     expect(button.props['aria-expanded']).toBe(false);
     await click(button);
     tree = draw();
