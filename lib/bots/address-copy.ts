@@ -2,7 +2,7 @@
 // STUDIO_COPY so a translated build can swap both together.
 export const ADDRESS_COPY = {
   title: 'Addresses and numbers',
-  intro: 'Your family has one address and number for its Chief of Staff bot. Each person\'s own bot can have its own too. Messages to a person\'s bot reach only that person, and a parent for a teen or child.',
+  intro: 'Your family has one address and number for its Chief of Staff bot. Each person\'s own bot can have its own too. Messages to a person\'s bot reach only that person, and a parent for a teen or child. The Chief of Staff hears who wrote to each bot, never what they said.',
   chiefOfStaff: 'Chief of Staff (whole family)',
   noFamilyEmail: 'No family address yet',
   noFamilyPhone: 'No family number yet',
@@ -23,7 +23,7 @@ export const ADDRESS_COPY = {
   } as Record<string, string>,
   status: {
     demo: 'Demo, reaches nobody',
-    requested: 'Requested',
+    requested: 'Requested, waiting for a phone provider',
     provisioning: 'Setting up',
     active: 'Working',
     failed: 'Failed',

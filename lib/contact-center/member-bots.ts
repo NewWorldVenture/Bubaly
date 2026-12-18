@@ -13,7 +13,8 @@ import { demoPhoneProvider, livePhoneProvider, type PhoneProvider } from '@/lib/
 // helpers keep three promises:
 //   - nothing is shown as working until a provider confirms it,
 //   - a demo address or number never reaches anyone,
-//   - a message to one member's bot never lands in the family's shared inbox.
+//   - a message to one member's bot never lands in the family's shared inbox,
+//   - but the Chief of Staff always hears who wrote to which bot.
 
 type Admin = ReturnType<typeof createServiceClient>;
 const db = (admin: Admin) => admin as unknown as SupabaseClient;
@@ -175,13 +176,32 @@ export async function routeMemberBotMessage(admin: Admin, message: {
     return { kind: 'dropped', reason: rows.length && !live.length ? 'demo' : 'unknown_member_address' };
   }
   const identity = live[0];
+  const providerRef = message.providerRef ? `${identity.id}:${message.providerRef}`.slice(0, 300) : null;
   const filed = await db(admin).from('member_bot_inbox').upsert({
     family_id: identity.family_id, member_id: identity.member_id, identity_id: identity.id, channel: message.channel,
     from_addr: message.from?.slice(0, 320) ?? null, to_addr: address,
     subject: message.subject?.slice(0, 500) ?? null, body: message.body.slice(0, 20000) || '(no content)',
-    provider_ref: message.providerRef ? `${identity.id}:${message.providerRef}`.slice(0, 300) : null,
+    provider_ref: providerRef,
   }, { onConflict: 'channel,provider_ref', ignoreDuplicates: true }).select('id');
   if (filed.error) return { kind: 'error' };
+  let inboxId = ((filed.data ?? []) as { id: string }[])[0]?.id;
+  if (!inboxId && providerRef) {
+    // A redelivery files nothing new; its report may still be missing.
+    const earlier = await db(admin).from('member_bot_inbox').select('id')
+      .eq('channel', message.channel).eq('provider_ref', providerRef).limit(1);
+    if (earlier.error) return { kind: 'error' };
+    inboxId = ((earlier.data ?? []) as { id: string }[])[0]?.id;
+  }
+  if (inboxId) {
+    // Report up to the Chief of Staff: who wrote to which member's bot, never
+    // what they said. If this write fails the webhook answers 503, and the
+    // provider's redelivery files the report against the same inbox row.
+    const reported = await db(admin).from('chief_of_staff_reports').upsert({
+      family_id: identity.family_id, member_id: identity.member_id, inbox_id: inboxId,
+      channel: message.channel, from_addr: message.from?.slice(0, 320) ?? null,
+    }, { onConflict: 'inbox_id', ignoreDuplicates: true });
+    if (reported.error) return { kind: 'error' };
+  }
   if (identity.status === 'provisioning') {
     // A number keeps its provider's reference for release; an address records
     // the delivery that confirmed it.

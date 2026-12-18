@@ -199,3 +199,9 @@ family can never claim a local-part with a `+`, so the two never collide.
   `TELEPHONY_PROVIDER` is unset by default, so only demo numbers (555-01xx,
   which reach nobody) exist, and a real request waits as `requested`. No number
   is bought by this code.
+
+### Reporting up to the Chief of Staff
+
+Every message filed for a member's bot also writes one row to `chief_of_staff_reports`: which member's bot, the sender, the channel and the time. It never holds the subject or the message. Parents read these reports, and so does the member whose bot was contacted. A redelivered message reports once. If the report write fails, the webhook answers 503 and the provider's redelivery files it.
+
+Phone numbers stay demo-only until a phone provider is chosen and registered in `lib/telephony/provider.ts`. A request for a real number waits as `requested` and buys nothing.

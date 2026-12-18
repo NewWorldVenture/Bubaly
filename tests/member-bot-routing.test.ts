@@ -10,6 +10,7 @@ function query(table: string) {
   const filters: ((row: Row) => boolean)[] = [];
   let patch: Row | null = null;
   let upserted: Row | null = null;
+  let conflict: string[] = [];
   const rows = () => (tables[table] ??= []);
   const builder = {
     select: () => builder,
@@ -23,13 +24,21 @@ function query(table: string) {
     limit: () => builder,
     order: () => builder,
     update: (value: Row) => { patch = value; return builder; },
-    upsert: (value: Row) => { upserted = value; return builder; },
+    upsert: (value: Row, options?: { onConflict?: string }) => {
+      upserted = value;
+      conflict = (options?.onConflict ?? '').split(',').filter(Boolean);
+      return builder;
+    },
     then(resolve: (value: { data: unknown; error: null }) => void) {
       const incoming: Row | null = upserted;
       if (incoming) {
-        const duplicate = Boolean(incoming.provider_ref) && rows().some(row => row.channel === incoming.channel && row.provider_ref === incoming.provider_ref);
-        if (!duplicate) rows().push({ id: `msg-${rows().length + 1}`, ...incoming });
-        return resolve({ data: duplicate ? [] : [{ id: 'new' }], error: null });
+        // Postgres treats nulls as distinct, so a key with a null never conflicts.
+        const keyed = conflict.length > 0 && conflict.every(column => incoming[column] != null);
+        const duplicate = keyed && rows().some(row => conflict.every(column => row[column] === incoming[column]));
+        if (duplicate) return resolve({ data: [], error: null });
+        const id = `${table}-${rows().length + 1}`;
+        rows().push({ id, ...incoming });
+        return resolve({ data: [{ id }], error: null });
       }
       const matched = rows().filter(row => filters.every(test => test(row)));
       if (patch) for (const row of matched) Object.assign(row, patch);
@@ -85,6 +94,43 @@ describe("mail to a member's bot", () => {
   it('never routes a released address', async () => {
     tables.member_bot_identities = [identity({ status: 'released' })];
     expect(await email('smith+dan@bubaly.com')).toEqual({ kind: 'dropped', reason: 'unknown_member_address' });
+  });
+});
+
+describe('reporting up to the Chief of Staff', () => {
+  it("reports who wrote to which member's bot, and never what they said", async () => {
+    tables.member_bot_identities = [identity({ status: 'active', provider_ref: 'x', confirmed_at: 'then' })];
+    await email('smith+dan@bubaly.com');
+    expect(tables.chief_of_staff_reports).toHaveLength(1);
+    const report = tables.chief_of_staff_reports[0];
+    expect(report).toMatchObject({
+      family_id: 'family-1', member_id: 'member-1', inbox_id: tables.member_bot_inbox[0].id,
+      channel: 'email', from_addr: 'coach@example.com',
+    });
+    expect(report).not.toHaveProperty('subject');
+    expect(report).not.toHaveProperty('body');
+  });
+
+  it('reports a redelivered message once', async () => {
+    tables.member_bot_identities = [identity({ status: 'active', provider_ref: 'x', confirmed_at: 'then' })];
+    await email('smith+dan@bubaly.com', 'same');
+    await email('smith+dan@bubaly.com', 'same');
+    expect(tables.chief_of_staff_reports).toHaveLength(1);
+  });
+
+  it('files a report that an earlier delivery lost', async () => {
+    tables.member_bot_identities = [identity({ status: 'active', provider_ref: 'x', confirmed_at: 'then' })];
+    await email('smith+dan@bubaly.com', 'same');
+    tables.chief_of_staff_reports = [];
+    await email('smith+dan@bubaly.com', 'same');
+    expect(tables.member_bot_inbox).toHaveLength(1);
+    expect(tables.chief_of_staff_reports).toHaveLength(1);
+    expect(tables.chief_of_staff_reports[0].inbox_id).toBe(tables.member_bot_inbox[0].id);
+  });
+
+  it('reports nothing for mail that reached no member bot', async () => {
+    await email('smith+nobody@bubaly.com');
+    expect(tables.chief_of_staff_reports).toBeUndefined();
   });
 });
 

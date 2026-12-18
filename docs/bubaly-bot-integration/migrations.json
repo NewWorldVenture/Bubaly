@@ -18078,7 +18078,7 @@
     {
       "filename": "20261218130000_member_bot_identities.sql",
       "version": "20261218130000",
-      "sha256": "7e4e975f6d5a3d9ff62a5ee3d010b05b2aff40773d2fb54915e51e71a01ffe73",
+      "sha256": "f5e0e616d0259614e7936cf4278308b4174e5ed15b31487817d0e8ba2bca5048",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18110,44 +18110,64 @@
           "line": 82
         },
         {
-          "statement": "ALTER TABLE",
-          "line": 85
+          "statement": "CREATE UNIQUE INDEX",
+          "line": 98
+        },
+        {
+          "statement": "CREATE INDEX",
+          "line": 100
+        },
+        {
+          "statement": "CREATE INDEX",
+          "line": 102
         },
         {
           "statement": "ALTER TABLE",
-          "line": 86
+          "line": 105
         },
         {
-          "statement": "SECURITY DEFINER",
-          "line": 94
-        },
-        {
-          "statement": "REVOKE",
+          "statement": "ALTER TABLE",
           "line": 106
         },
         {
-          "statement": "GRANT",
+          "statement": "ALTER TABLE",
           "line": 107
         },
         {
-          "statement": "DROP POLICY",
-          "line": 110
-        },
-        {
-          "statement": "DROP POLICY",
-          "line": 116
+          "statement": "SECURITY DEFINER",
+          "line": 115
         },
         {
           "statement": "REVOKE",
-          "line": 121
+          "line": 127
         },
         {
           "statement": "GRANT",
-          "line": 122
+          "line": 128
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 131
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 137
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 144
+        },
+        {
+          "statement": "REVOKE",
+          "line": 149
         },
         {
           "statement": "GRANT",
-          "line": 123
+          "line": 151
+        },
+        {
+          "statement": "GRANT",
+          "line": 153
         }
       ]
     }

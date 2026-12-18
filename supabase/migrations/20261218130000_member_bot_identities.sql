@@ -82,8 +82,29 @@ create index if not exists idx_member_bot_inbox_family
 create unique index if not exists uq_member_bot_inbox_provider_ref
   on public.member_bot_inbox (channel, provider_ref);
 
+-- Every bot reports up to the family's Chief of Staff. A report says which
+-- member's bot was contacted, by whom, how and when. It never carries the
+-- subject or the message, which stay in member_bot_inbox.
+create table if not exists public.chief_of_staff_reports (
+  id uuid primary key default gen_random_uuid(),
+  family_id uuid not null references public.families (id) on delete cascade,
+  member_id uuid not null references public.family_members (id) on delete cascade,
+  inbox_id uuid not null references public.member_bot_inbox (id) on delete cascade,
+  channel text not null check (channel in ('email', 'sms')),
+  from_addr text check (from_addr is null or char_length(from_addr) <= 320),
+  occurred_at timestamptz not null default statement_timestamp(),
+  seen_at timestamptz
+);
+create unique index if not exists uq_chief_of_staff_reports_inbox
+  on public.chief_of_staff_reports (inbox_id);
+create index if not exists idx_chief_of_staff_reports_family_time
+  on public.chief_of_staff_reports (family_id, occurred_at desc);
+create index if not exists idx_chief_of_staff_reports_member
+  on public.chief_of_staff_reports (member_id);
+
 alter table public.member_bot_identities enable row level security;
 alter table public.member_bot_inbox enable row level security;
+alter table public.chief_of_staff_reports enable row level security;
 
 -- Who may read one member's bot: the member, or a parent of the family when the
 -- member is a teen or a child.
@@ -118,11 +139,23 @@ create policy member_bot_inbox_read on public.member_bot_inbox
   for select to authenticated
   using (public.can_read_member_bot(family_id, member_id));
 
-revoke all on table public.member_bot_identities, public.member_bot_inbox from public, anon, authenticated;
-grant select on table public.member_bot_identities, public.member_bot_inbox to authenticated;
-grant select, insert, update on table public.member_bot_identities, public.member_bot_inbox to service_role;
+-- The Chief of Staff works for the family's parents, so they read its reports,
+-- as does the member whose bot was contacted.
+drop policy if exists chief_of_staff_reports_read on public.chief_of_staff_reports;
+create policy chief_of_staff_reports_read on public.chief_of_staff_reports
+  for select to authenticated
+  using (public.is_family_admin(family_id) or public.can_read_member_bot(family_id, member_id));
+
+revoke all on table public.member_bot_identities, public.member_bot_inbox, public.chief_of_staff_reports
+  from public, anon, authenticated;
+grant select on table public.member_bot_identities, public.member_bot_inbox, public.chief_of_staff_reports
+  to authenticated;
+grant select, insert, update on table public.member_bot_identities, public.member_bot_inbox, public.chief_of_staff_reports
+  to service_role;
 
 comment on table public.member_bot_identities is
   'A member bot''s own email address or phone number. active only after the provider confirms it.';
 comment on table public.member_bot_inbox is
   'Messages to one member''s bot. Never shown in the family''s shared inbox.';
+comment on table public.chief_of_staff_reports is
+  'Each outside message to a member''s bot, reported up to the Chief of Staff: who, how and when, never what.';
