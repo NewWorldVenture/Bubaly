@@ -62,7 +62,7 @@ export function toCommandBarResults(results: CommandResult[]): CommandBarResult[
   return results.map((r) => (r.kind === 'assistant' ? { kind: 'request', text: r.query, label: `Ask Bubaly: “${r.query}”` } : r));
 }
 
-/** How much of an inline answer fits in a toast before the run page is the better place. */
+/** How much of an inline answer fits in a toast; a longer one stays in the bar, in full. */
 const TOAST_ANSWER_CHARS = 160;
 
 /** Keystrokes settle before the household fan-out runs; one round trip per pause, not per letter. */
@@ -81,6 +81,10 @@ export function CommandBar() {
   const [busy, setBusy] = useState(false);
   const [records, setRecords] = useState<CommandRecord[]>([]);
   const [recordsFailed, setRecordsFailed] = useState(false);
+  // An inline answer too long for a toast. Answers and recommendations come
+  // back with no run and no redirect, so there is no page that shows them: the
+  // bar is the only place the whole answer can be read.
+  const [answer, setAnswer] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const navItems = useMemo(() => NAV_CATALOG.map((n) => ({ href: n.href, label: navLabel(t, n.label) })), [t]);
@@ -149,8 +153,8 @@ export function CommandBar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  useEffect(() => { if (open) { setQuery(''); setActive(0); setRecords([]); setRecordsFailed(false); setTimeout(() => inputRef.current?.focus(), 0); } }, [open]);
-  useEffect(() => { setActive(0); }, [query]);
+  useEffect(() => { if (open) { setQuery(''); setActive(0); setRecords([]); setRecordsFailed(false); setAnswer(null); setTimeout(() => inputRef.current?.focus(), 0); } }, [open]);
+  useEffect(() => { setActive(0); setAnswer(null); }, [query]);
 
   const run = useCallback(async (r: CommandBarResult | undefined) => {
     if (!r || busy) return;
@@ -166,16 +170,18 @@ export function CommandBar() {
         const moduleName = moduleFromPathname(pathname);
         const result = await submitAIRequest({ text: r.text, context: moduleName ? { module: moduleName } : null });
         if (!result.ok) { toastError(result.error); return; }
-        setOpen(false);
         const data = result.data;
         if (data.redirect) {
+          setOpen(false);
           success(data.outcome === 'clarification' ? 'Bubaly has a question for you.' : 'Bubaly is on it.');
           router.push(data.redirect);
         } else if (data.summary.length <= TOAST_ANSWER_CHARS) {
+          setOpen(false);
           toast(data.summary, 'info');
         } else {
-          // Long answers deserve a page; the assistant view shows the same request.
-          toast(`${data.summary.slice(0, TOAST_ANSWER_CHARS).trimEnd()}…`, 'info');
+          // A long answer has no page to go to (no run, no redirect), so it is
+          // shown here in full rather than cut off in a toast.
+          setAnswer(data.summary);
         }
       } finally {
         setBusy(false);
@@ -248,6 +254,12 @@ export function CommandBar() {
           <kbd className="hidden shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] text-muted sm:block">esc</kbd>
         </div>
 
+        {answer && (
+          <p role="status" className="max-h-[40vh] overflow-y-auto whitespace-pre-wrap border-b border-border px-4 py-3 text-sm">
+            {answer}
+          </p>
+        )}
+
         {query.trim() === '' ? (
           <p className="px-4 py-6 text-center text-xs text-muted">{t('commandBar.jumpToAPageCapture')}</p>
         ) : (
@@ -280,7 +292,7 @@ export function CommandBar() {
                       {r.kind === 'record' && (
                         <span className="flex shrink-0 items-center gap-1.5 text-[11px] text-muted">
                           <span className="rounded-full border border-border px-1.5 py-0.5">{t(kindLabelKey(r.recordKind))}</span>
-                          {r.occurredAt && <span>{r.occurredAt.slice(0, 10)}</span>}
+                          {r.occurredAt && <span>{clock.dayKeyOf(r.occurredAt)}</span>}
                         </span>
                       )}
                       {i === active && <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-muted" />}

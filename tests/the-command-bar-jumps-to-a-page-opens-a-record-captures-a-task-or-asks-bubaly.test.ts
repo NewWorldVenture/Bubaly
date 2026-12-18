@@ -377,4 +377,40 @@ describe('the command bar', () => {
     expect(inputOf(after).props.value).toBe('add milk');
     expect(resultNamed(after, 'Added to shopping list: “Milk”').props.disabled).toBe(false);
   });
+  it('CONTROL-AA569E839DF0 a record row dates a timestamped record on the family calendar, not in UTC', async () => {
+    // 18:00 on 5 March in Los Angeles is 02:00 on 6 March in UTC.
+    h.timeZone = 'America/Los_Angeles';
+    env.search.mockResolvedValue({
+      ok: true, partial: [], withheld: [],
+      records: [{ kind: 'event', id: 'e-1', title: 'Furnace service visit', href: '/dashboard/calendar', occurredAt: '2027-03-06T02:00:00.000Z', score: 40 }],
+    });
+    openBar();
+    type('furnace service');
+    await wait(300);
+    const row = resultNamed(screen(), 'Furnace service visit');
+    expect(text(row)).toContain('Event');
+    expect(text(row)).toContain('2027-03-05');
+    expect(text(row)).not.toContain('2027-03-06');
+  });
+
+  it('CONTROL-AA569E839DF0 a long inline answer stays readable in full in the bar instead of being cut off in a toast', async () => {
+    openBar();
+    let tree = type('how do we winterize the house');
+    const summary = `${'Drain the outdoor taps, insulate the exposed pipes and service the furnace. '.repeat(5)}Finally, test the smoke alarms.`;
+    expect(summary.length).toBeGreaterThan(160);
+    fetchMock.mockResolvedValue(accepted({ requestId: 'r1', runId: null, planId: null, outcome: 'answer', summary, redirect: null }));
+    await press(resultNamed(tree, 'Ask Bubaly: “how do we winterize the house”'));
+    expect(env.router.push).not.toHaveBeenCalled();
+    // No truncated toast: the whole answer is on screen.
+    expect(env.toasts.filter((x) => x.message.endsWith('…'))).toEqual([]);
+    tree = screen();
+    expect(tree).not.toBeNull();
+    const answers = nodes(tree).filter((n) => n.props.role === 'status');
+    expect(answers).toHaveLength(1);
+    expect(text(answers[0])).toBe(summary);
+
+    // A new question clears the old answer.
+    tree = type('pets');
+    expect(nodes(tree).filter((n) => n.props.role === 'status')).toHaveLength(0);
+  });
 });
