@@ -51,8 +51,8 @@ It is not recorded in the migration ledger, because it is not a file in
 | 8 | Medium | Inbound email trusts a sender-written authentication header and fails open (`lib/contact-center/inbound-mail.ts:141-153, 190-216, 293-305`) | Open |
 | 9 | Medium | A text from a member's phone number is treated as that member, with no PIN or approval (`lib/contact-center/server.ts:388-418, 496-514`) | Open |
 | 10 | Medium | Urgent alerts from strangers are shown to every member, children and guests included (`lib/contact-center/urgent-delivery.ts:157`) | Owner (product decision) |
-| 11 | Medium | No CAPTCHA on phone sign-up and sign-in (`components/auth/phone-auth.tsx:143`) | Owner (Supabase Auth setting) |
-| 12 | Medium | Leaked-password protection is off in Supabase Auth | Owner (Supabase Auth setting) |
+| 11 | Medium | No CAPTCHA on phone sign-up and sign-in (`components/auth/phone-auth.tsx:143`) | Skipped by owner decision, 2026-12-18 |
+| 12 | Medium | Leaked-password protection is off in Supabase Auth | Skipped by owner decision, 2026-12-18 |
 | 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Open |
 | 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Open |
 | 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Open |
@@ -111,7 +111,7 @@ Check production at any time with the read-only
 | §10 | Prompt-injection defences | Done for chat (`lib/ai/safety/untrusted.ts` fences untrusted text). Open for SMS identity (item 9). |
 | §10 | Rate limiting | Partly: limiter exists; item 6 done; per-instance (item 14) |
 | §10 | Secrets handling | Done for what was checked: service key only on the server, webhook secrets in env |
-| §10 | MFA, CAPTCHA, leaked-password protection | Owner (items 11, 12) |
+| §10 | MFA, CAPTCHA, leaked-password protection | CAPTCHA and leaked-password protection skipped by owner decision, 2026-12-18 (items 11, 12); MFA not checked in this pass |
 | §10 | Audit logging | Done for admin actions (`adminAuditLog`), role changes (trust ledger) |
 | §10 | Approval for high-risk actions; bots identify as AI | Not checked in this pass |
 | §10 | Deletion, export, consent | Not checked in this pass. Bubaly_Bot has no erasure route yet. |
