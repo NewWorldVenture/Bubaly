@@ -195,6 +195,7 @@ declare
   first_name text;
   joining boolean;
   leaving boolean := false;
+  identities regclass;
 begin
   -- Separate branches for INSERT, so OLD is never read where it has no row.
   if tg_op = 'INSERT' then
@@ -251,16 +252,19 @@ begin
     -- 20261218130000 ties status 'demo' to provider 'demo', so a demo row
     -- cannot be marked released. A failure here warns and never blocks the
     -- removal; the bot above is already retired.
-    if to_regclass('public.member_bot_identities') is not null then
+    -- The table is named through a variable: it is optional here, so the
+    -- statement is only resolved when the table exists.
+    identities := to_regclass('public.member_bot_identities');
+    if identities is not null then
       begin
-        execute $q$
-          update public.member_bot_identities
+        execute format($q$
+          update %s
              set status = 'released', released_at = now(),
                  status_detail = case when kind = 'phone' and provider_ref is not null
                    then 'Released when the member left the family; the phone provider still has to be told'
                    else 'Released when the member left the family' end
            where member_id = $1 and status in ('requested','provisioning','active')
-        $q$ using new.id;
+        $q$, identities) using new.id;
       exception when others then
         raise warning 'member bot addresses not released for member %: %', new.id, sqlerrm;
       end;

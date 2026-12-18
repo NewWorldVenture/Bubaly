@@ -78,7 +78,9 @@ begin
     failures := array_append(failures, 'the family OS switch starts ON; it must start off');
   end if;
   insert into public.family_os_member_bots (family_id, member_id, display_name) values
-    (fam, parent, 'Parent''s Bubaly'), (fam, adult, 'Adult''s Bubaly'), (fam, child, 'Child''s Bubaly');
+    (fam, parent, 'Parent''s Bubaly'), (fam, adult, 'Adult''s Bubaly'), (fam, child, 'Child''s Bubaly')
+  -- 20261218174500 gives every member a bot when they join; keep this fixture's names.
+  on conflict (member_id) do update set display_name = excluded.display_name;
   -- wf: the adult asks, for the two grown-ups. wf2: the parent asks, for the parent and the child.
   insert into public.family_os_workflows (id, family_id, kind, request_text, requested_by_member_id, attendee_member_ids, state)
     values (wf, fam, 'schedule_family_event', 'Schedule a family dinner next Friday', adult, array[parent, adult], 'awaiting_approval'),
