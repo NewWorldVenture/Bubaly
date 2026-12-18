@@ -1,6 +1,6 @@
 -- docs/audit/family-chat-member-bots-check.sql — end-to-end proof for the family chat
 -- and the members' bots, on a copy of the database with 0367, 0368, 0463, 0475,
--- 0476 and 20261218160000 applied (Supabase auth/storage/realtime schemas present).
+-- 0476 and 20261218230100 applied (Supabase auth/storage/realtime schemas present).
 -- Synthetic household only; run on a throwaway copy, never on production.
 -- Every check raises on failure.
 \set ON_ERROR_STOP 1

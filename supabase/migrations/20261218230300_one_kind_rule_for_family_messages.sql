@@ -1,6 +1,6 @@
 -- One check on family_messages.kind, so 0163 can replay.
 --
--- 20261218160000 added a second check that names `kind`
+-- 20261218230100 added a second check that names `kind`
 -- (family_messages_bot_note_shape). 0163 finds "the" kind check by looking for
 -- one check whose definition mentions kind, drops it and adds
 -- family_messages_kind_check, so with two such checks a replay of 0163 drops

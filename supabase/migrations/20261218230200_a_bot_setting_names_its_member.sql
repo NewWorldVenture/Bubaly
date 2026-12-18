@@ -1,6 +1,6 @@
 -- A member's bot setting names its member, and a family delete finds the bot rows.
 --
--- Follow-up to 20261218160000 (a member's bot listens in the family chat):
+-- Follow-up to 20261218230100 (a member's bot listens in the family chat):
 --   * Each bot-setting policy now names the caller inline (the member row must
 --     be the caller's own, active, in this household) instead of going through a
 --     private helper the caller-naming probe cannot see. Same meaning as before:
