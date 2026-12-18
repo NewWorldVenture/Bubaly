@@ -273,6 +273,67 @@ describe('the trip confirmation import panel', () => {
       expect(region(screen(), t('tripImport.reviewConfirmationImport'))).toBeUndefined();
     });
 
+    it('CONTROL-16B48FF983E8 CONTROL-8F085F86AD2C a blank or impossible entry is explained in a plain sentence, never in the validator\u2019s own words, and is not sent', async () => {
+      // Nothing pasted yet: both buttons say what to do first.
+      await click(byName(screen(), t('tripImport.suggestFieldsFromThisText'), 'button'));
+      expect(alertText(screen())).toEqual(['Paste the confirmation text first.']);
+      await submit(form(screen()));
+      expect(alertText(screen())).toEqual(['Paste the confirmation text first.']);
+      change(labelled(screen(), t('tripImport.originalConfirmationText')).control, ' \n  ');
+      await click(byName(screen(), t('tripImport.suggestFieldsFromThisText'), 'button'));
+      expect(alertText(screen())).toEqual(['Paste the confirmation text first.']);
+
+      const problems: [string, string, string][] = [
+        ['tripImport.sourceTitle', '   ', 'Enter a source title.'],
+        ['tripImport.reservationName', '   ', 'Enter a reservation name.'],
+        ['tripImport.reservationType', ' ', 'Enter a reservation type.'],
+        ['tripImport.partySizeIfKnown', '0', 'Party size must be a whole number from 1 to 1,000.'],
+        ['tripImport.partySizeIfKnown', '5000', 'Party size must be a whole number from 1 to 1,000.'],
+        ['tripImport.partySizeIfKnown', '4.5', 'Party size must be a whole number from 1 to 1,000.'],
+      ];
+      const shown: string[][] = [];
+      for (const [label, typed] of problems) {
+        resetHookSlots(h.hooks);
+        change(labelled(await pasted(), t(label)).control, typed);
+        await submit(form(screen()));
+        shown.push(alertText(screen()));
+        expect(region(screen(), t('tripImport.reviewConfirmationImport'))).toBeUndefined();
+      }
+      expect(shown).toEqual(problems.map(([, , sentence]) => [sentence]));
+      expect(shown.flat().join(' ')).not.toMatch(/Too small|Too big|Invalid input|expected/);
+      expect(sent).toEqual([]);
+    });
+
+    it('CONTROL-16B48FF983E8 a second preview the route refuses withdraws the review already on screen instead of leaving it saveable', async () => {
+      const tree = await acknowledgedScreen();
+      expect(saveButton(tree).props.disabled).toBe(false);
+
+      server = () => reply({ error: 'conflict' }, 409);
+      await submit(form(tree));
+
+      const refused = screen();
+      expect(alertText(refused)).toEqual(['The trip changed, needs date/timezone setup, or this source was already imported. Request a fresh preview after reviewing the trip.']);
+      expect(region(refused, t('tripImport.reviewConfirmationImport'))).toBeUndefined();
+      expect(sent.map((body) => body.action)).toEqual(['preview', 'preview']);
+
+      // The same when the service is down: no stale review, and nothing claims a save is pending.
+      server = route;
+      await submit(form(refused));
+      tick(ticked(reviewOf(screen()), t('tripImport.iCheckedTheSourceTimeZone')).control, true);
+      server = () => reply({ error: 'unavailable' }, 503);
+      await submit(form(screen()));
+      const down = screen();
+      expect(alertText(down)).toEqual(['Confirmation import is temporarily unavailable.']);
+      expect(region(down, t('tripImport.reviewConfirmationImport'))).toBeUndefined();
+
+      // The next good preview starts clean: unticked, and offering a first save, not a retry.
+      server = route;
+      await submit(form(down));
+      const again = screen();
+      expect(ticked(reviewOf(again), t('tripImport.iCheckedTheSourceTimeZone')).control.props.checked).toBe(false);
+      expect(text(saveButton(again))).toBe('Save reservation and itinerary entry');
+    });
+
     it('CONTROL-1D7B9212671D CONTROL-33941AC47423 the "Source title" field starts as "Travel confirmation" and the title typed into it is the one previewed', async () => {
       const before = await pasted();
       const { label, control } = labelled(before, t('tripImport.sourceTitle'));
