@@ -14322,6 +14322,7 @@
   "survey.pleaseRefreshInAMoment": "Não está fechado — apenas não conseguimos aceder. Atualize dentro de momentos.",
   "survey.weCouldNotLoadThisSurvey": "Não foi possível carregar este inquérito",
   "surveyControls.deleteThisSurveyAndIts": "Eliminar este inquérito e as suas respostas?",
+  "surveyForm.couldNotSendYourFeedback": "Não foi possível enviar o seu comentário. Verifique a sua ligação e tente novamente.",
   "surveyForm.pleaseChooseARating": "Escolha uma avaliação.",
   "surveyForm.somethingWentWrong": "Ocorreu um problema.",
   "surveys.backToSurveys": "Voltar aos inquéritos",

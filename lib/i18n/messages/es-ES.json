@@ -14323,6 +14323,7 @@
   "survey.pleaseRefreshInAMoment": "No está cerrada, simplemente no hemos podido acceder. Actualiza en un momento.",
   "survey.weCouldNotLoadThisSurvey": "No hemos podido cargar esta encuesta",
   "surveyControls.deleteThisSurveyAndIts": "¿Eliminar esta encuesta y sus respuestas?",
+  "surveyForm.couldNotSendYourFeedback": "No se han podido enviar tus comentarios. Comprueba tu conexión e inténtalo de nuevo.",
   "surveyForm.pleaseChooseARating": "Elige una valoración.",
   "surveyForm.somethingWentWrong": "Ha ocurrido un problema.",
   "surveys.backToSurveys": "Volver a las encuestas",

@@ -32,7 +32,16 @@ export function SurveyForm(p: Props) {
     if (score === null) { setError(t('surveyForm.pleaseChooseARating')); return; }
     setError('');
     start(async () => {
-      const r = await submitResponseAction({ slug: p.slug, score, comment, email });
+      // A call that never reaches the server (offline, a new deploy) says so in
+      // the form and keeps the answers, instead of escaping to the route error
+      // page with everything the respondent typed.
+      let r: Awaited<ReturnType<typeof submitResponseAction>>;
+      try {
+        r = await submitResponseAction({ slug: p.slug, score, comment, email });
+      } catch {
+        setError(t('surveyForm.couldNotSendYourFeedback'));
+        return;
+      }
       if (r.ok) setDone(true); else setError(r.error ?? t('surveyForm.somethingWentWrong'));
     });
   }

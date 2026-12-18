@@ -14321,6 +14321,7 @@
   "survey.pleaseRefreshInAMoment": "Hij is niet gesloten — we konden hem alleen niet bereiken. Vernieuw zo meteen.",
   "survey.weCouldNotLoadThisSurvey": "We konden deze enquête niet laden",
   "surveyControls.deleteThisSurveyAndIts": "Deze enquête en de antwoorden verwijderen?",
+  "surveyForm.couldNotSendYourFeedback": "Je feedback kon niet worden verzonden. Controleer je verbinding en probeer het opnieuw.",
   "surveyForm.pleaseChooseARating": "Kies een beoordeling.",
   "surveyForm.somethingWentWrong": "Er ging iets mis.",
   "surveys.backToSurveys": "Terug naar enquêtes",

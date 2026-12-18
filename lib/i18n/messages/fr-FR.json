@@ -14323,6 +14323,7 @@
   "survey.pleaseRefreshInAMoment": "Il n’est pas fermé — nous n’avons simplement pas pu y accéder. Actualisez dans un instant.",
   "survey.weCouldNotLoadThisSurvey": "Nous n’avons pas pu charger ce sondage",
   "surveyControls.deleteThisSurveyAndIts": "Supprimer cette enquête et ses réponses ?",
+  "surveyForm.couldNotSendYourFeedback": "Votre retour n'a pas pu être envoyé. Vérifiez votre connexion et réessayez.",
   "surveyForm.pleaseChooseARating": "Veuillez choisir une note.",
   "surveyForm.somethingWentWrong": "Un problème est survenu.",
   "surveys.backToSurveys": "Retour aux enquêtes",

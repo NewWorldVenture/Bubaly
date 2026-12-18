@@ -14321,6 +14321,7 @@
   "survey.pleaseRefreshInAMoment": "Sie ist nicht geschlossen – wir konnten sie nur nicht erreichen. Bitte laden Sie die Seite gleich neu.",
   "survey.weCouldNotLoadThisSurvey": "Diese Umfrage konnte nicht geladen werden",
   "surveyControls.deleteThisSurveyAndIts": "Diese Umfrage und ihre Antworten löschen?",
+  "surveyForm.couldNotSendYourFeedback": "Ihr Feedback konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "surveyForm.pleaseChooseARating": "Bitte wählen Sie eine Bewertung.",
   "surveyForm.somethingWentWrong": "Etwas ist schiefgelaufen.",
   "surveys.backToSurveys": "Zurück zu den Umfragen",

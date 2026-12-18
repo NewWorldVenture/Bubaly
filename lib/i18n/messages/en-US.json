@@ -14534,6 +14534,7 @@
   "survey.pleaseRefreshInAMoment": "It is not closed — we just could not reach it. Please refresh in a moment.",
   "survey.weCouldNotLoadThisSurvey": "We could not load this survey",
   "surveyControls.deleteThisSurveyAndIts": "Delete this survey and its responses?",
+  "surveyForm.couldNotSendYourFeedback": "Your feedback could not be sent. Check your connection and try again.",
   "surveyForm.pleaseChooseARating": "Please choose a rating.",
   "surveyForm.somethingWentWrong": "Something went wrong.",
   "surveys.backToSurveys": "Back to surveys",

@@ -218,4 +218,28 @@ describe('the public survey form', () => {
     expect(action.submitResponseAction).toHaveBeenCalledTimes(3);
     expect(has(screen(), 'Thanks, we read every answer.')).toBe(true);
   });
+
+  it('CONTROL-C38050D8C8F7 Submit feedback that cannot reach the server says so in the form and keeps the answers', async () => {
+    action.submitResponseAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(screen(), '6', 'button'));
+    change(field(screen(), 'What could we do better?', 'textarea'), 'Open on Saturdays');
+    change(field(screen(), t('sSurveyForm.emailOptional'), 'input'), 'cy@example.org');
+    await click(submitButton(screen()));
+    let tree = screen();
+    // The failure stays on this page: nothing escapes to the route error page.
+    expect(x.escaped).toEqual([]);
+    expect(has(tree, t('surveyForm.couldNotSendYourFeedback'))).toBe(true);
+    expect(submitButton(tree).props.disabled).toBe(false);
+    expect(field(tree, 'What could we do better?', 'textarea').props.value).toBe('Open on Saturdays');
+    expect(field(tree, t('sSurveyForm.emailOptional'), 'input').props.value).toBe('cy@example.org');
+    expect(ratings(tree).filter((node) => node.props['aria-pressed'] === true).map((node) => text(node))).toEqual(['6']);
+
+    // Trying again once the connection is back sends the same answers.
+    await click(submitButton(tree));
+    expect(action.submitResponseAction).toHaveBeenLastCalledWith({
+      slug: 'clinic-visit', score: 6, comment: 'Open on Saturdays', email: 'cy@example.org',
+    });
+    tree = screen();
+    expect(has(tree, 'Thanks, we read every answer.')).toBe(true);
+  });
 });
