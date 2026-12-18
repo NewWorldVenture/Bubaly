@@ -2,6 +2,9 @@
 create schema bubaly_bot_private;
 revoke all on schema bubaly_bot_private from public, anon, authenticated, service_role;
 
+-- Account-scoped eligibility (including a sticky child hold) lives only while
+-- the Auth account exists. Family deletion does not erase a surviving account
+-- or clear its hold; account hard deletion cascades this row without retention.
 create table bubaly_bot_private.personal_bot_admissions (
   account_id uuid primary key references auth.users (id) on delete cascade,
   first_observed_at timestamptz not null default statement_timestamp(),

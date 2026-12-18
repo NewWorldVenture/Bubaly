@@ -1,9 +1,11 @@
 -- Server-only immutable operation/outbox. This does not change existing tool
--- reservations or their domain-effect uniqueness constraints.
+-- reservations or their domain-effect uniqueness constraints. Immutability is
+-- for live parents, not a retention exception: normal account/family erasure
+-- removes the corresponding operations (see family-erasure-leaves-nothing).
 CREATE TABLE public.bubaly_runtime_operations (
   operation_key text PRIMARY KEY,
-  family_id uuid NOT NULL REFERENCES public.families(id),
-  actor_user_id uuid NOT NULL REFERENCES auth.users(id),
+  family_id uuid NOT NULL REFERENCES public.families(id) ON DELETE CASCADE,
+  actor_user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   run_id uuid NOT NULL,
   step_id uuid NOT NULL,
   operation jsonb NOT NULL,
@@ -12,6 +14,9 @@ CREATE TABLE public.bubaly_runtime_operations (
   created_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE(family_id,actor_user_id,run_id,step_id)
 );
+-- The composite unique index already leads on family_id; account erasure
+-- also needs a leading actor index rather than scanning every household.
+CREATE INDEX bubaly_runtime_operations_actor_idx ON public.bubaly_runtime_operations(actor_user_id);
 ALTER TABLE public.bubaly_runtime_operations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.bubaly_runtime_operations FORCE ROW LEVEL SECURITY;
 REVOKE ALL ON public.bubaly_runtime_operations FROM PUBLIC,anon,authenticated;

@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { createClient } from '@supabase/supabase-js';
+import { requireLocalOrigin } from './durable-session';
 
 /** Secrets remain in an untracked local fixture file, never reports or browser. */
 export function runtimeFixture() {
@@ -22,5 +24,9 @@ export function runtimeFixture() {
     if (!response.ok) throw new Error('Private fixture control failed: ' + response.status);
     return response.json();
   }
-  return { sql, control };
+  const admin = createClient(requireLocalOrigin(config.appEnv.NEXT_PUBLIC_SUPABASE_URL), config.serviceKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+    global: { fetch: (input, init) => fetch(input, { ...init, redirect: 'error' }) },
+  });
+  return { sql, control, admin };
 }

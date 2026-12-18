@@ -17998,35 +17998,39 @@
     {
       "filename": "20261217120000_bubaly_runtime_operations.sql",
       "version": "20261217120000",
-      "sha256": "bdf8c661fb87b00d5dc922383a2aa93eff41d95adee593fcd50b38d73377ffa7",
+      "sha256": "d4008fbdb95fa1266bb337190be684af6dfbf6c1d394de91c5344d62c916a9b4",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
-          "statement": "ALTER TABLE",
-          "line": 15
+          "statement": "CREATE INDEX",
+          "line": 19
         },
         {
           "statement": "ALTER TABLE",
-          "line": 16
+          "line": 20
+        },
+        {
+          "statement": "ALTER TABLE",
+          "line": 21
         },
         {
           "statement": "REVOKE",
-          "line": 17
+          "line": 22
         },
         {
           "statement": "GRANT",
-          "line": 18
+          "line": 23
         },
         {
           "statement": "REVOKE",
-          "line": 31
+          "line": 36
         }
       ]
     },
     {
       "filename": "20261217120100_personal_bot_admission.sql",
       "version": "20261217120100",
-      "sha256": "1e43ed49c04f31404c747d90e396d774cadb763ea39eb1121b31e937dc941030",
+      "sha256": "9b97f64a879a51963fc4c3613f7b29636d64c051c4fa39ff689e4e31baedd08e",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18035,31 +18039,31 @@
         },
         {
           "statement": "ALTER TABLE",
-          "line": 10
+          "line": 13
         },
         {
           "statement": "REVOKE",
-          "line": 11
+          "line": 14
         },
         {
           "statement": "SECURITY DEFINER",
-          "line": 19
+          "line": 22
         },
         {
           "statement": "REVOKE",
-          "line": 48
+          "line": 51
         },
         {
           "statement": "SECURITY DEFINER",
-          "line": 62
+          "line": 65
         },
         {
           "statement": "REVOKE",
-          "line": 73
+          "line": 76
         },
         {
           "statement": "GRANT",
-          "line": 74
+          "line": 77
         }
       ]
     }

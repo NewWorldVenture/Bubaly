@@ -37,7 +37,7 @@ Never commit private fixture JSON, email confirmation links, access tokens, cred
 
 ## Rollback
 
-Disable new runtime admissions first; preserve immutable operations, task IDs and receipts for reconciliation. Do not retry an uncertain task under a new key. Drain native jobs and reconcile effects before rolling API/worker binaries back. Revoke the dedicated app-signing key and lifecycle login if disabling the peer. Preserve existing bot ownership/Studio revisions. Do not drop either outbox or binding tables during rollback. Restore compatible web binaries and reviewed configuration; use forward database corrections rather than destructive automatic down migrations. Never remove sticky child restrictions as part of rollback.
+Disable new runtime admissions first; preserve immutable operations, task IDs and receipts for reconciliation while their account and family still exist. This rollback guidance never overrides normal account/family erasure. Do not retry an uncertain task under a new key. Drain native jobs and reconcile effects before rolling API/worker binaries back. Revoke the dedicated app-signing key and lifecycle login if disabling the peer. Preserve existing bot ownership/Studio revisions. Do not drop either outbox or binding tables during rollback. Restore compatible web binaries and reviewed configuration; use forward database corrections rather than destructive automatic down migrations. Never remove sticky child restrictions as part of rollback.
 
 ## Automated private gate
 
@@ -48,3 +48,12 @@ Run `BUBALY_INTEGRATION_FIXTURE=... npx playwright test -c playwright.bot-integr
 Local fixes necessary for this sandbox included a consistent `localhost` web origin, the normal GoTrue JWT issuer setting, gateway CORS/HEAD forwarding, and creating the Graphile schema before provisioning its runtime grants. Authentication checks were retained.
 
 Runtime configuration is mandatory at the canonical AI write gate: missing peer configuration rejects the write before any domain effect. Existing request retries retain their key; an unavailable peer or unconfirmed receipt never enables local execution. `tests/bubaly-runtime-required.test.ts` covers the missing-configuration denial.
+
+
+## Account and family erasure
+
+The existing family-erasure policy requires cascades for family-scoped tables except its explicitly named retention exceptions. Bot operations are not an exception. Both operation parent foreign keys use ON DELETE CASCADE; deleting an Auth account removes only that actor's operation rows and private admission, while deleting a family removes its operation rows without deleting surviving Auth accounts or other families. A surviving account's private admission/child hold is account-scoped and is not cleared by family erasure. The actor index supports account cleanup; the existing unique index already leads on family_id.
+
+An in-flight dispatch does not hold a database transaction open. Its late acknowledgment must update exactly one existing operation row; after parent erasure it updates none and the adapter rejects before the effect gate. A stale retry revalidates membership/account and cannot recreate a row referencing an erased parent. The existing canonical grocery family/list/created_by foreign keys also serialize parent deletion versus insertion: an insert after deletion fails, and an insert committed before erasure follows the existing CASCADE/SET NULL domain policy. No new upsert fallback, parent resurrection, or cross-member cleanup is introduced.
+
+Regression coverage: docs/audit/bubaly-runtime-erasure-check.sql exercises account/family cascades, survivor isolation, late acknowledgment, late effect FK refusal and retry refusal in real PostgreSQL; tests/bubaly-runtime-erasure.test.ts holds a valid native response across account/family erasure and includes a successful live-parent control; tests/e2e/bubaly-runtime-erasure.spec.ts uses real GoTrue admin deletion and service-role family deletion. The migrations remain unapplied to production and are edited directly.
