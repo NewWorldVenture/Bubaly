@@ -23,7 +23,11 @@ const router = vi.hoisted(() => ({ refresh: vi.fn() }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The confirm dialog: answers what the test sets, and records what it was asked.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string; destructive?: boolean }[]);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: (typeof asked)[number]) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/app/(app)/marketplace/auctions/actions', () => actions);
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
@@ -138,6 +142,7 @@ beforeEach(() => {
   h.confirmAnswer = true;
   h.timeZone = 'UTC';
   subscriptions.length = 0;
+  asked.length = 0;
   actions.placeBidAction.mockReset();
   actions.buyNowAction.mockReset();
   router.refresh.mockReset();
@@ -314,6 +319,47 @@ describe('the auction box on another family\'s listing', () => {
     expect(router.refresh).toHaveBeenCalledTimes(1);
     tree = screen();
     expect(has(tree, '$10.00')).toBe(true);
+  });
+
+  it('Buy it now asks first, naming the price, and Cancel buys nothing', async () => {
+    let tree = mount(UNBID);
+    h.confirmAnswer = false;
+    await click(byName(tree, t('auctionPanel.buyItNowForAmount', { amount: '$50.00' }), 'button'));
+    await settle();
+
+    expect(asked).toHaveLength(1);
+    expect(asked[0].title).toBe(t('auctionPanel.buyNowQ', { amount: '$50.00' }));
+    expect(asked[0].title).toBe('Buy it now for $50.00?');
+    expect(asked[0].body).toBe(t('auctionPanel.buyNowBody'));
+    expect(asked[0].confirmLabel).toBe('Buy it now');
+    expect(actions.buyNowAction).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    tree = screen();
+    expect(byName(tree, t('auctionPanel.buyItNowForAmount', { amount: '$50.00' }), 'button').props.disabled).toBe(false);
+
+    // Saying yes the second time buys it.
+    h.confirmAnswer = true;
+    actions.buyNowAction.mockResolvedValue({ ok: true, data: { orderId: 'order-1' } });
+    await click(byName(tree, t('auctionPanel.buyItNowForAmount', { amount: '$50.00' }), 'button'));
+    await settle();
+    expect(asked).toHaveLength(2);
+    expect(actions.buyNowAction).toHaveBeenCalledWith(LISTING);
+  });
+
+  it('after Buy it now the panel stops offering the auction it just ended', async () => {
+    let tree = mount(UNBID);
+    actions.buyNowAction.mockImplementation(async () => {
+      Object.assign(db.table('marketplace_listings')[0], { status: 'claimed' });
+      return { ok: true, data: { orderId: 'order-1' } };
+    });
+    await click(byName(tree, t('auctionPanel.buyItNowForAmount', { amount: '$50.00' }), 'button'));
+    await settle();
+    expect(h.toasts.success).toEqual([t('auctionPanel.boughtCheckYourOrdersTo')]);
+
+    tree = screen();
+    expect(has(tree, t('auctionPanel.buyItNowForAmount', { amount: '$50.00' }))).toBe(false);
+    expect(nodes(tree).filter((node) => node.type === 'button')).toHaveLength(0);
+    expect(inputs(tree)).toHaveLength(0);
   });
 
   it('Buy it now the server refuses shows the reason', async () => {
