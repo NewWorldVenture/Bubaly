@@ -206,4 +206,31 @@ describe('Before you buy', () => {
     expect(screen).not.toContain('Studio headphones');
     expect(screen).toContain('Electronics: $100 of $800 used · $580.50 left after this.');
   });
+  it('CONTROL-59BFC1C5C0C7 reopening after the wish changed asks about the wish as it is now, not the old answer', async () => {
+    advise
+      .mockResolvedValueOnce(answered(advice()))
+      .mockResolvedValueOnce(answered(advice({
+        verdict: 'clear', reason: 'clear', duplicates: [], alreadyOnList: [], preferences: [], priceCents: 3000,
+        budget: { category: 'Electronics', limitCents: 50000, spentCents: 45000, remainingBeforeCents: 5000, remainingAfterCents: 2000, verdict: 'clear', unbudgeted: false },
+      })));
+    const first = await openPanel();
+    expect(text(first)).toContain('This needs a decision');
+    (dialogs(first)[0].props.onClose as () => void)();
+
+    // The wish's owner cut the price; the list re-read and the card re-rendered.
+    const edited: PanelProps = { ...WISH, text: 'Noise cancelling earbuds', priceDollars: 30 };
+    await click(trigger(view(edited)));
+    view(edited);
+    await new Promise((r) => setTimeout(r, 0));
+    const reopened = view(edited);
+    expect(advise).toHaveBeenCalledTimes(2);
+    expect(advise).toHaveBeenLastCalledWith({
+      text: 'Noise cancelling earbuds', priceDollars: 30, url: 'https://shop.example/hp', excludeWishId: 'wish-7',
+    });
+    const screen = text(reopened);
+    expect(screen).toContain('Noise cancelling earbuds');
+    expect(screen).toContain('Nothing in the way');
+    expect(screen).not.toContain('This needs a decision');
+    expect(screen).toContain('Electronics: $450 of $500 used · $20 left after this.');
+  });
 });

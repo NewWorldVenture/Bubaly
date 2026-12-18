@@ -89,26 +89,32 @@ export function BeforeYouBuy({ text, priceDollars, url, wishId, className }: Pro
   const usd = usdIn(locale.code);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<BeforeYouBuyResult | null>(null);
+  // The answer remembers which wish it was for. A card re-renders with a new
+  // title or price when the list re-reads; an answer about the old one is not
+  // an answer about this one, so it is dropped and the panel asks again.
+  const askedAbout = JSON.stringify([text, priceDollars ?? null, url ?? null, wishId ?? null]);
+  const [answer, setAnswer] = useState<{ for: string; result: BeforeYouBuyResult } | null>(null);
+  const result = answer && answer.for === askedAbout ? answer.result : null;
 
   const run = useCallback(async () => {
     setLoading(true);
     try {
-      setResult(
-        await adviseBeforeBuying({
+      setAnswer({
+        for: askedAbout,
+        result: await adviseBeforeBuying({
           text,
           priceDollars: priceDollars ?? null,
           url: url ?? null,
           excludeWishId: wishId ?? null,
         }),
-      );
+      });
     } catch (err) {
       console.error('[purchase-advisor] advice request failed', err);
-      setResult({ ok: false, error: t('beforeYouBuy.couldNotCheckThisPurchase') });
+      setAnswer({ for: askedAbout, result: { ok: false, error: t('beforeYouBuy.couldNotCheckThisPurchase') } });
     } finally {
       setLoading(false);
     }
-  }, [text, priceDollars, url, wishId, t]);
+  }, [askedAbout, text, priceDollars, url, wishId, t]);
 
   useEffect(() => {
     if (open && !result && !loading) void run();
