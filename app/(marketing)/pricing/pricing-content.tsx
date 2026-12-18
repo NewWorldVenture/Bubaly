@@ -381,7 +381,7 @@ function CaseStudyCards({ caseStudies }: { caseStudies: PricingCaseStudy[] }) {
 // default, directly under the six-row summary. <details>/<summary> exposes its
 // expanded state to assistive technology on its own, keeps the table in the
 // server-rendered page (crawlers and the admin's live tiers still read it),
-// and adds no <button> — every button on /pricing changes the billing period.
+// and adds no button element: every button on /pricing changes the billing period.
 function FeatureMatrixTable({ matrix }: { matrix: FeatureMatrix }) {
   const tr = useTranslations();
   if (matrix.length === 0) return null;
@@ -437,7 +437,7 @@ function PlanDifference({ rows, matrix }: { rows: PlanDifferenceRow[]; matrix: F
       <h2 id="plan-difference-title" className="text-center text-2xl font-black">{tr('pricingContent.differenceTitle')}</h2>
       <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/60">{tr('pricingContent.differenceIntro')}</p>
       {rows.length > 0 && (
-        <div className="mx-auto mt-6 max-w-2xl overflow-hidden rounded-2xl border border-white/10">
+        <div className="mx-auto mt-6 max-w-2xl overflow-x-auto rounded-2xl border border-white/10">
           <table className="w-full text-sm" data-testid="pricing-plan-difference">
             <thead>
               <tr className="border-b border-white/10 bg-white/[0.03]">
@@ -501,7 +501,7 @@ function PlanPromises() {
   const tr = useTranslations();
   return (
     <section className="mt-6" aria-label={tr('pricingContent.promisesLabel')} data-testid="pricing-promises">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {PROMISES.map(({ icon: Icon, titleKey, bodyKey }) => (
           <li key={titleKey} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <Icon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />

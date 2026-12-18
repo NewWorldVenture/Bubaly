@@ -24,6 +24,7 @@ import {
   planIncludes,
 } from '@/lib/marketing/plan-difference';
 import { computeEntitlement } from '@/lib/server/entitlement';
+import { at } from './helpers/source-order';
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: () => {}, push: () => {}, replace: () => {} }),
@@ -104,9 +105,8 @@ describe('the full matrix sits behind "See every feature"', () => {
   const html = render('en-US', createElement(PricingContent, { featureMatrix: matrix, planDifference: planDifferenceRows(defaults()) }));
 
   it('renders the six-row summary above a closed disclosure', () => {
-    const summaryAt = html.indexOf('data-testid="pricing-plan-difference"');
-    const detailsAt = html.indexOf('<details');
-    expect(summaryAt).toBeGreaterThan(-1);
+    const summaryAt = at(html, 'data-testid="pricing-plan-difference"');
+    const detailsAt = at(html, '<details');
     expect(detailsAt).toBeGreaterThan(summaryAt);
     for (const row of PLAN_DIFFERENCE_ROWS) expect(html).toContain(en[row.labelKey].replace(/'/g, '&#x27;'));
     // Closed by default: no `open` attribute on the <details>.
@@ -116,8 +116,9 @@ describe('the full matrix sits behind "See every feature"', () => {
   });
 
   it('keeps the table in the markup, inside the disclosure', () => {
-    const detailsAt = html.indexOf('<details');
+    const detailsAt = at(html, '<details');
     const closeAt = html.indexOf('</details>', detailsAt);
+    expect(closeAt).toBeGreaterThan(detailsAt);
     const inside = html.slice(detailsAt, closeAt);
     expect(inside).toContain('<table');
     expect(inside).toContain('Daily Briefing');
@@ -130,9 +131,11 @@ describe('the full matrix sits behind "See every feature"', () => {
   });
 
   it('shows the promises next to the plan cards', () => {
-    const promisesAt = html.indexOf('data-testid="pricing-promises"');
-    expect(promisesAt).toBeGreaterThan(html.lastIndexOf('/signup?plan=plus'));
-    expect(promisesAt).toBeLessThan(html.indexOf('data-testid="pricing-plan-difference"'));
+    const promisesAt = at(html, 'data-testid="pricing-promises"');
+    const plusCardAt = at(html, '/signup?plan=plus');
+    const differenceAt = at(html, 'data-testid="pricing-plan-difference"');
+    expect(promisesAt).toBeGreaterThan(plusCardAt);
+    expect(promisesAt).toBeLessThan(differenceAt);
     for (const key of ['promiseNoCardTitle', 'promiseAfterTrialTitle', 'promiseCancelTitle', 'promiseExportTitle']) {
       expect(html).toContain(en[`pricingContent.${key}`].replace(/'/g, '&#x27;'));
     }
