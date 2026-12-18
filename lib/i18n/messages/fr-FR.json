@@ -17535,5 +17535,7 @@
   "botCatalog.personal": "Bots personnels",
   "botCatalog.privacy": "Les bots personnels sont distincts de la hiérarchie familiale. Les conversations privées ne sont pas affichées ici.",
   "botCatalog.back": "Retour",
-  "botCatalog.notice": "Ce catalogue présente des rôles, pas les bots actifs. Il ne permet ni de modifier ni de recréer les bots."
+  "botCatalog.notice": "Ce catalogue présente des rôles, pas les bots actifs. Il ne permet ni de modifier ni de recréer les bots.",
+  "familyOs.couldNotFinishNothingWasAdded": "Bubaly n’a pas pu terminer cela pour le moment. Rien n’a été ajouté.",
+  "familyOs.tellBubalyWhatYouNeed": "Dites à Bubaly ce dont vous avez besoin, en 2 000 caractères maximum."
 }

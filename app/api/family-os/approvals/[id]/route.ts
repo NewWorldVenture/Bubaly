@@ -3,6 +3,7 @@
 // The Chief of Staff checks the decider and re-checks the time before writing.
 import { NextResponse, type NextRequest } from 'next/server';
 import { getUserContext } from '@/lib/supabase/auth';
+import { getTranslations } from '@/lib/i18n/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { readBoundedRequestJson, MAX_SMALL_JSON_BYTES } from '@/lib/server/bounded-request-body';
 import { decideFamilyPlan } from '@/lib/family-os/server';
@@ -12,6 +13,7 @@ export const runtime = 'nodejs';
 const noStore = { 'cache-control': 'no-store' };
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const t = await getTranslations();
   if (request.headers.get('origin') !== new URL(request.url).origin) return NextResponse.json({ ok: false, code: 'cross_site' }, { status: 403, headers: noStore });
   const ctx = await getUserContext();
   if (!ctx || 'needsFamily' in ctx) return NextResponse.json({ ok: false, code: 'unauthenticated' }, { status: 401, headers: noStore });
@@ -25,6 +27,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const result = decideResponse(answer.result);
     return NextResponse.json({ ok: result.status !== 'error', ...result }, { status: result.status === 'error' ? 409 : 200, headers: noStore });
   } catch {
-    return NextResponse.json({ ok: false, code: 'unavailable', message: 'Bubaly could not finish that just now. Nothing was added.' }, { status: 503, headers: noStore });
+    return NextResponse.json({ ok: false, code: 'unavailable', message: t('familyOs.couldNotFinishNothingWasAdded') }, { status: 503, headers: noStore });
   }
 }
