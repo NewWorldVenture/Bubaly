@@ -264,7 +264,7 @@ describe('recalling', () => {
     // Both swim memories lead; unrelated household facts trail, in similarity order.
     expect(new Set(ids.slice(0, 2))).toEqual(new Set(['swim', 'child-secret']));
     const sims = out.memories.map((m) => m.similarity);
-    expect(sims).toEqual([...sims].sort((a, b) => b - a));
+    expect(sims).toEqual([...sims].sort((a, b) => (b ?? 0) - (a ?? 0)));
     // The parent reads the child's private memory (a guardian), never the adult's,
     // never a proposal, an expired memory or another family's.
     expect(ids).toContain('child-secret');
