@@ -29,9 +29,9 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | The fix for main's unit tests | Account A | #1267 | Closed 2026-12-18 22:20 UTC: main already has all of it (through #1246 and B's CI work, typecheck cap 8,192 MB), so nothing was left to merge | None |
 | Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
 | The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
-| Family chat bots | Account A | #1253 | Open | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349` |
+| Family chat bots | Account A | #1253 merged then reverted (5365b198); re-land PR to follow | Reverted 22:43 UTC: the production build ran out of memory with it (main is already at the build's memory edge). Re-lands once the build has room. | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349`, `20261218194147`. Pending: `20261218200000_one_kind_rule_for_family_messages` (same meaning, needs a Supabase approval) |
 | Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
-| Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194147`, `20261218194206` |
+| Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194206` |
 | Linked families | Account A | #1244 | Open | Applied: `20261218155756` |
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
 | Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
