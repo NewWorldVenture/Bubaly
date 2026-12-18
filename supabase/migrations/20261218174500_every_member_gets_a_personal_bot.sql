@@ -233,9 +233,19 @@ begin
   end if;
 
   if leaving then
-    update public.family_os_member_bots
-       set paused = true, retired_at = coalesce(retired_at, now()), share_free_busy = false
-     where member_id = new.id;
+    -- A removal can change the role in the same statement, so the bot is
+    -- also brought inside the new role's limits, or the limits trigger would
+    -- refuse the retirement and with it the removal.
+    update public.family_os_member_bots b
+       set paused = true, retired_at = coalesce(b.retired_at, now()), share_free_busy = false,
+           permission_level = case
+             when public.member_bot_level_rank(b.permission_level)
+                  > public.member_bot_level_rank(public.member_bot_ceiling(new.role::text, b.permission_ceiling))
+             then public.member_bot_ceiling(new.role::text, b.permission_ceiling)
+             else b.permission_level end,
+           focus_areas = array(select unnest(b.focus_areas)
+                               intersect select unnest(public.member_bot_role_areas(new.role::text)))
+     where b.member_id = new.id;
     -- Real addresses and numbers go back so nobody else's mail or texts reach
     -- a member who left. Demo rows stay as they are: they route nothing, and
     -- 20261218130000 ties status 'demo' to provider 'demo', so a demo row
