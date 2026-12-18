@@ -130,14 +130,27 @@ function formData(formNode: Node, typed: Record<string, string>, ticked: string[
   return data;
 }
 
-/** Press Save: the form's own submit button submits the form's values. */
-async function save(tree: ReactNode, typed: Record<string, string>, ticked: string[] = []): Promise<void> {
+/**
+ * Press Save: the form's own submit button submits the form. The handler reads
+ * `new FormData(event.currentTarget)`, so that hands it the form's values; the
+ * returned flag says whether the handler kept the browser from submitting.
+ */
+async function save(tree: ReactNode, typed: Record<string, string>, ticked: string[] = []): Promise<{ prevented: boolean }> {
   const formNode = form(tree);
   const button = byName(formNode, /Save/, 'button');
   expect(button.props.type).toBe('submit');
   expect(button.props.disabled).toBe(false);
-  await (formNode.props.action as (data: FormData) => unknown)(formData(formNode, typed, ticked));
+  const data = formData(formNode, typed, ticked);
+  const RealFormData = globalThis.FormData;
+  let prevented = false;
+  globalThis.FormData = function FormData() { return data; } as unknown as typeof globalThis.FormData;
+  try {
+    await (formNode.props.onSubmit as (event: unknown) => unknown)({ preventDefault() { prevented = true; }, currentTarget: {} });
+  } finally {
+    globalThis.FormData = RealFormData;
+  }
   await settle();
+  return { prevented };
 }
 
 const deferred = <T,>() => {
@@ -323,5 +336,48 @@ describe('the family quick add', () => {
     expect(nodes(accepted).filter((node) => node.props.role === 'alert')).toHaveLength(0);
     expect(byName(accepted, 'Saved', 'button').props.disabled).toBe(true);
     expect(action.createFamilyRecord).toHaveBeenCalledTimes(2);
+  });
+
+  it('CONTROL-1E19A9892C53 a save the server refuses keeps what the member typed in the form', async () => {
+    // React 19 resets every uncontrolled field of a form whose `action` is a
+    // function the moment it is submitted (react-dom startHostTransition ->
+    // requestFormReset), so a refused save would show its error over an empty
+    // form. The form submits through onSubmit and keeps the browser's own
+    // submission (and React's reset) from running.
+    action.createFamilyRecord.mockResolvedValueOnce({ ok: false, error: 'Title is too long.' });
+    const open = await openForm();
+    const formNode = form(open);
+    expect(typeof formNode.props.action).not.toBe('function');
+    const { prevented } = await save(open, { title: 'A very long title', signal_type: 'travel', notes: 'Kept' });
+    expect(prevented).toBe(true);
+    expect(action.createFamilyRecord.mock.calls[0][1]).toMatchObject({ title: 'A very long title', notes: 'Kept' });
+    const refused = screen();
+    expect(text(nodes(refused).find((node) => node.props.role === 'alert')).trim()).toBe('Title is too long.');
+    // The same form element stays mounted with the member's fields in it.
+    expect(field(refused, 'Title').props.name).toBe('title');
+    expect(field(refused, 'Notes').props.name).toBe('notes');
+  });
+
+  it('CONTROL-1E19A9892C53 CONTROL-4C43B88FF598 a save that cannot reach the server says so in the form and leaves Save usable', async () => {
+    action.createFamilyRecord.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const open = await openForm();
+    await save(open, { title: 'Offline', signal_type: 'travel' });
+    // Nothing escapes to the route error page.
+    expect(x.escaped).toEqual([]);
+    const failed = screen();
+    const alert = nodes(failed).find((node) => node.props.role === 'alert');
+    expect(text(alert).trim()).toBe(t('quickAdd.couldNotReachServer'));
+    expect(t('quickAdd.couldNotReachServer')).toBe('Could not save. Check your connection and try again.');
+    expect(form(failed)).toBeDefined();
+    expect(byName(failed, 'Save', 'button').props.disabled).toBe(false);
+    expect(router.refresh).not.toHaveBeenCalled();
+    expect(phases()).toEqual(['started']);
+
+    // Once the connection is back, the same Save goes through.
+    await save(failed, { title: 'Offline', signal_type: 'travel' });
+    const saved = screen();
+    expect(nodes(saved).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+    expect(byName(saved, 'Saved', 'button').props.disabled).toBe(true);
+    expect(router.refresh).toHaveBeenCalledTimes(1);
   });
 });

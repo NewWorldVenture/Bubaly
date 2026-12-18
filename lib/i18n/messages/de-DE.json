@@ -11965,6 +11965,7 @@
   "quickActions.unlockMore": "Mehr freischalten",
   "quickActions.useTheFamilyDefaultForEveryone": "Den Familienstandard für alle verwenden",
   "quickAdd.cancel": "Abbrechen",
+  "quickAdd.couldNotReachServer": "Speichern fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
   "quickAdd.wholeFamily": "Ganze Familie",
   "quickCapture.adds": "Fügt hinzu",
   "quickCapture.cancel": "Abbrechen",

@@ -11965,6 +11965,7 @@
   "quickActions.unlockMore": "Meer ontgrendelen",
   "quickActions.useTheFamilyDefaultForEveryone": "De gezinsstandaard voor iedereen gebruiken",
   "quickAdd.cancel": "Annuleren",
+  "quickAdd.couldNotReachServer": "Opslaan mislukt. Controleer je verbinding en probeer het opnieuw.",
   "quickAdd.wholeFamily": "Hele gezin",
   "quickCapture.adds": "Voegt toe",
   "quickCapture.cancel": "Annuleren",

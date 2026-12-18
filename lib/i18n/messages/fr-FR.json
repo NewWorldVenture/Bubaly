@@ -11967,6 +11967,7 @@
   "quickActions.unlockMore": "Débloquer plus",
   "quickActions.useTheFamilyDefaultForEveryone": "Utiliser la valeur par défaut de la famille pour tous",
   "quickAdd.cancel": "Annuler",
+  "quickAdd.couldNotReachServer": "Impossible d'enregistrer. Vérifiez votre connexion et réessayez.",
   "quickAdd.wholeFamily": "Toute la famille",
   "quickCapture.adds": "Ajoute",
   "quickCapture.cancel": "Annuler",

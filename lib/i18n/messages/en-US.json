@@ -12142,6 +12142,7 @@
   "quickActions.unlockMore": "Unlock more",
   "quickActions.useTheFamilyDefaultForEveryone": "Use the family default for everyone",
   "quickAdd.cancel": "Cancel",
+  "quickAdd.couldNotReachServer": "Could not save. Check your connection and try again.",
   "quickAdd.wholeFamily": "Whole family",
   "quickCapture.adds": "Adds",
   "quickCapture.cancel": "Cancel",

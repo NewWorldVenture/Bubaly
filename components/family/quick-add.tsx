@@ -3,7 +3,7 @@
 // Submits through the whitelisted createFamilyRecord server action, so every
 // write is validated + RLS-isolated on the server. Renders loading / error /
 // success states inline.
-import { useState, useTransition } from 'react';
+import { useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Plus, Loader2, Check, X } from 'lucide-react';
 import { createFamilyRecord } from '@/lib/family/actions';
@@ -50,6 +50,14 @@ export function QuickAdd({
   function openForm() { setOpen(true); journey.start(); }
   function cancelForm() { setOpen(false); journey.abandon(); }
 
+  // onSubmit, not a function `action`: React resets every uncontrolled field of
+  // a form whose action is a function as soon as it is submitted, so a save the
+  // server refused would show its error over an emptied form.
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    submit(new FormData(event.currentTarget));
+  }
+
   function submit(formData: FormData) {
     setError(null);
     const values: Record<string, unknown> = {};
@@ -62,7 +70,15 @@ export function QuickAdd({
       }
     }
     start(async () => {
-      const res = await createFamilyRecord(table, values);
+      // A call that never reaches the server (offline, a new deploy) says so in
+      // the form instead of escaping to the route error page.
+      let res: Awaited<ReturnType<typeof createFamilyRecord>>;
+      try {
+        res = await createFamilyRecord(table, values);
+      } catch {
+        setError(t('quickAdd.couldNotReachServer'));
+        return;
+      }
       if (res.ok) {
         journey.complete();
         setDone(true);
@@ -91,7 +107,7 @@ export function QuickAdd({
 
   return (
     <form
-      action={submit}
+      onSubmit={onSubmit}
       className="w-full rounded-2xl border border-border bg-surface/60 p-4 space-y-3"
     >
       <div className="flex items-center justify-between">
