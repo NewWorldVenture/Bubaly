@@ -36,7 +36,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
 | Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
-| Call screening | Account A | #1245 merged 2026-12-18 21:04 UTC | Live: screening, parent handoff, text routing, recording notice. Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on` | Applied: `20261218162505` |
+| Call screening | Account A | #1245 merged 21:04 UTC, reverted 21:07 (production builds ran out of memory); re-landed without the /guardian/demo page as #1291, 21:42 UTC | Live on bubaly.com (deploy READY). Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on`. The production build is close to Vercel's memory limit (local peak about 6.2 GB): a heads-up for whoever owns deploy health | Applied: `20261218162505` |
 | Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |
 | Mobile fixes | Account A | #1273 | Open | None |
 | Snap a photo | Account A | #1252 | Open | None |
