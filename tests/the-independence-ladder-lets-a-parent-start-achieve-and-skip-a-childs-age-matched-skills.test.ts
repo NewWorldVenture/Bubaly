@@ -26,6 +26,7 @@ const io = vi.hoisted(() => ({
   start: null as unknown as Mock<(memberId: string, title: string) => Promise<Result>>,
   achieve: null as unknown as Mock<(id: string, evidence?: string) => Promise<Result>>,
   skip: null as unknown as Mock<(id: string) => Promise<Result>>,
+  asked: [] as { title: string; body?: string; confirmLabel?: string }[],
 }));
 
 // useTransition with a real pending flag: true from `start` until the work it
@@ -42,6 +43,11 @@ vi.mock('react', async (original) => {
 });
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
+// useConfirm, recording each question as the reader would see it.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { io.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => io.refresh(), push: () => {} }) }));
 vi.mock('@/app/(app)/dashboard/independence/actions', () => ({
@@ -103,6 +109,9 @@ beforeEach(() => {
   h.toasts = { success: [], error: [] };
   h.timeZone = 'UTC';
   rows = ROWS;
+  Object.assign(h.app, { familyId: FAMILY, role: 'parent' });
+  h.confirmAnswer = true;
+  io.asked = [];
   io.pending = false;
   io.refresh = vi.fn();
   io.start = vi.fn();
@@ -208,6 +217,7 @@ describe('the independence ladder', () => {
     await clicking;
     await settle();
 
+    expect(io.asked).toEqual([{ title: 'Skip “Helps with dishes”?', body: 'It won’t be suggested again, and it can’t be put back from this page.', confirmLabel: 'Skip' }]);
     expect(io.skip).toHaveBeenCalledTimes(1);
     expect(io.skip).toHaveBeenCalledWith(DISHES.id);
     expect(io.achieve).not.toHaveBeenCalled();
@@ -267,6 +277,44 @@ describe('the independence ladder', () => {
     expect(io.start).toHaveBeenCalledWith(KIT.id, 'Feeds a pet with help');
     expect(h.toasts).toEqual({ success: [], error: ['Only a parent can move the ladder.'] });
     expect(io.refresh).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-0A1A60FC21C0 Skip asks first, and a parent who says no skips nothing', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(screen(), BED.id), 'Skip Makes their bed daily', 'button'));
+    expect(io.asked).toEqual([{ title: 'Skip “Makes their bed daily”?', body: 'It won’t be suggested again, and it can’t be put back from this page.', confirmLabel: 'Skip' }]);
+    expect(io.skip).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(io.refresh).not.toHaveBeenCalled();
+    const tree = screen();
+    expect(text(section(tree, 'Working on now'))).toContain('Makes their bed daily');
+    expect(spins(byName(card(tree, BED.id), 'Skip Makes their bed daily', 'button'))).toBe(false);
+  });
+
+  it('a child or teen reading the ladder is not offered Start, Achieved! or Skip, which the server refuses them', () => {
+    for (const role of ['child', 'teen']) {
+      resetHookSlots(h.hooks);
+      Object.assign(h.app, { role });
+      const tree = screen();
+      // They still see the whole ladder…
+      expect(text(section(tree, 'Working on now')), role).toContain('Makes their bed daily');
+      expect(text(section(tree, 'Ready for')), role).toContain('Sets the table');
+      expect(text(section(tree, 'Achieved (')), role).toContain('Puts toys away');
+      // …and can still switch child and unfold the list, but nothing that writes.
+      expect(allByName(tree, 'Start'), role).toHaveLength(0);
+      expect(allByName(tree, 'Achieved!'), role).toHaveLength(0);
+      expect(allByName(tree, /^Skip /), role).toHaveLength(0);
+      expect(byName(tree, 'Ada', 'button')).toBeDefined();
+      expect(byName(tree, 'Show all 32', 'button')).toBeDefined();
+    }
+    for (const role of ['parent', 'adult']) {
+      resetHookSlots(h.hooks);
+      Object.assign(h.app, { role });
+      const tree = screen();
+      expect(allByName(tree, 'Start'), role).toHaveLength(6);
+      expect(allByName(tree, 'Achieved!'), role).toHaveLength(2);
+      expect(allByName(tree, /^Skip /), role).toHaveLength(2);
+    }
   });
 
   it('CONTROL-DEA100F1E1DC Show all unfolds every suggestion and Show fewer folds back to six', async () => {

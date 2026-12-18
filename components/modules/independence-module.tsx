@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation';
 import { Sparkles, CheckCircle2, Loader2, ChevronDown, Trophy, X } from 'lucide-react';
 import { PageHeader } from '@/components/app/page-header';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
+import { useApp } from '@/components/app/app-context';
+import { isManager } from '@/lib/constants/roles';
 import { cn } from '@/lib/utils/cn';
 import {
   DOMAIN_LABEL, DOMAIN_ICON, ageFromBirthday, suggestMilestones, independenceLevel,
@@ -27,6 +30,12 @@ export function IndependenceModule({ kids, rows }: { kids: Kid[]; rows: Row[] })
   const { fmtDate } = useFormat();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
+  // The ladder is a parent's to move: the actions refuse anyone else, so a
+  // child or teen reading their own progress is not handed buttons that can
+  // only answer "Only a parent can move the ladder."
+  const { role } = useApp();
+  const canMove = isManager(role);
   const [pending, startTransition] = useTransition();
   const [selectedKid, setSelectedKid] = useState<string | null>(kids[0]?.id ?? null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -137,7 +146,7 @@ export function IndependenceModule({ kids, rows }: { kids: Kid[]; rows: Row[] })
                       <p className="text-sm font-semibold">{r.title}</p>
                       {r.description && <p className="mt-0.5 text-xs text-muted">{r.description}</p>}
                     </div>
-                    <div className="flex flex-shrink-0 items-center gap-1.5">
+                    {canMove && <div className="flex flex-shrink-0 items-center gap-1.5">
                       <button
                         onClick={() => run(() => achieveMilestoneAction(r.id), 'ach-' + r.id, `${kid.display_name} achieved “${r.title}” 🎉`)}
                         disabled={pending}
@@ -145,13 +154,22 @@ export function IndependenceModule({ kids, rows }: { kids: Kid[]; rows: Row[] })
                         {busy === 'ach-' + r.id ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Achieved!'}
                       </button>
                       <button
-                        onClick={() => run(() => skipMilestoneAction(r.id), 'skip-' + r.id, 'Skipped — it won’t be suggested again.')}
+                        onClick={async () => {
+                          // A skipped rung leaves the page for good: it is not
+                          // listed and never suggested again, so ask first.
+                          if (!(await askConfirm({
+                            title: t('independenceModule.skipNamed', { name: r.title }),
+                            body: t('independenceModule.skipCannotBeUndone'),
+                            confirmLabel: t('independenceModule.skip'),
+                          }))) return;
+                          run(() => skipMilestoneAction(r.id), 'skip-' + r.id, 'Skipped — it won’t be suggested again.');
+                        }}
                         disabled={pending}
                         aria-label={t('itemAction.skip', { name: r.title })}
                         className="rounded-lg p-2 text-muted transition hover:text-fg disabled:opacity-50">
                         {busy === 'skip-' + r.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <X className="h-4 w-4" />}
                       </button>
-                    </div>
+                    </div>}
                   </div>
                 ))}
               </div>
@@ -177,12 +195,12 @@ export function IndependenceModule({ kids, rows }: { kids: Kid[]; rows: Row[] })
                     </p>
                     <p className="mt-0.5 text-xs text-muted">{m.description}</p>
                   </div>
-                  <button
+                  {canMove && <button
                     onClick={() => run(() => startMilestoneAction(kid.id, m.title), 'start-' + m.title, `Added “${m.title}” to ${kid.display_name}'s ladder.`)}
                     disabled={pending}
                     className="flex-shrink-0 rounded-lg bg-brand px-3 py-2 text-xs font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50">
                     {busy === 'start-' + m.title ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Start'}
-                  </button>
+                  </button>}
                 </div>
               ))}
               {suggestions.length === 0 && (
