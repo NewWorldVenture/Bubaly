@@ -74,7 +74,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="order-2 flex justify-center lg:justify-end">
+          <div className="order-2 flex justify-center">
             <OfficeOrbit className="max-w-[520px]" />
           </div>
         </section>
