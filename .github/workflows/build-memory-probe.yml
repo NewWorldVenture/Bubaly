@@ -1,0 +1,101 @@
+name: Build memory probe
+
+# Measures the peak memory of `npm run build` (the whole process tree, which is
+# what Vercel's 8 GB standard build machine counts) for a few next.config
+# variants, cold and with a warm .next/cache like the one Vercel restores.
+# Account A, 2026-12-18: production builds were SIGKILLed for memory on larger
+# merges. See docs/AGENT_TASKS.md.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/build-memory-probe.yml
+      - scripts/measure-build-memory.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-memory-probe-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: ${{ matrix.tree }} · ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tree: main, variant: base }
+          - { tree: main, variant: nocache }
+          - { tree: main, variant: nocache+par }
+          - { tree: main, variant: nocache+par+ext }
+          - { tree: chat-bots, variant: base }
+          - { tree: chat-bots, variant: nocache+par+ext }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 50
+
+      - name: Merge the family chat bots branch
+        if: matrix.tree == 'chat-bots'
+        run: |
+          git -c user.name=probe -c user.email=probe@example.com fetch --depth=50 origin family-chat-member-bots-reland
+          git -c user.name=probe -c user.email=probe@example.com merge --no-edit FETCH_HEAD
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Wrap next.config.mjs with the variant
+        env:
+          PROBE_VARIANT: ${{ matrix.variant }}
+        run: |
+          mv next.config.mjs next.config.base.mjs
+          cat > next.config.mjs <<'EOF'
+          import base from './next.config.base.mjs';
+          const flags = new Set((process.env.PROBE_VARIANT || 'base').split('+'));
+          const inner = base.webpack;
+          const config = { ...base };
+          config.webpack = (webpackConfig, ctx) => {
+            const out = inner ? inner(webpackConfig, ctx) : webpackConfig;
+            if (flags.has('nocache') && !ctx.dev) out.cache = false;
+            if (flags.has('par')) out.parallelism = 8;
+            return out;
+          };
+          if (flags.has('ext')) {
+            config.serverExternalPackages = [
+              ...(base.serverExternalPackages ?? []),
+              'stripe', '@anthropic-ai/sdk', '@vercel/sandbox', 'web-push', 'resend', 'qrcode',
+            ];
+          }
+          export default config;
+          EOF
+          cat next.config.mjs
+
+      - name: Cold build
+        env:
+          PROBE_VARIANT: ${{ matrix.variant }}
+          NODE_OPTIONS: --max-old-space-size=4096
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: dummy-service-role-key
+          NEXT_PUBLIC_APP_URL: https://example.com
+        run: node scripts/measure-build-memory.mjs --label "${{ matrix.tree }} ${{ matrix.variant }} cold" -- npm run build
+
+      - name: Warm build (.next/cache kept, as Vercel restores it)
+        env:
+          PROBE_VARIANT: ${{ matrix.variant }}
+          NODE_OPTIONS: --max-old-space-size=4096
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: dummy-service-role-key
+          NEXT_PUBLIC_APP_URL: https://example.com
+        run: node scripts/measure-build-memory.mjs --label "${{ matrix.tree }} ${{ matrix.variant }} warm" -- npm run build
