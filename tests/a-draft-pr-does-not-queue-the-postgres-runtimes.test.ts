@@ -5,8 +5,12 @@
 // the Actions queue at 162 runs with 10 running. These workflows now skip
 // drafts, and run when the PR is marked ready and, where they watch it, on main.
 //
-// The case below is the guard: every pull_request workflow except CI itself
-// (which drafts still use for fast feedback) and the one-step braces guard must
+// The case below is the guard. It covers the pull_request workflows that cause
+// the queue: those that run on EVERY pull request (no `paths:`) and those that
+// watch `supabase/migrations/**`, which nearly every feature PR touches. A
+// workflow scoped to its own few files queues only for PRs that touch them, so
+// it is left alone. Apart from CI itself (which drafts still use for fast
+// feedback) and the one-step braces guard, each one covered must
 //   1. list `ready_for_review` among its pull_request types, or marking a PR
 //      ready would never run it; and
 //   2. gate its job on `!github.event.pull_request.draft`.
@@ -35,7 +39,11 @@ function prWorkflows() {
   return readdirSync(DIR)
     .filter((name) => name.endsWith('.yml') && !EXEMPT.has(name))
     .map((name) => ({ name, text: readFileSync(join(DIR, name), 'utf8') }))
-    .filter(({ text }) => prTrigger(text) !== null);
+    .filter(({ text }) => {
+      const trigger = prTrigger(text);
+      if (trigger === null) return false;
+      return !/^ {4}paths:/m.test(trigger) || trigger.includes("'supabase/migrations/**'");
+    });
 }
 
 describe('a draft PR does not queue the Postgres runtimes', () => {
