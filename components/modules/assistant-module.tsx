@@ -112,14 +112,14 @@ export function withRunCards(cards: ResultCard[], runIds: string[]): ResultCard[
   return [...cards, ...runIds.filter((id) => !seen.has(id)).map((id) => runStatusCard({ runId: id }))];
 }
 
-export function AssistantModule() {
+export function AssistantModule({ embeddedHome = false }: { embeddedHome?: boolean } = {}) {
   const { userId, familyId, selfMember, role } = useApp();
   // A changed identity remounts before paint: old text/cards/drafts never get a
   // render under the next household while waiting for an effect to clear them.
-  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} />;
+  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} embeddedHome={embeddedHome} />;
 }
 
-function AssistantSession() {
+function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
   const clock = useFamilyClock();
   const { fmtRelative } = useFormat();
   const t = useTranslations();
@@ -728,9 +728,9 @@ function AssistantSession() {
         <Composer key={`${convId}:${threadLoading}`} variant="hero" {...composerProps} />
       </div>
 
-      <div className="mt-6 w-full max-w-3xl">
+      <div className={embeddedHome ? "mt-6 w-full max-w-3xl pr-16 sm:pr-0" : "mt-6 w-full max-w-3xl"}>
         <p className="mb-3 text-sm font-bold tracking-wide text-fg/90">{t('assistant.popularRequests')}</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className={embeddedHome ? "grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"}>
           {POPULAR.map(({ icon: Icon, id }) => (
             <button
               key={id}
@@ -743,8 +743,8 @@ function AssistantSession() {
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-bold text-fg">{t(popularKey(id, 'title'))}</span>
-                <span className="block truncate text-xs text-muted">{t(popularKey(id, 'sub'))}</span>
+                <span className={embeddedHome ? "block break-words text-sm font-bold text-fg" : "block truncate text-sm font-bold text-fg"}>{t(popularKey(id, 'title'))}</span>
+                <span className={embeddedHome ? "block break-words text-xs text-muted" : "block truncate text-xs text-muted"}>{t(popularKey(id, 'sub'))}</span>
               </span>
             </button>
           ))}
