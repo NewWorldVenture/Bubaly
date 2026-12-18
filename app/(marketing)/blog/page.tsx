@@ -170,15 +170,15 @@ export default async function BlogPage({ searchParams }: Props) {
               : 'border-amber-400/25 bg-amber-500/10 text-amber-300',
           )} role="status">
             {unsubscribed === 'done'
-              ? 'You’ve been unsubscribed from blog updates. Sorry to see you go — you can rejoin anytime below.'
+              ? t('blog.unsubscribedDone')
               : unsubscribed === 'error'
                 // Distinct from 'invalid' on purpose: the link was fine, we were not.
                 // Telling someone their link is wrong when the database refused sends
                 // them to check the one thing that was never the problem.
                 // It must also say what did NOT happen: the reader clicked unsubscribe
                 // and it failed, so the honest line is that they are still subscribed.
-                ? 'We couldn’t complete that just now — your link is fine, but the unsubscribe didn’t go through, so you may still receive blog emails. Please try the link again in a few minutes, and contact support if they keep arriving.'
-                : 'That unsubscribe link doesn’t look right. If you keep getting emails, contact support and we’ll sort it out.'}
+                ? t('blog.unsubscribeFailed')
+                : t('blog.unsubscribeInvalid')}
           </div>
         </Container>
       )}
