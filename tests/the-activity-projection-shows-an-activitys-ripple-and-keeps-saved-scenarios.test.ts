@@ -161,6 +161,25 @@ describe('the activity projection form', () => {
     const sent = await projected();
     expect(typeof sent.startsAt).toBe('string');
     expect(new Date(sent.startsAt as string).toISOString()).toBe(sent.startsAt);
+    // The family's clock here is UTC, whatever zone this process runs in.
+    expect(sent.startsAt).toBe('2026-07-08T18:00:00.000Z');
+  });
+
+  it("the first session is 6pm on the family's clock, not the device's: New York's 18:00 is 22:00 UTC", async () => {
+    h.timeZone = 'America/New_York';
+    const tree = fillRequired();
+    expect(labelled(tree, 'First session').props.value).toBe('2026-07-08T18:00');
+    expect((await projected()).startsAt).toBe('2026-07-08T22:00:00.000Z');
+
+    await click(saveButtons(screen())[0]);
+    expect(server.save).toHaveLength(1);
+    expect(server.save[0].startsAt).toBe('2026-07-08T22:00:00.000Z');
+  });
+
+  it('a first session on a date that does not exist is sent blank, for the server to refuse', async () => {
+    const tree = fillRequired();
+    change(labelled(tree, 'First session'), '2026-02-30T18:00');
+    expect((await projected()).startsAt).toBe('');
   });
 
   it('the Minutes / session label names a number input that starts at 90 and sends the minutes typed', async () => {
@@ -307,6 +326,43 @@ describe('Save this scenario', () => {
     expect(h.toasts.success).toEqual(['Scenario saved.']);
     expect(h.toasts.error).toEqual([]);
     expect(server.refreshes).toBe(1);
+  });
+
+  it('is withdrawn, with the result, as soon as any field is edited: what is saved is what was projected on screen', async () => {
+    const edits: [string, (tree: ReactNode) => Node, string][] = [
+      ['member', (tree) => byName(tree, 'Member', 'select'), 'member-2'],
+      ['activity', (tree) => byName(tree, 'Activity', 'input'), 'Swim team'],
+      ['first session', (tree) => labelled(tree, 'First session'), '2026-07-09T17:00'],
+      ['minutes', (tree) => labelled(tree, 'Minutes / session'), '45'],
+      ['sessions', (tree) => labelled(tree, 'Sessions / week'), '5'],
+      ['weeks', (tree) => labelled(tree, 'Weeks'), '30'],
+      ['travel', (tree) => labelled(tree, 'Travel each way (min)'), '35'],
+      ['cost', (tree) => labelled(tree, 'Cost ($)'), '480'],
+      ['budget category', (tree) => byName(tree, 'Budget category', 'select'), 'Music'],
+    ];
+    expect(edits).toHaveLength(9);
+    fillRequired();
+    for (const [name, find, value] of edits) {
+      await click(projectButton(screen()));
+      const shown = screen();
+      expect(has(shown, RIPPLE.headline), `${name}: the result is shown`).toBe(true);
+      expect(saveButtons(shown), `${name}: Save is offered`).toHaveLength(1);
+
+      change(find(shown), value);
+
+      const edited = screen();
+      expect(has(edited, RIPPLE.headline), `${name}: the stale result is withdrawn`).toBe(false);
+      expect(saveButtons(edited), `${name}: Save is withdrawn`).toHaveLength(0);
+    }
+    expect(server.project).toHaveLength(9);
+    expect(server.save).toEqual([]);
+
+    // Projected again, Save keeps exactly what that projection was sent.
+    await click(projectButton(screen()));
+    await click(saveButtons(screen())[0]);
+    expect(server.project).toHaveLength(10);
+    expect(server.save).toEqual([server.project[9]]);
+    expect(server.save[0]).toMatchObject({ memberId: 'member-2', activityName: 'Swim team', weeks: 30, costCategory: 'Music' });
   });
 
   it('shows the server\'s reason, and neither a success nor a refresh, when the save is refused', async () => {
