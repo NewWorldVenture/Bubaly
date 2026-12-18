@@ -16,7 +16,7 @@ import { ArrowRight, FlaskConical, Loader2 } from 'lucide-react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
-import type { SimResult } from '@/lib/twin/simulate';
+import { simulateDecision, type SimResult } from '@/lib/twin/simulate';
 import { allByName, byName, change, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
@@ -59,6 +59,8 @@ const CLASH: SimResult = {
   verdict: 'conflict',
   headline: 'Swim meet collides with 1 thing.',
   impacts: [{ severity: 'blocker', title: 'Overlaps “Dentist”', detail: 'One of these would have to move.' }],
+  // What simulateCommitment marks on a verdict the calendar can fix.
+  rearrange: true,
 };
 
 let props: { members: typeof MEMBERS; budgetCategories: string[] };
@@ -362,6 +364,32 @@ describe('the decision simulator', () => {
 
     expect((await simulate()).startsAt).toBe('');
     expect(text(card())).toContain('Fill in a title, time and duration to simulate.');
+  });
+
+  it('CONTROL-485FE6B41299 a commitment the server refuses for any reason but a clash (blank fields, an unreadable schedule) shows no link to the calendar', async () => {
+    // The two refusals simulateDecisionAction gives a commitment before it simulates anything.
+    const refusals: SimResult[] = [
+      { verdict: 'conflict', headline: 'Fill in a title, time and duration to simulate.', impacts: [{ severity: 'blocker', title: 'Incomplete decision' }] },
+      { verdict: 'conflict', headline: t('digitalTwin.couldNotReadTheSchedule'), impacts: [{ severity: 'blocker', title: t('digitalTwin.scheduleUnavailable') }] },
+    ];
+    change(field(card(), t('decisionSimulator.what'), 'input'), 'Swim meet');
+    change(field(card(), 'Day', 'input'), '2026-12-24');
+    for (const refusal of refusals) {
+      actions.simulateDecisionAction.mockResolvedValue(refusal);
+      await simulate();
+      const tree = card();
+      expect(text(tree)).toContain(refusal.headline);
+      expect(nodes(tree).filter((node) => node.type === 'a')).toHaveLength(0);
+    }
+  });
+
+  it('CONTROL-485FE6B41299 the simulation marks a commitment for rearranging only when it overlaps the calendar', () => {
+    const ctx = { memberEvents: [{ id: 'e1', title: 'Dentist', startsAt: '2026-12-24T16:30:00Z', endsAt: '2026-12-24T17:30:00Z', allDay: false }], budgets: [], timeZone: 'UTC' };
+    const commitment = { kind: 'commitment' as const, memberName: 'Ada', title: 'Swim meet', durationMin: 60 };
+    expect(simulateDecision({ ...commitment, startsAt: '2026-12-24T16:00:00Z' }, ctx)).toMatchObject({ verdict: 'conflict', rearrange: true });
+    expect(simulateDecision({ ...commitment, startsAt: '2026-12-24T19:00:00Z' }, ctx).rearrange).toBeUndefined();
+    expect(simulateDecision({ ...commitment, startsAt: 'not a time' }, ctx)).toMatchObject({ verdict: 'conflict' });
+    expect(simulateDecision({ ...commitment, startsAt: 'not a time' }, ctx).rearrange).toBeUndefined();
   });
 
   it('CONTROL-485FE6B41299 a spend that breaks the budget shows the conflict without a link to the calendar', async () => {

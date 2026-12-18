@@ -32,10 +32,6 @@ export function DecisionSimulator({ members, budgetCategories }: { members: Memb
   const [tab, setTab] = useState<'commitment' | 'spend'>('commitment');
   const clock = useFamilyClock();
   const [result, setResult] = useState<SimResult | null>(null);
-  // Whether the verdict on screen is a commitment's, answered by the server: a
-  // spend over budget, or a run that never reached the server, is a "conflict"
-  // too, and the calendar is no help with either.
-  const [rearrangeable, setRearrangeable] = useState(false);
   const [pending, start] = useTransition();
 
   // commitment fields
@@ -66,9 +62,7 @@ export function DecisionSimulator({ members, budgetCategories }: { members: Memb
     start(async () => {
       try {
         setResult(await simulateDecisionAction(input));
-        setRearrangeable(input.kind === 'commitment');
       } catch {
-        setRearrangeable(false);
         setResult({ verdict: 'conflict', headline: 'Could not run the simulation. Try again.', impacts: [] });
       }
     });
@@ -173,7 +167,10 @@ export function DecisionSimulator({ members, budgetCategories }: { members: Memb
               ))}
             </ul>
           )}
-          {result.verdict === 'conflict' && rearrangeable && (
+          {/* Only a clash with the calendar is marked `rearrange`: a blank field, an
+              unreadable schedule, a spend over budget or a run that never reached
+              the server is a "conflict" too, and the calendar is no help with any. */}
+          {result.verdict === 'conflict' && result.rearrange && (
             <a href="/dashboard/calendar" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline">
               {t('decisionSimulator.openTheCalendarToRearrange')} <ArrowRight className="h-3 w-3" />
             </a>
