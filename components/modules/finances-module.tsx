@@ -234,11 +234,14 @@ export function FinancesModule() {
   if (readError) return <ErrorState message={tr('financesModule.couldNotLoadFinancialData')} onRetry={() => { void refreshMonthTxns(); void refreshAccounts(); void refreshTxns(); void refreshBudgets(); void refreshBills(); void refreshGoals(); }} />;
   if (loading) return <SkeletonList count={6} />;
 
+  // `trend` marks the tile whose sub-line is a signed figure shown unsigned: it
+  // carries the up/down arrow. It was found by comparing the translated label
+  // to the English words, so only an English reader saw the arrow.
   const STATS = [
-    { label: tr('financesModule.stat.totalBalance'), value: usd(totalBalance), sub: tr('financesModule.amountThisMonth', { amount: usd(Math.abs(netThisMonth)) }), up: netThisMonth >= 0, icon: Wallet, tint: 'bg-brand text-brand-fg' },
-    { label: tr('finances.income'), value: usd(income), sub: tr('financesModule.thisMonth'), up: true, icon: ArrowDownToLine, tint: 'bg-green-500 text-white' },
-    { label: tr('financesModule.stat.expenses'), value: usd(expenses), sub: tr('financesModule.thisMonth'), up: false, icon: ArrowUpRight, tint: 'bg-rose-500 text-white' },
-    { label: tr('finances.savings'), value: usd(savingsBalance), sub: tr('financesModule.setAside'), up: true, icon: PiggyBank, tint: 'bg-blue-500 text-white' },
+    { label: tr('financesModule.stat.totalBalance'), value: usd(totalBalance), sub: tr('financesModule.amountThisMonth', { amount: usd(Math.abs(netThisMonth)) }), up: netThisMonth >= 0, trend: true, icon: Wallet, tint: 'bg-brand text-brand-fg' },
+    { label: tr('finances.income'), value: usd(income), sub: tr('financesModule.thisMonth'), up: true, trend: false, icon: ArrowDownToLine, tint: 'bg-green-500 text-white' },
+    { label: tr('financesModule.stat.expenses'), value: usd(expenses), sub: tr('financesModule.thisMonth'), up: false, trend: false, icon: ArrowUpRight, tint: 'bg-rose-500 text-white' },
+    { label: tr('finances.savings'), value: usd(savingsBalance), sub: tr('financesModule.setAside'), up: true, trend: false, icon: PiggyBank, tint: 'bg-blue-500 text-white' },
   ];
 
   return (
@@ -310,7 +313,7 @@ export function FinancesModule() {
                     <p className="text-xs text-muted">{s.label}</p>
                     <p className="mt-1 text-2xl font-bold tracking-tight">{s.value}</p>
                     <p className={cn('mt-1 flex items-center gap-1 text-[11px]', s.up ? 'text-green-400' : 'text-muted')}>
-                      {s.label === 'Total Balance' && (s.up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowUpRight className="h-3 w-3 rotate-90" />)}{s.sub}
+                      {s.trend && (s.up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowUpRight className="h-3 w-3 rotate-90" />)}{s.sub}
                     </p>
                   </div>
                   <div className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-full', s.tint)}><s.icon className="h-5 w-5" /></div>
@@ -426,10 +429,11 @@ export function FinancesModule() {
                     })}
                   </div>
                 )}
+                {/* One entry per dot BillsCalendar draws (dotColor): amber is an overdue bill. */}
                 <div className="mt-3 flex flex-wrap gap-3 text-[10px] text-muted">
                   <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" /> {tr('finances.billDue')}</span>
                   <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-green-500" /> {tr('finances.paid')}</span>
-                  <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" /> {tr('finances.upcoming')}</span>
+                  <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-500" /> {tr('finances.overdue')}</span>
                 </div>
               </div>
             </div>

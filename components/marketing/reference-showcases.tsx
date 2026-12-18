@@ -560,7 +560,7 @@ async function MoreTodayPanel() {
         <h2 className="text-balance text-[23px] font-bold tracking-[-0.025em]">{t('featuresPage.moreTitle')}</h2>
         <p className="mt-1.5 text-balance text-[13px] text-white/65">{t('featuresPage.moreBody')}</p>
       </div>
-      <ul className="mt-4 grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-4 grid grid-cols-1 gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
         {MORE_TODAY.map(([Icon, tone, title, body]) => (
           <li key={title} className="dark rounded-[14px] border border-white/[0.09] bg-[#08111c]/90 p-[13px] text-white">
             <div className="flex items-center gap-2.5">
@@ -584,7 +584,7 @@ async function ComingSoonPanel() {
         <h2 className="text-balance text-[23px] font-bold tracking-[-0.025em]">{t('featuresPage.soonTitle')}</h2>
         <p className="mt-1.5 text-balance text-[13px] text-white/65">{t('featuresPage.soonBody')}</p>
       </div>
-      <ul className="mt-4 grid gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid grid-cols-1 gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
         {COMING_SOON.map(([Icon, title, body]) => (
           <li key={title} className="dark rounded-[14px] border border-dashed border-white/[0.12] bg-[#08111c]/70 p-[13px] text-white">
             <div className="flex items-start justify-between gap-3">

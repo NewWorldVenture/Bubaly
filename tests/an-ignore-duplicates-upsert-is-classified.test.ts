@@ -35,6 +35,7 @@ const CLASSIFIED: Record<string, { count: number; how: string }> = {
   'lib/marketing/automation-events.ts': { count: 1, how: '.select() claim, then reads the existing run on a duplicate' },
   'lib/marketing/platform.ts': { count: 1, how: '.select(): an embedding counts and checks only the chunks it inserted; one an overlapping run inserted first is reported skipped and left to that run (RV62-EMBED-OVERLAP-DUPLICATE-KEY)' },
   'lib/server/feature-tiers.ts': { count: 1, how: '.select(): an empty result is a lost insert race, so the save re-reads and retries' },
+  'lib/family-os/supabase-store.ts': { count: 1, how: 'readback: a member bot made on first use; a duplicate is the goal state, so it re-reads the row in this family and returns that' },
   'lib/server/push.ts': { count: 1, how: 'delivery receipt (0440): a duplicate IS the goal state — already recorded; reports nothing' },
 };
 

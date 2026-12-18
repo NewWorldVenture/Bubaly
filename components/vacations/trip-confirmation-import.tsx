@@ -29,6 +29,8 @@ function failureMessage(status: number): string {
   return 'Confirmation import is temporarily unavailable.';
 }
 
+type FieldIssue = { code?: string; message: string; path: PropertyKey[] };
+
 function boundPreview(preview: ConfirmationPreview, context: ConfirmationImportContext, source: ConfirmationSource, fields: ConfirmationFields): boolean {
   return preview.familyId === context.familyId && preview.memberId === context.memberId
     && preview.vacationId === context.vacationId && preview.trip.id === context.vacationId
@@ -90,6 +92,20 @@ export function ConfirmationImportWorkspace({ context }: { context: Confirmation
     return true;
   }
 
+  // A schema's built-in checks answer in validator language ("Too small: expected
+  // string to have >=1 characters"). Those become a sentence about the field; a
+  // check the schema words itself (code 'custom') is already a sentence.
+  function problem(found: FieldIssue | undefined, blankText: boolean): string {
+    const field = found?.path[0];
+    if (field === 'text' && (blankText || found?.code !== 'custom')) return t('tripImport.pasteTheConfirmationTextFirst');
+    if (found?.code === 'custom') return found.message;
+    if (field === 'title') return t('tripImport.enterASourceTitle');
+    if (field === 'name') return t('tripImport.enterAReservationName');
+    if (field === 'kind') return t('tripImport.enterAReservationType');
+    if (field === 'partySize') return t('tripImport.partySizeMustBeAWholeNumber');
+    return t('tripImport.checkEveryField');
+  }
+
   function updateField(field: keyof Draft, value: string | boolean) {
     if (!clearReview()) return;
     setDraft((previous) => ({ ...previous, [field]: value }));
@@ -98,7 +114,7 @@ export function ConfirmationImportWorkspace({ context }: { context: Confirmation
   function suggestFields() {
     if (!clearReview()) return;
     const source = confirmationSourceSchema.safeParse({ title: sourceTitle.trim(), text: sourceText });
-    if (!source.success) { setIssue(source.error.issues[0]?.message ?? 'Check the confirmation source.'); return; }
+    if (!source.success) { setIssue(problem(source.error.issues[0], !/\S/u.test(sourceText))); return; }
     const next = suggestConfirmationFields(source.data.text);
     setSuggestions(next);
     setDraft({
@@ -126,7 +142,7 @@ export function ConfirmationImportWorkspace({ context }: { context: Confirmation
     const parsedSource = confirmationSourceSchema.safeParse(sourceInput);
     const parsedFields = confirmationFieldsSchema.safeParse(fieldsInput);
     if (!parsedSource.success || !parsedFields.success) {
-      setIssue(!parsedSource.success ? parsedSource.error.issues[0]?.message ?? 'Check the source.' : !parsedFields.success ? parsedFields.error.issues[0]?.message ?? 'Check every field.' : 'Check every field.');
+      setIssue(problem(!parsedSource.success ? parsedSource.error.issues[0] : !parsedFields.success ? parsedFields.error.issues[0] : undefined, !/\S/u.test(sourceInput.text)));
       return;
     }
 
@@ -153,9 +169,11 @@ export function ConfirmationImportWorkspace({ context }: { context: Confirmation
       });
       if (!current()) return;
       if (!response.ok) {
-        if (action === 'apply' && [400, 401, 403, 404, 409].includes(response.status)) {
+        // A refused preview withdraws the review it was meant to replace, as a
+        // failed one does below: the route has just said that review is stale.
+        if (action === 'preview' || [400, 401, 403, 404, 409].includes(response.status)) {
           setReview(null); requestId.current = null; setAcknowledged(false); setUncertain(false);
-        } else if (action === 'apply') setUncertain(true);
+        } else setUncertain(true);
         setIssue(failureMessage(response.status) + (action === 'apply' && response.status >= 500 ? ' A save cannot be confirmed; retry this same review to retrieve its receipt.' : ''));
         return;
       }

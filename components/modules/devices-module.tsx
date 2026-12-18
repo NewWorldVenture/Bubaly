@@ -49,7 +49,10 @@ export function DevicesModule() {
     if (saving) return;
     setSaving(true);
     try {
-      if (!form || !form.name.trim()) return;
+      if (!form) return;
+      // A device with no name is not saved, and the form says why: this used to
+      // return without a word, so Add looked like a button that did nothing.
+      if (!form.name.trim()) return toastError(tr('actions.nameIsRequired'));
       const row = { name: form.name.trim(), type: form.type, room: form.room.trim() || null, brand: form.brand.trim() || null, integration: form.integration, status: form.status, last_state: form.last_state.trim() || null, note: form.note.trim() || null };
       const supabase = createClient();
       // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-77.
@@ -138,7 +141,7 @@ export function DevicesModule() {
       {form && (
         <Modal open onClose={() => setForm(null)} title={form.id ? tr('dialogTitle.editDevice') : tr('dialogTitle.addDevice')}>
           <form onSubmit={save} className="space-y-3">
-            <Field label={tr('devices.name')}>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>
+            <Field label={tr('devices.name')} required>{(id) => <Input id={id} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={tr('devices.livingRoomLamp')} />}</Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label={tr('devices.type')}>{(id) => <Select id={id} value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>{DEVICE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>}</Field>
               <Field label={tr('devices.room')}>{(id) => <Input id={id} value={form.room} onChange={(e) => setForm({ ...form, room: e.target.value })} />}</Field>
