@@ -409,6 +409,16 @@ describe('the decision engine', () => {
       });
       expect(h.toasts).toEqual({ success: [t('decisionsModule.decisionCreated')], error: [] });
       expect(dialogs(screen())).toHaveLength(0);
+      // The screen, not only the row: neither table is published to realtime, so
+      // the module re-reads. The new decision is listed, selected and shown.
+      const after = screen();
+      expect(allByName(after, 'Which school?', 'button')).toHaveLength(1);
+      expect(String(byName(after, 'Which school?', 'button').props.className)).toContain('border-brand');
+      expect(heading(after)).toBe('Which school?');
+      expect(has(after, 'Starting next autumn')).toBe(true);
+      expect(has(after, 'Budget $18,000.50')).toBe(true);
+      expect(has(after, t('decisions.addTwoOrMoreOptionsTo'))).toBe(true);
+      expect(allByName(after, 'Which vacation?', 'button')).toHaveLength(1);
     });
 
     it('a decision the database refuses is reported, and the dialog stays open with what was typed and Create enabled again', async () => {
@@ -570,6 +580,13 @@ describe('the decision engine', () => {
       });
       expect(h.toasts).toEqual({ success: [t('decisionsModule.optionAdded')], error: [] });
       expect(dialogs(screen())).toHaveLength(0);
+      // The screen, not only the row: the new option is ranked beside the old
+      // one, under the decision it was added to.
+      const after = screen();
+      expect(heading(after)).toBe('Which car?');
+      expect([...cardOrder(after)].sort()).toEqual(['Estate car', 'Hatchback']);
+      expect(has(card(after, 'Estate car'), '$23,499.99')).toBe(true);
+      expect(allByName(card(after, 'Estate car'), t('decisions.choose'), 'button')).toHaveLength(1);
     });
 
     it('an option the database refuses is reported, and the dialog stays open with what was typed and Add enabled again', async () => {
