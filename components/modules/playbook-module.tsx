@@ -68,21 +68,35 @@ export function PlaybookModule() {
     });
   }
 
+  // A server action that THROWS (a dropped connection, a refused session) used
+  // to skip `setBusyId(null)` and the toast alike: the card's buttons stayed
+  // disabled for good and the family was told nothing. Catch it, say it, and
+  // release the card in a `finally`.
   async function onAccept(s: Suggestion) {
     setBusyId(s.id);
-    const res = await acceptSuggestionAction({ id: s.id });
-    setBusyId(null);
-    if (!res.ok) { toastError(res.error ?? 'Could not save'); return; }
-    refresh();
-    success(t('modules.savedToKnowledgeBase', { label: s.label }));
+    try {
+      const res = await acceptSuggestionAction({ id: s.id });
+      if (!res.ok) { toastError(res.error ?? 'Could not save'); return; }
+      refresh();
+      success(t('modules.savedToKnowledgeBase', { label: s.label }));
+    } catch (err) {
+      toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+    } finally {
+      setBusyId(null);
+    }
   }
 
   async function onDismiss(s: Suggestion) {
     setBusyId(s.id);
-    const res = await dismissSuggestionAction({ id: s.id });
-    setBusyId(null);
-    if (!res.ok) { toastError(res.error ?? 'Could not dismiss'); return; }
-    refresh();
+    try {
+      const res = await dismissSuggestionAction({ id: s.id });
+      if (!res.ok) { toastError(res.error ?? 'Could not dismiss'); return; }
+      refresh();
+    } catch (err) {
+      toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+    } finally {
+      setBusyId(null);
+    }
   }
 
   return (

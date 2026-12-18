@@ -332,6 +332,31 @@ describe('the Family Playbook', () => {
     expect(saveOn(tree, TACOS.id).props.disabled).toBe(false);
   });
 
+  it('the Save button reports an action that throws and releases the card', async () => {
+    db.seed(TABLE, [TACOS]);
+    actions.acceptSuggestionAction.mockRejectedValue(new Error('Failed to fetch'));
+    let tree = screen();
+    await click(saveOn(tree, TACOS.id));
+    tree = screen();
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    expect(hasCard(tree, TACOS.id)).toBe(true);
+    expect(saveOn(tree, TACOS.id).props.disabled).toBe(false);
+    expect(dismissOn(tree, TACOS.id).props.disabled).toBe(false);
+  });
+
+  it('the Dismiss button reports an action that throws without a message in words the reader can read, and releases the card', async () => {
+    db.seed(TABLE, [TACOS]);
+    actions.dismissSuggestionAction.mockRejectedValue(new Error(''));
+    let tree = screen();
+    await click(dismissOn(tree, TACOS.id));
+    tree = screen();
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(hasCard(tree, TACOS.id)).toBe(true);
+    expect(dismissOn(tree, TACOS.id).props.disabled).toBe(false);
+    expect(saveOn(tree, TACOS.id).props.disabled).toBe(false);
+  });
+
   it('the Save button is held on a suggestion that has already stopped being true, while Dismiss still works', () => {
     db.seed(TABLE, [{ ...TACOS, expires_at: '2026-10-09T12:00:00.000Z' }, { ...OAT_MILK, expires_at: '2026-10-20T12:00:00.000Z' }]);
     const tree = screen();
