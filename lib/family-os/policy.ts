@@ -45,11 +45,10 @@ export function authorizeRequester(family: Family, memberId: string, now: number
     context: { now, timeZone: family.timezone },
   });
   if (decision.effect === 'deny') return { ok: false, reason: decision.reason };
-  // Scheduling everyone's evening is a parent or adult's call. A teen or child
-  // can still ask; their request reaches an adult rather than the calendar.
-  if (member.role !== 'parent' && member.role !== 'adult') {
-    return { ok: false, reason: 'A parent or adult needs to set up family-wide plans. I can pass the idea along to them.' };
-  }
+  // Anyone who may add to the calendar may ask. A family-wide event always
+  // waits for a parent or adult to approve it (FAMILY_EVENT_APPROVAL_POLICY and
+  // approversFor), so a teen's or child's request reaches an adult rather than
+  // the calendar.
   return { ok: true, member, decision };
 }
 
@@ -73,6 +72,14 @@ export function chiefOfStaffDecision(requester: FamilyMember, family: Family, no
  */
 export function mayShareFreeBusy(member: FamilyMember, bot: MemberBot | undefined): boolean {
   return Boolean(bot && !bot.paused && member.shareFreeBusyWithChiefOfStaff && bot.permissionLevel !== 'observe');
+}
+
+/** Is this member's request an idea for the parents rather than their own plan? */
+export const asksAsSuggestion = (member: FamilyMember) => member.role !== 'parent' && member.role !== 'adult';
+
+/** The level a new member bot starts at: children's and teens' bots only recommend. */
+export function defaultBotLevel(member: FamilyMember): MemberBot['permissionLevel'] {
+  return member.role === 'parent' || member.role === 'adult' ? 'draft' : 'recommend';
 }
 
 /** Who may approve: adults and parents of the family, the requester included. */

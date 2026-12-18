@@ -118,11 +118,32 @@ export type Notification = {
   delivery: 'demo_recorded' | 'recorded';
 };
 
+/**
+ * The family hub (owner's diagram, December 18): each person talks to their
+ * own bot, each bot talks to the Chief of Staff, and bots never talk to each
+ * other. A message names one member, whose bot it is, and one of four edges,
+ * so a bot-to-bot message cannot be expressed. The database enforces the same
+ * shape (family_os_messages).
+ */
+export const MESSAGE_EDGES = ['member_to_bot', 'bot_to_member', 'bot_to_chief', 'chief_to_bot'] as const;
+export type MessageEdge = (typeof MESSAGE_EDGES)[number];
+export type BotMessage = {
+  id: string;
+  familyId: string;
+  /** The member whose bot sends or receives it. */
+  memberId: string;
+  edge: MessageEdge;
+  workflowId: string | null;
+  body: string;
+  at: string;
+};
+
 export type WorkflowState = 'received' | 'awaiting_approval' | 'completed' | 'rejected' | 'expired' | 'failed' | 'refused';
 export type WorkflowStepKind =
   | 'request_received' | 'requester_authorized' | 'request_interpreted' | 'availability_requested'
   | 'availability_received' | 'slots_suggested' | 'approval_requested' | 'approval_decided'
-  | 'slot_rechecked' | 'event_created' | 'members_notified' | 'workflow_completed' | 'workflow_refused';
+  | 'slot_rechecked' | 'event_created' | 'members_notified' | 'workflow_completed' | 'workflow_refused'
+  | 'forwarded_by_member_bot';
 export type WorkflowStep = { kind: WorkflowStepKind; at: string; actor: string; detail: string };
 export type Workflow = {
   id: string;

@@ -6797,3 +6797,19 @@ legacy number another change is waiting for. Probe:
 local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
+
+### `20261218190000` — family OS bots talk only through the Chief of Staff — unapplied
+
+`20261218190000_family_os_bots_talk_only_through_the_chief_of_staff.sql`
+(roadmap phase 2 of `docs/architecture/family-os-bubaly-bot.md`, §2a). Needs
+`20261218150000` first. Adds `family_os_messages`, the family hub's message
+path: each row names one member (whose bot it is) and one of four edges,
+`member_to_bot`, `bot_to_member`, `bot_to_chief` or `chief_to_bot`, so a
+bot-to-bot message cannot be stored. A trigger refuses a row naming another
+family's member or workflow and refuses any change after a message is sent.
+Members only read: their own talk with their bot is theirs alone; what passes
+between their bot and the Chief of Staff is also read by the family's
+managers. Every write is the server's, through the service role. Additive only.
+Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql`
+(passes on the local harness, and fails when the trigger, the edge check or
+the write revoke is removed; a negative control widens the read rule).

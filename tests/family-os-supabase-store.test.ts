@@ -92,6 +92,27 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('family OS on Supabase storage', () => {
+  it('stores the hub trail in family_os_messages and gives a child without a bot one that shares nothing', async () => {
+    const { db, chief } = seed({ withKid: true });
+    const request = await chief.handleRequest({ familyId: DEMO_FAMILY_ID, requestedBy: KID_ID, text: ASK });
+    expect(request.status).toBe('awaiting_approval');
+    expect(db.table('family_os_member_bots').find((b) => b.member_id === KID_ID)).toMatchObject({
+      family_id: DEMO_FAMILY_ID, display_name: "Leo's Bubaly", permission_level: 'recommend', paused: false, share_free_busy: false,
+    });
+    const rows = db.table('family_os_messages');
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(['member_to_bot', 'bot_to_member', 'bot_to_chief', 'chief_to_bot']).toContain(r.edge);
+      expect([DEMO_JOHN_ID, DEMO_SARAH_ID, KID_ID]).toContain(r.member_id);
+      expect(r.family_id).toBe(DEMO_FAMILY_ID);
+      for (const title of PRIVATE_TITLES) expect(String(r.body)).not.toContain(title);
+    }
+    expect(rows.filter((r) => r.member_id === KID_ID).map((r) => r.edge)).toEqual(['member_to_bot', 'bot_to_chief', 'chief_to_bot', 'bot_to_member']);
+    // Asking twice does not make a second bot.
+    await chief.handleRequest({ familyId: DEMO_FAMILY_ID, requestedBy: KID_ID, text: ASK });
+    expect(db.table('family_os_member_bots').filter((b) => b.member_id === KID_ID)).toHaveLength(1);
+  });
+
   it('runs the dinner request end to end into the real family calendar and the family_os tables', async () => {
     const { db, store, chief } = seed();
     const request = await chief.handleRequest({ familyId: DEMO_FAMILY_ID, requestedBy: DEMO_SARAH_ID, text: ASK });
@@ -133,7 +154,7 @@ describe('family OS on Supabase storage', () => {
     expect(workflow?.state).toBe('completed');
     expect(workflow?.eventId).toBe(decision.event.id);
     expect(workflow?.steps.map((s) => s.kind)).toEqual([
-      'request_received', 'requester_authorized', 'request_interpreted', 'availability_requested',
+      'request_received', 'forwarded_by_member_bot', 'requester_authorized', 'request_interpreted', 'availability_requested',
       'availability_received', 'availability_received', 'slots_suggested', 'approval_requested',
       'slot_rechecked', 'approval_decided', 'event_created', 'members_notified', 'workflow_completed',
     ]);

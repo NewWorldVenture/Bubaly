@@ -1,9 +1,13 @@
 // Bubaly, the family Chief of Staff — first workflow: schedule a family event.
 //
-//   request → requester checked → engine interprets → each member's bot shares
-//   busy time (with consent) → common free slots → proposal + approval →
-//   approval decided → slot re-checked → event created → members notified →
-//   workflow recorded
+//   member asks their own bot → the bot passes it up → requester checked →
+//   engine interprets → the Chief of Staff asks each member's bot for busy time
+//   and each bot reports back (with consent) → common free slots → proposal +
+//   approval for the parents → approval decided → slot re-checked → event
+//   created → each member's bot tells its owner → workflow recorded
+//
+// The family is a hub (owner's diagram, December 18): people talk to their own
+// bot, bots talk only to the Chief of Staff, and every hop is a BotMessage.
 //
 // Honesty rules from the spec, enforced here rather than left to copy:
 //   - Nothing is reported done until the store confirms the write.
@@ -15,10 +19,10 @@ import { randomUUID } from 'node:crypto';
 import { findFreeSlots, type BusyEvent } from '@/lib/calendar/scheduling';
 import { zonedTimeMs } from '@/lib/services/scope';
 import { defaultFamilyBotEngine, parseFamilyIntent, type BotEngine } from './engine';
-import { approversFor, authorizeRequester, chiefOfStaffDecision, mayShareFreeBusy } from './policy';
+import { approversFor, asksAsSuggestion, authorizeRequester, chiefOfStaffDecision, defaultBotLevel, mayShareFreeBusy } from './policy';
 import type { FamilyOsStore } from './store';
 import type {
-  Approval, BusyBlock, CalendarEvent, Family, FamilyMember, ProposedSlot, Workflow, WorkflowStepKind,
+  Approval, BusyBlock, CalendarEvent, Family, FamilyMember, MessageEdge, ProposedSlot, Workflow, WorkflowStepKind,
 } from './types';
 
 export const APPROVAL_TTL_MS = 48 * 60 * 60 * 1000;
@@ -77,11 +81,34 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     await store.audit({ familyId, at: now().toISOString(), actor, action, target, detail });
   }
 
-  async function refuse(workflow: Workflow, status: 'refused' | 'no_slots' | 'needs_details', message: string): Promise<RequestResult> {
+  /** One hop on the hub. `memberId` is whose bot it is; there is no way to address one bot from another. */
+  async function hop(workflow: Workflow, memberId: string, edge: MessageEdge, body: string) {
+    await store.insertMessage({
+      id: newId(), familyId: workflow.familyId, memberId, edge, workflowId: workflow.id, body: body.slice(0, 4000), at: now().toISOString(),
+    });
+  }
+
+  /** The Chief of Staff's answer travels back down to the requester's bot, which tells them. */
+  async function answer(workflow: Workflow, message: string) {
+    await hop(workflow, workflow.requestedBy, 'chief_to_bot', message);
+    await hop(workflow, workflow.requestedBy, 'bot_to_member', message);
+  }
+
+  /**
+   * `from`: who says no. `chief` once the request reached the Chief of Staff;
+   * `bot` when the asker's own bot stops it before passing it up; `nobody`
+   * when the asker is not a member of this family and has no bot here.
+   */
+  async function refuse(
+    workflow: Workflow, status: 'refused' | 'no_slots' | 'needs_details', message: string, from: 'chief' | 'bot' | 'nobody' = 'chief',
+  ): Promise<RequestResult> {
+    const actor = from === 'bot' ? `bot:${workflow.requestedBy}` : 'bubaly';
     workflow.state = 'refused';
-    step(workflow, 'workflow_refused', 'bubaly', message);
+    step(workflow, 'workflow_refused', actor, message);
     await store.saveWorkflow(workflow);
-    await audit(workflow.familyId, 'bubaly', 'workflow.refused', workflow.id, message);
+    await audit(workflow.familyId, actor, 'workflow.refused', workflow.id, message);
+    if (from === 'chief') await answer(workflow, message);
+    if (from === 'bot') await hop(workflow, workflow.requestedBy, 'bot_to_member', message);
     return { status, workflow, message };
   }
 
@@ -98,8 +125,19 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     await store.insertWorkflow(workflow);
     await audit(family.id, input.requestedBy, 'workflow.requested', workflow.id, 'schedule_family_event');
 
+    // Every request reaches the Chief of Staff through the asker's own bot.
+    const asker = family.members.find((m) => m.id === input.requestedBy);
+    if (asker) {
+      const askerBot = await store.ensureMemberBot(family.id, asker.id, defaultBotLevel(asker));
+      await hop(workflow, asker.id, 'member_to_bot', workflow.requestText);
+      if (askerBot.paused) {
+        return refuse(workflow, 'refused', 'Your Bubaly is paused, so it did not pass this on. Turn it back on to ask the family Chief of Staff.', 'bot');
+      }
+    }
     const requester = authorizeRequester(family, input.requestedBy, at.getTime());
-    if (!requester.ok) return refuse(workflow, 'refused', requester.reason);
+    if (!requester.ok) return refuse(workflow, 'refused', requester.reason, asker ? 'bot' : 'nobody');
+    await hop(workflow, requester.member.id, 'bot_to_chief', `${requester.member.name} asks: ${workflow.requestText}`);
+    step(workflow, 'forwarded_by_member_bot', `bot:${requester.member.id}`, `${requester.member.name}'s bot passed the request to Bubaly.`);
     step(workflow, 'requester_authorized', 'policy', requester.decision.reason);
 
     const intent = parseFamilyIntent(await engine.interpret({ text: input.text, now: at, timezone: family.timezone }));
@@ -119,12 +157,18 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     const busy: BusyEvent[] = [];
     const unshared: string[] = [];
     for (const member of attendees) {
+      // Every member has a bot; the Chief of Staff asks it, and it answers with busy time or a no.
+      const bot = await store.ensureMemberBot(family.id, member.id, defaultBotLevel(member));
+      if (!family.memberBots.some((b) => b.memberId === member.id)) family.memberBots.push(bot);
+      await hop(workflow, member.id, 'chief_to_bot', `When is ${member.name} busy between ${range.from} and ${range.to}? Start and end times only.`);
       const blocks = await memberBotFreeBusy(store, family, member, range);
       if (blocks === null) {
         unshared.push(member.id);
+        await hop(workflow, member.id, 'bot_to_chief', `${member.name} hasn't agreed to share busy times.`);
         continue;
       }
       busy.push(...blocks.map((b) => ({ starts_at: b.startsAt, ends_at: b.endsAt })));
+      await hop(workflow, member.id, 'bot_to_chief', `${blocks.length} busy block(s), no details.`);
       step(workflow, 'availability_received', `bot:${member.id}`, `${member.name}'s bot shared ${blocks.length} busy block(s), no details.`);
     }
     // Shared family events (no owner) block everyone.
@@ -161,10 +205,11 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
 
     const lines = options.map((o, i) => `${i + 1}. ${o.label}`).join('\n');
     const caveat = unshared.length ? `\n\n${names(family, unshared)} hasn't shared when they're busy, so I couldn't check their evening.` : '';
-    return {
-      status: 'awaiting_approval', workflow, approval,
-      message: `${intent.title}: everyone is free at these times.\n\n${lines}${caveat}\n\nWhich one should I put on the family calendar?`,
-    };
+    const message = asksAsSuggestion(requester.member)
+      ? `${intent.title}: everyone is free at these times.\n\n${lines}${caveat}\n\nI've asked ${names(family, approval.approverMemberIds)} to pick one.`
+      : `${intent.title}: everyone is free at these times.\n\n${lines}${caveat}\n\nWhich one should I put on the family calendar?`;
+    await answer(workflow, message);
+    return { status: 'awaiting_approval', workflow, approval, message };
   }
 
   /** Spec §18 steps 6–8: create the event once approved, notify, record. Safe to call twice. */
@@ -212,6 +257,9 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
       step(workflow, 'approval_decided', input.decidedBy, 'Declined. Nothing was added.');
       await store.saveWorkflow(workflow);
       await audit(family.id, input.decidedBy, 'approval.rejected', approval.id, '');
+      if (workflow.requestedBy !== input.decidedBy && family.members.some((m) => m.id === workflow.requestedBy)) {
+        await answer(workflow, `${names(family, [input.decidedBy])} decided not to add ${approval.title.toLowerCase()} this time.`);
+      }
       return { status: 'rejected', workflow, message: 'Okay, I left the calendar as it was.' };
     }
 
@@ -255,13 +303,18 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
     step(workflow, 'event_created', 'bubaly', `Added to the ${isDemo ? 'demo ' : ''}family calendar: ${slot.label}.`);
     await audit(family.id, 'bubaly', 'event.created', stored.id, slot.label);
 
+    // Each member hears it from their own bot, which the Chief of Staff tells.
+    const notice = `${approval.title} is on the family calendar: ${slot.label}.`;
     for (const memberId of attendeeIds) {
+      if (!family.members.some((m) => m.id === memberId)) continue;
+      await hop(workflow, memberId, 'chief_to_bot', notice);
+      await hop(workflow, memberId, 'bot_to_member', notice);
       await store.insertNotification({
         id: newId(), familyId: family.id, workflowId: workflow.id, toMemberId: memberId, channel: 'in_app',
-        body: `${approval.title} is on the family calendar: ${slot.label}.`, delivery: isDemo ? 'demo_recorded' : 'recorded',
+        body: notice, delivery: isDemo ? 'demo_recorded' : 'recorded',
       });
     }
-    step(workflow, 'members_notified', 'bubaly', `In-app notice recorded for ${names(family, attendeeIds)}. No email or text was sent.`);
+    step(workflow, 'members_notified', 'bubaly', `Each bot told its owner in the app: ${names(family, attendeeIds)}. No email or text was sent.`);
     workflow.state = 'completed';
     step(workflow, 'workflow_completed', 'bubaly', 'Done.');
     await store.saveWorkflow(workflow);
