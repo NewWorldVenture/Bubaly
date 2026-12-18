@@ -9,9 +9,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  BOT_AVATARS, BOT_FOCUS_AREAS, BOT_TONES, MAX_FOCUS_AREAS, ROLE_LEVEL_CAP, ROLE_LEVEL_DEFAULT, focusAreasFor,
+  BOT_AVATARS, BOT_COLORS, BOT_FOCUS_AREAS, BOT_SHAPES, BOT_TONES, MAX_FOCUS_AREAS, ROLE_LEVEL_CAP, ROLE_LEVEL_DEFAULT, focusAreasFor,
 } from '@/lib/member-bots/options';
 import { PERMISSION_LEVELS } from '@/lib/family-os/types';
+import { BOT_IMAGE_BUCKET, BOT_IMAGE_MAX_BYTES } from '@/lib/member-bots/image';
 
 const sql = readFileSync(join(process.cwd(), 'supabase/migrations/20261218174500_every_member_gets_a_personal_bot.sql'), 'utf8');
 const quoted = (text: string) => [...text.matchAll(/'([^']+)'/g)].map((m) => m[1]);
@@ -32,6 +33,15 @@ describe('member bot choices match the database', () => {
     expect(quoted(between('add constraint family_os_member_bot_tone', '),'))).toEqual([...BOT_TONES]);
     expect(quoted(between('add constraint family_os_member_bot_focus', ']::text[]'))).toEqual([...BOT_FOCUS_AREAS]);
     expect(between('add constraint family_os_member_bot_focus', ']::text[]')).toContain(`cardinality(focus_areas) <= ${MAX_FOCUS_AREAS}`);
+  });
+
+  it('shapes, colors and the picture bucket', () => {
+    expect(quoted(between('add constraint family_os_member_bot_shape', '),'))).toEqual([...BOT_SHAPES]);
+    expect(quoted(between('add constraint family_os_member_bot_color', '),'))).toEqual([...BOT_COLORS]);
+    const bucket = between('insert into storage.buckets', 'on conflict');
+    expect(bucket).toContain(`'${BOT_IMAGE_BUCKET}', '${BOT_IMAGE_BUCKET}', false, ${BOT_IMAGE_MAX_BYTES}`);
+    // No storage policies: signed-in users can neither read nor write the bucket directly.
+    expect(sql).not.toMatch(/create policy[^;]*member-bot-avatars/i);
   });
 
   it('levels in the same order', () => {

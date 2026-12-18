@@ -7,6 +7,7 @@ import {
   type BotTarget, type PaletteChoice, type PersistencePort,
   type Personalization, type SaveRequest, type SymbolChoice,
 } from '../../lib/bots/personalization';
+import { CharacterArt } from '../member-bots/bot-character';
 
 export type PersonalizationCopy = Readonly<{
   eyebrow: string; title: string; description: string;
@@ -41,33 +42,9 @@ function Symbol({ value }: { value: SymbolChoice }) {
   </svg>;
 }
 
+// The studio's robot is the member bots' robot (components/member-bots/bot-character.tsx).
 function Character({ value, id }: { value: SymbolChoice; id: string }) {
-  const fill = `url(#${id}-shell)`;
-  return <svg viewBox="0 0 280 220" fill="none" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id={id + '-shell'} x1="0" y1="25" x2="155" y2="190" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#fff"/><stop offset=".45" stopColor="var(--bp-tint)"/><stop offset="1" stopColor="var(--bp-accent)"/>
-      </linearGradient>
-      <radialGradient id={id + '-visor'} cx=".65" cy=".24" r=".8">
-        <stop stopColor="#32365b"/><stop offset="1" stopColor="#18152e"/>
-      </radialGradient>
-    </defs>
-    <ellipse cx="139" cy="199" rx="75" ry="9" fill="#08051d" opacity=".37"/>
-    {value === 'orbit' && <ellipse cx="140" cy="122" rx="125" ry="45" transform="rotate(-19 140 122)" stroke="var(--bp-accent)" strokeWidth="2" opacity=".65"/>}
-    {value === 'leaf' && <path d="M140 62c-4-24 12-42 37-42-2 26-15 40-37 42Zm0 0c-20 2-37-10-39-30 20 0 37 11 39 30Z" fill={fill}/>}
-    {value === 'bot' && <><path d="M139 70V33" stroke="var(--bp-tint)" strokeWidth="8" strokeLinecap="round"/><circle cx="139" cy="30" r="11" fill="var(--bp-accent)"/></>}
-    {value === 'spark' && <path d="m141 10 8 19 20 8-20 8-8 20-8-20-20-8 20-8z" fill="var(--bp-accent)"/>}
-    <rect x="46" y="97" width="26" height="43" rx="13" fill="var(--bp-accent)" transform="rotate(-13 46 97)"/>
-    <rect x="206" y="93" width="26" height="43" rx="13" fill="var(--bp-accent)" transform="rotate(13 206 93)"/>
-    <path d="M79 146c-1 24 13 41 35 42l47-1c25-1 42-19 39-44z" fill={fill}/>
-    <rect x="66" y="60" width="149" height="110" rx="47" fill={fill} transform="rotate(-4 140 115)"/>
-    <path d="M89 87c9-10 25-15 39-15" stroke="white" strokeWidth="5" opacity=".72" strokeLinecap="round"/>
-    <rect x="86" y="82" width="111" height="70" rx="30" fill={`url(#${id}-visor)`} transform="rotate(-4 140 115)"/>
-    <path d="M109 114q7-13 14-1m34-3q7-13 14-1m-41 16q12 9 22-2" stroke="var(--bp-tint)" strokeWidth="5" strokeLinecap="round"/>
-    <circle cx="104" cy="126" r="4" fill="#f6a2cc" opacity=".75"/><circle cx="176" cy="121" r="4" fill="#f6a2cc" opacity=".75"/>
-    {value === 'orbit' && <path d="M245 83c15-2 22 0 23 7 4 20-47 51-115 70S26 185 21 165" stroke="var(--bp-accent)" strokeWidth="4" strokeLinecap="round"/>}
-    <circle cx="233" cy="60" r="5" fill="var(--bp-tint)"/><path d="m36 59 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--bp-accent)"/>
-  </svg>;
+  return <CharacterArt shape={value} id={id} />;
 }
 
 const accents: Record<PaletteChoice, string> = {

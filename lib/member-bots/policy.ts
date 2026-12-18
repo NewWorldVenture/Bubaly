@@ -20,8 +20,9 @@
 
 import type { MemberRole } from '@/lib/constants/roles';
 import {
-  BOT_AVATARS, BOT_NAME_MAX, BOT_TONES, MAX_FOCUS_AREAS, focusAreasFor, isPermissionLevel, isSupervised,
-  levelCeiling, levelRank, minLevel, type BotAvatar, type BotFocusArea, type BotTone, type PermissionLevel,
+  BOT_AVATARS, BOT_COLORS, BOT_NAME_MAX, BOT_SHAPES, BOT_TONES, MAX_FOCUS_AREAS, focusAreasFor, isPermissionLevel,
+  isSupervised, levelCeiling, levelRank, minLevel, type BotAvatar, type BotColor, type BotFocusArea, type BotShape,
+  type BotTone, type PermissionLevel,
 } from './options';
 
 export type MemberBotRecord = {
@@ -30,6 +31,10 @@ export type MemberBotRecord = {
   memberId: string;
   displayName: string;
   avatar: BotAvatar;
+  shape: BotShape;
+  color: BotColor;
+  /** Storage path of a picture the member uploaded (bucket member-bot-avatars), or null. */
+  imagePath: string | null;
   tone: BotTone;
   focusAreas: BotFocusArea[];
   permissionLevel: PermissionLevel;
@@ -51,6 +56,10 @@ export type MemberBotRecord = {
 export type BotChanges = {
   displayName?: string;
   avatar?: string;
+  shape?: string;
+  color?: string;
+  /** Take the uploaded picture off; the character shows again. Uploading is its own action. */
+  removeImage?: boolean;
   tone?: string;
   focusAreas?: string[];
   permissionLevel?: string;
@@ -69,6 +78,9 @@ export type Target = { memberId: string; role: MemberRole; isActive: boolean };
 export type BotPatch = Partial<{
   display_name: string;
   avatar: BotAvatar;
+  shape: BotShape;
+  color: BotColor;
+  image_path: string | null;
   tone: BotTone;
   focus_areas: BotFocusArea[];
   permission_level: PermissionLevel;
@@ -81,7 +93,7 @@ export type BotPatch = Partial<{
 }>;
 
 export type EditRefusal =
-  | 'not_allowed' | 'retired' | 'locked' | 'bad_name' | 'bad_avatar' | 'bad_tone'
+  | 'not_allowed' | 'retired' | 'locked' | 'bad_name' | 'bad_avatar' | 'bad_look' | 'bad_tone'
   | 'bad_focus' | 'too_many_focus' | 'bad_level' | 'above_ceiling';
 
 export type EditDecision = { ok: true; patch: BotPatch } | { ok: false; reason: EditRefusal };
@@ -143,7 +155,11 @@ export function decideBotEdit(actor: Actor, target: Target, bot: MemberBotRecord
     // A locked child's bot reads as locked to the child; anything else is simply not theirs.
     return { ok: false, reason: self && isSupervised(target.role) ? 'locked' : 'not_allowed' };
   }
-  if (has('avatar') && !rights.avatar) return { ok: false, reason: 'not_allowed' };
+  // The look (face, character, color, picture) goes with the face: a locked
+  // child keeps choosing how their bot looks.
+  if ((has('avatar') || has('shape') || has('color') || changes.removeImage === true) && !rights.avatar) {
+    return { ok: false, reason: 'not_allowed' };
+  }
   if (has('paused') && !rights.pause) return { ok: false, reason: 'not_allowed' };
   if (has('shareFreeBusy') && !rights.shareFreeBusy) return { ok: false, reason: 'not_allowed' };
   if ((has('parentLimit') || has('memberCanEdit')) && !rights.parentControls) return { ok: false, reason: 'not_allowed' };
@@ -157,6 +173,15 @@ export function decideBotEdit(actor: Actor, target: Target, bot: MemberBotRecord
     if (!(BOT_AVATARS as readonly string[]).includes(String(changes.avatar))) return { ok: false, reason: 'bad_avatar' };
     if (changes.avatar !== bot.avatar) patch.avatar = changes.avatar as BotAvatar;
   }
+  if (has('shape')) {
+    if (!(BOT_SHAPES as readonly string[]).includes(String(changes.shape))) return { ok: false, reason: 'bad_look' };
+    if (changes.shape !== bot.shape) patch.shape = changes.shape as BotShape;
+  }
+  if (has('color')) {
+    if (!(BOT_COLORS as readonly string[]).includes(String(changes.color))) return { ok: false, reason: 'bad_look' };
+    if (changes.color !== bot.color) patch.color = changes.color as BotColor;
+  }
+  if (changes.removeImage === true && bot.imagePath) patch.image_path = null;
   if (has('tone')) {
     if (!(BOT_TONES as readonly string[]).includes(String(changes.tone))) return { ok: false, reason: 'bad_tone' };
     if (changes.tone !== bot.tone) patch.tone = changes.tone as BotTone;

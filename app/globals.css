@@ -1118,3 +1118,38 @@ body::before {
 @media(max-width:690px){.bp-layout{grid-template-columns:1fr}.bp-preview{min-height:0;border-radius:27px;padding:16px 12px 20px}.bp-face{width:min(79%,238px)}.bp-form{padding:15px}}
 @media(prefers-reduced-motion:reduce){.bp-face{animation:none}}
 /* Bubaly Bot Studio end */
+
+/* Bot character and studio (components/member-bots/bot-character.tsx, bot-editor.tsx).
+   The stage keeps its own colors in either theme: white text on each color's
+   deep shade (lib/member-bots/studio.ts, BOT_COLOR_PALETTE, is held to 4.5:1). */
+@keyframes bc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5%)}}
+@keyframes bc-blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+@keyframes bc-pop{0%{transform:scale(.8) rotate(-6deg)}55%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes bc-spin{0%{transform:rotate(0) scale(1)}45%{transform:rotate(200deg) scale(.72)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes bc-burst{0%{opacity:0;transform:translate(0,0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translate(var(--bc-dx),var(--bc-dy)) scale(1.1)}}
+@keyframes bc-fall{0%{opacity:1;transform:translate3d(0,-12vh,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--bc-drift),105vh,0) rotate(var(--bc-turn))}}
+@keyframes bc-bubble{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.bc-bob{animation:bc-bob 3.6s ease-in-out infinite}
+.bc-blink{transform-box:fill-box;transform-origin:center;animation:bc-blink 5s ease-in-out infinite}
+.bc-pop{animation:bc-pop .5s cubic-bezier(.2,.65,.25,1) both}
+.bc-spin{animation:bc-spin .7s cubic-bezier(.3,.7,.3,1) both}
+.bc-frame{background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--bc-accent) 38%,var(--bc-deep)),var(--bc-deep) 78%)}
+.bc-badge{background:#fff;color:#1c1633;box-shadow:0 2px 6px #0000004d,0 0 0 2px var(--bc-accent)}
+.bc-stage{position:relative;isolation:isolate;overflow:hidden;color:#fff;transition:background .4s ease;
+ background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--bc-accent) 30%,var(--bc-deep)),transparent 62%),linear-gradient(160deg,var(--bc-deep) 0%,color-mix(in srgb,var(--bc-deep) 68%,#000) 100%)}
+.bc-stage:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff40 .8px,transparent 1px) 0 0/18px 18px;mask-image:linear-gradient(#000,transparent 80%)}
+.bc-stage-text{color:#fff;text-shadow:0 1px 2px #00000066}
+.bc-stage-button{background:#fff;color:var(--bc-deep);border:2px solid #fff;box-shadow:0 3px 0 #00000059}
+.bc-stage-button:hover{background:var(--bc-tint)}
+.bc-stage-button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bc-stage-ghost{background:transparent;color:#fff;border:2px solid #ffffffb3}
+.bc-stage-ghost:hover{background:#ffffff1f}
+.bc-stage-ghost:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bc-bubble{position:relative;background:#fff;color:#1c1633;border-radius:18px;box-shadow:0 8px 22px #00000047;animation:bc-bubble .35s ease both}
+.bc-bubble:after{content:'';position:absolute;left:50%;top:-6px;width:14px;height:14px;background:#fff;border-radius:3px;transform:translateX(-50%) rotate(45deg)}
+.bc-spark{position:absolute;pointer-events:none;color:var(--bc-accent);font-size:20px;line-height:1;animation:bc-burst .8s ease-out both}
+.bc-swatch{background:radial-gradient(circle at 35% 30%,var(--bc-tint),var(--bc-accent) 55%,var(--bc-deep));box-shadow:inset 0 0 0 2px #ffffff80}
+.bc-confetti{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.bc-confetti-piece{position:absolute;top:0;display:block;width:9px;height:14px;border-radius:2px;animation:bc-fall var(--bc-time) cubic-bezier(.25,.6,.45,1) var(--bc-delay) both}
+@media(prefers-reduced-motion:reduce){.bc-bob,.bc-blink,.bc-pop,.bc-spin,.bc-bubble,.bc-spark,.bc-confetti-piece{animation:none}.bc-spark,.bc-confetti{display:none}.bc-stage{transition:none}}
+/* Bot character and studio end */
