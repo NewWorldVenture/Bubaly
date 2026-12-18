@@ -309,4 +309,37 @@ describe('the admin Stripe setup form', () => {
     expect(text(result!)).toContain('Invalid API Key provided');
     expect(byName(after, testName, 'button').props.disabled).toBe(false);
   });
+  it('the service fee field left blank is refused, not saved as a $0 fee', async () => {
+    const fee = fieldByLabel(page(), t('stripeSetup.serviceFeePerTransaction'));
+    change(fee, '');
+    expect(fieldByLabel(page(), t('stripeSetup.serviceFeePerTransaction')).props.value).toBe('');
+    await submit(form(page()));
+    expect(actions.saveStripeSettingsAction).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual([t('stripeSetupForm.enterAValidServiceFee')]);
+  });
+
+  it('the Save Stripe Setup button comes back and says so when the save cannot reach the server', async () => {
+    actions.saveStripeSettingsAction.mockRejectedValue(new TypeError('Failed to fetch'));
+    const tree = page();
+    change(fieldByLabel(tree, t('stripeSetup.secretKey')), 'sk_live_kept');
+    await submit(form(page())).catch(() => {});
+    const after = page();
+    const button = byName(after, saveName, 'button');
+    expect(button.props.type).toBe('submit');
+    expect(button.props.disabled).toBe(false);
+    expect(h.toasts.error).toEqual([t('actions.couldNotSaveStripeSettings')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    expect(fieldByLabel(after, t('stripeSetup.secretKey')).props.value).toBe('sk_live_kept');
+  });
+
+  it('the Test connection button comes back and shows a failure when the check cannot reach the server', async () => {
+    actions.testStripeConnectionAction.mockRejectedValue(new TypeError('Failed to fetch'));
+    await click(byName(page(), testName, 'button')).catch(() => {});
+    const after = page();
+    expect(byName(after, testName, 'button').props.disabled).toBe(false);
+    const result = nodes(after).find((node) => node.type === 'p' && String(node.props.className).includes('text-danger'));
+    expect(result).toBeDefined();
+    expect(text(result!)).toContain(t('actions.couldNotConnectToStripe'));
+  });
 });
