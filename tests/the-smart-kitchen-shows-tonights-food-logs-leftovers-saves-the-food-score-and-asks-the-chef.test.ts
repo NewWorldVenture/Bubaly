@@ -182,8 +182,10 @@ function deferred<T>() {
 
 const leftoverSection = (tree: ReactNode) => region(tree, 'section', t('kitchenDashboard.leftovers'));
 const logButton = (tree: ReactNode) => buttons(leftoverSection(tree)).filter((node) => node.props.title === undefined)[0];
-const rowTitles = (tree: ReactNode) => nodes(leftoverSection(tree))
-  .filter((node) => node.type === 'p' && String(node.props.className).includes('truncate')).map((node) => text(node));
+const rowLines = (tree: ReactNode) => nodes(leftoverSection(tree)).filter((node) => node.type === 'p' && String(node.props.className).includes('truncate'));
+/** The line each leftover row leads with, and the meal-it-came-from line under it. */
+const rowTitles = (tree: ReactNode) => rowLines(tree).filter((node) => String(node.props.className).includes('font-medium')).map((node) => text(node));
+const rowSources = (tree: ReactNode) => rowLines(tree).filter((node) => String(node.props.className).includes('text-muted')).map((node) => text(node));
 
 async function openLeftoverDialog(): Promise<ReactNode> {
   await click(logButton(screen()));
@@ -332,6 +334,7 @@ describe('the smart kitchen', () => {
       seed([{ name: 'Chili', useBy: TODAY }, { name: 'Rice', useBy: '2026-10-14' }, { name: 'Soup', useBy: null }]);
       const listed = leftoverSection(screen());
       expect(rowTitles(listed)).toEqual(['Chili', 'Rice', 'Soup']);
+      expect(rowSources(listed)).toEqual([]);
       expect(has(listed, 'Eat today')).toBe(true);
       expect(has(listed, 'Use by 4d — or freeze')).toBe(true);
       expect(has(listed, 'No date')).toBe(true);
@@ -347,6 +350,18 @@ describe('the smart kitchen', () => {
       const missing = leftoverSection(screen());
       expect(has(missing, t('kitchenDashboard.leftoverTrackingTurnsOnOnceThe'))).toBe(true);
       expect(has(missing, t('kitchenDashboard.noLeftoversLoggedLogOneAfter'))).toBe(false);
+    });
+
+    it('CONTROL-67EF0C861C12 each leftover is listed under its own name, with the meal it came from beneath, so two from one dinner can be told apart', () => {
+      seed([
+        { name: 'Roast chicken', sourceMeal: 'Sunday dinner' },
+        { name: 'Gravy', sourceMeal: 'Sunday dinner' },
+        { name: 'Soup', sourceMeal: null },
+        { name: 'Pizza', sourceMeal: 'Pizza' },
+      ]);
+      const listed = leftoverSection(screen());
+      expect(rowTitles(listed)).toEqual(['Roast chicken', 'Gravy', 'Soup', 'Pizza']);
+      expect(rowSources(listed)).toEqual(['Sunday dinner', 'Sunday dinner']);
     });
 
     it('CONTROL-1F58DA74A48F the Log button opens the Log a leftover dialog, and is disabled while leftover tracking is not installed', async () => {
@@ -429,6 +444,7 @@ describe('the smart kitchen', () => {
 
       await click(remove[1]);
 
+      expect(boundary.confirms).toEqual([{ title: t('confirm.removeNamed', { name: 'Rice' }), body: t('confirm.cannotBeUndone') }]);
       expect(boundary.deleteLeftoverAction.mock.calls).toEqual([[{ id: 'left-2' }]]);
       expect(store.map((row) => row.name)).toEqual(['Chili']);
       expect(h.toasts.error).toEqual([]);
@@ -440,6 +456,22 @@ describe('the smart kitchen', () => {
       expect(h.toasts.error).toEqual([refused.error]);
       expect(boundary.refresh).toHaveBeenCalledTimes(1);
       expect(rowTitles(screen())).toEqual(['Chili']);
+    });
+
+    it('CONTROL-AA9300F0B63F the Remove button asks before it deletes, naming the leftover, and a No leaves it on the card', async () => {
+      seed([{ name: 'Chili' }, { name: 'Rice', sourceMeal: 'Friday curry' }]);
+      h.confirmAnswer = false;
+
+      await click(byTitle(screen(), t('kitchenDashboard.remove'))[1]);
+
+      expect(boundary.confirms).toEqual([{ title: 'Remove “Rice”?', body: t('confirm.cannotBeUndone') }]);
+      expect(boundary.deleteLeftoverAction).not.toHaveBeenCalled();
+      expect(store.map((row) => row.name)).toEqual(['Chili', 'Rice']);
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(boundary.refresh).not.toHaveBeenCalled();
+      const after = screen();
+      expect(rowTitles(after)).toEqual(['Chili', 'Rice']);
+      expect(byTitle(after, t('kitchenDashboard.remove')).map((node) => node.props.disabled)).toEqual([false, false]);
     });
   });
 
@@ -522,7 +554,8 @@ describe('the smart kitchen', () => {
 
       expect(boundary.addLeftoverAction.mock.calls[0][0]).toMatchObject({ name: 'Gravy', sourceMeal: 'Thursday roast' });
       expect(store).toEqual([expect.objectContaining({ name: 'Gravy', sourceMeal: 'Thursday roast' })]);
-      expect(has(leftoverSection(screen()), 'Thursday roast')).toBe(true);
+      expect(rowTitles(screen())).toEqual(['Gravy']);
+      expect(rowSources(screen())).toEqual(['Thursday roast']);
     });
 
     it('CONTROL-475AD56F01A3 the How much? field is saved as the leftover\'s quantity', async () => {
@@ -687,6 +720,26 @@ describe('the smart kitchen', () => {
       (chefTextarea(screen())[0].props.onKeyDown as typeof keyDown)({ key: 'Enter', metaKey: false, ctrlKey: true });
       await settle();
       expect(asked().map((call) => call.body)).toEqual([{ request: 'Dinner with the leftover rice' }, { request: 'Something with eggs' }]);
+    });
+
+    it('CONTROL-DC0E52536A66 Cmd+Enter while the chef is still answering does not send the request a second time', async () => {
+      const open = await openChef();
+      change(chefTextarea(open)[0], 'Dinners');
+      const answer = deferred<ChefResponse>();
+      fetchMock.mockReturnValueOnce(answer.promise);
+      const first = (sendButton(screen()).props.onClick as () => Promise<void>)();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      const during = chefTextarea(screen())[0];
+      expect(sendButton(screen()).props.disabled).toBe(true);
+      (during.props.onKeyDown as (event: { key: string; metaKey: boolean; ctrlKey: boolean }) => void)({ key: 'Enter', metaKey: true, ctrlKey: false });
+      await settle();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      answer.resolve({ ok: true, json: async () => ({ reply: REPLY, source: 'ai' }) });
+      await first;
+      expect(has(chef(screen()), REPLY.message)).toBe(true);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it('CONTROL-1576898DB6A4 the Send button posts the typed request, trimmed, and shows the whole plan: meals, costs, tags, groceries and tips', async () => {
