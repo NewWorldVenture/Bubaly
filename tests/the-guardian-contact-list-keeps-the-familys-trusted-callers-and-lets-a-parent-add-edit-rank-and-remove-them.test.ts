@@ -13,6 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { change, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 import { TRUST_LEVELS } from '@/lib/guardian/trust';
+import { at } from './helpers/source-order';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const env = vi.hoisted(() => ({
@@ -23,13 +24,15 @@ const env = vi.hoisted(() => ({
   // What Escape does to the one open trust menu.
   menuEscape: undefined as undefined | (() => void),
   confirm: { asked: [] as { title?: string; body?: string }[] },
+  // Questions asked and removals sent, in the order they happened.
+  order: [] as string[],
 }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/ui/confirm', () => ({
-  useConfirm: () => async (question: { title?: string; body?: string }) => { env.confirm.asked.push(question); return h.confirmAnswer; },
+  useConfirm: () => async (question: { title?: string; body?: string }) => { env.confirm.asked.push(question); env.order.push('asked'); return h.confirmAnswer; },
 }));
 // The focus trap and the Escape listener need a real document; what the
 // component hands each hook is recorded, so a test can press Escape the way the
@@ -45,7 +48,7 @@ vi.mock('@/lib/hooks/use-dismiss-on-escape', () => ({
 }));
 vi.mock('@/app/(app)/guardian/actions', () => ({
   upsertContactAction: (input: unknown) => env.upsert(input),
-  deleteContactAction: (id: string) => env.remove(id),
+  deleteContactAction: (id: string) => { env.order.push('removed'); return env.remove(id); },
   updateContactTrustAction: (id: string, trust: string) => env.trust(id, trust),
 }));
 
@@ -69,6 +72,8 @@ const NAMELESS: Contact = {
 };
 const MEMBERS = [{ id: 'member-1', display_name: 'Ada' }];
 const REFUSAL = 'Only a parent or guardian can change safety settings.';
+/** A request that never arrived: the server action's promise rejects. */
+const unreachable = () => Object.assign(new Error('connect ETIMEDOUT 10.0.0.1:443'), { code: 'ETIMEDOUT' });
 
 let contacts: Contact[] = [ADA, BEN, NAMELESS];
 /**
@@ -215,6 +220,7 @@ beforeEach(() => {
   h.toasts.error = [];
   h.confirmAnswer = true;
   env.confirm.asked = [];
+  env.order = [];
   env.dialog.open = false;
   env.dialog.onClose = undefined;
   env.menuEscape = undefined;
@@ -267,6 +273,19 @@ describe('finding a contact', () => {
     expect(names(screen())).toEqual(['Ada Lovelace']);
     change(searchBox(), '');
     expect(names(screen())).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
+  });
+
+  it('a number typed the way the row prints it finds that contact', () => {
+    expect(text(row(screen(), 'Ada Lovelace'))).toContain('(555) 123-4567');
+    change(searchBox(), '(555) 123');
+    expect(names(screen())).toEqual(['Ada Lovelace']);
+    change(searchBox(), '555-987');
+    expect(names(screen())).toEqual(['Unknown']);
+    change(searchBox(), '987-0000');
+    expect(names(screen())).toEqual(['Unknown']);
+    // Digits inside a name or an email search are still a text search.
+    change(searchBox(), 'ada 5');
+    expect(rows(screen())).toHaveLength(0);
   });
 
   it('the trust level filter is named, lists every level, and shows only contacts at the chosen level', () => {
@@ -459,6 +478,24 @@ describe('adding a contact', () => {
     expect(names(tree)).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
   });
 
+  it('a save that never reaches the server says so, keeps the editor open and frees the Save button', async () => {
+    env.upsert.mockRejectedValue(unreachable());
+    await openAdd();
+    change(editorField(NAME), 'Grace Hopper');
+    await save();
+    const tree = screen();
+    expect(h.toasts).toEqual({ success: [], error: ['Could not save the Guardian contact.'] });
+    expect(dialogTitle(tree)).toBe('Add Contact');
+    expect(editorField(NAME).props.value).toBe('Grace Hopper');
+    expect(editorButton('Save').props.disabled).toBe(false);
+    expect(names(tree)).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
+    // The second try goes through.
+    env.upsert.mockReset().mockResolvedValue({ ok: true, data: { id: 'c-new' } });
+    await save();
+    expect(dialogs(screen())).toHaveLength(0);
+    expect(names(screen())).toContain('Grace Hopper');
+  });
+
   it('Cancel closes the editor without saving', async () => {
     await openAdd();
     change(editorField(NAME), 'Grace Hopper');
@@ -629,6 +666,18 @@ describe('changing a contact’s trust from its row', () => {
   });
 });
 
+describe('a trust change that cannot be sent', () => {
+  it('a trust change that never reaches the server says so and leaves the contact where it was', async () => {
+    env.trust.mockRejectedValue(unreachable());
+    await click(option(await openMenu('Ben Okafor'), 'Blocked'));
+    expect(env.trust.mock.calls).toEqual([['c-ben', 'blocked']]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not update contact trust.'] });
+    const tree = screen();
+    expect(groups(tree).map((group) => group.level)).toEqual(['immediate_family', 'known_contact', 'suspected_spam']);
+    expect(text(rowControls(row(tree, 'Ben Okafor')).badge).trim()).toBe('★★ Known Contact');
+  });
+});
+
 describe('removing a contact', () => {
   it('the bin on a row is named for its contact, and removing takes that contact off the list and says "Contact removed"', async () => {
     const { bin } = rowControls(row(screen(), 'Ben Okafor'));
@@ -636,6 +685,9 @@ describe('removing a contact', () => {
     expect(bin.props.title).toBe('Remove Ben Okafor');
     expect(bin.props.type).toBe('button');
     await click(bin);
+    // It asked first, by name, and said the removal is final.
+    expect(env.confirm.asked).toEqual([{ title: 'Remove “Ben Okafor”?', body: 'This can’t be undone.' }]);
+    expect(at(env.order, 'asked')).toBeLessThan(at(env.order, 'removed'));
     expect(env.remove.mock.calls).toEqual([['c-ben']]);
     expect(h.toasts).toEqual({ success: ['Contact removed'], error: [] });
     expect(groups(screen())).toEqual([
@@ -649,6 +701,27 @@ describe('removing a contact', () => {
     await click(rowControls(row(screen(), 'Ada Lovelace')).bin);
     expect(env.remove.mock.calls).toEqual([['c-ada']]);
     expect(h.toasts).toEqual({ success: [], error: [REFUSAL] });
+    expect(names(screen())).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
+  });
+
+  it('the bin asks before removing, and answering no removes nothing', async () => {
+    h.confirmAnswer = false;
+    await click(rowControls(row(screen(), 'Ben Okafor')).bin);
+    expect(env.confirm.asked).toEqual([{ title: 'Remove “Ben Okafor”?', body: 'This can’t be undone.' }]);
+    expect(env.remove).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(names(screen())).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
+    // A caller nobody has named is asked about by the name the row shows.
+    await click(rowControls(row(screen(), 'Unknown')).bin);
+    expect(env.confirm.asked[1]).toEqual({ title: 'Remove “Unknown”?', body: 'This can’t be undone.' });
+    expect(env.remove).not.toHaveBeenCalled();
+  });
+
+  it('a removal that never reaches the server says so and keeps the contact on the list', async () => {
+    env.remove.mockRejectedValue(unreachable());
+    await click(rowControls(row(screen(), 'Ada Lovelace')).bin);
+    expect(env.remove.mock.calls).toEqual([['c-ada']]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not delete the Guardian contact.'] });
     expect(names(screen())).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
   });
 
