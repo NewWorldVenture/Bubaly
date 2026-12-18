@@ -101,6 +101,9 @@ export function InsuranceModule() {
     if (wroteNoRows(updated)) return toastError(tr('errors.thatChangeWasNotSaved'));
     setSelected(null);
     success(tr('insuranceModule.policyRemoved'));
+    // This table is not in the realtime publication, so no event re-reads the
+    // list: without this the removed card and its premium stayed on the page.
+    await policies.refresh();
   }
 
   const memberName = (id: string | null) => (id ? members.find((m) => m.id === id)?.display_name ?? null : null);
@@ -224,7 +227,8 @@ export function InsuranceModule() {
         <PolicyForm
           familyId={familyId} userId={userId} members={members}
           onClose={() => setAddOpen(false)}
-          onSaved={() => { setAddOpen(false); success(tr('insuranceModule.policyAdded')); }}
+          // Re-read: the table is unpublished, so the new policy reached the page only on a reload.
+          onSaved={() => { setAddOpen(false); success(tr('insuranceModule.policyAdded')); void policies.refresh(); }}
         />
       )}
 

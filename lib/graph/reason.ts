@@ -237,10 +237,10 @@ export function describePath(index: GraphIndex, path: GraphEntity[]): string {
   const parts: string[] = [path[0].name];
   for (let i = 0; i < path.length - 1; i++) {
     const a = path[i].id, b = path[i + 1].id;
-    const edge =
-      (index.out.get(a) ?? []).find((e) => e.targetId === b) ??
-      (index.in.get(a) ?? []).find((e) => e.sourceId === b);
-    parts.push(edge ? `—${edge.relation}→` : '—');
+    // The arrow points the way the link goes: a path may walk a link backwards.
+    const forward = (index.out.get(a) ?? []).find((e) => e.targetId === b);
+    const backward = forward ? undefined : (index.in.get(a) ?? []).find((e) => e.sourceId === b);
+    parts.push(forward ? `—${forward.relation}→` : backward ? `←${backward.relation}—` : '—');
     parts.push(path[i + 1].name);
   }
   return parts.join(' ');
