@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 
 import { ActionError, useActionError } from '@/components/ui/action-error';
+import { useConfirm } from '@/components/ui/confirm';
 import { FileText, Plus, Pencil, Trash2, ClipboardCheck } from 'lucide-react';
 import {
   saveRegistrationAction, deleteRegistrationAction, saveInspectionAction, deleteInspectionAction,
@@ -39,17 +40,32 @@ export function RegistrationClient({
   const [inspOpen, setInspOpen] = useState(false);
   const [inspEdit, setInspEdit] = useState<Inspection | null>(null);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // A refusal belongs to the attempt that earned it: opening or leaving a
+  // dialog starts clean, so a failed delete is not read as a failed save.
+  const openReg = (row: Registration | null) => { clear(); setRegEdit(row); setRegOpen(true); };
+  const closeReg = () => { clear(); setRegOpen(false); };
+  const openInsp = (row: Inspection | null) => { clear(); setInspEdit(row); setInspOpen(true); };
+  const closeInsp = () => { clear(); setInspOpen(false); };
+  // A delete blanks the plate, the station and the notes for good
+  // (SCRUBBED_ON_DELETE in the auto actions), so it asks first.
+  const remove = async (title: string, action: () => Promise<unknown>) => {
+    if (!(await confirm({ title, body: tr('confirm.cannotBeUndone'), confirmLabel: tr('registrationClient.delete') }))) return;
+    start(async () => { await run(action); });
+  };
   const vName = (id: string | null) => { const v = vehicles.find((x) => x.id === id); return v ? vehicleLabel(v) : '—'; };
 
   return (
     <div className="space-y-6">
-      <ActionError message={actionError} />
+      {/* While a dialog is open the page is behind its scrim, so the dialog
+          carries the message instead (below). */}
+      {!regOpen && !inspOpen && <ActionError message={actionError} />}
       {/* Registrations */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-sm font-semibold"><FileText className="h-4 w-4 text-brand-text" /> {tr('registrationClient.registrations')}</h2>
-          <Button onClick={() => { setRegEdit(null); setRegOpen(true); }}><Plus className="h-4 w-4" /> Add</Button>
+          <Button onClick={() => openReg(null)}><Plus className="h-4 w-4" /> Add</Button>
         </div>
         {ownOnly && <p className="text-xs text-muted">{tr('householdMoney.onlyWhatYouAdded')}</p>}
         {registrations.length === 0 ? (
@@ -65,8 +81,8 @@ export function RegistrationClient({
                     <Badge tone={s.tone}>{s.label}</Badge>
                   </div>
                   <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                    <button onClick={() => { setRegEdit(r); setRegOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{tr('registrationClient.edit')}</button>
-                    <button onClick={() => start(async () => { await run(() => deleteRegistrationAction(r.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{tr('registrationClient.delete')}</button>
+                    <button onClick={() => openReg(r)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{tr('registrationClient.edit')}</button>
+                    <button onClick={() => remove(tr('registrationClient.deleteThisRegistration'), () => deleteRegistrationAction(r.id))} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{tr('registrationClient.delete')}</button>
                   </div>
                 </Card>
               );
@@ -79,7 +95,7 @@ export function RegistrationClient({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-sm font-semibold"><ClipboardCheck className="h-4 w-4 text-brand-text" /> {tr('registrationClient.inspectionStickers')}</h2>
-          <Button onClick={() => { setInspEdit(null); setInspOpen(true); }}><Plus className="h-4 w-4" /> Add</Button>
+          <Button onClick={() => openInsp(null)}><Plus className="h-4 w-4" /> Add</Button>
         </div>
         {inspections.length === 0 ? (
           <EmptyState icon={ClipboardCheck} title={tr('registrationClient.noInspections')} description={tr('registrationClient.trackSafetyEmissionsStickerExpiry')} />
@@ -94,8 +110,8 @@ export function RegistrationClient({
                     <Badge tone={s.tone}>{s.label}</Badge>
                   </div>
                   <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                    <button onClick={() => { setInspEdit(i); setInspOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{tr('registrationClient.edit')}</button>
-                    <button onClick={() => start(async () => { await run(() => deleteInspectionAction(i.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{tr('registrationClient.delete')}</button>
+                    <button onClick={() => openInsp(i)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{tr('registrationClient.edit')}</button>
+                    <button onClick={() => remove(tr('registrationClient.deleteThisInspection'), () => deleteInspectionAction(i.id))} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{tr('registrationClient.delete')}</button>
                   </div>
                 </Card>
               );
@@ -105,7 +121,7 @@ export function RegistrationClient({
       </div>
 
       {/* Registration modal */}
-      <Modal open={regOpen} onClose={() => setRegOpen(false)} title={regEdit ? tr('dialogTitle.editRegistration') : tr('dialogTitle.addRegistration')}>
+      <Modal open={regOpen} onClose={closeReg} title={regEdit ? tr('dialogTitle.editRegistration') : tr('dialogTitle.addRegistration')}>
         <form action={(fd) => start(async () => { if (await run(() => saveRegistrationAction(fd))) setRegOpen(false); })} className="space-y-3">
           {regEdit && <input type="hidden" name="id" value={regEdit.id} />}
           <Field label={tr('registrationClient.vehicle')}><Select name="vehicle_id" defaultValue={regEdit?.vehicle_id ?? ''}><option value="">—</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>
@@ -119,12 +135,13 @@ export function RegistrationClient({
             <Field label="Fee"><Input type="number" name="fee" defaultValue={regEdit?.fee ?? ''} /></Field>
           </div>
           <Field label={tr('registrationClient.notes')}><Textarea name="notes" rows={2} defaultValue={regEdit?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setRegOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('registrationClient.save')}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeReg}>{tr('registrationClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('registrationClient.save')}</Button></div>
         </form>
       </Modal>
 
       {/* Inspection modal */}
-      <Modal open={inspOpen} onClose={() => setInspOpen(false)} title={inspEdit ? tr('dialogTitle.editInspection') : tr('dialogTitle.addInspection')}>
+      <Modal open={inspOpen} onClose={closeInsp} title={inspEdit ? tr('dialogTitle.editInspection') : tr('dialogTitle.addInspection')}>
         <form action={(fd) => start(async () => { if (await run(() => saveInspectionAction(fd))) setInspOpen(false); })} className="space-y-3">
           {inspEdit && <input type="hidden" name="id" value={inspEdit.id} />}
           <Field label={tr('registrationClient.vehicle')}><Select name="vehicle_id" defaultValue={inspEdit?.vehicle_id ?? ''}><option value="">—</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>
@@ -138,7 +155,8 @@ export function RegistrationClient({
             <Field label={tr('registrationClient.stickerExpires')}><Input type="date" name="expires_on" defaultValue={inspEdit?.expires_on ?? ''} /></Field>
           </div>
           <Field label={tr('registrationClient.notes')}><Textarea name="notes" rows={2} defaultValue={inspEdit?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setInspOpen(false)}>{tr('registrationClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('registrationClient.save')}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeInsp}>{tr('registrationClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('registrationClient.save')}</Button></div>
         </form>
       </Modal>
     </div>

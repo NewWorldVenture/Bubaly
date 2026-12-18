@@ -175,7 +175,7 @@ export function HealthModule() {
     }),
   });
 
-  const { data: symptoms, loading: symptomsLoading, error: symptomsError, refresh: refreshSymptoms } = useRealtimeQuery<SymptomLog>({
+  const { data: symptoms, loading: symptomsLoading, error: symptomsError, refresh: refreshSymptoms, setData: setSymptoms } = useRealtimeQuery<SymptomLog>({
     table: 'symptom_logs', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('symptom_logs').select('*').eq('family_id', familyId).order('started_at', { ascending: false }).limit(50),
   });
@@ -391,6 +391,11 @@ export function HealthModule() {
     (value ? datetimeLocalToInstant(value, clock.timeZone) : new Date().toISOString());
   const refuseTime = () => toastError(tr('errors.thatTimeIsNotOnTheFamilysClock'));
 
+  // None of the tables this page writes is in the realtime publication
+  // (lib/realtime/published-tables.ts), so no channel ever re-reads them: each
+  // confirmed write below re-reads its own list, or changes the row on screen,
+  // or the page shows the old state until a reload.
+
   async function saveAppointment() {
     if (!apptForm.title || !apptForm.starts_at) return;
     const startsAt = typedInstant(apptForm.starts_at);
@@ -409,6 +414,7 @@ export function HealthModule() {
     });
     setSaving(false);
     if (err) { toastError(tr('healthModule.failedToSaveAppointment')); return; }
+    void refreshAppointments();
     success(tr('healthModule.appointmentAdded'));
     setApptOpen(false);
     setApptForm({ title: '', starts_at: '', member_id: '', provider: '', location: '', notes: '' });
@@ -436,6 +442,7 @@ export function HealthModule() {
     });
     setSaving(false);
     if (err) { toastError(tr('healthModule.failedToLogMetric')); return; }
+    void refreshMetrics();
     success(tr('healthModule.metricLogged'));
     setMetricOpen(false);
     setMetricForm({ member_id: '', type: 'steps', value: '', recorded_at: '' });
@@ -460,6 +467,7 @@ export function HealthModule() {
     });
     setSaving(false);
     if (err) { toastError(tr('healthModule.failedToLogWorkout')); return; }
+    void refreshWorkouts();
     success(tr('healthModule.workoutLogged'));
     setWorkoutOpen(false);
     setWorkoutForm({ member_id: '', activity: '', duration_minutes: '', calories: '', distance: '', notes: '', recorded_at: '' });
@@ -483,6 +491,7 @@ export function HealthModule() {
     });
     setSaving(false);
     if (err) { toastError(tr('healthModule.failedToLogSymptom')); return; }
+    void refreshSymptoms();
     success(tr('healthModule.symptomLogged'));
     setSymptomOpen(false);
     setSymptomForm({ member_id: '', symptom: '', severity: '3', body_area: '', notes: '', started_at: '' });
@@ -502,11 +511,13 @@ export function HealthModule() {
   // household's row.
   async function resolveSymptom(s: SymptomLog) {
     const sb = createClient();
+    const endedAt = new Date().toISOString();
     const { data, error: err } = await sb.from('symptom_logs')
-      .update({ status: 'resolved', ended_at: new Date().toISOString() })
+      .update({ status: 'resolved', ended_at: endedAt })
       .eq('id', s.id).eq('family_id', familyId).select('id');
     if (err) { toastError(tr('healthModule.failedToUpdateSymptom')); return; }
     if (wroteNoRows(data)) { toastError(tr('healthModule.failedToUpdateSymptom')); return; }
+    setSymptoms((rows) => rows.map((row) => (row.id === s.id ? { ...row, status: 'resolved', ended_at: endedAt } : row)));
     success(tr('healthModule.markedResolved'));
   }
 
@@ -517,6 +528,7 @@ export function HealthModule() {
       .eq('id', s.id).eq('family_id', familyId).select('id');
     if (err) { toastError(tr('healthModule.failedToDeleteSymptom')); return; }
     if (wroteNoRows(data)) { toastError(tr('healthModule.failedToDeleteSymptom')); return; }
+    setSymptoms((rows) => rows.filter((row) => row.id !== s.id));
     success(tr('healthModule.symptomRemoved'));
   }
 
@@ -539,6 +551,7 @@ export function HealthModule() {
     }, { onConflict: 'member_id,metric_type,period' });
     setSaving(false);
     if (err) { toastError(tr('healthModule.failedToSaveGoal')); return; }
+    void refreshGoals();
     success(tr('healthModule.goalSaved'));
     setGoalOpen(false);
     setGoalForm({ member_id: '', metric_type: 'steps', target: '', period: 'daily' });

@@ -120,7 +120,13 @@ vi.mock('@/lib/supabase/client', () => ({
 }));
 vi.mock('@/components/i18n/locale-provider', async () => {
   const { SOURCE_MESSAGES, translate } = await import('@/lib/i18n/messages');
-  return { useFamilyTimeZone: () => undefined, useTranslations: () => (key: string, params?: Record<string, string | number>) => translate(SOURCE_MESSAGES, key, params) };
+  const { pluralize } = await import('@/lib/i18n/translate');
+  return {
+    useFamilyTimeZone: () => undefined,
+    useTranslations: () => (key: string, params?: Record<string, string | number>) => translate(SOURCE_MESSAGES, key, params),
+    // The hub counts ("1 link", "3 links") go through production's plural lookup.
+    usePlural: () => (key: string, count: number, params?: Record<string, string | number>) => pluralize(SOURCE_MESSAGES, 'en-US', key, count, params),
+  };
 });
 vi.mock('@/components/app/page-header', () => ({
   PageHeader: ({ title, description, action }: Record<string, ReactNode>) => createElement('header', null, title, description, action),
@@ -384,7 +390,8 @@ describe('a rebuilt graph is on screen before the toast says so', () => {
     const after = render();
     expect(isOpen(after)).toBe(false);
     expect(text(after)).toContain('Household hubs');
-    expect(text(after)).toContain('1 links');
+    expect(text(after)).toContain('1 link');
+    expect(text(after)).not.toContain('1 links');
     expect(state.success).toHaveBeenCalledWith('Linked');
   });
 

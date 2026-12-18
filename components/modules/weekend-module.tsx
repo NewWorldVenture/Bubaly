@@ -152,6 +152,8 @@ export function WeekendModule() {
   }, [plans, events]);
 
   async function discover() {
+    // Enter in the ZIP box reaches here too, so a search in flight is not posted twice.
+    if (busy) return;
     if (!isValidZip(zip)) return toastError(t('weekendModule.enterAValid5Digit'));
     setBusy(true);
     try {
@@ -183,13 +185,18 @@ export function WeekendModule() {
       : await sb.from('weekend_plans').insert({ family_id: familyId, event_id: event.id, status, created_by: userId }).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(planned)) toastError(t('errors.thatChangeWasNotSaved'));
-    else success(existing ? 'Updated' : 'Saved to plans');
+    else {
+      success(existing ? 'Updated' : 'Saved to plans');
+      // weekend_plans is not published to realtime: without this the shortlist
+      // and the card kept the old status, and Save stayed live for a second plan.
+      void refreshPlans();
+    }
   }
   async function removePlan(id: string, title: string) {
     if (!(await askConfirm({ title: t('confirm.removeNamed', { name: title }), body: t('confirm.cannotBeUndone') }))) return;
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-81.
     const { data: removed2, error } = await createClient().from('weekend_plans').delete().eq('id', id).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed2)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('weekendModule.removed'));
+    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed2)) toastError(t('errors.thatChangeWasNotSaved')); else { success(t('weekendModule.removed')); void refreshPlans(); }
   }
 
   async function addFeed(e: React.FormEvent) {
@@ -207,7 +214,7 @@ export function WeekendModule() {
       if (!feedForm.label.trim() || !feedForm.url.trim()) return toastError(t('weekendModule.nameAndUrlRequired'));
       try { new URL(feedForm.url.trim()); } catch { return toastError(t('weekendModule.enterAValidUrl')); }
       const { error } = await createClient().from('weekend_feeds').insert({ family_id: familyId, label: feedForm.label.trim(), url: feedForm.url.trim(), kind: feedForm.kind, created_by: userId });
-      if (error) toastError(describeDbError(error)); else { success(t('weekendModule.sourceAdded')); setFeedForm({ label: '', url: '', kind: 'ics' }); }
+      if (error) toastError(describeDbError(error)); else { success(t('weekendModule.sourceAdded')); setFeedForm({ label: '', url: '', kind: 'ics' }); void refreshFeeds(); }
     } finally {
       setSaving(false);
     }

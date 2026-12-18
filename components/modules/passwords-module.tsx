@@ -92,17 +92,23 @@ export function PasswordsModule() {
     return m;
   }, [data]);
 
+  // The filter in force. A category's chip is drawn only while the category
+  // has entries, so a filter on one that has just lost its last entry (deleted,
+  // or re-filed under another category) had no chip left to clear it: the vault
+  // said "No matches" above entries it was hiding, with nothing selected.
+  const activeCat = catFilter !== null && counts[catFilter] ? catFilter : null;
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return data.filter((c) => {
-      if (catFilter && c.category !== catFilter) return false;
+      if (activeCat && c.category !== activeCat) return false;
       if (!q) return true;
       return c.label.toLowerCase().includes(q)
         || (c.username ?? '').toLowerCase().includes(q)
         || (c.url ?? '').toLowerCase().includes(q)
         || (c.notes ?? '').toLowerCase().includes(q);
     });
-  }, [data, query, catFilter]);
+  }, [data, query, activeCat]);
 
   async function copy(text: string, message: string) {
     if (!text) return;
@@ -197,12 +203,12 @@ export function PasswordsModule() {
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <button onClick={() => setCatFilter(null)}
-            className={cn('rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', catFilter === null ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>
+            className={cn('rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', activeCat === null ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>
             {t('passwords.all')}{data.length})
           </button>
           {CATEGORIES.filter((c) => counts[c.value]).map((c) => (
-            <button key={c.value} onClick={() => setCatFilter(catFilter === c.value ? null : c.value)}
-              className={cn('flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', catFilter === c.value ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>
+            <button key={c.value} onClick={() => setCatFilter(activeCat === c.value ? null : c.value)}
+              className={cn('flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition', activeCat === c.value ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:bg-elevated')}>
               <c.icon className="h-3.5 w-3.5" /> {t(c.labelKey)} ({counts[c.value]})
             </button>
           ))}
