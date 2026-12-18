@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { parseSnapReading } from '@/lib/snap/reading';
 import { fitWithin, SNAP_MAX_EDGE } from '@/lib/snap/shrink';
 import { createdRows, snapId, snapMessage, type SnapStepResult } from '@/lib/snap/result';
+import { MAX_TEXTED_PHOTOS, textedCaptureId, textedMedia } from '@/lib/snap/texted';
 
 describe("reading the vision model's answer", () => {
   it('takes the kind from the first line and keeps the words after it', () => {
@@ -89,5 +90,42 @@ describe('the line the family reads', () => {
   it('says plainly when nothing could be done', () => {
     expect(snapMessage(plan, [step('denied', 'a')])).toMatch(/waiting in Paperwork/);
     expect(snapMessage({ ...plan, kind: 'other' }, [])).toBe('I kept Science fair in Paperwork.');
+  });
+});
+
+describe('photos in a text message', () => {
+  const ACC = 'AC' + 'a'.repeat(32);
+  const MSG = 'MM' + 'b'.repeat(32);
+  const ME = 'ME' + 'c'.repeat(32);
+  const url = `https://api.twilio.com/2010-04-01/Accounts/${ACC}/Messages/${MSG}/Media/${ME}`;
+
+  it("takes a photo on Twilio's own address for this account and message", () => {
+    expect(textedMedia({ NumMedia: '1', MediaUrl0: url, MediaContentType0: 'image/jpeg' }, ACC, MSG))
+      .toEqual([{ url, contentType: 'image/jpeg' }]);
+  });
+
+  it('never sends the account key anywhere else', () => {
+    for (const bad of [
+      url.replace('api.twilio.com', 'api.twilio.com.evil.example'),
+      url.replace('https:', 'http:'),
+      url.replace(ACC, 'AC' + 'd'.repeat(32)),
+      url.replace(MSG, 'MM' + 'e'.repeat(32)),
+      url.replace('https://', 'https://user:pw@'),
+      `${url}/../../../Calls`,
+    ]) {
+      expect(textedMedia({ NumMedia: '1', MediaUrl0: bad, MediaContentType0: 'image/jpeg' }, ACC, MSG)).toEqual([]);
+    }
+  });
+
+  it('skips what is not a photo or PDF, and keeps to six', () => {
+    expect(textedMedia({ NumMedia: '1', MediaUrl0: url, MediaContentType0: 'video/mp4' }, ACC, MSG)).toEqual([]);
+    const many: Record<string, string> = { NumMedia: '9' };
+    for (let i = 0; i < 9; i += 1) { many[`MediaUrl${i}`] = url; many[`MediaContentType${i}`] = 'image/png'; }
+    expect(textedMedia(many, ACC, MSG)).toHaveLength(MAX_TEXTED_PHOTOS);
+  });
+
+  it('gives one capture id per family and message, so a redelivery replays', () => {
+    expect(textedCaptureId('fam', MSG)).toBe(textedCaptureId('fam', MSG));
+    expect(textedCaptureId('fam', MSG)).not.toBe(textedCaptureId('other', MSG));
   });
 });

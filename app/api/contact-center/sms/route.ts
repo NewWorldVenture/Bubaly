@@ -8,7 +8,7 @@
 // as the email lane's are — see lib/contact-center/inbound-budget.ts for the
 // figures and why (audit RV1-N1-sibling-sms-voice).
 
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { settle } from '@/lib/supabase/settle';
@@ -25,9 +25,12 @@ import { conciergeBudgetAllows, smsReplyBudgetAllows } from '@/lib/contact-cente
 import { attachSmsReply, prepareSmsReply, readSmsReply, reserveSmsReply, type SmsReplyReceipt } from '@/lib/contact-center/sms-reply';
 import { captureSmsIngress, readSmsIngress, readLegacySmsReplyForIngress, readLegacyUrgentForIngress, type SmsIngressReceipt } from '@/lib/contact-center/sms-ingress';
 import { appBaseUrl } from '@/lib/server/app-url';
+import { snapTextedPhotos } from '@/lib/services/snap/texted';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+// Room for a texted photo to be read after the reply (snapTextedPhotos).
+export const maxDuration = 60;
 
 const BASE_URL = appBaseUrl();
 const MAX_BODY = 64 * 1024;
@@ -254,6 +257,16 @@ export async function POST(req: NextRequest) {
       console.error('[contact-center] sms planner routing threw', error);
       return new NextResponse('Planner temporarily unavailable', { status: 503 });
     }
+  }
+
+  // A picture message from a member: read it and take care of it, as a photo
+  // snapped in the app would be. After the response, because reading a photo
+  // takes longer than Twilio waits; a redelivery replays by message id.
+  if (Number.parseInt(params.NumMedia ?? '0', 10) > 0) {
+    const snapPhotos = () => snapTextedPhotos(admin, { familyId, params, accountSid, messageSid: sid, from })
+      .then((outcome) => { if (outcome !== 'handled' && outcome !== 'no_media') console.info('[contact-center] texted photo not handled', { familyId, outcome }); })
+      .catch(() => console.error('[contact-center] texted photo handling threw', { familyId }));
+    try { after(snapPhotos); } catch { await snapPhotos(); }
   }
 
   if (urgentOutcome === 'failed') return new NextResponse('Urgent delivery state temporarily unavailable', { status: 503 });

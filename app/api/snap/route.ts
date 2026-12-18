@@ -7,6 +7,10 @@ import { sanitizeUntrusted } from '@/lib/ai/safety/untrusted';
 import { readBoundedRequestFormData } from '@/lib/server/bounded-request-body';
 import { enforceAIRateLimit } from '@/lib/server/ai-rate-limit';
 import { aal2Verdict } from '@/lib/auth/require-aal2';
+import { assertAIAllowance } from '@/lib/server/ai-access';
+import { withAiRequest } from '@/lib/ai/observability';
+import { getLocaleContext } from '@/lib/i18n/server';
+import { formatPaperworkAmount } from '@/lib/paperwork/triage';
 
 // POST /api/snap — one tap: photos or a PDF in, the thing taken care of out.
 // The browser shrinks photos before sending, because a Vercel function takes
@@ -48,12 +52,24 @@ export async function POST(req: NextRequest) {
     const limited = await enforceAIRateLimit(db, `snap:${ctx.user.id}`, { limit: 20 });
     if (!limited.ok) return answer({ ok: false, reason: 'rate_limited', message: 'That is a lot of photos. Give it a minute.' }, 429, { 'Retry-After': String(limited.retryAfter) });
 
+    // Reading a photo is a model call, so the plan's monthly AI allowance
+    // applies here as on every other helper, and the read is recorded where
+    // the family's usage is counted.
+    const access = await assertAIAllowance(ctx, { db });
+    if (!access.ok) return answer({ ok: false, reason: access.code, message: access.error }, access.status);
+
     const inputs = await Promise.all(files.map(async (file) => ({
       name: sanitizeUntrusted(file.name, 255) || 'snap',
       mediaType: file.type.toLowerCase(),
       bytes: new Uint8Array(await file.arrayBuffer()),
     })));
-    const result = await handleSnap(scopeFromUserContext(ctx, db), { captureId, files: inputs, source: 'app' }, { service: createServiceClient() });
+    const scope = scopeFromUserContext(ctx, db);
+    const { locale } = await getLocaleContext();
+    const result = await withAiRequest(scope, { feature: 'snap.read', text: 'Read a snapped photo' }, async (obs) => {
+      const handled = await handleSnap(scope, { captureId, files: inputs, source: 'app', money: (n) => formatPaperworkAmount(n, locale) }, { service: createServiceClient() });
+      if (handled.ok && handled.data.model && !handled.data.replay) obs.used(handled.data.model);
+      return handled;
+    });
     if (result.ok) return answer({ ok: true, data: result.data }, 200);
     const status = result.reason === 'bad_request' ? 400 : result.reason === 'unreadable' && !result.retryable ? 422 : 503;
     return answer(result, status);

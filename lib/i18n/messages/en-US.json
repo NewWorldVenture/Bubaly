@@ -17324,5 +17324,6 @@
   "botCatalog.personal": "Personal bots",
   "botCatalog.privacy": "Personal bots are separate from the family hierarchy. Private conversations are never shown here.",
   "botCatalog.back": "Back",
-  "botCatalog.notice": "This catalog shows bot roles, not an inventory of live bots. Editing and recreation are not available here."
+  "botCatalog.notice": "This catalog shows bot roles, not an inventory of live bots. Editing and recreation are not available here.",
+  "snap.pageTitle": "Snap it"
 }

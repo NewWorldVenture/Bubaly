@@ -164,7 +164,7 @@ describe('what Bubaly does with it', () => {
     expect(auto[0].args).toMatchObject({ starts_at: '2027-03-12', all_day: true, assignee_id: 'm-kid1' });
     expect(parent.map((s) => s.why)).toEqual(['signature', 'money']);
     expect(parent[0].args).toMatchObject({ due_date: '2027-02-26' });
-    expect(parent[1].label).toContain('$18');
+    expect(parent[1].label).toContain('18 USD');
   });
 
   it('reminds before a bill is due and never pays it', () => {
@@ -172,7 +172,7 @@ describe('what Bubaly does with it', () => {
     expect(p.steps[0]).toMatchObject({ tool: 'reminders.create', gate: 'auto' });
     expect(p.steps[0].args).toMatchObject({ remind_at: '2027-02-12T09:00:00', kind: 'bill' });
     expect(p.steps[1]).toMatchObject({ tool: 'tasks.createTodo', gate: 'parent', why: 'money' });
-    expect(p.steps[1].label).toContain('$84.17');
+    expect(p.steps[1].label).toContain('84.17 USD');
     expect(p.steps.some((s) => /pay|transfer|purchase/i.test(s.tool))).toBe(false);
   });
 
@@ -277,5 +277,12 @@ describe('small readers', () => {
   it('finds a family member by first name, as a whole word only', () => {
     expect(findMember('Pick up Theo at 3', MEMBERS)?.id).toBe('m-kid2');
     expect(findMember('Theodore is not Theo-less', [{ id: 'x', name: 'Theodor' }])).toBeNull();
+  });
+});
+
+describe("amounts are written in the reader's way", () => {
+  it('uses the formatter the route passes in', () => {
+    const p = planSnap({ text: SAMPLES.bill, today: TODAY, members: MEMBERS, money: (n) => `[${n}]` });
+    expect(p.steps.map((s) => s.label).join(' ')).toContain('[84.17]');
   });
 });

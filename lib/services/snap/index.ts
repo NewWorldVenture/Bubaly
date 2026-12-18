@@ -56,6 +56,8 @@ export type SnapResult = {
   undoable: boolean;
   /** True when this capture was already handled and this is the saved answer. */
   replay?: boolean;
+  /** The vision model that read it, for the family's AI usage record. */
+  model?: string | null;
 };
 
 export type SnapFailure = { ok: false; reason: 'bad_request' | 'unreadable' | 'not_configured' | 'unavailable'; message: string; retryable: boolean };
@@ -156,7 +158,7 @@ async function storeOriginals(
  */
 export async function handleSnap(
   scope: ServiceScope,
-  input: { captureId: string; files: DocumentInput[]; source?: SnapSource; sender?: string | null },
+  input: { captureId: string; files: DocumentInput[]; source?: SnapSource; sender?: string | null; money?: (amount: number) => string },
   deps: SnapDeps,
 ): Promise<{ ok: true; data: SnapResult } | SnapFailure> {
   if (!scope.userId || !scope.memberId || scope.actorKind !== 'member') {
@@ -195,7 +197,7 @@ export async function handleSnap(
   // ── Decide ────────────────────────────────────────────────────────────────
   const members = await getMembers(scope);
   const plan = planSnap({
-    text, hint, today,
+    text, hint, today, money: input.money,
     members: members.ok ? members.data.map((m) => ({ id: m.id, name: m.displayName })) : [],
   });
   const info = SNAP_CATALOG[plan.kind];
@@ -258,6 +260,7 @@ export async function handleSnap(
     asked: results.filter((r) => r.status === 'asked').map((r) => r.label),
     failed: results.filter((r) => r.status === 'denied' || r.status === 'failed').map((r) => r.label),
     undoable: results.some((r) => (r.created?.length ?? 0) > 0 || (r.status === 'asked' && r.approvalId)),
+    model,
   };
   const allDone = results.length > 0 && results.every((r) => r.status === 'done');
   const updated = await scope.db.from('paperwork_items').update({

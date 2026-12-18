@@ -17324,5 +17324,6 @@
   "botCatalog.personal": "Bots pessoais",
   "botCatalog.privacy": "Os bots pessoais não fazem parte da hierarquia familiar. As conversas privadas nunca são apresentadas aqui.",
   "botCatalog.back": "Voltar",
-  "botCatalog.notice": "Este catálogo mostra funções, não bots ativos. Aqui não é possível editar ou recriar bots."
+  "botCatalog.notice": "Este catálogo mostra funções, não bots ativos. Aqui não é possível editar ou recriar bots.",
+  "snap.pageTitle": "Tirar uma foto"
 }

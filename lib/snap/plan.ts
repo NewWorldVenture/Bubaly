@@ -38,6 +38,12 @@ export type PlanInput = {
   /** The family's today as YYYY-MM-DD, in the family's time zone. */
   today: string;
   members?: SnapMember[];
+  /**
+   * How an amount is written for the reader: the route passes the reader's
+   * locale formatter (formatPaperworkAmount). Without one, the number and its
+   * currency code, which no reader misreads.
+   */
+  money?: (amount: number) => string;
 };
 
 const MAX_EVENTS = 15;
@@ -98,15 +104,18 @@ function addDays(day: string, n: number): string {
   return t.toISOString().slice(0, 10);
 }
 
+// The plan's words are English (the step labels and titles around them), so the
+// day is written the same way, from the date's own parts: no clock, no zone.
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function prettyDay(day: string): string {
   const [y, m, d] = day.split('-').map((p) => Number.parseInt(p, 10));
-  return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' })
-    .format(new Date(Date.UTC(y, m - 1, d)));
+  const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return `${WEEKDAYS[weekday]}, ${MONTHS[m - 1]} ${d}`;
 }
 
-function money(n: number): string {
-  return `$${n.toFixed(2).replace(/\.00$/, '')}`;
-}
+type Money = (amount: number) => string;
+const plainMoney: Money = (n) => `${n.toFixed(2).replace(/\.00$/, '')} USD`;
 
 /** The first family member named in the text, by first name, whole word. */
 export function findMember(text: string, members: SnapMember[] = []): SnapMember | null {
@@ -255,7 +264,7 @@ function formatClock(minutes: number): string {
   return `${h12}${m ? `:${String(m).padStart(2, '0')}` : ''} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
-function payStep(what: string, amount: number, due: string | null, member: SnapMember | null): SnapStep {
+function payStep(money: Money, what: string, amount: number, due: string | null, member: SnapMember | null): SnapStep {
   return {
     tool: 'tasks.createTodo',
     args: { title: clip(`Pay ${money(amount)} for ${what}`), ...(due ? { due_date: due } : {}), priority: 'high', notes: 'From a photo. Bubaly does not pay anything itself.' },
@@ -280,6 +289,7 @@ export function planSnap(input: PlanInput): SnapPlan {
   const label = SNAP_CATALOG[kind].label;
   const steps: SnapStep[] = [];
   const amount = extractAmount(text);
+  const money = input.money ?? plainMoney;
 
   switch (kind) {
     case 'school_event': {
@@ -296,7 +306,7 @@ export function planSnap(input: PlanInput): SnapPlan {
           label: `Remind the family the evening before`,
         });
       }
-      if (amount !== null && amount > 0) steps.push(payStep(title, amount, day, member));
+      if (amount !== null && amount > 0) steps.push(payStep(money, title, amount, day, member));
       return { kind, title, steps };
     }
 
@@ -319,7 +329,7 @@ export function planSnap(input: PlanInput): SnapPlan {
         why: 'signature',
         label: `Sign and send back the slip${returnBy ? ` by ${prettyDay(returnBy)}` : ''}`,
       });
-      if (amount !== null && amount > 0) steps.push(payStep(title, amount, returnBy ?? tripDay, member));
+      if (amount !== null && amount > 0) steps.push(payStep(money, title, amount, returnBy ?? tripDay, member));
       return { kind, title, steps };
     }
 
@@ -343,7 +353,7 @@ export function planSnap(input: PlanInput): SnapPlan {
           label: `Remind you on ${prettyDay(remindDay)}, before it is due`,
         });
       }
-      if (total !== null && total > 0) steps.push(payStep(payee, total, due, null));
+      if (total !== null && total > 0) steps.push(payStep(money, payee, total, due, null));
       if (steps.length === 0) return { kind, title, steps, note: 'I could not find an amount or a due date, so I kept it in Paperwork.' };
       return { kind, title, steps };
     }
@@ -406,7 +416,7 @@ export function planSnap(input: PlanInput): SnapPlan {
       if (steps.length === 0) return { kind, title: team, steps, note: 'I could not read any dates, so I kept it in Paperwork.' };
       const fee = ls.find((l) => /fee|dues|cost|registration/i.test(l));
       const feeAmount = fee ? extractAmount(fee) : null;
-      if (feeAmount !== null && feeAmount > 0) steps.push(payStep(`${team} fees`, feeAmount, null, member));
+      if (feeAmount !== null && feeAmount > 0) steps.push(payStep(money, `${team} fees`, feeAmount, null, member));
       return { kind, title: `${team} schedule`, steps };
     }
 
