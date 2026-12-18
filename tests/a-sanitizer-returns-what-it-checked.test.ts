@@ -157,6 +157,7 @@ describe('a sanitizer returns what it checked (SEC-014)', () => {
       'app/(app)/admin/layout.tsx|SUPER_ADMIN_STEP_UP_PATH': "stepUpPath('/admin') — a constant path, in lib/auth/super-admin-assurance.ts",
       'app/(app)/admin/onboarding/page.tsx|SUPER_ADMIN_STEP_UP_PATH': "stepUpPath('/admin') — a constant path, in lib/auth/super-admin-assurance.ts",
       'lib/auth/super-admin-page.ts|SUPER_ADMIN_STEP_UP_PATH': "stepUpPath('/admin') — a constant path, in lib/auth/super-admin-assurance.ts (the /admin layout's gate, asked by a page)",
+      'components/onboarding/onboarding-wizard.tsx|then': "MIGRATE_FROM_ONBOARDING, the constant '/dashboard/migrate?from=onboarding' in lib/onboarding/flow.ts; the parameter's type admits nothing else",
       'lib/services/onboarding-calendar/oauth.ts|url': 'the provider authorization URL — deliberately external',
       'lib/services/onboarding-calendar/oauth.ts|authUrl': 'the provider authorization URL — deliberately external',
     };

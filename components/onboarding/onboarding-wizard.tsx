@@ -197,7 +197,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
   // `submitted` is the draft to save when the caller just changed it (a state
   // update would land after this closure reads `draft`); `then` is where to go
   // once saved, honoured only when Done has nothing else to show them.
-  async function finish(submitted: OnboardingDraft = draft, then?: string) {
+  async function finish(submitted: OnboardingDraft = draft, then?: typeof MIGRATE_FROM_ONBOARDING) {
     if (!mounted.current || currentScreen.current !== screenOwner || finishing.current === screenOwner) return;
     finishing.current = screenOwner;
     setSavingOwner(screenOwner);
@@ -222,7 +222,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
   // "Finish later": save the family now with what is filled in, from any screen
   // once the first one is done, and leave the rest to /dashboard/setup. Leaving
   // About this way is not answering it, as with Skip.
-  function finishLater(then?: string) {
+  function finishLater(then?: typeof MIGRATE_FROM_ONBOARDING) {
     if (saving || !canFinishLater(step, draft)) return;
     const submitted = step === 'about' ? { ...draft, aboutAnswered: false } : draft;
     if (step === 'about') update({ aboutAnswered: false });
