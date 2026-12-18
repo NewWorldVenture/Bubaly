@@ -101,6 +101,10 @@
       "schedule": "0 12 * * *"
     },
     {
+      "path": "/api/cron/renewal-notices",
+      "schedule": "0 15 * * *"
+    },
+    {
       "path": "/api/cron/return-reminders",
       "schedule": "0 8 * * *"
     },
