@@ -28,6 +28,8 @@ vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-har
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+const router = vi.hoisted(() => ({ refresh: (() => {}) as () => void, refreshed: 0, listingsAtRefresh: -1 }));
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
 const { QuickPost } = await import('@/components/marketplace/quick-post');
 
@@ -62,6 +64,8 @@ beforeEach(() => {
   h.storage = { objects: new Map(), refused: new Set() };
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] };
+  router.refreshed = 0; router.listingsAtRefresh = -1;
+  router.refresh = () => { router.refreshed += 1; router.listingsAtRefresh = posted().length; };
   h.app.familyId = FAMILY_ID;
   h.app.userId = USER_ID;
   h.app.selfMember = { id: 'member-1', display_name: 'Ada', role: 'parent', is_active: true, color: null, birthday: null };
@@ -305,6 +309,66 @@ describe('the quick-post box', () => {
     expect(composer(tree).props.value).toBe('');
     expect(allByName(tree, 'Post now', 'button')).toHaveLength(0);
     expect(has(tree, '0:12')).toBe(false);
+  });
+
+  it('CONTROL-B2ACAFF06B06 Post now refreshes the marketplace page once the listing is saved, so it shows there', async () => {
+    const tree = await drafted();
+    expect(router.refreshed).toBe(0);
+    await click(byName(tree, 'Post now', 'button'));
+    expect(posted()).toHaveLength(1);
+    // The page around the box is a server page: it re-reads only on refresh.
+    expect(router.refreshed).toBe(1);
+    expect(router.listingsAtRefresh).toBe(1);
+  });
+
+  it('CONTROL-B2ACAFF06B06 a failed post does not refresh the page', async () => {
+    const tree = await drafted();
+    faultOn = (table, calls) => (table === 'marketplace_listings' && calls.some((c) => c.method === 'insert') ? fail : null);
+    await click(byName(tree, 'Post now', 'button'));
+    expect(h.toasts.error).toEqual([describeDbError(fail)]);
+    expect(router.refreshed).toBe(0);
+  });
+
+  it('CONTROL-B2ACAFF06B06 CONTROL-62089641522A a failed post that deletes the uploaded photo takes it off the draft, so a retry never saves a dead link', async () => {
+    let tree: ReactNode = await drafted();
+    tree = await uploadPhoto(tree);
+    const [stored] = photos();
+    const deadUrl = `https://project.supabase.invalid/storage/v1/object/public/${MARKETPLACE_PHOTOS_BUCKET}/${stored}`;
+    expect(nodes(tree).find((node) => node.type === 'img')?.props.src).toBe(deadUrl);
+
+    faultOn = (table, calls) => (table === 'marketplace_listings' && calls.some((c) => c.method === 'insert') ? fail : null);
+    await click(byName(tree, 'Post now', 'button'));
+    expect(h.toasts.error).toEqual([describeDbError(fail)]);
+    // The object is gone from storage…
+    expect(photos()).toEqual([]);
+    // …so the draft no longer shows it: the picker is back to Add a photo.
+    tree = screen();
+    expect(nodes(tree).some((node) => node.type === 'img')).toBe(false);
+    expect(has(tree, t('photoUpload.addAPhoto'))).toBe(true);
+    expect(field(tree, 'Title', 'input').props.value).toBe("Emma's balance bike");
+
+    faultOn = null;
+    await click(byName(tree, 'Post now', 'button'));
+    expect(posted()).toHaveLength(1);
+    expect(posted()[0].photo_url).toBeNull();
+  });
+
+  it('CONTROL-B2ACAFF06B06 CONTROL-62089641522A a photo the failed post could not delete stays on the draft and is posted on retry', async () => {
+    let tree: ReactNode = await drafted();
+    tree = await uploadPhoto(tree);
+    const [stored] = photos();
+    h.storage.refused.add(stored);
+    faultOn = (table, calls) => (table === 'marketplace_listings' && calls.some((c) => c.method === 'insert') ? fail : null);
+    await click(byName(tree, 'Post now', 'button'));
+    expect(h.toasts.error).toEqual([t('quickPost.theUploadedPhotoCouldNot'), describeDbError(fail)]);
+    expect(photos()).toEqual([stored]);
+    tree = screen();
+    const src = nodes(tree).find((node) => node.type === 'img')?.props.src;
+    expect(src).toBe(`https://project.supabase.invalid/storage/v1/object/public/${MARKETPLACE_PHOTOS_BUCKET}/${stored}`);
+
+    faultOn = null;
+    await click(byName(tree, 'Post now', 'button'));
+    expect(posted()[0].photo_url).toBe(src);
   });
 
   it('CONTROL-B2ACAFF06B06 Post now says what went wrong when the save fails, and keeps the draft to try again', async () => {
