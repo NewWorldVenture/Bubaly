@@ -379,6 +379,75 @@ describe('the warranties page keeps a home\'s warranties with one-tap claim link
       expect(control(roof, L('provider')).props.defaultValue).toBe('');
     });
 
+    it('CONTROL-DA211F29204A Delete asks first, naming the warranty; confirmed, the warranty leaves the page and its policy number is scrubbed', async () => {
+      db.seed(TABLE, [ROOF, FRIDGE]);
+
+      await click(allByName(await screen(), L('delete'), 'button')[1]);
+
+      expect(server.asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Fridge extended plan' }), body: t('confirm.cannotBeUndone'), confirmLabel: L('delete') }]);
+      expect(live().map((row) => row.id)).toEqual(['warranty-roof']);
+      expect(stored().find((row) => row.id === 'warranty-fridge')).toMatchObject({ policy_number: null, updated_by: PARENT });
+      expect(server.revalidated).toContain(PAGE);
+      const after = await screen();
+      expect(names(after)).toEqual(['Roof workmanship']);
+      expect(stat(after, L('active'))).toBe('0');
+      expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-DA211F29204A a Delete the member backs out of deletes nothing', async () => {
+      db.seed(TABLE, [ROOF, FRIDGE]);
+      h.confirmAnswer = false;
+
+      await click(allByName(await screen(), L('delete'), 'button')[1]);
+
+      expect(server.asked).toHaveLength(1);
+      expect(live().map((row) => row.id).sort()).toEqual(['warranty-fridge', 'warranty-roof']);
+      expect(stored().find((row) => row.id === 'warranty-fridge')).toMatchObject({ policy_number: 'AS-4410' });
+      expect(server.revalidated).toEqual([]);
+      const after = await screen();
+      expect(names(after)).toEqual(['Roof workmanship', 'Fridge extended plan']);
+      expect(alerts(after)).toEqual([]);
+    });
+
+    it('CONTROL-DA211F29204A a refused delete\'s complaint is shown on the page and is not carried into the Add warranty dialog', async () => {
+      db.seed(TABLE, [FRIDGE]);
+      const tree = await screen();
+      refuseWrites();
+      await click(byName(tree, L('delete'), 'button'));
+      const refused = await screen();
+      expect(alerts(refused)).toHaveLength(1);
+
+      await click(byName(refused, L('addWarranty'), 'button'));
+
+      const adding = await screen();
+      expect(dialogTitles(adding)).toEqual([t('dialogTitle.addWarranty')]);
+      expect(alerts(adding)).toEqual([]);
+    });
+
+    it('a claim address that is not a web link is shown as typed and never offered as a File claim link', async () => {
+      db.seed(TABLE, [
+        { ...BOILER, claim_url: 'javascript:alert(1)' },
+        { ...ROOF, claim_url: 'roofers.example.com/claims' },
+      ]);
+
+      const tree = await screen();
+
+      expect(links(tree)).toHaveLength(0);
+      expect(has(tree, L('fileClaim'))).toBe(false);
+      expect(has(tree, 'roofers.example.com/claims')).toBe(true);
+    });
+
+    it('a warranty marked claimed or expired says so on its card, and one marked expired counts as expired whatever its end date', async () => {
+      db.seed(TABLE, [{ ...BOILER, status: 'expired' }, { ...FRIDGE, status: 'claimed' }]);
+
+      const tree = await screen();
+
+      expect(has(tree, L('claimed'))).toBe(true);
+      expect(stat(tree, L('active'))).toBe('1');
+      expect(stat(tree, L('expiring45d'))).toBe('1');
+      expect(stat(tree, L('expired'))).toBe('1');
+    });
+
     it('CONTROL-DA211F29204A a delete the database refuses leaves the warranty on the page and says why', async () => {
       db.seed(TABLE, [FRIDGE]);
       const tree = await screen();
@@ -447,6 +516,8 @@ describe('the warranties page keeps a home\'s warranties with one-tap claim link
       expect(dialogTitles(after)).toEqual([t('dialogTitle.addWarranty')]);
       expect(alerts(after)).toHaveLength(1);
       expect(alerts(after)[0]).not.toBe('');
+      // The dialog covers the page: the reason is in the dialog, on the form.
+      expect(alerts(form(after))).toEqual(alerts(after));
       expect(names(after)).toEqual([]);
 
       // The next try goes through, and the complaint goes with it.
@@ -456,6 +527,20 @@ describe('the warranties page keeps a home\'s warranties with one-tap claim link
       expect(dialogs(saved)).toHaveLength(0);
       expect(alerts(saved)).toEqual([]);
       expect(names(saved)).toEqual(['Dishwasher parts cover']);
+    });
+
+    it('CONTROL-D96B4CB35967 leaving the dialog after a refused save takes the complaint with it', async () => {
+      const adding = await openAdd();
+      refuseWrites();
+      await submit(adding, new Map([[control(adding, L('name')), 'Dishwasher parts cover']]));
+      const refused = await screen();
+      expect(alerts(form(refused))).toHaveLength(1);
+
+      await (dialogs(refused)[0].props.onClose as () => void)();
+
+      const closed = await screen();
+      expect(dialogs(closed)).toHaveLength(0);
+      expect(alerts(closed)).toEqual([]);
     });
 
     it('CONTROL-C06ADE769E08 the hidden id makes an edit change that warranty in place instead of adding another', async () => {
@@ -523,7 +608,7 @@ describe('the warranties page keeps a home\'s warranties with one-tap claim link
       expect(optionValues(control(adding, L('billing')))).toEqual(['one_time', 'monthly', 'annual']);
     });
 
-    it('CONTROL-C3FA51CA8318 the Status select saves the warranty\'s status, and the Edit dialog shows it as saved', async () => {
+    it('CONTROL-C3FA51CA8318 the Status select saves the warranty\'s status, and the card and the counts show it', async () => {
       const adding = await openAdd();
       const status = control(adding, L('status'));
       expect(status.type).toBe('select');
@@ -533,6 +618,10 @@ describe('the warranties page keeps a home\'s warranties with one-tap claim link
       await submit(adding, new Map([[control(adding, L('name')), 'Northwind plan'], [status, 'cancelled']]));
 
       expect(stored()[0]).toMatchObject({ name: 'Northwind plan', status: 'cancelled' });
+      const after = await screen();
+      expect(has(after, L('cancelled'))).toBe(true);
+      expect(stat(after, L('active'))).toBe('0');
+      expect(stat(after, L('expired'))).toBe('0');
       const editing = await openEdit(0);
       expect(control(editing, L('status')).props.defaultValue).toBe('cancelled');
     });
