@@ -1,5 +1,15 @@
 # Final Production Audit
 
+## Register B closures, batch 10: rendered CONTROL tests from the sweep PRs — 2026-12-18T11:30:00.000Z
+
+- Last Updated: 2026-12-18T11:30:00.000Z
+
+13 CONTROL rows named by the rendered-control sweep PRs (#1192–#1194, landed in #1214 at main `c1f5cfa24`) were reviewed: 11 close and 2 stay open. The rule is unchanged: two independent readers must both find the artifact sound, and one concern keeps the row open.
+
+- **11 rows close (🔄 IN PROGRESS to ✅ PASS):** CONTROL-21774567F5B4, CONTROL-6B86C1637A20, CONTROL-9FD269D7C826, CONTROL-A959EE9BB6EC, CONTROL-8289A2B2C348, CONTROL-AC87CC524220, CONTROL-ED557B428D83, CONTROL-1CD8C8662EAB, CONTROL-3FEFCD63FD8B, CONTROL-5EBAB817000F, CONTROL-6961786A61B2. Each test file renders the real component and exercises the control. Both readers read each file whole, with the component's source. One read for assertion strength and correct behaviour. The other read for anything that would let a green run check nothing. The seven files pass whole in UTC, America/Los_Angeles and Asia/Tokyo. One reader noted that the line numbers named in some rows have moved since the register was built; the controls themselves are unchanged in behaviour.
+- **2 rows stay open**, with the readers' reasons in their notes. CONTROL-F6883D7BB1BB: the busyness strip's fold button has no aria-expanded state. That component is calendar code, so it is left for Codex. CONTROL-F1DF85609216: the Follow button's pending and disabled state is not tested, and it ignores the server's `following` answer.
+- Counts after this change: 4,281 of 15,732 closed (27.21%): 3,938 PASS and 343 FIXED + PASS. 3,599 rows are in progress, 10 blocked and 7,842 not started.
+
 ## Register B closures, batch 9: server-action, cron and API route tests from the sweep PRs, and the triage fixes — 2026-12-18T10:45:00.000Z
 
 - Last Updated: 2026-12-18T10:45:00.000Z
@@ -8742,13 +8752,13 @@ The TLS problem was a missing Node system-CA setting, not a reason to disable ce
 
 - Recounted row by row on 2026-10-04 from Register B itself (`node scripts/audit-register-counts.mjs`; `tests/the-audit-summary-counts-its-register.test.ts` now fails when this section and the rows disagree). The register holds 14,538 unique IDs with no duplicates and no unrecognised status. The previous 11,701 NOT STARTED / 2,484 IN PROGRESS tally predated LIBRARY-2E628A2A31CE's evidenced move from NOT STARTED to IN PROGRESS; the 15:39 UTC checkpoint already carried 11,700 / 2,485, and the rows confirm it.
 - Total Audit Items: **15,732**. Prior count explanations are preserved in the dated status summary below.
-- Not Started: **7,855**. Current canonical register; earlier dated tallies remain historical.
-- In Progress: **3,597**. Current canonical register; earlier dated tallies remain historical.
-- Passed: **3,927**. Prior count explanations are preserved in the dated status summary below.
+- Not Started: **7,842**. Current canonical register; earlier dated tallies remain historical.
+- In Progress: **3,599**. Current canonical register; earlier dated tallies remain historical.
+- Passed: **3,938**. Prior count explanations are preserved in the dated status summary below.
 - Fixed + Passed: **343**. Prior count explanations are preserved in the dated status summary below.
 - Blocked: **10**. Prior count explanations are preserved in the dated status summary below.
 - Failed: **0 register rows**. SEC-001 production privacy remains **FAIL**. The earlier Mobile failure on bf8063e7/10df62eb is retained; its repaired aa5b84b9 candidate passed all hosted gates and merged as bc147c76. This is not a production-readiness declaration.
-- Verified closure coverage: **27.14%** (4,270 / 15,732); all prior histories retained;41 original entire test-file obligations closed after independent complete current-source three-zone verification plus one genuine compiled-focus inventory closure; broader user workflows and blocked-item credit remain separate. Added490 bounded whole unit-artifact closures after complete original-case three-zone execution and independent source/oracle review; 969 uncertain/specific-scope candidates held.
+- Verified closure coverage: **27.21%** (4,281 / 15,732); all prior histories retained;41 original entire test-file obligations closed after independent complete current-source three-zone verification plus one genuine compiled-focus inventory closure; broader user workflows and blocked-item credit remain separate. Added490 bounded whole unit-artifact closures after complete original-case three-zone execution and independent source/oracle review; 969 uncertain/specific-scope candidates held.
 - Product completion: **Not assessed**. Current audit obligation closure is **3,002 / 15,732 (19.08%)**, including683 ordinary-placeholder marker classifications. This is not product completion or workflow coverage; blocked rows receive no credit.
 
 Retained predecessor count snapshot:
@@ -8813,7 +8823,7 @@ Retained historical product-completion summary (superseded tally; the word "Curr
 
 > - Product completion: **Not assessed**. Current verified audit closure coverage is499/15,009 (3.32%); prior snapshot470/14,977 (3.14%) remains dated history; prior snapshot429/14,977 (2.86%) remains dated history; zero external-blocker completion credit. The older target statement below is retained as dated history, not the current tally: - Overall Completion under the adopted target: **2.49% credited**, using372 PASS/FIXEDPASS and zero eligible_external_BLOCKED credit out of14,968. If all six external blockers qualify, coverage would be2.53%; no such credit is awarded.
 
-- Overall audit completion under the adopted formula: **27.14%** ((4,270 verified closures + **0** independently credited external blocks) / 15,732). The 10 BLOCKED rows remain visible; credit requires separate eligibility review. This is audit disposition coverage, not product completion.
+- Overall audit completion under the adopted formula: **27.21%** ((4,281 verified closures + **0** independently credited external blocks) / 15,732). The 10 BLOCKED rows remain visible; credit requires separate eligibility review. This is audit disposition coverage, not product completion.
 
 ## Current source audit checkpoint — 2026-10-03 15:37 UTC, Codex/root review coordination
 
@@ -18835,9 +18845,9 @@ not read the same on this page.*
 | ROUTE-396C1A763329 | ROUTE | /join | 🔄 IN PROGRESS | Unassessed | Page audit: ✅ CLEAN on the page board. It renders the right answer signed out on production and signed in on a local production build, on phone and desktop, with 0 axe serious/critical, no console or page errors, no failed subresource and no overflow. Re-crawled signed out on production after the Next 16 upgrade, 2026-09-27 22:47–23:10Z, and clean. | None | Pending: the page's own workflows and controls |  |
 | ROUTE-5560BE3FAD6C | ROUTE | /onboarding | 🔄 IN PROGRESS | Unassessed | Page audit: ✅ CLEAN on the page board. It renders the right answer signed out on production and signed in on a local production build, on phone and desktop, with 0 axe serious/critical, no console or page errors, no failed subresource and no overflow. Re-crawled signed out on production after the Next 16 upgrade, 2026-09-27 22:47–23:10Z, and clean. | None | Pending: the page's own workflows and controls |  Zod4 contract allocation20261025: preserve existing GUID-shaped identifiers through guid validators; retain messages, surrounding authorization and prior evidence. Onboarding fallback must still parse nested defaults; bounded regression and final affected whole-suite qualification pending. No closure credit. |
 | COMPONENT-A9BBDE40CF2D | COMPONENT | app/error.tsx | 🔄 IN PROGRESS | Medium | Pending 2026-09-27 local controls checkpoint: 24/24 retained browser and 53/53 guard checks on the frozen 44-path integration; full combined/hosted gates pending. Exact source map: C:/Users/Daniel/AppData/Local/Temp/bubaly-next-controls-audit-20260927/integrity.json. | None Selected localization, message ownership, date/layout or stale-chunk recovery path. | Pending IN PROGRESS: bounded local source/fixture proof; no workflow or page closure. | Integrated path: app/error.tsx. |
-| CONTROL-5EBAB817000F | CONTROL | Button at line 26 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-3FEFCD63FD8B | CONTROL | Link at line 27 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-6961786A61B2 | CONTROL | Button at line 27 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-5EBAB817000F | CONTROL | Button at line 26 | ✅ PASS | Unassessed | Rendered test tests/the-route-error-page-offers-a-retry-and-a-way-back-to-the-dashboard.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-3FEFCD63FD8B | CONTROL | Link at line 27 | ✅ PASS | Unassessed | Rendered test tests/the-route-error-page-offers-a-retry-and-a-way-back-to-the-dashboard.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-6961786A61B2 | CONTROL | Button at line 27 | ✅ PASS | Unassessed | Rendered test tests/the-route-error-page-offers-a-retry-and-a-way-back-to-the-dashboard.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
 | COMPONENT-E718978BBBB5 | COMPONENT | app/twitter-image.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-5B8E0416A9F9 | COMPONENT | app/s/[slug]/survey-form.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-725C9A6519DD | CONTROL | button at line 58 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -19933,8 +19943,8 @@ not read the same on this page.*
 | CONTROL-8DB6F2BBA18B | CONTROL | input at line 31 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-A3513DD47ED2 | CONTROL | button at line 38 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-57A46B76D4F0 | COMPONENT | components/dashboard/home-approval-actions.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-8289A2B2C348 | CONTROL | button at line 44 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-AC87CC524220 | CONTROL | button at line 48 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-8289A2B2C348 | CONTROL | button at line 44 | ✅ PASS | Unassessed | Rendered test tests/the-home-approval-buttons-decide-a-money-request-for-a-manager-only.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-AC87CC524220 | CONTROL | button at line 48 | ✅ PASS | Unassessed | Rendered test tests/the-home-approval-buttons-decide-a-money-request-for-a-manager-only.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
 | COMPONENT-02815C5958C7 | COMPONENT | components/dashboard/feature-icons.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-CF40E25377E9 | COMPONENT | components/dashboard/family-dashboard.tsx | 🔄 IN PROGRESS | Unassessed | Pending |None; 2026-10-08 scoped candidate: FamilyDashboard35new+95related130PASS each3zones; ordering meta strengthened with at(), final134focusedPASS each3zones. Root370suites7438PASS UTC, full8GB types/scopedlint. RealAuth bill old/modern each1Chromium collected only; guard29+target/TCP/RFCvector preparation. Standalone14 bodies unchanged,9 readiness helper controls PASS; hosted execution remains pending. |Pending; LocalNode24.19 below declared24.21; no live newAuthUI PG15 or standalone DockerPG17 acceptance. Prior7d0 hosted readiness failed before14controls. Main451/highwater0476/next0477 and reserved0488/0490/0492–0494 unchanged. Source protectivehold, no production/config/schema/provider/money actions; Production Ready NO. |  |
 | CONTROL-5525E6D2B456 | CONTROL | Link at line 38 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -20034,7 +20044,7 @@ not read the same on this page.*
 | CONTROL-12EF6A80A016 | CONTROL | ErrorState at line 72 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-E9EBAC13A6BB | CONTROL | Link at line 94 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-221F8861D052 | COMPONENT | components/calendar/busyness-heatmap.tsx | 🔄 IN PROGRESS | Unassessed | Pending | Heatmap56owned controls, eight focused293PASS and independent31PASS eachUTC/LA/Tokyo incl repaired estimate disclosure. | Qualified synthetic scope only; source capabilityfalse, consumer/schema/production acceptance held. | Root reconciled frozen receipts; no closure credit. |
-| CONTROL-F6883D7BB1BB | CONTROL | button at line 60 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-F6883D7BB1BB | CONTROL | button at line 60 | 🔄 IN PROGRESS | Unassessed | Pending | None | Pending | Held open 2026-12-18 after the two-reader review of tests/the-busyness-strip-folds-and-unfolds-from-its-heading.test.ts: assertion reader: The test renders the real BusynessHeatmap heading button (now at line 102) and pins its name and the fold/unfold of both the strip and the error. But the disclosure button has no aria-expanded, so screen-reader users cannot tell whether it is open, and the test does not check for that state. |
 | COMPONENT-1815527AB8FB | COMPONENT | components/concierge/working-on.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-D4095E380980 | CONTROL | Link at line 77 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-4FD971DC53EC | CONTROL | Link at line 90 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -20122,7 +20132,7 @@ not read the same on this page.*
 | CONTROL-056864238947 | CONTROL | button at line 434 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-F0D964D6517E | COMPONENT | components/brand/social-icons.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-C660A4EEB80A | COMPONENT | components/brand/logo.tsx | 🔄 IN PROGRESS | Unassessed | Pending | None | Pending Pending genuine candidate build, unchanged complete CSS10 strict collectors, actual idle/hover/keyboard speculation and healthy explicit navigation, full types/scoped lint, independent ownership/source review. No whole login or component PASS. | Root 2026-10-11T21:33:42.258Z: scoped auth-navigation speculative prefetch failure allocated; genuine current Linux wholeCSS10 fails strict request oracle. Four-path private candidate exists before this shared ledger allocation, so this records that chronology honestly. Original Tests/Fix and broader component obligations remain open; actual shared-source adoption has not occurred. |
-| CONTROL-ED557B428D83 | CONTROL | Link at line 47 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-ED557B428D83 | CONTROL | Link at line 47 | ✅ PASS | Unassessed | Rendered test tests/the-logo-is-a-named-link-to-a-page-that-exists.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
 | COMPONENT-1231F62F1011 | COMPONENT | components/approvals/approval-card.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-78C9698274FD | CONTROL | summary at line 210 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-820F061DF8A9 | CONTROL | Button at line 238 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -20174,7 +20184,7 @@ not read the same on this page.*
 | CONTROL-4869EA82901B | CONTROL | button at line 21 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-1803168BD003 | CONTROL | DeliveredValueSummary at line 64 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-27C35365429A | COMPONENT | components/memories/on-this-day-card.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-1CD8C8662EAB | CONTROL | Link at line 38 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-1CD8C8662EAB | CONTROL | Link at line 38 | ✅ PASS | Unassessed | Rendered test tests/the-on-this-day-card-opens-memories-only-on-a-day-with-one.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
 | COMPONENT-B22D33C2B51A | COMPONENT | components/memories/create-memory.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-C9721FB9BB76 | CONTROL | Button at line 190 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-1CC03DF8735E | CONTROL | Button at line 193 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -24094,10 +24104,10 @@ not read the same on this page.*
 | CONTROL-17DC02BF9B18 | CONTROL | Button at line 167 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-76C06B9C5B6F | CONTROL | Button at line 168 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-4D2E0921A270 | COMPONENT | components/family/find-phone-view.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-6B86C1637A20 | CONTROL | Link at line 42 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-A959EE9BB6EC | CONTROL | ErrorState at line 44 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-9FD269D7C826 | CONTROL | a at line 76 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-21774567F5B4 | CONTROL | Link at line 91 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-6B86C1637A20 | CONTROL | Link at line 42 | ✅ PASS | Unassessed | Rendered test tests/the-find-phone-controls-lead-to-the-map-and-retry-a-failed-read.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-A959EE9BB6EC | CONTROL | ErrorState at line 44 | ✅ PASS | Unassessed | Rendered test tests/the-find-phone-controls-lead-to-the-map-and-retry-a-failed-read.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-9FD269D7C826 | CONTROL | a at line 76 | ✅ PASS | Unassessed | Rendered test tests/the-find-phone-controls-lead-to-the-map-and-retry-a-failed-read.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
+| CONTROL-21774567F5B4 | CONTROL | Link at line 91 | ✅ PASS | Unassessed | Rendered test tests/the-find-phone-controls-lead-to-the-map-and-retry-a-failed-read.test.ts (landed in #1214 at main c1f5cfa24) renders the real component and exercises this control; it passes whole in UTC, America/Los_Angeles and Asia/Tokyo, and two independent readers (assertion strength and correct behaviour; no empty-green path) both found it sound on 2026-12-18 | None | Pending |  |
 | COMPONENT-679A735E2B05 | COMPONENT | components/family/play-dates-view.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-0F792801D138 | CONTROL | a at line 64 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-FF906B7ACD79 | CONTROL | Button at line 72 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
@@ -24159,7 +24169,7 @@ not read the same on this page.*
 | CONTROL-BF0F8C1C4163 | CONTROL | input at line 211 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-1BE8421BFB67 | CONTROL | button at line 213 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | COMPONENT-6126E3EFC021 | COMPONENT | components/marketplace/follow-button.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
-| CONTROL-F1DF85609216 | CONTROL | button at line 26 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
+| CONTROL-F1DF85609216 | CONTROL | button at line 26 | 🔄 IN PROGRESS | Unassessed | Pending | None | Pending | Held open 2026-12-18 after the two-reader review of tests/the-follow-button-follows-and-unfollows-a-store.test.ts: assertion reader: The test pins the name, aria-pressed, the call with the store id, and the rollback plus toast on refusal. It never checks the disabled/aria-busy state while the request is pending. The component also ignores the server's returned following value, so a stale initial prop leaves the button showing the wrong state, and the test does not cover that. |
 | COMPONENT-087F60C2A021 | COMPONENT | components/marketplace/community-module.tsx | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-FC9FD8C79417 | CONTROL | form at line 95 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
 | CONTROL-7ABDD501A496 | CONTROL | input at line 99 | ⬜ NOT STARTED | Unassessed | Pending | None | Pending |  |
