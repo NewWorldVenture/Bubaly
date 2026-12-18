@@ -241,6 +241,11 @@ describe('describePath', () => {
     const path = findPath(idx, 'emma', 'field')!;
     expect(describePath(idx, path)).toBe('Emma —plays→ Soccer —at→ Field');
   });
+  it('points the arrow the way each link goes, even when the path walks it backwards', () => {
+    const idx = buildIndex(g);
+    const path = findPath(idx, 'field', 'emma')!;
+    expect(describePath(idx, path)).toBe('Field ←at— Soccer ←plays— Emma');
+  });
   it('renders empty for an empty path', () => {
     const idx = buildIndex(g);
     expect(describePath(idx, [])).toBe('');

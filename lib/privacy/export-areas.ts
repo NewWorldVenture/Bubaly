@@ -406,11 +406,15 @@ export const EXPORT_AREAS: readonly ExportArea[] = [
   },
   {
     // A person's own conversations with Bubaly, and what they said to it aloud.
+    // Their own bot too: its settings and sharing consent, and the messages
+    // between them, their bot and the Chief of Staff (family OS).
     key: 'assistant', access: 'own', tables: [
       { table: 'ai_conversations', owner: own('user_id', 'user') },
       { table: 'ai_messages', via: { column: 'conversation_id', parent: 'ai_conversations' } },
       { table: 'voice_commands', owner: MEMBER },
       { table: 'ai_feedback', owner: MEMBER },
+      { table: 'family_os_member_bots', owner: MEMBER },
+      { table: 'family_os_messages', owner: MEMBER },
     ],
   },
   {

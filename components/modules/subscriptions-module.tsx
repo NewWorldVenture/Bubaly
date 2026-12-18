@@ -91,7 +91,9 @@ export function SubscriptionsWorkspace({ context, timezone = 'UTC' }: { context:
     if (saving) return;
     setSaving(true);
     try {
-      if (!form || !form.name.trim()) return;
+      if (!form) return;
+      // A nameless save used to do nothing and say nothing.
+      if (!form.name.trim()) return toastError(t('actions.nameIsRequired'));
       const row = {
         name: form.name.trim(),
         cost_cents: Math.round(parseFloat(form.cost || '0') * 100),
@@ -111,25 +113,31 @@ export function SubscriptionsWorkspace({ context, timezone = 'UTC' }: { context:
       if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
       success(form.id ? 'Updated' : 'Added');
       setForm(null);
+      await refresh();
     } finally {
       setSaving(false);
     }
   }
 
+  // `subscriptions_tracked` is not in the realtime publication
+  // (lib/realtime/published-tables.ts): no event will ever redraw this list, so
+  // each write below re-reads it. Without that the row a parent just added,
+  // canceled or deleted stayed exactly as it was until the page was reloaded.
   async function markUsed(id: string) {
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-81.
     const { data: updated, error } = await createClient().from('subscriptions_tracked').update({ last_used: todayInZone(timezone) }).eq('id', id).eq('family_id', familyId).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('subscriptionsModule.markedUsedToday'));
+    if (error) toastError(describeDbError(error)); else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved')); else { success(t('subscriptionsModule.markedUsedToday')); await refresh(); }
   }
   async function setStatus(id: string, status: string) {
     const { data: updated2, error } = await createClient().from('subscriptions_tracked').update({ status }).eq('id', id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(updated2)) toastError(t('errors.thatChangeWasNotSaved'));
+    else await refresh();
   }
   async function remove(id: string) {
     if (!confirm(t('subscriptionsModule.deleteThisSubscription'))) return;
     const { data: removed, error } = await createClient().from('subscriptions_tracked').delete().eq('id', id).eq('family_id', familyId).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('subscriptionsModule.deleted'));
+    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else { success(t('subscriptionsModule.deleted')); await refresh(); }
   }
   function edit(s: Sub, observedCostCents?: number, evidence?: string) {
     setCandidateDraft(false);
