@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { createServer } from '@/lib/supabase/server';
 import { settleAll } from '@/lib/supabase/settle';
-import { isManager } from '@/lib/constants/roles';
+import { isAdmin } from '@/lib/constants/roles';
 import type { UserContext } from '@/lib/supabase/auth';
 import { Avatar } from '@/components/ui/avatar';
 import { DashboardWeather } from '@/components/dashboard/dashboard-weather';
@@ -544,7 +544,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
         <div className="rounded-2xl border border-border bg-surface/40 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{tr('familyDashboard.recentActivity')}</h2>
-            <Link href="/dashboard/calendar" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.viewAll')}</Link>
+            <Link href="/dashboard/activity" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.viewAll')}</Link>
           </div>
           <ul className="space-y-3">
             {(todayEvents ?? []).slice(0, 3).map((e, i) => (
@@ -578,7 +578,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
         <div className="rounded-2xl border border-border bg-surface/40 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{tr('familyDashboard.familyMembers')}</h2>
-            {isManager(ctx.active.role) && (
+            {isAdmin(ctx.active.role) && (
               <Link href="/dashboard/settings#members" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.manage')}</Link>
             )}
           </div>
@@ -595,7 +595,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
               </li>
             ))}
           </ul>
-          {isManager(ctx.active.role) && (
+          {isAdmin(ctx.active.role) && (
             <Link href="/dashboard/settings#members" className="mt-4 flex items-center gap-2 text-xs font-medium text-brand-text hover:text-violet-200">
               <Users className="h-3.5 w-3.5" /> {tr('familyDashboard.inviteAFamilyMember')}
             </Link>

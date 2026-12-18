@@ -224,6 +224,16 @@ describe('the family dashboard', () => {
     expect(today.links).toHaveLength(2);
   });
 
+  it('CONTROL-ECA5E2927457 Today’s Schedule ends with the same View full calendar link when events are scheduled', async () => {
+    busyHousehold();
+    const today = card(await dashboard(), t('familyDashboard.todaysSchedule'));
+    expect(text(today.box)).not.toContain(t('familyDashboard.nothingScheduledToday'));
+    expect(nodes(today.box).filter((node) => node.type === 'li')).toHaveLength(2);
+    expect(today.footerLinks).toHaveLength(1);
+    expectLink(today.footerLinks[0], t('familyDashboard.viewFullCalendar'), '/dashboard/calendar');
+    expect(today.links).toHaveLength(2);
+  });
+
   it('CONTROL-AA4B6D02D8DF Upcoming Events lists what comes after today with its date, with a View all link beside the heading', async () => {
     busyHousehold();
     const upcoming = card(await dashboard(), t('familyDashboard.upcomingEvents'));
@@ -240,6 +250,16 @@ describe('the family dashboard', () => {
     expect(text(upcoming.box)).toContain(t('familyDashboard.noUpcomingEvents'));
     expect(upcoming.footerLinks).toHaveLength(1);
     expectLink(upcoming.footerLinks[0], t('familyDashboard.viewFullCalendar'), '/dashboard/calendar');
+  });
+
+  it('CONTROL-0A13F3F51599 Upcoming Events ends with the same View full calendar link when events are coming up', async () => {
+    busyHousehold();
+    const upcoming = card(await dashboard(), t('familyDashboard.upcomingEvents'));
+    expect(text(upcoming.box)).not.toContain(t('familyDashboard.noUpcomingEvents'));
+    expect(nodes(upcoming.box).filter((node) => node.type === 'li')).toHaveLength(1);
+    expect(upcoming.footerLinks).toHaveLength(1);
+    expectLink(upcoming.footerLinks[0], t('familyDashboard.viewFullCalendar'), '/dashboard/calendar');
+    expect(upcoming.links).toHaveLength(2);
   });
 
   it('CONTROL-EC8392BC55F6 the assistant card says what needs attention and its Ask Anything link opens the assistant', async () => {
@@ -345,14 +365,27 @@ describe('the family dashboard', () => {
     expectLink(tasks.footerLinks[0], t('familyDashboard.viewAllTasks'), '/dashboard/chores');
   });
 
-  it('CONTROL-30E2EC6060AF the Recent Activity card has a View all link to the calendar beside the heading', async () => {
+  it('CONTROL-C6C7FFD80024 Tasks Due ends with the same View all tasks link when chores are open', async () => {
+    busyHousehold();
+    const tasks = card(await dashboard(), t('familyDashboard.tasksDue'));
+    expect(text(tasks.box)).not.toContain(t('familyDashboard.allCaughtUp'));
+    expect(nodes(tasks.box).filter((node) => node.type === 'li')).toHaveLength(3);
+    expect(tasks.footerLinks).toHaveLength(1);
+    expectLink(tasks.footerLinks[0], t('familyDashboard.viewAllTasks'), '/dashboard/chores');
+    expect(tasks.links).toHaveLength(2);
+  });
+
+  it('CONTROL-30E2EC6060AF the Recent Activity card has a View all link to the activity feed beside the heading', async () => {
+    // It was pinned to the calendar; the family's activity has its own page.
     const activity = card(await dashboard(), t('familyDashboard.recentActivity'));
     expect(activity.headerLinks).toHaveLength(1);
-    expectLink(activity.headerLinks[0], t('familyDashboard.viewAll'), '/dashboard/calendar');
+    expectLink(activity.headerLinks[0], t('familyDashboard.viewAll'), '/dashboard/activity');
     expect(activity.links).toHaveLength(1);
   });
 
-  it.each(['parent', 'adult'])('CONTROL-27BD105231FD a %s sees a Manage link to the members settings beside the Family Members heading', async (role) => {
+  // Only a parent can invite, edit or remove on the members settings (settings-module's isAdmin);
+  // an adult was shown these links and landed with nothing to do there.
+  it.each(['parent'])('CONTROL-27BD105231FD a %s sees a Manage link to the members settings beside the Family Members heading', async (role) => {
     const family = card(await dashboard(role), t('familyDashboard.familyMembers'));
     expect(nodes(family.box).filter((node) => node.type === 'li')).toHaveLength(2);
     expect(text(family.box)).toContain('Sam Rivera');
@@ -361,14 +394,14 @@ describe('the family dashboard', () => {
     expectLink(family.headerLinks[0], t('familyDashboard.manage'), '/dashboard/settings#members');
   });
 
-  it.each(['parent', 'adult'])('CONTROL-8FFB97A8934A a %s sees an Invite a family member link under the member list', async (role) => {
+  it.each(['parent'])('CONTROL-8FFB97A8934A a %s sees an Invite a family member link under the member list', async (role) => {
     const family = card(await dashboard(role), t('familyDashboard.familyMembers'));
     expect(family.footerLinks).toHaveLength(1);
     expectLink(family.footerLinks[0], t('familyDashboard.inviteAFamilyMember'), '/dashboard/settings#members');
     expect(family.links).toHaveLength(2);
   });
 
-  it.each(['teen', 'child', 'caregiver', 'guest'])('CONTROL-27BD105231FD CONTROL-8FFB97A8934A a %s sees the members but neither Manage nor Invite', async (role) => {
+  it.each(['adult', 'teen', 'child', 'caregiver', 'guest'])('CONTROL-27BD105231FD CONTROL-8FFB97A8934A a %s sees the members but neither Manage nor Invite', async (role) => {
     const family = card(await dashboard(role), t('familyDashboard.familyMembers'));
     expect(nodes(family.box).filter((node) => node.type === 'li')).toHaveLength(2);
     expect(family.links).toHaveLength(0);
