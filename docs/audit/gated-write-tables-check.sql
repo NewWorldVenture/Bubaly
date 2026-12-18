@@ -59,6 +59,8 @@ declare
   -- them too (its KNOWN_UNFIXED records the call sites that measurement
   -- revealed).
   recorded text[] := array[
+    -- the twin memory migration (20261218184500) (digital twin memory: family / private / guardians scopes)
+    'member_memories',
     -- 0478 (goals) and 0479 (family_reminders, todo_items), 2026-10-10
     'family_reminders', 'goals', 'todo_items',
     -- 20261218214500: a comment on an event is deleted by its author or a manager
