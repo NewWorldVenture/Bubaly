@@ -175,6 +175,10 @@ describe('the rentals page', () => {
     expect(enterprise).toMatch(/Wed, Oct 14\b[^·]*· JFK Terminal 4/);
     expect(enterprise).not.toContain('Oct 15');
     expect(enterprise).toMatch(/Tue, Oct 20\b[^·]*· Boston Logan/);
+    // The pickup and return times are stored and are what a renter turns up
+    // for, so the card shows them on the family's clock, not just the day.
+    expect(enterprise).toMatch(/Wed, Oct 14, 10:30\sPM · JFK Terminal 4/);
+    expect(enterprise).toMatch(/Tue, Oct 20, 11:00\sAM · Boston Logan/);
     expect(enterprise).toContain('$227.50');
     const hertz = text(card(tree, 'Hertz'));
     expect(hertz).toContain('cancelled');

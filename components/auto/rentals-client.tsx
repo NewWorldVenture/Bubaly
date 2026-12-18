@@ -24,7 +24,7 @@ const TONE: Record<string, 'success' | 'brand' | 'neutral' | 'danger'> = { activ
 
 export function RentalsClient({ rentals }: { rentals: Rental[] }) {
   const t = useTranslations();
-  const { fmtDate, fmtMoney } = useFormat();
+  const { fmtDateTime, fmtMoney } = useFormat();
   // The form shows the family's wall time, the same zone saveRentalAction
   // reads it back in; the two are inverses only on the same clock.
   const clock = useFamilyClock();
@@ -67,8 +67,8 @@ export function RentalsClient({ rentals }: { rentals: Rental[] }) {
                 <Badge tone={TONE[r.status] ?? 'neutral'}>{r.status}</Badge>
               </div>
               <div className="mt-2 space-y-1 text-xs text-muted">
-                {r.pickup_at && <p><MapPin className="mr-1 inline h-3 w-3" />Pick up {fmtDate(r.pickup_at)}{r.pickup_location ? ` · ${r.pickup_location}` : ''}</p>}
-                {r.return_at && <p><MapPin className="mr-1 inline h-3 w-3" />Return {fmtDate(r.return_at)}{r.dropoff_location ? ` · ${r.dropoff_location}` : ''}</p>}
+                {r.pickup_at && <p><MapPin className="mr-1 inline h-3 w-3" />Pick up {fmtDateTime(r.pickup_at)}{r.pickup_location ? ` · ${r.pickup_location}` : ''}</p>}
+                {r.return_at && <p><MapPin className="mr-1 inline h-3 w-3" />Return {fmtDateTime(r.return_at)}{r.dropoff_location ? ` · ${r.dropoff_location}` : ''}</p>}
                 {r.total_cost != null && <p>Total {fmtMoney(Math.round(Number(r.total_cost) * 100))}</p>}
               </div>
               <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
