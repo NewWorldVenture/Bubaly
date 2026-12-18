@@ -225,6 +225,53 @@ describe('the wallet goals page', () => {
       expect(has(trip, '234d left')).toBe(true);
     });
 
+    it('CONTROL-324D6AE57AEB the deadline counts the family\'s calendar days: due today on the day, past only after it', () => {
+      const due = (now: string, zone: string) => {
+        resetHookSlots(h.hooks);
+        vi.setSystemTime(new Date(now));
+        h.timeZone = zone;
+        goals = [{ ...BIKE, targetDate: '2026-10-20' }];
+        const line = nodes(card(screen(), 'Red bike')).filter((node) => node.type === 'p' && String(node.props.className).includes('text-[10px]')).map((node) => text(node));
+        return line[0];
+      };
+      // The day before, late in the evening on the US west coast (already the 20th in UTC).
+      expect(due('2026-10-20T06:00:00Z', 'America/Los_Angeles')).toBe('1d left');
+      // On the day itself, from its first minute to its last.
+      expect(due('2026-10-20T00:01:00Z', 'UTC')).toBe('Due today');
+      expect(due('2026-10-20T23:59:00Z', 'UTC')).toBe('Due today');
+      // Tokyo is already on the 20th while UTC is still on the 19th.
+      expect(due('2026-10-19T16:00:00Z', 'Asia/Tokyo')).toBe('Due today');
+      expect(due('2026-10-19T14:00:00Z', 'Asia/Tokyo')).toBe('1d left');
+      // Only the day after is it past.
+      expect(due('2026-10-21T00:01:00Z', 'UTC')).toBe('Past target');
+      expect(due('2026-10-18T12:00:00Z', 'UTC')).toBe('2d left');
+    });
+
+    it('CONTROL-324D6AE57AEB a child\'s goal whose child is not known is not passed off as a family goal', async () => {
+      goals = [{ ...BIKE, childName: null }, TRIP];
+      const tree = screen();
+      expect(has(card(tree, 'Red bike'), 'Child · Bike')).toBe(true);
+      expect(has(card(tree, 'Red bike'), 'Family')).toBe(false);
+      expect(has(card(tree, 'Lisbon trip'), 'Family · Vacation')).toBe(true);
+
+      // CONTROL-7DE77F8DEF3D: and the fund dialog still says whose Save bucket pays.
+      const dialog = dialogs(await openFund('Red bike'))[0];
+      expect(has(dialog, "Moves money from Child's Save bucket into this goal.")).toBe(true);
+    });
+
+    it('CONTROL-4542E22B56A4 a list holding only cancelled goals shows the empty state, not a blank page', async () => {
+      goals = [{ ...BIKE, status: 'cancelled' }];
+      const tree = screen();
+      expect(has(tree, 'Red bike')).toBe(false);
+      expect(headings(tree)).toEqual([]);
+      expect(has(tree, 'No goals yet')).toBe(true);
+      expect(has(tree, t('goalsView.setASavingsGoalA'))).toBe(true);
+      const buttons = allByName(tree, 'New goal', 'button');
+      expect(buttons).toHaveLength(2);
+      await click(buttons[1]);
+      expect(dialogTitles(screen())).toEqual(['New Savings Goal']);
+    });
+
     it('CONTROL-54A913272619 a reached goal is listed under Reached, celebrated, and offers no Fund button even to a manager', () => {
       const tree = screen();
       const scooter = card(tree, 'Scooter');
