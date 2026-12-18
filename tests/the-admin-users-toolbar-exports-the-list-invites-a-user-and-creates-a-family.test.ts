@@ -402,4 +402,46 @@ describe('the admin users toolbar', () => {
     expect(create.props.disabled).toBe(false);
     expect(create.props['data-loading']).toBe(false);
   });
+  it('an invite the server said went half way (account made, family join failed) refreshes the list, so the new account shows', async () => {
+    actions.createUser.mockResolvedValue({ ok: false, error: t('actions.userCreatedButJoiningThe') });
+    const { modal } = await openAddUser();
+    expect(field(modal, t('usersToolbar.addDirectlyToAFamilyOptional')).props.name).toBe('familyId');
+    await submit(form(modal), { email: 'noor@example.org', familyId: 'fam-okafor', role: 'teen' });
+    expect(h.toasts.error).toEqual(['User created, but joining the family failed.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(actions.refresh).toHaveBeenCalledTimes(1);
+    // The dialog stays, with the reason on screen and the button usable.
+    const send = byName(dialog(toolbar(), t('usersToolbar.addNewUser')), t('usersToolbar.sendInvite'), 'button');
+    expect(send.props.disabled).toBe(false);
+  });
+
+  it('an invite that never answers (the call throws) says so, gives the Send invite button back and refreshes the list', async () => {
+    actions.createUser.mockRejectedValue(new TypeError('Failed to fetch'));
+    const { modal } = await openAddUser();
+    expect(field(modal, t('usersToolbar.email')).props.name).toBe('email');
+    await submit(form(modal), { email: 'noor@example.org' });
+    expect(actions.createUser).toHaveBeenCalledTimes(1);
+    expect(t('usersToolbar.noAnswer')).toBe('No answer came back, so this may or may not have gone through. Check the list before trying again.');
+    expect(h.toasts.error).toEqual([t('usersToolbar.noAnswer')]);
+    expect(h.toasts.success).toEqual([]);
+    const send = byName(dialog(toolbar(), t('usersToolbar.addNewUser')), t('usersToolbar.sendInvite'), 'button');
+    expect(send.props.disabled).toBe(false);
+    expect(send.props['data-loading']).toBe(false);
+    // The invite may have gone out all the same: the list is read again.
+    expect(actions.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('a family creation that never answers (the call throws) says so, gives the Create Family button back and refreshes the list', async () => {
+    actions.createFamily.mockRejectedValue(new TypeError('Failed to fetch'));
+    const { modal } = await openCreateFamily();
+    expect(field(modal, t('usersToolbar.familyName')).props.name).toBe('name');
+    await submit(form(modal), { name: 'The Nakamura Family', ownerEmail: 'kenji@example.org' });
+    expect(actions.createFamily).toHaveBeenCalledTimes(1);
+    expect(h.toasts.error).toEqual([t('usersToolbar.noAnswer')]);
+    expect(h.toasts.success).toEqual([]);
+    const create = byName(dialog(toolbar(), t('usersToolbar.createAFamily')), t('usersToolbar.createFamily'), 'button');
+    expect(create.props.disabled).toBe(false);
+    expect(create.props['data-loading']).toBe(false);
+    expect(actions.refresh).toHaveBeenCalledTimes(1);
+  });
 });

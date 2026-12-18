@@ -15468,6 +15468,7 @@
   "usersToolbar.familyCreated": "Gezin aangemaakt",
   "usersToolbar.familyName": "Gezinsnaam",
   "usersToolbar.inviteSentTheyLlGet": "Uitnodiging verstuurd — die persoon krijgt een Supabase-inlogmail",
+  "usersToolbar.noAnswer": "Er kwam geen antwoord terug, dus het is onduidelijk of dit is gelukt. Controleer de lijst voordat je het opnieuw probeert.",
   "usersToolbar.ownersEmail": "E-mail van de eigenaar",
   "usersToolbar.roleInThatFamily": "Rol in dat gezin",
   "usersToolbar.sendInvite": "Uitnodiging sturen",

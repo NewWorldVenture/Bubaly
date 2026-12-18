@@ -15469,6 +15469,7 @@
   "usersToolbar.familyCreated": "Família criada",
   "usersToolbar.familyName": "Nome da família",
   "usersToolbar.inviteSentTheyLlGet": "Convite enviado — receberá um e-mail de início de sessão do Supabase",
+  "usersToolbar.noAnswer": "Não chegou nenhuma resposta, pelo que a operação pode ou não ter sido concluída. Verifique a lista antes de tentar novamente.",
   "usersToolbar.ownersEmail": "E-mail do proprietário",
   "usersToolbar.roleInThatFamily": "Função nessa família",
   "usersToolbar.sendInvite": "Enviar convite",

@@ -15468,6 +15468,7 @@
   "usersToolbar.familyCreated": "Familie erstellt",
   "usersToolbar.familyName": "Familienname",
   "usersToolbar.inviteSentTheyLlGet": "Einladung gesendet – die Person erhält eine Supabase-Anmelde-E-Mail",
+  "usersToolbar.noAnswer": "Es kam keine Antwort zurück, daher ist unklar, ob der Vorgang ausgeführt wurde. Prüfen Sie die Liste, bevor Sie es erneut versuchen.",
   "usersToolbar.ownersEmail": "E-Mail des Inhabers",
   "usersToolbar.roleInThatFamily": "Rolle in dieser Familie",
   "usersToolbar.sendInvite": "Einladung senden",

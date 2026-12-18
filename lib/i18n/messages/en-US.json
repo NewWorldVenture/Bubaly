@@ -15681,6 +15681,7 @@
   "usersToolbar.familyCreated": "Family created",
   "usersToolbar.familyName": "Family name",
   "usersToolbar.inviteSentTheyLlGet": "Invite sent — they’ll get a Supabase sign-in email",
+  "usersToolbar.noAnswer": "No answer came back, so this may or may not have gone through. Check the list before trying again.",
   "usersToolbar.ownersEmail": "Owner’s email",
   "usersToolbar.roleInThatFamily": "Role in that family",
   "usersToolbar.sendInvite": "Send invite",

@@ -15470,6 +15470,7 @@
   "usersToolbar.familyCreated": "Famille créée",
   "usersToolbar.familyName": "Nom de famille",
   "usersToolbar.inviteSentTheyLlGet": "Invitation envoyée — la personne recevra un e-mail de connexion Supabase",
+  "usersToolbar.noAnswer": "Aucune réponse n’est revenue : l’opération a peut-être abouti, ou non. Vérifiez la liste avant de réessayer.",
   "usersToolbar.ownersEmail": "E-mail du propriétaire",
   "usersToolbar.roleInThatFamily": "Rôle dans cette famille",
   "usersToolbar.sendInvite": "Envoyer une invitation",
