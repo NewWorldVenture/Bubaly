@@ -211,4 +211,78 @@ describe('the profile nudge', () => {
     expect(text(tree)).not.toContain(t('profileQuestions.rolePrompt'));
     expect(byName(tree, 'Skip', 'button').props.disabled).toBe(false);
   });
+  it('a failed answer save says so and keeps the question and its choices on screen', async () => {
+    let tree: ReactNode = await mount(ONLY_INTERESTS_LEFT);
+    expect(nodes(tree).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+    await click(byName(tree, t('profileQuestions.interestPaperwork'), 'button'));
+    tree = view();
+    actions.saveProfileAnswerAction.mockRejectedValueOnce(new Error('Profile answer save failed'));
+    await click(byName(tree, 'Save', 'button'));
+    expect(actions.saveProfileAnswerAction).toHaveBeenCalledWith('interests', ['paperwork']);
+    tree = view();
+    const alerts = nodes(tree).filter((node) => node.props.role === 'alert');
+    expect(alerts).toHaveLength(1);
+    expect(text(alerts[0])).toBe(t('profileNudge.couldNotSaveYourAnswer'));
+    expect(t('profileNudge.couldNotSaveYourAnswer')).toBe('Could not save your answer. Please try again.');
+    // The question, the choice and a usable Save are still there to retry.
+    expect(text(tree)).toContain(t('profileQuestions.interestsPrompt'));
+    expect(byName(tree, t('profileQuestions.interestPaperwork'), 'button').props['aria-pressed']).toBe(true);
+    expect(byName(tree, 'Save', 'button').props.disabled).toBe(false);
+
+    // A retry that lands clears the message and moves on.
+    actions.saveProfileAnswerAction.mockResolvedValueOnce({ known: { ...ONLY_INTERESTS_LEFT.known, interests: ['paperwork'] }, skipped: ['interests'] });
+    await click(byName(tree, 'Save', 'button'));
+    expect(view()).toBeNull();
+  });
+
+  it('a failed single-choice save says so and leaves the question to answer again', async () => {
+    let tree: ReactNode = await mount(NOTHING_YET);
+    actions.saveProfileAnswerAction.mockRejectedValueOnce(new Error('Profile answer save failed'));
+    await click(byName(tree, t('profileQuestions.roleCaregiver'), 'button'));
+    expect(actions.saveProfileAnswerAction).toHaveBeenCalledWith('role', 'caregiver');
+    tree = view();
+    expect(nodes(tree).filter((node) => node.props.role === 'alert').map((node) => text(node))).toEqual([t('profileNudge.couldNotSaveYourAnswer')]);
+    expect(text(tree)).toContain(t('profileQuestions.rolePrompt'));
+
+    actions.saveProfileAnswerAction.mockResolvedValueOnce({ known: { role: 'caregiver' }, skipped: [] });
+    await click(byName(tree, t('profileQuestions.roleCaregiver'), 'button'));
+    tree = view();
+    expect(text(tree)).toContain(t('profileQuestions.priorityPrompt'));
+    expect(nodes(tree).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+  });
+
+  it('a failed skip says so and keeps the question', async () => {
+    let tree: ReactNode = await mount(NOTHING_YET);
+    actions.skipProfileFieldAction.mockRejectedValueOnce(new Error('Profile skip save failed'));
+    await click(byName(tree, 'Skip', 'button'));
+    expect(actions.skipProfileFieldAction).toHaveBeenCalledWith('role');
+    tree = view();
+    expect(nodes(tree).filter((node) => node.props.role === 'alert').map((node) => text(node))).toEqual([t('profileNudge.couldNotSaveYourAnswer')]);
+    expect(text(tree)).toContain(t('profileQuestions.rolePrompt'));
+    expect(byName(tree, 'Skip', 'button').props.disabled).toBe(false);
+  });
+
+  it('a profile read that fails shows nothing rather than re-asking questions already answered or skipped', async () => {
+    actions.getProfileStateAction.mockRejectedValueOnce(new Error('Profile profile read failed'));
+    expect(view()).toBeNull();
+    await settle();
+    expect(view()).toBeNull();
+    expect(actions.saveProfileAnswerAction).not.toHaveBeenCalled();
+  });
+
+  it('a multi-select chip tells assistive technology whether it is chosen; single-choice chips are plain buttons', async () => {
+    let tree: ReactNode = await mount(ONLY_INTERESTS_LEFT);
+    const chip = () => byName(tree, t('profileQuestions.interestCalendar'), 'button');
+    expect(chip().props['aria-pressed']).toBe(false);
+    await click(chip());
+    tree = view();
+    expect(chip().props['aria-pressed']).toBe(true);
+    await click(chip());
+    tree = view();
+    expect(chip().props['aria-pressed']).toBe(false);
+
+    resetHookSlots(h.hooks);
+    const single = await mount(NOTHING_YET);
+    expect(byName(single, t('profileQuestions.roleParent'), 'button').props['aria-pressed']).toBeUndefined();
+  });
 });
