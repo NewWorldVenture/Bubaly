@@ -66,7 +66,7 @@ export function SignupsModule() {
   const [form, setForm] = useState(blank);
   const [saving, setSaving] = useState(false);
 
-  const { data: opps, loading, error } = useRealtimeQuery<Opportunity>({
+  const { data: opps, loading, error, refresh } = useRealtimeQuery<Opportunity>({
     table: 'opportunities', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('opportunities').select('*').eq('family_id', familyId).order('deadline', { nullsFirst: false }),
   });
@@ -120,6 +120,9 @@ export function SignupsModule() {
     setSaving(false);
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // `opportunities` is not in the realtime publication, so nothing re-reads
+    // the list for us: without this the saved signup is not on screen.
+    await refresh();
     success(form.id ? 'Signup updated' : 'Signup added');
     setModalOpen(false);
   }
@@ -128,7 +131,8 @@ export function SignupsModule() {
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('opportunities').update({ status }).eq('id', o.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(rows)) toastError(t('errors.thatChangeWasNotSaved'));
+    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
   }
 
   async function remove(o: Opportunity) {
@@ -137,6 +141,7 @@ export function SignupsModule() {
     const { data: rows, error: err } = await sb.from('opportunities').delete().eq('id', o.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('signupsModule.signupDeleted'));
   }
 

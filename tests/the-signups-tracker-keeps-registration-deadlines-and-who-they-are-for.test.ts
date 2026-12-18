@@ -10,10 +10,15 @@
 // against an InMemorySupabase. Only module boundaries are replaced: the
 // realtime hook, the Supabase client, app context, toast, confirm, the locale
 // provider and the UI primitives (plain host elements).
+//
+// `opportunities` is not in the realtime publication
+// (lib/realtime/published-tables.ts), so the harness's rule is production's:
+// the list on screen changes only when the module re-reads it.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
+import { isRealtimePublished } from '@/lib/realtime/published-tables';
 import { describeDbError } from '@/lib/supabase/errors';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { FAMILY } from './helpers/household-fixtures';
@@ -578,5 +583,60 @@ describe('the signups tracker', () => {
       expect(db.table('opportunities')).toEqual([]);
       expect(field(await openAdd(), t('signups.whatIsIt')).props.value).toBe('');
     });
+  });
+});
+
+// SCREEN-AFTER-WRITE
+describe('the list on screen after a write', () => {
+  it('opportunities is not streamed, so only the module\'s own re-read can update the list', () => {
+    expect(isRealtimePublished('opportunities')).toBe(false);
+  });
+
+  it('an added signup is in the list, under its urgency, as soon as it is saved', async () => {
+    db.seed('opportunities', [SOON]);
+    const open = titled(await openAdd(), 'Robotics club');
+    change(field(open, t('signups.deadline')), '2026-12-20');
+    await submit(form(screen()));
+
+    const tree = screen();
+    expect(h.toasts.success).toEqual(['Signup added']);
+    expect(has(tree, 'Robotics club')).toBe(true);
+    expect(headings(tree)).toEqual(['Closing soon (1)', 'Upcoming (1)']);
+    expect(stats(tree)).toEqual([2, 1, 0, 0]);
+  });
+
+  it('an edited signup shows its new title and deadline as soon as it is saved', async () => {
+    db.seed('opportunities', [SOON]);
+    await click(byName(screen(), t('signups.edit'), 'button'));
+    const editing = titled(screen(), 'Soccer camp (week 2)');
+    change(field(editing, t('signups.deadline')), '2026-10-01');
+    await submit(form(screen()));
+
+    const tree = screen();
+    expect(has(tree, 'Soccer camp (week 2)')).toBe(true);
+    expect(headings(tree)).toEqual(['Deadline passed (1)']);
+    expect(has(tree, `${t('signups.deadline')} Oct 1, 2026 · 9d ago`)).toBe(true);
+  });
+
+  it('a signup marked registered leaves the open groups and is counted as registered at once', async () => {
+    db.seed('opportunities', [SOON, LATER]);
+    await click(allByName(screen(), t('signups.markRegistered'), 'button')[0]);
+
+    const tree = screen();
+    expect(headings(tree)).toEqual(['Upcoming (1)']);
+    expect(has(tree, 'Soccer camp')).toBe(false);
+    expect(stats(tree)).toEqual([1, 0, 0, 1]);
+    expect(allByName(tree, t('signups.markRegistered'), 'button')).toHaveLength(1);
+  });
+
+  it('a deleted signup is gone from the list when the toast says it was deleted', async () => {
+    db.seed('opportunities', [SOON, LATER]);
+    await click(allByName(screen(), t('signups.delete'), 'button')[0]);
+
+    const tree = screen();
+    expect(h.toasts.success).toEqual([t('signupsModule.signupDeleted')]);
+    expect(has(tree, 'Soccer camp')).toBe(false);
+    expect(has(tree, 'Science fair')).toBe(true);
+    expect(allByName(tree, t('signups.delete'), 'button')).toHaveLength(1);
   });
 });
