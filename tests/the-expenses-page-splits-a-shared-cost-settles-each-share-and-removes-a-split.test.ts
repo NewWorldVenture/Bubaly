@@ -409,3 +409,50 @@ describe('the expenses page', () => {
     expect(newSplit()!.description).toBe('Bowling');
   });
 });
+
+describe('the expenses page shows its own writes at once (neither table is in the realtime publication)', () => {
+  const outstanding = (tree: ReactNode) => {
+    const tile = nodes(tree).find((node) => node.type === 'div' && Array.isArray(node.props.children)
+      && text(node.props.children[0]) === t('expenses.outstanding'));
+    if (!tile) throw new Error('no Outstanding tile');
+    return text((tile.props.children as ReactNode[])[1]);
+  };
+
+  it('CONTROL-8BC3B91F0F7D a saved split is listed with its shares as soon as the dialog closes', async () => {
+    await openDialog();
+    change(field(screen(), t('expenses.description')), 'Pizza night');
+    change(field(screen(), t('expenses.amount')), '30');
+    await submit(form(screen()));
+
+    const tree = screen();
+    expect(dialogs(tree)).toHaveLength(0);
+    expect(text(card(tree, 'Pizza night'))).toContain('Cy $10.00');
+    expect(outstanding(tree)).toBe('$50.00');
+  });
+
+  it('CONTROL-53E9A158407B a settled share reads as settled, and Outstanding drops, at once', async () => {
+    expect(outstanding(screen())).toBe('$20.00');
+    await click(shareToggle(screen(), 'Weekly shop', 'Ben'));
+
+    const tree = screen();
+    expect(shareToggle(tree, 'Weekly shop', 'Ben').props.title).toBe(t('dialogTitle.settledClickToUnsettle'));
+    expect(outstanding(tree)).toBe('$0.00');
+  });
+
+  it('CONTROL-22050C3B1B85 a deleted split leaves the list at once', async () => {
+    db.seed('expense_splits', [
+      { id: 'split-2', family_id: FAMILY, description: 'Cinema', total_cents: 2400, category: 'Entertainment', paid_by: 'm-ben', spent_on: '2026-10-06', created_by: 'u-ada' },
+    ]);
+    const before = screen();
+    expect(text(card(before, 'Cinema'))).toContain('Cinema');
+    await click(allByName(card(before, 'Weekly shop'), t('expenses.delete'))[0]);
+
+    const tree = screen();
+    expect(has(tree, 'Weekly shop')).toBe(false);
+    expect(text(card(tree, 'Cinema'))).toContain('Cinema');
+    expect(has(tree, 'Ben $20.00')).toBe(false);
+    // The database takes the shares with the split (ON DELETE CASCADE, which
+    // the in-memory database does not model), so both lists are re-read.
+    expect(h.refreshes).toEqual(['expense_splits', 'expense_split_shares']);
+  });
+});
