@@ -40,7 +40,7 @@ const sources = Object.fromEntries([
   'lib/wallet/ledger.ts',
   // One-plan pricing: the paywall reads the switch and asks for the yearly
   // no-refund consent before checkout.
-  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx',
+  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx', 'lib/billing/withdrawal-consent.ts',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
