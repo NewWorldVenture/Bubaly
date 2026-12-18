@@ -272,4 +272,35 @@ describe('the check-in page', () => {
     expect(h.toasts.error).toEqual([t('errors.thatChangeWasNotSaved'), failed]);
     expect(db.table(TABLE)).toHaveLength(1);
   });
+
+  it('CONTROL-B2DF36E1C40F a posted check-in appears in the feed straight away, without waiting for a reload', async () => {
+    let tree = screen();
+    expect(has(tree, t('checkIn.noCheckInsYet'))).toBe(true);
+    change(input(tree, t(PLACE)), 'School gate');
+    tree = screen();
+    await click(statusButton(tree, 'Need help'));
+    expect(db.table(TABLE)).toHaveLength(1);
+
+    tree = screen();
+    expect(has(tree, t('checkIn.noCheckInsYet'))).toBe(false);
+    expect(has(tree, 'School gate')).toBe(true);
+    expect(nodes(tree).some((node) => node.type === 'span' && text(node).endsWith('Need help'))).toBe(true);
+    expect(allByName(tree, t('checkInView.delete'), 'button')).toHaveLength(1);
+  });
+
+  it('CONTROL-8522F5E9116A a deleted check-in leaves the feed straight away, and the other check-ins stay', async () => {
+    db.seed(TABLE, [
+      checkIn('c-mine', { place_label: 'Gym' }),
+      checkIn('c-ben', { member_id: 'member-2', created_by: 'user-2', place_label: 'Pool' }),
+    ]);
+    let tree = screen();
+    expect(has(tree, 'Gym')).toBe(true);
+    await click(byName(tree, t('checkInView.delete'), 'button'));
+    expect(db.table(TABLE).map((r) => r.id)).toEqual(['c-ben']);
+
+    tree = screen();
+    expect(has(tree, 'Gym')).toBe(false);
+    expect(has(tree, 'Pool')).toBe(true);
+    expect(allByName(tree, t('checkInView.delete'), 'button')).toHaveLength(0);
+  });
 });
