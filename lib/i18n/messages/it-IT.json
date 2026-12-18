@@ -10401,6 +10401,8 @@
   "navigationChoices.navigationChoices": "Scelte di navigazione",
   "navigationChoices.noSubPages": "Nessuna sottopagina —",
   "navigationChoices.reset": "Reimposta",
+  "navigationChoices.resetBody": "Il tuo ordine, le destinazioni rimosse e tutte le modifiche alle sottopagine saranno sostituiti dal layout predefinito.",
+  "navigationChoices.resetQ": "Ripristinare il layout predefinito della barra laterale?",
   "navigationChoices.resetToTheDefaultLayout": "Ripristina il layout predefinito",
   "navigationChoices.showsAsAPlainLink": "appare come un semplice link. Aggiungine qui sotto.",
   "navigationChoices.sidebarResetToTheDefault": "Barra laterale ripristinata al layout predefinito",

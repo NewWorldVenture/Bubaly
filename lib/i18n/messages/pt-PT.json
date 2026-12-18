@@ -10402,6 +10402,8 @@
   "navigationChoices.navigationChoices": "Opções de navegação",
   "navigationChoices.noSubPages": "Sem subpáginas —",
   "navigationChoices.reset": "Repor",
+  "navigationChoices.resetBody": "A sua ordem, os destinos removidos e todas as alterações às subpáginas serão substituídos pelo esquema predefinido.",
+  "navigationChoices.resetQ": "Repor a barra lateral no esquema predefinido?",
   "navigationChoices.resetToTheDefaultLayout": "Repor o esquema predefinido",
   "navigationChoices.showsAsAPlainLink": "aparece como uma ligação simples. Acrescente algumas abaixo.",
   "navigationChoices.sidebarResetToTheDefault": "Barra lateral reposta para o esquema predefinido",

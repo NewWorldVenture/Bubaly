@@ -10401,6 +10401,8 @@
   "navigationChoices.navigationChoices": "Navigationsoptionen",
   "navigationChoices.noSubPages": "Keine Unterseiten –",
   "navigationChoices.reset": "Zurücksetzen",
+  "navigationChoices.resetBody": "Ihre Reihenfolge, die entfernten Ziele und alle Änderungen an Unterseiten werden durch das Standardlayout ersetzt.",
+  "navigationChoices.resetQ": "Seitenleiste auf das Standardlayout zurücksetzen?",
   "navigationChoices.resetToTheDefaultLayout": "Auf das Standardlayout zurücksetzen",
   "navigationChoices.showsAsAPlainLink": "erscheint als schlichter Link. Fügen Sie unten welche hinzu.",
   "navigationChoices.sidebarResetToTheDefault": "Seitenleiste auf das Standardlayout zurückgesetzt",

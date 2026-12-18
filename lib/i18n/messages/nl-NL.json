@@ -10401,6 +10401,8 @@
   "navigationChoices.navigationChoices": "Navigatiekeuzes",
   "navigationChoices.noSubPages": "Geen subpagina’s —",
   "navigationChoices.reset": "Opnieuw instellen",
+  "navigationChoices.resetBody": "Je volgorde, de verwijderde bestemmingen en alle wijzigingen aan subpagina's worden vervangen door de standaardindeling.",
+  "navigationChoices.resetQ": "Zijbalk terugzetten naar de standaardindeling?",
   "navigationChoices.resetToTheDefaultLayout": "Terugzetten naar de standaardindeling",
   "navigationChoices.showsAsAPlainLink": "wordt als een gewone link getoond. Voeg er hieronder een paar toe.",
   "navigationChoices.sidebarResetToTheDefault": "Zijbalk teruggezet naar de standaardindeling",

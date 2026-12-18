@@ -10570,6 +10570,8 @@
   "navigationChoices.navigationChoices": "Navigation Choices",
   "navigationChoices.noSubPages": "No sub-pages —",
   "navigationChoices.reset": "Reset",
+  "navigationChoices.resetBody": "Your order, the destinations you removed and every sub-page change will be replaced by the default layout.",
+  "navigationChoices.resetQ": "Reset your sidebar to the default layout?",
   "navigationChoices.resetToTheDefaultLayout": "Reset to the default layout",
   "navigationChoices.showsAsAPlainLink": "shows as a plain link. Add some below.",
   "navigationChoices.sidebarResetToTheDefault": "Sidebar reset to the default layout",

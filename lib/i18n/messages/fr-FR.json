@@ -10401,6 +10401,8 @@
   "navigationChoices.navigationChoices": "Choix de navigation",
   "navigationChoices.noSubPages": "Aucune sous-page —",
   "navigationChoices.reset": "Réinitialiser",
+  "navigationChoices.resetBody": "Votre ordre, les destinations retirées et toutes les modifications des sous-pages seront remplacés par la disposition par défaut.",
+  "navigationChoices.resetQ": "Rétablir la disposition par défaut de la barre latérale ?",
   "navigationChoices.resetToTheDefaultLayout": "Rétablir la disposition par défaut",
   "navigationChoices.showsAsAPlainLink": "s’affiche comme un simple lien. Ajoutez-en ci-dessous.",
   "navigationChoices.sidebarResetToTheDefault": "Barre latérale réinitialisée à la disposition par défaut",

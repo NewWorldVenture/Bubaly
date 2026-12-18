@@ -19,13 +19,16 @@ import { byName, click, has, nodes, render, settle, text, type Node } from './he
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
-const actions = vi.hoisted(() => ({ load: vi.fn(), save: vi.fn() }));
+const actions = vi.hoisted(() => ({ load: vi.fn(), save: vi.fn(), asked: [] as { title: string; body?: string }[] }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/app/(app)/dashboard/navigation-actions', () => ({ loadSidebarPrefs: actions.load, saveSidebarNavAction: actions.save }));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The harness confirm, recording what the member is asked.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string }) => { actions.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 
@@ -53,6 +56,7 @@ beforeEach(() => {
   h.confirmAnswer = true;
   Object.assign(h.app, { role: 'parent', planLevel: 2, isSuperAdmin: false, featureTiers: {} });
   actions.load.mockReset();
+  actions.asked = [];
   actions.save.mockReset().mockResolvedValue({ ok: true });
   storage = new Map();
   broadcasts = [];
@@ -101,6 +105,7 @@ describe('Navigation Choices', () => {
 
     await click(reset);
 
+    expect(actions.asked).toEqual([{ title: t('navigationChoices.resetQ'), body: t('navigationChoices.resetBody') }]);
     expect(actions.save).toHaveBeenCalledOnce();
     expect(lastSave()).toEqual({ keys: DEFAULT_SIDEBAR_NAV_KEYS, children: {} });
     expect(h.toasts.success).toEqual([t('navigationChoices.sidebarResetToTheDefault')]);
@@ -110,6 +115,43 @@ describe('Navigation Choices', () => {
     // Nothing left to reset.
     expect(disabled(byName(after, t('navigationChoices.reset')))).toBe(true);
     expect(JSON.parse(storage.get(SIDEBAR_NAV_STORAGE_KEY)!)).toEqual(DEFAULT_SIDEBAR_NAV_KEYS);
+  });
+
+  it('Reset asks first, and a member who declines keeps their layout', async () => {
+    const custom = [CALENDAR, HOME, TASKS];
+    const tree = await mount(custom, { [MEALS]: [RECIPES] });
+    h.confirmAnswer = false;
+
+    await click(byName(tree, t('navigationChoices.reset')));
+
+    expect(actions.asked.map((request) => request.title)).toEqual([t('navigationChoices.resetQ')]);
+    expect(actions.save).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    const after = screen();
+    expect(destinations(after)).toEqual(custom);
+    expect(has(after, t('navigationChoices.youAposReUsingTheDefault'))).toBe(false);
+  });
+
+  it('the edit controls stay disabled until the saved layout is read, and after the read fails', async () => {
+    // The cached layout paints at once; it is not yet what the server holds.
+    storage.set(SIDEBAR_NAV_STORAGE_KEY, JSON.stringify([HOME, CALENDAR, MEALS]));
+    let answer: (value: unknown) => void = () => {};
+    actions.load.mockReturnValue(new Promise((resolve) => { answer = resolve; }));
+    await click(byName(screen(), 'Add a destination'));
+    await click(byName(screen(), `${MEAL_KIDS.length} sub-pages`));
+
+    const editors = ['Move Calendar up', 'Move Calendar down', 'Remove Calendar', t('navigationChoices.reset'),
+      'Moments', 'Move Recipes up', 'Move Recipes down', 'Remove Recipes'];
+    const loading = screen();
+    expect(destinations(loading)).toEqual([HOME, CALENDAR, MEALS]);
+    expect(editors.filter((name) => !disabled(byName(loading, name)))).toEqual([]);
+
+    answer({ nav: null, children: null, error: 'unavailable' });
+    await settle();
+    const failed = screen();
+    expect(nodes(failed).some((node) => node.props.role === 'alert')).toBe(true);
+    expect(editors.filter((name) => !disabled(byName(failed, name)))).toEqual([]);
+    expect(actions.save).not.toHaveBeenCalled();
   });
 
   it('the outcome-first preset saves the preset and shows the layout the server returns', async () => {
