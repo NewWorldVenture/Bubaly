@@ -11,7 +11,9 @@ import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { Loader2, Play } from 'lucide-react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { byName, click, has, nodes, render, type Node } from './helpers/module-harness';
+import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { translate } from '@/lib/i18n/translate';
+import { byName, click, has, nodes, render, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
@@ -163,6 +165,42 @@ describe('the survey controls', () => {
     const reset = controls('active');
     expect(has(reset, 'Copied')).toBe(false);
     expect(named(reset, 'Copy share link').type).toBe('button');
+  });
+
+  it('CONTROL-699D8A885113 when the clipboard refuses, Copy share link says it could not copy instead of doing nothing', async () => {
+    writeText.mockRejectedValueOnce(new DOMException('Document is not focused.', 'NotAllowedError'));
+    const copy = named(controls('active'), 'Copy share link');
+    await (copy.props.onClick as () => Promise<void>)();
+    expect(writeText).toHaveBeenCalledWith(LINK);
+
+    const after = controls('active');
+    expect(has(after, 'Copied')).toBe(false);
+    const alerts = nodes(after).filter((node) => node.props.role === 'alert');
+    expect(alerts).toHaveLength(1);
+    expect(text(alerts[0])).toBe("Couldn't copy the link. Copy it from the share link below.");
+
+    // A later copy that works clears the failure and says Copied.
+    await (named(after, 'Copy share link').props.onClick as () => Promise<void>)();
+    const retried = controls('active');
+    expect(nodes(retried).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+    expect(named(retried, 'Copied').type).toBe('button');
+  });
+
+  it('CONTROL-699D8A885113 the Copy share link and Copied labels come from the translated catalogues', async () => {
+    const keys = ['copyShareLink', 'copied', 'copyFailed'].map((key) => `adminMarketingSurveysSurveyControls.${key}`);
+    for (const key of keys) expect(SOURCE_MESSAGES[key as keyof typeof SOURCE_MESSAGES]).toBeTruthy();
+    expect(text(named(controls('active'), 'Copy share link')).trim())
+      .toBe(translate(SOURCE_MESSAGES, 'adminMarketingSurveysSurveyControls.copyShareLink'));
+    for (const locale of ['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT']) {
+      const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
+      for (const key of keys) {
+        expect(catalogue[key], `${locale} ${key}`).toBeTruthy();
+        expect(catalogue[key], `${locale} ${key}`).not.toBe(SOURCE_MESSAGES[key as keyof typeof SOURCE_MESSAGES]);
+      }
+    }
+    const source = readFileSync('app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx', 'utf8');
+    expect(source).not.toContain("'Copy share link'");
+    expect(source).not.toContain("'Copied'");
   });
 
   it('CONTROL-90179AA3E3E3 the Delete button asks first and deletes the survey only when the admin agrees', async () => {

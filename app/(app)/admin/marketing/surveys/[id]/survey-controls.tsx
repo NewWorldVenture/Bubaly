@@ -9,11 +9,23 @@ export function SurveyControls({ id, status, publicUrl }: { id: string; status: 
   const t = useTranslations();
   const [pending, start] = useTransition();
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
 
   const setStatus = (s: 'draft' | 'active' | 'closed') => start(async () => { await setSurveyStatusAction(id, s); });
 
   async function copy() {
-    try { await navigator.clipboard.writeText(publicUrl); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* ignore */ }
+    // A refused clipboard (no focus, no permission, an insecure origin) used to
+    // be swallowed: the click did nothing and said nothing. It says so now and
+    // points at the link printed under these controls.
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+      setCopyFailed(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setCopied(false);
+      setCopyFailed(true);
+    }
   }
 
   return (
@@ -34,8 +46,9 @@ export function SurveyControls({ id, status, publicUrl }: { id: string; status: 
         </button>
       )}
       <button onClick={copy} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated">
-        {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />} {copied ? 'Copied' : 'Copy share link'}
+        {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />} {copied ? t('adminMarketingSurveysSurveyControls.copied') : t('adminMarketingSurveysSurveyControls.copyShareLink')}
       </button>
+      {copyFailed && <span role="alert" className="text-sm text-danger">{t('adminMarketingSurveysSurveyControls.copyFailed')}</span>}
       <button
         onClick={() => { if (confirm(t('surveyControls.deleteThisSurveyAndIts'))) start(async () => { await deleteSurveyAction(id); }); }}
         disabled={pending}
