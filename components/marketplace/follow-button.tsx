@@ -19,6 +19,7 @@ export function FollowButton({ storeId, following: initial, className }: { store
     startTransition(async () => {
       const res = await toggleFollowAction(storeId);
       if (!res.ok) { setFollowing(!next); toastError(res.error); }
+      else { setFollowing(res.following); }
     });
   };
 
