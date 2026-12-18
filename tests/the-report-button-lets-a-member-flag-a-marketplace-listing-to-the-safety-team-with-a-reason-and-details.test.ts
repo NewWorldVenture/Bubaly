@@ -244,6 +244,39 @@ describe('the marketplace listing report button', () => {
     expect(submitButton(tree).props.disabled).toBe(false);
   });
 
+  it('CONTROL-165E8225C517 a report whose action throws is reported and keeps the panel with what was picked and typed', async () => {
+    action.report.mockImplementation(async () => { throw new Error('Failed to fetch'); });
+    let tree: ReactNode = await openPanel();
+    pick(tree, label('offensive'));
+    tree = screen();
+    change(detailsBox(tree), 'Hateful text in the description.');
+    tree = screen();
+
+    await click(submitButton(tree));
+
+    expect(action.report).toHaveBeenCalledWith({ listingId: LISTING, reason: 'offensive', details: 'Hateful text in the description.' });
+    expect(x.escaped).toEqual([]);
+    expect(h.toasts.error).toEqual(['Failed to fetch']);
+    expect(h.toasts.success).toEqual([]);
+    tree = screen();
+    expect(text(tree)).not.toContain(t('reportButton.reportedThankYou'));
+    expect(radioIn(reasonLabel(tree, label('offensive'))).props.checked).toBe(true);
+    expect(detailsBox(tree).props.value).toBe('Hateful text in the description.');
+    expect(submitButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-165E8225C517 a report that throws without a message falls back to the translated generic error', async () => {
+    action.report.mockImplementation(async () => { throw new Error(''); });
+    const tree: ReactNode = await openPanel();
+
+    await click(submitButton(tree));
+
+    expect(x.escaped).toEqual([]);
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(t('globalError.somethingWentWrong')).not.toBe('globalError.somethingWentWrong');
+    expect(text(screen())).toContain(t('reportButton.reportThisListing'));
+  });
+
   it('CONTROL-2E2ADC2D825C Cancel closes the panel without filing anything and Report reopens it', async () => {
     let tree: ReactNode = await openPanel();
     const cancel = cancelButton(tree);
