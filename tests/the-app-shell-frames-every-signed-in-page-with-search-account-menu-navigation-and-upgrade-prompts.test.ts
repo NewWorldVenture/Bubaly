@@ -411,6 +411,43 @@ describe('the app shell', () => {
       expect(menu(screen())).toBeNull();
     });
 
+    it('CONTROL-70C7F8A102A5 a switch the server refuses or that fails stays on this family and says why in the reopened menu; a later switch that works clears it', async () => {
+      setApp({ families: [HOME_FAMILY, OTHER_FAMILY] });
+      const alerts = (tree: ReactNode) => nodes(tree).filter((node) => node.props.role === 'alert').map((node) => text(node));
+      const switchAway = async () => {
+        await click(withText(openMenu(await withMenuOpen()), 'button', OTHER_FAMILY.name));
+        return screen();
+      };
+
+      // The action's own refusal: it answers { ok: false }, it does not throw.
+      env.setActiveFamily.mockResolvedValue({ ok: false, error: 'You are not a member of that family.' });
+      const refused = await switchAway();
+      expect(env.setActiveFamily).toHaveBeenCalledWith(OTHER_FAMILY.familyId);
+      expect(env.assign).not.toHaveBeenCalled();
+      expect(alerts(refused)).toEqual(['You are not a member of that family.']);
+      expect(alerts(openMenu(refused))).toEqual(['You are not a member of that family.']);
+
+      // A refusal that carries no reason still says something.
+      await click(labelled(header(screen()), t('nav.accountMenu'), 'button'));
+      env.setActiveFamily.mockResolvedValue({ ok: false });
+      expect(alerts(await switchAway())).toEqual([t('globalError.somethingWentWrong')]);
+      expect(env.assign).not.toHaveBeenCalled();
+
+      // The call itself failing.
+      await click(labelled(header(screen()), t('nav.accountMenu'), 'button'));
+      env.setActiveFamily.mockRejectedValue(new Error('The switch did not go through.'));
+      const thrown = await switchAway();
+      expect(env.assign).not.toHaveBeenCalled();
+      expect(alerts(openMenu(thrown))).toEqual(['The switch did not go through.']);
+
+      // Trying again from the menu that is still open.
+      env.setActiveFamily.mockResolvedValue({ ok: true });
+      await click(withText(openMenu(thrown), 'button', OTHER_FAMILY.name));
+      expect(env.assign).toHaveBeenCalledTimes(1);
+      expect(env.assign).toHaveBeenCalledWith('/home');
+      expect(alerts(screen())).toEqual([]);
+    });
+
     it('CONTROL-8AAA60F73887 New family goes to the families section of settings and closes the menu', async () => {
       setApp({ families: [HOME_FAMILY, OTHER_FAMILY] });
       const link = byHref(openMenu(await withMenuOpen()), '/dashboard/settings#families');
@@ -600,6 +637,22 @@ describe('the app shell', () => {
       expect(existsSync('app/(app)/capture/page.tsx')).toBe(true);
       // The middle of five.
       expect(ofType(bar, 'a').indexOf(capture)).toBe(2);
+    });
+
+    it('CONTROL-EFFCB77BFAC4 with the Assistant switched off the raised tab is still Capture, and Inbox stays an ordinary tab that is locked when the plan says so', async () => {
+      setApp({ featureTiers: { '/dashboard/assistant': 'off', '/dashboard/inbox': 'basic' } });
+      const bar = tabBar(screen());
+      expect(ofType(bar, 'a').map((node) => node.props.href)).toEqual(['/home', '/capture', '/services']);
+      const capture = labelled(bar, t('shell.capture'), 'a');
+      expect(capture.props.href).toBe('/capture');
+      expect(cls(capture)).toContain('rounded-full');
+      // One Capture, and nothing else wears its shape or its name.
+      expect(nodes(bar).filter((node) => node.props['aria-label'] === 'Capture')).toHaveLength(1);
+      expect(nodes(bar).filter((node) => cls(node).includes('rounded-full'))).toEqual([capture]);
+
+      const inbox = withText(bar, 'button', 'Inbox');
+      await click(inbox);
+      expect(dialogNames(screen())).toEqual(['Unlock Inbox']);
     });
 
     it('CONTROL-49129E564734 a tab above the family plan is a button that opens the upgrade prompt for that tab and its plan; a super administrator gets the link', async () => {
