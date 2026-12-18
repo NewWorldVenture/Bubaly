@@ -105,6 +105,7 @@ export function intake(facts: StoredFacts, familyId: string | null | undefined):
   const rejected: RejectedCounts = { unsourced: 0, invalid: 0, otherFamily: 0, closed: 0 };
   function take<T extends { sourceId?: unknown; sourceTable?: unknown; familyId?: string | null }>(
     rows: readonly T[] | undefined, valid: (r: T) => boolean, closed: (r: T) => boolean,
+    occurrence: (r: T) => string = () => '',
   ): T[] {
     const out: T[] = [];
     const seen = new Set<string>();
@@ -113,8 +114,10 @@ export function intake(facts: StoredFacts, familyId: string | null | undefined):
       if (familyId && r.familyId && r.familyId !== familyId) { rejected.otherFamily += 1; continue; }
       if (!valid(r)) { rejected.invalid += 1; continue; }
       if (closed(r)) { rejected.closed += 1; continue; }
-      // The same row read twice (two pages, two queries) is one fact.
-      const key = `${String(r.sourceTable)}:${String(r.sourceId)}`;
+      // The same row read twice (two pages, two queries) is one fact. A
+      // repeating calendar row is one row with many occurrences: each start is
+      // its own fact, still traced to that one row.
+      const key = `${String(r.sourceTable)}:${String(r.sourceId)}:${occurrence(r)}`;
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(r);
@@ -123,7 +126,7 @@ export function intake(facts: StoredFacts, familyId: string | null | undefined):
   }
   return {
     facts: {
-      events: take(facts.events, validEvent, () => false),
+      events: take(facts.events, validEvent, () => false, (e) => String(e.startsAt)),
       tasks: take(facts.tasks, validTask, () => false),
       approvals: take(facts.approvals, validApproval, (a) => a.status !== 'pending'),
       reminders: take(facts.reminders, validReminder, (r) => r.isDone === true),
