@@ -14,7 +14,6 @@ import { readVisiblePrefix } from '@/lib/autopilot/visible-prefix';
 import { suggestionReminderKey, suggestionSourceTag } from '@/lib/services/autopilot';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils/cn';
-import { fmtTime } from '@/lib/utils/format';
 import { Rocket, Gauge, ShieldCheck } from 'lucide-react';
 import { successProbability, autopilotTitleFor } from '@/lib/autopilot/engine';
 import { resolveFamilyPlanLevel } from '@/lib/server/plan';
@@ -743,7 +742,7 @@ export async function AiHomeDashboard({ ctx }: { ctx: UserContext }) {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{item.title}</p>
-                    <p className="text-xs text-muted">{item.kind === 'event' ? (item.allDay ? t('calendar.allDay') : calendarLabel(item.at)) : fmtTime(item.at)}</p>
+                    <p className="text-xs text-muted">{item.kind === 'event' && item.allDay ? t('calendar.allDay') : calendarLabel(item.at)}</p>
                   </div>
                 </Link>
               </li>
@@ -788,9 +787,8 @@ export async function AiHomeDashboard({ ctx }: { ctx: UserContext }) {
                   : <Calendar className="h-4 w-4 shrink-0 text-muted" />}
                 <span className="flex-1 truncate text-sm">{item.title}</span>
                 <span className="text-xs text-muted">
-                  {item.kind === 'event'
-                    ? calendarLabel(item.at, true, item.allDay)
-                    : new Date(item.at).toLocaleDateString(locale.code, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+                  {/* A reminder's instant, like an event's, in the family's zone and the reader's locale. */}
+                  {calendarLabel(item.at, true, item.kind === 'event' && item.allDay)}
                 </span>
               </Link>
             ))}

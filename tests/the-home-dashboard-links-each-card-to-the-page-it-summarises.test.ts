@@ -223,6 +223,8 @@ describe('Today', () => {
     expect(routeExists('/dashboard/reminders')).toBe(true);
     // The event's time is the family's: 5:00 PM in New York.
     expect(text(items[0])).toMatch(/5:00\s?PM/);
+    // So is the reminder's: 6:30 PM in New York, whatever zone the server runs in.
+    expect(text(items[1])).toMatch(/^Call grandma6:30\s?PM$/);
   });
 
   it('each task owed by today opens the page it lives on and says why it is listed', async () => {
@@ -270,6 +272,8 @@ describe('Coming up', () => {
     expect(permitAt).toBeLessThan(playAt);
     // The event's date and time are the family's: Fri, Sep 11, 7:00 PM in New York.
     expect(text(play)).toMatch(/Sep 11, 7:00\s?PM/);
+    // So are the reminder's: Thursday Sep 10, 9:15 PM in New York, whatever zone the server runs in.
+    expect(text(permit)).toMatch(/^Renew parking permitSep 10, 9:15\s?PM$/);
   });
 });
 
