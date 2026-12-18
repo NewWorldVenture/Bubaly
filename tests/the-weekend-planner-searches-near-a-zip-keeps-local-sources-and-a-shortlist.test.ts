@@ -176,6 +176,26 @@ describe('the weekend planner', () => {
       expect(sent()).toEqual([{ url: '/api/weekend/discover', method: 'POST', body: { zip: '60614', radius: 25, days: 6 } }]);
     });
 
+    it('Enter in the ZIP box while a search is in flight does not search again', async () => {
+      const pending: (() => void)[] = [];
+      const { sent } = discoverAnswers(() => new Promise<Response>((resolve) => { pending.push(() => resolve(found(0))); }));
+      change(zipInput(screen()), '60614');
+      const press = () => (zipInput(screen()).props.onKeyDown as (event: { key: string }) => unknown)({ key: 'Enter' });
+
+      const first = press();
+      await settle();
+      expect(findButton(screen()).props.disabled).toBe(true);
+      const second = press();
+      await settle();
+      expect(sent()).toHaveLength(1);
+
+      pending.forEach((release) => release());
+      await Promise.all([first, second]);
+      await settle();
+      expect(findButton(screen()).props.disabled).toBe(false);
+      expect(sent()).toHaveLength(1);
+    });
+
     it('the ZIP box, radius and days start from the family\'s most recent search, until someone types', async () => {
       db.seed('weekend_searches', [
         { id: 's-old', family_id: FAMILY, zip: '10001', radius_miles: 5, days: 3, result_count: 0, last_run_at: '2026-10-01T19:00:00Z', created_by: 'user-1' },

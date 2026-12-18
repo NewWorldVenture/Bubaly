@@ -152,6 +152,8 @@ export function WeekendModule() {
   }, [plans, events]);
 
   async function discover() {
+    // Enter in the ZIP box reaches here too, so a search in flight is not posted twice.
+    if (busy) return;
     if (!isValidZip(zip)) return toastError(t('weekendModule.enterAValid5Digit'));
     setBusy(true);
     try {
