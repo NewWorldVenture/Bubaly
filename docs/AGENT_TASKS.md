@@ -30,7 +30,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Mobile fixes | Account A | #1273 | Open | None |
 | Snap a photo | Account A | #1252 | Open | None |
 | Growth work | Account A | #1233, #1234, #1235, #1258, #1259, #1260, #1263, #1264, #1271, #1272 | Open drafts | None |
-| The security access fix (171 tables) | Account A | #1225 | Applied live earlier on 2026-12-18 | Applied |
+| The security access fix (171 tables) | Account A | See Account A's "Harden Bubaly security and tests" work; #1225 is related | Applied live on 2026-12-18 | Applied |
 | Audit of missing live database updates | Account A | None yet | In progress | Read-only so far |
 | Bot server (Oracle) and the Bubaly_Bot repo | Account A | Bubaly_Bot #6, #8, #9, #10 merged | Chat with your own bot merged; bot server deploy pending | Bot database only |
 
