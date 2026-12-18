@@ -446,3 +446,85 @@ describe('the invest page: the compound-growth projector', () => {
     }
   });
 });
+
+describe('the invest page: what a failed or changed request leaves on screen', () => {
+  const offline = t('globalError.somethingWentWrong');
+
+  it('CONTROL-AB9F4556E830 an Approve that never gets an answer says so and gives the order its buttons back', async () => {
+    actions.decideInvestOrderAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(orderRow(page(), 'Leo'), t('a11y.approve'), 'button'));
+    expect(actions.decideInvestOrderAction).toHaveBeenCalledWith({ orderId: 'order-leo', approve: true });
+    expect(h.toasts.error).toEqual([offline]);
+    expect(h.toasts.success).toEqual([]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    const tree = page();
+    expect(byName(orderRow(tree, 'Leo'), t('a11y.approve'), 'button').props.disabled).toBe(false);
+    expect(byName(orderRow(tree, 'Leo'), t('a11y.reject'), 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-BDC580B81A4F a Reject that never gets an answer says so and gives the order its buttons back', async () => {
+    actions.decideInvestOrderAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(orderRow(page(), 'Mia'), t('a11y.reject'), 'button'));
+    expect(actions.decideInvestOrderAction).toHaveBeenCalledWith({ orderId: 'order-mia', approve: false });
+    expect(h.toasts.error).toEqual([offline]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    expect(byName(orderRow(page(), 'Mia'), t('a11y.reject'), 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-479811C3AF3B a refused trade keeps the typed shares so the child can correct and resend them', async () => {
+    let tree = page();
+    change(sharesField(card(tree, 'Mia')), '7.25');
+    tree = page();
+    actions.placeInvestOrderAction.mockResolvedValueOnce({ ok: false, error: t('actions.notEnoughMoneyInThe') });
+    await click(requestButton(card(tree, 'Mia')));
+    expect(actions.placeInvestOrderAction).toHaveBeenCalledWith({ childWalletId: MIA.id, assetId: ACORN.id, side: 'buy', shares: 7.25 });
+    expect(h.toasts.error).toEqual([t('actions.notEnoughMoneyInThe')]);
+    tree = page();
+    expect(sharesField(card(tree, 'Mia')).props.value).toBe('7.25');
+    expect(requestButton(card(tree, 'Mia')).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-479811C3AF3B a trade that never gets an answer says so, keeps the shares and gives Request back', async () => {
+    let tree = page();
+    change(sharesField(card(tree, 'Mia')), '2');
+    tree = page();
+    actions.placeInvestOrderAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(requestButton(card(tree, 'Mia')));
+    expect(h.toasts.error).toEqual([offline]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    tree = page();
+    expect(requestButton(card(tree, 'Mia')).props['data-loading']).toBe(false);
+    expect(sharesField(card(tree, 'Mia')).props.value).toBe('2');
+  });
+
+  it('CONTROL-C080E00093BE picking another investment takes away the explanation of the previous one', async () => {
+    fetchSpy.mockResolvedValueOnce({ ok: true, json: async () => ({ coaching: { explainer: 'Acorn Index spreads money across many companies.', tips: ['Diversify.'] } }) });
+    let tree = page();
+    await click(explainButton(card(tree, 'Mia')));
+    tree = page();
+    expect(text(card(tree, 'Mia'))).toContain('Acorn Index spreads money across many companies.');
+
+    change(picker(card(tree, 'Mia')), ROCKET.id);
+    tree = page();
+    expect(text(card(tree, 'Mia'))).toContain(ROCKET.description);
+    expect(text(card(tree, 'Mia'))).not.toContain('Acorn Index spreads money across many companies.');
+    expect(nodes(card(tree, 'Mia')).filter((node) => node.type === 'li')).toHaveLength(0);
+  });
+
+  it('CONTROL-C6B03CEC13E7 the shares field is named Shares for a screen reader', () => {
+    const mia = card(page(), 'Mia');
+    const field = byName(mia, t('invest.shares'), 'input');
+    expect(field).toBe(sharesField(mia));
+    expect(field.props['aria-label']).toBe('Shares');
+  });
+
+  it('CONTROL-7140AE267191 the Buy and Sell buttons say which side is picked', async () => {
+    let tree = page();
+    expect(sideButton(card(tree, 'Mia'), 'Buy').props['aria-pressed']).toBe(true);
+    expect(sideButton(card(tree, 'Mia'), 'Sell').props['aria-pressed']).toBe(false);
+    await click(sideButton(card(tree, 'Mia'), 'Sell'));
+    tree = page();
+    expect(sideButton(card(tree, 'Mia'), 'Buy').props['aria-pressed']).toBe(false);
+    expect(sideButton(card(tree, 'Mia'), 'Sell').props['aria-pressed']).toBe(true);
+  });
+});

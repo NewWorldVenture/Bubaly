@@ -45,13 +45,24 @@ export function InvestView(props: {
   const holdingsByChild = new Map<string, Holding[]>();
   for (const h of holdings) { const a = holdingsByChild.get(h.childWalletId) ?? []; a.push(h); holdingsByChild.set(h.childWalletId, a); }
 
-  async function run(key: string, fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string) {
+  // Resolves true once the action succeeded. A request that never gets an
+  // answer (offline) says so and gives the control back instead of leaving it
+  // disabled with nothing on screen.
+  async function run(key: string, fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string): Promise<boolean> {
     setBusy(key);
-    const res = await fn();
-    setBusy(null);
-    if (!res.ok) return toastError(res.error ?? 'Something went wrong');
+    let res: { ok: boolean; error?: string };
+    try {
+      res = await fn();
+    } catch {
+      toastError(tr('globalError.somethingWentWrong'));
+      return false;
+    } finally {
+      setBusy(null);
+    }
+    if (!res.ok) { toastError(res.error ?? tr('globalError.somethingWentWrong')); return false; }
     success(okMsg);
     router.refresh();
+    return true;
   }
 
   return (
@@ -103,7 +114,7 @@ export function InvestView(props: {
 
 function ChildInvest({ child, assets, assetById, prices, holdings, busy, onTrade }: {
   child: InvestChild; assets: InvestAsset[]; assetById: Map<string, InvestAsset>; prices: PriceMap;
-  holdings: Holding[]; busy: string | null; onTrade: (assetId: string, side: 'buy' | 'sell', shares: number) => void;
+  holdings: Holding[]; busy: string | null; onTrade: (assetId: string, side: 'buy' | 'sell', shares: number) => Promise<boolean>;
 }) {
   const locale = useLocale();
   // Money follows the reader; the currency stays the money's own.
@@ -128,10 +139,11 @@ function ChildInvest({ child, assets, assetById, prices, holdings, busy, onTrade
   const shares = Number(sharesStr) || 0;
   const estCost = asset ? orderAmountCents(shares, asset.priceCents) : 0;
 
-  function trade() {
+  async function trade() {
     if (shares <= 0) return toastError(tr('investView.enterHowManyShares'));
-    onTrade(assetId, side, shares);
-    setSharesStr('');
+    // Clear the shares only once the order is placed: a refused order keeps
+    // what the child typed so they can correct it.
+    if (await onTrade(assetId, side, shares)) setSharesStr('');
   }
 
   async function explain() {
@@ -187,19 +199,19 @@ function ChildInvest({ child, assets, assetById, prices, holdings, busy, onTrade
         {child.canTrade && (
           <div className="flex overflow-hidden rounded-lg border border-border">
             {(['buy', 'sell'] as const).map((s) => (
-              <button key={s} type="button" onClick={() => setSide(s)}
+              <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)}
                 className={`px-3 py-1.5 text-xs font-medium ${side === s ? (s === 'buy' ? 'bg-success/15 text-success' : 'bg-danger/15 text-danger') : 'text-muted'}`}>
                 {s === 'buy' ? 'Buy' : 'Sell'}
               </button>
             ))}
           </div>
         )}
-        <select aria-label={tr('fieldName.investment')} value={assetId} onChange={(e) => setAssetId(e.target.value)} className="h-9 rounded-lg border border-border bg-bg px-2 text-sm focus-ring">
+        <select aria-label={tr('fieldName.investment')} value={assetId} onChange={(e) => { setAssetId(e.target.value); setExplainer(null); }} className="h-9 rounded-lg border border-border bg-bg px-2 text-sm focus-ring">
           {assets.map((a) => <option key={a.id} value={a.id}>{a.emoji} {a.name} — {formatCents(a.priceCents)}</option>)}
         </select>
         {child.canTrade && (
           <>
-            <input type="number" inputMode="decimal" min="0" step="0.01" value={sharesStr} onChange={(e) => setSharesStr(e.target.value)} placeholder={tr('invest.shares')} className="h-9 w-24 rounded-lg border border-border bg-bg px-2 text-sm focus-ring" />
+            <input type="number" inputMode="decimal" min="0" step="0.01" aria-label={tr('invest.shares')} value={sharesStr} onChange={(e) => setSharesStr(e.target.value)} placeholder={tr('invest.shares')} className="h-9 w-24 rounded-lg border border-border bg-bg px-2 text-sm focus-ring" />
             {estCost > 0 && <span className="text-xs text-muted">≈ {formatCents(estCost)}</span>}
             <Button onClick={trade} loading={busy === `trade-${child.id}`} disabled={!assetId || shares <= 0}>{tr('invest.request')}</Button>
           </>
