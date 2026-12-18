@@ -4,10 +4,12 @@
 // the same rows.
 import 'server-only';
 import { z } from 'zod';
+import { isManager } from '@/lib/constants/roles';
 import { isOverdue } from '@/lib/homework/board';
+import { findSchoolCalendars, gateSchoolCalendarLookup } from '@/lib/school/calendar-finder';
 import { listClasses, listEventsBetween, listHomeworkDue } from '@/lib/services/school';
 import { scopeNow } from '@/lib/services/scope';
-import { ok } from '@/lib/services/types';
+import { fail, ok } from '@/lib/services/types';
 import { resolveAssigneeId } from './family';
 import { defineTool, describeWhen, plural, type ToolDefinition } from './types';
 
@@ -131,6 +133,50 @@ export const schoolTools: ToolDefinition[] = [
           id: c.id, subject: c.subject, teacher: c.teacher, room: c.room, time_slot: c.time_slot, day_of_week: c.day_of_week, week_pattern: c.week_pattern, member_id: c.member_id,
         })),
       });
+    },
+  }),
+  // The one school tool that reaches outside the family's own rows: it reads
+  // the public page a parent named (and the calendar links on it) through the
+  // shared public-fetch guard, and writes nothing. Subscribing stays the
+  // parent's tap on the School page, where the found calendars are listed with
+  // the child each one is for. Parents and adults only, per family rate limit —
+  // the same gate the School page's own finder goes through.
+  defineTool({
+    name: 'school.findCalendars',
+    aliases: ['find_school_calendars', 'school_calendar_finder'],
+    description: "Find the calendars a school publishes, from the school's website address (or a calendar link) the parent gives. Reads that one page and the calendar links on it; returns each calendar's name and how many upcoming events it has. Does not subscribe: tell the parent to pick the ones they want under School > Add a school calendar. Never guess a school's address.",
+    domain: 'education',
+    capability: 'view',
+    risk: 'low',
+    readOnly: true,
+    // Refused to a teen, child, caregiver or guest by the executor; the
+    // execute below also refuses anyone who is not a parent or adult.
+    sensitiveRead: true,
+    input: z.object({ url: z.string().min(1).max(2048).describe("The school's website address or a calendar link, exactly as the parent gave it") }),
+    output: z.object({
+      status: z.enum(['found', 'none']),
+      page_url: z.string().nullable(),
+      calendars: z.array(z.object({
+        url: z.string(), kind: z.enum(['ics', 'google', 'outlook']), name: z.string().nullable(), label: z.string().nullable(), upcoming: z.number().int().nullable(),
+      })),
+    }),
+    summarize: (_input, output) => {
+      if (output.status === 'none' || output.calendars.length === 0) {
+        return "No calendar links on that page. The parent can paste the school's calendar link under School > Add a school calendar";
+      }
+      const names = output.calendars.map((c) => c.name ?? c.label ?? 'Unnamed calendar').slice(0, 3).join(', ');
+      return `Found ${plural(output.calendars.length, 'school calendar')} (${names}); pick which to add under School > Add a school calendar`;
+    },
+    execute: async (scope, input) => {
+      if (!isManager(scope.role)) return fail('Only a parent or adult can look up a school calendar', { code: 'denied' });
+      const gate = await gateSchoolCalendarLookup(scope.db, scope.familyId, scope.role);
+      if (gate === 'denied') return fail('Only a parent or adult can look up a school calendar', { code: 'denied' });
+      if (gate === 'rate_limited') return fail('Too many school calendar lookups just now; try again in a few minutes', { code: 'rate_limited', retryable: true });
+      const result = await findSchoolCalendars(input.url, { now: scopeNow(scope) });
+      if (result.status === 'invalid_url') return fail("That isn't a public web address Bubaly can read", { code: 'invalid_input' });
+      if (result.status === 'unreachable') return fail("The school's page could not be reached", { code: 'unavailable', retryable: true });
+      if (result.status === 'none') return ok({ status: 'none' as const, page_url: result.pageUrl, calendars: [] });
+      return ok({ status: 'found' as const, page_url: result.pageUrl, calendars: result.calendars });
     },
   }),
 ];
