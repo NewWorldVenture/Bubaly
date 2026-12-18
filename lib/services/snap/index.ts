@@ -98,6 +98,8 @@ async function askParent(scope: ServiceScope, step: SnapStep, snap: { id: string
   }, {
     effect: 'require_approval',
     reason: `A snapped photo asked for something a parent decides (${step.why ?? 'other'}).`,
+    // Same basis lib/trust/ai-gate.ts gives an approval the caller asked for.
+    basis: 'fallback',
   });
   if (!opened) return { label: step.label, tool: step.tool, gate: 'parent', status: 'failed' };
   if (!opened.alreadyPending) {
