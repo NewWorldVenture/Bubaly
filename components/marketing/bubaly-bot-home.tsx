@@ -107,7 +107,7 @@ export async function BotChatMockup({ className }: { className?: string }) {
 
         {/* Composer (decorative) */}
         <div aria-hidden="true" className="mx-4 mb-4 flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-2 pl-4 pr-2 sm:mx-5">
-          <span className="flex-1 truncate text-[12px] text-white/45">{t('botHome.mockInput')}</span>
+          <span className="flex-1 truncate text-[12px] text-white/55">{t('botHome.mockInput')}</span>
           <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white">
             <Send className="h-3.5 w-3.5" />
           </span>
