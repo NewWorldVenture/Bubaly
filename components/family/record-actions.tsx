@@ -11,20 +11,42 @@ import {
 } from '@/lib/family/actions';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useConfirm } from '@/components/ui/confirm';
 
 export function DeleteButton({ table, id, label = 'Delete' }: { table: string; id: string; label?: string }) {
+  const t = useTranslations();
+  const confirm = useConfirm();
   const router = useRouter();
   const [pending, start] = useTransition();
+  // The action refuses (a child on a manager-only table, a row already gone)
+  // with a sentence; dropping it made a refused delete look like a no-op.
+  const [error, setError] = useState<string | null>(null);
+  const remove = async () => {
+    if (!(await confirm({ title: t('recordActions.deleteThisRecord'), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;
+    start(async () => {
+      setError(null);
+      try {
+        const res = await deleteFamilyRecord(table, id);
+        if (!res.ok) { setError(res.error); return; }
+        router.refresh();
+      } catch {
+        setError(t('recordActions.somethingWentWrong'));
+      }
+    });
+  };
   return (
-    <button
-      type="button"
-      aria-label={label}
-      disabled={pending}
-      onClick={() => start(async () => { await deleteFamilyRecord(table, id); router.refresh(); })}
-      className="text-muted transition hover:text-danger disabled:opacity-50"
-    >
-      {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-    </button>
+    <span className="inline-flex flex-col items-end gap-1">
+      <button
+        type="button"
+        aria-label={label}
+        disabled={pending}
+        onClick={remove}
+        className="text-muted transition hover:text-danger disabled:opacity-50"
+      >
+        {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
+      </button>
+      {error && <span role="alert" className="max-w-xs text-right text-xs text-danger">{error}</span>}
+    </span>
   );
 }
 
@@ -32,22 +54,37 @@ export function RecommendationActions({ id }: { id: string }) {
   const t = useTranslations();
   const router = useRouter();
   const [pending, start] = useTransition();
+  // A refusal (not a parent, the card already resolved) leaves the card where
+  // it is, so the sentence is the only thing that says why.
+  const [error, setError] = useState<string | null>(null);
   const act = (status: 'accepted' | 'dismissed') =>
-    start(async () => { await setRecommendationStatus(id, status); router.refresh(); });
+    start(async () => {
+      setError(null);
+      try {
+        const res = await setRecommendationStatus(id, status);
+        if (!res.ok) { setError(res.error); return; }
+        router.refresh();
+      } catch {
+        setError(t('recordActions.somethingWentWrong'));
+      }
+    });
   return (
-    <div className="flex items-center gap-2">
-      <button
-        type="button" disabled={pending} onClick={() => act('accepted')}
-        className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
-      >
-        <Check className="h-3.5 w-3.5" /> {t('recordActions.accept')}
-      </button>
-      <button
-        type="button" disabled={pending} onClick={() => act('dismissed')}
-        className="inline-flex items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-semibold text-muted hover:bg-white/10 disabled:opacity-50"
-      >
-        <X className="h-3.5 w-3.5" /> {t('recordActions.dismiss')}
-      </button>
+    <div className="flex flex-col items-end gap-1">
+      <div className="flex items-center gap-2">
+        <button
+          type="button" disabled={pending} onClick={() => act('accepted')}
+          className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+        >
+          <Check className="h-3.5 w-3.5" /> {t('recordActions.accept')}
+        </button>
+        <button
+          type="button" disabled={pending} onClick={() => act('dismissed')}
+          className="inline-flex items-center gap-1 rounded-lg bg-white/5 px-2.5 py-1 text-xs font-semibold text-muted hover:bg-white/10 disabled:opacity-50"
+        >
+          <X className="h-3.5 w-3.5" /> {t('recordActions.dismiss')}
+        </button>
+      </div>
+      {error && <p role="alert" className="max-w-xs text-right text-xs text-danger">{error}</p>}
     </div>
   );
 }
@@ -64,10 +101,14 @@ export function AutomationApproval({ id }: { id: string }) {
   const act = (decision: 'approved' | 'skipped') =>
     start(async () => {
       setMessage(null);
-      const res = await resolveAutomationRun(id, decision);
-      if (!res.ok) setMessage({ tone: 'error', text: res.error });
-      else if (res.note) setMessage({ tone: 'note', text: res.note });
-      router.refresh();
+      try {
+        const res = await resolveAutomationRun(id, decision);
+        if (!res.ok) setMessage({ tone: 'error', text: res.error });
+        else if (res.note) setMessage({ tone: 'note', text: res.note });
+        router.refresh();
+      } catch {
+        setMessage({ tone: 'error', text: t('recordActions.somethingWentWrong') });
+      }
     });
   return (
     <div className="flex flex-col items-end gap-1">

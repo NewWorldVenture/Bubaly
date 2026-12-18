@@ -12,6 +12,7 @@ import { byName, click, nodes, render, settle, text, type Node } from './helpers
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 // useTransition as React runs an async transition: `pending` is true from the
 // start call until the action's promise settles. The shared stub always says
@@ -29,6 +30,10 @@ vi.mock('react', async (original) => {
     },
   };
 });
+// The shared confirm, recording what it was asked; `h.confirmAnswer` answers.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 
 const refresh = vi.fn();
@@ -60,6 +65,8 @@ function deferred<T>() {
 
 beforeEach(() => {
   resetHookSlots(h.hooks);
+  h.confirmAnswer = true;
+  asked.length = 0;
   refresh.mockReset();
   deleteFamilyRecord.mockReset().mockResolvedValue({ ok: true, id: 'routine-7' });
   setRecommendationStatus.mockReset().mockResolvedValue({ ok: true, id: 'rec-3' });
@@ -100,6 +107,54 @@ describe('DeleteButton', () => {
     expect(refresh).toHaveBeenCalledTimes(1);
     tree = draw({ table: 'family_routines', id: 'routine-7' });
     expect(byName(tree, 'Delete', 'button').props.disabled).toBe(false);
+    expect(nodes(tree).filter((n) => n.props.role === 'alert')).toHaveLength(0);
+  });
+
+  it('CONTROL-B40BA5E4F3A0 the delete button asks first, and a declined question deletes nothing', async () => {
+    expect(EN['recordActions.deleteThisRecord']).toBe('Delete this record?');
+    h.confirmAnswer = false;
+    let tree = draw({ table: 'family_emergency_contacts', id: 'contact-2' });
+    await click(byName(tree, 'Delete', 'button'));
+    expect(asked).toEqual([{ title: 'Delete this record?', body: EN['confirm.cannotBeUndone'], confirmLabel: EN['a11y.delete'] }]);
+    expect(deleteFamilyRecord).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
+    tree = draw({ table: 'family_emergency_contacts', id: 'contact-2' });
+    expect(byName(tree, 'Delete', 'button').props.disabled).toBe(false);
+
+    h.confirmAnswer = true;
+    await click(byName(tree, 'Delete', 'button'));
+    expect(asked).toHaveLength(2);
+    expect(deleteFamilyRecord).toHaveBeenCalledTimes(1);
+    expect(deleteFamilyRecord).toHaveBeenCalledWith('family_emergency_contacts', 'contact-2');
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-B40BA5E4F3A0 a refused delete says why on screen and does not pretend the record went', async () => {
+    deleteFamilyRecord.mockResolvedValueOnce({ ok: false, error: 'Only parents and adults can change this.' });
+    let tree = draw({ table: 'family_routines', id: 'routine-7' });
+    await click(byName(tree, 'Delete', 'button'));
+    expect(deleteFamilyRecord).toHaveBeenCalledWith('family_routines', 'routine-7');
+    expect(refresh).not.toHaveBeenCalled();
+    tree = draw({ table: 'family_routines', id: 'routine-7' });
+    expect(alerts(tree).map(text)).toEqual(['Only parents and adults can change this.']);
+    expect(byName(tree, 'Delete', 'button').props.disabled).toBe(false);
+
+    // Tried again and it went: the old sentence is cleared.
+    await click(byName(tree, 'Delete', 'button'));
+    tree = draw({ table: 'family_routines', id: 'routine-7' });
+    expect(alerts(tree)).toHaveLength(0);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-B40BA5E4F3A0 a delete whose request throws says something went wrong', async () => {
+    expect(EN['recordActions.somethingWentWrong']).toBe('Something went wrong. Please try again.');
+    deleteFamilyRecord.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(draw({ table: 'family_memories', id: 'memory-1' }), 'Delete', 'button'));
+    await settle();
+    const tree = draw({ table: 'family_memories', id: 'memory-1' });
+    expect(alerts(tree).map(text)).toEqual(['Something went wrong. Please try again.']);
+    expect(byName(tree, 'Delete', 'button').props.disabled).toBe(false);
+    expect(refresh).not.toHaveBeenCalled();
   });
 });
 
@@ -141,6 +196,36 @@ describe('RecommendationActions', () => {
     expect(setRecommendationStatus).toHaveBeenCalledTimes(1);
     expect(setRecommendationStatus).toHaveBeenCalledWith('rec-3', 'dismissed');
     expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-6AA6223923E2 CONTROL-47CEF8F631CE a refused Accept or Dismiss says why on screen, and a later success clears it', async () => {
+    setRecommendationStatus.mockResolvedValueOnce({ ok: false, error: 'You are not allowed to do that.' });
+    let tree = draw();
+    await click(byName(tree, 'Accept', 'button'));
+    expect(setRecommendationStatus).toHaveBeenLastCalledWith('rec-3', 'accepted');
+    tree = draw();
+    expect(alerts(tree).map(text)).toEqual(['You are not allowed to do that.']);
+    expect(refresh).not.toHaveBeenCalled();
+
+    setRecommendationStatus.mockResolvedValueOnce({ ok: false, error: 'Could not update that recommendation.' });
+    await click(byName(tree, 'Dismiss', 'button'));
+    expect(setRecommendationStatus).toHaveBeenLastCalledWith('rec-3', 'dismissed');
+    tree = draw();
+    expect(alerts(tree).map(text)).toEqual(['Could not update that recommendation.']);
+
+    await click(byName(tree, 'Dismiss', 'button'));
+    tree = draw();
+    expect(alerts(tree)).toHaveLength(0);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-6AA6223923E2 an Accept whose request throws says something went wrong', async () => {
+    setRecommendationStatus.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(draw(), 'Accept', 'button'));
+    await settle();
+    const tree = draw();
+    expect(alerts(tree).map(text)).toEqual([EN['recordActions.somethingWentWrong']]);
+    expect(byName(tree, 'Accept', 'button').props.disabled).toBe(false);
   });
 });
 
@@ -209,5 +294,14 @@ describe('AutomationApproval', () => {
     expect(resolveAutomationRun).toHaveBeenLastCalledWith('run-9', 'skipped');
     tree = draw();
     expect(alerts(tree).map(text)).toEqual(['Only parents and adults can approve.']);
+  });
+
+  it('CONTROL-1CDA1725C09E an Approve whose request throws says something went wrong', async () => {
+    resolveAutomationRun.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(draw(), 'Approve', 'button'));
+    await settle();
+    const tree = draw();
+    expect(alerts(tree).map(text)).toEqual([EN['recordActions.somethingWentWrong']]);
+    expect(byName(tree, 'Approve', 'button').props.disabled).toBe(false);
   });
 });
