@@ -433,6 +433,9 @@ const WRITERS: Record<Guarded, Record<string, 'module' | 'action' | 'service' | 
     'lib/services/paperwork/index.ts': 'service',
     'lib/services/paperwork/email-attachments.ts': 'service-role',
     'lib/contact-center/server.ts': 'service-role',
+    // Snap it: reached only through the gated /api/snap route, and from a
+    // member's own confirmed phone through the signed SMS webhook. Pinned below.
+    'lib/services/snap/index.ts': 'service',
   },
 };
 
@@ -499,6 +502,16 @@ describe('the guarded tables are written only from behind the step-up', () => {
       expect(sources.get(route), route).toContain("aal2Verdict(ctx, 'documents'");
     }
     expect(sources.get('app/(app)/capture/link/page.tsx')).toMatch(/requireAal2\(ctx, 'documents'/);
+  });
+
+  it('the snap service is reached only through the gated route and the verified-sender text path', () => {
+    const importers = files.filter((f) => /'@\/lib\/services\/snap'/.test(sources.get(f) ?? '') && !f.startsWith('lib/services/snap/'));
+    expect(importers.sort()).toEqual(['app/api/snap/route.ts', 'app/api/snap/undo/route.ts']);
+    for (const route of importers) expect(sources.get(route), route).toContain("aal2Verdict(ctx, 'documents'");
+    // A texted photo is handled only for a sender verifiedInboundSender proves.
+    const texted = sources.get('lib/services/snap/texted.ts') ?? '';
+    expect(texted).toMatch(/verifiedInboundSender\(admin,/);
+    expect(texted).toMatch(/if \(!checked\.sender[^)]*\) return 'unverified_sender';/);
   });
 
   it('the inbound-email writers hold the service role, which RLS exempts', () => {

@@ -63,6 +63,10 @@ const KNOWN_FORKS: Record<string, string> = {
   family_recipes: 'not yet converted',
   ai_conversations: 'components/modules/assistant-module.tsx still renames and deletes the current user’s chats under owner RLS; the S12 private-result service adds conversation creation for purchase reports, not a conversion of those existing controls',
   home_assets: 'not yet converted',
+  // The snap service files an adults-only row for each snapped original before
+  // it stores the photo (lib/services/snap). That is a new caller; the
+  // Documents module's own upload and edit CRUD is not converted yet.
+  documents: 'snap service files the private row for a snapped photo; documents-module CRUD is not converted yet',
   // M13/M14 gave these four a service so the ASSISTANT could reach them
   // (inventory.find / inventory.recordMove / moving.planTasks / moving.setMoveDate).
   // That is a new caller, not a conversion: inventory-module.tsx and

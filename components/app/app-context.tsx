@@ -43,6 +43,11 @@ export function useApp(): AppContextValue {
   return ctx;
 }
 
+/** The app context when there is one, or null: for a control that can also render outside the app shell. */
+export function useOptionalApp(): AppContextValue | null {
+  return useContext(AppContext);
+}
+
 type AppProviderProps = {
   value: Omit<AppContextValue, 'members' | 'refreshMembers' | 'selfMember' | 'unreadMessages'> & { unreadMessages?: number };
   /** Required membership read from the server, independent of the optional roster. */

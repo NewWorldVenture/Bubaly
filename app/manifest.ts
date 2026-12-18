@@ -36,7 +36,6 @@ export default function manifest(): MetadataRoute.Manifest {
       params: { title: 'title', text: 'text', url: 'url' },
     },
     shortcuts: [
-      { name: 'Snap it', short_name: 'Snap', url: '/dashboard/snap' },
       { name: 'Daily Briefing', short_name: 'Briefing', url: '/dashboard/briefing' },
       { name: 'Calendar', short_name: 'Calendar', url: '/dashboard/calendar' },
       { name: 'Assistant', short_name: 'Assistant', url: '/dashboard/assistant' },

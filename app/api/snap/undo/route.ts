@@ -4,6 +4,7 @@ import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { undoSnap } from '@/lib/services/snap';
 import { readBoundedRequestJson, MAX_SMALL_JSON_BYTES } from '@/lib/server/bounded-request-body';
+import { aal2Verdict } from '@/lib/auth/require-aal2';
 
 // POST /api/snap/undo { id } — take back everything one snap did.
 export const runtime = 'nodejs';
@@ -14,6 +15,9 @@ export async function POST(req: NextRequest) {
   try { ctx = await requireUserContext(); } catch { return NextResponse.json({ ok: false, reason: 'signed_out' }, { status: 401 }); }
   if (ctx.active.role === 'guest') return NextResponse.json({ ok: false, reason: 'access_denied' }, { status: 403 });
   try {
+    // Same gate as the snap itself: Paperwork is behind the documents step-up.
+    const assurance = await aal2Verdict(ctx, 'documents', '/dashboard/snap');
+    if (assurance.action === 'step_up') return NextResponse.json({ ok: false, reason: 'step_up', stepUp: assurance.to }, { status: 403 });
     const body = await readBoundedRequestJson(req, MAX_SMALL_JSON_BYTES);
     const id = body.ok && body.value && typeof body.value === 'object' ? (body.value as { id?: unknown }).id : null;
     if (typeof id !== 'string' || !UUID.test(id)) return NextResponse.json({ ok: false, reason: 'bad_request' }, { status: 400 });

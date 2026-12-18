@@ -9,7 +9,7 @@ import { enforceAIRateLimit } from '@/lib/server/ai-rate-limit';
 import { aal2Verdict } from '@/lib/auth/require-aal2';
 import { assertAIAllowance } from '@/lib/server/ai-access';
 import { withAiRequest } from '@/lib/ai/observability';
-import { getLocaleContext } from '@/lib/i18n/server';
+import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { formatPaperworkAmount } from '@/lib/paperwork/triage';
 
 // POST /api/snap — one tap: photos or a PDF in, the thing taken care of out.
@@ -25,32 +25,33 @@ function answer(body: Record<string, unknown>, status: number, headers?: Record<
 }
 
 export async function POST(req: NextRequest) {
+  const t = await getTranslations();
   let ctx: Awaited<ReturnType<typeof requireUserContext>>;
-  try { ctx = await requireUserContext(); } catch { return answer({ ok: false, reason: 'signed_out', message: 'Sign in to snap.' }, 401); }
+  try { ctx = await requireUserContext(); } catch { return answer({ ok: false, reason: 'signed_out', message: t('snap.errSignIn') }, 401); }
   // Guests only look; they do not add to the household.
-  if (ctx.active.role === 'guest') return answer({ ok: false, reason: 'access_denied', message: 'Guests can look but not add things.' }, 403);
+  if (ctx.active.role === 'guest') return answer({ ok: false, reason: 'access_denied', message: t('snap.errGuest') }, 403);
   try {
     const assurance = await aal2Verdict(ctx, 'documents', '/dashboard/snap');
-    if (assurance.action === 'step_up') return answer({ ok: false, reason: 'step_up', stepUp: assurance.to, message: 'Confirm it is you first.' }, 403);
-    if (!req.headers.get('content-type')?.startsWith('multipart/form-data')) return answer({ ok: false, reason: 'bad_request', message: 'Send a photo.' }, 400);
+    if (assurance.action === 'step_up') return answer({ ok: false, reason: 'step_up', stepUp: assurance.to, message: t('snap.errConfirm') }, 403);
+    if (!req.headers.get('content-type')?.startsWith('multipart/form-data')) return answer({ ok: false, reason: 'bad_request', message: t('snap.errSendPhoto') }, 400);
 
     const form = await readBoundedRequestFormData(req, MAX_SNAP_REQUEST_BYTES);
     if (!form.ok) {
-      return answer({ ok: false, reason: form.reason === 'too_large' ? 'too_large' : 'bad_request', message: form.reason === 'too_large' ? 'That is too big. Try fewer pages at once.' : 'Send a photo.' }, 400);
+      return answer({ ok: false, reason: form.reason === 'too_large' ? 'too_large' : 'bad_request', message: form.reason === 'too_large' ? t('snap.errTooLarge') : t('snap.errSendPhoto') }, 400);
     }
     if (form.value.get('expectedFamilyId') !== ctx.active.familyId || form.value.get('expectedUserId') !== ctx.user.id) {
-      return answer({ ok: false, reason: 'context_changed', message: 'You switched families. Try again.' }, 409);
+      return answer({ ok: false, reason: 'context_changed', message: t('snap.errSwitched') }, 409);
     }
     const captureId = String(form.value.get('captureId') ?? '');
-    if (!UUID.test(captureId)) return answer({ ok: false, reason: 'bad_request', message: 'Send a photo.' }, 400);
+    if (!UUID.test(captureId)) return answer({ ok: false, reason: 'bad_request', message: t('snap.errSendPhoto') }, 400);
     const files = form.value.getAll('file').filter((f): f is File => f instanceof File && f.size > 0);
     if (files.length === 0 || files.length > MAX_SNAP_FILES) {
-      return answer({ ok: false, reason: 'bad_request', message: `Send 1 to ${MAX_SNAP_FILES} photos or PDFs at a time.` }, 400);
+      return answer({ ok: false, reason: 'bad_request', message: t('snap.errCount', { max: MAX_SNAP_FILES }) }, 400);
     }
 
     const db = await createServer();
     const limited = await enforceAIRateLimit(db, `snap:${ctx.user.id}`, { limit: 20 });
-    if (!limited.ok) return answer({ ok: false, reason: 'rate_limited', message: 'That is a lot of photos. Give it a minute.' }, 429, { 'Retry-After': String(limited.retryAfter) });
+    if (!limited.ok) return answer({ ok: false, reason: 'rate_limited', message: t('snap.errRateLimited') }, 429, { 'Retry-After': String(limited.retryAfter) });
 
     // Reading a photo is a model call, so the plan's monthly AI allowance
     // applies here as on every other helper, and the read is recorded where
@@ -65,7 +66,7 @@ export async function POST(req: NextRequest) {
     })));
     const scope = scopeFromUserContext(ctx, db);
     const { locale } = await getLocaleContext();
-    const result = await withAiRequest(scope, { feature: 'snap.read', text: 'Read a snapped photo' }, async (obs) => {
+    const result = await withAiRequest(scope, { feature: 'snap.read', text: t('snap.requestText') }, async (obs) => {
       const handled = await handleSnap(scope, { captureId, files: inputs, source: 'app', money: (n) => formatPaperworkAmount(n, locale) }, { service: createServiceClient() });
       if (handled.ok && handled.data.model && !handled.data.replay) obs.used(handled.data.model);
       return handled;
@@ -75,6 +76,6 @@ export async function POST(req: NextRequest) {
     return answer(result, status);
   } catch {
     console.error('[snap] request failed');
-    return answer({ ok: false, reason: 'unavailable', message: 'Something went wrong. Try again.', retryable: true }, 503);
+    return answer({ ok: false, reason: 'unavailable', message: t('snap.errGeneric'), retryable: true }, 503);
   }
 }

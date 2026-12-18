@@ -11,7 +11,8 @@
 import Link from 'next/link';
 import { useCallback, useRef, useState } from 'react';
 import { Camera, Check, FileUp, Loader2, RotateCcw, ShieldCheck, X } from 'lucide-react';
-import { useApp } from '@/components/app/app-context';
+import { useOptionalApp } from '@/components/app/app-context';
+import { useTranslations } from '@/components/i18n/locale-provider';
 import { cn } from '@/lib/utils/cn';
 import { SNAP_REQUEST_BUDGET, shrinkForSnap } from '@/lib/snap/shrink';
 
@@ -42,7 +43,8 @@ export type SnapButtonProps = {
 };
 
 export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonProps) {
-  const { familyId, userId } = useApp();
+  const app = useOptionalApp();
+  const t = useTranslations();
   const camera = useRef<HTMLInputElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<State>({ phase: 'idle' });
@@ -57,27 +59,27 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
       const files = await Promise.all(picked.map((f) => shrinkForSnap(f).catch(() => f)));
       const total = files.reduce((n, f) => n + f.size, 0);
       if (total > SNAP_REQUEST_BUDGET) {
-        setState({ phase: 'error', message: 'That is too big to send at once. Try fewer pages, or a smaller PDF.' });
+        setState({ phase: 'error', message: t('snap.tooBig') });
         return;
       }
       const body = new FormData();
       body.set('captureId', crypto.randomUUID());
-      body.set('expectedFamilyId', familyId);
-      body.set('expectedUserId', userId);
+      body.set('expectedFamilyId', app?.familyId ?? '');
+      body.set('expectedUserId', app?.userId ?? '');
       for (const f of files) body.append('file', f, f.name);
       const res = await fetch('/api/snap', { method: 'POST', body });
       const json = await res.json().catch(() => null) as { ok?: boolean; data?: SnapAnswer; message?: string; stepUp?: string } | null;
       if (json?.stepUp) { window.location.assign(json.stepUp); return; }
       if (!res.ok || !json?.ok || !json.data) {
-        setState({ phase: 'error', message: json?.message ?? 'Bubaly could not take that one. Try again.' });
+        setState({ phase: 'error', message: json?.message ?? t('snap.couldNotTake') });
         return;
       }
       setState({ phase: 'done', answer: json.data });
       onDone?.(json.data);
     } catch {
-      setState({ phase: 'error', message: 'No connection. Try again when you have signal.' });
+      setState({ phase: 'error', message: t('snap.noConnection') });
     }
-  }, [familyId, userId, onDone]);
+  }, [app?.familyId, app?.userId, onDone, t]);
 
   const undo = useCallback(async () => {
     if (state.phase !== 'done') return;
@@ -109,7 +111,7 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
         <div className="flex items-start gap-2">
           <X className="mt-0.5 h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />
           <p className="flex-1">{state.message}</p>
-          <button type="button" className="min-h-11 px-2 text-xs font-semibold" onClick={() => setState({ phase: 'idle' })}>Close</button>
+          <button type="button" className="min-h-11 px-2 text-xs font-semibold" onClick={() => setState({ phase: 'idle' })}>{t('snap.close')}</button>
         </div>
       ) : (
         <div className="space-y-2">
@@ -119,13 +121,13 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
               : <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-text" aria-hidden="true" />}
             <p className="flex-1">
               <span className="font-semibold">{state.answer.kindLabel}:</span>{' '}
-              {state.undone ? 'Undone. Nothing from that photo is left on your lists or calendar.' : state.answer.message}
+              {state.undone ? t('snap.undone') : state.answer.message}
             </p>
           </div>
           {!state.undone && state.answer.asked.length > 0 ? (
             <p className="flex items-center gap-1.5 text-xs text-muted">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Bubaly never pays or signs. A parent OKs that on the approval card.
+              {t('snap.neverPays')}
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-2">
@@ -133,24 +135,24 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
               <button type="button" disabled={state.undoing} onClick={() => void undo()}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold disabled:opacity-50">
                 {state.undoing ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
-                Undo
+                {t('snap.undo')}
               </button>
             ) : null}
-            <Link href="/dashboard/paperwork" className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-brand-text">See it in Paperwork</Link>
-            <button type="button" className="ml-auto inline-flex min-h-11 items-center px-2 text-xs text-muted" onClick={() => setState({ phase: 'idle' })}>Done</button>
+            <Link href="/dashboard/paperwork" className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-brand-text">{t('snap.seeInPaperwork')}</Link>
+            <button type="button" className="ml-auto inline-flex min-h-11 items-center px-2 text-xs text-muted" onClick={() => setState({ phase: 'idle' })}>{t('snap.done')}</button>
           </div>
         </div>
       )}
     </div>
   ) : null;
 
-  const label = busy ? (state.pages > 1 ? `Reading ${state.pages} pages…` : 'Reading your photo…') : 'Snap it';
+  const label = busy ? (state.pages > 1 ? t('snap.readingPages', { count: state.pages }) : t('snap.readingPhoto')) : t('snap.button');
 
   if (variant === 'fab') {
     return (
       <>
         {inputs}
-        <button type="button" disabled={busy} onClick={() => camera.current?.click()} aria-label={busy ? label : 'Snap a photo and Bubaly takes care of it'}
+        <button type="button" disabled={busy} onClick={() => camera.current?.click()} aria-label={busy ? label : t('snap.fabLabel')}
           className={cn('fixed bottom-[calc(5rem+var(--safe-bottom))] left-[calc(1rem+var(--safe-left))] z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-glow transition active:scale-95 disabled:opacity-80 lg:bottom-6 lg:left-auto lg:right-24', className)}>
           {busy ? <Loader2 className="h-7 w-7 animate-spin" aria-hidden="true" /> : <Camera className="h-7 w-7" aria-hidden="true" />}
         </button>
@@ -163,7 +165,7 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
     return (
       <span className={cn('inline-flex flex-col gap-2', className)}>
         {inputs}
-        <button type="button" disabled={busy} onClick={() => camera.current?.click()} aria-label={busy ? label : 'Snap a photo'}
+        <button type="button" disabled={busy} onClick={() => camera.current?.click()} aria-label={busy ? label : t('snap.inlineLabel')}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-fg transition active:scale-95 disabled:opacity-60">
           {busy ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : <Camera className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -181,10 +183,10 @@ export function SnapButton({ variant = 'hero', className, onDone }: SnapButtonPr
         {label}
       </button>
       <div className="flex items-center justify-between gap-2 text-xs text-muted">
-        <span>Flyers, slips, bills, receipts, schedules, lists, cards.</span>
+        <span>{t('snap.examples')}</span>
         <button type="button" disabled={busy} onClick={() => picker.current?.click()}
           className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-brand-text disabled:opacity-50">
-          <FileUp className="h-4 w-4" aria-hidden="true" />Photos or PDF
+          <FileUp className="h-4 w-4" aria-hidden="true" />{t('snap.photosOrPdf')}
         </button>
       </div>
       {result}
