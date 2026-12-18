@@ -188,12 +188,14 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
     firstStepRun.current = false;
   }, [step, current, total, stepTitle, tr]);
 
-  async function finish() {
+  // `skipPin` is the PIN step's Skip: whatever is typed in the PIN fields, the
+  // payload carries no PIN. Only Finish sets one.
+  async function finish(skipPin = false) {
     if (!mounted.current || currentScreen.current !== screenOwner || finishing.current === screenOwner) return;
     finishing.current = screenOwner;
     setSavingOwner(screenOwner);
     try {
-    const res = await finalizeOnboardingAction(buildFinalizePayload(draft), expectedOwner);
+    const res = await finalizeOnboardingAction(buildFinalizePayload(skipPin ? { ...draft, pin: '', confirmPin: '' } : draft), expectedOwner);
     if (!mounted.current || currentScreen.current !== screenOwner) return;
     if (!res.ok) { toastError(res.error ?? tr('actions.couldNotFinishSettingUp2')); return; }
     setDoneResult({ owner: calendarOwner, brief: res.data?.brief ?? null, unsentInvites: res.data?.unsentInvites ?? [] });
@@ -287,9 +289,9 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
           {(step === 'value' || step === 'about' || step === 'members' || step === 'pin') && (
             <button type="button" disabled={saving}
               onClick={() => {
-                // Skip bypasses the step's advance gate. On PIN, finish directly —
-                // buildFinalizePayload already drops any partial/invalid PIN.
-                if (step === 'pin') { void finish(); return; }
+                // Skip bypasses the step's advance gate. On PIN, finish directly
+                // and without a PIN, even when a valid one is typed in both fields.
+                if (step === 'pin') { void finish(true); return; }
                 if (step === 'about') update({ aboutAnswered: false });
                 const next = nextStep(step); trackOnboarding(next, 'step', telemetryUser); setStep(next);
               }}

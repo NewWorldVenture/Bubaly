@@ -981,6 +981,20 @@ describe('step 6, the PIN', () => {
     expect((await finishFrom(d, 'pin')).appearance.pin).toBe('4826');
   });
 
+  it('skipping with a valid, matching PIN typed in both fields sends no PIN: only Finish sets one', async () => {
+    resumeAt('pin');
+    const d = drive();
+    change(pinBox(d.show()), '4826');
+    change(confirmBox(d.show()), '4826');
+    // Finish would save this PIN; the person presses Skip instead.
+    expect(byName(d.show(), 'Finish setup', 'button').props.disabled).toBe(false);
+    const done = await d.press(SKIP_PIN);
+    expect(api.finalize).toHaveBeenCalledTimes(1);
+    const payload = api.finalize.mock.calls[0][0] as FinalizePayload;
+    expect(payload.appearance.pin).toBeUndefined();
+    expect(heading(done)).toBe(t('onboardingCopy.allSet', { name: 'Ada' }));
+  });
+
   it('CONTROL-34BB55BEA75F the eye button shows both PIN fields as text and hides them again, and is named for what it will do', async () => {
     resumeAt('pin');
     const d = drive();
