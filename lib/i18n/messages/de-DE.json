@@ -4446,6 +4446,7 @@
   "conciergeCallsModule.cancelTheCallTo": "Anruf bei „{name}“ abbrechen?",
   "conciergeCallsModule.couldNotSaveThat": "Das konnte nicht gespeichert werden. Bitte erneut versuchen.",
   "conciergeCallsModule.keepTheCall": "Anruf behalten",
+  "conciergeCallsModule.noCallRequestsYet": "Noch keine Anrufanfragen.",
   "conciergeCallsModule.noCallRequestsYetAdd": "Noch keine Anrufanfragen — legen Sie eine an und Bubaly schreibt den Gesprächsplan.",
   "conciergeCallsModule.noPhoneProviderIsConnected": "Es ist kein Telefonanbieter verbunden, daher führt ein Elternteil jeden Anruf nach dem Plan, den Bubaly schreibt.",
   "conciergeCallsModule.outcomeLogged": "Ergebnis festgehalten",

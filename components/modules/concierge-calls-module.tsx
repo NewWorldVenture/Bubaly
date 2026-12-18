@@ -35,6 +35,7 @@ import {
 import type { Tables } from '@/lib/database.types';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { ownChannel } from '@/lib/realtime/own-channel';
+import { isManager } from '@/lib/constants/roles';
 
 type Call = Tables<'concierge_calls'>;
 
@@ -54,11 +55,15 @@ const STATE_ICON: Record<CallDisplayState, typeof Check> = {
   failed: X, needs_person: AlertTriangle, needs_you: AlertTriangle, cancelled: X,
 };
 
-export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: string; initialCalls: Call[] }) {
+export function ConciergeCallsModule({ familyId, role, initialCalls }: { familyId: string; role: string; initialCalls: Call[] }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
+  // Every write here (request, cancel, try again, log what happened) is refused
+  // to anyone but a parent or an adult (actions.ts; RLS 0357). Everyone else
+  // reads the queue and its call plans, and is offered none of them.
+  const canManage = isManager(role);
   const [calls, setCalls] = useState<Call[]>(initialCalls);
-  const [composerOpen, setComposerOpen] = useState(initialCalls.length === 0);
+  const [composerOpen, setComposerOpen] = useState(canManage && initialCalls.length === 0);
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const askConfirm = useConfirm();
@@ -144,11 +149,11 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
       <PageHeader
         title={t('conciergeCalls.aiCalls')}
         description={t('conciergeCallsModule.planTheCallQueueIt')}
-        action={
+        action={canManage ? (
           <Button size="sm" onClick={() => setComposerOpen((v) => !v)}>
             <Plus className="h-4 w-4" /> {t('conciergeCalls.requestACall')}
           </Button>
-        }
+        ) : undefined}
       />
 
       <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-600 dark:text-amber-400">
@@ -162,7 +167,7 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
         <StatTile label={t('conciergeCalls.completed')} value={stats.done} icon={Check} accent="bg-emerald-600" />
       </div>
 
-      {composerOpen && (
+      {canManage && composerOpen && (
         <Composer
           onClose={() => setComposerOpen(false)}
           onCreated={async () => { await refresh(); setComposerOpen(false); success(t('conciergeCallsModule.callPlanSaved')); }}
@@ -171,7 +176,7 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
 
       <div className="space-y-2.5">
         {calls.length === 0 && !composerOpen && (
-          <MiniEmpty icon={PhoneCall} text={t('conciergeCallsModule.noCallRequestsYetAdd')} />
+          <MiniEmpty icon={PhoneCall} text={t(canManage ? 'conciergeCallsModule.noCallRequestsYetAdd' : 'conciergeCallsModule.noCallRequestsYet')} />
         )}
         {calls.map((c) => {
           const brief = (c.brief ?? {}) as Partial<CallBrief>;
@@ -236,9 +241,9 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
                     {brief.successCriteria && <p className="mt-2 text-[11px] text-muted"><span className="font-semibold text-fg/70">{t('conciergeCalls.success')}</span> {brief.successCriteria}</p>}
                   </div>
 
-                  {canLogOutcome(state) && <LogOutcome id={c.id} onLogged={async () => { await refresh(); success(t('conciergeCallsModule.outcomeLogged')); }} />}
+                  {canManage && canLogOutcome(state) && <LogOutcome id={c.id} onLogged={async () => { await refresh(); success(t('conciergeCallsModule.outcomeLogged')); }} />}
 
-                  <div className="flex flex-wrap gap-2">
+                  {canManage && <div className="flex flex-wrap gap-2">
                     {['draft', 'queued', 'needs_person', 'needs_you'].includes(state) && (
                       <button type="button" onClick={() => void onCancel(c)}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-danger hover:border-danger/40">
@@ -252,7 +257,7 @@ export function ConciergeCallsModule({ familyId, initialCalls }: { familyId: str
                         <RotateCcw className="h-3.5 w-3.5" /> {t('conciergeCalls.tryAgain')}
                       </button>
                     )}
-                  </div>
+                  </div>}
                 </div>
               )}
             </div>

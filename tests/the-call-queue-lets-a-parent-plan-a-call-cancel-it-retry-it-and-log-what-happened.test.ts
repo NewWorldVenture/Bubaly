@@ -69,6 +69,8 @@ const EVERY_STATE = [DRAFT, QUEUED, PARKED, NEEDS_YOU, FAILED, LOGGED, CANCELLED
 
 let db: ReturnType<typeof createInMemorySupabase>;
 let role: 'parent' | 'child';
+/** The viewer's role in the family, as the page read it and handed it to the module. */
+let viewerRole: string;
 let initial: Row[];
 
 /** What the page read on the server and handed the module. */
@@ -95,6 +97,7 @@ beforeEach(() => {
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true;
   asked.length = 0;
   role = 'parent';
+  viewerRole = 'parent';
   initial = [];
   server.requestCallAction.mockReset().mockImplementation(async (input: RequestInput): Promise<Result> => {
     if (role !== 'parent') return { ok: false, error: t('actions.onlyParentsGuardiansCanRequest') };
@@ -118,7 +121,7 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
-const screen = () => render(h.hooks, createElement(ConciergeCallsModule, { familyId: FAMILY_ID, initialCalls: initial as never }));
+const screen = () => render(h.hooks, createElement(ConciergeCallsModule, { familyId: FAMILY_ID, role: viewerRole, initialCalls: initial as never }));
 
 /** A call's card in the list. */
 function card(tree: ReactNode, row: Row): Node {
@@ -571,6 +574,49 @@ describe('the call queue', () => {
       expect(h.toasts.success).toEqual(['Back in the queue']);
       expect(stored('call-failed')).toMatchObject({ status: 'queued' });
       expect(stored('call-draft')).toMatchObject({ status: 'draft' });
+    });
+  });
+
+  describe('a member the server refuses every write to', () => {
+    // requestCallAction, cancelCallAction, requeueCallAction and
+    // logCallOutcomeAction all refuse anyone but a parent or an adult.
+    const WRITES = ['Request a call', 'Save the call plan', 'Save outcome', 'Cancel', 'Try again'];
+    const writeControls = (tree: ReactNode) => WRITES.flatMap((name) => allByName(tree, name, 'button'));
+
+    for (const viewer of ['child', 'teen', 'caregiver', 'guest']) {
+      it(`a ${viewer} reads the queue and each call plan, and is offered no write the server would refuse`, async () => {
+        viewerRole = viewer;
+        seed(EVERY_STATE);
+        const tree = screen();
+        expect(cardIds(tree)).toEqual(EVERY_STATE.map((row) => row.id));
+        expect(composerOpen(tree)).toBe(false);
+        expect(writeControls(tree)).toEqual([]);
+        for (const row of EVERY_STATE) {
+          const open = await expandCard(row);
+          expect(has(open, 'Bubaly’s call plan')).toBe(true);
+          expect(writeControls(open)).toEqual([]);
+          expect(nodes(open).filter((node) => node.type === 'textarea')).toEqual([]);
+        }
+      });
+    }
+
+    it('a child in a family with no calls sees that there are none, with no composer and no invitation to add one', () => {
+      viewerRole = 'child';
+      seed([]);
+      const tree = screen();
+      expect(composerOpen(tree)).toBe(false);
+      expect(writeControls(tree)).toEqual([]);
+      expect(has(tree, t('conciergeCallsModule.noCallRequestsYetAdd'))).toBe(false);
+      expect(has(tree, t('conciergeCallsModule.noCallRequestsYet'))).toBe(true);
+    });
+
+    it('an adult is offered the same writes as a parent', async () => {
+      viewerRole = 'adult';
+      seed([FAILED]);
+      expect(allByName(screen(), 'Request a call', 'button')).toHaveLength(1);
+      const open = await expandCard(FAILED);
+      expect(allByName(open, 'Try again', 'button')).toHaveLength(1);
+      expect(allByName(open, 'Save outcome', 'button')).toHaveLength(1);
     });
   });
 

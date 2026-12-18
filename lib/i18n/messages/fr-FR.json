@@ -4446,6 +4446,7 @@
   "conciergeCallsModule.cancelTheCallTo": "Annuler l’appel à « {name} » ?",
   "conciergeCallsModule.couldNotSaveThat": "Impossible d’enregistrer. Réessayez.",
   "conciergeCallsModule.keepTheCall": "Conserver l’appel",
+  "conciergeCallsModule.noCallRequestsYet": "Aucune demande d’appel pour l’instant.",
   "conciergeCallsModule.noCallRequestsYetAdd": "Aucune demande d’appel pour l’instant — ajoutez-en une et Bubaly rédige le plan d’appel.",
   "conciergeCallsModule.noPhoneProviderIsConnected": "Aucun opérateur téléphonique n’est connecté : un parent passe donc chaque appel à partir du plan rédigé par Bubaly.",
   "conciergeCallsModule.outcomeLogged": "Résultat consigné",

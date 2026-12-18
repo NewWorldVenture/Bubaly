@@ -4644,6 +4644,7 @@
   "conciergeCallsModule.cancelTheCallTo": "Cancel the call to “{name}”?",
   "conciergeCallsModule.couldNotSaveThat": "Could not save that. Try again.",
   "conciergeCallsModule.keepTheCall": "Keep the call",
+  "conciergeCallsModule.noCallRequestsYet": "No call requests yet.",
   "conciergeCallsModule.noCallRequestsYetAdd": "No call requests yet — add one and Bubaly writes the call plan.",
   "conciergeCallsModule.noPhoneProviderIsConnected": "No phone provider is connected, so a parent places each call using the plan Bubaly writes.",
   "conciergeCallsModule.outcomeLogged": "Outcome logged",

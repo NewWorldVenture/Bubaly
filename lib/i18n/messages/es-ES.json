@@ -4446,6 +4446,7 @@
   "conciergeCallsModule.cancelTheCallTo": "¿Cancelar la llamada a «{name}»?",
   "conciergeCallsModule.couldNotSaveThat": "No se ha podido guardar. Inténtalo de nuevo.",
   "conciergeCallsModule.keepTheCall": "Mantener la llamada",
+  "conciergeCallsModule.noCallRequestsYet": "Aún no hay solicitudes de llamada.",
   "conciergeCallsModule.noCallRequestsYetAdd": "Aún no hay solicitudes de llamada — añade una y Bubaly escribe el plan de llamada.",
   "conciergeCallsModule.noPhoneProviderIsConnected": "No hay ningún proveedor de telefonía conectado, así que un padre o madre hace cada llamada con el plan que escribe Bubaly.",
   "conciergeCallsModule.outcomeLogged": "Resultado registrado",
