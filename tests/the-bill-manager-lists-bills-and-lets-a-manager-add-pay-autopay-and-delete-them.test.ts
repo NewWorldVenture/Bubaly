@@ -16,6 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { describeDbError } from '@/lib/supabase/errors';
+import { REALTIME_TABLES } from '@/lib/realtime/published-tables';
 import { createInMemorySupabase, withFaults, type FaultCall } from './helpers/in-memory-supabase';
 import { FAMILY } from './helpers/household-fixtures';
 import { allByName, byName, change, click, form, has, nodes, render, settle, submit, text, type Node } from './helpers/module-harness';
@@ -625,6 +626,94 @@ describe('the bill manager', () => {
       expect(added().map((row) => row.name)).toEqual(['Water']);
       expect(h.toasts).toEqual({ success: [t('billsView.billAdded')], error: [] });
       expect(dialogs(screen())).toHaveLength(0);
+    });
+  });
+
+  // SCREEN-AFTER-WRITE
+  describe('what the screen shows after a write', () => {
+    it('bills are not streamed, so the list changes only when the view re-reads it', () => {
+      expect(REALTIME_TABLES.has('bills')).toBe(false);
+    });
+
+    it('a bill just added is on the list, with the total that now includes it', async () => {
+      db.seed('bills', [RENT]);
+      await openAdd();
+      await submit(form(named('Water', '87.65')));
+
+      const tree = screen();
+      expect(rowNames(tree)).toEqual(['Water', 'Rent']);
+      expect(text(rowOf(tree, 'Water'))).toContain('Due Oct 10, 2026 · Utilities · recurring');
+      expect(text(tree)).toContain('Total unpaid$1,287.65');
+    });
+
+    it('the first bill added replaces the empty state', async () => {
+      const empty = screen();
+      await click(byName(nodes(empty).find((node) => node.type === 'div' && text(node).startsWith('No bills yet')), t('bills.addBill'), 'button'));
+      screen();
+      await submit(form(named('Water', '87.65')));
+
+      const tree = screen();
+      expect(has(tree, 'No bills yet')).toBe(false);
+      expect(rowNames(tree)).toEqual(['Water']);
+    });
+
+    it('a bill switched onto Auto Pay shows as on, and its button as pressed', async () => {
+      db.seed('bills', [RENT]);
+      const before = rowOf(screen(), 'Rent');
+      expect(text(before)).not.toContain(t('bills.autoPay'));
+
+      await click(titled(before, t('bills.toggleAutoPay')));
+
+      const after = rowOf(screen(), 'Rent');
+      expect(titled(after, t('bills.toggleAutoPay')).props['aria-pressed']).toBe(true);
+      expect(text(after)).toContain(t('bills.autoPay'));
+
+      // The next press acts on what the screen now shows: off again, not "on" twice.
+      await click(titled(after, t('bills.toggleAutoPay')));
+      expect(stored('bill-rent')).toMatchObject({ autopay: false });
+      expect(h.toasts.success).toEqual(['Auto Pay on', 'Auto Pay off']);
+      expect(titled(rowOf(screen(), 'Rent'), t('bills.toggleAutoPay')).props['aria-pressed']).toBe(false);
+    });
+
+    it('a bill switched off Auto Pay leaves the Auto Pay page', async () => {
+      db.seed('bills', [PHONE, { ...RENT, autopay: true }]);
+      const before = screen('autopay');
+      expect(rowNames(before)).toEqual(['Phone', 'Rent']);
+
+      await click(titled(rowOf(before, 'Phone'), t('bills.toggleAutoPay')));
+
+      expect(rowNames(screen('autopay'))).toEqual(['Rent']);
+    });
+
+    it('a deleted bill is gone from the list and from the total', async () => {
+      db.seed('bills', [RENT, PHONE]);
+      const before = screen();
+      expect(text(before)).toContain('Total unpaid$1,245.50');
+
+      await click(byName(rowOf(before, 'Rent'), t('bills.delete'), 'button'));
+
+      const after = screen();
+      expect(rowNames(after)).toEqual(['Phone']);
+      expect(text(after)).toContain('Total unpaid$45.50');
+    });
+
+    it('a switch or a delete the database refused re-reads the list, so the screen shows the bill as it now is', async () => {
+      db.seed('bills', [RENT, PHONE]);
+      const tree = screen();
+      // Deleted on another device since this screen read it.
+      db.replace('bills', db.table('bills').filter((row) => row.id !== 'bill-rent'));
+
+      await click(titled(rowOf(tree, 'Rent'), t('bills.toggleAutoPay')));
+      expect(h.toasts).toEqual({ success: [], error: [NOT_SAVED] });
+      expect(rowNames(screen())).toEqual(['Phone']);
+
+      resetHookSlots(h.hooks); h.rows = {};
+      db.seed('bills', [CAR]);
+      const second = screen();
+      db.replace('bills', db.table('bills').filter((row) => row.id !== 'bill-car'));
+      await click(byName(rowOf(second, 'Car insurance'), t('bills.delete'), 'button'));
+      expect(h.toasts.error).toEqual([NOT_SAVED, NOT_SAVED]);
+      expect(rowNames(screen())).toEqual(['Phone']);
     });
   });
 
