@@ -18078,7 +18078,7 @@
     {
       "filename": "20261218130000_member_bot_identities.sql",
       "version": "20261218130000",
-      "sha256": "f5e0e616d0259614e7936cf4278308b4174e5ed15b31487817d0e8ba2bca5048",
+      "sha256": "930fcc3d04a5f4c45d8334d4a9fb5f47ab8f3e0499f812817386b61418602253",
       "newAgainstProduction": null,
       "reviewFlags": [
         {

@@ -36,8 +36,10 @@ create table if not exists public.member_bot_identities (
   updated_at timestamptz not null default statement_timestamp(),
   constraint member_bot_identity_active_is_confirmed
     check (status <> 'active' or (provider_ref is not null and confirmed_at is not null)),
+  -- Only a demo row is in the demo state, and a demo row can only ever be
+  -- given up: it stays a demo row once released.
   constraint member_bot_identity_demo_is_demo
-    check ((status = 'demo') = (provider = 'demo')),
+    check (case when provider = 'demo' then status in ('demo', 'released') else status <> 'demo' end),
   constraint member_bot_identity_released_has_time
     check (status <> 'released' or released_at is not null)
 );
