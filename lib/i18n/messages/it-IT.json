@@ -16210,6 +16210,7 @@
   "weather.weatherServiceIsTemporarilyUnavailable": "Il servizio meteo non è temporaneamente disponibile.",
   "weatherModule.couldNotAddCity": "Impossibile aggiungere la città",
   "weatherModule.couldNotLoadTheForecast": "Impossibile caricare le previsioni.",
+  "weatherModule.couldNotSearchForCities": "Impossibile cercare le città. Controlla la connessione e riprova.",
   "weatherModule.defaultCitySet": "Città predefinita impostata",
   "weatherModule.liveConditionsAndForecastsFor": "Condizioni in tempo reale e previsioni per le tue località.",
   "weekend.priceFrom": "da {price}",

@@ -126,10 +126,12 @@ const ADOPTED: [string, string, string][] = [
   ['components/modules/kitchen-dashboard.tsx', 'remove', 'confirm.removeNamed'],
   // A saved plan, with its notes and the AI's suggestion, behind a bare bin icon.
   ['components/modules/concierge-module.tsx', 'deletePlan', 'confirm.deleteNamed'],
+  // A saved city: one tap on Remove used to drop it from every member's list.
+  ['components/modules/weather-module.tsx', 'removeCity', 'confirm.removeNamed'],
 ];
 
 // Still unconfirmed, and deliberately so: each deletes a row a person re-enters
-// in one tap — a city, a packing item, a gift idea — or is a toggle
+// in one tap — a gift idea — or is a toggle
 // the scan reads as a delete because it clears a row to write another (`vote`,
 // `castVote`, `logDose`). Nothing here destroys something a person composed;
 // those fourteen moved to ADOPTED above. Striking one off means it now asks.
@@ -138,7 +140,6 @@ const STILL_UNCONFIRMED = [
   'components/modules/relationship-module.tsx::removeGift',
   'components/modules/voting-module.tsx::vote',
   'components/modules/watchlist-module.tsx::castVote',
-  'components/modules/weather-module.tsx::removeCity',
 ];
 
 // Asks that are still hardcoded English. This list is EMPTY and stays empty: all
@@ -254,7 +255,7 @@ describe('a destructive click asks first', () => {
     // still reaches the two modules the audit named, and still sees a shape it
     // would have to see to find a regression.
     const found = unconfirmedClicks();
-    expect(found).toContain('components/modules/weather-module.tsx::removeCity');
+    expect(found).toContain('components/modules/relationship-module.tsx::removeGift');
     expect(found).toContain('components/modules/voting-module.tsx::vote');
     // And the sites it used to report, which now ask, are gone from it.
     expect(found).not.toContain('components/modules/billing-module.tsx::deleteTransaction');

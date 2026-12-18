@@ -16208,6 +16208,7 @@
   "weather.weatherServiceIsTemporarilyUnavailable": "Der Wetterdienst ist vorübergehend nicht verfügbar.",
   "weatherModule.couldNotAddCity": "Die Stadt konnte nicht hinzugefügt werden",
   "weatherModule.couldNotLoadTheForecast": "Die Vorhersage konnte nicht geladen werden.",
+  "weatherModule.couldNotSearchForCities": "Städte konnten nicht gesucht werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "weatherModule.defaultCitySet": "Standardstadt festgelegt",
   "weatherModule.liveConditionsAndForecastsFor": "Aktuelle Bedingungen und Vorhersagen für Ihre Orte.",
   "weekend.priceFrom": "ab {price}",

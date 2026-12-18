@@ -31,6 +31,12 @@ vi.mock('react', async (original) => (await import('./helpers/hook-slots')).with
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+// The confirm dialog, recording what it asked; it answers `h.confirmAnswer`.
+const asked = vi.hoisted(() => [] as Array<{ title: string; body?: string }>);
+vi.mock('@/components/ui/confirm', async () => ({
+  ...(await import('./helpers/module-harness')).confirmModule(h),
+  useConfirm: () => async (request: { title: string; body?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/states', async () => (await import('./helpers/module-harness')).ui);
@@ -83,6 +89,7 @@ beforeEach(() => {
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true; h.timeZone = 'UTC';
   forecastCalls = [];
+  asked.length = 0;
   net.fetchForecast = async (lat, lon) => { forecastCalls.push([lat, lon]); return forecastFor(lat); };
   net.geocodeCity = async () => [];
   net.reverseGeocode = async () => null;
@@ -347,6 +354,51 @@ describe('the weather page', () => {
     expect(isActiveChip(chip(tree, 'Paris'))).toBe(true);
     expect(has(tree, 'Paris, Île-de-France')).toBe(true);
     expect(forecastCalls.at(-1)).toEqual([PARIS.latitude, PARIS.longitude]);
+  });
+
+  it('CONTROL-944F6627C742 Remove asks first, naming the city, and a declined question deletes nothing', async () => {
+    db.seed('weather_locations', [PARIS, TOKYO]);
+    let sawDelete = false;
+    faultOn = (table, calls) => { if (table === 'weather_locations' && calls.some((c) => c.method === 'delete')) sawDelete = true; return null; };
+    let tree = await press(await shown(), 'Tokyo');
+
+    h.confirmAnswer = false;
+    tree = await press(tree, t('weather.remove'));
+    expect(asked).toEqual([{ title: t('confirm.removeNamed', { name: 'Tokyo' }), body: t('confirm.cannotBeUndone') }]);
+    expect(sawDelete).toBe(false);
+    expect(row(TOKYO.id)).toBeDefined();
+    expect(isActiveChip(chip(tree, 'Tokyo'))).toBe(true);
+
+    h.confirmAnswer = true;
+    tree = await press(tree, t('weather.remove'));
+    expect(asked).toHaveLength(2);
+    expect(sawDelete).toBe(true);
+    expect(row(TOKYO.id)).toBeUndefined();
+    expect(allByName(tree, 'Tokyo', 'button')).toHaveLength(0);
+  });
+
+  it('a city search that cannot reach the geocoder says so and leaves the search usable', async () => {
+    db.seed('weather_locations', [PARIS]);
+    let reachable = false;
+    net.geocodeCity = async () => {
+      if (!reachable) throw new TypeError('fetch failed');
+      return [{ name: 'Oslo', admin1: 'Oslo', country: 'Norway', latitude: 59.91, longitude: 10.75 }];
+    };
+    let tree = await press(await shown(), t('weather.addCity'));
+    change(searchBox(tree), 'Oslo');
+    await submit(form(await shown()));
+    tree = await shown();
+    expect(h.toasts.error).toEqual([t('weatherModule.couldNotSearchForCities')]);
+    expect(h.toasts.error[0]).not.toBe('weatherModule.couldNotSearchForCities');
+    expect(searchPanelOpen(tree)).toBe(true);
+    expect(searchBox(tree).props.value).toBe('Oslo');
+    expect(byName(tree, t('weather.search'), 'button').props.disabled).toBe(false);
+
+    reachable = true;
+    await submit(form(tree));
+    tree = await shown();
+    expect(allByName(tree, 'Oslo, Oslo, Norway', 'button')).toHaveLength(1);
+    expect(h.toasts.error).toHaveLength(1);
   });
 
   it('removing the last city leaves the empty state, not a stale forecast', async () => {

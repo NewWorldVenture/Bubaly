@@ -16406,6 +16406,7 @@
   "weather.weatherServiceIsTemporarilyUnavailable": "Weather service is temporarily unavailable.",
   "weatherModule.couldNotAddCity": "Could not add city",
   "weatherModule.couldNotLoadTheForecast": "Could not load the forecast.",
+  "weatherModule.couldNotSearchForCities": "Could not search for cities. Check your connection and try again.",
   "weatherModule.defaultCitySet": "Default city set",
   "weatherModule.liveConditionsAndForecastsFor": "Live conditions and forecasts for your locations.",
   "weekend.priceFrom": "from {price}",

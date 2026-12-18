@@ -16208,6 +16208,7 @@
   "weather.weatherServiceIsTemporarilyUnavailable": "De weerdienst is tijdelijk niet beschikbaar.",
   "weatherModule.couldNotAddCity": "Kan de stad niet toevoegen",
   "weatherModule.couldNotLoadTheForecast": "Kan de voorspelling niet laden.",
+  "weatherModule.couldNotSearchForCities": "Kon niet naar steden zoeken. Controleer je verbinding en probeer het opnieuw.",
   "weatherModule.defaultCitySet": "Standaardstad ingesteld",
   "weatherModule.liveConditionsAndForecastsFor": "Actuele omstandigheden en voorspellingen voor je locaties.",
   "weekend.priceFrom": "vanaf {price}",
