@@ -174,6 +174,10 @@ describe('the celebrations page', () => {
     await click(deleteButtons(screen())[0]);
     expect(db.table('family_dates')).toEqual([]);
     expect(h.toasts.success).toEqual([t('celebrationsModule.removed')]);
+    // family_dates streams no realtime event: the removed date must leave the screen anyway.
+    const after = screen();
+    expect(has(after, 'Gran’s birthday')).toBe(false);
+    expect(deleteButtons(after)).toHaveLength(0);
   });
 
   it('a delete the database matched no row for is reported, not toasted as done', async () => {
@@ -211,6 +215,8 @@ describe('the celebrations page', () => {
     });
     expect(h.toasts.success).toEqual([t('celebrationsModule.celebrationAdded')]);
     expect(dialogs(screen())).toHaveLength(0);
+    // family_dates streams no realtime event: the new date must reach the screen anyway.
+    expect(rowTitles(screen())).toEqual(["Ada's birthday· turning 36", 'Mum & Dad’s anniversary· turning 21']);
 
     // Reopened, the dialog starts blank again.
     const again = await openDialog();

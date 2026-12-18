@@ -83,6 +83,8 @@ export function CelebrationsModule() {
     if (error) return toastError(describeDbError(error));
     success(t('celebrationsModule.celebrationAdded'));
     setTitle(''); setDate(''); setKind('birthday'); setShowAdd(false);
+    // family_dates is not in the realtime publication: re-read, or the new date never appears.
+    await refresh();
   }
 
   async function remove(c: { id: string; title: string }) {
@@ -90,7 +92,11 @@ export function CelebrationsModule() {
     const supabase = createClient();
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-86.
     const { data: removed2, error } = await supabase.from('family_dates').delete().eq('id', c.id.replace(/^d-/, '')).eq('family_id', familyId).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed2)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('celebrationsModule.removed'));
+    if (error) return toastError(describeDbError(error));
+    if (wroteNoRows(removed2)) return toastError(t('errors.thatChangeWasNotSaved'));
+    success(t('celebrationsModule.removed'));
+    // No realtime event arrives for family_dates: re-read so the removed date leaves the list.
+    await refresh();
   }
 
   return (
