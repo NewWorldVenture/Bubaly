@@ -596,6 +596,44 @@ describe('the chore store', () => {
     expect(h.toasts.success).toEqual(['Redemption requested']);
   });
 
+  it('Redeem is offered from the points the child can spend, whatever period the side rail is showing', async () => {
+    db.seed('rewards', [{ id: 'reward-film', family_id: FAMILY, title: 'Movie night', cost_points: 30 }]);
+    // Cy earned nothing this week, 20 this month and 50 in all, and has spent none of it.
+    signInAs(MEMBERS[2]);
+    const store = await openStore();
+    expect(byName(store, t('chores.pointsPeriod'), 'select').props.value).toBe('week');
+    expect(text(redeemButton(store, 'Movie night'))).toBe('Redeem');
+    expect(redeemButton(store, 'Movie night').props.disabled).toBe(false);
+
+    change(byName(store, t('chores.pointsPeriod'), 'select'), 'all');
+    const allTime = await show();
+    expect(text(redeemButton(allTime, 'Movie night'))).toBe('Redeem');
+    expect(redeemButton(allTime, 'Movie night').props.disabled).toBe(false);
+  });
+
+  it('points already spent on rewards are not offered again, and a request not yet approved has spent nothing', async () => {
+    db.seed('rewards', [{ id: 'reward-film', family_id: FAMILY, title: 'Movie night', cost_points: 30 }]);
+    db.seed('reward_redemptions', [
+      { id: 'red-1', family_id: FAMILY, member_id: CY, reward_id: 'reward-old', reward_title: 'Sweets', cost_points: 15, status: 'approved' },
+      { id: 'red-2', family_id: FAMILY, member_id: CY, reward_id: 'reward-old', reward_title: 'Sweets', cost_points: 10, status: 'fulfilled' },
+      { id: 'red-3', family_id: FAMILY, member_id: CY, reward_id: 'reward-old', reward_title: 'Sweets', cost_points: 40, status: 'requested' },
+      { id: 'red-4', family_id: FAMILY, member_id: CY, reward_id: 'reward-old', reward_title: 'Sweets', cost_points: 40, status: 'rejected' },
+      // Somebody else's spending is theirs.
+      { id: 'red-5', family_id: FAMILY, member_id: BO, reward_id: 'reward-old', reward_title: 'Sweets', cost_points: 40, status: 'approved' },
+    ]);
+    // Cy: 50 earned in all, 25 spent, 25 left — 5 short of the 30-point reward.
+    signInAs(MEMBERS[2]);
+    const store = await openStore();
+    expect(text(redeemButton(store, 'Movie night'))).toBe('Need 5 more');
+    expect(redeemButton(store, 'Movie night').props.disabled).toBe(true);
+
+    // The all-time earned total alone (50) would have offered it.
+    change(byName(store, t('chores.pointsPeriod'), 'select'), 'all');
+    const allTime = await show();
+    expect(text(redeemButton(allTime, 'Movie night'))).toBe('Need 5 more');
+    expect(redeemButton(allTime, 'Movie night').props.disabled).toBe(true);
+  });
+
   it('Redeem by a parent is taken at once, shows it is busy meanwhile, and a refusal is shown as the error', async () => {
     db.seed('rewards', [{ id: 'reward-film', family_id: FAMILY, title: 'Movie night', cost_points: 30 }]);
     const gate = deferred<Awaited<ReturnType<typeof requestRedemptionAction>>>();

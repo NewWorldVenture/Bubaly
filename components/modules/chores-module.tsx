@@ -13,7 +13,8 @@ import { dayKeyIn } from '@/lib/time/zoned';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { createChoreAction, deleteChoreAssignmentAction, rejectChoreAssignmentAction, respawnChoreAssignmentAction, setChoreStatusAction } from '@/app/(app)/dashboard/chores/actions';
-import { readAllById } from '@/lib/supabase/read-all';
+import { readAllById, readAllByIdAsQuery } from '@/lib/supabase/read-all';
+import { earnedByMember, spentByMember } from '@/lib/rewards/points';
 import { newSubmissionId, submissionSettled } from '@/lib/utils/submission-id';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
@@ -41,6 +42,7 @@ import type { Format } from '@/lib/utils/format';
 
 type Chore = Tables<'chores'>;
 type Reward = Tables<'rewards'>;
+type Redemption = Tables<'reward_redemptions'>;
 type Assignment = Tables<'chore_assignments'> & { chore: Chore | null };
 
 type Tab = 'mine' | 'all' | 'completed' | 'approvals' | 'store';
@@ -132,6 +134,24 @@ export function ChoresModule() {
 
   const memberById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
   const selfMemberId = selfMember?.id ?? null;
+
+  // What this member has already SPENT: their redemptions in a spending
+  // status. The store's Redeem button is gated on the spendable balance the
+  // database enforces (migration 0439: all-time earned minus spent), which the
+  // assignments alone cannot give. Paged on id, like the ledger in
+  // rewards-module, so a long history is not cut short without a word.
+  const { data: spending, error: spendingError, refresh: refreshSpending } = useRealtimeQuery<Redemption>({
+    table: 'reward_redemptions', familyId, deps: [familyId, selfMemberId],
+    fetcher: async (sb) => {
+      if (!selfMemberId) return { data: [], error: null };
+      return readAllByIdAsQuery<Redemption>((after, limit) => {
+        let q = sb.from('reward_redemptions').select('*').eq('family_id', familyId)
+          .eq('member_id', selfMemberId).in('status', ['approved', 'fulfilled']);
+        if (after) q = q.gt('id', after);
+        return q.order('id').limit(limit);
+      }, { max: BOARD_MAX_ROWS });
+    },
+  });
   const memberChips = useCappedList(members);
 
   // Capture the family day and cutoff on every ordinary render.
@@ -156,6 +176,15 @@ export function ChoresModule() {
   const pointsMap = useMemo(() => pointsByMember(asgLike(windowed)), [windowed]);
   const streaks = useMemo(() => streaksByMember(members, asgLike(data), todayKey, clock.timeZone), [members, data, todayKey, clock.timeZone]);
   const familyPoints = useMemo(() => totalFamilyPoints(asgLike(windowed)), [windowed]);
+  // The balance the store spends from: everything ever earned, less what is
+  // spent — NOT the rail's period (`windowed`), which made a child with 50
+  // points and a quiet week read "Need 30 more" on a reward they could afford.
+  const spendable = useMemo(() => {
+    if (!selfMemberId) return 0;
+    const earned = earnedByMember(data).get(selfMemberId) ?? 0;
+    const spent = spentByMember(spending ?? []).get(selfMemberId) ?? 0;
+    return Math.max(0, earned - spent);
+  }, [data, spending, selfMemberId]);
   const progress = useMemo(() => rewardsProgress(members, asgLike(data), rewards ?? []), [members, data, rewards]);
 
   const pendingApprovals = useMemo(() => data.filter((a) => a.status === 'submitted'), [data]);
@@ -269,6 +298,8 @@ export function ChoresModule() {
     setBusy(null);
     if (!result.ok) return toastError(result.error);
     success(manager ? 'Reward redeemed!' : 'Redemption requested');
+    // A manager's own redemption is approved at once and spends the points.
+    void refreshSpending();
   }
 
 // The open row menu was dismissed by clicking anywhere on the page wrapper —
@@ -285,8 +316,8 @@ export function ChoresModule() {
   if (loading) return <SkeletonList count={6} />;
   // The rewards read matters too: it is what the redemption list is priced
   // from, so losing it shows a child nothing to spend their points on.
-  const readError = error || rewardsError;
-  if (readError) return <ErrorState message={typeof readError === 'string' ? readError : tr('choresModule.failedToLoadChores')} onRetry={() => { void refresh(); void refreshRewards(); }} />;
+  const readError = error || rewardsError || spendingError;
+  if (readError) return <ErrorState message={typeof readError === 'string' ? readError : tr('choresModule.failedToLoadChores')} onRetry={() => { void refresh(); void refreshRewards(); void refreshSpending(); }} />;
 
   const TABS: { key: Tab; label: string; count?: number }[] = [
     { key: 'mine', label: tr('choresModule.tab.mine') },
@@ -419,7 +450,7 @@ export function ChoresModule() {
                   description={tr('choresModule.setUpRewardsYourFamily')}
                   action={<Button variant="outline" onClick={() => router.push('/dashboard/rewards')}>{tr('chores.manageRewards')}</Button>} /></div>
               ) : (rewards ?? []).map((r) => {
-                const selfPts = selfMemberId ? pointsMap.get(selfMemberId) ?? 0 : 0;
+                const selfPts = spendable;
                 const affordable = selfPts >= r.cost_points;
                 return (
                   <div key={r.id} className="flex flex-col rounded-xl border border-border bg-surface/40 p-4">
