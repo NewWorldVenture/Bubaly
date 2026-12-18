@@ -6,7 +6,8 @@
 //
 // The REAL ProviderControls (and the real SubmitButton inside it), rendered
 // with tests/helpers/module-harness.tsx. Only module boundaries are replaced:
-// the network (`fetch`), react-dom's form status, and the locale provider.
+// the network (`fetch`), react-dom's form status, the router, confirm and the
+// locale provider.
 import { existsSync } from 'node:fs';
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,10 +16,16 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const status = vi.hoisted(() => ({ pending: false }));
+const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+const asks = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('react-dom', async (original) => ({ ...await original<object>(), useFormStatus: () => ({ pending: status.pending }) }));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asks.push(request); return h.confirmAnswer; },
+}));
 
 const { ProviderControls } = await import('@/components/sync/provider-controls');
 
@@ -35,6 +42,9 @@ const syncButton = (tree: ReturnType<typeof card>): Node => {
 beforeEach(() => {
   resetHookSlots(h.hooks);
   status.pending = false;
+  router.refresh.mockReset();
+  asks.length = 0;
+  h.confirmAnswer = true;
   fetchMock.mockReset();
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -144,5 +154,53 @@ describe('the sync provider controls', () => {
     expect(busy.props.type).toBe('submit');
     expect(busy.props.disabled).toBe(true);
     expect(busy.props['aria-busy']).toBe(true);
+  });
+  it('CONTROL-04293D5189DE Disconnect asks first, and a declined ask posts nothing', async () => {
+    const form = nodes(card('amazon')).find((node) => node.type === 'form')!;
+    expect(form.props.action).toBe('/api/sync/amazon/disconnect');
+    const onSubmit = form.props.onSubmit as ((event: unknown) => Promise<void>) | undefined;
+    expect(typeof onSubmit).toBe('function');
+
+    h.confirmAnswer = false;
+    const declined = { preventDefault: vi.fn(), currentTarget: { submit: vi.fn() } };
+    await onSubmit!(declined);
+    // The browser's own post is held back before anything is asked …
+    expect(declined.preventDefault).toHaveBeenCalledTimes(1);
+    expect(asks).toEqual([{
+      title: 'Disconnect this account?',
+      body: 'Bubaly stops syncing with this account and forgets its sign-in. Calendars and events already imported stay.',
+      confirmLabel: 'Disconnect',
+    }]);
+    // … and a "no" never reaches the disconnect route.
+    expect(declined.currentTarget.submit).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-04293D5189DE Disconnect posts the form once the member confirms', async () => {
+    const form = nodes(card('amazon')).find((node) => node.type === 'form')!;
+    h.confirmAnswer = true;
+    const confirmed = { preventDefault: vi.fn(), currentTarget: { submit: vi.fn() } };
+    await (form.props.onSubmit as (event: unknown) => Promise<void>)(confirmed);
+    expect(asks).toHaveLength(1);
+    expect(confirmed.currentTarget.submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-D700B6379039 Sync now refreshes the page so its connection badge and last-synced time show the run', async () => {
+    fetchMock.mockResolvedValueOnce(reply({ imported: 2, exported: 1, skipped: 0, conflicts: 0 }));
+    await click(byName(card(), 'Sync now', 'button'));
+    expect(text(card())).toContain('Synced — imported 2, exported 1, skipped 0.');
+    expect(router.refresh).toHaveBeenCalledTimes(1);
+
+    // A run the route answered with an error may have changed the account's
+    // status too (it records the failure), so that also re-reads the page.
+    fetchMock.mockResolvedValueOnce(reply({ error: 'Microsoft refused the token.' }, 502));
+    await click(byName(card(), 'Sync now', 'button'));
+    expect(text(card())).toContain('Microsoft refused the token.');
+    expect(router.refresh).toHaveBeenCalledTimes(2);
+
+    // No answer at all: nothing changed on the server, nothing to re-read.
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(card(), 'Sync now', 'button'));
+    expect(text(card())).toContain('Network error — please try again.');
+    expect(router.refresh).toHaveBeenCalledTimes(2);
   });
 });

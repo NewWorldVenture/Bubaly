@@ -12242,6 +12242,8 @@
   "prosClient.trade": "Trade",
   "prosClient.website": "Website",
   "providerControls.disconnect": "Disconnect",
+  "providerControls.disconnectBody": "Bubaly stops syncing with this account and forgets its sign-in. Calendars and events already imported stay.",
+  "providerControls.disconnectQ": "Disconnect this account?",
   "providerControls.exported": ", exported",
   "providerControls.networkErrorPleaseTryAgain": "Network error — please try again.",
   "providerControls.skipped": ", skipped",

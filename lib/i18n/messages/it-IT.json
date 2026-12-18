@@ -12067,6 +12067,8 @@
   "prosClient.trade": "Scambia",
   "prosClient.website": "Sito web",
   "providerControls.disconnect": "Disconnetti",
+  "providerControls.disconnectBody": "Bubaly smette di sincronizzarsi con questo account e dimentica il suo accesso. I calendari e gli eventi già importati restano.",
+  "providerControls.disconnectQ": "Disconnettere questo account?",
   "providerControls.exported": ", esportato",
   "providerControls.networkErrorPleaseTryAgain": "Errore di rete: riprova.",
   "providerControls.skipped": ", saltato",

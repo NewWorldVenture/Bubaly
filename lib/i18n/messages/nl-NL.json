@@ -12065,6 +12065,8 @@
   "prosClient.trade": "Ruilen",
   "prosClient.website": "Website",
   "providerControls.disconnect": "Loskoppelen",
+  "providerControls.disconnectBody": "Bubaly synchroniseert niet langer met dit account en vergeet de aanmelding. Al geïmporteerde agenda's en afspraken blijven bewaard.",
+  "providerControls.disconnectQ": "Dit account loskoppelen?",
   "providerControls.exported": ", geëxporteerd",
   "providerControls.networkErrorPleaseTryAgain": "Netwerkfout — probeer het opnieuw.",
   "providerControls.skipped": ", overgeslagen",

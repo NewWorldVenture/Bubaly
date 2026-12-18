@@ -12065,6 +12065,8 @@
   "prosClient.trade": "Tauschen",
   "prosClient.website": "Website",
   "providerControls.disconnect": "Trennen",
+  "providerControls.disconnectBody": "Bubaly synchronisiert nicht mehr mit diesem Konto und vergisst die Anmeldung. Bereits importierte Kalender und Termine bleiben erhalten.",
+  "providerControls.disconnectQ": "Dieses Konto trennen?",
   "providerControls.exported": ", exportiert",
   "providerControls.networkErrorPleaseTryAgain": "Netzwerkfehler – bitte versuchen Sie es erneut.",
   "providerControls.skipped": ", übersprungen",
