@@ -228,7 +228,7 @@ export function QuickCapture() {
         onClick={begin}
         aria-label={tr('quickCapture.quickCapture')}
         title={tr('quickCapture.quickCapturePressC')}
-        className="fixed bottom-[calc(5rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 grid h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-6 lg:right-6"
+        className="app-fab fixed bottom-[calc(5rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 grid h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-6 lg:right-6"
       >
         <Plus className="h-7 w-7" />
       </button>

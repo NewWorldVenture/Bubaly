@@ -6,7 +6,8 @@
 import type { Metadata } from 'next';
 import { getTranslations } from '@/lib/i18n/server';
 import Link from 'next/link';
-import { requireUserContext } from '@/lib/supabase/auth';
+import { requireFamilyOs } from '@/lib/family-os/switch';
+import { settle } from '@/lib/supabase/settle';
 import { createServer } from '@/lib/supabase/server';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { loadAISettings } from '@/lib/services/ai-settings';
@@ -36,7 +37,7 @@ function capabilityLabel(t: Tr, capability: string): string {
 
 export default async function FamilyOsControlsPage() {
   const t = await getTranslations();
-  const ctx = await requireUserContext();
+  const ctx = await requireFamilyOs();
   if (!isManager(ctx.active.role)) {
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-4" data-testid="family-os-controls-denied">
@@ -54,10 +55,12 @@ export default async function FamilyOsControlsPage() {
 
   const [settings, members, grants, delegations, memory] = await Promise.all([
     loadAISettings(scope),
-    db.from('family_members').select('id, display_name').eq('family_id', familyId),
-    db.from('permission_grants').select('id, member_id, domain, capability, effect').eq('family_id', familyId),
-    db.from('trust_delegations').select('id, from_member_id, to_member_id, domains, reason, expires_at')
-      .eq('family_id', familyId).is('revoked_at', null).gt('expires_at', nowIso),
+    // Each read settled, so one dropped connection shows that card's own error
+    // instead of taking the whole page down.
+    settle(db.from('family_members').select('id, display_name').eq('family_id', familyId)),
+    settle(db.from('permission_grants').select('id, member_id, domain, capability, effect').eq('family_id', familyId)),
+    settle(db.from('trust_delegations').select('id, from_member_id, to_member_id, domains, reason, expires_at')
+      .eq('family_id', familyId).is('revoked_at', null).gt('expires_at', nowIso)),
     loadAiMemoryAction(),
   ]);
 
