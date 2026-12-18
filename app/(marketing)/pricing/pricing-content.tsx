@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Check, Zap, Crown, Sparkles, Lock, ArrowLeftRight, Archive, MonitorSmartphone, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { Check, ChevronDown, CreditCard, Download, Zap, Crown, Sparkles, Lock, ArrowLeftRight, Archive, MonitorSmartphone, ShieldCheck, type LucideIcon } from 'lucide-react';
 // From `primitives`, not `visual-mocks`: this is a client component, and
 // `visual-mocks` imports `lib/i18n/server` → `next/headers`, which cannot be
 // bundled for the browser.
@@ -32,6 +32,7 @@ import {
   PLUS_MONTHLY_CENTS,
   PLUS_ANNUAL_CENTS,
 } from '@/lib/constants/plans';
+import { planIncludes, type PlanDifferenceRow } from '@/lib/marketing/plan-difference';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { formatCents } from '@/lib/wallet/ledger';
 
@@ -375,13 +376,23 @@ function CaseStudyCards({ caseStudies }: { caseStudies: PricingCaseStudy[] }) {
   );
 }
 
+// The full matrix is ~60 rows: the answer to "is X included?", not to "which
+// plan is for us?". It sits behind a native <details> disclosure, closed by
+// default, directly under the six-row summary. <details>/<summary> exposes its
+// expanded state to assistive technology on its own, keeps the table in the
+// server-rendered page (crawlers and the admin's live tiers still read it),
+// and adds no <button> — every button on /pricing changes the billing period.
 function FeatureMatrixTable({ matrix }: { matrix: FeatureMatrix }) {
   const tr = useTranslations();
   if (matrix.length === 0) return null;
+  const count = matrix.reduce((n, sec) => n + sec.items.length, 0);
   return (
-    <section className="mt-12">
-      <h2 className="text-center text-2xl font-black">{tr('pricingPricingContent.everyFeatureByPlan')}</h2>
-      <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/60">{tr('pricingContent.your5DayFreeTrial')}</p>
+    <details className="group mt-6" data-testid="pricing-feature-matrix">
+      <summary className="focus-ring mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-bold text-white/85 transition hover:bg-white/10 coarse:min-h-11 [&::-webkit-details-marker]:hidden">
+        {tr('pricingContent.seeEveryFeature', { count })}
+        <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+      </summary>
+      <p className="mx-auto mt-5 max-w-xl text-center text-sm text-white/60">{tr('pricingContent.your5DayFreeTrial')}</p>
       <PositioningCallouts />
       {/* Scrolls sideways on a phone, so a keyboard must be able to reach it
           (axe scrollable-region-focusable). */}
@@ -404,6 +415,103 @@ function FeatureMatrixTable({ matrix }: { matrix: FeatureMatrix }) {
           </tbody>
         </table>
       </div>
+    </details>
+  );
+}
+
+// ── What's the difference? ─────────────────────────────────────────────────
+// Six plain-language rows comparing the two paid plans, above the full matrix.
+// The rows and their checks come from lib/marketing/plan-difference.ts, which
+// derives them from the same resolved feature tiers as the matrix, so the two
+// tables cannot disagree. The matrix itself is the disclosure underneath.
+const DIFFERENCE_COLS: { plan: 'basic' | 'plus'; label: string; dot: string }[] = [
+  { plan: 'basic', label: 'pricingContent.familyBasic', dot: 'bg-blue-400' },
+  { plan: 'plus', label: 'pricingContent.familyPlus', dot: 'bg-violet-400' },
+];
+
+function PlanDifference({ rows, matrix }: { rows: PlanDifferenceRow[]; matrix: FeatureMatrix }) {
+  const tr = useTranslations();
+  if (rows.length === 0 && matrix.length === 0) return null;
+  return (
+    <section className="mt-12" aria-labelledby="plan-difference-title">
+      <h2 id="plan-difference-title" className="text-center text-2xl font-black">{tr('pricingContent.differenceTitle')}</h2>
+      <p className="mx-auto mt-2 max-w-xl text-center text-sm text-white/60">{tr('pricingContent.differenceIntro')}</p>
+      {rows.length > 0 && (
+        <div className="mx-auto mt-6 max-w-2xl overflow-hidden rounded-2xl border border-white/10">
+          <table className="w-full text-sm" data-testid="pricing-plan-difference">
+            <thead>
+              <tr className="border-b border-white/10 bg-white/[0.03]">
+                <th scope="col" className="px-4 py-3 text-left font-bold">{tr('pricingContent.differenceWhatYouGet')}</th>
+                {DIFFERENCE_COLS.map((col) => (
+                  <th key={col.plan} scope="col" className="w-28 px-3 py-3 text-center font-bold">
+                    <span className="inline-flex items-center gap-1.5"><span className={cn('h-2 w-2 rounded-full', col.dot)} aria-hidden />{tr(col.label)}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.key} className="border-t border-white/[0.06]">
+                  <th scope="row" className="px-4 py-3 text-left font-medium text-white/85">{tr(row.labelKey)}</th>
+                  {DIFFERENCE_COLS.map((col) => (
+                    <td key={col.plan} className="px-3 py-3 text-center">
+                      {planIncludes(col.plan, row.tier)
+                        ? <><Check className="mx-auto h-4 w-4 text-emerald-400" aria-hidden /><span className="sr-only">{tr('pricingContent.differenceIncluded')}</span></>
+                        : <><span className="text-white/25" aria-hidden>—</span><span className="sr-only">{tr('pricingContent.differenceNotIncluded')}</span></>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <FeatureMatrixTable matrix={matrix} />
+    </section>
+  );
+}
+
+// ── What you can count on ──────────────────────────────────────────────────
+// Four plain promises beside the plan cards. Each is a statement the code
+// keeps, and the comment names where; anything the code does not back stays
+// off this list.
+//   • No card for the trial: the trial is the families.trial_ends_at default
+//     (supabase/migrations/0164), set when the family is created; the signup
+//     form asks for a name, email and password, and a card is only ever taken
+//     by Stripe Checkout (/api/billing/checkout) once a plan is chosen.
+//   • After 5 days: an expired, unpaid trial is LOCKED, not deleted and not
+//     charged (lib/server/entitlement.ts computeEntitlement; the paywall in
+//     components/app/trial-paywall-gate.tsx offers the two plans).
+//   • Cancel or switch: a parent can cancel (/api/billing/cancel, which sets
+//     cancel_at_period_end, so the plan runs to the end of the paid period) or
+//     change plan (/api/billing/change-plan) from Billing.
+//   • Take a copy: Settings › Privacy downloads a JSON file built by
+//     /api/privacy/export (lib/privacy/export.ts). It covers the sections named
+//     in the copy, not every module (lib/privacy/export-coverage.ts lists what
+//     it leaves out), and it is reached from inside the app, so the promise is
+//     worded "while your account is open", never "anytime".
+const PROMISES: { icon: LucideIcon; titleKey: string; bodyKey: string }[] = [
+  { icon: CreditCard, titleKey: 'pricingContent.promiseNoCardTitle', bodyKey: 'pricingContent.promiseNoCardBody' },
+  { icon: Lock, titleKey: 'pricingContent.promiseAfterTrialTitle', bodyKey: 'pricingContent.promiseAfterTrialBody' },
+  { icon: ArrowLeftRight, titleKey: 'pricingContent.promiseCancelTitle', bodyKey: 'pricingContent.promiseCancelBody' },
+  { icon: Download, titleKey: 'pricingContent.promiseExportTitle', bodyKey: 'pricingContent.promiseExportBody' },
+];
+
+function PlanPromises() {
+  const tr = useTranslations();
+  return (
+    <section className="mt-6" aria-label={tr('pricingContent.promisesLabel')} data-testid="pricing-promises">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {PROMISES.map(({ icon: Icon, titleKey, bodyKey }) => (
+          <li key={titleKey} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
+            <div>
+              <p className="text-sm font-bold">{tr(titleKey)}</p>
+              <p className="mt-1 text-xs leading-relaxed text-white/65">{tr(bodyKey)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -435,6 +543,7 @@ function FeatureMatrixSection({ section, items }: { section: string; items: { la
 export function PricingContent({
   familiesCount = 0,
   featureMatrix = [],
+  planDifference = [],
   handledStats = { handledCompleted: 0, handled30d: 0 },
   sampleNumbers = { today: 0, clashes: 0, handled: 0, minutes: 0 },
   caseStudies = [],
@@ -442,6 +551,8 @@ export function PricingContent({
 }: {
   familiesCount?: number;
   featureMatrix?: FeatureMatrix;
+  /** The six-row "What's the difference?" summary, from lib/marketing/plan-difference.ts on the server. */
+  planDifference?: PlanDifferenceRow[];
   /** Recorded complete-or-partial runs from public_handled_stats(); below the floor the REAL card is omitted. */
   handledStats?: HandledStatsLike;
   /** The fictional family's brief numbers, computed on the server by lib/marketing/handled-sample.ts. */
@@ -598,6 +709,14 @@ export function PricingContent({
           />
         </section>
 
+        {/* What a family can count on, beside the prices: every line is
+            something the code keeps (see PROMISES). */}
+        <PlanPromises />
+
+        {/* The two paid plans in six plain rows, with the full ~60-row matrix
+            closed underneath it ("See every feature"). */}
+        <PlanDifference rows={planDifference} matrix={featureMatrix} />
+
         {/* What you're paying for — the tier matrix and the three-source
             panel, now BELOW the plan cards: the prices are what a visitor
             comes to /pricing for, so they lead, and the supporting evidence
@@ -625,8 +744,6 @@ export function PricingContent({
             <div className="mt-6">{switching}</div>
           </section>
         )}
-
-        <FeatureMatrixTable matrix={featureMatrix} />
 
         <TrustStrip
           familiesNote={familiesNote(tr, familiesCount, locale.code)}
