@@ -238,13 +238,15 @@ export function DecisionsModule() {
       {addDecision && (
         <AddDecisionModal familyId={familyId} userId={userId}
           onClose={() => setAddDecision(false)}
-          onSaved={(id) => { setSelectedId(id); setAddDecision(false); success(t('decisionsModule.decisionCreated')); }}
+          // Neither table is in the realtime publication, so nothing re-reads on
+          // its own: without this the new decision is saved, toasted and not listed.
+          onSaved={(id) => { setSelectedId(id); setAddDecision(false); void refreshDecisions(); success(t('decisionsModule.decisionCreated')); }}
           onError={toastError} />
       )}
       {addOption && selected && (
         <AddOptionModal familyId={familyId} userId={userId} decisionId={selected.id}
           onClose={() => setAddOption(false)}
-          onSaved={() => { setAddOption(false); success(t('decisionsModule.optionAdded')); }}
+          onSaved={() => { setAddOption(false); void refreshOptions(); success(t('decisionsModule.optionAdded')); }}
           onError={toastError} />
       )}
     </div>

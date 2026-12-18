@@ -90,6 +90,7 @@ export function LocatorModule() {
   const [moreOpen, setMoreOpen] = useState(false);
   useDismissOnEscape(moreOpen, () => setMoreOpen(false));
   const [togglingGeo, setTogglingGeo] = useState<string | null>(null);
+  const [allAlerts, setAllAlerts] = useState(false);
   const historyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
@@ -158,7 +159,11 @@ export function LocatorModule() {
 
   // The held 0516 (above): live location keeps its own sharing rule.
   const visibleEvents = useMemo(() => historyInScope(events ?? [], role, selfMember?.id), [events, role, selfMember]);
-  const alerts = useMemo(() => arrivalAlerts(visibleEvents, 6), [visibleEvents]);
+  // "View all" used to scroll to the rail it already sits in and show nothing
+  // more. It now lifts the cap of six, and is offered only when there is more.
+  const newestAlerts = useMemo(() => arrivalAlerts(visibleEvents, 6), [visibleEvents]);
+  const arrivals = useMemo(() => arrivalAlerts(visibleEvents, Infinity), [visibleEvents]);
+  const alerts = allAlerts ? arrivals : newestAlerts;
   // The day headings follow the reader: two words from the catalogue, the date
   // from the locale.
   const history = useMemo(() => groupHistoryByDay(
@@ -224,6 +229,9 @@ export function LocatorModule() {
     e.preventDefault();
     const lat = Number(placeForm.latitude); const lng = Number(placeForm.longitude);
     if (!placeForm.name.trim()) { toastError(tr('locatorModule.nameIsRequired')); return; }
+    // Number('') is 0: a coordinate left blank was saved as the equator or the
+    // prime meridian. Blank is missing, not zero.
+    if (!placeForm.latitude.trim() || !placeForm.longitude.trim()) { toastError(tr('locatorModule.validCoordinatesAreRequired')); return; }
     if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) { toastError(tr('locatorModule.validCoordinatesAreRequired')); return; }
     setSavingPlace(true);
     const res = await savePlace({ id: placeForm.id || undefined, name: placeForm.name.trim(), icon: placeForm.icon, address: placeForm.address.trim() || null, latitude: lat, longitude: lng, radius_m: Number(placeForm.radius_m) || 150 });
@@ -430,13 +438,17 @@ export function LocatorModule() {
         </a>
       </div>
 
-      {/* Right rail */}
-      <aside className="module-sidebar hidden xl:flex xl:flex-col gap-4" ref={historyRef} id="geofence-history">
+      {/* Right rail. Not hidden below xl: it holds the only geofence switches,
+          place alerts and history there are, and the Location history card
+          above — shown only below xl — scrolls here. */}
+      <aside className="module-sidebar flex flex-col gap-4" ref={historyRef} id="geofence-history">
         {/* Place Alerts */}
         <div className="sidebar-card">
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-semibold">{tr('locator.placeAlerts')}</p>
-            <button onClick={() => historyRef.current?.scrollIntoView({ behavior: 'smooth' })} className="text-xs font-medium text-brand-text hover:underline">{tr('locator.viewAll')}</button>
+            {arrivals.length > newestAlerts.length && (
+              <button onClick={() => setAllAlerts((v) => !v)} aria-expanded={allAlerts} className="text-xs font-medium text-brand-text hover:underline">{allAlerts ? tr('listToggle.showFewer') : tr('locator.viewAll')}</button>
+            )}
           </div>
           <div className="space-y-2.5">
             {alerts.length === 0 ? <p className="text-xs text-muted">{tr('locator.noArrivalsYetToday')}</p> : alerts.map((ev) => {
