@@ -103,4 +103,33 @@ describe('the services hub', () => {
     expect(byName(tree, 'Send Message', 'a').props.href).toBe('/dashboard/messages');
     for (const [, href] of expected) expect(existsSync(`app/(app)${href}/page.tsx`)).toBe(true);
   });
+  it('a guest is offered no card count, upgrade banner or Quick Action for the pages a guest is sent away from', () => {
+    // A guest's Home Safety holds three tools: the Family Map is withheld
+    // (lib/auth/guest-scope.ts), as the sidebar already leaves it out.
+    const guest = hub({ role: 'guest', planLevel: 0 });
+    expect(text(linkTo(guest, '/services/home-safety')!)).toContain('3 Tools');
+    // Finances: billing, wallet, expenses, subscriptions, insurance and the
+    // family CFO are withheld; the rest still count.
+    const financeTotal = text(linkTo(hub({ planLevel: 0 }), '/services/finances')!);
+    resetHookSlots(h.hooks);
+    const financeGuest = text(linkTo(hub({ role: 'guest', planLevel: 0 }), '/services/finances')!);
+    expect(financeTotal).toContain('10 Tools');
+    expect(financeGuest).toContain('4 Tools');
+    // Billing and expenses are withheld, so neither the banner nor Add Expense
+    // leads a guest there; the shared areas stay one tap away.
+    expect(linkTo(guest, '/dashboard/billing?upgrade=1')).toBeUndefined();
+    expect(text(guest)).not.toContain('Upgrade to Plus');
+    expect(linkTo(guest, '/dashboard/expenses')).toBeUndefined();
+    expect(text(guest)).not.toContain('Add Expense');
+    expect(byName(guest, 'Add Event', 'a').props.href).toBe('/dashboard/calendar');
+    expect(byName(guest, 'Send Message', 'a').props.href).toBe('/dashboard/messages');
+  });
+
+  it('a Quick Action whose feature the plan turns Off is not offered, while a locked one still is', () => {
+    const tree = hub({ planLevel: 0, featureTiers: { '/dashboard/messages': 'off', '/dashboard/expenses': 'plus' } });
+    expect(linkTo(tree, '/dashboard/messages')).toBeUndefined();
+    expect(text(tree)).not.toContain('Send Message');
+    expect(byName(tree, 'Add Expense', 'a').props.href).toBe('/dashboard/expenses');
+    expect(byName(tree, 'Add Task', 'a').props.href).toBe('/dashboard/todos');
+  });
 });

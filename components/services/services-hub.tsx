@@ -10,6 +10,8 @@ import { resolveItems } from '@/components/app/nav-shared';
 import { SERVICE_CATEGORIES, navItemsForHrefs } from '@/lib/constants/service-categories';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { isManager } from '@/lib/constants/roles';
+import { isWithheldFromGuest } from '@/lib/auth/guest-scope';
 
 const QUICK_ACTIONS = [
   { href: '/dashboard/calendar', label: 'Add Event', labelKey: 'servicesHub.addEvent', icon: Calendar, tint: 'bg-violet-500/15 text-violet-300' },
@@ -20,7 +22,15 @@ const QUICK_ACTIONS = [
 
 export function ServicesHub() {
   const t = useTranslations();
-  const { planLevel, isSuperAdmin, featureTiers } = useApp();
+  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  // The same role and plan gating the sidebar applies: a guest is not offered
+  // the pages they are sent away from, and an Off feature is not offered at all.
+  const manager = isManager(role);
+  const guest = role === 'guest';
+  const shown = (hrefs: string[]) => resolveItems(navItemsForHrefs(hrefs), featureTiers, planLevel, isSuperAdmin, manager, guest);
+  const quickActions = QUICK_ACTIONS.filter((qa) => shown([qa.href]).length > 0);
+  const billingHref = '/dashboard/billing';
+  const offerUpgrade = planLevel < 2 && !isSuperAdmin && !(guest && isWithheldFromGuest(billingHref));
 
   return (
     <div className="mx-auto w-full max-w-3xl">
@@ -32,7 +42,7 @@ export function ServicesHub() {
       {/* Category cards */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SERVICE_CATEGORIES.map((cat) => {
-          const count = resolveItems(navItemsForHrefs(cat.hrefs), featureTiers, planLevel, isSuperAdmin).length;
+          const count = shown(cat.hrefs).length;
           if (count === 0) return null; // whole category gated Off → hide
           const Icon = cat.icon;
           return (
@@ -64,9 +74,9 @@ export function ServicesHub() {
       </div>
 
       {/* Upgrade banner (hidden once on Plus) */}
-      {planLevel < 2 && !isSuperAdmin && (
+      {offerUpgrade && (
         <Link
-          href="/dashboard/billing?upgrade=1"
+          href={`${billingHref}?upgrade=1`}
           className="mt-4 flex items-center gap-4 rounded-2xl border border-brand/30 bg-brand/5 p-4 transition hover:bg-brand/10"
         >
           <Crown className="h-9 w-9 shrink-0 text-amber-400" />
@@ -84,7 +94,7 @@ export function ServicesHub() {
       <section className="mt-6">
         <h2 className="mb-2 text-sm font-bold">{t('services.quickActions')}</h2>
         <div className="grid grid-cols-4 gap-2 sm:gap-3">
-          {QUICK_ACTIONS.map((qa) => {
+          {quickActions.map((qa) => {
             const Icon = qa.icon;
             return (
               <Link
