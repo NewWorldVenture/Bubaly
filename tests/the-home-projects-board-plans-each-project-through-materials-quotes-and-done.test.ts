@@ -381,12 +381,17 @@ describe('the home projects board', () => {
   });
 
   it('CONTROL-C9004DA53152 CONTROL-B4550E8F0696 the materials and quotes tabs switch the panel', async () => {
-    // Their accessible names are broken (see the defect): this only drives
-    // what each tab shows, never their text.
     seedProject();
     db.seed('project_materials', [{ id: 'mat-1', project_id: 'project-1', name: 'Fence posts' }]);
+    db.seed('project_quotes', [
+      { id: 'quote-1', project_id: 'project-1', contractor_name: 'Bob Builders', status: 'received', amount_cents: 48000 },
+      { id: 'quote-2', project_id: 'project-1', contractor_name: 'Ann Fences', status: 'received', amount_cents: 52000 },
+    ]);
     const tree = await openDetail();
     const [materials, quotes] = tabs(tree);
+    // Each tab is named whole, with its count in a matched pair of brackets.
+    expect(text(materials)).toBe('Materials (1)');
+    expect(text(quotes)).toBe('Quotes (2)');
     expect(materials.props['aria-selected']).toBe(true);
     expect(quotes.props['aria-selected']).toBe(false);
     expect(has(tree, 'Fence posts')).toBe(true);
@@ -394,7 +399,7 @@ describe('the home projects board', () => {
     await click(quotes);
     const onQuotes = screen();
     expect(tabs(onQuotes)[1].props['aria-selected']).toBe(true);
-    expect(has(onQuotes, t('projects.noQuotesYetThreeIsThe'))).toBe(true);
+    expect(has(onQuotes, 'Bob Builders')).toBe(true);
     expect(has(onQuotes, 'Fence posts')).toBe(false);
 
     await click(tabs(onQuotes)[0]);
@@ -473,7 +478,9 @@ describe('the home projects board', () => {
     expect(safe!.props.target).toBe('_blank');
     expect(safe!.props.rel).toBe('noreferrer');
     expect(nodes(safe!.props.children as ReactNode).some((n) => n.type === ExternalLink)).toBe(true);
-    expect(links.some((a) => String(a.props.href ?? '').startsWith('javascript:'))).toBe(false);
+    // A link that is not a safe web link gets no anchor at all, never a dead one.
+    expect(links).toHaveLength(1);
+    expect(nodes(tree).filter((n) => n.type === 'a' && !n.props.href)).toHaveLength(0);
   });
 
   it('CONTROL-EEFF99BF89D7 Edit on a material opens its form filled in and saves the change', async () => {
