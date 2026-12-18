@@ -42,7 +42,8 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 |---|---|---|---|---|
 | PERF-001: the settings page draws its profile card in the first paint | Account B, 2026-12-18 20:10 UTC | #1162 | Open draft, on hold. #1273 (mobile fixes) changes `components/marketing/profile-nudge.tsx` and #1238 (guest passes) changes `app/(app)/dashboard/settings/page.tsx`. This PR waits until both have merged, then takes main and reruns CI before it merges. | None |
 | PERF-001: the admin console prefetches a link on intent, not on load | Released | None. The commit was never pushed and was lost with an old container. | Stopped. #1273 changes `components/admin/admin-shell.tsx`, and #1243 (marketing bots) changed `app/(app)/admin/marketing/marketing-subnav.tsx`. | None |
-| PERF-001: the grocery list holds its layout while it loads | Account B, 2026-12-18 20:10 UTC | None yet. The change was lost uncommitted. | Not restarted; waiting on the owner. `components/modules/shopping-module.tsx` is also changed by #1258 and #1246. | None |
+| PERF-001: the grocery list holds its layout while it loads | Released | None. The change was lost uncommitted. | Stopped: grocery is Account A's growth work (#1258 changes `components/modules/shopping-module.tsx`). | None |
+| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Account B, 2026-12-18 20:13 UTC | Not opened yet | In progress: `components/concierge/working-on.tsx` only | None |
 | Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
 | Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
 
