@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "No se ha podido eliminar esa póliza.",
   "actions.couldNotDeleteThatRecord": "No se pudo eliminar ese registro.",
   "actions.missingSubmission": "Falta el envío.",
+  "actions.onlyAParentOrAdultCanManageApps": "Solo un padre, una madre o un adulto puede gestionar las apps del hogar.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Solo se puede impugnar un veredicto rechazado o marcado como «necesita mejorar».",
   "actions.onlyTheSubmitterCanDisputeThat": "Solo la persona que entregó esta tarea, o un padre o madre, puede impugnar el veredicto.",
   "actions.submissionNotFound": "No se ha encontrado el envío.",

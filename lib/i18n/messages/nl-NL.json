@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "Kan die polis niet verwijderen.",
   "actions.couldNotDeleteThatRecord": "Kan dat record niet verwijderen.",
   "actions.missingSubmission": "Inzending ontbreekt.",
+  "actions.onlyAParentOrAdultCanManageApps": "Alleen een ouder of volwassene kan de apps van het huishouden beheren.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Alleen een afgewezen oordeel of een oordeel „moet beter“ kan worden aangevochten.",
   "actions.onlyTheSubmitterCanDisputeThat": "Alleen degene die deze taak heeft ingeleverd, of een ouder, kan het oordeel aanvechten.",
   "actions.submissionNotFound": "Inzending niet gevonden.",

@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "Impossibile eliminare quella polizza.",
   "actions.couldNotDeleteThatRecord": "Impossibile eliminare quel record.",
   "actions.missingSubmission": "Invio mancante.",
+  "actions.onlyAParentOrAdultCanManageApps": "Solo un genitore o un adulto può gestire le app della famiglia.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Si può contestare solo un verdetto respinto o segnato come «da migliorare».",
   "actions.onlyTheSubmitterCanDisputeThat": "Solo chi ha consegnato questa faccenda, o un genitore, può contestare il verdetto.",
   "actions.submissionNotFound": "Invio non trovato.",
