@@ -22,7 +22,8 @@ describe('Bubaly Bot leads the homepage', () => {
     const hero = page.slice(page.indexOf('<h1'), page.indexOf('<BotCapabilities />'));
     expect(hero).toContain("t('botHome.titleLine1')");
     expect(hero).toContain('<PrimaryLink href="/signup">');
-    expect(hero).toContain('href="#what-bubaly-bot-does"');
+    // The second button is the in-browser preview, a real result before signup.
+    expect(hero).toContain('href="#try-bubaly"');
     expect(hero).toContain('<BotChatMockup');
     expect(band).toContain('id="what-bubaly-bot-does"');
   });

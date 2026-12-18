@@ -75,11 +75,11 @@ test('the mobile menu becomes usable when its client code is ready', async ({ br
 });
 
 
-test('Get started reaches the welcome page before sign-in', async ({ page }) => {
+test('Get started goes straight to sign-up', async ({ page }) => {
+  // The header used to stop at /welcome, a screen with one button on it. It
+  // now goes straight to /signup; /welcome itself still works for old links.
   await page.getByRole('link', { name: /get started/i }).first().click();
-  await expect(page).toHaveURL(/\/welcome$/);
-  await expect(page.getByRole('heading', { name: 'Welcome to Bubaly' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Get started', exact: true })).toHaveAttribute('href', '/signup');
+  await expect(page).toHaveURL(/\/signup$/);
 });
 
 test('each homepage feature leads to its existing detail card', async ({ page }) => {

@@ -1,4 +1,5 @@
-import { Bot } from 'lucide-react';
+import Link from 'next/link';
+import { Bot, Sparkles } from 'lucide-react';
 import {
   Container,
   GradientText,
@@ -6,8 +7,8 @@ import {
   Pill,
   PlatformBadges,
   PrimaryLink,
-  WatchDemoLink,
 } from '@/components/marketing/visual-mocks';
+import { TryBubalySection } from '@/components/marketing/try-bubaly';
 import { SiteStructuredData } from '@/components/marketing/structured-data';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
 import { FamilyOfBots } from '@/components/marketing/family-of-bots';
@@ -37,7 +38,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Bubaly Bot leads. Section order: the bot hero with a sample conversation →
-// what it can do (one card per area, each backed by real assistant tools) →
+// "Try Bubaly now" (#try-bubaly: paste a week or a school email and see what
+// Bubaly would do, in the browser, before any signup; the hero's second button
+// jumps here) → what it can do (one card per area, each backed by real assistant tools) →
 // three steps to a first answer → what it does alone and what always waits
 // for a parent (DecisionsBand, read from the trust engine) → the Family of
 // Bots story and the handled-week proof → Bot Studio (built, not yet switched
@@ -65,7 +68,13 @@ export default async function HomePage() {
 
             <div className="mt-7 flex flex-col items-stretch gap-3 xs:flex-row xs:items-center xs:justify-center lg:justify-start">
               <PrimaryLink href="/signup">{t('botHome.ctaPrimary')}</PrimaryLink>
-              <WatchDemoLink href="#what-bubaly-bot-does">{t('botHome.ctaSecondary')}</WatchDemoLink>
+              <Link
+                href="#try-bubaly"
+                className="inline-flex h-12 items-center justify-center gap-2.5 rounded-lg border border-white/15 bg-white/[0.025] px-7 text-sm font-semibold text-white transition hover:bg-white/[0.07]"
+              >
+                <Sparkles aria-hidden="true" className="h-5 w-5" />
+                {t('botHome.ctaTry')}
+              </Link>
             </div>
             <p className="mx-auto mt-4 max-w-[540px] text-xs leading-5 text-white/60 lg:mx-0">{t('botHome.trialNote')}</p>
             <div className="mt-6 flex justify-center lg:justify-start">
@@ -79,38 +88,43 @@ export default async function HomePage() {
         </section>
       </Container>
 
-      {/* ── 2. What Bubaly Bot does ── */}
+      {/* ── 2. Try Bubaly now: a real result before signup ── */}
+      <Container className="max-w-[1440px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10">
+        <TryBubalySection />
+      </Container>
+
+      {/* ── 3. What Bubaly Bot does ── */}
       <BotCapabilities />
 
-      {/* ── 3. How it works ── */}
+      {/* ── 4. How it works ── */}
       <BotHowItWorks />
 
-      {/* ── 4. Handles the routine, asks about the rest ── */}
+      {/* ── 5. Handles the routine, asks about the rest ── */}
       <DecisionsBand />
 
-      {/* ── 5. Family of Bots story + handled-week proof ── */}
+      {/* ── 6. Family of Bots story + handled-week proof ── */}
       <FamilyOfBots />
       <HandledLedger />
 
-      {/* ── 6. Bot Studio ── */}
+      {/* ── 7. Bot Studio ── */}
       <BotStudioBand />
 
-      {/* ── 7. Six outcomes ── */}
+      {/* ── 8. Six outcomes ── */}
       <HeroOutcomes />
 
-      {/* ── 8. Kitchen Mode ── */}
+      {/* ── 9. Kitchen Mode ── */}
       <KitchenModeBand />
 
-      {/* ── 9. Switching ── */}
+      {/* ── 10. Switching ── */}
       <SwitchingBand />
 
-      {/* ── 10. Real families (renders nothing until something is published) ── */}
+      {/* ── 11. Real families (renders nothing until something is published) ── */}
       <SocialProofBand />
 
-      {/* ── 11. Closing call to action + pricing line ── */}
+      {/* ── 12. Closing call to action + pricing line ── */}
       <BotFinalCta />
 
-      {/* ── 12. Answers + structured data ── */}
+      {/* ── 13. Answers + structured data ── */}
       <MarketingAeoSection
         path="/"
         name="Bubaly"

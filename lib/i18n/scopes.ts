@@ -113,6 +113,9 @@ export const MARKETING_SCOPE = [
   // learned to follow an expression-keyed call to the module its identifier
   // comes from — the same shape `consentUi` above was hand-listed for.
   'contactTopic',
+  // The homepage's "Try Bubaly now" preview (components/marketing/try-bubaly.tsx),
+  // a client component: its labels, group names and questions back.
+  'tryBubaly',
 ] as const;
 
 /** Sign-in, sign-up and the consent screens. */
