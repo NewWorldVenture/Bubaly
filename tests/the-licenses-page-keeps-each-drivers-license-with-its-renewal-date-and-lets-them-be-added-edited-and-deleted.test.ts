@@ -175,7 +175,8 @@ describe('the licenses page', () => {
     const pat = text(card(tree, 'Pat Rivera'));
     expect(pat).toContain('CA · Class C');
     expect(pat).toContain('#D1234567');
-    expect(pat).toContain('Oct 30');
+    // A licence runs for years: the expiry is shown with its year.
+    expect(pat).toContain('Exp Oct 30, 2026');
     expect(pat).toContain('Renew in 18d');
     const sam = text(card(tree, 'Sam Okafor'));
     expect(sam).toContain('—');
@@ -245,6 +246,7 @@ describe('the licenses page', () => {
 
   it('CONTROL-D615E45D4C8B the Delete button on a licence deletes that licence, and shows the reason when the delete is refused', async () => {
     await click(byName(card(screen(), 'Sam Okafor'), t('licensesClient.delete'), 'button'));
+    expect(asked).toEqual([{ title: 'Delete “Sam Okafor”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('licensesClient.delete') }]);
     expect(actions.deleteLicenseAction.mock.calls).toEqual([['license-2']]);
     expect(actions.saveLicenseAction).not.toHaveBeenCalled();
     expect(alerts(screen())).toEqual([]);
@@ -254,6 +256,14 @@ describe('the licenses page', () => {
     expect(actions.deleteLicenseAction.mock.calls).toEqual([['license-2'], ['license-1']]);
     expect(alerts(screen())).toEqual(['Could not delete that record.']);
     expect(dialogs(screen())).toHaveLength(0);
+  });
+
+  it('the Delete button on a licence asks first, naming the holder, and deletes nothing when the answer is no', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(screen(), 'Pat Rivera'), t('licensesClient.delete'), 'button'));
+    expect(asked.map((request) => request.title)).toEqual(['Delete “Pat Rivera”?']);
+    expect(actions.deleteLicenseAction).not.toHaveBeenCalled();
+    expect(alerts(screen())).toEqual([]);
   });
 
   describe('the licence dialog', () => {
@@ -295,6 +305,30 @@ describe('the licenses page', () => {
       const refused = screen();
       expect(dialogTitles(refused)).toEqual([t('dialogTitle.addLicense')]);
       expect(alerts(refused)).toEqual(['Could not save that license.']);
+    });
+
+    it('a refused save says why inside the dialog, once, and Cancel takes the message away with it', async () => {
+      actions.saveLicenseAction.mockRejectedValueOnce(new Error('Could not save that license.'));
+      const form = formIn(await openEdit('Pat Rivera'));
+      await post(form, new Map([[field(form, t('licensesClient.state')), 'NV']]));
+      const refused = screen();
+      // One message on the whole screen, and it is in the dialog being looked at.
+      expect(alerts(refused)).toEqual(['Could not save that license.']);
+      expect(alerts(dialog(refused))).toEqual(['Could not save that license.']);
+
+      await click(byName(formIn(refused), t('licensesClient.cancel'), 'button'));
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(alerts(screen())).toEqual([]);
+    });
+
+    it('a refused delete is reported on the page, and is not carried into a dialog opened afterwards', async () => {
+      actions.deleteLicenseAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+      await click(byName(card(screen(), 'Pat Rivera'), t('licensesClient.delete'), 'button'));
+      expect(alerts(screen())).toEqual(['Could not delete that record.']);
+
+      const open = await openAdd();
+      expect(dialogTitles(open)).toEqual([t('dialogTitle.addLicense')]);
+      expect(alerts(open)).toEqual([]);
     });
 
     it('CONTROL-4DF5B9FDABC7 an edit carries the id of the licence being edited so the save updates it, and a new licence carries none', async () => {
