@@ -9,16 +9,17 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MemberRole } from '@/lib/constants/roles';
 import { ROLE_ORDER } from '@/lib/constants/roles';
 import {
-  BOT_AVATARS, BOT_FOCUS_AREAS, BOT_TONES, ROLE_LEVEL_DEFAULT, defaultBotName, isPermissionLevel,
-  type BotAvatar, type BotFocusArea, type BotTone,
+  BOT_AVATARS, BOT_COLORS, BOT_FOCUS_AREAS, BOT_SHAPES, BOT_TONES, ROLE_LEVEL_DEFAULT, defaultBotName, isPermissionLevel,
+  type BotAvatar, type BotColor, type BotFocusArea, type BotShape, type BotTone,
 } from './options';
+import { BOT_IMAGE_BUCKET, isBotImagePath } from './image';
 import type { BotPatch, MemberBotRecord } from './policy';
 
 type Db = SupabaseClient;
 type Row = Record<string, unknown>;
 
 export const BOT_COLUMNS = [
-  'id', 'family_id', 'member_id', 'display_name', 'avatar', 'tone', 'focus_areas', 'permission_level',
+  'id', 'family_id', 'member_id', 'display_name', 'avatar', 'shape', 'color', 'image_path', 'tone', 'focus_areas', 'permission_level',
   'permission_ceiling', 'member_can_edit', 'paused', 'share_free_busy', 'personalized_at', 'member_setup_at',
   'retired_at', 'updated_at',
 ].join(', ');
@@ -41,6 +42,9 @@ export function toRecord(row: Row): MemberBotRecord {
     memberId: str(row.member_id),
     displayName: str(row.display_name),
     avatar: ((BOT_AVATARS as readonly string[]).includes(avatar) ? avatar : '🤖') as BotAvatar,
+    shape: ((BOT_SHAPES as readonly string[]).includes(str(row.shape)) ? str(row.shape) : 'bot') as BotShape,
+    color: ((BOT_COLORS as readonly string[]).includes(str(row.color)) ? str(row.color) : 'violet') as BotColor,
+    imagePath: isBotImagePath(row.image_path, str(row.family_id), str(row.member_id)) ? String(row.image_path) : null,
     tone: ((BOT_TONES as readonly string[]).includes(tone) ? tone : 'warm') as BotTone,
     focusAreas: (Array.isArray(row.focus_areas) ? row.focus_areas : [])
       .filter((a): a is BotFocusArea => typeof a === 'string' && (BOT_FOCUS_AREAS as readonly string[]).includes(a)),
@@ -156,13 +160,33 @@ export async function writeBotPatch(db: Db, bot: MemberBotRecord, patch: BotPatc
  * whether member_bot_identities exists). Returns whether the bot is retired.
  */
 export async function retireMemberBot(db: Db, familyId: string, memberId: string, now = new Date()): Promise<boolean> {
-  const { data, error } = await db.from('family_os_member_bots').select('id, retired_at')
+  const { data, error } = await db.from('family_os_member_bots').select('id, retired_at, image_path')
     .eq('family_id', familyId).eq('member_id', memberId).maybeSingle();
   if (error) return false;
   if (!data) return true; // no bot, nothing left acting for them
-  if ((data as Row).retired_at) return true;
+  const imagePath = (data as Row).image_path;
+  if ((data as Row).retired_at) {
+    await removeBotImage(db, familyId, memberId, imagePath);
+    return true;
+  }
   const done = await db.from('family_os_member_bots')
-    .update({ paused: true, retired_at: now.toISOString(), share_free_busy: false })
+    .update({ paused: true, retired_at: now.toISOString(), share_free_busy: false, image_path: null })
     .eq('family_id', familyId).eq('member_id', memberId).select('id');
-  return !done.error && (done.data ?? []).length > 0;
+  const retired = !done.error && (done.data ?? []).length > 0;
+  if (retired) await removeBotImage(db, familyId, memberId, imagePath);
+  return retired;
+}
+
+/**
+ * Delete a stored bot picture. Best effort: a picture left behind is only
+ * readable by the family it belongs to, so a failed delete never blocks the
+ * step that asked for it. Paths that are not this member's are never touched.
+ */
+export async function removeBotImage(db: Db, familyId: string, memberId: string, path: unknown): Promise<void> {
+  if (!isBotImagePath(path, familyId, memberId)) return;
+  try {
+    await db.storage.from(BOT_IMAGE_BUCKET).remove([String(path)]);
+  } catch {
+    // left for the family to see only; nothing else to do here
+  }
 }

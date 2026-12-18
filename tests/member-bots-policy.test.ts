@@ -9,7 +9,7 @@ import { decideBotEdit, editRights, needsOwnSetup, type MemberBotRecord } from '
 
 const NOW = new Date('2026-12-18T15:00:00Z');
 const bot = (over: Partial<MemberBotRecord> = {}): MemberBotRecord => ({
-  id: 'b1', familyId: 'f', memberId: 'kid', displayName: "Leo's Bubaly", avatar: '🤖', tone: 'warm',
+  id: 'b1', familyId: 'f', memberId: 'kid', displayName: "Leo's Bubaly", avatar: '🤖', shape: 'bot', color: 'violet', imagePath: null, tone: 'warm',
   focusAreas: [], permissionLevel: 'observe', parentLimit: null, memberCanEdit: true, paused: false,
   shareFreeBusy: false, personalizedAt: null, memberSetupAt: null, retiredAt: null, updatedAt: '2026-12-18T14:00:00Z',
   ...over,
@@ -101,5 +101,28 @@ describe('names and leftovers', () => {
     expect(needsOwnSetup(bot({ memberSetupAt: NOW.toISOString() }))).toBe(false);
     expect(needsOwnSetup(bot({ retiredAt: NOW.toISOString() }))).toBe(false);
     expect(needsOwnSetup(null)).toBe(false);
+  });
+});
+
+describe('a bot\'s look: shape, color and picture', () => {
+  it('the member picks a shape and color; unknown ones are refused', () => {
+    expect(decideBotEdit(kidActor, kid, bot(), { shape: 'crown', color: 'midnight' }, NOW))
+      .toEqual({ ok: true, patch: { shape: 'crown', color: 'midnight' } });
+    expect(decideBotEdit(kidActor, kid, bot(), { shape: 'dragon' }, NOW)).toEqual({ ok: false, reason: 'bad_look' });
+    expect(decideBotEdit(kidActor, kid, bot(), { color: 'plaid' }, NOW)).toEqual({ ok: false, reason: 'bad_look' });
+  });
+
+  it('a locked child still changes the look, like the face', () => {
+    expect(decideBotEdit(kidActor, kid, bot({ memberCanEdit: false }), { shape: 'leaf', color: 'green' }, NOW))
+      .toEqual({ ok: true, patch: { shape: 'leaf', color: 'green' } });
+  });
+
+  it('removing a picture clears it, and only someone who may change the look can', () => {
+    const withPicture = bot({ imagePath: 'f/kid/abcdef1234.webp' });
+    expect(decideBotEdit(kidActor, kid, withPicture, { removeImage: true }, NOW)).toEqual({ ok: true, patch: { image_path: null } });
+    expect(decideBotEdit(parent, kid, withPicture, { removeImage: true }, NOW)).toEqual({ ok: true, patch: { image_path: null } });
+    expect(decideBotEdit(adultSelf, kid, withPicture, { removeImage: true }, NOW)).toEqual({ ok: false, reason: 'not_allowed' });
+    expect(decideBotEdit(parent, dad, bot({ memberId: 'dad', imagePath: 'f/dad/abcdef1234.webp' }), { color: 'teal' }, NOW))
+      .toEqual({ ok: false, reason: 'not_allowed' });
   });
 });

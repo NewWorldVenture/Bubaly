@@ -20,6 +20,12 @@
 --      gets the same bot back, paused off and asked to set it up again.
 --   4. Role changes keep the bot inside its new limits: the level comes down
 --      to the new role's cap and any area the role may not use is dropped.
+--   5. A bot has a look: a character shape and a color, or a picture the
+--      member brings. Pictures go in the private bucket member-bot-avatars,
+--      one folder per family and member, WebP only and at most 512 KB. There
+--      are no storage policies for signed-in users: only the server writes,
+--      and it hands out short-lived signed links to the member and their
+--      parents, so a child's picture is never visible outside the family.
 --
 -- The database is the floor: a CHECK for every choice, and a trigger that
 -- refuses a level above the role's cap or a parent's limit, or an area the
@@ -38,14 +44,20 @@ alter table public.family_os_member_bots
   add column if not exists member_can_edit boolean not null default true,
   add column if not exists personalized_at timestamptz,
   add column if not exists member_setup_at timestamptz,
-  add column if not exists retired_at timestamptz;
+  add column if not exists retired_at timestamptz,
+  add column if not exists shape text not null default 'bot',
+  add column if not exists color text not null default 'violet',
+  add column if not exists image_path text;
 
 alter table public.family_os_member_bots
   drop constraint if exists family_os_member_bot_avatar,
   drop constraint if exists family_os_member_bot_tone,
   drop constraint if exists family_os_member_bot_focus,
   drop constraint if exists family_os_member_bot_ceiling,
-  drop constraint if exists family_os_member_bot_retired_is_paused;
+  drop constraint if exists family_os_member_bot_retired_is_paused,
+  drop constraint if exists family_os_member_bot_shape,
+  drop constraint if exists family_os_member_bot_color,
+  drop constraint if exists family_os_member_bot_image_path;
 alter table public.family_os_member_bots
   add constraint family_os_member_bot_avatar
     check (avatar in ('🤖','🦊','🐻','🦉','🐱','🐶','🦄','🐼','🚀','🌟','🌈','🎨')),
@@ -59,7 +71,14 @@ alter table public.family_os_member_bots
     check (permission_ceiling is null
       or permission_ceiling in ('observe','recommend','draft','execute_with_approval','preauthorized')),
   add constraint family_os_member_bot_retired_is_paused
-    check (retired_at is null or paused);
+    check (retired_at is null or paused),
+  add constraint family_os_member_bot_shape
+    check (shape in ('bot','spark','orbit','leaf','crown','headphones')),
+  add constraint family_os_member_bot_color
+    check (color in ('violet','teal','amber','blue','pink','green','coral','midnight')),
+  add constraint family_os_member_bot_image_path
+    check (image_path is null
+      or image_path ~ ('^' || family_id::text || '/' || member_id::text || '/[0-9a-z-]{8,64}\.webp$'));
 
 comment on column public.family_os_member_bots.permission_ceiling is
   'A parent''s limit on a child''s or teen''s bot level. Null: the role''s own cap.';
@@ -67,6 +86,8 @@ comment on column public.family_os_member_bots.member_can_edit is
   'False: a parent locked a child''s or teen''s bot; the member may change only its face.';
 comment on column public.family_os_member_bots.member_setup_at is
   'When the member themselves finished their bot setup step. Null: they are asked to.';
+comment on column public.family_os_member_bots.image_path is
+  'The member''s own picture for the bot, in the private member-bot-avatars bucket. Null: the drawn character.';
 comment on column public.family_os_member_bots.retired_at is
   'Set when the member left the family. The bot is paused and its addresses released.';
 
@@ -264,3 +285,12 @@ update public.family_os_member_bots b
    set paused = true, retired_at = coalesce(b.retired_at, now()), share_free_busy = false
   from public.family_members m
  where m.id = b.member_id and m.is_active is not true and b.retired_at is null;
+
+-- ── 5. pictures members bring for their bot ─────────────────────────────────
+-- Private, WebP only, 512 KB. No policies on storage.objects for this bucket:
+-- signed-in users cannot list, read or write it directly. The server writes
+-- with the service role and signs short-lived links (lib/member-bots/image.ts).
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('member-bot-avatars', 'member-bot-avatars', false, 524288, array['image/webp'])
+on conflict (id) do update
+  set public = false, file_size_limit = 524288, allowed_mime_types = array['image/webp'];

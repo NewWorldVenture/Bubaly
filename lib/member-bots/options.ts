@@ -24,6 +24,16 @@ export type BotTone = (typeof BOT_TONES)[number];
 export const BOT_AVATARS = ['🤖', '🦊', '🐻', '🦉', '🐱', '🐶', '🦄', '🐼', '🚀', '🌟', '🌈', '🎨'] as const;
 export type BotAvatar = (typeof BOT_AVATARS)[number];
 
+/**
+ * The bot's character: the same rounded robot for everyone, with one of these
+ * on top and in one of these colors (components/member-bots/bot-character.tsx
+ * draws them). A picture the member uploads takes the character's place.
+ */
+export const BOT_SHAPES = ['bot', 'spark', 'orbit', 'leaf', 'crown', 'headphones'] as const;
+export type BotShape = (typeof BOT_SHAPES)[number];
+export const BOT_COLORS = ['violet', 'teal', 'amber', 'blue', 'pink', 'green', 'coral', 'midnight'] as const;
+export type BotColor = (typeof BOT_COLORS)[number];
+
 /** What the bot helps its member with. */
 export const BOT_FOCUS_AREAS = [
   'calendar', 'reminders', 'school', 'homework', 'chores', 'activities',

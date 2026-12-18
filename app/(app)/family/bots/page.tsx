@@ -10,6 +10,7 @@ import { ErrorState } from '@/components/ui/states';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils/cn';
 import { listMemberBotsAction, type MemberBotView } from '@/app/(app)/family/bot-actions';
+import { BotCharacter } from '@/components/member-bots/bot-character';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -43,7 +44,7 @@ export default async function FamilyBotsPage() {
       />
       <SectionCard title={parent ? t('memberBots.everyonesBots') : t('memberBots.yourBot')}>
         {res.bots.length > 0 ? (
-          <ul className="grid gap-3 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
             {res.bots.map((view) => <BotRow key={view.member.id} view={view} t={t} />)}
           </ul>
         ) : <MiniEmpty icon={Bot} text={t('memberBots.noBots')} />}
@@ -78,7 +79,7 @@ function BotRow({ view, t }: { view: MemberBotView; t: T }) {
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-border bg-surface/40 p-4">
       <div className="flex items-start gap-3">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand/10 text-3xl" aria-hidden>{bot.avatar}</span>
+        <BotCharacter shape={bot.shape} color={bot.color} face={bot.avatar} imageUrl={view.imageUrl} size={60} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{bot.displayName}</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
