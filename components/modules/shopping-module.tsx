@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils/cn';
 import type { Tables } from '@/lib/database.types';
 import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 import { groceryCategoryLabel } from '@/lib/i18n/grocery-category';
+import { safeWebLink } from '@/lib/utils/safe-link';
 
 type GroceryList = Tables<'grocery_lists'>;
 type GroceryItem = Tables<'grocery_items'>;
@@ -372,7 +373,7 @@ export function ShoppingModule() {
                       </Button>
                     )}
                     {instacartReady && (
-                      <a href={instacartReady.url} target="_blank" rel="noreferrer noopener"
+                      <a href={safeWebLink(instacartReady.url) ?? undefined} target="_blank" rel="noreferrer noopener"
                         className="inline-flex items-center gap-1 rounded-xl border border-brand/60 bg-brand/10 px-2.5 py-1.5 text-xs font-semibold hover:bg-brand/20 transition">
                         <ExternalLink className="h-3.5 w-3.5" />
                         {' '}{instacartReady.mode === 'list' ? t('shoppingModule.openYourInstacartList') : t('shoppingModule.searchOnInstacart')}
