@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Gift, Users, TrendingUp, DollarSign } from 'lucide-react';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { createServiceClient } from '@/lib/supabase/server';
 import { loadAdminReferralSummary } from '@/lib/referrals/admin-summary';
 import { Card } from '@/components/ui/card';
@@ -8,7 +9,10 @@ import { ErrorState } from '@/components/ui/states';
 import { fmtMoney, fmtDate } from '@/lib/utils/format';
 import { getReferralConfigResult } from '@/lib/referrals/server';
 import { ReferralSettingsForm } from './settings-form';
-import { saveReferralConfigAction } from './actions';
+import { GuestPassSettingsForm } from './guest-pass-settings-form';
+import { saveGuestPassConfigAction, saveReferralConfigAction } from './actions';
+import { getGuestPassConfigResult } from '@/lib/referrals/guest-passes';
+import type { GuestPassConfig } from '@/lib/referrals/guest-passes-core';
 import { getTranslations } from '@/lib/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,6 +20,45 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('referrals.referrals'), robots: { index: false } };
 }
 export const dynamic = 'force-dynamic';
+
+/**
+ * How many guest passes have been given, site-wide. null when the count could
+ * not be read: an unreadable count is shown as a dash, never as 0.
+ * guest_pass_redemptions is newer than the generated types, so it is reached
+ * through the untyped client.
+ */
+async function countGuestPassesGiven(supabase: SupabaseClient): Promise<number | null> {
+  try {
+    const { count, error } = await supabase.from('guest_pass_redemptions').select('id', { count: 'exact', head: true });
+    if (error || typeof count !== 'number') {
+      if (error) console.error('[admin-marketing-referrals] guest pass count failed', error);
+      return null;
+    }
+    return count;
+  } catch (cause) {
+    console.error('[admin-marketing-referrals] guest pass count threw', cause);
+    return null;
+  }
+}
+
+/**
+ * The guest pass settings, or null when they could not be read. A failed read
+ * hides only the guest pass form (so nobody saves over settings they cannot
+ * see); the referral settings and activity still render.
+ */
+async function readGuestPassConfig(supabase: Parameters<typeof getGuestPassConfigResult>[0]): Promise<GuestPassConfig | null> {
+  try {
+    const result = await getGuestPassConfigResult(supabase);
+    if (result.error) {
+      console.error('[admin-marketing-referrals] guest pass settings read failed', result.error);
+      return null;
+    }
+    return result.config;
+  } catch (cause) {
+    console.error('[admin-marketing-referrals] guest pass settings read threw', cause);
+    return null;
+  }
+}
 
 async function ReadFailure() {
   const t = await getTranslations();
@@ -32,6 +75,10 @@ export default async function AdminReferralsPage() {
   const t = await getTranslations();
   try {
     const supabase = createServiceClient();
+    const guestPassReads = Promise.all([
+      readGuestPassConfig(supabase),
+      countGuestPassesGiven(supabase as unknown as SupabaseClient),
+    ]);
     const [configResult, referralsResult] = await Promise.all([
       getReferralConfigResult(supabase),
       loadAdminReferralSummary(supabase),
@@ -40,6 +87,7 @@ export default async function AdminReferralsPage() {
       console.error('[admin-marketing-referrals] referral read failed', configResult.error ?? referralsResult.error);
       return <ReadFailure />;
     }
+    const [guestPassConfig, guestPassesGiven] = await guestPassReads;
     const config = configResult.config;
     const summary = referralsResult.data;
     const rows = summary.recent;
@@ -108,6 +156,16 @@ export default async function AdminReferralsPage() {
             <Card>
               <h2 className="mb-4 text-base font-semibold">{t('adminMarketingReferrals.programSettings')}</h2>
               <ReferralSettingsForm config={config} action={saveReferralConfigAction} />
+            </Card>
+
+            <Card>
+              <h2 className="mb-1 text-base font-semibold">{t('adminGuestPassSettings.guestPasses')}</h2>
+              <p className="mb-4 text-xs text-muted">{t('adminGuestPassSettings.guestPassesGiven', { given: guestPassesGiven === null ? '—' : guestPassesGiven.toLocaleString() })}</p>
+              {guestPassConfig ? (
+                <GuestPassSettingsForm config={guestPassConfig} action={saveGuestPassConfigAction} />
+              ) : (
+                <ErrorState message={t('adminGuestPassSettings.couldNotLoadGuestPassSettings')} />
+              )}
             </Card>
 
             <Card>

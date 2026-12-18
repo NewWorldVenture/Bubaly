@@ -132,6 +132,14 @@ export async function applyReferralCode(input: {
   if (!codeRow) return { ok: false, reason: 'That referral code was not found.', code: 'not_found' };
   if (codeRow.family_id === input.referredFamilyId) return { ok: false, reason: 'You cannot use your own referral code.', code: 'own_code' };
 
+  // No self-referral through a second household: a person who is, or was, in
+  // the referring family cannot use its code for another family they are in.
+  // Both sides of the reward are real Stripe credit, so this is checked on the
+  // members, not just the family ids.
+  const sharedMember = await familiesShareAMember(service, codeRow.family_id, input.referredFamilyId);
+  if (sharedMember === null) return lookupFailed;
+  if (sharedMember) return { ok: false, reason: 'You cannot use your own referral code.', code: 'own_code' };
+
   // One referral per referred family (enforced by a unique constraint too).
   const { data: already, error: alreadyError } = await service.from('referrals').select('id').eq('referred_family_id', input.referredFamilyId).maybeSingle();
   if (alreadyError) {
@@ -193,6 +201,30 @@ export async function applyReferralCode(input: {
     return { ok: false, reason: 'We could not apply that referral code right now. Please try again.', code: 'write_failed' };
   }
   return { ok: true };
+}
+
+/**
+ * Does any account belong (now or in the past) to both families? null when the
+ * membership could not be read, which the caller treats as a failed lookup.
+ */
+export async function familiesShareAMember(service: DB, referrerFamilyId: string, referredFamilyId: string): Promise<boolean | null> {
+  const { data, error } = await service
+    .from('family_members')
+    .select('family_id, user_id')
+    .in('family_id', [referrerFamilyId, referredFamilyId]);
+  if (error) {
+    console.error('[referrals/server] membership read failed', { referrerFamilyId, referredFamilyId, error });
+    return null;
+  }
+  const referrerUsers = new Set<string>();
+  const referredUsers = new Set<string>();
+  for (const row of data ?? []) {
+    if (!row.user_id) continue;
+    if (row.family_id === referrerFamilyId) referrerUsers.add(row.user_id);
+    else if (row.family_id === referredFamilyId) referredUsers.add(row.user_id);
+  }
+  for (const user of referredUsers) if (referrerUsers.has(user)) return true;
+  return false;
 }
 
 /**

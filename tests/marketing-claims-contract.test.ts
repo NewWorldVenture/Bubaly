@@ -38,6 +38,7 @@ const FILES = [
   'app/(marketing)/pricing/pricing-content.tsx',
   'lib/marketing/value.ts',
   'app/(marketing)/terms/page.tsx',
+  'app/(marketing)/terms/guest-passes/page.tsx',
   'app/(marketing)/privacy/page.tsx',
 ];
 

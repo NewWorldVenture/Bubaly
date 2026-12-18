@@ -11,6 +11,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { REFERRAL_COOKIE, REFERRAL_SIGNUP_SOURCE, referralCodeFromSignup } from '@/lib/referrals/core';
 import { applyReferralCode } from '@/lib/referrals/server';
+import { grantGuestPass } from '@/lib/referrals/guest-passes';
 
 export type SignupReferralOutcome =
   | { outcome: 'none' }
@@ -39,6 +40,8 @@ export async function captureSignupReferral(input: {
   referredEmail: string | null;
   /** `auth.user.user_metadata.referral_code`, written by the email signup form. */
   metadataCode?: unknown;
+  /** The account finishing onboarding; a guest pass is one per account as well as one per family. */
+  redeemedBy?: string | null;
 }): Promise<SignupReferralOutcome> {
   const code = referralCodeFromSignup({ cookieCode: await readCookieCode(), metadataCode: input.metadataCode });
   if (!code) return { outcome: 'none' };
@@ -58,12 +61,17 @@ export async function captureSignupReferral(input: {
 
   if (result.ok) {
     await clearCookie();
+    // A family that arrived through a link may get a guest pass (extra trial
+    // days). The database decides, and answers a replay as already used.
+    await grantGuestPass({ referredFamilyId: input.referredFamilyId, redeemedBy: input.redeemedBy ?? null });
     return { outcome: 'applied', code };
   }
   if (result.code === 'already_referred') {
     // A replayed finalization, or a family that typed the code by hand first.
-    // Either way the referral exists; the cookie has done its job.
+    // Either way the referral exists; the cookie has done its job. A replay
+    // whose first run could not grant the pass gets one more try.
     await clearCookie();
+    await grantGuestPass({ referredFamilyId: input.referredFamilyId, redeemedBy: input.redeemedBy ?? null });
     return { outcome: 'already_referred', code };
   }
   // Unknown code, own code, paused program, or a write failure: leave the
