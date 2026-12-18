@@ -18,6 +18,7 @@ import { listTools } from '@/lib/ai/tools/registry';
 import type { AISettings } from '@/lib/ai/family-settings';
 import type { ApprovalCardData } from '@/lib/approvals/card-data';
 import { SPECIALIST_AGENTS } from './agents';
+import type { BotIdentityRow } from './tree';
 import {
   familyIdentity, mergeCommunications,
   type CommunicationItem, type DashboardMember, type IdentityStatus,
@@ -54,6 +55,7 @@ export type FamilyOsSnapshot = {
   activity: Section<ActivityRow[]>;
   communications: Section<CommunicationItem[]>;
   identity: Section<IdentityStatus>;
+  botIdentities: Section<BotIdentityRow[]>;
   agentTools: AgentTools;
 };
 
@@ -119,6 +121,21 @@ async function readIdentity(db: DB, familyId: string): Promise<Section<IdentityS
   return ok(familyIdentity(res.error ? null : res.data));
 }
 
+/**
+ * Each member bot's own email and number (member_bot_identities). The table is
+ * not applied everywhere yet; a table that is not there means no bot has an
+ * address yet, which the tree shows as "not set up", never as a failure.
+ */
+/**
+ * A bot's own email and phone rows come with the personal-addresses work
+ * (member_bot_identities, draft PR #1224), whose table is not in this repo's
+ * migrations yet. Until it lands, every bot shows its state with no address,
+ * never a made-up one. Swap this for the real read when that table ships.
+ */
+async function readBotIdentities(): Promise<Section<BotIdentityRow[]>> {
+  return ok([]);
+}
+
 export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: Date = new Date()): Promise<FamilyOsSnapshot> {
   const familyId = ctx.active.familyId;
   const tz = ctx.active.family.timezone || 'UTC';
@@ -127,7 +144,7 @@ export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: 
   const start = new Date(zonedDayBoundsMs(todayKey, tz).start).toISOString();
   const end = new Date(zonedDayBoundsMs(todayKey, tz).start + WINDOW_DAYS * 86_400_000 - 1).toISOString();
 
-  const [members, settings, events, conflicts, todos, reminders, approvals, activity, communications, identity] = await Promise.all([
+  const [members, settings, events, conflicts, todos, reminders, approvals, activity, communications, identity, botIdentities] = await Promise.all([
     readMembers(db, familyId),
     loadAISettings(scope).then((r) => (r.ok ? ok(r.data) : failed<AISettings>('familyOsLoad.couldNotLoadSettings'))),
     searchEvents(scope, { from: start, to: end, limit: 100 }).then((r) => (r.ok ? ok(r.data) : failed<CalendarEvent[]>('familyOsLoad.couldNotLoadCalendar'))),
@@ -149,6 +166,7 @@ export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: 
       .then((r) => (r.error ? failed<ActivityRow[]>('familyOsLoad.couldNotLoadActivity') : ok((r.data ?? []) as ActivityRow[]))),
     readCommunications(db, familyId, t),
     readIdentity(db, familyId),
+    readBotIdentities(),
   ]);
 
   return {
@@ -156,7 +174,7 @@ export async function loadFamilyOs(ctx: UserContext, db: DB, t: Translate, now: 
     timezone: tz,
     todayKey,
     windowEndIso: end,
-    members, settings, events, conflicts, todos, reminders, approvals, activity, communications, identity,
+    members, settings, events, conflicts, todos, reminders, approvals, activity, communications, identity, botIdentities,
     agentTools: agentToolCounts(),
   };
 }

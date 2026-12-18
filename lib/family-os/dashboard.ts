@@ -101,8 +101,20 @@ export function mergeCommunications(items: CommunicationItem[], limit = 20): Com
     .slice(0, limit);
 }
 
-export const DASHBOARD_TABS = ['home', 'members', 'bots', 'calendar', 'communications'] as const;
+export const DASHBOARD_TABS = ['home', 'chat', 'tree', 'members', 'bots', 'calendar', 'communications'] as const;
 export type DashboardTab = (typeof DASHBOARD_TABS)[number];
 export function parseTab(value: string | null | undefined): DashboardTab {
   return (DASHBOARD_TABS as readonly string[]).includes(value ?? '') ? (value as DashboardTab) : 'home';
+}
+
+/** Who a member is chatting with on the Chat tab. */
+export type ChatPartner = 'bot' | 'chief';
+
+/**
+ * Members chat only with their own bot. Parents and adults may also chat with
+ * the Chief of Staff (the owner's diagram: parents <-> Chief of Staff), so any
+ * other role asking for `chief` gets their own bot.
+ */
+export function parseChatPartner(raw: string | undefined, canManage: boolean): ChatPartner {
+  return raw === 'chief' && canManage ? 'chief' : 'bot';
 }
