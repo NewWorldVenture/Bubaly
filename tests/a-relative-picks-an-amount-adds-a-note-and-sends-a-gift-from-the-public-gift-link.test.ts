@@ -154,6 +154,15 @@ describe('the public gift form', () => {
     expect(text(tree)).toContain('Your $37 gift to Ava was sent.');
   });
 
+  it('CONTROL-8B9DEAFDB42C the custom amount field lets a giver type dollars and cents, as its decimal keyboard invites', () => {
+    const custom = customField(view());
+    // A browser refuses to submit a number field whose value is off its step
+    // ("nearest valid values are 12 and 13"), so the step must admit cents.
+    const step = Number(custom.props.step);
+    expect(Number.isFinite(step)).toBe(true);
+    expect(Math.round(12.5 * 100) % Math.round(step * 100)).toBe(0);
+  });
+
   it('CONTROL-92930CF79467 the name field carries the giver\'s name to the pledge', async () => {
     action.submitGiftPledgeAction.mockResolvedValue({ ok: true });
     let tree = view();
@@ -318,6 +327,18 @@ describe('the public gift form', () => {
     await submit(form(tree));
     tree = view();
     expect(errorText(tree)).toEqual(['Could not send your gift.']);
+    expect(sendButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-69439B635AE4 a pledge that cannot reach the server says so and does not leave Send stuck on Sending…', async () => {
+    action.submitGiftPledgeAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    let tree = view();
+    change(nameField(tree), 'Grandma');
+    tree = view();
+    await expect(submit(form(tree))).resolves.toBeUndefined();
+    tree = view();
+    expect(errorText(tree)).toEqual(['Could not send your gift.']);
+    expect(allByName(tree, 'Sending…', 'button')).toHaveLength(0);
     expect(sendButton(tree).props.disabled).toBe(false);
   });
 });
