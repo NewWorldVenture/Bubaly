@@ -153,6 +153,18 @@ export const PUBLIC_LINK_SCOPE = [
 ] as const;
 
 /**
+ * The helper pass at `/h/<token>`: a babysitter, grandparent, tutor or house
+ * sitter reading one card about a household, with no login. Its client
+ * components use the helper copy and nothing else; the Chief of Staff's answer
+ * lines are put into the helper's language by the server route that answers
+ * them, so no `helperAnswer.*` key has to reach the browser.
+ */
+export const HELPER_PASS_SCOPE = [
+  ...ROOT_CHROME_SCOPE,
+  'helpers',
+] as const;
+
+/**
  * The public feedback survey at `/s/<slug>`.
  *
  * This surface had NO scope at all until Pass BS, and the way it was missed is

@@ -17,8 +17,9 @@
 //      and the list below is rendered from the rows the page read back.
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Share2, Clock, Check, ShieldAlert, Users, Loader2 } from 'lucide-react';
+import { Share2, Clock, Check, ShieldAlert, Users, Loader2, ArrowRight } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
 import { Modal } from '@/components/ui/modal';
 import { Field, Select } from '@/components/ui/input';
@@ -96,6 +97,16 @@ export function TrustSharingSection({ members, grants, delegations, canManage }:
             </button>
           ))}
         </div>
+      )}
+
+      {/* Someone who is not a family member gets a helper pass instead. */}
+      {canManage && (
+        <p className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/60 bg-surface/20 p-3 text-[11px] text-muted">
+          {tr('helpers.trustLinkText')}
+          <Link href="/dashboard/helpers" className="inline-flex items-center gap-0.5 font-semibold text-brand-text hover:underline">
+            {tr('helpers.trustLinkCta')} <ArrowRight className="h-3 w-3" aria-hidden />
+          </Link>
+        </p>
       )}
 
       {/* Per-member summary — derived, read-only, and careful about what it claims. */}

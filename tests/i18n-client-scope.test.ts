@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import {
-  ROOT_CHROME_SCOPE, MARKETING_SCOPE, AUTH_SCOPE, PUBLIC_LINK_SCOPE, SURVEY_SCOPE, scopeMessages,
+  ROOT_CHROME_SCOPE, MARKETING_SCOPE, AUTH_SCOPE, PUBLIC_LINK_SCOPE, SURVEY_SCOPE, HELPER_PASS_SCOPE, scopeMessages,
 } from '@/lib/i18n/scopes';
 import enUS from '@/lib/i18n/messages/en-US.json';
 
@@ -236,6 +236,11 @@ const SURFACES: { name: string; entries: string[]; scope: readonly string[] | 'a
     name: 'the public feedback survey',
     entries: entryFiles(['app/s/']),
     scope: SURVEY_SCOPE,
+  },
+  {
+    name: 'the helper pass a parent hands a babysitter or grandparent',
+    entries: entryFiles(['app/h/']),
+    scope: HELPER_PASS_SCOPE,
   },
   {
     name: 'the standalone App Lock screen and its unavailable escape',
