@@ -6,11 +6,12 @@ import { wroteNoRows } from '@/lib/supabase/errors';
 import { stripeFromKey, STRIPE_PLANS } from '@/lib/stripe';
 import { getStripeSettings, effectiveSecretKey } from '@/lib/stripe/settings';
 import { isAdmin } from '@/lib/constants/roles';
-import { canChangeSubscriptionInPlace, slugToStripePlan } from '@/lib/billing/plans';
+import { canChangeSubscriptionInPlace, isPurchasablePlan, slugToStripePlan } from '@/lib/billing/plans';
 import { canonicalStripePlan, isStripePlanKey, verifyStripePlanPrice } from '@/lib/billing/price-catalog';
 import { rememberStripeCustomer } from '@/lib/billing/customer-ref';
 import { enforceRequestRateLimit } from '@/lib/server/request-rate-limit';
 import { readBoundedRequestJson } from '@/lib/server/bounded-request-body';
+import { buyerNeedsWithdrawalConsent, requestCountry, WITHDRAWAL_CONSENT_CODE } from '@/lib/billing/withdrawal-consent';
 import { refuseWithoutBillingStepUp } from '@/lib/billing/route-step-up';
 import { readFamilySubscription } from '@/lib/billing/subscription-row';
 import type { Tables } from '@/lib/database.types';
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
       );
     }
     const payload = body.value && typeof body.value === 'object' ? body.value : {};
-    const { plan, expectedUserId, expectedFamilyId } = payload as { plan?: unknown; expectedUserId?: unknown; expectedFamilyId?: unknown };
+    const { plan, expectedUserId, expectedFamilyId, startNow } = payload as { plan?: unknown; expectedUserId?: unknown; expectedFamilyId?: unknown; startNow?: unknown };
     const assertedContext = Object.prototype.hasOwnProperty.call(payload, 'expectedUserId') || Object.prototype.hasOwnProperty.call(payload, 'expectedFamilyId');
     let ctx: UserContext;
     if (assertedContext) {
@@ -90,6 +91,10 @@ export async function POST(req: NextRequest) {
     }
     const familyId = ctx.active.familyId;
     if (!isStripePlanKey(plan)) {
+      return NextResponse.json({ error: t('changePlan.invalidPlan') }, { status: 400 });
+    }
+    // One-plan mode (lib/constants/single-plan.ts) no longer sells Family Basic.
+    if (!isPurchasablePlan(canonicalStripePlan(plan))) {
       return NextResponse.json({ error: t('changePlan.invalidPlan') }, { status: 400 });
     }
     const priceId = STRIPE_PLANS[plan];
@@ -168,6 +173,12 @@ export async function POST(req: NextRequest) {
     }
 
     // No live subscription (Free / canceled) → start Checkout.
+    // EU/EEA and UK buyers ask to start inside their 14-day cancellation period
+    // before paying for the one plan (lib/billing/withdrawal-consent.ts).
+    const askedToStartNow = buyerNeedsWithdrawalConsent(requestCountry(req.headers));
+    if (askedToStartNow && startNow !== true) {
+      return NextResponse.json({ error: t('withdrawalConsent.required'), code: WITHDRAWAL_CONSENT_CODE }, { status: 400 });
+    }
     const { data: bc, error: billingCustomerError } = await supabase
       .from('billing_customers')
       .select('customer_ref')
@@ -209,7 +220,7 @@ export async function POST(req: NextRequest) {
     // The same session checkout starts: service fee included, the family's
     // open session reused, and an idempotency key on the create.
     const session = await createSubscriptionCheckout(stripe, createServiceClient(), {
-      familyId, customerId, priceId, plan, origin, settings: stripeSettings,
+      familyId, customerId, priceId, plan, origin, settings: stripeSettings, startNowAcknowledged: askedToStartNow,
     });
 
     if (!session.reused) {
