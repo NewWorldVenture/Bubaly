@@ -207,6 +207,26 @@ describe('a trip section', () => {
     expect(db.table(TABLE).map((r) => r.name)).toEqual(['Ferry']);
   });
 
+  it('shows a required pick-list as unpicked on a new form, so what it shows is what it holds', async () => {
+    // A <select> whose value matches none of its options shows its FIRST
+    // option. A required list with no blank option opened showing "Food" while
+    // holding '', and the save then said "Category is required".
+    const tree = await openAdd();
+    const category = field(tree, 'Category', 'select');
+    const options = nodes(category.props.children as ReactNode).filter((n) => n.type === 'option');
+    expect(category.props.value).toBe('');
+    const shown = options.find((o) => o.props.value === category.props.value);
+    expect(shown && text(shown)).toBe(t('shared.select'));
+    // It is a prompt, not a choice: it cannot be picked back once a category is.
+    expect(shown?.props.disabled).toBe(true);
+    expect(options.filter((o) => !o.props.disabled).map((o) => text(o))).toEqual(['Food', 'Lodging']);
+
+    change(field(tree, 'Name', 'input'), 'Taxi');
+    await submit(form(draw()));
+    expect(h.toasts.error).toEqual([t('trips.fieldIsRequired', { field: 'Category' })]);
+    expect(db.table(TABLE)).toHaveLength(0);
+  });
+
   it('refuses to add a row whose required field is blank and keeps the form open', async () => {
     const tree = await openAdd();
     expect(field(tree, 'Name', 'input').props.value).toBe('');
