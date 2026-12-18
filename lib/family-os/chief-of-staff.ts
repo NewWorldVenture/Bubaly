@@ -67,6 +67,7 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
   const engine = deps.engine ?? defaultFamilyBotEngine();
   const now = deps.now ?? (() => new Date());
   const newId = deps.id ?? (() => randomUUID());
+  const isDemo = store.provider === 'demo';
 
   function step(workflow: Workflow, kind: WorkflowStepKind, actor: string, detail: string) {
     workflow.steps.push({ kind, at: now().toISOString(), actor, detail });
@@ -241,7 +242,7 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
 
     const event: CalendarEvent = {
       id: newId(), familyId: family.id, title: approval.title, startsAt: slot.startsAt, endsAt: slot.endsAt,
-      ownerMemberId: null, attendeeMemberIds: attendeeIds, visibility: 'shared', provider: 'demo', createdByWorkflowId: workflow.id,
+      ownerMemberId: null, attendeeMemberIds: attendeeIds, visibility: 'shared', provider: store.provider, createdByWorkflowId: workflow.id,
     };
     await store.insertEvent(event);
     const stored = await store.getEvent(family.id, event.id);
@@ -251,13 +252,13 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
       return { status: 'error', message: 'The calendar did not save the event, so nothing was added.' };
     }
     workflow.eventId = stored.id;
-    step(workflow, 'event_created', 'bubaly', `Added to the demo family calendar: ${slot.label}.`);
+    step(workflow, 'event_created', 'bubaly', `Added to the ${isDemo ? 'demo ' : ''}family calendar: ${slot.label}.`);
     await audit(family.id, 'bubaly', 'event.created', stored.id, slot.label);
 
     for (const memberId of attendeeIds) {
       await store.insertNotification({
         id: newId(), familyId: family.id, workflowId: workflow.id, toMemberId: memberId, channel: 'in_app',
-        body: `${approval.title} is on the family calendar: ${slot.label}.`, delivery: 'demo_recorded',
+        body: `${approval.title} is on the family calendar: ${slot.label}.`, delivery: isDemo ? 'demo_recorded' : 'recorded',
       });
     }
     step(workflow, 'members_notified', 'bubaly', `In-app notice recorded for ${names(family, attendeeIds)}. No email or text was sent.`);
@@ -268,7 +269,9 @@ export function createChiefOfStaff(deps: ChiefOfStaffDeps) {
 
     return {
       status: 'completed', workflow, event: stored,
-      message: `${approval.title} is on the family calendar for ${slot.label}. I let ${names(family, attendeeIds)} know in the app. This is the demo calendar, so no outside calendar changed and no email or text went out.`,
+      message: `${approval.title} is on the family calendar for ${slot.label}. I let ${names(family, attendeeIds)} know in the app. ${isDemo
+        ? 'This is the demo calendar, so no outside calendar changed and no email or text went out.'
+        : 'No email or text went out.'}`,
     };
   }
 
