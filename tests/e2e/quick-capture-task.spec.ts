@@ -163,7 +163,7 @@ async function fixture(page: Page, locale: 'en-US' | 'fr-FR' = 'en-US', screen: 
       'lucide-react': new Proxy({}, { get: () => () => null }),
       '@/lib/supabase/client': { createClient: () => { if (p.throwClient) { p.throwClient = false; throw new Error('Fixture client construction failure'); } return db; } },
       '@capacitor/core': { Capacitor: { isNativePlatform: () => false } },
-      'next/navigation': { useRouter: () => ({ push: href => p.navigations.push(href), back: () => p.navigations.push('back') }) },
+      'next/navigation': { useRouter: () => ({ push: href => p.navigations.push(href), back: () => p.navigations.push('back') }), usePathname: () => '/dashboard' },
       '@/components/capture/document-capture': { DocumentCapture: ({ photo }) => React.createElement('p', { 'data-testid': 'document-capture' }, photo ? 'Photo capture' : 'Document capture') },
       '@/components/capture/capture-shortcuts': { CaptureShortcuts: () => null },
       '@/components/ui/avatar': { Avatar: () => null }, '@/components/ai/ai-insight': { AiInsight: () => null },
