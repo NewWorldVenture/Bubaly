@@ -225,4 +225,24 @@ describe('the public review form', () => {
     expect(text(tree)).toContain(PROPS.thankYouHigh);
     expect(nodes(tree).filter((n) => n.type === 'a')).toHaveLength(0);
   });
+
+  it('Submit review that cannot reach the server says so on the form and lets the reviewer try again', async () => {
+    action.submitReviewAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    let tree = view();
+    type(field(tree, 'Title (optional)'), 'Kept title');
+    await click(byName(view(), '4 stars', 'button'));
+    await click(submitButton(view()));
+    tree = view();
+    // React 19 hands a thrown transition to the error boundary, which would
+    // replace the form and lose what was typed. It must stay on the form.
+    expect(boundary.errors).toEqual([]);
+    expect(text(tree)).toContain('Something went wrong.');
+    expect(submitButton(tree).props.disabled).toBe(false);
+    expect(field(tree, 'Title (optional)').props.value).toBe('Kept title');
+
+    await click(submitButton(tree));
+    tree = view();
+    expect(action.submitReviewAction).toHaveBeenCalledTimes(2);
+    expect(text(tree)).toContain(PROPS.thankYouHigh);
+  });
 });
