@@ -17,7 +17,7 @@ import { translate } from '@/lib/i18n/translate';
 import { describeDbError } from '@/lib/supabase/errors';
 import { formatCents } from '@/lib/wallet/ledger';
 import { WITHDRAWAL_CONSENT_CODE } from '@/lib/billing/withdrawal-consent';
-import { BASIC_MONTHLY_CENTS, PLUS_ANNUAL_CENTS, PLANS } from '@/lib/constants/plans';
+import { BASIC_MONTHLY_CENTS, PLUS_ANNUAL_CENTS, PLUS_MONTHLY_CENTS, PLANS } from '@/lib/constants/plans';
 import { allByName, byName, click, has, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
@@ -236,6 +236,28 @@ describe('the upgrade modal', () => {
     await click(later);
     expect(dialog(screen())).toBeUndefined();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('a start-now question for one plan does not follow the family to the next locked feature', async () => {
+    replyWith(
+      { status: 400, body: { error: 'x', code: WITHDRAWAL_CONSENT_CODE } },
+      { status: 200, body: { url: 'https://checkout.stripe.invalid/plus-monthly' } },
+    );
+    await click(monthlyButton(screen()));
+    expect(has(screen(), t('withdrawalConsent.title'))).toBe(true);
+
+    // The family closes the dialog and later taps a Family+ feature.
+    await click(byName(screen(), t('upgradeModal.maybeLater'), 'button'));
+    expect(dialog(screen())).toBeUndefined();
+    openFeature({ label: 'Medications', level: 2 });
+    const tree = screen();
+    expect(dialog(tree)!.props['aria-label']).toBe(t('upgradeModal.unlockFeature', { feature: 'Medications' }));
+    expect(has(tree, t('withdrawalConsent.title'))).toBe(false);
+    const monthly = monthlyButton(tree);
+    expect(text(monthly)).toContain(usd(PLUS_MONTHLY_CENTS));
+    await click(monthly);
+    expect(requests().map((r) => r.body)).toEqual([{ plan: 'basic_monthly' }, { plan: 'plus_monthly' }]);
+    expect(location.href).toBe('https://checkout.stripe.invalid/plus-monthly');
   });
 
   it('a member who is not a family admin is asked to find one and has no purchase buttons', () => {

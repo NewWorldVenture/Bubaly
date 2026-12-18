@@ -122,10 +122,18 @@ export function UpgradeModal({
     }
   }
 
+  // The start-now question belongs to the plan it was asked for. The modal
+  // stays mounted while `open` toggles, so closing it must forget that plan;
+  // otherwise the next locked feature reopens on it and Continue buys it.
+  function close() {
+    setConsentFor(null);
+    onClose();
+  }
+
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      onClose={close}
       title={featureLabel ? t('upgradeModal.unlockFeature', { feature: featureLabel }) : t('upgradeModal.upgradeToPlan', { plan: plan.name })}
       description={t('upgradeModal.availableOnPlan', { plan: plan.name })}
     >
@@ -212,10 +220,10 @@ export function UpgradeModal({
         )}
 
         <div className="flex items-center justify-between">
-          <Link href="/pricing" onClick={onClose} className="text-xs font-semibold text-muted hover:text-fg">
+          <Link href="/pricing" onClick={close} className="text-xs font-semibold text-muted hover:text-fg">
             {t('upgradeModal.compareAllPlans')}
           </Link>
-          <Button variant="ghost" size="sm" onClick={onClose}>{t('upgradeModal.maybeLater')}</Button>
+          <Button variant="ghost" size="sm" onClick={close}>{t('upgradeModal.maybeLater')}</Button>
         </div>
       </div>
     </Modal>
