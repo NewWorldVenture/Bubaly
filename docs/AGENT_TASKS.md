@@ -57,7 +57,6 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 | PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Account B, 2026-12-18 20:13 UTC | Not opened yet | In progress: `components/concierge/working-on.tsx` only | None |
 | Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
 | Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
-| Held SQL 0530–0534 (recommendations, household insights, one emergency at a time, invites, telemetry): source files, probes, runtime workflows and ledger rows only | Account B, 2026-12-18 20:35 UTC (session `ppwrkl`) | #1165 | Merging once CI is green on main's latest. Nothing is applied to any database: the held files stay held for the owner. | None |
 
 ## Account C
 
@@ -65,6 +64,8 @@ Account C adds its rows here, in the same shape as Account B's table.
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
+| Held SQL 0530–0534 for bubaly.com (recommendations, household insights, one emergency at a time, invites, telemetry): source files, probes, runtime workflows and ledger rows only | Released by Account C, 2026-12-18 20:25 UTC. Session `ppwrkl` built it before the areas were split; it is bubaly.com database work, so it is Account A's to take or close. | #1165 (open draft, not merged) | Its last full CI run (head `19246559`) was green; main has since been merged in at `64c3a8f1`. Account C will not merge it. | None. Nothing applied anywhere; the files stay held. |
+| Bubaly_Bot repo and the Oracle bot server (see "Handover to C") | Account C, 2026-12-18 20:25 UTC | None yet | Picking up: check main's `ci` run for Bubaly_Bot #10, then prepare the server switch to `main`. The Oracle deploy waits for the owner to sign in to Oracle Cloud. | None. Migration `20270126040000` stays unapplied until a restore point is taken. |
 
 ## Handover to C (Bubaly_Bot and the bot server)
 
