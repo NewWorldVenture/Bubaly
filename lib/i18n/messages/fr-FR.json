@@ -12579,6 +12579,7 @@
   "rentalsClient.notes": "Notes",
   "rentalsClient.pickup": "Retrait",
   "rentalsClient.pickupLocation": "Lieu de prise en charge",
+  "rentalsClient.rental": "Location",
   "rentalsClient.rentalCars": "Voitures de location",
   "rentalsClient.return": "Retourner",
   "rentalsClient.save": "Enregistrer",

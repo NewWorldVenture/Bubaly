@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { useConfirm } from '@/components/ui/confirm';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/home/field';
 import { EmptyState } from '@/components/ui/states';
@@ -31,24 +32,38 @@ export function RentalsClient({ rentals }: { rentals: Rental[] }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Rental | null>(null);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page: one message, in the place being looked
+  // at. Opening or leaving the dialog starts clean, so neither is shown for the
+  // other's action.
+  const openDialog = (rental: Rental | null) => { clear(); setEditing(rental); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  const rentalLabel = (r: Rental) => r.company ?? r.vehicle_desc ?? t('rentalsClient.rental');
+  // A deleted booking takes its confirmation number, times and notes with it
+  // and nothing on this page brings it back: ask first, naming the rental.
+  const remove = async (r: Rental) => {
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name: rentalLabel(r) }), body: t('confirm.cannotBeUndone'), confirmLabel: t('rentalsClient.delete') }))) return;
+    start(async () => { await run(() => deleteRentalAction(r.id)); });
+  };
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('rentalsClient.rentalCars')}</h2>
-        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('rentalsClient.addRental')}</Button>
+        <Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('rentalsClient.addRental')}</Button>
       </div>
 
       {rentals.length === 0 ? (
-        <EmptyState icon={KeyRound} title={t('rentalsClient.noRentals')} description="Track rental reservations — confirmation, pickup/return, and coverage — all in one place." action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('rentalsClient.addRental')}</Button>} />
+        <EmptyState icon={KeyRound} title={t('rentalsClient.noRentals')} description="Track rental reservations — confirmation, pickup/return, and coverage — all in one place." action={<Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('rentalsClient.addRental')}</Button>} />
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {rentals.map((r) => (
             <Card key={r.id}>
               <div className="flex items-start justify-between gap-2">
-                <div><p className="font-semibold">{r.company ?? 'Rental'}</p><p className="text-xs text-muted">{r.vehicle_desc ?? '—'}{r.confirmation_number ? ` · #${r.confirmation_number}` : ''}</p></div>
+                <div><p className="font-semibold">{r.company ?? t('rentalsClient.rental')}</p><p className="text-xs text-muted">{r.vehicle_desc ?? '—'}{r.confirmation_number ? ` · #${r.confirmation_number}` : ''}</p></div>
                 <Badge tone={TONE[r.status] ?? 'neutral'}>{r.status}</Badge>
               </div>
               <div className="mt-2 space-y-1 text-xs text-muted">
@@ -57,15 +72,15 @@ export function RentalsClient({ rentals }: { rentals: Rental[] }) {
                 {r.total_cost != null && <p>Total {fmtMoney(Math.round(Number(r.total_cost) * 100))}</p>}
               </div>
               <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                <button onClick={() => { setEditing(r); setOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('rentalsClient.edit')}</button>
-                <button onClick={() => start(async () => { await run(() => deleteRentalAction(r.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('rentalsClient.delete')}</button>
+                <button onClick={() => openDialog(r)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('rentalsClient.edit')}</button>
+                <button onClick={() => remove(r)} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('rentalsClient.delete')}</button>
               </div>
             </Card>
           ))}
         </div>
       )}
 
-      <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('dialogTitle.editRental') : t('dialogTitle.addRental')}>
+      <Modal open={open} onClose={closeDialog} title={editing ? t('dialogTitle.editRental') : t('dialogTitle.addRental')}>
         <form action={(fd) => start(async () => { if (await run(() => saveRentalAction(fd))) setOpen(false); })} className="space-y-3">
           {editing && <input type="hidden" name="id" value={editing.id} />}
           <div className="grid grid-cols-2 gap-3">
@@ -82,13 +97,14 @@ export function RentalsClient({ rentals }: { rentals: Rental[] }) {
             <Field label={t('rentalsClient.dropoffLocation')}><Input name="dropoff_location" defaultValue={editing?.dropoff_location ?? ''} /></Field>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <Field label={t('rentalsClient.dailyRate')}><Input type="number" name="daily_rate" defaultValue={editing?.daily_rate ?? ''} /></Field>
-            <Field label={t('rentalsClient.totalCost')}><Input type="number" name="total_cost" defaultValue={editing?.total_cost ?? ''} /></Field>
+            <Field label={t('rentalsClient.dailyRate')}><Input type="number" inputMode="decimal" step="0.01" min="0" name="daily_rate" defaultValue={editing?.daily_rate ?? ''} /></Field>
+            <Field label={t('rentalsClient.totalCost')}><Input type="number" inputMode="decimal" step="0.01" min="0" name="total_cost" defaultValue={editing?.total_cost ?? ''} /></Field>
             <Field label={t('rentalsClient.status')}><Select name="status" defaultValue={editing?.status ?? 'upcoming'}>{RENTAL_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</Select></Field>
           </div>
           <Field label={t('rentalsClient.coverage')}><Input name="coverage" defaultValue={editing?.coverage ?? ''} placeholder={t('rentalsClient.cdwLdwIncluded')} /></Field>
           <Field label={t('rentalsClient.notes')}><Textarea name="notes" rows={2} defaultValue={editing?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t('rentalsClient.cancel')}</Button><Button type="submit" loading={pending}>{t('rentalsClient.save')}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{t('rentalsClient.cancel')}</Button><Button type="submit" loading={pending}>{t('rentalsClient.save')}</Button></div>
         </form>
       </Modal>
     </div>

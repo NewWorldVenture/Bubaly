@@ -246,6 +246,7 @@ describe('the rentals page', () => {
 
   it('CONTROL-ECA86176479F the Delete button on a rental deletes that rental, and shows the reason when the delete is refused', async () => {
     await click(byName(card(screen(), 'Hertz'), t('rentalsClient.delete'), 'button'));
+    expect(asked).toEqual([{ title: 'Delete “Hertz”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('rentalsClient.delete') }]);
     expect(actions.deleteRentalAction.mock.calls).toEqual([['rental-2']]);
     expect(actions.saveRentalAction).not.toHaveBeenCalled();
     expect(alerts(screen())).toEqual([]);
@@ -257,7 +258,62 @@ describe('the rentals page', () => {
     expect(dialogs(screen())).toHaveLength(0);
   });
 
+  it('the Delete button on a rental asks first, naming the rental, and deletes nothing when the answer is no', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(screen(), 'Enterprise'), t('rentalsClient.delete'), 'button'));
+    expect(asked.map((request) => request.title)).toEqual(['Delete “Enterprise”?']);
+    expect(actions.deleteRentalAction).not.toHaveBeenCalled();
+    expect(alerts(screen())).toEqual([]);
+  });
+
+  it('a rental with no company is asked about by its car, and one with neither as a rental', async () => {
+    props = { rentals: [{ ...HERTZ, id: 'rental-3', company: null, vehicle_desc: 'Cargo van' }, { ...HERTZ, id: 'rental-4', company: null }] };
+    h.confirmAnswer = false;
+    const deletes = allByName(screen(), t('rentalsClient.delete'), 'button');
+    expect(deletes).toHaveLength(2);
+    await click(deletes[0]);
+    await click(deletes[1]);
+    expect(asked.map((request) => request.title)).toEqual(['Delete “Cargo van”?', 'Delete “Rental”?']);
+    expect(actions.deleteRentalAction).not.toHaveBeenCalled();
+  });
+
   describe('the rental dialog', () => {
+    it('a refused save says why inside the dialog, once, and Cancel takes the message away with it', async () => {
+      actions.saveRentalAction.mockRejectedValueOnce(new Error('Could not save that rental.'));
+      const form = formIn(await openEdit('Enterprise'));
+      await post(form, new Map([[field(form, t('rentalsClient.company')), 'Sixt']]));
+      const refused = screen();
+      // One message on the whole screen, and it is in the dialog being looked at.
+      expect(alerts(refused)).toEqual(['Could not save that rental.']);
+      expect(alerts(dialog(refused))).toEqual(['Could not save that rental.']);
+
+      await click(byName(formIn(refused), t('rentalsClient.cancel'), 'button'));
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(alerts(screen())).toEqual([]);
+    });
+
+    it('a refused delete is reported on the page, and is not carried into a dialog opened afterwards', async () => {
+      actions.deleteRentalAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+      await click(byName(card(screen(), 'Enterprise'), t('rentalsClient.delete'), 'button'));
+      expect(alerts(screen())).toEqual(['Could not delete that record.']);
+
+      const open = await openAdd();
+      expect(dialogTitles(open)).toEqual([t('dialogTitle.addRental')]);
+      expect(alerts(open)).toEqual([]);
+    });
+
+    it('the Daily rate and Total cost boxes take dollars and cents, and never a negative amount', async () => {
+      // A number box with no step accepts whole numbers only: the browser
+      // refuses to submit 45.99 on a new rental.
+      const form = formIn(await openAdd());
+      const rate = field(form, t('rentalsClient.dailyRate'));
+      const total = field(form, t('rentalsClient.totalCost'));
+      expect([rate.props.name, rate.props.type, rate.props.step, rate.props.min]).toEqual(['daily_rate', 'number', '0.01', '0']);
+      expect([total.props.name, total.props.type, total.props.step, total.props.min]).toEqual(['total_cost', 'number', '0.01', '0']);
+      await post(form, new Map([[rate, '45.99'], [total, '229.95']]));
+      expect(posted()).toMatchObject({ daily_rate: '45.99', total_cost: '229.95' });
+    });
+
     it('CONTROL-84F81A9BBE0D the dialog is titled for what it does, and closing it takes it off the screen without saving', async () => {
       const adding = await openAdd();
       expect(dialogTitles(adding)).toEqual([t('dialogTitle.addRental')]);

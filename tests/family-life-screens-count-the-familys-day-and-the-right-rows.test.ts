@@ -60,7 +60,7 @@ vi.mock('@/components/home/field', async () => {
   const { createElement: el } = await import('react');
   return { Field: ({ label, children }: { label?: ReactNode; children?: ReactNode }) => el('label', null, label, children) };
 });
-vi.mock('@/components/ui/action-error', () => ({ ActionError: () => null, useActionError: () => ({ message: null, run: async (fn: () => Promise<unknown>) => { await fn(); return true; } }) }));
+vi.mock('@/components/ui/action-error', () => ({ ActionError: () => null, useActionError: () => ({ message: null, run: async (fn: () => Promise<unknown>) => { await fn(); return true; }, clear: () => {} }) }));
 vi.mock('@/components/ai/why-this', () => ({ WhyThis: () => null }));
 vi.mock('@/components/modules/savings-coach-card', () => ({ SavingsCoachCard: () => null }));
 vi.mock('@/components/modules/subscription-price-history-review', () => ({ SubscriptionPriceHistoryReview: () => null }));
