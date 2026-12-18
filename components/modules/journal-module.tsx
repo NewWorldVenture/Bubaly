@@ -130,7 +130,8 @@ export function JournalModule() {
 function PromptCard({ onWrite }: { onWrite: (prompt: string) => void }) {
   const t = useTranslations();
   const { error: toastError, toast } = useToast();
-  const [prompt, setPrompt] = useState(promptOfTheDay());
+  const { timeZone } = useFamilyClock();
+  const [prompt, setPrompt] = useState(() => promptOfTheDay(new Date(), timeZone));
   const [loading, setLoading] = useState(false);
 
   async function personalize() {

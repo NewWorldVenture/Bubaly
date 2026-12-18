@@ -242,6 +242,24 @@ describe('today\'s reflection', () => {
     expect(promptOfTheDay(NOON)).not.toBe(promptOfTheDay(new Date('2026-10-13T12:00:00Z')));
   });
 
+  it('a family west of Greenwich keeps its own evening\'s prompt past Greenwich\'s midnight', () => {
+    const OCT_13 = promptOfTheDay(new Date('2026-10-13T12:00:00Z'));
+    // 18:00 on 12 October in Los Angeles; Greenwich is already on the 13th.
+    vi.setSystemTime(new Date('2026-10-13T01:00:00Z'));
+    h.timeZone = 'America/Los_Angeles';
+    expect(text(screen())).toContain(promptOfTheDay(NOON));
+    expect(text(screen())).not.toContain(OCT_13);
+  });
+
+  it('a family east of Greenwich gets its new day\'s prompt from its own midnight', () => {
+    const OCT_13 = promptOfTheDay(new Date('2026-10-13T12:00:00Z'));
+    // 05:00 on 13 October in Tokyo; Greenwich is still on the 12th.
+    vi.setSystemTime(new Date('2026-10-12T20:00:00Z'));
+    h.timeZone = 'Asia/Tokyo';
+    expect(text(screen())).toContain(OCT_13);
+    expect(text(screen())).not.toContain(promptOfTheDay(NOON));
+  });
+
   it('CONTROL-8E6C3B750F29 Write about this opens the composer quoting the prompt and saves the prompt with the entry', async () => {
     const prompt = promptOfTheDay(NOON);
     await click(byName(screen(), t('journal.writeAboutThis'), 'button'));
