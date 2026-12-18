@@ -173,6 +173,13 @@ export async function deleteInspectionAction(id: string) {
 export async function savePolicyAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // `status` is not the "Active policy" checkbox — that is `is_active`, sent on
+  // every save. The policy form has no status field at all, so defaulting a
+  // missing one to 'active' on an edit put every edited policy back to active,
+  // whatever it held (a premium corrected on a cancelled policy un-cancelled
+  // it). The default belongs to a new policy only; an edit writes a status
+  // only when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     vehicle_id: str(fd, 'vehicle_id'), provider: str(fd, 'provider'), policy_number: str(fd, 'policy_number'),
     naic: str(fd, 'naic'), coverage_summary: str(fd, 'coverage_summary'), liability_limits: str(fd, 'liability_limits'),
@@ -180,7 +187,7 @@ export async function savePolicyAction(fd: FormData) {
     agent_name: str(fd, 'agent_name'), agent_phone: str(fd, 'agent_phone'), claims_phone: str(fd, 'claims_phone'),
     roadside_phone: str(fd, 'roadside_phone'), effective_on: str(fd, 'effective_on'), expires_on: str(fd, 'expires_on'),
     premium: num(fd, 'premium'), premium_period: str(fd, 'premium_period'), is_active: fd.get('is_active') === 'on',
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'auto_insurance_policies', id, row, familyId, userId, 'Could not save that policy.');
   revalidate('/dashboard/auto', '/dashboard/auto/insurance');

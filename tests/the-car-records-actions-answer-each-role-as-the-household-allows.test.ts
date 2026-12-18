@@ -139,7 +139,9 @@ const KINDS: Kind[] = [
     fields: { provider: 'Example Mutual', policy_number: 'P-0001', premium: '120', is_active: 'on' },
     written: { provider: 'Example Mutual', policy_number: 'P-0001', premium: 120, is_active: true, status: 'active' },
     scrubbed: ['policy_number', 'agent_name', 'agent_phone', 'notes'],
-    seed: () => ({ provider: 'Old Mutual', policy_number: 'P-SEEDED', agent_name: 'Agent', agent_phone: '555-0100', notes: 'kept' }),
+    // `status` is `not null default 'active'` (0037), so a stored policy always
+    // holds one; an edit keeps it, since the policy form sends no status.
+    seed: () => ({ provider: 'Old Mutual', policy_number: 'P-SEEDED', agent_name: 'Agent', agent_phone: '555-0100', notes: 'kept', status: 'active' }),
     edits: true,
   },
   {

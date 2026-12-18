@@ -591,6 +591,28 @@ describe('the auto insurance screen', () => {
       expect(has(after, 'Zenith Auto')).toBe(true);
     });
 
+    it('CONTROL-35BCE8A5FA9E editing a policy leaves its stored status alone, and the Active policy checkbox is a separate flag', async () => {
+      // The form has no status field. A cancelled policy whose premium is
+      // corrected is still cancelled afterwards.
+      db.seed(TABLE, [{ ...ACME, status: 'cancelled' }]);
+      await click(byName(await screen(), L('edit'), 'button'));
+      const editing = await screen();
+      await submit(editing, new Map<Node, string | boolean>([[control(editing, L('premium')), '700']]));
+      expect(stored()).toHaveLength(1);
+      expect(stored()[0]).toMatchObject({ id: 'policy-1', premium: 700, status: 'cancelled', is_active: true });
+
+      // Unticking Active policy changes is_active, not the status.
+      await click(byName(await screen(), L('edit'), 'button'));
+      const again = await screen();
+      await submit(again, new Map<Node, string | boolean>([[control(again, L('activePolicy')), false]]));
+      expect(stored()[0]).toMatchObject({ premium: 700, status: 'cancelled', is_active: false });
+
+      // A new policy still starts out active.
+      const adding = await openAdd();
+      await submit(adding, new Map<Node, string | boolean>([[control(adding, L('provider')), 'Zenith Auto']]));
+      expect(stored().find((row) => row.provider === 'Zenith Auto')).toMatchObject({ status: 'active', is_active: true });
+    });
+
     it('CONTROL-35BCE8A5FA9E an edit of a policy that is no longer there keeps the dialog open and says it was not saved', async () => {
       db.seed(TABLE, [ACME]);
       await click(byName(await screen(), L('edit'), 'button'));
