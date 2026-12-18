@@ -336,7 +336,37 @@ describe('the savings goals page', () => {
       expect(actions.create.mock.calls).toEqual([[{ name: 'Treehouse', targetAmount: 3200.5, currentAmount: 120, targetDate: '2027-09-01', emoji: '🏠' }]]);
       expect(db.table('savings_goals').map((goal) => goal.name)).toEqual(['Treehouse']);
       expect(h.toasts.success).toEqual(['Goal created']);
-      expect(dialogs(screen())).toHaveLength(0);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      // `savings_goals` is not in the realtime publication: the page has to re-read to show it.
+      expect(cardNames(after)).toEqual(['Treehouse']);
+      const made = text(card(after, 'goal-new'));
+      expect(made).toContain('🏠');
+      expect(made).toContain('$120.00');
+      expect(made).toContain('$3,200.50');
+      expect(made).toContain('Sep 1, 2027');
+      expect(has(after, t('savings.noSavingsGoals'))).toBe(false);
+    });
+
+    it('a create request that never answers is reported, frees the button, keeps what was typed and re-reads the list', async () => {
+      await openGoalDialog();
+      type('Goal name', 'Bikes');
+      const ready = type('Target ($)', '600');
+      const lost = new Error('Failed to fetch');
+      // It may have landed on the server all the same.
+      actions.create.mockImplementationOnce(async () => {
+        await db.from('savings_goals').insert({ id: 'goal-new', family_id: FAMILY, name: 'Bikes', emoji: '🎯', target_amount: 600, current_amount: 0, target_date: null, created_at: '2026-12-01T00:00:00Z' });
+        throw lost;
+      });
+      await submit(form(ready));
+      expect(h.toasts).toEqual({ success: [], error: [describeActionError(lost, t('actions.couldNotCreateThatSavings'))] });
+      const after = screen();
+      expect(dialogTitles(after)).toEqual(['Add Savings Goal']);
+      expect(field(after, 'Goal name').props.value).toBe('Bikes');
+      expect(submitButton(after).props.disabled).toBe(false);
+      expect(submitButton(after).props['data-loading']).toBe(false);
+      expect(h.refreshes).toEqual(['savings_goals']);
+      expect(cardNames(after)).toEqual(['Bikes']);
     });
 
     it('a goal with no saved amount and no date is created at zero with no date', async () => {
@@ -418,6 +448,8 @@ describe('the savings goals page', () => {
       expect(asked).toHaveLength(4);
       expect(h.toasts.success).toEqual(['Deleted']);
       expect(db.table('savings_goals').map((goal) => goal.id)).toEqual(['goal-a']);
+      // …and it leaves the page, without a reload.
+      expect(cardNames(screen())).toEqual(['Beach trip']);
     });
 
     it('CONTROL-6A998D870847 "Add funds" on a card opens the add-funds dialog for that goal', async () => {
@@ -453,7 +485,14 @@ describe('the savings goals page', () => {
       await openFunds('goal-a');
       const ready = type('Amount ($)', '40');
       let answer!: (result: Result) => void;
-      actions.contribute.mockImplementationOnce(() => new Promise<Result>((resolve) => { answer = resolve; }));
+      // The server applies the delta, and answers only when the test lets it.
+      actions.contribute.mockImplementationOnce((id: string, delta: number) => new Promise<Result>((resolve) => {
+        answer = (result) => {
+          const row = db.table('savings_goals').find((goal) => goal.id === id)!;
+          row.current_amount = Number(row.current_amount) + delta;
+          resolve(result);
+        };
+      }));
       // Enter pressed twice before the first answer: a contribution is a delta, so it must go once.
       const first = pressSubmit(ready);
       const second = pressSubmit(ready);
@@ -463,7 +502,13 @@ describe('the savings goals page', () => {
       await Promise.all([first, second]);
       expect(actions.contribute).toHaveBeenCalledTimes(1);
       expect(h.toasts).toEqual({ success: ['Updated'], error: [] });
-      expect(dialogs(screen())).toHaveLength(0);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      // The card shows the new total and percentage, without a reload.
+      const beach = text(card(after, 'goal-a'));
+      expect(beach).toContain('$540.00');
+      expect(beach).toContain('27%');
+      expect(beach).not.toContain('$500.00');
     });
 
     it('CONTROL-2057AEC8AE27 the amount is a required number, added as typed', async () => {
@@ -516,14 +561,20 @@ describe('the savings goals page', () => {
       expect(field(after, 'Amount ($)').props.value).toBe('30');
       expect(submitButton(after).props.disabled).toBe(false);
       expect(submitButton(after).props['data-loading']).toBe(false);
+      // …and the list is re-read, so the card shows what the server holds.
+      expect(h.refreshes).toEqual(['savings_goals']);
     });
 
-    it('a refused contribution says why and is not reported as added', async () => {
+    it('a refused contribution says why, is not reported as added, and keeps the dialog and the amount', async () => {
       seedGoals();
       await openFunds('goal-a');
       actions.contribute.mockResolvedValueOnce({ ok: false, error: 'That savings goal could not be found.' });
       await submit(form(type('Amount ($)', '30')));
       expect(h.toasts).toEqual({ success: [], error: ['That savings goal could not be found.'] });
+      const after = screen();
+      expect(dialogTitles(after)).toEqual(['Add to Beach trip']);
+      expect(field(after, 'Amount ($)').props.value).toBe('30');
+      expect(submitButton(after).props.disabled).toBe(false);
     });
   });
 });
