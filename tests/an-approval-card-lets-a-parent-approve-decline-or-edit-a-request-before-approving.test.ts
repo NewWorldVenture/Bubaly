@@ -387,6 +387,33 @@ describe('an approval card', () => {
       expect(actions.decideApproval).not.toHaveBeenCalled();
     });
 
+    it('CONTROL-2D4C80D5E297 CONTROL-915E3861FB23 a cancelled edit is discarded: reopening Edit shows the request\'s own values and saving sends none of the abandoned changes', async () => {
+      actions.editAndApproveApproval.mockResolvedValue({ ok: true, data: { status: 'modified', resumedRunId: null } });
+      // Cancel.
+      let tree: ReactNode = await openEdit();
+      change(field(tree, 'Title'), 'Swim practice');
+      tree = card();
+      (checkboxRow(tree, 'All day').box.props.onChange as (e: unknown) => void)({ target: { checked: true } });
+      tree = card();
+      await click(byName(dialogs(tree)[0], t('approval.cancel'), 'button'));
+      expect(dialogs(card())).toHaveLength(0);
+
+      tree = await openEdit();
+      expect(field(tree, 'Title').props.value).toBe('Soccer');
+      expect(checkboxRow(tree, 'All day').box.props.checked).toBe(false);
+
+      // The dialog's own close (Escape, the backdrop).
+      change(field(tree, 'Guests'), '9');
+      tree = card();
+      (dialogs(tree)[0].props.onClose as () => void)();
+      expect(dialogs(card())).toHaveLength(0);
+
+      tree = await openEdit();
+      expect(field(tree, 'Guests').props.value).toBe('3');
+      await submit(form(tree));
+      expect(actions.editAndApproveApproval).toHaveBeenCalledWith({ id: 'appr-1', edits: {} });
+    });
+
     it('CONTROL-D5CA3A2B2806 CONTROL-2D4C80D5E297 Save & approve is the form\'s submit and, while it saves, it and Cancel are locked and the dialog cannot be dismissed', async () => {
       const reply = deferred<unknown>();
       actions.editAndApproveApproval.mockReturnValue(reply.promise);
