@@ -221,12 +221,15 @@ describe('pricing-content.tsx mounts the block and keeps the toggle intact', () 
     expect(perDayLine).toBeGreaterThan(priceRow);
     // The billed-annually sub-line survives underneath it.
     expect(at(pricing, '{priceSub}')).toBeGreaterThan(perDayLine);
-    // Only the two paid cards pass perDay; the trial card does not. The cards
-    // are located by their <PlanCard boundaries: every visible name on them is
-    // a catalogue key, so there is no English literal to search for.
-    const [trialCard] = planCards();
+    // Of the three tier cards, only the two paid ones pass perDay; the trial
+    // card does not. The cards are located by their <PlanCard boundaries: every
+    // visible name on them is a catalogue key, so there is no English literal
+    // to search for. Counted per card, not across the file: the one-plan card
+    // above them passes plusPerDay too.
+    const [trialCard, basicCard, plusCard] = planCards();
     expect(trialCard).not.toContain('perDay=');
-    expect(pricing.match(/perDay=\{(basic|plus)PerDay\}/g)).toHaveLength(2);
+    expect(basicCard.match(/perDay=\{\w+\}/g)).toEqual(['perDay={basicPerDay}']);
+    expect(plusCard.match(/perDay=\{\w+\}/g)).toEqual(['perDay={plusPerDay}']);
   });
 
   it('puts cancel-anytime under the Family+ price', () => {
