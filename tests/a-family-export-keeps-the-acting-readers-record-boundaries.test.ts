@@ -24,6 +24,12 @@ vi.mock('@/lib/auth/require-aal2', () => ({ aal2Verdict: seam.assurance }));
 vi.mock('@/lib/trust/ledger', () => ({ ledgerWriter: seam.ledger }));
 
 const { GET } = await import('@/app/api/privacy/export/route');
+const { EXPORT_SECTIONS } = await import('@/lib/privacy/export');
+const { EXPORT_AREAS } = await import('@/lib/privacy/export-areas');
+/** Every table the export's areas read, with the column it pages and counts by. */
+const AREA_ORDER = new Map(EXPORT_AREAS.flatMap((area) => area.tables.map((spec) => [spec.table, spec.order ?? 'id'] as const)));
+/** The sections only parents and adults receive. */
+const MANAGER_ONLY = EXPORT_SECTIONS.filter((s) => s.managerOnly).map((s) => s.key);
 type Row = Record<string, unknown>;
 type Actor = { family: 'A' | 'B'; role: 'parent' | 'adult' | 'child' | 'guest' };
 type Read = { table: string; method: string; params: Record<string, string>; status: number };
@@ -46,6 +52,10 @@ function seededRows(): Record<string, Row[]> {
     family_playbook_suggestions: [], documents: [], calendar_events: [], todo_items: [],
     vacations: [], grocery_lists: [], school_events: [], school_classes: [],
     sports_events: [], teams: [], family_automation_rules: [], transactions: [],
+    // Every other area the export reads, empty here: this file is about the
+    // core sections' boundaries; tests/a-family-can-take-everything-with-them
+    // holds the areas' own.
+    ...Object.fromEntries([...AREA_ORDER.keys()].map((table) => [table, [] as Row[]])),
   };
   for (const family of ['A', 'B'] as const) {
     const id = familyId({ family, role: 'parent' });
@@ -94,7 +104,10 @@ function actorContext(actor: Actor, rows: Record<string, Row[]>): UserContext {
 function transportFor(actor: Actor, failFacts = false) {
   const rows = seededRows(), reads: Read[] = [], writes: Row[] = [], violations: string[] = [];
   const allowedKeys = new Set(['select', 'order', 'limit', 'offset', 'or', 'family_id', 'id', 'user_id',
-    'is_active', 'status', 'starts_at', 'date', 'recurrence', 'recurrence_until', 'schedule_kind', 'is_archived', 'archived_at']);
+    'is_active', 'status', 'starts_at', 'date', 'recurrence', 'recurrence_until', 'schedule_kind', 'is_archived', 'archived_at',
+    // The areas' own filters: whose row it is, its parent row, a checked item.
+    ...new Set(EXPORT_AREAS.flatMap((area) => area.tables.flatMap((spec) => [spec.owner?.column, spec.via?.column, spec.where?.column]))
+      .filter((key): key is string => Boolean(key)))]);
   const headTables = new Set(['family_facts', 'family_playbook_suggestions', 'documents', 'calendar_events', 'school_events', 'sports_events', 'transactions']);
   const fetcher: typeof fetch = async (input, init) => {
     try {
@@ -117,9 +130,9 @@ function transportFor(actor: Actor, failFacts = false) {
       expect(Object.hasOwn(rows, table), `Unknown table ${table}`).toBe(true);
       expect(['GET', 'HEAD']).toContain(method);
       if (method === 'HEAD') {
-        expect(headTables.has(table)).toBe(true);
+        expect(headTables.has(table) || AREA_ORDER.has(table)).toBe(true);
         expect(request.headers.get('prefer')).toContain('count=exact');
-        expect(url.searchParams.get('select')).toBe('id');
+        expect(url.searchParams.get('select')).toBe(headTables.has(table) ? 'id' : AREA_ORDER.get(table));
       }
       for (const key of url.searchParams.keys()) expect(allowedKeys.has(key), `Unknown query key ${key}`).toBe(true);
       const params = Object.fromEntries(url.searchParams.entries());
@@ -139,12 +152,14 @@ function transportFor(actor: Actor, failFacts = false) {
       let selected = rows[table];
       for (const [key, raw] of url.searchParams) {
         if (['select', 'order', 'limit', 'offset', 'or'].includes(key)) continue;
-        const match = /^(not\.is|eq|neq|is|gte|lte|gt|lt)\.(.*)$/.exec(raw);
+        const match = /^(not\.is|eq|neq|is|gte|lte|gt|lt|in)\.(.*)$/.exec(raw);
         expect(match, `Unknown filter ${key}=${raw}`).not.toBeNull();
         if (!match) throw new Error('Unsupported filter');
         const [, op, text] = match;
         const value = text === 'true' ? true : text === 'false' ? false : text === 'null' ? null : text;
+        const listed = op === 'in' ? text.replace(/^\(|\)$/g, '').split(',').map((v) => v.replace(/^"|"$/g, '')) : [];
         selected = selected.filter((row) => {
+          if (op === 'in') return listed.includes(String(row[key]));
           if (op === 'eq' || op === 'is') return row[key] === value;
           if (op === 'neq' || op === 'not.is') return row[key] !== value;
           if (op === 'gte') return String(row[key]) >= text;
@@ -250,7 +265,7 @@ function assertSuccessfulView(result: Awaited<ReturnType<typeof invoke>>, actor:
     if (manager(actor)) expect(raw).toContain(`${actor.family}_${marker}`);
     else expect(raw).not.toContain(`${actor.family}_${marker}`);
   }
-  expect(parsed.withheld).toEqual(manager(actor) ? [] : ['finances']);
+  expect(parsed.withheld).toEqual(manager(actor) ? [] : MANAGER_ONLY);
   expect(parsed.sections.some((section) => section.key === 'finances')).toBe(manager(actor));
   expect(reads.some((read) => read.table === 'transactions')).toBe(manager(actor));
   for (const table of ['family_facts', 'family_playbook_suggestions', 'documents']) {

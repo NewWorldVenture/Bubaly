@@ -5,11 +5,10 @@
 // tests/the-privacy-policy-says-what-the-export-leaves-out.test.ts), but two
 // public pages still made the claim it dropped: /faq answered "can I download
 // my family's data?" with a JSON export "of everything your role can see", and
-// /security offered "a copy of your family's data". The export leaves health,
-// journal, locations and the other modules in lib/privacy/export-coverage.ts
-// out. Both now say what the policy says — the file covers the modules listed
-// in Settings → Privacy and names the ones it does not include — in every base
-// catalogue, and both pages' revision dates moved with their copy.
+// /security offered "a copy of your family's data". Both now say what the
+// policy says — the file covers every part of Bubaly the role can open
+// (lib/privacy/export-areas.ts) and names what it leaves out on purpose — in
+// every base catalogue, and both pages' revision dates moved with their copy.
 //
 // N5-S1-sibling-ledger: /security said it twice more. Its trust ledger row
 // (trustCenter.rowExport, rendered by <TrustLedger />) offered "Export your
@@ -132,15 +131,15 @@ const OLD_SECURITY: Record<string, string> = {
   'nl-NL': 'een kopie van de gegevens van je gezin',
   'pt-PT': 'uma cópia dos dados da sua família',
 };
-// The words for "health" and "journal", which both pages must now name as left out.
+// The words for "passwords" and "sign-in details", which both pages must name as left out on purpose.
 const LEFT_OUT: Record<string, [string, string]> = {
-  'en-US': ['health', 'journal'],
-  'de-DE': ['Gesundheit', 'Tagebuch'],
-  'es-ES': ['salud', 'diario'],
-  'fr-FR': ['santé', 'journal'],
-  'it-IT': ['salute', 'diario'],
-  'nl-NL': ['gezondheid', 'dagboek'],
-  'pt-PT': ['saúde', 'diário'],
+  'en-US': ['passwords', 'sign-in'],
+  'de-DE': ['Passwörter', 'Anmeldedaten'],
+  'es-ES': ['contraseñas', 'inicio de sesión'],
+  'fr-FR': ['mots de passe', 'identifiants'],
+  'it-IT': ['password', 'accesso'],
+  'nl-NL': ['wachtwoorden', 'inloggegevens'],
+  'pt-PT': ['palavras-passe', 'início de sessão'],
 };
 // The ledger row and the commitment, as each catalogue had them.
 const OLD_LEDGER_ROW: Record<string, string> = {
@@ -173,10 +172,10 @@ const COVERAGE_SCREEN: Record<string, string> = {
   'pt-PT': 'Definições → Privacidade',
 };
 const LOCALES = Object.keys(OLD_FAQ) as LocaleCode[];
-const COVERAGE_EN = 'It covers the modules listed there, and the file itself names the ones it does not include yet, such as health, journal and locations.';
+const COVERAGE_EN = 'It covers every part of Bubaly your role can open, and the file itself names what it leaves out on purpose, such as passwords and sign-in details.';
 
 describe('/faq, "Can I download or delete my family\'s data?"', () => {
-  it('in English, says the file covers the listed modules and names what it leaves out', async () => {
+  it('in English, says the file covers every part the role can open and names what it leaves out', async () => {
     const { page, shown, schema } = await faqAnswerIn('en-US');
     expect(schema).toBe("Yes. In Settings → Privacy you can download a JSON file of your family's data whenever you like. " + COVERAGE_EN
       + " Individual items and a member's profile can be deleted in the app. To delete the whole account, tell us — a person confirms"
@@ -196,7 +195,7 @@ describe('/faq, "Can I download or delete my family\'s data?"', () => {
 });
 
 describe('/security, "Export anytime, delete on request"', () => {
-  it('in English, says the file covers the listed modules and names what it leaves out', async () => {
+  it('in English, says the file covers every part the role can open and names what it leaves out', async () => {
     const { page, body } = await securityControlIn('en-US');
     expect(body).toBe("Download a file of your family's data from Settings → Privacy whenever you like. " + COVERAGE_EN
       + " Delete individual items or a member's profile in the app, or ask us to delete your whole account.");

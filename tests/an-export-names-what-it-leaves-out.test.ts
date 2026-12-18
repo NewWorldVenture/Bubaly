@@ -1,22 +1,18 @@
 // The privacy export names what it leaves out.
 //
-// Settings › Privacy › "Download export" builds twelve sections (family,
-// members, calendar, todos, memories, documents, trips, groceries, school,
-// sports, routines, finances). Its only omission list was `withheld`, which
-// names the sections a ROLE does not get; it said nothing about the modules the
-// export never reads at all. Against the migrations' member-keyed tables, that
-// was most of them — journal, health, locations, credentials, wallet, care log,
-// behaviour, screen time, sleep, kid logins, trust grants and the rest — while
-// the Privacy Center promised "a JSON file of what your role can see" and the
-// privacy policy "a copy of your family's data". A parent relying on the file
-// before closing the account had none of those records and no statement that
-// they were left out.
-//
-// The file now carries `notIncluded`, the ledger row records it, the Privacy
-// Center says so under the button, and the inventory behind it
+// Settings › Privacy › "Download export" once built twelve sections and listed
+// most of the household (journal, health, locations, wallet and the rest) as
+// "not included". It now reads every family table the app writes, area by area
+// (lib/privacy/export-areas.ts), and `notIncluded` names only what it leaves
+// out on purpose: secrets, the card processor's records, rows shared with
+// another family, copies from connected apps, computed scores and system logs.
+// The file carries that list, the ledger row records it, the Privacy Center
+// says so under the button, and the inventory behind it
 // (lib/privacy/export-coverage.ts) is held to the migrations here: every table
-// carrying a `member_id` is either read by a section or named as not included,
-// so a module added tomorrow is an honest omission from the day it ships.
+// carrying a `member_id` is either read by a section or named as left out, so
+// a module added tomorrow has to decide on the day it ships.
+// tests/a-family-can-take-everything-with-them.test.ts holds the same line
+// against every `family_id` table in lib/database.types.ts.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { NextRequest } from 'next/server';
@@ -154,16 +150,19 @@ describe('the inventory behind notIncluded, held to the migrations', () => {
   });
 
   it('names no table twice, none a section already reads, and none the schema does not have', () => {
+    const types = readFileSync('lib/database.types.ts', 'utf8');
     expect(new Set(named).size).toBe(named.length);
     expect(named.filter((table) => read.has(table))).toEqual([]);
-    expect(named.filter((table) => !keyed.has(table)).sort(), 'a table named as not included must carry member_id in the migrations').toEqual([]);
+    expect(named.filter((table) => !new RegExp(`^ {6}${table}: `, 'm').test(types)).sort(), 'a table named as left out must be in lib/database.types.ts').toEqual([]);
   });
 
-  it('the file\'s module list is the inventory\'s keys, and names the modules the finding named', () => {
+  it('the file\'s list is the inventory\'s groups: what is left out on purpose, not whole modules', () => {
     expect([...EXPORT_NOT_INCLUDED]).toEqual(Object.keys(EXPORT_NOT_INCLUDED_TABLES));
-    for (const name of ['health', 'journal', 'locations', 'credentials', 'wallet', 'careLog', 'behavior', 'screenTime', 'sleep', 'kidLogins', 'trustGrants']) {
-      expect(EXPORT_NOT_INCLUDED).toContain(name);
+    expect([...EXPORT_NOT_INCLUDED]).toEqual(['secrets', 'paymentProcessor', 'otherFamilies', 'copiesFromConnectedApps', 'computed', 'systemRecords']);
+    for (const table of ['journal_entries', 'medical_profiles', 'member_locations', 'child_wallets', 'care_log', 'behavior_logs', 'sleep_logs']) {
+      expect(read.has(table), table).toBe(true);
     }
+    for (const table of ['family_credentials', 'child_logins']) expect(EXPORT_NOT_INCLUDED_TABLES.secrets).toContain(table);
   });
 });
 
@@ -173,8 +172,7 @@ describe('the export file', () => {
     expect(built.ok).toBe(true);
     if (!built.ok) return;
     expect(built.data.notIncluded).toEqual([...EXPORT_NOT_INCLUDED]);
-    expect(built.data.notIncluded.length).toBeGreaterThan(10);
-    expect(built.data.withheld).toEqual(role === 'parent' ? [] : ['finances']);
+    expect(built.data.withheld).toEqual(role === 'parent' ? [] : EXPORT_SECTIONS.filter((s) => s.managerOnly).map((s) => s.key));
   });
 });
 
@@ -198,7 +196,7 @@ describe('what the Privacy Center says, rendered', () => {
 
   it('no longer promises "what your role can see", and names the modules the file covers', () => {
     expect(EN_US['privacyCenter.exportHelp']).not.toMatch(/what your role can see/);
-    for (const word of ['calendar', 'documents', 'finances']) expect(EN_US['privacyCenter.exportHelp']).toContain(word);
+    for (const word of ['calendar', 'documents', 'finances', 'health', 'journal']) expect(EN_US['privacyCenter.exportHelp']).toContain(word);
   });
 
   it.each(['parent', 'teen'])('a %s reads, between the help and the export button, what is not in the file', (role) => {
@@ -210,7 +208,8 @@ describe('what the Privacy Center says, rendered', () => {
     const notIncluded = at(screen, EN_US['privacyCenter.exportNotIncluded']);
     expect(notIncluded).toBeGreaterThan(help);
     expect(at(screen, EN_US['privacyCenter.exportButton'])).toBeGreaterThan(notIncluded);
-    for (const word of ['health', 'journal', 'locations', 'wallet', 'listed inside the file']) expect(EN_US['privacyCenter.exportNotIncluded']).toContain(word);
+    for (const word of ['passwords', 'sign-in', 'lists each one']) expect(EN_US['privacyCenter.exportNotIncluded']).toContain(word);
+    for (const module of ['health', 'journal', 'locations']) expect(EN_US['privacyCenter.exportNotIncluded']).not.toContain(module);
     // The file's field name is for the file; the reader is told where to look in plain words.
     expect(screen).not.toContain('notIncluded');
   });

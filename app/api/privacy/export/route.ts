@@ -6,6 +6,7 @@ import { aal2Verdict } from '@/lib/auth/require-aal2';
 import { ledgerWriter } from '@/lib/trust/ledger';
 import { enforceRequestRateLimit } from '@/lib/server/request-rate-limit';
 import { buildFamilyExport, exportFilename, serializeExport } from '@/lib/privacy/export';
+import { getTranslations } from '@/lib/i18n/server';
 import type { Json } from '@/lib/database.types';
 
 // Privacy Center › "Export my family's data".
@@ -81,7 +82,7 @@ export async function GET(req: NextRequest) {
 
   const supabase = await createServer();
 
-  // Building the file reads a dozen tables; five a minute per person is plenty
+  // Building the file reads every family table; five a minute per person is plenty
   // for a human and a wall for a script.
   const limited = await enforceRequestRateLimit(supabase, `privacy-export:${ctx.user.id}`, { limit: 5 });
   if (!limited.ok) {
@@ -96,7 +97,8 @@ export async function GET(req: NextRequest) {
   }
 
   const scope = scopeFromUserContext(ctx, supabase);
-  const built = await buildFamilyExport(scope);
+  // The file's README is written in the requester's language.
+  const built = await buildFamilyExport(scope, { t: await getTranslations() });
   if (!built.ok) {
     return NextResponse.json(
       { error: 'export_failed', failed: built.failed.map((f) => f.key), retryable: true },

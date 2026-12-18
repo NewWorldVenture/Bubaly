@@ -147,15 +147,19 @@ async function readAll(stream: ReadableStream<Uint8Array>): Promise<string> {
   return out + decoder.decode();
 }
 
+/** The sections only parents and adults receive: the finances, and every area whose rule is parents-and-adults. */
+const MANAGER_ONLY = EXPORT_SECTIONS.filter((s) => s.managerOnly).map((s) => s.key);
+
 describe('sectionsForRole', () => {
-  it('gives parents and adults every section and withholds the finances from everyone else', () => {
+  it('gives parents and adults every section and withholds the finances and the other parents-only areas from everyone else', () => {
     const all = EXPORT_SECTIONS.map((s) => s.key);
+    expect(MANAGER_ONLY).toContain('finances');
     expect(sectionsForRole('parent')).toEqual(all);
     expect(sectionsForRole('adult')).toEqual(all);
     for (const role of ['teen', 'child', 'caregiver', 'guest', null]) {
       const keys = sectionsForRole(role);
       expect(keys, String(role)).not.toContain('finances');
-      expect(keys.length).toBe(all.length - 1);
+      expect(keys).toEqual(all.filter((key) => !MANAGER_ONLY.includes(key)));
     }
   });
 });
@@ -242,7 +246,7 @@ describe('buildFamilyExport', () => {
     const built = await buildFamilyExport(scopeFor(db, 'teen'));
     expect(built.ok).toBe(true);
     if (!built.ok) return;
-    expect(built.data.withheld).toEqual(['finances']);
+    expect(built.data.withheld).toEqual(MANAGER_ONLY);
     expect(built.data.sections.map((s) => s.key)).not.toContain('finances');
     const docs = built.data.sections.find((s) => s.key === 'documents')!;
     expect(docs.count).toBe(1);
@@ -266,7 +270,7 @@ describe('serializeExport', () => {
     const text = await readAll(serializeExport(built.data));
     const parsed = JSON.parse(text);
     expect(parsed.format).toBe('bubaly-family-export');
-    expect(parsed.withheld).toEqual(['finances']);
+    expect(parsed.withheld).toEqual(MANAGER_ONLY);
     expect(parsed.sections.map((s: { key: string }) => s.key)).toEqual(built.data.sections.map((s) => s.key));
     expect(parsed.sections.find((s: { key: string }) => s.key === 'members').count).toBe(2);
   });
@@ -308,7 +312,7 @@ describe('GET /api/privacy/export', () => {
     const context = db.table('trust_audit_logs')[0].context as { sections: Record<string, number>; truncated: string[] };
     expect(context.sections.routines).toBe(1251);
     expect(context.truncated).not.toContain('routines');
-    expect(body.withheld).toEqual(role === 'parent' ? [] : ['finances']);
+    expect(body.withheld).toEqual(role === 'parent' ? [] : MANAGER_ONLY);
   });
 
   it('sends no attachment or download audit when a later routine page fails', async () => {
@@ -393,7 +397,7 @@ describe('GET /api/privacy/export', () => {
     const res = await GET();
     expect(res.status).toBe(200);
     const body = JSON.parse(await res.text());
-    expect(body.withheld).toEqual(['finances']);
+    expect(body.withheld).toEqual(MANAGER_ONLY);
     expect(body.sections.map((s: { key: string }) => s.key)).not.toContain('finances');
     expect(db.table('trust_audit_logs')[0]).toMatchObject({ actor_id: 'mem-teen' });
   });

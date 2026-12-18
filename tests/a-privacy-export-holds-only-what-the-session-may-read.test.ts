@@ -43,6 +43,9 @@ vi.mock('@/lib/supabase/server', () => ({
 vi.mock('@/lib/server/rate-limit', () => ({ rateLimit: () => ({ ok: true, retryAfter: 0 }) }));
 
 const { GET } = await import('@/app/api/privacy/export/route');
+const { EXPORT_SECTIONS } = await import('@/lib/privacy/export');
+/** What a role other than parent or adult is not given: the finances and the other parents-only areas. */
+const MANAGER_ONLY = EXPORT_SECTIONS.filter((s) => s.managerOnly).map((s) => s.key);
 
 const NOW = new Date('2026-10-14T15:00:00.000Z');
 const FAMILY = { A: '0a000000-0000-4000-8000-00000000000a', B: '0b000000-0000-4000-8000-00000000000b' } as const;
@@ -176,7 +179,7 @@ describe('a member of household A exports household A, as their role reads it', 
     const file = JSON.parse(raw) as FamilyExport;
     expect(file.family).toEqual({ id: FAMILY.A, name: 'HOUSEHOLD_A', timezone: 'UTC' });
     expect(file.exportedBy).toEqual({ userId: userOf('A', role), memberId: memberOf('A', role), role });
-    expect(file.withheld).toEqual(manager ? [] : ['finances']);
+    expect(file.withheld).toEqual(manager ? [] : MANAGER_ONLY);
 
     for (const marker of MARKERS) expect(raw, `A_${marker}`).toContain(`A_${marker}`);
     for (const marker of MANAGER_ONLY_MARKERS) {
@@ -195,7 +198,7 @@ describe('a member of household A exports household A, as their role reads it', 
     expect(ledger(db)[0]).toMatchObject({
       family_id: FAMILY.A, actor_kind: 'member', actor_id: memberOf('A', role),
       domain: 'privacy', capability: 'export', decision: 'executed',
-      context: { role, withheld: manager ? [] : ['finances'] },
+      context: { role, withheld: manager ? [] : MANAGER_ONLY },
     });
   });
 
@@ -204,7 +207,7 @@ describe('a member of household A exports household A, as their role reads it', 
     expect(response.status).toBe(200);
     const file = JSON.parse(raw) as FamilyExport;
     expect(file.exportedBy.role).toBe('child');
-    expect(file.withheld).toEqual(['finances']);
+    expect(file.withheld).toEqual(MANAGER_ONLY);
     expect(raw).not.toContain('A_TRANSACTION');
     expect(raw).not.toContain('A_DOC_SECURE');
   });
@@ -235,7 +238,7 @@ describe('another household’s ids', () => {
     const file = JSON.parse(raw) as FamilyExport;
     expect(file.family.id).toBe(FAMILY.A);
     expect(file.exportedBy).toEqual({ userId: DUAL_USER, memberId: 'member-dual-A', role: 'guest' });
-    expect(file.withheld).toEqual(['finances']);
+    expect(file.withheld).toEqual(MANAGER_ONLY);
     expect(raw).not.toContain('HOUSEHOLD_B');
     expect(raw).not.toMatch(/"B_[A-Z_]+/);
     expect(raw).not.toContain('A_TRANSACTION');

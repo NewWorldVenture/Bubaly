@@ -2,11 +2,11 @@
 //
 // The export file carries `notIncluded` and the Privacy Center says so under
 // the button, but the policy's "your rights" list still promised "a copy of
-// your family's data" — the line the finding quoted — although the file leaves
-// health, journal, locations and the other modules in lib/privacy/export-
-// coverage.ts out. The policy now says the export covers the modules listed in
-// Settings → Privacy and that the file names the ones it does not include, in
-// every base catalogue.
+// your family's data" — the line the finding quoted — although the file left
+// health, journal, locations and other modules out. The export now reads every
+// part of Bubaly a role can open (lib/privacy/export-areas.ts), and the policy
+// says so, and that the file names what it leaves out on purpose (passwords and
+// sign-in details among them), in every base catalogue.
 //
 // The REAL privacy page is rendered, through the real request translator, in
 // each language; only the request's locale cookie, the sitemap's structured-
@@ -60,22 +60,22 @@ const OLD_PROMISE: Record<string, string> = {
   'pt-PT': 'transferir uma cópia dos dados da sua família em Definições → Privacidade.',
 };
 
-// The words for "health" and "journal", which the line must now name as left out.
+// The words for "passwords" and "sign-in details", which the line must name as left out on purpose.
 const LEFT_OUT: Record<string, [string, string]> = {
-  'en-US': ['health', 'journal'],
-  'de-DE': ['Gesundheit', 'Tagebuch'],
-  'es-ES': ['salud', 'diario'],
-  'fr-FR': ['santé', 'journal'],
-  'it-IT': ['salute', 'diario'],
-  'nl-NL': ['gezondheid', 'dagboek'],
-  'pt-PT': ['saúde', 'diário'],
+  'en-US': ['passwords', 'sign-in'],
+  'de-DE': ['Passwörter', 'Anmeldedaten'],
+  'es-ES': ['contraseñas', 'inicio de sesión'],
+  'fr-FR': ['mots de passe', 'identifiants'],
+  'it-IT': ['password', 'accesso'],
+  'nl-NL': ['wachtwoorden', 'inloggegevens'],
+  'pt-PT': ['palavras-passe', 'início de sessão'],
 };
 
 describe('/privacy, "your rights"', () => {
-  it('in English, says the export covers the listed modules and the file names what it leaves out', async () => {
+  it('in English, says the export covers every part the role can open and the file names what it leaves out', async () => {
     const { policy, exportLine } = await policyIn('en-US');
-    expect(exportLine).toBe('Export — download a file of your family\'s data from Settings → Privacy. It covers the modules listed there, '
-      + 'and the file itself names the ones it does not include yet, such as health, journal and locations.');
+    expect(exportLine).toBe('Export — download a file of your family\'s data from Settings → Privacy. It covers every part of Bubaly your role can open, '
+      + 'and the file itself names what it leaves out on purpose, such as passwords and sign-in details.');
     expect(policy).not.toContain("a copy of your family's data");
   });
 
