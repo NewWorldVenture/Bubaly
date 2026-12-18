@@ -4638,6 +4638,7 @@
   "contactList.delete": "Elimina",
   "contactList.edit": "Modifica",
   "contactList.emailOptional": "E-mail (facoltativo)",
+  "contactList.familyMember": "Membro della famiglia",
   "contactList.name": "Nome *",
   "contactList.noContactsFound": "Nessun contatto trovato.",
   "contactList.notesOptional": "Note (facoltativo)",

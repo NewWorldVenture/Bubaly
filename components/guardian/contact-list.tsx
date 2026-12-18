@@ -28,6 +28,9 @@ type Contact = {
   total_sms: number;
   last_contact_at: string | null;
   spam_score: number;
+  // The family member this caller is linked to (guardian_contacts.member_id),
+  // if any. The editor shows and sends it, so an edit keeps the link.
+  member_id: string | null;
 };
 
 type Member = { id: string; display_name: string };
@@ -101,9 +104,10 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
         total_sms: 0,
         last_contact_at: null,
         spam_score: 0,
+        member_id: form.member_id || null,
       }]);
     } else if (editing && editing !== 'new') {
-      setContacts(prev => prev.map(c => c.id === editing.id ? { ...c, ...form } : c));
+      setContacts(prev => prev.map(c => c.id === editing.id ? { ...c, ...form, member_id: form.member_id || null } : c));
     }
   }
 
@@ -321,7 +325,7 @@ function ContactModal({
     email: contact?.email ?? '',
     notes: contact?.notes ?? '',
     trust_level: (contact?.trust_level ?? 'known_contact') as TrustLevel,
-    member_id: '',
+    member_id: contact?.member_id ?? '',
   });
 
   function set(k: keyof typeof form, v: string) { setForm(p => ({ ...p, [k]: v })); }
@@ -361,6 +365,13 @@ function ContactModal({
               ))}
             </div>
           </div>
+          <label className="block">
+            <span className="mb-1 block text-xs font-medium text-muted">{tr('contactList.familyMember')}</span>
+            <select value={form.member_id} onChange={e => set('member_id', e.target.value)} className="h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm">
+              <option value="">—</option>
+              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
+            </select>
+          </label>
           <textarea value={form.notes} onChange={e => set('notes', e.target.value)} placeholder={tr('contactList.notesOptional')} className="w-full rounded-lg border border-border bg-elevated px-3 py-2 text-sm min-h-[60px]" />
         </div>
         <div className="flex gap-2 pt-1">

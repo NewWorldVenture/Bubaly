@@ -58,19 +58,19 @@ type Contact = Parameters<typeof ContactList>[0]['contacts'][number];
 const ADA: Contact = {
   id: 'c-ada', name: 'Ada Lovelace', phone: '+15551234567', email: 'ada@example.com',
   trust_level: 'immediate_family', trust_override: true, notes: 'Grandma',
-  total_calls: 12, total_sms: 3, last_contact_at: null, spam_score: 0,
+  total_calls: 12, total_sms: 3, last_contact_at: null, spam_score: 0, member_id: null,
 };
 const BEN: Contact = {
   id: 'c-ben', name: 'Ben Okafor', phone: '+442071234567', email: null,
   trust_level: 'known_contact', trust_override: false, notes: null,
-  total_calls: 1, total_sms: 0, last_contact_at: null, spam_score: 0,
+  total_calls: 1, total_sms: 0, last_contact_at: null, spam_score: 0, member_id: null,
 };
 const NAMELESS: Contact = {
   id: 'c-nameless', name: null, phone: '5559870000', email: 'offers@junk.example',
   trust_level: 'suspected_spam', trust_override: false, notes: null,
-  total_calls: 7, total_sms: 40, last_contact_at: null, spam_score: 90,
+  total_calls: 7, total_sms: 40, last_contact_at: null, spam_score: 90, member_id: null,
 };
-const MEMBERS = [{ id: 'member-1', display_name: 'Ada' }];
+const MEMBERS = [{ id: 'member-1', display_name: 'Ada' }, { id: 'member-2', display_name: 'Theo' }];
 const REFUSAL = 'Only a parent or guardian can change safety settings.';
 /** A request that never arrived: the server action's promise rejects. */
 const unreachable = () => Object.assign(new Error('connect ETIMEDOUT 10.0.0.1:443'), { code: 'ETIMEDOUT' });
@@ -176,6 +176,16 @@ function toolbarButton(label: string): Node {
   expect(found).toHaveLength(1);
   return found[0];
 }
+/** The editor's "Family member" list, found by the caption the parent reads. */
+function memberPicker(): Node {
+  const found = nodes(dialog(screen())).filter((node) => node.type === 'label'
+    && text(inside(node).find((child) => child.type === 'span')) === 'Family member');
+  expect(found).toHaveLength(1);
+  const selects = inside(found[0]).filter((node) => node.type === 'select');
+  expect(selects).toHaveLength(1);
+  return selects[0];
+}
+const memberOptions = (select: Node) => inside(select).filter((node) => node.type === 'option').map((node) => [node.props.value, text(node)]);
 const searchBox = () => byPlaceholder(screen(), 'Search contacts…', 'input');
 function trustFilter(): Node {
   const found = nodes(screen()).filter((node) => node.type === 'select');
@@ -597,6 +607,31 @@ describe('editing a contact', () => {
     expect(dialogTitle(screen())).toBe('Edit Contact');
     await click(editorButton('Cancel'));
     expect(names(screen())).toEqual(['Ada Lovelace', 'Ben Okafor', 'Unknown']);
+  });
+});
+
+describe('linking a contact to a family member', () => {
+  it('the editor offers no one or any family member, and a new contact is saved linked to the member picked', async () => {
+    await openAdd();
+    expect(memberPicker().props.value).toBe('');
+    expect(memberOptions(memberPicker())).toEqual([['', '—'], ['member-1', 'Ada'], ['member-2', 'Theo']]);
+    change(editorField(NAME), 'Theo’s school');
+    change(memberPicker(), 'member-2');
+    expect(await save()).toMatchObject({ name: 'Theo’s school', member_id: 'member-2' });
+  });
+
+  it('a contact already linked to a member opens with that member picked and keeps the link when saved untouched', async () => {
+    contacts = [{ ...BEN, member_id: 'member-1' }, ADA];
+    await openEdit('Ben Okafor');
+    expect(memberPicker().props.value).toBe('member-1');
+    expect(await save()).toMatchObject({ id: 'c-ben', member_id: 'member-1' });
+  });
+
+  it('picking no one unlinks the contact', async () => {
+    contacts = [{ ...BEN, member_id: 'member-1' }, ADA];
+    await openEdit('Ben Okafor');
+    change(memberPicker(), '');
+    expect(await save()).toMatchObject({ id: 'c-ben', member_id: undefined });
   });
 });
 

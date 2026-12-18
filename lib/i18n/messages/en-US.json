@@ -4834,6 +4834,7 @@
   "contactList.contactRemoved": "Contact removed",
   "contactList.editContact": "Edit {name}",
   "contactList.emailOptional": "Email (optional)",
+  "contactList.familyMember": "Family member",
   "contactList.name": "Name *",
   "contactList.noContactsFound": "No contacts found.",
   "contactList.notesOptional": "Notes (optional)",

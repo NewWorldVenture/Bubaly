@@ -4638,6 +4638,7 @@
   "contactList.delete": "Verwijderen",
   "contactList.edit": "Bewerken",
   "contactList.emailOptional": "E-mail (optioneel)",
+  "contactList.familyMember": "Gezinslid",
   "contactList.name": "Naam *",
   "contactList.noContactsFound": "Geen contacten gevonden.",
   "contactList.notesOptional": "Notities (optioneel)",
