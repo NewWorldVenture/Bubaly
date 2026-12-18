@@ -1,3 +1,4 @@
+import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import { NextRequest, NextResponse } from 'next/server';
 import { ProviderHttpError, ProviderMalformedResponse } from '@/lib/server/provider-http-error';
 import { refuseOverAIAllowance } from '@/lib/server/ai-access';
@@ -201,11 +202,12 @@ Rules:
     if (overAllowance) return overAllowance;
 
     const aiConfig = await getAIConfig(createServiceClient());
-    const apiKey = aiConfig.openaiKey ?? process.env.OPENAI_API_KEY;
-    if (!apiKey) {
+    const configuredModel = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
+    const target = openAIChatTarget(aiConfig.openaiKey ?? process.env.OPENAI_API_KEY, configuredModel);
+    if (!target) {
       return NextResponse.json({ error: t('flyer.flyerScanningNeedsAnOpenai') }, { status: 503 });
     }
-    const model = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
+    const model = target.model;
 
     const filePart = isPdf
       ? { type: 'file' as const, file: { filename: 'flyer.pdf', file_data: `data:application/pdf;base64,${data}` } }
@@ -222,9 +224,9 @@ Rules:
       scopeFromUserContext(ctx, supabase),
       { feature: 'flyer.scan', text: 'Scan a flyer' },
       async (obs) => {
-        const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
+        const res = await fetchWithDeadline(target.url, {
           method: 'POST',
-          headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+          headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
           body: JSON.stringify({
             model,
             max_tokens: 1500,

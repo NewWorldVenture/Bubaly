@@ -310,7 +310,7 @@ describe('§33 the surfaces a family would ask about are observed', () => {
     // A caller naming its own constant records the model it meant to use, which
     // is exactly the wrong answer after a fallback or a config change.
     const provider = readFileSync('lib/ai/provider.ts', 'utf8');
-    expect(provider).toContain('model: this.model');
+    expect(provider).toContain('usage: usageFromOpenAI(data.usage), model: this.activeModel() }');
     expect(readFileSync('app/api/ai/briefing/route.ts', 'utf8')).toContain('completion.model');
   });
 

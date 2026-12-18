@@ -203,7 +203,8 @@ describe('the model route needs no key on Vercel and never picks a paid model', 
   it('uses OpenRouter free models when the key is set, else the gateway with the deployment identity', () => {
     expect(client).toContain("'https://openrouter.ai/api/v1/chat/completions'");
     expect(client).toContain("'https://ai-gateway.vercel.sh/v1/chat/completions'");
-    expect(client).toContain("'x-vercel-oidc-token'");
+    expect(client).toContain("from '@/lib/ai/free-gateway'");
+    expect(readFileSync('lib/ai/free-gateway.ts', 'utf8')).toContain("'x-vercel-oidc-token'");
     expect(client).toContain('if (!isFreeModel(model)) return null;');
   });
   it('pins the gateway to one low-cost model that an admin cannot change', () => {

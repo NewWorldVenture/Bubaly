@@ -1,3 +1,4 @@
+import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import { NextRequest, NextResponse } from 'next/server';
 import { getTranslations } from '@/lib/i18n/server';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
@@ -185,17 +186,18 @@ export async function POST(req: NextRequest) {
 
 
     const aiConfig = await getAIConfig(service);
-    const apiKey = aiConfig.openaiKey ?? process.env.OPENAI_API_KEY;
-    if (!apiKey) {
+    const configuredModel = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
+    const target = openAIChatTarget(aiConfig.openaiKey ?? process.env.OPENAI_API_KEY, configuredModel);
+    if (!target) {
       return NextResponse.json({ error: t('pantryChef.fridgeChefNeedsAnOpenai') }, { status: 503 });
     }
-    const model = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
+    const model = target.model;
 
     const prompt = buildPantryChefPrompt(allergies, now, ctx.active.family.timezone || 'UTC');
     return await withAiRequest(scopeFromUserContext(ctx, supabase), { feature: 'kitchen.fridge_chef', text: t('pantryChef.fridgeChefPhoto') }, async (obs) => {
-      const aiRes = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
+      const aiRes = await fetchWithDeadline(target.url, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
         body: JSON.stringify({
           model,
           max_tokens: 1500,

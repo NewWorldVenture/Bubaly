@@ -31,19 +31,9 @@ function openRouterKey(): string | null {
   return process.env.OPENROUTER_API_KEY?.trim() || null;
 }
 
-/**
- * The identity token Vercel passes each function call, read the way
- * @vercel/oidc reads it: from the request context Vercel's runtime keeps.
- * Null off Vercel (local dev, tests) or when the project has OIDC switched off.
- */
-export function vercelIdentityToken(): string | null {
-  const holder = (globalThis as Record<symbol, unknown>)[Symbol.for('@vercel/request-context')] as
-    | { get?: () => { headers?: Record<string, string | string[] | undefined> } | undefined }
-    | undefined;
-  const header = holder?.get?.()?.headers?.['x-vercel-oidc-token'];
-  const token = Array.isArray(header) ? header[0] : header;
-  return typeof token === 'string' && token.trim() ? token.trim() : null;
-}
+// The identity token reader is shared with the app's AI features.
+import { vercelIdentityToken } from '@/lib/ai/free-gateway';
+export { vercelIdentityToken };
 
 function onVercel(): boolean {
   return Boolean(process.env.VERCEL_ENV);

@@ -1,6 +1,7 @@
 // lib/guardian/ai-screen.ts — AI Screening conversation with Claude.
 // The AI acts as an executive-assistant receptionist for the family.
 
+import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import type { MemberProfile } from './pipeline';
 import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
@@ -156,12 +157,13 @@ export async function screeningTurn(params: {
         messages: messages as Parameters<typeof client.messages.create>[0]['messages'],
       });
       responseText = resp.content[0].type === 'text' ? resp.content[0].text : '';
-    } else if (process.env.OPENAI_API_KEY) {
-      const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
+    } else if (openAIChatTarget(process.env.OPENAI_API_KEY, 'gpt-4o-mini')) {
+      const target = openAIChatTarget(process.env.OPENAI_API_KEY, 'gpt-4o-mini')!;
+      const res = await fetchWithDeadline(target.url, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
         body: JSON.stringify({
-          model: 'gpt-4o-mini',
+          model: target.model,
           max_tokens: 300,
           messages: [{ role: 'system', content: system }, ...messages],
         }),

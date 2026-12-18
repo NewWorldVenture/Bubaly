@@ -14,6 +14,7 @@
 // against known enums so the model can never emit an arbitrary action/recommendation.
 // The result only INFORMS the pipeline; it never triggers an irreversible action.
 
+import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import { randomBytes } from 'node:crypto';
 import { detectScamFromText, type ScamDetectionResult, type ScamType } from './scam';
 import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
@@ -73,8 +74,8 @@ export async function detectScamWithAI(
   signal?.throwIfAborted();
   const patternResult = detectScamFromText(transcript, callerNumber ?? undefined);
 
-  const apiKey = process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY;
-  if (!apiKey) return patternResult;
+  const openAITarget = openAIChatTarget(process.env.OPENAI_API_KEY, 'gpt-4o-mini');
+  if (!process.env.ANTHROPIC_API_KEY && !openAITarget) return patternResult;
 
   // One nonce per call so injected content can't guess/forge the fence markers.
   const nonce = randomBytes(9).toString('base64url');
@@ -103,13 +104,13 @@ export async function detectScamWithAI(
         messages: [{ role: 'user', content: userContent }],
       }, { signal });
       responseText = msg.content[0]?.type === 'text' ? msg.content[0].text : '';
-    } else {
-      const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
+    } else if (openAITarget) {
+      const res = await fetchWithDeadline(openAITarget.url, {
         method: 'POST',
         signal,
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${openAITarget.token}` },
         body: JSON.stringify({
-          model: 'gpt-4o-mini',
+          model: openAITarget.model,
           max_tokens: 256,
           response_format: { type: 'json_object' },
           messages: [

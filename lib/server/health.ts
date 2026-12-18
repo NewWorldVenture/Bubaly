@@ -1,6 +1,7 @@
 // Real connectivity probes for the Site Admin "System Overview" page.
 // Every check makes an actual request and times it — nothing here is a
 // hardcoded "Operational" label. A failure is reported as a failure.
+import { useFreeGateway } from '@/lib/ai/free-gateway';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
 import { getTranslations } from '@/lib/i18n/server';
@@ -79,6 +80,9 @@ export function checkEmail(): HealthCheck {
 }
 
 export function checkAI(): HealthCheck {
+  if (useFreeGateway()) {
+    return { name: 'AI Processing', ok: true, latencyMs: null, detail: 'Free Vercel AI Gateway (no key needed)' };
+  }
   const configured = Boolean(process.env.OPENAI_API_KEY);
   return {
     name: 'AI Processing', ok: configured, latencyMs: null,

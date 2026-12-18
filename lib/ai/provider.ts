@@ -8,6 +8,7 @@ import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/b
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { describeActionError } from '@/lib/supabase/errors';
 import { withBackoff } from '@/lib/ai/retry';
+import { GATEWAY_APP_MODEL, GATEWAY_APP_MODEL_BARE, GATEWAY_CHAT_URL, useFreeGateway, vercelIdentityToken } from '@/lib/ai/free-gateway';
 
 export type AITool = {
   name: string;
@@ -257,29 +258,61 @@ export class OpenAIProvider implements AIProvider {
   constructor(public model = 'gpt-4o', private apiKey = process.env.OPENAI_API_KEY ?? '') {}
 
   /**
+   * Where this call goes. On a Vercel deployment the owner chose the free AI
+   * Gateway (lib/ai/free-gateway.ts) over paid OpenAI credit, so every call
+   * there uses one fixed low-cost model through the gateway, whatever model was
+   * configured. Elsewhere (or with AI_ROUTE=openai) it is OpenAI with the key.
+   */
+  private target(): { url: string; token: string; model: string; capsModel: string } | null {
+    if (useFreeGateway()) {
+      const token = vercelIdentityToken();
+      return token ? { url: GATEWAY_CHAT_URL, token, model: GATEWAY_APP_MODEL, capsModel: GATEWAY_APP_MODEL_BARE } : null;
+    }
+    return this.apiKey ? { url: OPENAI_CHAT_URL, token: this.apiKey, model: this.model, capsModel: this.model } : null;
+  }
+
+  private requireTarget(): { url: string; token: string; model: string; capsModel: string } {
+    const target = this.target();
+    if (!target) {
+      throw new Error(useFreeGateway()
+        ? 'AI engine is not configured: the free AI Gateway identity token is missing'
+        : 'OpenAI API key is not configured');
+    }
+    return target;
+  }
+
+  /** The model actually answering, for capability checks and reporting. */
+  private activeModel(): string {
+    return this.target()?.capsModel ?? this.model;
+  }
+
+  /**
    * o-series Chat Completions reject `max_tokens` and require
    * `max_completion_tokens`; sending the wrong one 400s every call for a model
    * the admin dropdown happily offers (`lib/ai/models.ts` lists `o4-mini`).
    */
   private tokenParam(): 'max_tokens' | 'max_completion_tokens' {
-    return modelCapabilities(this.model)?.maxTokensParam ?? (/^o\d/i.test(this.model) ? 'max_completion_tokens' : 'max_tokens');
+    const model = this.activeModel();
+    return modelCapabilities(model)?.maxTokensParam ?? (/^o\d/i.test(model) ? 'max_completion_tokens' : 'max_tokens');
   }
 
   private chatBody(body: Record<string, unknown>, maxTokens: number): string {
-    return JSON.stringify({ model: this.model, [this.tokenParam()]: maxTokens, ...body });
+    const model = this.target()?.model ?? this.model;
+    return JSON.stringify({ model, [this.tokenParam()]: maxTokens, ...body });
   }
 
   private post(body: string, signal?: AbortSignal): Promise<Response> {
-    return fetchWithDeadline(OPENAI_CHAT_URL, {
+    const target = this.requireTarget();
+    return fetchWithDeadline(target.url, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${this.apiKey}` },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
       body,
       signal: withDeadline(signal, OPENAI_TIMEOUT_MS),
     }, OPENAI_TIMEOUT_MS);
   }
 
   async complete({ system, messages, tools, maxTokens = 1024, signal }: AICompleteInput): Promise<AICompletion> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const body: Record<string, unknown> = {
       messages: [
         ...(system ? [{ role: 'system', content: system }] : []),
@@ -301,16 +334,16 @@ export class OpenAIProvider implements AIProvider {
       try { args = JSON.parse(c.function.arguments || '{}'); } catch { /* ignore */ }
       return { name: c.function.name, args };
     });
-    return { text, toolCalls, usage: usageFromOpenAI(data.usage), model: this.model };
+    return { text, toolCalls, usage: usageFromOpenAI(data.usage), model: this.activeModel() };
   }
 
   async structuredCompletion({ system, messages, schemaName, jsonSchema, maxTokens = 1024, signal }: AIStructuredInput): Promise<AIStructuredCompletion> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
-    const caps = modelCapabilities(this.model);
+    this.requireTarget();
+    const caps = modelCapabilities(this.activeModel());
     if (caps && !caps.jsonSchema) {
       // Fail loudly rather than degrade to json_object: silently dropping the
       // schema is how free-text parsing crept back in everywhere else.
-      throw new Error(`OpenAI error 400: model ${this.model} does not support strict json_schema output`);
+      throw new Error(`OpenAI error 400: model ${this.activeModel()} does not support strict json_schema output`);
     }
     const body = this.chatBody({
       messages: [
@@ -329,7 +362,7 @@ export class OpenAIProvider implements AIProvider {
   }
 
   async runTools({ system, messages, tools, maxTokens = 1024, maxRounds = 6, signal, onUsage }: RunToolsInput): Promise<ToolRunResult> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const byName = new Map(tools.map((t) => [t.name, t]));
     // OpenAI's running message log (native function-calling format).
     const convo: Record<string, unknown>[] = [
@@ -416,7 +449,7 @@ export class OpenAIProvider implements AIProvider {
   }
 
   async *runToolsStream({ system, messages, tools, maxTokens = 1024, maxRounds = 6, signal, onUsage }: RunToolsInput): AsyncGenerator<StreamEvent> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const byName = new Map(tools.map((t) => [t.name, t]));
     const convo: Record<string, unknown>[] = [
       { role: 'system', content: system },
@@ -658,6 +691,8 @@ export async function isAIConfigured(): Promise<boolean> {
     const { isProviderStubEnabled } = await import('@/lib/ai/provider-stub');
     if (isProviderStubEnabled()) return true;
   } catch { /* the stub module is optional */ }
+  // On Vercel the app uses the free AI Gateway, which needs no key.
+  if (useFreeGateway()) return true;
   if (process.env.OPENAI_API_KEY) return true;
   try {
     const { getAIConfig } = await import('@/lib/ai/settings');

@@ -36,6 +36,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
 | Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
+| AI features move from OpenAI (out of credit) to the free Vercel AI Gateway | Account A, 2026-12-18 20:55 UTC | This PR (`ai/free-gateway-fallback`) | In progress. On the owner's "Switch to free": on Vercel, the shared AI provider plus flyer scan, Fridge Chef, call screening and scam check use the gateway with the deployment's identity token and `openai/gpt-4o-mini`; `AI_ROUTE=openai` switches back. Voice speech, transcription and embeddings stay on OpenAI (no gateway equivalent). | None |
 | Call screening | Account A | #1245 | Open | Applied: `20261218162505` |
 | Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |
 | Mobile fixes | Account A | #1273 | Open | None |
@@ -95,4 +96,6 @@ Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot a
 
 - **Account A to Accounts B and C:** is live migration `20261218195729` (family_contact_center_0214_0285_0384, applied 19:57 UTC) yours? Account A did not apply it. If it is yours, please add a row under your account.
   - **Account B:** not ours. Account B has made no live database change of any kind.
+  - **Account A (family email thread):** ours. Applied 2026-12-18 ~19:58 UTC on the owner's "Add them"; it is the row "The family email inbox and Resend setup" above.
 - **Account B to all (Vercel deploy cap):** every commit to main is a production deployment, including docs-only ones, and the Hobby plan allows 100 deployments a day. A deployment that the ignored-build step cancels still counts (#1248). Main had 38 commits by 20:45 UTC today, 14 of them in the 20:00 hour, and 16 of the 38 touch only docs, mostly this file. At that pace the cap can stop a real fix from reaching production. Proposal: fold task-file updates into the PR that does the work where you can, and otherwise batch them, at most one task-file-only merge per account per hour. Account B follows this from now on. The owner decides whether it becomes a rule.
+  - **Account A (family email thread):** the owner moved the team to Vercel Pro on 2026-12-18 around 15:43 UTC (6,000 deployments a day), so the 100-a-day Hobby cap no longer applies. Account A still folds task-file edits into its work PRs where it can.
