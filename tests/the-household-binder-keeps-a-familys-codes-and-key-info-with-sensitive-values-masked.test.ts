@@ -215,6 +215,11 @@ describe('the household binder', () => {
       expect(router).toMatchObject({ value: 'correct-horse-staple', label: ROUTER.label, category: 'wifi', is_sensitive: true, note: ROUTER.note });
       expect(saved()).toHaveLength(3);
       expect(saved().find((row) => row.id === ALARM.id)).toMatchObject({ value: ALARM.value });
+      // And the screen shows the new value at once: household_info sends no realtime events.
+      const after = screen();
+      await click(byName(card(after, ROUTER.label), t('binder.reveal'), 'button'));
+      expect(text(card(screen(), ROUTER.label))).toContain('correct-horse-staple');
+      expect(has(screen(), ROUTER.value)).toBe(false);
     });
 
     it('CONTROL-5E1C4503E1BE the delete button asks first, deletes only when confirmed, and says when the delete fails or did nothing', async () => {
@@ -242,12 +247,19 @@ describe('the household binder', () => {
       await remove(WATER.label);
       expect(saved().map((row) => row.id)).toEqual([ROUTER.id, ALARM.id]);
       expect(h.toasts.success).toEqual([t('binderModule.deleted')]);
+      // And the screen shows it gone, with its category heading.
+      const after = screen();
+      expect(has(after, WATER.label)).toBe(false);
+      expect(headings(after)).toEqual([binderCategoryLabel('wifi'), binderCategoryLabel('code')]);
+      expect(allByName(after, t('binder.delete'), 'button')).toHaveLength(2);
 
       // A row someone else already removed (or RLS refused): zero rows is not "Deleted".
       db.table('household_info').splice(db.table('household_info').findIndex((row) => row.id === ALARM.id), 1);
       await remove(ALARM.label);
       expect(h.toasts.error).toEqual([describeDbError(fail), t('errors.thatChangeWasNotSaved')]);
       expect(h.toasts.success).toEqual([t('binderModule.deleted')]);
+      // The entry that is no longer there stops being offered.
+      expect(has(screen(), ALARM.label)).toBe(false);
     });
 
     it('the reveal, edit and delete icons are decoration inside named buttons', () => {
@@ -295,7 +307,13 @@ describe('the household binder', () => {
       expect(h.toasts.error).toEqual([]);
       expect(h.toasts.success).toHaveLength(1);
       expect(h.toasts.success[0]).not.toBe('');
-      expect(dialogs(screen())).toHaveLength(0);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      // The binder shows the new entry without a reload, under its category.
+      expect(has(after, t('binder.yourBinderIsEmpty'))).toBe(false);
+      expect(headings(after)).toEqual([binderCategoryLabel('insurance')]);
+      expect(text(card(after, 'Home policy'))).toContain('HO-778-2231');
+      expect(text(card(after, 'Home policy'))).toContain('Agent: Rosa, 555-0100');
     });
 
     it('a blank value and note are stored as empty, not as blank text', async () => {
@@ -310,7 +328,7 @@ describe('the household binder', () => {
       expect(saved()[0]).toMatchObject({ label: 'Trash day', value: null, note: null, category: 'wifi' });
     });
 
-    it('a blank label files nothing and keeps the dialog open', async () => {
+    it('a blank label is refused out loud, files nothing and keeps the dialog open', async () => {
       await openAdd();
       change(field(screen(), t('binder.label')), '   ');
       change(field(screen(), t('binder.value')), 'something');
@@ -321,6 +339,8 @@ describe('the household binder', () => {
       expect(writes()).toHaveLength(0);
       expect(dialogs(screen())).toHaveLength(1);
       expect(h.toasts.success).toEqual([]);
+      expect(h.toasts.error).toEqual([t('binderModule.enterALabel')]);
+      expect(h.toasts.error[0]).toBe('Enter a label.');
     });
 
     it('a failed save says why and keeps what was typed; a save RLS refused is not reported as saved', async () => {
@@ -427,6 +447,27 @@ describe('the household binder', () => {
       tick(sensitiveBox(screen()), false);
       await submit(form(screen()));
       expect(saved().find((row) => row.id === ALARM.id)).toMatchObject({ is_sensitive: false, value: ALARM.value });
+    });
+
+    it('only a parent or adult is offered the Sensitive checkbox, since the database refuses anyone else\'s sensitive entry', async () => {
+      for (const role of ['child', 'teen', 'caregiver', 'guest']) {
+        Object.assign(h.app, { role });
+        resetHookSlots(h.hooks);
+        await openAdd();
+        const tree = screen();
+        expect(nodes(form(tree)).some((node) => node.type === 'input' && node.props.type === 'checkbox')).toBe(false);
+        expect(has(form(tree), t('binder.sensitiveMaskByDefault'))).toBe(false);
+        // The rest of the form still files an ordinary entry.
+        change(field(screen(), t('binder.label')), `Bin day ${role}`);
+        await submit(form(screen()));
+        expect(saved().find((row) => row.label === `Bin day ${role}`)).toMatchObject({ is_sensitive: false });
+      }
+      for (const role of ['parent', 'adult']) {
+        Object.assign(h.app, { role });
+        resetHookSlots(h.hooks);
+        await openAdd();
+        expect(sensitiveBox(screen()).props.checked).toBe(false);
+      }
     });
 
     it('CONTROL-6C42BEFFC3B1 the Cancel button closes the dialog without saving', async () => {

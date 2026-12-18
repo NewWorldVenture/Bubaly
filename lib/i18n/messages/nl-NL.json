@@ -3025,6 +3025,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Kon de gegevens van de huishoudmap niet laden. Ververs en probeer het opnieuw.",
   "binderModule.deleteThisEntry": "Deze invoer verwijderen?",
   "binderModule.deleted": "Verwijderd",
+  "binderModule.enterALabel": "Voer een label in.",
   "blog.allArticles": "Alle artikelen",
   "blog.articlesTagged": "Artikelen met de tag {tag}",
   "blog.backToAllArticles": "Terug naar alle artikelen",

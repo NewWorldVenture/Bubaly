@@ -3197,6 +3197,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Could not load household binder data. Refresh and try again.",
   "binderModule.deleteThisEntry": "Delete this entry?",
   "binderModule.deleted": "Deleted",
+  "binderModule.enterALabel": "Enter a label.",
   "blog.allArticles": "All Articles",
   "blog.articlesTagged": "Articles tagged {tag}",
   "blog.backToAllArticles": "Back to all articles",

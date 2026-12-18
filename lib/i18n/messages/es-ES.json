@@ -3025,6 +3025,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Error al cargar los datos de la carpeta del hogar. Actualiza y vuelve a intentarlo.",
   "binderModule.deleteThisEntry": "¿Eliminar esta entrada?",
   "binderModule.deleted": "Eliminado",
+  "binderModule.enterALabel": "Introduce una etiqueta.",
   "blog.allArticles": "Todos los artículos",
   "blog.articlesTagged": "Artículos con la etiqueta {tag}",
   "blog.backToAllArticles": "Volver a todos los artículos",

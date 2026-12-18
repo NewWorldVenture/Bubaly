@@ -3026,6 +3026,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Não foi possível carregar os dados do dossiê da casa. Atualize e tente novamente.",
   "binderModule.deleteThisEntry": "Eliminar esta entrada?",
   "binderModule.deleted": "Eliminado",
+  "binderModule.enterALabel": "Introduza uma etiqueta.",
   "blog.allArticles": "Todos os artigos",
   "blog.articlesTagged": "Artigos com a etiqueta {tag}",
   "blog.backToAllArticles": "Voltar a todos os artigos",

@@ -3025,6 +3025,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Impossible de charger les données du classeur du foyer. Actualisez et réessayez.",
   "binderModule.deleteThisEntry": "Supprimer cette entrée ?",
   "binderModule.deleted": "Supprimé",
+  "binderModule.enterALabel": "Saisissez un libellé.",
   "blog.allArticles": "Tous les articles",
   "blog.articlesTagged": "Articles avec le mot-clé {tag}",
   "blog.backToAllArticles": "Retour à tous les articles",

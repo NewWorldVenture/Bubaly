@@ -3025,6 +3025,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Fehler beim Laden: die Daten des Haushaltsordners. Bitte aktualisieren und erneut versuchen.",
   "binderModule.deleteThisEntry": "Diesen Eintrag löschen?",
   "binderModule.deleted": "Gelöscht",
+  "binderModule.enterALabel": "Geben Sie eine Bezeichnung ein.",
   "blog.allArticles": "Alle Artikel",
   "blog.articlesTagged": "Artikel mit dem Schlagwort {tag}",
   "blog.backToAllArticles": "Zurück zu allen Artikeln",

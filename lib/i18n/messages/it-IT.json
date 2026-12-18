@@ -3025,6 +3025,7 @@
   "binderModule.couldNotLoadHouseholdBinder": "Impossibile caricare i dati del raccoglitore di casa. Aggiorna e riprova.",
   "binderModule.deleteThisEntry": "Eliminare questa voce?",
   "binderModule.deleted": "Eliminato",
+  "binderModule.enterALabel": "Inserisci un'etichetta.",
   "blog.allArticles": "Tutti gli articoli",
   "blog.articlesTagged": "Articoli con il tag {tag}",
   "blog.backToAllArticles": "Torna a tutti gli articoli",
