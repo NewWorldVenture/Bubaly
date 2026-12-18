@@ -316,7 +316,7 @@ test('a healthy accepted invitation performs exactly one eventual navigation and
   await fixture(page);
   await confirm(page).click();
   await expect(page.getByText('Welcome to the family!', { exact: true })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => window.__joinInviteOwnership.pushes)).toEqual(['/synthetic-landing']);
+  await expect.poll(() => page.evaluate(() => window.__joinInviteOwnership.pushes)).toEqual(['/bot-setup?next=%2Fsynthetic-landing']);
   expect(await page.evaluate(() => ({
     accepts: window.__joinInviteOwnership.accepts, settlements: window.__joinInviteOwnership.settlements,
     landings: window.__joinInviteOwnership.landings, refreshes: window.__joinInviteOwnership.refreshes,
@@ -386,5 +386,5 @@ test('a translator update at the same token does not retire an already approved 
     accepts: window.__joinInviteOwnership.accepts, completions: window.__joinInviteOwnership.completions,
     welcome: document.body.innerText.includes('Welcome to the family!'),
     pushes: window.__joinInviteOwnership.pushes, refreshes: window.__joinInviteOwnership.refreshes,
-  }))).toEqual({ accepts: ['token-a'], completions: ['token-a'], welcome: true, pushes: ['/synthetic-landing'], refreshes: 1 });
+  }))).toEqual({ accepts: ['token-a'], completions: ['token-a'], welcome: true, pushes: ['/bot-setup?next=%2Fsynthetic-landing'], refreshes: 1 });
 });

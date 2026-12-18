@@ -1,17 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { firstName } from '@/lib/utils/format';
 import Link from 'next/link';
 import {
-  Cake, Calendar as CalendarIcon, Copy, CreditCard, Clock, Edit3, FileText, HeartPulse,
+  Bot, Cake, Calendar as CalendarIcon, Copy, CreditCard, Clock, Edit3, FileText, HeartPulse,
   Home, MoreHorizontal, Plus, Shield, ShieldCheck, Sparkles, Trash2, UserPlus,
   Users, Wifi, Phone as PhoneIcon, ChevronRight, Activity, Settings as SettingsIcon,
 } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { createClient } from '@/lib/supabase/client';
 import { settle, settleAll } from '@/lib/supabase/settle';
-import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
+import { describeDbError } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Select } from '@/components/ui/input';
@@ -29,7 +30,7 @@ import { isValidTimezone } from '@/lib/time/zoned';
 import { localDayKey } from '@/lib/time/local-day';
 import { ageOn, nextBirthday } from '@/lib/utils/birthday';
 import { FamilyMediaImg } from '@/components/media/family-media-img';
-import { removeFamilyMemberAction, updateFamilyMemberAction } from '@/app/(app)/family/member-actions';
+import { addFamilyMemberAction, removeFamilyMemberAction, updateFamilyMemberAction } from '@/app/(app)/family/member-actions';
 
 type Family = Tables<'families'>;
 type Member = Tables<'family_members'>;
@@ -75,8 +76,6 @@ function shortLocation(address: string | null): string | null {
   if (parts.length === 2) return parts[1];
   return parts[0] ?? null;
 }
-
-const MEMBER_COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444', '#14b8a6'];
 
 export function FamilyModule() {
   const format = useFormat();
@@ -188,6 +187,10 @@ export function FamilyModule() {
   const managerCount = activeMembers.filter((m) => MANAGER_ROLES.includes(m.role)).length;
   const isLastManager = (m: typeof activeMembers[number]) =>
     managerCount <= 1 && MANAGER_ROLES.includes(m.role);
+  // Who may open a member's bot: the member themselves, and a parent for
+  // anyone (getMemberBotAction answers the same; an adult opening another
+  // member's would be told it was not found).
+  const canOpenBot = (m: typeof activeMembers[number]) => role === 'parent' || (!!m.user_id && m.user_id === userId);
 
   if (loading) return <SkeletonList />;
   if (loadError) return <ErrorState message={loadError} onRetry={() => { setLoading(true); void load(); }} />;
@@ -280,6 +283,7 @@ export function FamilyModule() {
                             <button className="fixed inset-0 z-10 cursor-default" aria-hidden tabIndex={-1} onClick={() => setMenuId(null)} />
                             <div className="absolute right-0 z-20 mt-1 w-32 overflow-hidden rounded-xl border border-border bg-surface text-left shadow-lg">
                               <button onClick={() => { setMenuId(null); setEditMember(m); setAddOpen(true); }} className="flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated"><Edit3 className="h-3.5 w-3.5" /> {t('family.edit')}</button>
+                              {canOpenBot(m) && <Link href={`/family/bots/${m.id}`} onClick={() => setMenuId(null)} className="flex w-full items-center gap-2 px-3 py-2 text-sm hover:bg-elevated"><Bot className="h-3.5 w-3.5" /> {t('memberBots.menuBot')}</Link>}
                               {canRemoveMember(role, m.role) && <button onClick={() => { setMenuId(null); setRemoveMember(m); }} className="flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-400 hover:bg-elevated"><Trash2 className="h-3.5 w-3.5" /> {t('family.remove')}</button>}
                             </div>
                           </>
@@ -294,6 +298,13 @@ export function FamilyModule() {
                     <span className={cn('mt-1 inline-flex items-center gap-1 text-[11px] font-semibold', badge.cls)}>
                       <badge.icon className="h-3 w-3" /> {t(badge.labelKey)}
                     </span>
+                    {/* Where there is no menu (a member's own card, the last
+                        manager's), the bot is still one tap away. */}
+                    {canOpenBot(m) && !(canManage && !isLastManager(m)) && (
+                      <Link href={`/family/bots/${m.id}`} className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-text hover:underline">
+                        <Bot className="h-3 w-3" /> {t('memberBots.menuBot')}
+                      </Link>
+                    )}
                   </div>
                 );
               })}
@@ -493,6 +504,9 @@ export function FamilyModule() {
               // And a pending invite to them that could not be revoked would
               // let them straight back in.
               else if (!res.invitesRevoked) toastError(t('familyModule.removedButInviteStillOpen'));
+              // Their bot could not be confirmed paused and retired, so it may
+              // still be running for someone who has left.
+              else if (!res.botRetired) toastError(t('familyModule.removedButBotStillActive'));
               else success(t('familyModule.memberRemoved'));
               void refreshMembers();
             }}>{t('family.remove')}</Button>
@@ -538,6 +552,7 @@ function MemberModal({ familyId, createdBy, member, onClose, onSaved }: {
 }) {
   const t = useTranslations();
   const { role: actorRole } = useApp();
+  const router = useRouter();
   // A member who signs in with a kid PIN is never offered parent or adult (the
   // held 0512 refuses it): the PIN login is removed in Kid Logins first.
   const [hasKidLogin, setHasKidLogin] = useState(false);
@@ -587,18 +602,22 @@ function MemberModal({ familyId, createdBy, member, onClose, onSaved }: {
       onSaved();
       return;
     }
-    const sb = createClient();
-    // The INSERT needs no readback for refusal — RLS refuses an insert with an
-    // error rather than filtering it away — and reads its row back anyway.
-    const { data: savedRows, error: err } = await sb.from('family_members').insert({
-      ...payload, family_id: familyId, is_active: true,
-      color: MEMBER_COLORS[Math.floor(Math.random() * MEMBER_COLORS.length)],
-    }).select('id');
+    // An add goes through the server action too: it inserts through this
+    // manager's own session (fm_insert stays the boundary), offers only the
+    // roles this manager may give, picks the member's colour, and makes sure
+    // the new member has their own bot before this screen moves on to it.
+    const res = await addFamilyMemberAction(payload).catch(() => null);
     setSaving(false);
-    if (err) { toastError(describeDbError(err)); return; }
-    if (wroteNoRows(savedRows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    if (!res) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    if (!res.ok) { toastError(res.error); return; }
     success(t('familyModule.memberAdded'));
     onSaved();
+    // Everyone added here starts without a login, so nobody else will set
+    // their bot up: the parent goes straight on to it. A bot that could not be
+    // made just now (botReady false) is made when its page reads it
+    // (readMemberBot), so the setup opens either way. For an adult the page
+    // says the bot is theirs to set up when they sign in, and moves on.
+    router.push(`/family/bots/${res.memberId}?setup=1&next=/dashboard/family`);
   }
 
   return (

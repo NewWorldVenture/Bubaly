@@ -117,7 +117,7 @@ describe('explicit selected-plan review after successful onboarding',()=>{
  it.each(['en-US','de-DE','es-ES','fr-FR','it-IT','nl-NL','pt-PT'] as const)('%s retains Start exploring and translates the explicit review action',async(locale)=>{
   mocks.locale=locale;render();finishControl(render())();await vi.waitFor(()=>expect(donePanel(render())).not.toBeNull());
   const panel=donePanel(render());expect(textOf(panel)).toContain(translate(getMessages(locale),'onboardingWizard.reviewSelectedPlan'));
-  control(panel,'onboardingWizard.startExploring')();expect(mocks.push).toHaveBeenCalledExactlyOnceWith('/dashboard');
+  control(panel,'onboardingWizard.startExploring')();expect(mocks.push).toHaveBeenCalledExactlyOnceWith('/bot-setup?next=/dashboard');
  });
  it('changing the display language during Finish keeps the pending owner and payload',async()=>{
   let resolve:(value:unknown)=>void=()=>{};mocks.finish.mockImplementationOnce(()=>new Promise(r=>{resolve=r;}));
@@ -142,7 +142,7 @@ describe('explicit selected-plan review after successful onboarding',()=>{
  it('plain onboarding has no review action and keeps its dashboard control',async()=>{
   render({reviewPlan:null});finishControl(render({reviewPlan:null}))();await vi.waitFor(()=>expect(donePanel(render({reviewPlan:null}))).not.toBeNull());
   const panel=donePanel(render({reviewPlan:null}));expect(textOf(panel)).not.toContain('Review selected plan');
-  control(panel,'onboardingWizard.startExploring')();expect(mocks.push).toHaveBeenCalledWith('/dashboard');
+  control(panel,'onboardingWizard.startExploring')();expect(mocks.push).toHaveBeenCalledWith('/bot-setup?next=/dashboard');
  });
  it('a missing expired calendar hint offers explicit plan reselection without inventing a choice',()=>{
   const tree=render({reviewPlan:null,calendarStatus:'unavailable'});expect(nodes(tree).some(n=>n.props.href==='/pricing')).toBe(true);

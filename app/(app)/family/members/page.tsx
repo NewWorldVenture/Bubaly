@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { UsersRound, Settings, Cake } from 'lucide-react';
+import { Bot, UsersRound, Settings, Cake } from 'lucide-react';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { isManager, roleLabel, type MemberRole } from '@/lib/constants/roles';
@@ -49,11 +49,20 @@ export default async function FamilyMembersPage() {
       <PageHeader
         title={t('familyMembers.familyMembers')}
         description={t('familyMembers.everyoneIn', { name: ctx.active.family.name })}
-        action={manager ? (
-          <Link href="/dashboard/settings#members" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white">
-            <Settings className="h-4 w-4" /> {t('familyMembers.manageInvite')}
-          </Link>
-        ) : undefined}
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Everyone has a bot of their own, so everyone gets the way to it;
+                /family/bots shows a parent the whole family's, anyone else theirs. */}
+            <Link href="/family/bots" className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3.5 py-2 text-sm font-semibold hover:bg-elevated">
+              <Bot className="h-4 w-4" /> {t('navLabel.familyBots')}
+            </Link>
+            {manager && (
+              <Link href="/dashboard/settings#members" className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-white">
+                <Settings className="h-4 w-4" /> {t('familyMembers.manageInvite')}
+              </Link>
+            )}
+          </div>
+        }
       />
 
       <SectionCard title={t('familyMembers.members')}>

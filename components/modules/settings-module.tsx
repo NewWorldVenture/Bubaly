@@ -209,6 +209,9 @@ export function SettingsModule({ referralConfig }: { referralConfig?: ReferralCo
     // And a pending invite to them that could not be revoked would let them
     // straight back in; the Pending invites list below can revoke it by hand.
     if (!res.invitesRevoked) { toastError(t('familyModule.removedButInviteStillOpen')); void refreshMembers(); return; }
+    // And their bot, which could not be confirmed paused and retired, may
+    // still be running for someone who has left.
+    if (!res.botRetired) { toastError(t('familyModule.removedButBotStillActive')); void refreshMembers(); return; }
     success(t('settingsModule.memberRemoved'));
     window.location.reload();
   }

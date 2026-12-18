@@ -6797,3 +6797,20 @@ legacy number another change is waiting for. Probe:
 local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
+
+### `20261218170000` — every member gets a personal bot — unapplied
+
+`20261218170000_every_member_gets_a_personal_bot.sql`, on top of
+`20261218150000`. Adds to `family_os_member_bots` what the member sets up
+(`avatar`, `tone`, `focus_areas`), a parent's controls for a child's or teen's
+bot (`permission_ceiling`, `member_can_edit`), when it was set up
+(`personalized_at`, `member_setup_at`) and `retired_at`, each with a CHECK. A
+trigger keeps a bot inside its role's cap, its role's areas and a parent's
+limit. A trigger on `family_members` makes a bot for every member who joins,
+retires it (paused, no busy-time sharing, real addresses in
+`member_bot_identities` released when that table exists) when they leave,
+brings it back when they return, and clamps it when their role changes. A
+backfill gives every active member a bot and retires the bots of inactive
+ones. Additive only: columns, constraints, functions and triggers. Probe:
+`docs/audit/every-member-gets-a-personal-bot-check.sql` (passes on the local
+harness with 20261218150000 applied first).

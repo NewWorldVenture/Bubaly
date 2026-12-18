@@ -14,11 +14,13 @@ import { releaseRemovedMembersGiftClaims } from '@/lib/wishlists/release-claims'
 import { closePendingInvitesFor, revokeInvitesIssuedBy } from '@/lib/server/member-invites';
 import { recordTrustChange } from '@/lib/trust/ledger';
 import { logAudit } from '@/lib/server/audit';
+import { ensureMemberBot, retireMemberBot } from '@/lib/member-bots/store';
 
 type RemoveResult =
   /** `locationForgotten` false: the removal stands, but the member's last position could not be cleared and may still show on the family map. */
   /** `invitesRevoked` false: the removal stands, but a pending invite to them may still let them back in, or one they sent may still enrol its invitee. */
-  | { ok: true; loginRevocation: ChildLoginRevocation; locationForgotten: boolean; invitesRevoked: boolean }
+  /** `botRetired` false: the removal stands, but their bot could not be confirmed paused and retired. */
+  | { ok: true; loginRevocation: ChildLoginRevocation; locationForgotten: boolean; invitesRevoked: boolean; botRetired: boolean }
   | { ok: false; error: string };
 
 /**
@@ -84,6 +86,13 @@ export async function removeFamilyMemberAction(input: { memberId: string }): Pro
   // removed member's claim (lib/wishlists/release-claims.ts). The removal
   // stands if this fails; the helper logs it and the audit row records it.
   const giftClaims = await releaseRemovedMembersGiftClaims(service, familyId, target.id);
+  // Their personal bot stops with them: paused, retired, no longer sharing
+  // busy time, and (through the database trigger that fired on the removal)
+  // every address and number it had is released. Nothing of the bot is
+  // deleted, so a member brought back gets it back. The removal stands if
+  // this fails; the failure is logged and returned.
+  const botRetired = await retireMemberBot(service, familyId, target.id);
+  if (!botRetired) console.error('[family] removed member bot was not retired', { familyId, memberId: target.id });
   // The household's record of the removal: who removed whom, and whether each
   // follow-up landed. The admin console's removal writes one; this path wrote
   // none, so a partially failed removal survived only as a toast. Best-effort,
@@ -93,10 +102,10 @@ export async function removeFamilyMemberAction(input: { memberId: string }): Pro
     metadata: {
       removed: true, previous_role: target.role, login_revocation: loginRevocation,
       location_forgotten: forgotten.ok, invites_revoked: invitesRevoked, invites_they_issued_revoked: invitesByThemRevoked,
-      gift_claims_released: giftClaims.ok,
+      gift_claims_released: giftClaims.ok, bot_retired: botRetired,
     },
   });
-  return { ok: true, loginRevocation, locationForgotten: forgotten.ok, invitesRevoked };
+  return { ok: true, loginRevocation, locationForgotten: forgotten.ok, invitesRevoked, botRetired };
 }
 
 /** The columns a roster editor may change on a member row. */
@@ -215,4 +224,61 @@ export async function updateFamilyMemberAction(input: {
     }
   }
   return { ok: true };
+}
+
+const MEMBER_COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ef4444', '#14b8a6'];
+
+/**
+ * Add a member to the caller's family, with their own bot.
+ *
+ * The family page used to insert the row from the browser and stop there. The
+ * write still goes through the caller's own session, so fm_insert
+ * (manager-gated) stays the boundary, and the roles offered are the ones this
+ * manager may give. The database makes the new member's bot as the row lands
+ * (20261218170000); ensureMemberBot makes it here too if that trigger could
+ * not, so the screen can go straight on to setting the bot up.
+ */
+export async function addFamilyMemberAction(input: {
+  display_name: string;
+  role: MemberRole;
+  birthday?: string | null;
+  email?: string | null;
+  phone?: string | null;
+}): Promise<{ ok: true; memberId: string; botReady: boolean } | { ok: false; error: string }> {
+  const t = await getTranslations();
+  const notSaved = { ok: false as const, error: t('errors.thatChangeWasNotSaved') };
+  const ctx = await requireUserContext();
+  const actor = ctx.active;
+  const familyId = actor.familyId;
+  if (!isManager(actor.role) || !input || typeof input !== 'object') return notSaved;
+  const name = typeof input.display_name === 'string' ? input.display_name.trim() : '';
+  if (!name || name.length > 80) return notSaved;
+  if (!ROLE_ORDER.includes(input.role) || !assignableMemberRoles(actor.role, null).includes(input.role)) return notSaved;
+  const text = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
+  const birthday = typeof input.birthday === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input.birthday) ? input.birthday : null;
+
+  const supabase = await createServer();
+  const { data: rows, error } = await supabase.from('family_members').insert({
+    family_id: familyId, display_name: name, role: input.role, is_active: true,
+    birthday, email: text(input.email, 320), phone: text(input.phone, 40),
+    color: MEMBER_COLORS[Math.floor(Math.random() * MEMBER_COLORS.length)],
+  }).select('id');
+  if (error) return { ok: false, error: describeActionError(error, t('errors.thatChangeWasNotSaved')) };
+  const memberId = rows?.[0]?.id;
+  if (!memberId) return notSaved;
+
+  let botReady = true;
+  try {
+    await ensureMemberBot(createServiceClient(), { id: memberId, familyId, displayName: name, role: input.role });
+  } catch (botError) {
+    // The member is added either way; the bot is made the next time the
+    // family's bots are listed.
+    botReady = false;
+    console.error('[family] new member bot was not made', { familyId, memberId, botError });
+  }
+  await logAudit(createServiceClient(), {
+    familyId, actorId: ctx.user.id, action: 'create', resource: 'family_members', resourceId: memberId,
+    metadata: { role: input.role, bot_ready: botReady },
+  });
+  return { ok: true, memberId, botReady };
 }

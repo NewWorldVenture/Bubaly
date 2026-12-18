@@ -211,6 +211,17 @@ describe('family OS on Supabase storage', () => {
     }
   });
 
+  it('leaves out a retired bot, and its old busy-time consent with it', async () => {
+    // The rejoin trigger un-retires a member's bot but never blocks the rejoin
+    // over it, so an active member can be left holding a retired bot.
+    const { db, store } = seed();
+    const sarahsBot = db.table('family_os_member_bots').find((b) => b.member_id === DEMO_SARAH_ID)!;
+    sarahsBot.retired_at = '2026-12-01T00:00:00.000Z';
+    const family = await store.getFamily(DEMO_FAMILY_ID);
+    expect(family?.memberBots.map((b) => b.memberId)).toEqual([DEMO_JOHN_ID]);
+    expect(family?.members.find((m) => m.id === DEMO_SARAH_ID)?.shareFreeBusyWithChiefOfStaff).toBe(false);
+  });
+
   it('says who has not shared busy time, and still finds times from the rest', async () => {
     const { chief } = seed({ sarahShares: false });
     const request = await chief.handleRequest({ familyId: DEMO_FAMILY_ID, requestedBy: DEMO_JOHN_ID, text: ASK });
