@@ -224,9 +224,12 @@ describe('pricing-content.tsx mounts the block and keeps the toggle intact', () 
     // Only the two paid cards pass perDay; the trial card does not. The cards
     // are located by their <PlanCard boundaries: every visible name on them is
     // a catalogue key, so there is no English literal to search for.
-    const [trialCard] = planCards();
+    // The one-plan card (set aside by planCards) passes plusPerDay too.
+    const [trialCard, basicCard, plusCard] = planCards();
     expect(trialCard).not.toContain('perDay=');
-    expect(pricing.match(/perDay=\{(basic|plus)PerDay\}/g)).toHaveLength(2);
+    expect(basicCard).toContain('perDay={basicPerDay}');
+    expect(plusCard).toContain('perDay={plusPerDay}');
+    expect(pricing.match(/perDay=\{(basic|plus)PerDay\}/g)).toHaveLength(3);
   });
 
   it('puts cancel-anytime under the Family+ price', () => {
