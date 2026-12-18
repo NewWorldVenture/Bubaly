@@ -68,7 +68,7 @@ export async function saveBotMode(familyId: string, memberId: string, conversati
   // conflict target cannot name.
   const supabase = createClient();
   const updated = await supabase.from('family_chat_bot_settings').update({ mode })
-    .eq('member_id', memberId).eq('conversation_id', conversationId).select('id');
+    .eq('family_id', familyId).eq('member_id', memberId).eq('conversation_id', conversationId).select('id');
   if (updated.error) throw updated.error;
   if ((updated.data ?? []).length > 0) return;
   const inserted = await supabase.from('family_chat_bot_settings')
