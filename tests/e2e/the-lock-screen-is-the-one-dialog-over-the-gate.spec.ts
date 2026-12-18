@@ -38,6 +38,8 @@ const sources = Object.fromEntries([
   'components/app/app-lock-gate.tsx', 'components/app/trial-paywall-gate.tsx', 'components/app/account-closed-gate.tsx',
   'components/ui/button.tsx', 'lib/a11y/use-dialog-behavior.ts', 'lib/hooks/use-lock-body-scroll.ts',
   'lib/wallet/ledger.ts',
+  // The paywall asks for withdrawal consent before checkout since the one-plan change (#1247).
+  'components/billing/withdrawal-consent.tsx', 'lib/billing/withdrawal-consent.ts',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
@@ -135,6 +137,9 @@ async function fixture(page: Page, scenario: Scenario) {
       '@/app/(app)/account/actions': { closeAccountAction: async () => { throw new Error('not under test'); }, reopenAccountAction: async () => { throw new Error('not under test'); } },
       '@/app/(app)/actions': { setActiveFamilyAction: async () => { throw new Error('not under test'); } },
       '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988 },
+      // One-plan mode reads NEXT_PUBLIC_* from process.env, which this page has
+      // not got; the gate renders its two-plan layout, as with the flag off.
+      '@/lib/constants/single-plan': { isSinglePlanMode: () => false, SINGLE_PLAN: { name: 'Bubaly' } },
       '@/lib/marketing/value': { PLAN_CURRENCY: 'USD' },
       '@/lib/utils/cn': { cn: (...values) => values.filter(value => typeof value === 'string').join(' ') },
     };

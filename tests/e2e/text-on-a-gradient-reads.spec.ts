@@ -125,9 +125,11 @@ test.describe('text on a gradient reads at 4.5:1', () => {
   }
 
   test('light, control: the security page CTAs at the previous blue-500 start and the page\'s ink fall short', async ({ page }) => {
+    // Picked by destination, not wording: the AI-trust CTA's label changed in
+    // #1261 ("How Bubaly Bot is allowed to act"), and the copy keeps moving.
     await open(page, 'light', '/security');
     const n = await markGradients(page);
-    const previous = await page.locator('[data-gradient-cta]').evaluateAll((els) => els.filter((el) => /security|privacy|assistant/i.test(el.textContent ?? '')).map((el) => {
+    const previous = await page.locator('[data-gradient-cta]').evaluateAll((els) => els.filter((el) => /^(#ai-trust|\/privacy|mailto:security@)/.test(el.getAttribute('href') ?? '')).map((el) => {
       const e = el as HTMLElement;
       e.classList.remove('text-brand-fg');
       e.style.backgroundImage = 'linear-gradient(to right, rgb(59, 130, 246), rgb(124, 58, 237))';

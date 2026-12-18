@@ -108,13 +108,15 @@ async function fixture(page: Page, view: 'bills' | 'billing' = 'bills', mode: Mo
     const inert=()=>null;
     const mocks={react:React,'react-dom':window.ReactDOM,'lucide-react':new Proxy({}, {get:()=>inert}),
       '@/lib/utils/cn':{cn:(...values)=>values.filter(value=>typeof value==='string').join(' ')},
+      // One-plan mode (#1247) reads NEXT_PUBLIC_* from process.env, which this page has not got: flag off.
+      '@/lib/constants/single-plan':{isSinglePlanMode:()=>false,SINGLE_PLAN:{name:'Bubaly'}},
       'next/navigation':{useSearchParams:()=>new URLSearchParams()},'next/link':{__esModule:true,default:({children,...props})=>React.createElement('a',props,children)},
       'date-fns':{parseISO:value=>new Date(value)},
       '@/components/app/app-context':{useApp:()=>{React.useSyncExternalStore(callback=>{listeners.add(callback);return()=>listeners.delete(callback)},()=>p.owner+':'+p.familyId+':'+p.role);return{familyId:p.familyId,userId:p.owner,role:p.role,members:[],family:{timezone:'UTC'}};}},
       '@/components/i18n/locale-provider':{useTranslations:()=>tr,usePlural:()=>(key,count,params)=>tr(key+(count===1?'.one':'.other'),{...params,count}),useLocale:()=>({code:'en-US'}),useFamilyTimeZone:()=> 'UTC'},
       '@/components/i18n/use-format':{useFamilyCalendarToday:()=>new Date(2026,2,1,12),useFamilyClock:()=>({todayKey:()=> '2026-03-01'}),useFormat:()=>({fmtDate:value=>value})},
       '@/components/ui/avatar':{Avatar:inert},'@/components/ai/ai-insight':{AiInsight:inert},
-      '@/components/billing/family-value-comparison':{FamilyValueComparison:inert},'@/components/billing/family-delivered-value':{FamilyDeliveredValue:inert},'@/components/billing/selected-plan-review':{SelectedPlanReview:inert},
+      '@/components/billing/family-value-comparison':{FamilyValueComparison:inert},'@/components/billing/family-delivered-value':{FamilyDeliveredValue:inert},'@/components/billing/selected-plan-review':{SelectedPlanReview:inert},'@/components/billing/withdrawal-consent':{WithdrawalConsent:inert,WITHDRAWAL_CONSENT_CODE:'withdrawal_consent_required'},
       '@/lib/marketing/value':{PLAN_CURRENCY:'USD'},
       '@/lib/hooks/use-billing-subscription':{useBillingSubscription:()=>({subscription:null,status:'ready',reload(){},isCurrentReady:()=>true})},
       '@/components/ui/confirm':{useConfirm:()=>async()=>false},

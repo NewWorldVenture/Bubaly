@@ -20,6 +20,9 @@ const sources = Object.fromEntries([
   // trial-paywall-gate prints the yearly price through formatCents in the
   // reader's locale (AQ-01); PLAN_CURRENCY comes from the mocked lib/marketing/value.
   'lib/wallet/ledger.ts',
+  // Since the one-plan change (#1247) the paywall asks for withdrawal consent
+  // before checkout; the real component renders here, with the mocked translations.
+  'components/billing/withdrawal-consent.tsx', 'lib/billing/withdrawal-consent.ts',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
@@ -71,6 +74,9 @@ async function fixture(page: Page, control: Control = 'plain', locale = 'en-US')
       // The lock screen checks a PIN through the server; none is entered here.
       '@/app/(app)/settings/app-lock-actions': { unlockAppAction: async () => { throw new Error('Unrelated action'); } },
       '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988 },
+      // One-plan mode reads NEXT_PUBLIC_* from process.env, which this page has
+      // not got; the gate renders its two-plan layout, as with the flag off.
+      '@/lib/constants/single-plan': { isSinglePlanMode: () => false, SINGLE_PLAN: { name: 'Bubaly' } },
       '@/lib/utils/format': { fmtDateTime: value => value },
       // Formatting is not what this fixture is about (TIME-003 moved these
       // components onto useFormat): the same stub, one layer up.
