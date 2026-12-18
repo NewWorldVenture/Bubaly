@@ -9,6 +9,10 @@
       "schedule": "30 12 * * *"
     },
     {
+      "path": "/api/cron/service-capacity",
+      "schedule": "0 13 * * *"
+    },
+    {
       "path": "/api/cron/ai-runs",
       "schedule": "20 9 * * *"
     },
@@ -79,6 +83,10 @@
     {
       "path": "/api/cron/marketing-social",
       "schedule": "45 6 * * *"
+    },
+    {
+      "path": "/api/cron/marketing-bots",
+      "schedule": "40 5 * * *"
     },
     {
       "path": "/api/cron/model-refresh",
