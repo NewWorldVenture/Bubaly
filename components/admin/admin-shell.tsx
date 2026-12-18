@@ -135,7 +135,6 @@ export function AdminShell({
               onClick={() => setMenuOpen((v) => !v)}
               className="flex items-center gap-2 rounded-full pl-1 pr-2 hover:bg-elevated focus-ring"
               aria-label={t('nav.accountMenu')}
-              aria-haspopup="menu"
               aria-expanded={menuOpen}
             >
               <Avatar name={adminName} size={32} />

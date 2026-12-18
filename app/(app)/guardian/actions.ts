@@ -12,6 +12,7 @@ import { runLearningForFamily } from '@/lib/guardian/learning-run';
 import { runUnderLearningLease } from '@/lib/guardian/learning-lease';
 import { describeActionError, wroteNoRows } from '@/lib/supabase/errors';
 import type { Database, GuardianContext } from '@/lib/database.types';
+import { boughtBotNumberOf, provisionMemberBotNumber, releaseMemberBotNumber, type BotNumberFailure } from '@/lib/guardian/bot-number';
 
 type ActionResult<T = void> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -314,6 +315,108 @@ export async function updateContextAction(
   return { ok: true };
 }
 
+// ── Who reaches a member directly ───────────────────────────────────────────
+
+/**
+ * The signed-in member's own "known contacts reach me directly" preference.
+ * On: people the family knows ring through and the bot screens everyone else.
+ * Off: the bot handles everything, like a personal assistant.
+ *
+ * Not behind `isManager`: an adult sets their own. The gate is
+ * `guardian_set_my_known_contacts_preference` (SECURITY DEFINER), which finds
+ * the caller's own membership from auth.uid(), refuses a teen, child or guest
+ * (their parents decide), and writes that one column and nothing else. The
+ * member id is never taken from the browser.
+ */
+export async function setMyKnownContactsPreferenceAction(value: boolean): Promise<ActionResult<{ value: boolean }>> {
+  const t = await getTranslations();
+  // The one self-service action in this file: an adult or caregiver sets their
+  // own preference. tests/guardian-authz.test.ts allow-lists exactly this gate.
+  // Teens and children follow their parents and a guest has no Guardian line;
+  // the database function refuses them too.
+  const ctx = await requireUserContext();
+  if (ctx.active.role === 'teen' || ctx.active.role === 'child' || ctx.active.role === 'guest') return { ok: false, error: t('guardianScreening.aParentSetsThis') };
+  if (typeof value !== 'boolean') return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+  const supabase = await createServer();
+  const { data, error } = await supabase.rpc('guardian_set_my_known_contacts_preference', {
+    p_family_id: ctx.active.familyId,
+    p_value: value,
+  });
+  // 42501 is the function's own refusal: a teen, child or guest, or not a
+  // member of this family. Say who decides instead of a generic failure.
+  if (error && error.code === '42501') return { ok: false, error: t('guardianScreening.aParentSetsThis') };
+  if (error) return actionFailure('save the known-contacts preference', t('guardianScreening.couldNotSaveScreening'), error);
+  // The function answers the value it stored. Anything else is not a confirmed write.
+  if (data !== value) return actionFailure('save the known-contacts preference', t('guardianScreening.couldNotSaveScreening'), new Error('Preference not confirmed'));
+
+  await logGuardianAudit({
+    family_id: ctx.active.familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.known_contacts_preference_set',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: ctx.active.member.id, known_contacts_reach_directly: value },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { value } };
+}
+
+/**
+ * A manager sets a member's screening controls: their "known contacts reach
+ * them directly" preference (a parent decides it for a teen or child), and for
+ * a teen whether the bot may put unknown callers through. Writes only the
+ * columns given. Children never get unknown callers whatever is stored; the
+ * handoff logic enforces that, not this column.
+ */
+export async function setMemberScreeningControlsAction(input: {
+  memberId: string;
+  knownContactsReachDirectly?: boolean;
+  teenUnknownCallersMayConnect?: boolean;
+}): Promise<ActionResult> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  const familyId = ctx.active.familyId;
+
+  const change: { known_contacts_reach_directly?: boolean; teen_unknown_callers_may_connect?: boolean } = {};
+  if (typeof input.knownContactsReachDirectly === 'boolean') change.known_contacts_reach_directly = input.knownContactsReachDirectly;
+  if (typeof input.teenUnknownCallersMayConnect === 'boolean') change.teen_unknown_callers_may_connect = input.teenUnknownCallersMayConnect;
+  if (Object.keys(change).length === 0 || typeof input.memberId !== 'string' || !input.memberId) {
+    return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+  }
+
+  const supabase = await createServer();
+  // The member must be this family's, and still in it: these controls decide
+  // who the bot puts through to them.
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianScreening.couldNotSaveScreening'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  // An upsert, as assignGuardianPhoneAction does: a member with no profile row
+  // yet gets one carrying the defaults and this change. RLS filters a refused
+  // write rather than raising, so the row has to come back.
+  const { data: controlled, error } = await supabase.from('guardian_member_profiles')
+    .upsert({ family_id: familyId, member_id: input.memberId, ...change }, { onConflict: 'family_id,member_id' })
+    .select('member_id');
+  if (error) return actionFailure('save the screening controls', t('guardianScreening.couldNotSaveScreening'), error);
+  if (wroteNoRows(controlled)) return { ok: false, error: t('guardianScreening.couldNotSaveScreening') };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.screening_controls_set',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, ...change },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true };
+}
+
 /**
  * Assign (or clear) the Bubaly Guardian phone number for a member.
  * Normalizes to E.164 and enforces uniqueness across the family's profiles.
@@ -348,6 +451,12 @@ export async function assignGuardianPhoneAction(input: {
       return { ok: false, error: t('actions.enterAValidPhoneNumber') };
     }
   }
+
+  // A number Bubaly bought bills every month until it is released. Typing over
+  // it, or clearing it, would leave it billing with no bot to answer it.
+  const bought = await boughtBotNumberOf(supabase, familyId, input.member_id);
+  if (!bought.ok) return actionFailure('check the bot number', t('guardian.couldNotAssignTheGuardianPhone'), bought.error);
+  if (bought.phone && bought.phone !== phone) return { ok: false, error: t('guardianBotNumber.releaseFirst') };
 
   // Guard against assigning the same Guardian number to two members.
   if (phone) {
@@ -591,4 +700,90 @@ export async function acknowledgeEscalationAction(escalationId: string): Promise
   }
   revalidatePath('/guardian');
   return { ok: true };
+}
+
+// ── Real bot numbers (Twilio) ────────────────────────────────────────────────
+
+/** What a parent is told for each way a purchase or release can end. */
+const BOT_NUMBER_ERROR_KEYS: Record<BotNumberFailure, string> = {
+  demo: 'guardianBotNumber.demoOnly',
+  invalid_area_code: 'guardianBotNumber.invalidAreaCode',
+  already_has_number: 'guardianBotNumber.alreadyHasNumber',
+  family_limit: 'guardianBotNumber.familyLimit',
+  none_available: 'guardianBotNumber.noneAvailable',
+  provider_error: 'guardianBotNumber.providerError',
+  save_failed: 'guardianBotNumber.saveFailed',
+  read_failed: 'guardianBotNumber.readFailed',
+  no_number: 'guardianBotNumber.noNumber',
+  not_bought_by_bubaly: 'guardianBotNumber.notBoughtByBubaly',
+};
+
+/**
+ * Buy a real Twilio number for a member's bot. Manager-only, the member must be
+ * in this family, and nothing is bought unless the owner has switched purchases
+ * on (lib/guardian/bot-number.ts). The number goes on the member's profile with
+ * its calls and texts already pointed at Guardian.
+ */
+export async function getBotNumberAction(input: { memberId: string; areaCode?: string }): Promise<ActionResult<{ phone: string }>> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  if (typeof input?.memberId !== 'string' || !input.memberId) return { ok: false, error: t('actions.familyMemberNotFound') };
+  const supabase = await createServer();
+  const familyId = ctx.active.familyId;
+
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianBotNumber.readFailed'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  const areaCode = typeof input.areaCode === 'string' ? input.areaCode.trim() : '';
+  const result = await provisionMemberBotNumber(createServiceClient(), familyId, input.memberId, areaCode || undefined);
+  if (!result.ok) return { ok: false, error: t(BOT_NUMBER_ERROR_KEYS[result.reason]) };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.bot_number_bought',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, guardian_phone: result.phoneNumber },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { phone: result.phoneNumber } };
+}
+
+/**
+ * Give a member's bought number back to Twilio. Manager-only. The number leaves
+ * the profile only once Twilio confirms it is gone, and a number Bubaly did not
+ * buy for this member is never released.
+ */
+export async function releaseBotNumberAction(input: { memberId: string }): Promise<ActionResult<{ phone: string }>> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  if (typeof input?.memberId !== 'string' || !input.memberId) return { ok: false, error: t('actions.familyMemberNotFound') };
+  const supabase = await createServer();
+  const familyId = ctx.active.familyId;
+
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianBotNumber.readFailed'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  const result = await releaseMemberBotNumber(createServiceClient(), familyId, input.memberId);
+  if (!result.ok) return { ok: false, error: t(BOT_NUMBER_ERROR_KEYS[result.reason]) };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.bot_number_released',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, guardian_phone: result.phoneNumber },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { phone: result.phoneNumber } };
 }

@@ -17,7 +17,9 @@ test.describe('public routes render', () => {
 
 test('homepage shows primary CTA and the theme toggle', async ({ page }) => {
   await navigatePublicHome(page);
-  await expect(page.getByRole('link', { name: /get started/i }).first()).toBeVisible();
+  // The phone-only "Get started" pill is first in DOM order but hidden at
+  // desktop width; the visible header CTA reads "Start free trial" (#1261).
+  await expect(page.getByRole('banner').getByRole('link', { name: /get started|start free trial/i }).filter({ visible: true }).first()).toBeVisible();
   // Task 3: dark/light toggle is present on the homepage.
   await expect(page.getByRole('button', { name: /switch to (light|dark) mode/i })).toBeVisible();
 });

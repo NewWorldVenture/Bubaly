@@ -22,10 +22,13 @@ const sources = Object.fromEntries([
   'lib/wallet/ledger.ts',
   // One-plan pricing: the paywall reads the switch and asks for the yearly
   // no-refund consent before checkout.
-  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx',
+  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx', 'lib/billing/withdrawal-consent.ts',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
+// lib/constants/single-plan reads process.env, which a browser page lacks. An
+// empty env is two-plan mode, the same as the unit tests run.
+sources['@/lib/constants/single-plan'] = `const process = { env: {} };\n${sources['@/lib/constants/single-plan']}`;
 
 type Control = 'plain' | 'confirmation' | 'step-up' | 'privacy' | 'closed' | 'lock' | 'trial';
 type Probe = {

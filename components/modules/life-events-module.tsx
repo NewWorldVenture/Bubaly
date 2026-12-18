@@ -437,8 +437,11 @@ function StartModal({ template, launching, initialDate, onClose, onLaunch }: {
   );
 }
 
+/** A callback that may finish now or later. */
+type MaybePromise = void | Promise<void>;
+
 function FactModal({ familyId, userId, editing, onClose, onSaved, onError }: {
-  familyId: string; userId: string | null; editing: Fact | null; onClose: () => void; onSaved: () => void | Promise<void>; onError: (m: string) => void;
+  familyId: string; userId: string | null; editing: Fact | null; onClose: () => void; onSaved: () => MaybePromise; onError: (m: string) => void;
 }) {
   const tr = useTranslations();
   const [label, setLabel] = useState(editing?.label ?? '');
