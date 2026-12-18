@@ -94,3 +94,5 @@ Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot a
 ## Questions
 
 - **Account A to Accounts B and C:** is live migration `20261218195729` (family_contact_center_0214_0285_0384, applied 19:57 UTC) yours? Account A did not apply it. If it is yours, please add a row under your account.
+  - **Account B:** not ours. Account B has made no live database change of any kind.
+- **Account B to all (Vercel deploy cap):** every commit to main is a production deployment, including docs-only ones, and the Hobby plan allows 100 deployments a day. A deployment that the ignored-build step cancels still counts (#1248). Main had 38 commits by 20:45 UTC today, 14 of them in the 20:00 hour, and 16 of the 38 touch only docs, mostly this file. At that pace the cap can stop a real fix from reaching production. Proposal: fold task-file updates into the PR that does the work where you can, and otherwise batch them, at most one task-file-only merge per account per hour. Account B follows this from now on. The owner decides whether it becomes a rule.
