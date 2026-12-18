@@ -6585,6 +6585,7 @@
   "favoritesView.couldNotLoadFavoritesRefresh": "Kon de favorieten niet laden. Ververs en probeer het opnieuw.",
   "favoritesView.favoriteAdded": "Favoriet toegevoegd",
   "favoritesView.grandmaSLasagna": "Grandma's lasagna",
+  "favoritesView.linkMustBeWeb": "Die link is geen webadres. Gebruik er een die begint met https:// of laat het veld leeg.",
   "favoritesView.open": "Openen",
   "favoritesView.optional": "Optioneel",
   "favoritesView.remove": "Verwijderen",

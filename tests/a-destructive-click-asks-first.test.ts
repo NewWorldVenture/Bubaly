@@ -113,6 +113,8 @@ const ADOPTED: [string, string, string][] = [
   ['components/twin/activity-projection.tsx', 'remove', 'confirm.deleteNamed'],
   ['components/family/check-in-view.tsx', 'remove', 'checkInView.deleteCheckInQ'],
   ['components/meals/nutrition-view.tsx', 'remove', 'confirm.removeNamed'],
+  // A favorite: its name, rating, link and the family's note on why they love it.
+  ['components/meals/favorites-view.tsx', 'remove', 'confirm.removeNamed'],
   ['components/modules/sleep-module.tsx', 'deleteLog', 'sleep.deleteNightQ'],
   ['components/modules/language-module.tsx', 'deleteSession', 'language.deleteSessionQ'],
   ['components/modules/watchlist-module.tsx', 'deleteSession', 'confirm.removeNamed'],

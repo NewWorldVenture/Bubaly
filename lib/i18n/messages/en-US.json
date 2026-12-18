@@ -6771,6 +6771,7 @@
   "favoritesView.couldNotLoadFavoritesRefresh": "Could not load favorites. Refresh and try again.",
   "favoritesView.favoriteAdded": "Favorite added",
   "favoritesView.grandmaSLasagna": "Grandma's lasagna",
+  "favoritesView.linkMustBeWeb": "That link isn’t a web address. Use one that starts with https://, or leave it empty.",
   "favoritesView.open": "Open",
   "favoritesView.optional": "Optional",
   "favoritesView.remove": "Remove",

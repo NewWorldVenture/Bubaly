@@ -6585,6 +6585,7 @@
   "favoritesView.couldNotLoadFavoritesRefresh": "Impossible de charger les favoris. Actualisez et réessayez.",
   "favoritesView.favoriteAdded": "Favori ajouté",
   "favoritesView.grandmaSLasagna": "Grandma's lasagna",
+  "favoritesView.linkMustBeWeb": "Ce lien n’est pas une adresse web. Utilisez-en un qui commence par https:// ou laissez le champ vide.",
   "favoritesView.open": "Ouvrir",
   "favoritesView.optional": "Facultatif",
   "favoritesView.remove": "Supprimer",

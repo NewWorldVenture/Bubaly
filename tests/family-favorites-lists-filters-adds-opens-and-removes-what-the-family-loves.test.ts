@@ -20,7 +20,7 @@ import { allByName, byName, change, click, form, has, nodes, render, submit, tex
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
-/** Every question put to the person before a delete, through either dialog. */
+/** Every question put to the person before a delete, in the app's own dialog. */
 const asked = vi.hoisted(() => [] as { title: string; body?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
@@ -79,7 +79,8 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(
 /** What the person answers when asked before a delete. */
 function answer(yes: boolean) {
   h.confirmAnswer = yes;
-  vi.stubGlobal('confirm', (message: string) => { asked.push({ title: message }); return yes; });
+  // The browser's own dialog is not how this screen asks.
+  vi.stubGlobal('confirm', () => { throw new Error('asked in the browser’s native dialog'); });
 }
 
 const screen = () => render(h.hooks, createElement(FavoritesView));
@@ -237,6 +238,34 @@ describe('family favorites', () => {
   });
 
   describe('a card', () => {
+    it('removing the last favorite of the kind being filtered brings the rest of the grid back, with All selected', async () => {
+      db.seed('family_favorites', [LASAGNA, LUIGIS, POPCORN]);
+      await click(byName(screen(), '🍿 Snack (1)', 'button'));
+      expect(shown(screen())).toEqual(['Movie popcorn']);
+
+      await click(byName(card(screen(), 'Movie popcorn'), t('favoritesView.remove'), 'button'));
+
+      expect(db.table('family_favorites').map((row) => row.id)).toEqual(['fav-1', 'fav-2']);
+      const tree = screen();
+      // The Snack chip is gone with its last favorite; the screen is not left blank.
+      expect(allByName(tree, /\(\d+\)$/, 'button').map((node) => text(node).trim())).toEqual(['All (2)', '📖 Recipe (1)', '🍴 Restaurant (1)']);
+      expect(shown(tree)).toEqual(['Grandma’s lasagna', 'Luigi’s']);
+      expect(cls(byName(tree, 'All (2)', 'button'))).toContain('bg-brand/15');
+    });
+
+    it('a stored link that is not a web address is shown as plain text, never as an Open link that goes nowhere', () => {
+      db.seed('family_favorites', [
+        { ...LASAGNA, ref_url: 'ask grandma for the card' },
+        { ...LUIGIS, ref_url: 'javascript:alert(1)' },
+      ]);
+      const tree = screen();
+
+      expect(nodes(tree).filter((node) => node.type === 'a')).toHaveLength(0);
+      expect(has(tree, t('favoritesView.open'))).toBe(false);
+      expect(has(card(tree, 'Grandma’s lasagna'), 'ask grandma for the card')).toBe(true);
+      expect(has(card(tree, 'Luigi’s'), 'javascript:alert(1)')).toBe(true);
+    });
+
     it('CONTROL-DD25F9CC0041 a favorite with a web link gets an Open link to it in a new tab; one without gets none', () => {
       db.seed('family_favorites', [LASAGNA, LUIGIS]);
       const tree = screen();
@@ -260,7 +289,9 @@ describe('family favorites', () => {
       // Declined: nothing is written and the card stays.
       answer(false);
       await click(remove[0]);
-      expect(asked).toHaveLength(1);
+      // Asked in the app's dialog, naming the favorite and saying it cannot be undone.
+      expect(asked).toEqual([{ title: t('confirm.removeNamed', { name: 'Luigi’s' }), body: t('confirm.cannotBeUndone') }]);
+      expect(asked[0].title).toBe('Remove “Luigi’s”?');
       expect(writes()).toEqual([]);
       expect(shown(screen())).toEqual(['Grandma’s lasagna', 'Luigi’s']);
 
@@ -390,6 +421,39 @@ describe('family favorites', () => {
       expect(db.table('family_favorites')).toEqual([expect.objectContaining({ name: 'Luigi’s', ref_url: 'https://luigis.example/menu' })]);
       const links = nodes(card(screen(), 'Luigi’s')).filter((node) => node.type === 'a');
       expect(links.map((node) => node.props.href)).toEqual(['https://luigis.example/menu']);
+    });
+
+    it('a link typed without https:// is saved as a web link the card can open', async () => {
+      change(field(await openAdd(), t('favorites.link')), 'www.luigis.example/menu');
+      change(field(screen(), t('favorites.name')), 'Luigi’s');
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([]);
+      expect(db.table('family_favorites')).toEqual([expect.objectContaining({ name: 'Luigi’s', ref_url: 'https://www.luigis.example/menu' })]);
+      const links = nodes(card(screen(), 'Luigi’s')).filter((node) => node.type === 'a');
+      expect(links.map((node) => node.props.href)).toEqual(['https://www.luigis.example/menu']);
+    });
+
+    it.each([
+      ['words that are not an address', 'ask grandma for the card'],
+      ['a script link', 'javascript:alert(1)'],
+      ['a link with a password in it', 'https://ada:secret@luigis.example/'],
+      ['a single word', 'lasagna'],
+    ])('a link that is not a web address (%s) is refused with a reason, before anything is written', async (_what, typed) => {
+      change(field(await openAdd(), t('favorites.link')), typed);
+      change(field(screen(), t('favorites.name')), 'Luigi’s');
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual(['That link isn’t a web address. Use one that starts with https://, or leave it empty.']);
+      expect(h.toasts.error).toEqual([t('favoritesView.linkMustBeWeb')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(writes()).toEqual([]);
+      const still = screen();
+      expect(dialogs(still)).toHaveLength(1);
+      expect(field(still, t('favorites.link')).props.value).toBe(typed);
+      expect(submitButton(still)[0].props.disabled).toBe(false);
     });
 
     it('CONTROL-0B9B5E927391 the Notes box is optional and what is typed is saved trimmed and shown on the card', async () => {
