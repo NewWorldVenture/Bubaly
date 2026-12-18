@@ -12,11 +12,11 @@
 // boundaries are replaced: the realtime hook, the Supabase client, app context,
 // toast, the locale provider, next/link, next/navigation, the network (fetch)
 // and the UI primitives (plain host elements).
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
-import { translate } from '@/lib/i18n/translate';
+import { pluralize, translate } from '@/lib/i18n/translate';
 import { describeDbError } from '@/lib/supabase/errors';
 import { dollars } from '@/lib/vacations/meta';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
@@ -185,12 +185,27 @@ describe('the trip overview', () => {
     await running;
     await settle();
 
-    expect(h.toasts.success).toEqual([t('tripOverview.recommendationsCount', { count: 2 })]);
+    expect(h.toasts.success).toEqual(['2 recommendations']);
     expect(h.toasts.error).toEqual([]);
     const after = view();
     expect(has(after, 'Rain on Wednesday')).toBe(true);
     expect(has(after, 'Pack an umbrella')).toBe(true);
     expect(byName(after, t('tripOverview.refresh'), 'button').props.disabled).toBe(false);
+  });
+
+  it('Refresh that finds one recommendation says “1 recommendation”, in the singular, in every translated catalogue', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ok({ count: 1 })));
+    await click(byName(view(), t('tripOverview.refresh'), 'button'));
+    expect(h.toasts.success).toEqual(['1 recommendation']);
+
+    for (const code of ['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT']) {
+      const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${code}.json`, 'utf8')) as Record<string, string>;
+      const one = pluralize(catalogue, code, 'tripOverview.recommendationsCount', 1);
+      const many = pluralize(catalogue, code, 'tripOverview.recommendationsCount', 3);
+      expect(one, code).toMatch(/^1 /);
+      expect(many, code).toMatch(/^3 /);
+      expect(one.slice(2), code).not.toBe(many.slice(2));
+    }
   });
 
   it('Refresh shows the server’s own refusal and leaves the list as it was', async () => {

@@ -22,7 +22,7 @@ import { canonicalDefaultTimezone, canonicalTimezone } from '@/lib/time/zoned';
 import { dateRange, countdownLabel } from '@/lib/vacations/dates';
 import { dollars as dollarsIn, RECO_META } from '@/lib/vacations/meta';
 import type { Tables } from '@/lib/database.types';
-import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useLocale, usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 const q = <T,>(table: string, familyId: string, vacationId: string) => ({
   table, familyId, deps: [familyId, vacationId],
@@ -33,6 +33,7 @@ export function TripOverview({ vacationId }: { vacationId: string }) {
   // Date-only helpers read local calendar fields: give them the FAMILY's day (TIME-003).
   const familyToday = useFamilyCalendarToday();
   const tr = useTranslations();
+  const plural = usePlural();
   const locale = useLocale();
   // Money follows the reader; the currency stays the money's own.
   const dollars = (cents: number | null | undefined) => dollarsIn(cents, locale.code);
@@ -170,7 +171,7 @@ export function TripOverview({ vacationId }: { vacationId: string }) {
       const data = await res.json();
       if (!res.ok) toastError(data.error || 'Failed');
       else {
-        success(tr('tripOverview.recommendationsCount', { count: data.count }));
+        success(plural('tripOverview.recommendationsCount', data.count));
         void recosQuery.refresh();
       }
     } catch { toastError(tr('tripOverview.networkError')); }
