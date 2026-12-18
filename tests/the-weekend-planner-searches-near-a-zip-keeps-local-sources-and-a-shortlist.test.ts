@@ -76,7 +76,8 @@ beforeEach(() => {
       const builder = faulting.from(table);
       const gate = slowInsert;
       if (!gate || table !== 'weekend_feeds') return builder;
-      return { insert: (row: Record<string, unknown>) => ({ then: (resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown) => gate.then(() => builder.insert(row)).then(resolve, reject) }) };
+      // Only the insert waits: once it has been asked for, later reads of the table go straight through.
+      return { insert: (row: Record<string, unknown>) => { slowInsert = null; return ({ then: (resolve: (v: unknown) => unknown, reject: (e: unknown) => unknown) => gate.then(() => builder.insert(row)).then(resolve, reject) }); } };
     },
   };
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
