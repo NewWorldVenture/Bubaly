@@ -325,7 +325,10 @@ export function GuardianDashboard({ recentComms, suggestions, escalations, membe
       <div className="rounded-2xl border border-border bg-surface/40">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h3 className="text-sm font-semibold">{t('guardianDashboard.recentCommunications')}</h3>
-          <a href="/guardian/history" className="text-xs text-brand-text hover:underline">{t('guardianDashboard.viewAll')}</a>
+          <div className="flex items-center gap-3">
+            <a href="/guardian/demo" className="text-xs text-muted hover:text-brand-text hover:underline">{t('guardianDemo.openDemo')}</a>
+            <a href="/guardian/history" className="text-xs text-brand-text hover:underline">{t('guardianDashboard.viewAll')}</a>
+          </div>
         </div>
         {recentComms.length === 0 ? (
           <div className="px-4 py-8 text-center text-sm text-muted">
