@@ -42,6 +42,7 @@ import { DoOneThingCard } from '@/components/outcomes/do-one-thing-card';
 import { CalendarDays, Clipboard, AlertTriangle, ListChecks, Clock, Wand2, Utensils } from 'lucide-react';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { ConnectedCalendar, type CalendarProvider } from '@/components/onboarding/connected-calendar';
+import { TryPreviewCarryOver } from '@/components/onboarding/try-preview-carryover';
 import { isReviewPlan, reviewBillingPath, type ReviewPlan } from '@/lib/billing/review-selection';
 import type { OnboardingOwner } from '@/lib/onboarding/owner';
 import type { IcsImportDisclosure } from '@/lib/onboarding/ics';
@@ -108,9 +109,10 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
   const saving = savingOwner === screenOwner;
   // The server-computed first brief (timeline · clashes · dinner ideas · time
   // saved), returned by finalize and shown on the celebration screen.
-  const [doneResult, setDoneResult] = useState<{ owner: typeof calendarOwner; brief: FirstBrief | null; unsentInvites: UnsentInvite[] } | null>(null);
+  const [doneResult, setDoneResult] = useState<{ owner: typeof calendarOwner; brief: FirstBrief | null; unsentInvites: UnsentInvite[]; familyId: string | null } | null>(null);
   const doneBrief = doneResult?.owner === calendarOwner ? doneResult.brief : null;
   const doneUnsentInvites = doneResult?.owner === calendarOwner ? doneResult.unsentInvites : [];
+  const doneFamilyId = doneResult?.owner === calendarOwner ? doneResult.familyId : null;
   // Bound to the exact owner and event array; never enters draft storage or Finish.
   const [calendarNotice, setCalendarNotice] = useState<{
     owner: typeof calendarOwner; events: OnboardingDraft['importedEvents']; disclosure: IcsImportDisclosure;
@@ -196,7 +198,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
     const res = await finalizeOnboardingAction(buildFinalizePayload(draft), expectedOwner);
     if (!mounted.current || currentScreen.current !== screenOwner) return;
     if (!res.ok) { toastError(res.error ?? tr('actions.couldNotFinishSettingUp2')); return; }
-    setDoneResult({ owner: calendarOwner, brief: res.data?.brief ?? null, unsentInvites: res.data?.unsentInvites ?? [] });
+    setDoneResult({ owner: calendarOwner, brief: res.data?.brief ?? null, unsentInvites: res.data?.unsentInvites ?? [], familyId: res.data?.familyId ?? null });
     trackOnboarding('done', 'completed', telemetryUser);
     try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch { /* ignore */ }
     setStep('done');
@@ -265,7 +267,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
         {step === 'about' && <AboutPanel draft={draft} update={update} />}
         {step === 'members' && <MembersPanel draft={draft} update={update} />}
         {step === 'pin' && <PinPanel draft={draft} update={update} firstName={firstName} />}
-        {step === 'done' && <DonePanel draft={draft} firstName={firstName} brief={doneBrief} unsentInvites={doneUnsentInvites}
+        {step === 'done' && <DonePanel draft={draft} firstName={firstName} brief={doneBrief} unsentInvites={doneUnsentInvites} familyId={doneFamilyId} telemetryUser={telemetryUser}
           onReview={isReviewPlan(reviewPlan) ? () => { if (mounted.current && currentScreen.current === screenOwner) { router.push(reviewBillingPath(reviewPlan)); router.refresh(); } } : undefined}
           onGo={() => { if (mounted.current && currentScreen.current === screenOwner) { router.push('/dashboard'); router.refresh(); } }} />}
       </div>
@@ -774,7 +776,7 @@ function PinPanel({ draft, update, firstName }: { draft: OnboardingDraft; update
 }
 
 // ─── Step 6: Done ─────────────────────────────────────────────────────────────
-function DonePanel({ draft, firstName, brief, unsentInvites, onGo, onReview }: { draft: OnboardingDraft; firstName: string; brief: FirstBrief | null; unsentInvites: UnsentInvite[]; onGo: () => void; onReview?: () => void }) {
+function DonePanel({ draft, firstName, brief, unsentInvites, familyId = null, telemetryUser = null, onGo, onReview }: { draft: OnboardingDraft; firstName: string; brief: FirstBrief | null; unsentInvites: UnsentInvite[]; familyId?: string | null; telemetryUser?: string | null; onGo: () => void; onReview?: () => void }) {
   const tr = useTranslations();
   const locale = useLocale();
   const briefHeadline = brief ? formatFirstBrief(brief, { locale: locale.code, t: tr }).headline : '';
@@ -801,6 +803,10 @@ function DonePanel({ draft, firstName, brief, unsentInvites, onGo, onReview }: {
       </div>
       <h1 className="mt-4 flex items-center justify-center gap-2 text-2xl font-bold">{firstName ? tr('onboardingCopy.allSet', { name: firstName }) : tr('onboardingCopy.allSetUnnamed')} <PartyPopper className="h-6 w-6 text-brand-text" /></h1>
       <p className="mx-auto mt-1 max-w-sm text-sm text-muted">{tr('onboardingCopy.familyReady', { family: draft.familyName || tr('onboardingCopy.yourFamily') })}</p>
+
+      {/* The homepage "Try Bubaly now" preview, if this browser saved one: its
+          items, ready to add. Renders nothing when there is none. */}
+      <TryPreviewCarryOver familyId={familyId} telemetryUser={telemetryUser} />
 
       {hasBrief && brief && (
         <div className="mt-6 space-y-3 text-left">
