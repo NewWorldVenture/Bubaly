@@ -32,3 +32,16 @@ test('protected dashboard redirects anonymous users to login', async ({ page }) 
   await page.goto('/dashboard');
   await expect(page).toHaveURL(/\/login/);
 });
+
+test('the family office map tells one clearly labeled story without horizontal overflow', async ({ page }) => {
+  await navigatePublicHome(page);
+  const section = page.getByRole('region', { name: 'One chief of staff. A whole team behind it.' });
+  await expect(section).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Bubaly Bot, your chief of staff', exact: true })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'A personal bot for every member', exact: true })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Specialists on call', exact: true })).toBeVisible();
+  await expect(section.getByText('Coming soon', { exact: true }).first()).toBeVisible();
+  await expect(page.locator('a[href="/signup"]').first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth
+    <= document.documentElement.clientWidth + 1)).toBe(true);
+});

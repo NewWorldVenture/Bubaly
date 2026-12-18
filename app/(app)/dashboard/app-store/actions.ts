@@ -7,6 +7,7 @@ import { getTranslations } from '@/lib/i18n/server';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { wroteNoRows, describeActionError } from '@/lib/supabase/errors';
+import { isManager } from '@/lib/constants/roles';
 
 type Result = { ok: true } | { ok: false; error: string };
 const PATH = '/dashboard/app-store';
@@ -17,6 +18,10 @@ export async function installAppAction(appId: string): Promise<Result> {
   const t = await getTranslations();
   if (!appId) return { ok: false, error: t('actions.invalidApp') };
   const ctx = await requireUserContext();
+  // Installed apps are a household-wide setting: a parent or adult manages
+  // them, as with the household's other settings. A guest only views, and a
+  // teen or child does not change what the whole household has installed.
+  if (!isManager(ctx.active.role)) return { ok: false, error: t('actions.onlyAParentOrAdultCanManageApps') };
   const sb = await createServer();
   // Only a published or beta app installs. The catalogue page drew no Install
   // button for a coming-soon app, and that was the whole rule: this action
@@ -51,6 +56,10 @@ export async function uninstallAppAction(appId: string): Promise<Result> {
   const t = await getTranslations();
   if (!appId) return { ok: false, error: t('actions.invalidApp') };
   const ctx = await requireUserContext();
+  // Installed apps are a household-wide setting: a parent or adult manages
+  // them, as with the household's other settings. A guest only views, and a
+  // teen or child does not change what the whole household has installed.
+  if (!isManager(ctx.active.role)) return { ok: false, error: t('actions.onlyAParentOrAdultCanManageApps') };
   const sb = await createServer();
   const { data: removed, error } = await sb.from('family_app_installs').delete()
     .eq('family_id', ctx.active.familyId).eq('app_id', appId).select('app_id');
@@ -64,6 +73,10 @@ export async function toggleAppAction(appId: string, enabled: boolean): Promise<
   const t = await getTranslations();
   if (!appId) return { ok: false, error: t('actions.invalidApp') };
   const ctx = await requireUserContext();
+  // Installed apps are a household-wide setting: a parent or adult manages
+  // them, as with the household's other settings. A guest only views, and a
+  // teen or child does not change what the whole household has installed.
+  if (!isManager(ctx.active.role)) return { ok: false, error: t('actions.onlyAParentOrAdultCanManageApps') };
   const sb = await createServer();
   const { data: toggled, error } = await sb.from('family_app_installs').update({ enabled })
     .eq('family_id', ctx.active.familyId).eq('app_id', appId).select('app_id');

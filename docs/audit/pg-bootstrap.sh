@@ -105,7 +105,11 @@ alter default privileges in schema public grant all on tables to anon, authentic
 -- database (SEC-024) and not callable here, so no probe could see it.
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
 create table if not exists auth.users (id uuid primary key default gen_random_uuid(), email text, phone text,
-  raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}', created_at timestamptz default now());
+  raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}', created_at timestamptz default now(),
+  -- Supabase's own confirmation, anonymity and soft-delete columns, which a
+  -- trigger on auth.users (the Bubaly Bot admission) reads.
+  email_confirmed_at timestamptz, phone_confirmed_at timestamptz,
+  is_anonymous boolean not null default false, deleted_at timestamptz);
 -- Supabase's own definitions, copied from a live project (TEST-012). Each reads
 -- the single claim setting OR the JSON claims PostgREST sets. These used to read
 -- only `request.jwt.claim.<x>`, so a probe that set `request.jwt.claims` — the

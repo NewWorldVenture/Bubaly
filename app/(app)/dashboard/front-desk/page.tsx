@@ -13,7 +13,10 @@
 // the second look like the first.
 import type { Metadata } from 'next';
 import { getTranslations } from '@/lib/i18n/server';
-import { requireFeature } from '@/lib/supabase/auth';
+import { effectivePlanLevel, requireFeature } from '@/lib/supabase/auth';
+import { FAMILY_EMAIL_MIN_PLAN_LEVEL } from '@/lib/constants/plans';
+import { channelAddress, isClaimableEmailLocal } from '@/lib/contact-center/address';
+import { resolveFamilyPlanLevel } from '@/lib/server/plan';
 import { createServer } from '@/lib/supabase/server';
 import { ErrorState } from '@/components/ui/states';
 import { settleAll } from '@/lib/supabase/settle';
@@ -48,7 +51,7 @@ export default async function FrontDeskPage() {
       .limit(100),
     supabase
       .from('family_contact_channels')
-      .select('phone_number, email_local, provisioning_status, ai_concierge_enabled, forward_to_phone')
+      .select('phone_number, email_local, provisioning_status, ai_concierge_enabled')
       .eq('family_id', familyId)
       .maybeSingle(),
     voiceCount(),
@@ -61,6 +64,26 @@ export default async function FrontDeskPage() {
   if (voiceResult.error && channelResult.error) {
     return <ErrorState message={t('frontDesk.couldNotLoadTheFrontDesk')} />;
   }
+  // The phone Front Desk can be available on Basic, but shared email is
+  // Family+. Do not serialize the address to a lower-tier browser. Failure
+  // to read the entitlement must not take down the independent voice desk.
+  let familyEmail: string | null = null;
+  const emailLocal = channelResult.error ? null : channelResult.data?.email_local;
+  if (emailLocal && isClaimableEmailLocal(emailLocal)) {
+    try {
+      const level = await effectivePlanLevel(await resolveFamilyPlanLevel(supabase, familyId));
+      if (level >= FAMILY_EMAIL_MIN_PLAN_LEVEL) familyEmail = channelAddress(emailLocal);
+    } catch {
+      console.error('[dashboard/front-desk] shared email entitlement unavailable');
+    }
+  }
+  const channel = channelResult.data;
+  // Pass just the voice fields this view consumes; never ship the raw local part.
+  const voiceChannel: FrontDeskChannel | null = channel && !channelResult.error ? {
+    phone_number: channel.phone_number,
+    provisioning_status: channel.provisioning_status,
+    ai_concierge_enabled: channel.ai_concierge_enabled,
+  } : null;
   // A total the database did not give is not a number: the tile shows an em
   // dash for it, as it does when the list read failed.
   const total = (label: string, res: { count?: number | null; error: unknown }): number | null => {
@@ -72,7 +95,8 @@ export default async function FrontDeskPage() {
   return (
     <FrontDeskModule
       voice={(voiceResult.data ?? []) as FrontDeskVoiceMessage[]}
-      channel={(channelResult.data ?? null) as FrontDeskChannel | null}
+      channel={voiceChannel}
+      familyEmail={familyEmail}
       counts={counts}
       unavailable={{ voice: Boolean(voiceResult.error), channel: Boolean(channelResult.error) }}
     />
