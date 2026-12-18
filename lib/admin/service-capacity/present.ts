@@ -4,7 +4,7 @@
  * Pure: the caller hands in its translator and formatters.
  */
 import { serviceById, type ServiceDef, type UpgradeStep } from './catalog';
-import { fmtPct, fmtUsage, fmtUsd } from './format';
+import { fmtPct, fmtUsage } from './format';
 import type { MetricView } from './store';
 
 export type T = (key: string, params?: Record<string, string | number>) => string;
@@ -13,7 +13,13 @@ export type Fmt = {
   fmtDate: (value: string | Date | null | undefined, pattern?: string) => string;
   fmtNumber: (value: number) => string;
   fmtTimeAgo: (value: string | Date | null | undefined) => string;
+  fmtMoney: (cents: number, currency?: string) => string;
 };
+
+/** A list price in US dollars, written the way the reader's locale writes money. */
+export function usd(fmt: Fmt, amount: number): string {
+  return fmt.fmtMoney(Math.round(amount * 100), 'USD');
+}
 
 const PLAN_KEYS: Record<string, string> = {
   free: 'serviceGrowth.planName.free',
@@ -34,9 +40,9 @@ export function planName(t: T, plan: string): string {
   return key ? t(key) : plan;
 }
 
-export function priceText(t: T, step: UpgradeStep): string {
-  if (step.oneTimeUsd !== undefined) return t('serviceGrowth.priceOneTime', { price: fmtUsd(step.oneTimeUsd) });
-  if (step.monthlyUsd !== null) return t('serviceGrowth.priceMonthly', { price: fmtUsd(step.monthlyUsd) });
+export function priceText(t: T, fmt: Fmt, step: UpgradeStep): string {
+  if (step.oneTimeUsd !== undefined) return t('serviceGrowth.priceOneTime', { price: usd(fmt, step.oneTimeUsd) });
+  if (step.monthlyUsd !== null) return t('serviceGrowth.priceMonthly', { price: usd(fmt, step.monthlyUsd) });
   return t('serviceGrowth.priceByUse');
 }
 

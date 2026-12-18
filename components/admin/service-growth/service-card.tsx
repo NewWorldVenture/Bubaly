@@ -14,6 +14,7 @@ import { useConfirm } from '@/components/ui/confirm';
 import { useToast } from '@/components/ui/toast';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { cn } from '@/lib/utils/cn';
+import { safeWebLink } from '@/lib/utils/safe-link';
 import {
   applySupabaseComputeAction, logUpgradeLinkAction, markUpgradedAction,
 } from '@/app/(app)/admin/growth/actions';
@@ -79,8 +80,11 @@ export function ServiceCard(props: ServiceCardProps) {
 
   function openBilling(toPlan: string) {
     setOpened(true);
-    // The link opens on its own; this only records the press.
-    void logUpgradeLinkAction(props.serviceId, toPlan).catch(() => {});
+    // The link opens on its own; this only records the press in the audit log,
+    // and says so if the record could not be written.
+    void logUpgradeLinkAction(props.serviceId, toPlan)
+      .then((res) => { if (!res.ok) toastError(res.error); })
+      .catch(() => toastError(t('serviceGrowth.actionFailed')));
   }
 
   async function markUpgraded() {
@@ -185,7 +189,7 @@ export function ServiceCard(props: ServiceCardProps) {
           <p className="text-xs text-muted">{props.upgrade.gain}</p>
           <div className="flex flex-col gap-2 sm:flex-row">
             <a
-              href={props.upgrade.url}
+              href={safeWebLink(props.upgrade.url) ?? undefined}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => openBilling(props.upgrade!.toPlan)}
@@ -202,7 +206,7 @@ export function ServiceCard(props: ServiceCardProps) {
         </div>
       ) : (
         <a
-          href={props.billingUrl}
+          href={safeWebLink(props.billingUrl) ?? undefined}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brand-text hover:underline"

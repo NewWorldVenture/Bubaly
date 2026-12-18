@@ -17,7 +17,10 @@ import { describe, expect, it } from 'vitest';
 import { assess, projectHit, slopePerDay, worstLevel } from '@/lib/admin/service-capacity/forecast';
 import { alertDecision, alertKey, alertDay } from '@/lib/admin/service-capacity/alerts';
 import { SERVICES, knownPlans, limitFor, serviceById } from '@/lib/admin/service-capacity/catalog';
-import { fmtPct, fmtUsage, fmtUsd } from '@/lib/admin/service-capacity/format';
+import { fmtPct, fmtUsage } from '@/lib/admin/service-capacity/format';
+import { priceText, usd } from '@/lib/admin/service-capacity/present';
+import { createFormat } from '@/lib/utils/format';
+import { at } from './helpers/source-order';
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = new Date('2026-12-18T15:00:00Z');
@@ -196,9 +199,13 @@ describe('format', () => {
     expect(fmtPct(1)).toBe(100);
     expect(fmtPct(0.82)).toBe(82);
   });
-  it('prints list prices in dollars', () => {
-    expect(fmtUsd(25)).toBe('$25');
-    expect(fmtUsd(12.5)).toBe('$12.50');
+  it('prints list prices in dollars the way the reader writes money', () => {
+    const t = (k: string, p?: Record<string, string | number>) => `${k}:${p?.price ?? ''}`;
+    const enFmt = createFormat('en-US', t);
+    const deFmt = createFormat('de-DE', t);
+    expect(usd(enFmt, 25)).toMatch(/^\$25(\.00)?$/);
+    expect(usd(deFmt, 25)).toMatch(/25,00\s?\$/);
+    expect(priceText(t, enFmt, { toPlan: 'pro', toPlanKey: 'x', monthlyUsd: 25, gainKey: 'y' })).toMatch(/^serviceGrowth\.priceMonthly:\$25/);
   });
 });
 
@@ -210,14 +217,12 @@ describe('upgrade actions', () => {
     const bodies = src.split(/export async function /).slice(1);
     expect(bodies.length).toBeGreaterThan(0);
     for (const body of bodies) {
-      const firstAwait = body.indexOf('await ');
-      expect(body.slice(firstAwait, firstAwait + 'await gate()'.length), body.slice(0, 40)).toBe('await gate()');
+      expect(body.slice(at(body, 'await ')).startsWith('await gate()'), body.slice(0, 40)).toBe(true);
     }
   });
   it('re-reads the compute offer and refuses a changed one before applying', () => {
-    const body = src.slice(src.indexOf('export async function applySupabaseComputeAction'));
-    expect(body.indexOf('readComputeOffer')).toBeGreaterThan(-1);
-    expect(body.indexOf('readComputeOffer')).toBeLessThan(body.indexOf('applySupabaseCompute('));
+    const body = src.slice(at(src, 'export async function applySupabaseComputeAction'));
+    expect(at(body, 'readComputeOffer')).toBeLessThan(at(body, 'applySupabaseCompute('));
     expect(body).toContain('serviceGrowth.computeChanged');
   });
 });

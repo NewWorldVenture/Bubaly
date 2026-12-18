@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { SERVICES, limitFor, serviceById, type ServiceDef, type ServiceId } from './catalog';
 import { assess, type Assessment, type Point } from './forecast';
 import type { DetectedPlans, Reading } from './providers';
+import { readAll } from '@/lib/supabase/read-all';
 
 /**
  * The capacity tables (migration 20261218170000_service_capacity.sql), read and
@@ -11,6 +12,8 @@ import type { DetectedPlans, Reading } from './providers';
  */
 
 export const HISTORY_DAYS = 30;
+/** About 12 meters, two readings a day for 30 days is ~720; this leaves room. */
+const HISTORY_MAX_ROWS = 5000;
 export const RETENTION_DAYS = 120;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -75,19 +78,31 @@ export async function writeSnapshots(admin: SupabaseClient, readings: Reading[],
 
 export async function readHistory(admin: SupabaseClient, now = new Date()): Promise<{ rows: SnapshotRow[]; ready: boolean }> {
   const since = new Date(now.getTime() - HISTORY_DAYS * DAY_MS).toISOString();
-  const { data, error } = await admin
-    .from('service_usage_snapshots')
-    .select('service_id, metric_id, used, captured_at')
-    .gte('captured_at', since)
-    .order('captured_at', { ascending: true })
-    .limit(5000);
+  // Newest first, so if the cap is ever reached it is the oldest readings that
+  // drop out of the trend, not today's. Turned back to oldest-first for the slope.
+  const { rows, error } = await readAll<SnapshotRow>(
+    (from, to) =>
+      admin
+        .from('service_usage_snapshots')
+        .select('service_id, metric_id, used, captured_at')
+        .gte('captured_at', since)
+        .order('captured_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, to),
+    { max: HISTORY_MAX_ROWS, failOnMax: false },
+  );
   if (error) return { rows: [], ready: !missingTable(error.message) };
-  return { rows: ((data ?? []) as SnapshotRow[]).map((r) => ({ ...r, used: Number(r.used) })), ready: true };
+  return { rows: rows.map((r) => ({ ...r, used: Number(r.used) })).reverse(), ready: true };
 }
 
-export async function pruneSnapshots(admin: SupabaseClient, now = new Date()): Promise<void> {
+/** Drops readings older than the retention window. Answers how many went, or null on error. */
+export async function pruneSnapshots(admin: SupabaseClient, now = new Date()): Promise<number | null> {
   const cutoff = new Date(now.getTime() - RETENTION_DAYS * DAY_MS).toISOString();
-  await admin.from('service_usage_snapshots').delete().lt('captured_at', cutoff);
+  const { error, count } = await admin
+    .from('service_usage_snapshots')
+    .delete({ count: 'exact' })
+    .lt('captured_at', cutoff);
+  return error ? null : (count ?? 0);
 }
 
 export type MetricView = {
@@ -199,6 +214,11 @@ export async function claimAlert(
 }
 
 /** A metric back under its thresholds clears its record, so the next rise alerts again. */
-export async function clearAlert(admin: SupabaseClient, key: string): Promise<void> {
-  await admin.from('service_alert_state').update({ level: 'ok' }).eq('alert_key', key).neq('level', 'ok');
+export async function clearAlert(admin: SupabaseClient, key: string): Promise<boolean> {
+  const { error, count } = await admin
+    .from('service_alert_state')
+    .update({ level: 'ok' }, { count: 'exact' })
+    .eq('alert_key', key)
+    .neq('level', 'ok');
+  return !error && (count ?? 0) > 0;
 }

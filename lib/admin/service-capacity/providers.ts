@@ -88,7 +88,7 @@ async function readBotSupabase(): Promise<Reading> {
   const base = { serviceId: 'supabase_bot' as const, metricId: 'db_size' };
   if (!headers || !ref) return { ...base, used: null, status: 'not_set_up' };
   if (!/^[a-z0-9]{20}$/.test(ref)) return { ...base, used: null, status: 'error', detail: 'bad_ref' };
-  const r = await getJson(`${SUPABASE_API}/projects/${ref}/database/query`, headers, {
+  const r = await getJson(`${SUPABASE_API}/projects/${encodeURIComponent(ref)}/database/query`, headers, {
     method: 'POST',
     body: JSON.stringify({ query: 'select pg_database_size(current_database())::bigint as bytes', read_only: true }),
   });
@@ -102,7 +102,7 @@ export async function readSupabaseOrgPlan(): Promise<string | null> {
   const headers = supabaseHeaders();
   const slug = env('SUPABASE_ORG_SLUG');
   if (!headers || !slug || !/^[a-z0-9-]{1,64}$/i.test(slug)) return null;
-  const r = await getJson(`${SUPABASE_API}/organizations/${slug}`, headers);
+  const r = await getJson(`${SUPABASE_API}/organizations/${encodeURIComponent(slug)}`, headers);
   if (!r.ok) return null;
   const plan = obj(r.body).plan;
   return typeof plan === 'string' && plan ? plan.toLowerCase() : null;
@@ -139,7 +139,7 @@ function monthlyFromPrice(price: unknown): number | null {
 export async function readComputeOffer(ref: string): Promise<ComputeOffer | null> {
   const headers = supabaseHeaders();
   if (!headers || !/^[a-z0-9]{20}$/.test(ref)) return null;
-  const r = await getJson(`${SUPABASE_API}/projects/${ref}/billing/addons`, headers);
+  const r = await getJson(`${SUPABASE_API}/projects/${encodeURIComponent(ref)}/billing/addons`, headers);
   if (!r.ok) return null;
   const body = obj(r.body);
   const selected = (Array.isArray(body.selected_addons) ? body.selected_addons : []).map(obj)
@@ -221,7 +221,7 @@ async function readGithub(now: Date): Promise<Reading> {
   if (!token || !user) return { ...base, used: null, status: 'not_set_up' };
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user)) return { ...base, used: null, status: 'error', detail: 'bad_user' };
   const q = new URLSearchParams({ year: String(now.getUTCFullYear()), month: String(now.getUTCMonth() + 1) });
-  const r = await getJson(`https://api.github.com/users/${user}/settings/billing/usage/summary?${q}`, {
+  const r = await getJson(`https://api.github.com/users/${encodeURIComponent(user)}/settings/billing/usage/summary?${q}`, {
     Authorization: `Bearer ${token}`,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',

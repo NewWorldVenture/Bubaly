@@ -28,6 +28,10 @@ export type CheckSummary = {
   readings: number;
   live: number;
   alertsSent: number;
+  /** Emails sent to the email provider. */
+  emailsSent: number;
+  /** Emails not sent because no email provider is set up (the bell alert still went). */
+  emailsSkipped: number;
   failures: number;
   storageReady: boolean;
 };
@@ -48,6 +52,8 @@ export async function runCapacityCheck(t: T, fmt: Fmt, now = new Date()): Promis
     readings: capacity.readings?.length ?? 0,
     live: (capacity.readings ?? []).filter((r) => r.status === 'live').length,
     alertsSent: 0,
+    emailsSent: 0,
+    emailsSkipped: 0,
     failures: 0,
     storageReady: capacity.storageReady,
   };
@@ -83,7 +89,7 @@ export async function runCapacityCheck(t: T, fmt: Fmt, now = new Date()): Promis
       `${t(view.labelKey)}: ${valueText(t, fmt, view)}`,
       noteText(t, fmt, view, service, true),
       step
-        ? t('serviceGrowth.alertConsider', { plan: t(step.toPlanKey), price: priceText(t, step), current: planName(t, plan) })
+        ? t('serviceGrowth.alertConsider', { plan: t(step.toPlanKey), price: priceText(t, fmt, step), current: planName(t, plan) })
         : t('serviceGrowth.alertNoStep'),
       t('serviceGrowth.alertNothingAutomatic'),
     ].filter(Boolean);
@@ -118,10 +124,12 @@ export async function runCapacityCheck(t: T, fmt: Fmt, now = new Date()): Promis
         idempotencyKey: `service-capacity/${key}/${a.level}/${alertDay(now)}/${to}`.slice(0, 256),
       });
       if (!sent.ok) summary.failures += 1;
+      else if (sent.skipped) summary.emailsSkipped += 1;
+      else summary.emailsSent += 1;
     }
     if (recipients.failure) summary.failures += 1;
   }
 
-  await pruneSnapshots(admin, now);
+  if ((await pruneSnapshots(admin, now)) === null) summary.failures += 1;
   return summary;
 }

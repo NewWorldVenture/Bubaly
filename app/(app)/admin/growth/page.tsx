@@ -11,8 +11,7 @@ import { getFormat } from '@/lib/utils/format-server';
 import { SERVICES } from '@/lib/admin/service-capacity/catalog';
 import { loadCapacity } from '@/lib/admin/service-capacity/collect';
 import { worstLevel, levelRank } from '@/lib/admin/service-capacity/forecast';
-import { fmtUsd } from '@/lib/admin/service-capacity/format';
-import { noteText, planName, priceText, valueText, type T } from '@/lib/admin/service-capacity/present';
+import { noteText, planName, priceText, usd, valueText, type T } from '@/lib/admin/service-capacity/present';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -60,7 +59,7 @@ export default async function AdminGrowthPage() {
         url: service.upgrade.url,
         toPlan: step.toPlan,
         toPlanLabel: t(step.toPlanKey),
-        price: priceText(t, step),
+        price: priceText(t, fmt, step),
         gain: t(step.gainKey),
       } : null,
       compute: compute ? {
@@ -69,7 +68,7 @@ export default async function AdminGrowthPage() {
         nextName: compute.nextName,
         nextMonthlyUsd: compute.nextMonthlyUsd,
         price: compute.nextMonthlyUsd !== null
-          ? t('serviceGrowth.priceMonthly', { price: fmtUsd(compute.nextMonthlyUsd) })
+          ? t('serviceGrowth.priceMonthly', { price: usd(fmt, compute.nextMonthlyUsd) })
           : t('serviceGrowth.priceByUse'),
       } : null,
       canMark: capacity.storageReady,

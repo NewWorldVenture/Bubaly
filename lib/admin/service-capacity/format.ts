@@ -15,8 +15,3 @@ export function fmtPct(fraction: number): number {
   return fraction < 1 ? Math.min(pct, 99) : pct;
 }
 
-/** "$25" or "$12.50": list prices in US dollars. */
-export function fmtUsd(amount: number): string {
-  const text = Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
-  return '$' + text;
-}
