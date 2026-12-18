@@ -6776,7 +6776,9 @@ behavior. Neither is production compatibility evidence.
 prerequisites, then test a31st-day bill through February and back to March31
 using synthetic data in the designated acceptance environment.
 
-### `20261218150000` — the family OS runs behind a family switch — unapplied
+### `20261218150000` — the family OS runs behind a family switch — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger `20261218155115`). Its member trigger body, `family_os_keep_members_in_family()`, was re-applied in the jsonb form this file now carries on 2026-12-18 at about 18:32 UTC (ledger name `family_os_keep_members_in_family_reads_jsonb`); it checks the same columns on the same five tables. The pre-change definitions are saved in `family_os_restore_20261218`.
 
 `20261218150000_family_os_runs_behind_a_family_switch.sql` (roadmap phase 1 of
 `docs/architecture/family-os-bubaly-bot.md`). Adds seven tables for Bubaly, the
@@ -6814,7 +6816,9 @@ Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql
 (passes on the local harness, and fails when the trigger, the edge check or
 the write revoke is removed; a negative control widens the read rule).
 
-### `20261218200000` — family OS Chief of Staff hands requests to specialists — unapplied
+### `20261218200000` — family OS Chief of Staff hands requests to specialists — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger name `family_os_chief_of_staff_hands_requests_to_specialists`), with the restore point `family_os_restore_20261218` saved first. Both checks were confirmed afterwards.
 
 `20261218200000_family_os_chief_of_staff_hands_requests_to_specialists.sql`
 (roadmap phase 3 of `docs/architecture/family-os-bubaly-bot.md`). Needs
