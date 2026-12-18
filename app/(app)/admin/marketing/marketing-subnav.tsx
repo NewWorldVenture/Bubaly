@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils/cn';
+import { useTranslations } from '@/components/i18n/locale-provider';
 
 // Grouped so the ~40 marketing surfaces wrap into labelled rows — no horizontal
 // scroll, everything clickable in one place, and mobile-friendly (chips wrap).
@@ -93,16 +94,33 @@ function isActive(pathname: string, href: string): boolean {
 
 export function MarketingSubnav() {
   const pathname = usePathname() ?? '';
+  const t = useTranslations();
+  const botActive = (href: string) =>
+    href === '/admin/marketing/bots'
+      ? isActive(pathname, href) && !pathname.startsWith('/admin/marketing/bots/review')
+      : isActive(pathname, href);
+  const groups = [
+    // The marketing bots row is translated; the older rows below are not yet.
+    {
+      title: t('adminMarketingBots.navGroup'),
+      items: [
+        ['/admin/marketing/bots', t('adminMarketingBots.navBots')],
+        ['/admin/marketing/bots/review', t('adminMarketingBots.navReview')],
+      ] as [string, string][],
+      bots: true,
+    },
+    ...GROUPS.map((g) => ({ ...g, bots: false })),
+  ];
   return (
     <nav className="space-y-2 rounded-2xl border border-border bg-surface/30 p-3">
-      {GROUPS.map((group) => (
+      {groups.map((group) => (
         <div key={group.title} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
           <span className="shrink-0 pt-1 text-[10px] font-bold uppercase tracking-wider text-muted sm:w-32">
             {group.title}
           </span>
           <div className="flex flex-wrap gap-1.5">
             {group.items.map(([href, label]) => {
-              const active = isActive(pathname, href);
+              const active = group.bots ? botActive(href) : isActive(pathname, href);
               return (
                 <Link
                   key={href}

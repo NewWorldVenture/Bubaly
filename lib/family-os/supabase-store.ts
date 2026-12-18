@@ -351,7 +351,7 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     ) as Row | null);
     if (!row) return null;
     return {
-      id: str(row.id), familyId, kind: 'schedule_family_event', requestText: str(row.request_text),
+      id: str(row.id), familyId, kind: str(row.kind) === 'specialist_request' ? 'specialist_request' : 'schedule_family_event', requestText: str(row.request_text),
       requestedBy: str(row.requested_by_member_id), state: str(row.state) as Workflow['state'], steps: stepsFrom(row.steps),
       ...(row.approval_id ? { approvalId: str(row.approval_id) } : {}),
       ...(row.event_id ? { eventId: str(row.event_id) } : {}),

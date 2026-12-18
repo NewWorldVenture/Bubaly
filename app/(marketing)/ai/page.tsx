@@ -4,7 +4,7 @@ import { resolveMarketingMetadata } from '@/lib/marketing/seo';
 import Link from 'next/link';
 import {
   Sparkles, Calendar, UtensilsCrossed, ShoppingCart, CheckSquare, Bell, PiggyBank,
-  FileText, ShieldCheck, Newspaper, Zap, Lock, SlidersHorizontal, ArrowRight,
+  FileText, ShieldCheck, Newspaper, Zap, Lock, SlidersHorizontal, ArrowRight, Mail, Users,
   Sun, Sunset, Moon,
 } from 'lucide-react';
 import { Section, SectionHeading } from '@/components/marketing/sections';
@@ -46,7 +46,7 @@ const CAPABILITIES = [
   { icon: Bell, title: 'ai.remindersFollowUps', body: 'ai.neverDropTheInvisibleStuff' },
   { icon: PiggyBank, title: 'ai.moneyCoaching', body: 'ai.trackGoalsAndGetPlain' },
   { icon: FileText, title: 'ai.documentsPaperwork', body: 'ai.turnASchoolFlyerOr' },
-  { icon: ShieldCheck, title: 'ai.familySafety', body: 'ai.screenUnknownCallersFlagRisky' },
+  { icon: Mail, title: 'ai.familyInbox', body: 'ai.familyInboxBody' },
   { icon: Newspaper, title: 'ai.weeklyBriefings', body: 'ai.oneCalmSummaryOfThe' },
 ];
 
@@ -86,7 +86,7 @@ export default async function AIPage() {
           <span className="mt-8 inline-flex items-center rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs font-medium uppercase tracking-wider text-brand-text">{t('ai.bubalyAi')}</span>
 
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl">
-            It doesn’t just answer.{' '}
+            {t('ai.heroLead')}{' '}
             <span className="gradient-text-violet">{t('ai.itDoesTheWork')}</span>
           </h1>
 
@@ -176,6 +176,21 @@ export default async function AIPage() {
               <p className="mt-2 text-sm leading-6 text-muted">{t(c.body)}</p>
             </div>
           ))}
+        </div>
+        {/* Built but not switched on for families yet (truth: personal member
+            bots are "Coming soon"), so it sits under the live capabilities with
+            the homepage's own badge rather than as a card that reads as working. */}
+        <div className="glass-card mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand-text">
+            <Users className="h-6 w-6" aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-base font-semibold">{t('ai.memberBotsTitle')}</h3>
+              <span className="inline-flex shrink-0 items-center rounded-full border border-amber-400/40 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:text-amber-200">{t('officeHome.status.soon')}</span>
+            </div>
+            <p className="mt-1 text-sm leading-6 text-muted">{t('ai.memberBotsBody')}</p>
+          </div>
         </div>
       </Section>
 
