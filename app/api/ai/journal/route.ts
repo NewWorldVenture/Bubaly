@@ -20,6 +20,8 @@ export async function POST() {
   try {
     const ctx = await requireUserContext();
     const memberId = ctx.active.member?.id ?? null;
+    // The prompt of the day turns over at the family's midnight, as the page's does.
+    const familyZone = ctx.active.family?.timezone || 'UTC';
     const supabase = await createServer();
     // A closed or trial-ended family is refused before any work: see lib/server/account-standing.ts.
     const closed = await refuseClosedOrTrialEnded(supabase, ctx.active.familyId);
@@ -60,7 +62,7 @@ export async function POST() {
       console.error('[ai/journal] recent entry read failed', {
         familyId: ctx.active.familyId, error: describeReadError(recentError),
       });
-      return NextResponse.json({ prompt: promptOfTheDay(), source: 'evergreen' });
+      return NextResponse.json({ prompt: promptOfTheDay(new Date(), familyZone), source: 'evergreen' });
     }
 
     const snippets = (recent ?? []).map((r) => ({ mood: r.mood, snippet: (r.body ?? '').slice(0, 160) }));
@@ -89,7 +91,7 @@ export async function POST() {
       // fall through to evergreen
     }
 
-    return NextResponse.json({ prompt: promptOfTheDay(), source: 'evergreen' });
+    return NextResponse.json({ prompt: promptOfTheDay(new Date(), familyZone), source: 'evergreen' });
   } catch (err) {
     console.error('Journal prompt error:', err);
     return NextResponse.json({ error: t('journal.failedToGenerateAPrompt') }, { status: 500 });
