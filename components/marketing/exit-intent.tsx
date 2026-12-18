@@ -204,7 +204,7 @@ export function ExitIntent() {
             onClick={() => track(offer.id, 'conversion')}
             className="mt-6 inline-flex rounded-xl bg-brand px-6 py-3 font-semibold text-brand-fg hover:brightness-95"
           >
-            {offer.cta_label || 'Get started'}
+            {offer.cta_label || t('exitIntent.ctaFallback')}
           </a>
         )}
       </div>
