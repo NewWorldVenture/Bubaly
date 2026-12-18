@@ -7436,6 +7436,7 @@
   "guardianNumber.cancel": "Cancelar",
   "guardianNumber.change": "Cambiar",
   "guardianNumber.enterTheTwilioPhoneNumberYou": "Introduce el número de teléfono de Twilio que compraste para esta persona. Bubaly contesta, filtra y enruta cada llamada y mensaje a ese número.",
+  "guardianNumber.removeConfirmBody": "Bubaly dejará de contestar las llamadas y los mensajes a este número hasta que vuelvas a asignarlo.",
   "guardianNumber.removeThisNumber": "Quitar este número",
   "guardianNumber.saveGuardianNumber": "Guardar el número Guardian",
   "guardianNumber.shareThisNumberBubalyAnswersFor": "Comparte este número: Bubaly contesta por ti",

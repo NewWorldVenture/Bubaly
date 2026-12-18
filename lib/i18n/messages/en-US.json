@@ -7619,6 +7619,7 @@
   "guardianNumber.cancel": "Cancel",
   "guardianNumber.change": "Change",
   "guardianNumber.enterTheTwilioPhoneNumberYou": "Enter the Twilio phone number you bought for this person. Bubaly answers, screens, and routes every call and text to it.",
+  "guardianNumber.removeConfirmBody": "Bubaly will stop answering calls and texts to this number until you assign it again.",
   "guardianNumber.removeThisNumber": "Remove this number",
   "guardianNumber.saveGuardianNumber": "Save Guardian number",
   "guardianNumber.shareThisNumberBubalyAnswersFor": "Share this number — Bubaly answers for you",

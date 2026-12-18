@@ -14,10 +14,14 @@ import { translate } from '@/lib/i18n/translate';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const action = vi.hoisted(() => ({ assign: vi.fn() }));
+// The confirm dialog, recording what it was asked and answering h.confirmAnswer.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/app/(app)/guardian/actions', () => ({ assignGuardianPhoneAction: action.assign }));
 
@@ -47,6 +51,7 @@ beforeEach(() => {
   h.toasts = { success: [], error: [] };
   h.confirmAnswer = true;
   action.assign.mockReset();
+  asked.length = 0;
   props = { memberId: 'member-7', initialPhone: null, twilioEnabled: true };
 });
 
@@ -169,5 +174,54 @@ describe('the Guardian number form', () => {
     resetHookSlots(h.hooks);
     props = { ...props, twilioEnabled: true };
     expect(has(view(), 'Twilio isn')).toBe(false);
+  });
+
+  it('CONTROL-7EEF46974488 Remove this number asks first, then clears the number for this member and shows the empty editor', async () => {
+    props = { ...props, initialPhone: '+15551234567' };
+    action.assign.mockResolvedValue({ ok: true, data: { phone: null } });
+    let tree = view();
+    await click(byName(tree, CHANGE, 'button'));
+    tree = view();
+    const remove = byName(tree, REMOVE, 'button');
+    expect(remove.props.disabled).toBe(false);
+
+    // Declined: nothing is sent and the number stays.
+    h.confirmAnswer = false;
+    await click(remove);
+    expect(asked).toEqual([{
+      title: t('confirm.removeNamed', { name: '(555) 123-4567' }),
+      body: t('guardianNumber.removeConfirmBody'),
+      confirmLabel: t('guardianNumber.removeThisNumber'),
+    }]);
+    expect(asked[0].body).not.toBe('guardianNumber.removeConfirmBody');
+    expect(action.assign).not.toHaveBeenCalled();
+
+    // Accepted: the action is asked to CLEAR the number, not to re-save it.
+    h.confirmAnswer = true;
+    tree = view();
+    await click(byName(tree, REMOVE, 'button'));
+    expect(asked).toHaveLength(2);
+    expect(action.assign).toHaveBeenCalledTimes(1);
+    expect(action.assign).toHaveBeenCalledWith({ member_id: 'member-7', phone: '' });
+    expect(h.toasts.success).toEqual(['Guardian number cleared']);
+    tree = view();
+    expect(has(tree, '(555) 123-4567')).toBe(false);
+    expect(phoneField(tree).props.value).toBe('');
+    expect(allByName(tree, REMOVE)).toHaveLength(0);
+    expect(allByName(tree, CANCEL)).toHaveLength(0);
+  });
+
+  it('CONTROL-7EEF46974488 Remove this number is disabled while a save is in flight', async () => {
+    props = { ...props, initialPhone: '+15551234567' };
+    let resolve!: (value: unknown) => void;
+    action.assign.mockReturnValue(new Promise((r) => { resolve = r; }));
+    let tree = view();
+    await click(byName(tree, CHANGE, 'button'));
+    tree = view();
+    const pending = click(byName(tree, SAVE, 'button'));
+    tree = view();
+    expect(byName(tree, REMOVE, 'button').props.disabled).toBe(true);
+    resolve({ ok: true, data: { phone: '+15551234567' } });
+    await pending;
   });
 });
