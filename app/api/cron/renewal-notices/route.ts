@@ -140,11 +140,13 @@ export async function GET(req: NextRequest) {
         html: email.html,
         idempotencyKey: renewalNoticeIdempotencyKey(sub.id, decision.renewalKey),
       });
-      if (result.ok) {
+      // A skipped send (no mail key in this environment) is not a sent notice:
+      // count it as not sent and hand the claim back, like any other miss.
+      if (result.ok && !result.skipped) {
         sent += 1;
       } else {
         failed += 1;
-        console.error(`Renewal notice for ${sub.id} did not go out:`, result.reason);
+        console.error(`Renewal notice for ${sub.id} did not go out:`, result.ok ? 'email sending is switched off' : result.reason);
         // Hand the claim back so the next run tries again inside the window.
         await stripe.subscriptions.update(sub.id, { metadata: { [RENEWAL_NOTICE_METADATA_KEY]: stamp ?? '' } })
           .catch((e) => console.error(`Renewal notice claim for ${sub.id} could not be handed back:`, e));

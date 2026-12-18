@@ -18,6 +18,7 @@ import { formatCents as formatCentsIn, goalProgress } from '@/lib/wallet/ledger'
 import { WalletSubnav } from '@/components/wallet/wallet-subnav';
 import { createGoalAction, fundGoalAction } from '@/app/(app)/wallet/actions';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useFamilyClock } from '@/components/i18n/use-format';
 
 const GOAL_KIND_META: Record<string, { emoji: string; label: string }> = {
   bike:       { emoji: '🚲', label: 'Bike' },
@@ -58,7 +59,9 @@ export function GoalsView({ goals, childOptions, canManage }: {
         action={canManage ? <Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button> : undefined} />
       <WalletSubnav />
 
-      {goals.length === 0 ? (
+      {/* Not `goals.length`: a list holding only cancelled goals fills neither
+          section below, and left the page blank. */}
+      {active.length + reached.length === 0 ? (
         <EmptyState icon={Target} title={t('goals.noGoalsYet')}
           description={t('goalsView.setASavingsGoalA')}
           action={canManage ? <Button onClick={() => setCreating(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button> : undefined} />
@@ -106,11 +109,16 @@ function GoalCard({ goal, canManage, onFund }: { goal: GoalView; canManage: bool
   const formatCents = (cents: number, currency?: string) =>
     formatCentsIn(cents, currency, locale.code);
   const t = useTranslations();
+  const clock = useFamilyClock();
   const pct = Math.round(goalProgress(goal.savedCents, goal.targetCents) * 100);
   const reached = goal.status === 'reached' || goal.savedCents >= goal.targetCents;
   const kindMeta = GOAL_KIND_META[goal.kind] ?? GOAL_KIND_META.custom;
+  // Whole calendar days from the FAMILY's today to the target day. This was
+  // the target's UTC midnight minus the current instant, which read "Past
+  // target" all through the target day, and from the evening before for a
+  // family west of UTC.
   const daysLeft = goal.targetDate
-    ? Math.ceil((Date.parse(goal.targetDate) - Date.now()) / 86400000)
+    ? Math.round((Date.parse(clock.dayKeyOf(goal.targetDate)) - Date.parse(clock.todayKey())) / 86400000)
     : null;
   const remaining = Math.max(0, goal.targetCents - goal.savedCents);
 
@@ -131,14 +139,17 @@ function GoalCard({ goal, canManage, onFund }: { goal: GoalView; canManage: bool
           <div>
             <p className="text-sm font-semibold">{goal.title}</p>
             <p className="mt-0.5 text-[11px] text-muted">
-              {goal.childName ? `${goal.childName} · ` : 'Family · '}{kindMeta.label}
+              {/* A child's goal whose child could not be named is still a child's goal. */}
+              {goal.isChildGoal ? `${goal.childName ?? t('gift.child')} · ` : 'Family · '}{kindMeta.label}
             </p>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
               {goal.targetDate && !reached && (
                 <p className={cn('flex items-center gap-1 text-[10px] font-medium',
                   daysLeft != null && daysLeft < 30 ? 'text-amber-500' : 'text-muted')}>
                   <CalendarDays className="h-3 w-3" />
-                  {daysLeft != null ? (daysLeft > 0 ? `${daysLeft}d left` : 'Past target') : 'No deadline'}
+                  {daysLeft != null && !Number.isNaN(daysLeft)
+                    ? (daysLeft > 0 ? `${daysLeft}d left` : daysLeft === 0 ? t('home.dueToday') : 'Past target')
+                    : 'No deadline'}
                 </p>
               )}
               {forecastLabel && (
@@ -200,11 +211,18 @@ function CreateGoalModal({ childOptions, onClose }: { childOptions: ChildOption[
     if (!title) return toastError(t('goalsView.giveTheGoalAName'));
     if (!Number.isFinite(target) || target <= 0) return toastError(t('goalsView.setATargetGreaterThan'));
     setLoading(true);
-    const res = await createGoalAction({
-      title, kind, targetCents: Math.round(target * 100),
-      childWalletId: childId || null, targetDate,
-    });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof createGoalAction>>;
+    try {
+      res = await createGoalAction({
+        title, kind, targetCents: Math.round(target * 100),
+        childWalletId: childId || null, targetDate,
+      });
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not create goal');
     success(t('goalsView.goalCreated'));
     onClose();
@@ -273,8 +291,15 @@ function FundGoalModal({ goal, onClose }: { goal: GoalView; onClose: () => void 
     const dollars = Number(amount);
     if (!Number.isFinite(dollars) || dollars <= 0) return toastError(t('goalsView.enterAnAmountGreaterThan'));
     setLoading(true);
-    const res = await fundGoalAction({ goalId: goal.id, amountCents: Math.round(dollars * 100) });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof fundGoalAction>>;
+    try {
+      res = await fundGoalAction({ goalId: goal.id, amountCents: Math.round(dollars * 100) });
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not fund goal');
     success(t('wallet.movedAmountIntoGoal', { amount: formatCents(Math.round(dollars * 100)), goal: goal.title }));
     onClose();
@@ -302,7 +327,7 @@ function FundGoalModal({ goal, onClose }: { goal: GoalView; onClose: () => void 
 
         <p className="text-xs text-muted">
           <PiggyBank className="inline h-3.5 w-3.5 mr-0.5 text-emerald-400" />
-          {t('goals.movesMoneyFrom')} {goal.childName}{t('goals.aposSSaveBucketIntoThis')}
+          {t('goals.movesMoneyFrom')} {goal.childName ?? t('gift.child')}{t('goals.aposSSaveBucketIntoThis')}
         </p>
 
         <Field label={t('goals.amountUsd')}>

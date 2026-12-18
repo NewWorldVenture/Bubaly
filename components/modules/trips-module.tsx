@@ -99,6 +99,8 @@ export function TripsModule() {
 
   const selected = useMemo(() => (trips ?? []).find((t) => t.id === selectedId) ?? null, [trips, selectedId]);
   const selectedItems = selected ? (itemsByTrip.get(selected.id) ?? []) : [];
+  // A trip that is off, or over, is not something to count down to.
+  const countsDown = (t: Trip) => t.status !== 'completed' && t.status !== 'cancelled';
 
   // ── Trip CRUD ─────────────────────────────────────────────
   // `trips` and `trip_items` are not in the realtime publication, so no event
@@ -116,6 +118,11 @@ export function TripsModule() {
   async function saveTrip(e: React.FormEvent) {
     e.preventDefault();
     if (!tripForm.name.trim()) { toastError(tr('tripsModule.tripNameIsRequired')); return; }
+    // Both are YYYY-MM-DD, so they compare as written. A trip that ends before
+    // it starts drew a backwards range, had no length, and left Upcoming early.
+    if (tripForm.start_date && tripForm.end_date && tripForm.end_date < tripForm.start_date) {
+      toastError(tr('tripsModule.endDateBeforeStart')); return;
+    }
     setSavingTrip(true);
     const sb = createClient();
     const fields = {
@@ -272,8 +279,8 @@ export function TripsModule() {
               <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg/80">
                 {selected.destination && <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{selected.destination}</span>}
                 <span className="inline-flex items-center gap-1"><CalendarRange className="h-4 w-4" />{fmtRange(selected)}{duration ? ` · ${duration} day${duration > 1 ? 's' : ''}` : ''}</span>
-                {until != null && until > 0 && <span className="text-sky-300 font-medium">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</span>}
-                {until != null && until === 0 && <span className="text-emerald-300 font-medium">{tr('trips.startsToday')}</span>}
+                {until != null && until > 0 && countsDown(selected) && <span className="text-sky-300 font-medium">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</span>}
+                {until != null && until === 0 && countsDown(selected) && <span className="text-emerald-300 font-medium">{tr('trips.startsToday')}</span>}
               </div>
               {selected.traveler_ids.length > 0 && (
                 <div className="mt-2 flex items-center gap-1.5">
@@ -426,7 +433,7 @@ export function TripsModule() {
                   {t.destination && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{t.destination}</span>}
                   <span className="inline-flex items-center gap-1"><CalendarRange className="h-3.5 w-3.5" />{fmtRange(t)}</span>
                 </div>
-                {until != null && until > 0 && t.status !== 'completed' && <div className="mt-2 text-xs font-medium text-sky-300">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</div>}
+                {until != null && until > 0 && countsDown(t) && <div className="mt-2 text-xs font-medium text-sky-300">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</div>}
                 {prog.total > 0 && (
                   <div className="mt-3">
                     <div className="h-1.5 bg-elevated rounded-full overflow-hidden">
