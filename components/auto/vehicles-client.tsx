@@ -11,6 +11,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { useConfirm } from '@/components/ui/confirm';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/home/field';
 import { EmptyState } from '@/components/ui/states';
@@ -27,19 +28,32 @@ export function VehiclesClient({ vehicles, members }: { vehicles: Vehicle[]; mem
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Vehicle | null>(null);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page: one message, in the place being looked
+  // at. Opening or leaving the dialog starts clean, so neither is shown for the
+  // other's action.
+  const openDialog = (vehicle: Vehicle | null) => { clear(); setEditing(vehicle); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  // A delete blanks the car's VIN, plate and notes and nothing restores it
+  // (SCRUBBED_ON_DELETE in the auto actions): ask first, naming the car.
+  const remove = async (v: Vehicle) => {
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name: vehicleLabel(v) }), body: t('confirm.cannotBeUndone'), confirmLabel: t('vehiclesClient.delete') }))) return;
+    start(async () => { await run(() => deleteVehicleAction(v.id)); });
+  };
   const driverName = (id: string | null) => members.find((m) => m.id === id)?.display_name ?? null;
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('vehiclesClient.vehicles')}</h2>
-        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('vehiclesClient.addVehicle')}</Button>
+        <Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('vehiclesClient.addVehicle')}</Button>
       </div>
 
       {vehicles.length === 0 ? (
-        <EmptyState icon={Car} title={t('vehiclesClient.noVehiclesYet')} description={tr('vehiclesClient.addYourCarsToTrack')} action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('vehiclesClient.addVehicle')}</Button>} />
+        <EmptyState icon={Car} title={t('vehiclesClient.noVehiclesYet')} description={tr('vehiclesClient.addYourCarsToTrack')} action={<Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('vehiclesClient.addVehicle')}</Button>} />
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {vehicles.map((v) => (
@@ -58,17 +72,22 @@ export function VehiclesClient({ vehicles, members }: { vehicles: Vehicle[]; mem
                 {driverName(v.primary_driver) && <Badge tone="accent">{driverName(v.primary_driver)}</Badge>}
               </div>
               <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                <button onClick={() => { setEditing(v); setOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{tr('vehiclesClient.edit')}</button>
-                <button onClick={() => start(async () => { await run(() => deleteVehicleAction(v.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{tr('vehiclesClient.delete')}</button>
+                <button onClick={() => openDialog(v)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{tr('vehiclesClient.edit')}</button>
+                <button onClick={() => remove(v)} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{tr('vehiclesClient.delete')}</button>
               </div>
             </Card>
           ))}
         </div>
       )}
 
-      <Modal open={open} onClose={() => setOpen(false)} title={editing ? tr('dialogTitle.editVehicle') : tr('dialogTitle.addVehicle')}>
+      <Modal open={open} onClose={closeDialog} title={editing ? tr('dialogTitle.editVehicle') : tr('dialogTitle.addVehicle')}>
         <form action={(fd) => start(async () => { if (await run(() => saveVehicleAction(fd))) setOpen(false); })} className="space-y-3">
           {editing && <input type="hidden" name="id" value={editing.id} />}
+          {/* The save writes every column, and the form has no box for these
+              two: an edit sends back what the car already holds, so it does
+              not blank them. */}
+          {editing && <input type="hidden" name="trim" value={editing.trim ?? ''} />}
+          {editing && <input type="hidden" name="purchase_date" value={editing.purchase_date ?? ''} />}
           <div className="grid grid-cols-3 gap-3">
             <Field label={t('vehiclesClient.year')}><Input type="number" name="year" defaultValue={editing?.year ?? ''} /></Field>
             <Field label={t('vehiclesClient.make')}><Input name="make" defaultValue={editing?.make ?? ''} placeholder={t('vehiclesClient.toyota')} /></Field>
@@ -93,7 +112,8 @@ export function VehiclesClient({ vehicles, members }: { vehicles: Vehicle[]; mem
             <Field label={t('vehiclesClient.status')}><Select name="status" defaultValue={editing?.status ?? 'active'}><option value="active">{t('vehiclesClient.active')}</option><option value="sold">{t('vehiclesClient.sold')}</option><option value="stored">{t('vehiclesClient.stored')}</option></Select></Field>
           </div>
           <Field label={t('vehiclesClient.notes')}><Textarea name="notes" rows={2} defaultValue={editing?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t('vehiclesClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{t('vehiclesClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>
         </form>
       </Modal>
     </div>

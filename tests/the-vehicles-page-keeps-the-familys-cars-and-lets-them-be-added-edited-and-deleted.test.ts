@@ -245,6 +245,7 @@ describe('the vehicles page', () => {
 
   it('CONTROL-8CA8E7AE1DDA the Delete button on a car deletes that car, and shows the reason when the delete is refused', async () => {
     await click(byName(card(screen(), '2020 Honda Civic'), t('vehiclesClient.delete'), 'button'));
+    expect(asked).toEqual([{ title: 'Delete “2020 Honda Civic”?', body: t('confirm.cannotBeUndone'), confirmLabel: t('vehiclesClient.delete') }]);
     expect(actions.deleteVehicleAction.mock.calls).toEqual([['vehicle-2']]);
     expect(actions.saveVehicleAction).not.toHaveBeenCalled();
     expect(alerts(screen())).toEqual([]);
@@ -254,6 +255,14 @@ describe('the vehicles page', () => {
     expect(actions.deleteVehicleAction.mock.calls).toEqual([['vehicle-2'], ['vehicle-1']]);
     expect(alerts(screen())).toEqual(['Could not delete that record.']);
     expect(dialogs(screen())).toHaveLength(0);
+  });
+
+  it('the Delete button on a car asks first, naming the car, and deletes nothing when the answer is no', async () => {
+    h.confirmAnswer = false;
+    await click(byName(card(screen(), 'Blue van'), t('vehiclesClient.delete'), 'button'));
+    expect(asked.map((request) => request.title)).toEqual(['Delete “Blue van”?']);
+    expect(actions.deleteVehicleAction).not.toHaveBeenCalled();
+    expect(alerts(screen())).toEqual([]);
   });
 
   describe('the vehicle dialog', () => {
@@ -295,6 +304,36 @@ describe('the vehicles page', () => {
       const refused = screen();
       expect(dialogTitles(refused)).toEqual([t('dialogTitle.addVehicle')]);
       expect(alerts(refused)).toEqual(['Could not save that vehicle.']);
+    });
+
+    it('a refused save says why inside the dialog, once, and Cancel takes the message away with it', async () => {
+      actions.saveVehicleAction.mockRejectedValueOnce(new Error('Could not save that vehicle.'));
+      const form = formIn(await openEdit('Blue van'));
+      await post(form, new Map([[field(form, t('vehiclesClient.make')), 'Saab']]));
+      const refused = screen();
+      // One message on the whole screen, and it is in the dialog being looked at.
+      expect(alerts(refused)).toEqual(['Could not save that vehicle.']);
+      expect(alerts(dialog(refused))).toEqual(['Could not save that vehicle.']);
+
+      await click(byName(formIn(refused), t('vehiclesClient.cancel'), 'button'));
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(alerts(screen())).toEqual([]);
+    });
+
+    it('a refused delete is reported on the page, and is not carried into a dialog opened afterwards', async () => {
+      actions.deleteVehicleAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+      await click(byName(card(screen(), 'Blue van'), t('vehiclesClient.delete'), 'button'));
+      expect(alerts(screen())).toEqual(['Could not delete that record.']);
+
+      const open = await openAdd();
+      expect(dialogTitles(open)).toEqual([t('dialogTitle.addVehicle')]);
+      expect(alerts(open)).toEqual([]);
+    });
+
+    it('an edit keeps the trim and purchase date the form has no box for, instead of blanking them', async () => {
+      const form = formIn(await openEdit('Blue van'));
+      await post(form, new Map([[field(form, t('vehiclesClient.color')), 'Silver']]));
+      expect(posted()).toMatchObject({ id: 'vehicle-1', color: 'Silver', trim: 'XLE', purchase_date: '2019-06-01' });
     });
 
     it('CONTROL-9F23B3AC0BB3 an edit carries the id of the car being edited so the save updates it, and a new car carries none', async () => {
