@@ -201,6 +201,29 @@ describe('step 1 — which app the family is leaving', () => {
     expect(text(apple)).not.toContain('calendar.google.com');
     expect(actions.prepareImport).not.toHaveBeenCalled();
   });
+
+  it('CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi’s, and the import is recorded as coming from another app', async () => {
+    const other = byName(view(), /^Another app\?/, 'button');
+    expect(other.props.type).toBe('button');
+    expect(text(other)).toContain('Upload any .ics or .csv export');
+    await click(other);
+    let tree: ReactNode = view();
+    // No named app was chosen, so none is named and none's steps are shown.
+    expect(text(tree)).toContain('Export from your other app');
+    expect(text(tree)).toContain('In the app you are leaving, look for Export, Backup or Sync in its settings.');
+    expect(COMPETITORS.filter((c) => text(tree).includes(c.name))).toEqual([]);
+    expect(COMPETITORS.flatMap((c) => c.steps).filter((step) => text(tree).includes(step))).toEqual([]);
+
+    tree = await choose(CALENDAR);
+    await click(byName(tree, 'Review 2 items', 'button'));
+    expect((actions.prepareImport.mock.calls[0] as [ImportPayload])[0].source).toBe('other');
+    await click(byName(view(), 'Import 1 items', 'button'));
+    expect(lastSent().source).toBe('other');
+    tree = view();
+    expect(text(tree)).toContain('You’re all moved in!');
+    expect(text(tree)).toContain('Imported from another app into your family.');
+    expect(text(tree)).not.toContain('Cozi');
+  });
 });
 
 describe('step 2 — handing over the export files', () => {
@@ -299,6 +322,39 @@ describe('step 2 — handing over the export files', () => {
     // A good file after a bad one clears the message.
     tree = await choose(JOTTINGS);
     expect(alerts(tree)).toEqual([]);
+  });
+
+  it('a file that was removed can be chosen again: the input is emptied after every pick', async () => {
+    await pickApp('Cozi');
+    const pick = async () => {
+      const target = { files: [CALENDAR], value: 'C:\\fakepath\\family.ics' };
+      await (fileInput(view()).props.onChange as (event: unknown) => Promise<void>)({ target });
+      return target;
+    };
+    // A browser fires no change event when the same path is chosen twice in a
+    // row, so the input must not keep the path it was just given.
+    expect((await pick()).value).toBe('');
+    expect(text(fileRow(view(), 'family.ics'))).toContain('2 events');
+    await click(byName(fileRow(view(), 'family.ics'), 'Remove', 'button'));
+    expect(has(view(), 'family.ics')).toBe(false);
+    expect((await pick()).value).toBe('');
+    expect(text(fileRow(view(), 'family.ics'))).toContain('2 events');
+  });
+
+  it('Review says so in place when the server could not be reached, and works on the next press', async () => {
+    await pickApp('Cozi');
+    let tree: ReactNode = await choose(CALENDAR);
+    actions.prepareImport.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(tree, 'Review 2 items', 'button'));
+    tree = view();
+    expect(alerts(tree)).toEqual(['Could not reach Bubaly. Check your connection and try again.']);
+    expect(has(tree, 'Check who each item belongs to')).toBe(false);
+    expect(text(fileRow(tree, 'family.ics'))).toContain('2 events');
+
+    await click(byName(tree, 'Review 2 items', 'button'));
+    tree = view();
+    expect(alerts(tree)).toEqual([]);
+    expect(text(tree)).toContain('Check who each item belongs to');
   });
 
   it('CONTROL-013A54E2CADC the “What is in this file” select on a CSV decides which list its rows join, file by file', async () => {
@@ -629,6 +685,53 @@ describe('step 3 — reviewing who each item belongs to and what is already here
     expect(text(tree)).toContain('2 assigned to someone in your family.');
     expect(text(tree)).toContain('2 already in your family, skipped.');
     expect(router.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('Import says so in place when the answer never arrived, and the next press is the same save, not a second one', async () => {
+    let tree: ReactNode = await review('Cozi', CALENDAR);
+    actions.commitImport.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(tree, 'Import 1 items', 'button'));
+    tree = view();
+    expect(alerts(tree)).toEqual(['Could not reach Bubaly. Check your connection and try again.']);
+    // Still on the review, with the reviewer's rows intact.
+    expect(text(tree)).toContain('Check who each item belongs to');
+    expect(memberSelect(reviewRow(tree, 'Emma dentist')).props.value).toBe('member-emma');
+    expect(router.refresh).not.toHaveBeenCalled();
+
+    await click(byName(tree, 'Import 1 items', 'button'));
+    tree = view();
+    const [first, second] = sent();
+    // That first attempt may have landed: the retry carries its id, so the
+    // server recognises it.
+    expect(isSubmissionId(first.submissionId)).toBe(true);
+    expect(second.submissionId).toBe(first.submissionId);
+    expect(alerts(tree)).toEqual([]);
+    expect(text(tree)).toContain('You’re all moved in!');
+    expect(router.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('an all-day event keeps the day the export gave it, whatever zone the family is in', async () => {
+    const holiday = file('holiday.ics', [
+      'BEGIN:VCALENDAR',
+      'BEGIN:VEVENT', 'SUMMARY:Lake day', 'DTSTART;VALUE=DATE:20260704', 'DTEND;VALUE=DATE:20260705', 'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\r\n'));
+    h.timeZone = 'America/Los_Angeles';
+    await pickApp('Cozi');
+    let tree: ReactNode = await choose(holiday);
+    expect(text(tree)).toContain('Lake day7/4/2026');
+    await click(byName(tree, 'Review 1 items', 'button'));
+    tree = view();
+    expect(text(reviewRow(tree, 'Lake day'))).toContain('7/4/2026');
+    // What is sent is the export's own day, untouched.
+    await click(byName(tree, 'Import 1 items', 'button'));
+    expect(lastSent().events).toMatchObject([{ title: 'Lake day', startsAt: '2026-07-04T00:00:00.000Z', allDay: true }]);
+
+    resetHookSlots(h.hooks);
+    h.timeZone = 'Asia/Tokyo';
+    await pickApp('Cozi');
+    tree = await choose(holiday);
+    expect(text(tree)).toContain('Lake day7/4/2026');
   });
 
   it('Import is disabled once every row is skipped, and enabled again when one is brought back', async () => {
