@@ -129,7 +129,11 @@ test.describe('SEC-006: a stored link is rendered only as a web link', () => {
     const row = (name: string) => page.locator('div', { has: page.getByText(name, { exact: true }) }).filter({ hasText: 'File claim' }).last();
     await expectInert(page, '/dashboard/home/warranties',
       () => row(names[3]).getByText('File claim').locator('xpath=ancestor-or-self::a[1]'),
-      () => page.locator('a:not([href^="http"])', { hasText: 'File claim' }));
+      // A claim address that is not a web link is shown as its text, not
+      // offered as a "File claim" link: each hostile row's text is what is
+      // clicked, and no File claim link points anywhere but the web.
+      () => page.getByText(/^\s*(javascript|data):/i));
+    await expect(page.locator('a:not([href^="http"])', { hasText: 'File claim' })).toHaveCount(0);
   });
 
   test('a favorite’s link, stored through the real form and seeded', async ({ page }) => {

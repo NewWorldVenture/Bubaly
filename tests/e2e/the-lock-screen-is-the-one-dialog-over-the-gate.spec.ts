@@ -38,6 +38,9 @@ const sources = Object.fromEntries([
   'components/app/app-lock-gate.tsx', 'components/app/trial-paywall-gate.tsx', 'components/app/account-closed-gate.tsx',
   'components/ui/button.tsx', 'lib/a11y/use-dialog-behavior.ts', 'lib/hooks/use-lock-body-scroll.ts',
   'lib/wallet/ledger.ts',
+  // One-plan pricing: the paywall reads the switch and asks for the yearly
+  // no-refund consent before checkout.
+  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
@@ -134,7 +137,7 @@ async function fixture(page: Page, scenario: Scenario) {
       '@/components/ui/toast': { useToast: () => ({ success() {}, error() {}, toast() {} }), ToastProvider: pass },
       '@/app/(app)/account/actions': { closeAccountAction: async () => { throw new Error('not under test'); }, reopenAccountAction: async () => { throw new Error('not under test'); } },
       '@/app/(app)/actions': { setActiveFamilyAction: async () => { throw new Error('not under test'); } },
-      '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988 },
+      '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988, PLUS_MONTHLY_CENTS: 2499 },
       '@/lib/marketing/value': { PLAN_CURRENCY: 'USD' },
       '@/lib/utils/cn': { cn: (...values) => values.filter(value => typeof value === 'string').join(' ') },
     };

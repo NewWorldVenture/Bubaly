@@ -20,6 +20,9 @@ const sources = Object.fromEntries([
   // trial-paywall-gate prints the yearly price through formatCents in the
   // reader's locale (AQ-01); PLAN_CURRENCY comes from the mocked lib/marketing/value.
   'lib/wallet/ledger.ts',
+  // One-plan pricing: the paywall reads the switch and asks for the yearly
+  // no-refund consent before checkout.
+  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
@@ -70,7 +73,7 @@ async function fixture(page: Page, control: Control = 'plain', locale = 'en-US')
       '@/app/(app)/actions': { setActiveFamilyAction: async () => { throw new Error('Unrelated action'); } },
       // The lock screen checks a PIN through the server; none is entered here.
       '@/app/(app)/settings/app-lock-actions': { unlockAppAction: async () => { throw new Error('Unrelated action'); } },
-      '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988 },
+      '@/lib/constants/plans': { BASIC_ANNUAL_CENTS: 11988, PLUS_ANNUAL_CENTS: 23988, PLUS_MONTHLY_CENTS: 2499 },
       '@/lib/utils/format': { fmtDateTime: value => value },
       // Formatting is not what this fixture is about (TIME-003 moved these
       // components onto useFormat): the same stub, one layer up.

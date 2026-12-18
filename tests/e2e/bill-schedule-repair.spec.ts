@@ -29,6 +29,9 @@ const sources = Object.fromEntries([
   // billing-module reads the transactions its figures are summed from whole.
   'lib/supabase/read-all.ts',
   'lib/billing/plans.ts', 'lib/billing/review-selection.ts', 'lib/wallet/ledger.ts',
+  // One-plan pricing: lib/constants/plans and lib/billing/plans read the switch,
+  // and billing-module asks for the yearly no-refund consent before checkout.
+  'lib/constants/single-plan.ts', 'components/billing/withdrawal-consent.tsx',
   'lib/utils/calendar-date.ts', 'lib/utils/birthday.ts',
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React },

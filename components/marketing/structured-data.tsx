@@ -6,6 +6,7 @@
 import { Fragment } from 'react';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { getCachedSocialLinks } from '@/lib/server/social-links';
+import { isSinglePlanMode, singlePlanAnnualCents, singlePlanMonthlyCents } from '@/lib/constants/single-plan';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.bubaly.com';
 
@@ -26,6 +27,25 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 /** Organization + WebSite + SoftwareApplication — render once, on the homepage. */
+type Translate = Awaited<ReturnType<typeof getTranslations>>;
+
+function planOffers(t: Translate) {
+  const offer = (name: string, cents: number, description?: string) => ({
+    '@type': 'Offer',
+    name,
+    price: (cents / 100).toFixed(2),
+    priceCurrency: 'USD',
+    ...(description ? { description } : {}),
+  });
+  const offers = [offer(t('structuredData.offerTrialName'), 0, t('structuredData.offerTrial'))];
+  const monthly = singlePlanMonthlyCents();
+  const annual = singlePlanAnnualCents();
+  if (isSinglePlanMode() && monthly !== null && annual !== null) {
+    offers.push(offer(t('structuredData.offerMonthly'), monthly), offer(t('structuredData.offerYearly'), annual));
+  }
+  return offers;
+}
+
 export async function SiteStructuredData() {
   // The admin-entered profiles ONLY — deliberately not the footer's defaults.
   //
@@ -62,18 +82,16 @@ export async function SiteStructuredData() {
     '@type': 'SoftwareApplication',
     name: 'Bubaly',
     applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'Web, iOS, Android',
+    // A web app that installs from the browser: there are no store-listed
+    // iOS or Android apps, so the only operating system it claims is the web.
+    operatingSystem: 'Web',
     description:
       t('structuredData.anAiNativeFamilyOperating'),
     url: SITE_URL,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      // There is no "Free Starter plan": the offer is a 5-day trial of Family
-      // Basic, then a paid plan (lib/constants/plans.ts). Say exactly that.
-      description: t('structuredData.offerTrial'),
-    },
+    // One plan with everything included: a 5-day free trial with no card,
+    // then monthly or yearly. The paid offers come from the same price file
+    // the Pricing page reads, so they are listed only once that file is set.
+    offers: planOffers(t),
   };
 
   return (
