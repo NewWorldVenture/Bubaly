@@ -457,3 +457,55 @@ describe('the meal vote page', () => {
     expect(byPlaceholder(tree, 'e.g. Friday dinner').props.value).toBe('Picnic');
   });
 });
+
+describe('what the meal vote page offers and refuses', () => {
+  it('CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them', () => {
+    Object.assign(h.app, { role: 'guest' });
+    h.app.selfMember = { ...ADA, id: 'member-guest', role: 'guest' };
+    const tree = screen();
+    const friday = card(tree, 'Friday dinner');
+    expect(text(optionRow(friday, 'Taco night'))).toContain('👍 1 · 🤷 0 · 👎 1');
+    expect(text(card(tree, 'Sunday lunch'))).toContain('Closed');
+    expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0);
+    for (const name of ['New vote', 'Close & pick winner', 'Reopen', 'Grocery', 'yes', 'maybe', 'no']) {
+      expect(() => byName(tree, name, 'button')).toThrow();
+    }
+  });
+
+  it('CONTROL-22EF72DD8334 more options than a vote can hold are refused out loud, not cut off after "Vote created"', async () => {
+    const tree: ReactNode = await openCreate();
+    type(byPlaceholder(tree, 'e.g. Friday dinner'), 'Big family dinner');
+    tick(recipeBox(screen(), 'Taco night').box, true);
+    tick(recipeBox(screen(), 'Lasagne').box, true);
+    tick(recipeBox(screen(), 'Green curry').box, true);
+    // 3 recipes + 10 lines = 13 options; the action keeps only the first 12.
+    type(byPlaceholder(screen(), 'Pizza night\nTacos', 'textarea'),
+      ['Pizza', 'Ramen', 'Burgers', 'Sushi', 'Paella', 'Chili', 'Risotto', 'Pho', 'Falafel', 'Gumbo'].join('\n'));
+    await click(byName(screen(), 'Create vote', 'button'));
+    expect(actions.createMealVote).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual(['Pick at most 12 options.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(dialogs(screen())).toHaveLength(1);
+
+    // Twelve exactly is a vote.
+    type(byPlaceholder(screen(), 'Pizza night\nTacos', 'textarea'),
+      ['Pizza', 'Ramen', 'Burgers', 'Sushi', 'Paella', 'Chili', 'Risotto', 'Pho', 'Falafel'].join('\n'));
+    await click(byName(screen(), 'Create vote', 'button'));
+    expect(actions.createMealVote).toHaveBeenCalledTimes(1);
+    expect(actions.createMealVote.mock.calls[0][0].options).toHaveLength(12);
+    expect(h.toasts.success).toEqual(['Vote created']);
+  });
+
+  it('CONTROL-22EF72DD8334 a create that never answers frees the button and says what is known', async () => {
+    const tree: ReactNode = await openCreate();
+    type(byPlaceholder(tree, 'e.g. Friday dinner'), 'Picnic');
+    type(byPlaceholder(screen(), 'Pizza night\nTacos', 'textarea'), 'Sandwiches\nSalad');
+    actions.createMealVote.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(screen(), 'Create vote', 'button'));
+    const after = screen();
+    expect(byName(after, 'Create vote', 'button').props.disabled).toBe(false);
+    expect(byName(after, 'Create vote', 'button').props['data-loading']).toBe(false);
+    expect(h.toasts.error).toEqual(['Could not confirm the vote was created. Refresh the page before trying again.']);
+    expect(dialogs(after)).toHaveLength(1);
+  });
+});
