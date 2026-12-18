@@ -15189,6 +15189,7 @@
   "tripsModule.planFamilyTravelEndTo": "Plan family travel end to end — itinerary, packing lists, reservations, and documents.",
   "tripsModule.tripDeleted": "Trip deleted",
   "tripsModule.tripNameIsRequired": "Trip name is required",
+  "tripsModule.endDateBeforeStart": "The end date can’t be before the start date.",
   "trust.aRole": "A role",
   "trust.aSpecificMember": "A specific member",
   "trust.activateEmergencyMode": "Activate Emergency Mode",

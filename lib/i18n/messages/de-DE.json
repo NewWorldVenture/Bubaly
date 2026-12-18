@@ -14976,6 +14976,7 @@
   "tripsModule.planFamilyTravelEndTo": "Planen Sie Familienreisen von A bis Z – Reiseplan, Packlisten, Reservierungen und Dokumente.",
   "tripsModule.tripDeleted": "Reise gelöscht",
   "tripsModule.tripNameIsRequired": "Der Reisename ist erforderlich",
+  "tripsModule.endDateBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
   "trust.aRole": "Eine Rolle",
   "trust.aSpecificMember": "Ein bestimmtes Mitglied",
   "trust.activateEmergencyMode": "Notfallmodus aktivieren",

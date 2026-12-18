@@ -14978,6 +14978,7 @@
   "tripsModule.planFamilyTravelEndTo": "Pianifica i viaggi di famiglia dall’inizio alla fine: itinerario, liste bagagli, prenotazioni e documenti.",
   "tripsModule.tripDeleted": "Viaggio eliminato",
   "tripsModule.tripNameIsRequired": "Il nome del viaggio è obbligatorio",
+  "tripsModule.endDateBeforeStart": "La data di fine non può precedere la data di inizio.",
   "trust.aRole": "Un ruolo",
   "trust.aSpecificMember": "Un membro specifico",
   "trust.activateEmergencyMode": "Attiva la modalità di emergenza",

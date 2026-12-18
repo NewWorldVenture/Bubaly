@@ -14976,6 +14976,7 @@
   "tripsModule.planFamilyTravelEndTo": "Plan gezinsreizen van begin tot eind — reisschema, paklijsten, reserveringen en documenten.",
   "tripsModule.tripDeleted": "Reis verwijderd",
   "tripsModule.tripNameIsRequired": "De reisnaam is verplicht",
+  "tripsModule.endDateBeforeStart": "De einddatum mag niet vóór de begindatum liggen.",
   "trust.aRole": "Een rol",
   "trust.aSpecificMember": "Een specifiek lid",
   "trust.activateEmergencyMode": "Noodmodus activeren",

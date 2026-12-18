@@ -14977,6 +14977,7 @@
   "tripsModule.planFamilyTravelEndTo": "Planeie viagens em família de ponta a ponta — itinerário, listas de bagagem, reservas e documentos.",
   "tripsModule.tripDeleted": "Viagem eliminada",
   "tripsModule.tripNameIsRequired": "O nome da viagem é obrigatório",
+  "tripsModule.endDateBeforeStart": "A data de fim não pode ser anterior à data de início.",
   "trust.aRole": "Uma função",
   "trust.aSpecificMember": "Um membro específico",
   "trust.activateEmergencyMode": "Ativar o modo de emergência",

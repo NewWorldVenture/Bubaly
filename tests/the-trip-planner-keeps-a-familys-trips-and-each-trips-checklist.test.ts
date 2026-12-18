@@ -201,6 +201,39 @@ describe('the trip planner', () => {
       expect(has(page, '1/2 done')).toBe(true);
     });
 
+    it('CONTROL-695733238A81 a trip that is cancelled or completed does not count down to its start, on its card or its page', async () => {
+      db.seed('trips', [
+        { id: 'trip-3', family_id: FAMILY, name: 'Called off', start_date: '2026-11-07', end_date: '2026-11-14', status: 'cancelled' },
+        { id: 'trip-4', family_id: FAMILY, name: 'Cut short', start_date: '2026-11-07', end_date: '2026-11-14', status: 'completed' },
+        { id: 'trip-5', family_id: FAMILY, name: 'Off today', start_date: '2026-10-25', end_date: '2026-10-27', status: 'cancelled' },
+        { ...LAKE, status: 'booked' },
+      ]);
+      await click(byName(screen(), t('trips.allTrips')));
+      const list = screen();
+      expect(text(card(list, 'Lake week'))).toContain(`13 days ${t('trips.toGo')}`);
+      expect(text(card(list, 'Called off'))).not.toContain(t('trips.toGo'));
+      expect(text(card(list, 'Cut short'))).not.toContain(t('trips.toGo'));
+
+      await click(card(list, 'Called off'));
+      expect(heading(screen())).toEqual(['Called off']);
+      expect(has(screen(), t('trips.toGo'))).toBe(false);
+      await click(byName(screen(), t('trips.allTrips')));
+
+      await click(card(screen(), 'Cut short'));
+      expect(heading(screen())).toEqual(['Cut short']);
+      expect(has(screen(), t('trips.toGo'))).toBe(false);
+      await click(byName(screen(), t('trips.allTrips')));
+
+      await click(card(screen(), 'Off today'));
+      expect(heading(screen())).toEqual(['Off today']);
+      expect(has(screen(), t('trips.startsToday'))).toBe(false);
+      await click(byName(screen(), t('trips.allTrips')));
+
+      // A trip that is still on keeps its countdown.
+      await click(card(screen(), 'Lake week'));
+      expect(has(screen(), `13 days ${t('trips.toGo')}`)).toBe(true);
+    });
+
     it('CONTROL-8D3A0E69DBC8 the header New trip button opens a blank New trip dialog, and only for a manager', async () => {
       seedTrips();
       const header = nodes(screen()).find((node) => node.type === 'header');
@@ -337,6 +370,34 @@ describe('the trip planner', () => {
 
       expect(db.table('trips')[0]).toMatchObject({ start_date: '2026-12-05', end_date: '2026-12-09' });
       expect(text(card(screen(), 'Ski weekend'))).toContain('Dec 5 – Dec 9, 2026');
+    });
+
+    it('CONTROL-EA3DFD77D471 an end date before the start date is refused, on a new trip and on an edit, and nothing is saved', async () => {
+      const open = await newTripDialog();
+      change(field(open, t('trips.tripName')), 'Ski weekend');
+      change(field(screen(), t('trips.startDate')), '2026-12-09');
+      change(field(screen(), t('trips.endDate')), '2026-12-05');
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([t('tripsModule.endDateBeforeStart')]);
+      expect(t('tripsModule.endDateBeforeStart')).toBe('The end date can’t be before the start date.');
+      expect(writes('trips')).toHaveLength(0);
+      expect(h.toasts.success).toEqual([]);
+      // The dialog stays open with the dates as typed, to be put right.
+      expect(dialogTitles(screen())).toEqual([t('dialogTitle.newTrip')]);
+      expect(field(screen(), t('trips.endDate')).props.value).toBe('2026-12-05');
+
+      // A one-day trip (the same day twice) is a trip.
+      change(field(screen(), t('trips.endDate')), '2026-12-09');
+      await submit(form(screen()));
+      expect(db.table('trips')[0]).toMatchObject({ start_date: '2026-12-09', end_date: '2026-12-09' });
+
+      await click(card(screen(), 'Ski weekend'));
+      await click(byName(screen(), t('trips.editTrip')));
+      change(field(screen(), t('trips.startDate')), '2026-12-20');
+      await submit(form(screen()));
+      expect(h.toasts.error).toEqual([t('tripsModule.endDateBeforeStart'), t('tripsModule.endDateBeforeStart')]);
+      expect(db.table('trips')[0]).toMatchObject({ start_date: '2026-12-09', end_date: '2026-12-09' });
     });
 
     it('CONTROL-0BC8B8B463CF the status select offers the five statuses and saves the one picked', async () => {
