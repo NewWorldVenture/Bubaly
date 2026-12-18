@@ -71,9 +71,18 @@ export function AdminNotificationsList({ notifications, totals }: {
   // Only the kinds the feed actually holds get a chip.
   const kindChips = NOTIFICATION_KIND_ORDER.filter((k) => counts[k]);
 
+  // A server action that THROWS (a dropped connection, a failed request) used
+  // to skip setError, and inside an async transition React rethrows it to the
+  // route error boundary, which replaced the whole list. Say it here instead.
   function markRead(ids?: string[]) {
     start(async () => {
-      const result = await markAdminNotesReadAction(ids);
+      let result: Awaited<ReturnType<typeof markAdminNotesReadAction>>;
+      try {
+        result = await markAdminNotesReadAction(ids);
+      } catch {
+        setError(t('notificationsActions.couldNotUpdateNotifications'));
+        return;
+      }
       if (!result.ok) {
         setError(result.error);
         return;

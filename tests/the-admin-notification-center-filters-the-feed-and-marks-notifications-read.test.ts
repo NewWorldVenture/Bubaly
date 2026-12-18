@@ -203,4 +203,24 @@ describe('the admin notification center', () => {
     next = screen();
     expect(alerts(next).map((node) => text(node))).toEqual(['Could not update notifications.']);
   });
+
+  it('a mark-read that throws is reported in the list, and the next one that succeeds clears it', async () => {
+    action.markAdminNotesReadAction.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(row(screen(), 'n1'), t('adminNotificationsList.markRead'), 'button'));
+    expect(router.refresh).not.toHaveBeenCalled();
+    let next = screen();
+    expect(alerts(next).map((node) => text(node))).toEqual([t('notificationsActions.couldNotUpdateNotifications')]);
+    // The list is still there, and the button is usable again.
+    expect(titles(next)).toHaveLength(4);
+    expect(byName(next, t('adminNotificationsList.markAllRead'), 'button').props.disabled).toBe(false);
+
+    action.markAdminNotesReadAction.mockRejectedValueOnce(new Error('Failed to fetch'));
+    await click(byName(next, t('adminNotificationsList.markAllRead'), 'button'));
+    next = screen();
+    expect(alerts(next).map((node) => text(node))).toEqual([t('notificationsActions.couldNotUpdateNotifications')]);
+
+    await click(byName(next, t('adminNotificationsList.markAllRead'), 'button'));
+    expect(router.refresh).toHaveBeenCalledTimes(1);
+    expect(alerts(screen())).toHaveLength(0);
+  });
 });
