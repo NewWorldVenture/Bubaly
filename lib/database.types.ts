@@ -578,6 +578,19 @@ export interface Database {
         { id?: string; family_id: string; member_id?: string | null; category?: string; label: string; value: string; notes?: string | null; is_pinned?: boolean; source?: string; confidence?: number | null; expires_at?: string | null; created_by?: string | null },
         Partial<{ member_id: string | null; category: string; label: string; value: string; notes: string | null; is_pinned: boolean; confidence: number | null; expires_at: string | null }>
       >;
+      // The family OS (20261218150000, 20261218190000): each member's own bot,
+      // and the messages between a member, their bot and the Chief of Staff.
+      // A message is never changed after it is sent.
+      family_os_member_bots: T<
+        { id: string; family_id: string; member_id: string; display_name: string; permission_level: 'observe' | 'recommend' | 'draft' | 'execute_with_approval' | 'preauthorized'; paused: boolean; share_free_busy: boolean } & Stamps,
+        { id?: string; family_id: string; member_id: string; display_name: string; permission_level?: 'observe' | 'recommend' | 'draft' | 'execute_with_approval' | 'preauthorized'; paused?: boolean; share_free_busy?: boolean },
+        Partial<{ display_name: string; permission_level: 'observe' | 'recommend' | 'draft' | 'execute_with_approval' | 'preauthorized'; paused: boolean; share_free_busy: boolean }>
+      >;
+      family_os_messages: T<
+        { id: string; family_id: string; member_id: string; edge: 'member_to_bot' | 'bot_to_member' | 'bot_to_chief' | 'chief_to_bot'; workflow_id: string | null; body: string; created_at: string },
+        { id?: string; family_id: string; member_id: string; edge: 'member_to_bot' | 'bot_to_member' | 'bot_to_chief' | 'chief_to_bot'; workflow_id?: string | null; body: string; created_at?: string },
+        Record<string, never>
+      >;
       // the twin memory migration (20261218184500), digital twin memory (lib/family-os/memory). `embedding` is pgvector's
       // text form ('[0.1,…]', 384 values) as PostgREST reads and writes it.
       // family_id, owner_member_id, source and created_by are pinned by the

@@ -415,6 +415,9 @@ export const EXPORT_AREAS: readonly ExportArea[] = [
       { table: 'ai_feedback', owner: MEMBER },
       { table: 'family_os_member_bots', owner: MEMBER },
       { table: 'family_os_messages', owner: MEMBER },
+      // What their digital twin remembers that they own; the search vector is
+      // recomputed, so it stays out.
+      { table: 'member_memories', owner: own('owner_member_id'), drop: ['embedding'] },
     ],
   },
   {

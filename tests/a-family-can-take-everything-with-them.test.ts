@@ -114,7 +114,7 @@ describe('the guard: a new family table has to be exported or left out on purpos
 describe('the catalogue is readable as written', () => {
   it('every area table names real columns: whose row it is, its parent link, its filter and its page order', () => {
     for (const area of EXPORT_AREAS) {
-      for (const spec of area.tables) {
+      for (const [index, spec] of area.tables.entries()) {
         const columns = schema.get(spec.table)!;
         expect(columns, spec.table).toContain(spec.order ?? 'id');
         if (spec.owner) expect(columns, `${spec.table}.${spec.owner.column}`).toContain(spec.owner.column);
@@ -122,7 +122,7 @@ describe('the catalogue is readable as written', () => {
           expect(columns, `${spec.table}.${spec.via.column}`).toContain(spec.via.column);
           const parent = area.tables.findIndex((t) => t.table === spec.via!.parent);
           expect(parent, `${spec.table}'s parent is read first, in the same area`).toBeGreaterThan(-1);
-          expect(parent).toBeLessThan(area.tables.indexOf(spec));
+          expect(parent).toBeLessThan(index);
         }
         if (spec.where) expect(columns).toContain(spec.where.column);
         if (spec.redactWhen) expect(columns).toContain(spec.redactWhen.when);
