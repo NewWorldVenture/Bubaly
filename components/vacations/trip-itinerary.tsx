@@ -79,6 +79,33 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
 
   const [form, setForm] = useState<ReturnType<typeof blankItem> | null>(null);
   const [busy, setBusy] = useState(false);
+  // One day added by hand: a trip with no dates yet, or a day past them. The
+  // date starts on the day after the last one, or the trip's first day.
+  const [newDay, setNewDay] = useState<string | null>(null);
+  const [addingDay, setAddingDay] = useState(false);
+  function openAddDay() {
+    const last = sortedDays[sortedDays.length - 1]?.day_date;
+    setNewDay(last ? new Date(Date.parse(`${last}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : trip?.start_date ?? '');
+  }
+
+  async function addDay(e: React.FormEvent) {
+    e.preventDefault();
+    if (addingDay) return;
+    setAddingDay(true);
+    try {
+      if (!newDay) return;
+      if (days.some((d) => d.day_date === newDay)) return toastError(t('tripItinerary.dayAlreadyOnItinerary'));
+      const { data: added, error } = await createClient().from('vacation_itinerary_days')
+        .insert({ family_id: familyId, vacation_id: vacationId, day_date: newDay, created_by: userId }).select('id');
+      if (error) return toastError(describeDbError(error));
+      if (wroteNoRows(added)) return toastError(t('errors.thatChangeWasNotSaved'));
+      success(t('tripItinerary.dayAdded'));
+      setNewDay(null);
+      void daysQuery.refresh();
+    } finally {
+      setAddingDay(false);
+    }
+  }
 
   async function generateDays() {
     if (!trip?.start_date || !trip?.end_date) return toastError(t('tripItinerary.setTripStartAndEnd'));
@@ -151,7 +178,8 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><CalendarRange className="h-5 w-5 text-brand-text" /> {t('tripItinerary.dailyItinerary')}</h2>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" onClick={openAddDay}><Plus className="h-4 w-4" /> {t('tripItinerary.addDay')}</Button>
           <Button size="sm" variant="secondary" onClick={generateDays} loading={busy}><Wand2 className="h-4 w-4" /> {t('tripItinerary.buildDaysFromDates')}</Button>
         </div>
       </div>
@@ -208,6 +236,18 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
             </div>
           ))}
         </div>
+      )}
+
+      {newDay !== null && (
+        <Modal open onClose={() => setNewDay(null)} title={t('tripItinerary.addDay')}>
+          <form onSubmit={addDay} className="space-y-3">
+            <Field label={t('tripItinerary.date')} required>{(id) => <Input id={id} type="date" value={newDay} onChange={(e) => setNewDay(e.target.value)} required />}</Field>
+            <div className="flex justify-end gap-2 pt-1">
+              <Button type="button" variant="ghost" onClick={() => setNewDay(null)}>{t('tripItinerary.cancel')}</Button>
+              <Button type="submit" loading={addingDay} disabled={!newDay}>{t('tripItinerary.addDay')}</Button>
+            </div>
+          </form>
+        </Modal>
       )}
 
       {form && (

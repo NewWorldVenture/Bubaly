@@ -269,6 +269,59 @@ describe('the trip itinerary', () => {
     });
   });
 
+  describe('Add day', () => {
+    const addDay = (tree: ReactNode) => byName(tree, new RegExp(t('tripItinerary.addDay')), 'button');
+    const dateBox = () => field(form(screen()), t('tripItinerary.date'));
+
+    it('opens a dialog on the day after the last one, and adds that one day to the itinerary', async () => {
+      db.seed('vacations', [{ id: TRIP, start_date: '2027-03-10', end_date: '2027-03-11' }]);
+      db.seed(DAYS, [DAY_2, DAY_1]);
+      await click(addDay(screen()));
+      expect(dialogTitles(screen())).toEqual([t('tripItinerary.addDay')]);
+      expect(dateBox().props.type).toBe('date');
+      expect(dateBox().props.value).toBe('2027-03-12');
+      change(dateBox(), '2027-03-14');
+
+      await submit(form(screen()));
+
+      expect(db.table(DAYS).map((row) => row.day_date).sort()).toEqual(['2027-03-10', '2027-03-11', '2027-03-14']);
+      expect(db.table(DAYS).find((row) => row.day_date === '2027-03-14')).toMatchObject({ family_id: FAMILY, vacation_id: TRIP, created_by: 'user-1' });
+      expect(h.toasts).toEqual({ success: [t('tripItinerary.dayAdded')], error: [] });
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      expect(headings(after)).toHaveLength(3);
+      expect(headings(after)[2]).toContain('Sun, Mar 14');
+    });
+
+    it('starts on the trip\'s first day when the itinerary has no days yet', async () => {
+      db.seed('vacations', [{ id: TRIP, start_date: '2027-03-10', end_date: null }]);
+      await click(addDay(screen()));
+      expect(dateBox().props.value).toBe('2027-03-10');
+      await submit(form(screen()));
+      expect(db.table(DAYS).map((row) => row.day_date)).toEqual(['2027-03-10']);
+    });
+
+    it('says so and writes nothing for a day already on the itinerary', async () => {
+      db.seed(DAYS, [DAY_1]);
+      await click(addDay(screen()));
+      change(dateBox(), '2027-03-10');
+      await submit(form(screen()));
+      expect(writes(DAYS)).toHaveLength(0);
+      expect(h.toasts).toEqual({ success: [], error: [t('tripItinerary.dayAlreadyOnItinerary')] });
+      expect(dialogs(screen())).toHaveLength(1);
+    });
+
+    it('reports a failed write, adds no day and keeps the dialog open', async () => {
+      db.seed(DAYS, [DAY_1]);
+      faultOn = (table, calls) => (table === DAYS && calls.some((c) => c.method === 'insert') ? fail : null);
+      await click(addDay(screen()));
+      await submit(form(screen()));
+      expect(h.toasts).toEqual({ success: [], error: [failed] });
+      expect(db.table(DAYS)).toHaveLength(1);
+      expect(dialogs(screen())).toHaveLength(1);
+    });
+  });
+
   describe('a day column', () => {
     it('CONTROL-39CE4D80E315 the add button opens the add dialog for that day and that time of day', async () => {
       const dialog = await openAddOnDayTwoEvening();
