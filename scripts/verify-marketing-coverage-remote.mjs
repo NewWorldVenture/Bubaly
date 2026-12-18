@@ -12,16 +12,28 @@ if (!url || !key) {
 const headers = { apikey: key, Authorization: `Bearer ${key}` };
 const failures = [];
 
+// Each resource orders by a unique key, so offset pages neither skip nor
+// repeat rows. Every request has a deadline and refuses redirects (the service
+// key must not follow one), and a server that ignores offset cannot loop us:
+// past MAX_PAGES the run fails instead of hanging the workflow.
+const PAGE = 1000;
+const MAX_PAGES = 200;
 async function getRows(resource, label) {
   const rows = [];
-  for (let offset = 0; ; offset += 1000) {
+  for (let pageIndex = 0; pageIndex < MAX_PAGES; pageIndex += 1) {
     const separator = resource.includes('?') ? '&' : '?';
-    const response = await fetch(`${url}/rest/v1/${resource}${separator}limit=1000&offset=${offset}`, { headers });
+    const response = await fetch(`${url}/rest/v1/${resource}${separator}limit=${PAGE}&offset=${pageIndex * PAGE}`, {
+      headers,
+      redirect: 'error',
+      signal: AbortSignal.timeout(30_000),
+    });
     if (!response.ok) throw new Error(`${label} query failed (HTTP ${response.status}).`);
     const page = await response.json();
+    if (!Array.isArray(page)) throw new Error(`${label} query did not return a list of rows.`);
     rows.push(...page);
-    if (page.length < 1000) return rows;
+    if (page.length < PAGE) return rows;
   }
+  throw new Error(`${label} returned more than ${MAX_PAGES * PAGE} rows; refusing to page further.`);
 }
 
 function record(value) {
@@ -51,10 +63,10 @@ const TRANSLATED_LOCALES = ['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'
 
 try {
   const [pages, seoRows, aeoRows, translationRows] = await Promise.all([
-    getRows('marketing_pages?select=id,path,title,summary,seo,aeo,status&deleted_at=is.null', 'marketing_pages'),
-    getRows('marketing_seo_pages?select=id,path,title,meta_description,status&status=eq.active', 'marketing_seo_pages'),
-    getRows('marketing_aeo_questions?select=id,question,answer,source_path,status,metadata&status=eq.published', 'marketing_aeo_questions'),
-    getRows('marketing_aeo_question_translations?select=question_id,locale,question,answer', 'marketing_aeo_question_translations'),
+    getRows('marketing_pages?select=id,path,title,summary,seo,aeo,status&deleted_at=is.null&order=id.asc', 'marketing_pages'),
+    getRows('marketing_seo_pages?select=id,path,title,meta_description,status&status=eq.active&order=id.asc', 'marketing_seo_pages'),
+    getRows('marketing_aeo_questions?select=id,question,answer,source_path,status,metadata&status=eq.published&order=id.asc', 'marketing_aeo_questions'),
+    getRows('marketing_aeo_question_translations?select=question_id,locale,question,answer&order=question_id.asc,locale.asc', 'marketing_aeo_question_translations'),
   ]);
   const published = pages.filter((page) => page.status === 'published');
   for (const page of published) {

@@ -31,7 +31,9 @@ function shape(value) {
       return `jwt-like but undecodable len=${value.length}`;
     }
   }
-  return `${value.slice(0, 15)}… len=${value.length}`;
+  // Opaque keys: name only the documented type prefix, never key material.
+  const prefix = /^(sb_(?:secret|publishable)_)/.exec(value)?.[1];
+  return `opaque${prefix ? ` prefix=${prefix}` : ''} len=${value.length}`;
 }
 
 console.log(`URL: ${url || 'EMPTY'}`);
@@ -46,6 +48,8 @@ const probes = [
   ['apikey=service_role + bearer service_role', { apikey: keys.service_role, Authorization: `Bearer ${keys.service_role}` }],
   ['apikey=publishable', { apikey: keys.publishable }],
   ['apikey=publishable + bearer publishable', { apikey: keys.publishable, Authorization: `Bearer ${keys.publishable}` }],
+  // audit-supabase-schema sends opaque sb_secret_ keys as apikey only.
+  ['apikey=secret', { apikey: keys.secret }],
   ['apikey=secret + bearer secret', { apikey: keys.secret, Authorization: `Bearer ${keys.secret}` }],
 ];
 const targets = ['/rest/v1/', '/rest/v1/workload_snapshots?select=*&limit=0', '/rest/v1/families?select=id&limit=0'];
@@ -55,7 +59,9 @@ for (const target of targets) {
   for (const [label, headers] of probes) {
     if (Object.values(headers).some((v) => !v || v === 'Bearer ')) { console.log(`  ${label.padEnd(44)} skipped (key empty)`); continue; }
     try {
-      const res = await fetch(`${url}${target}`, { headers });
+      // A deadline so a stalled stack cannot hang CI; no redirects, so a key is
+      // never forwarded to another host.
+      const res = await fetch(`${url}${target}`, { headers, redirect: 'error', signal: AbortSignal.timeout(15_000) });
       const body = (await res.text()).replace(/\s+/g, ' ').slice(0, 160);
       console.log(`  ${label.padEnd(44)} ${res.status} ${body}`);
     } catch (error) {
