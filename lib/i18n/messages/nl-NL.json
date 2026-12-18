@@ -5981,6 +5981,7 @@
   "economyView.customFamilyTokensKidsEarn": "Eigen gezinsmunten die kinderen verdienen en aan beloningen uitgeven — zonder echt geld.",
   "economyView.earnAndSpendFamilyTokens": "Verdien en geef gezinsmunten uit.",
   "economyView.noCurrenciesYet": "Nog geen valuta's.",
+  "economyView.outOfStock": "Niet meer op voorraad",
   "economyView.redemptionRequestsWillAppearHere": "Inwisselverzoeken verschijnen hier ter goedkeuring.",
   "economyView.reject": "Afwijzen",
   "email.couldNotLoadMarketingEmail": "Kon de gegevens van marketing-e-mail uit Supabase niet laden. Ververs en probeer het opnieuw.",

@@ -5981,6 +5981,7 @@
   "economyView.customFamilyTokensKidsEarn": "Gettoni di famiglia che i bambini guadagnano e spendono in premi, senza soldi veri.",
   "economyView.earnAndSpendFamilyTokens": "Guadagna e spendi i gettoni di famiglia.",
   "economyView.noCurrenciesYet": "Ancora nessuna valuta.",
+  "economyView.outOfStock": "Esaurito",
   "economyView.redemptionRequestsWillAppearHere": "Le richieste di riscatto compariranno qui per l’approvazione.",
   "economyView.reject": "Rifiuta",
   "email.couldNotLoadMarketingEmail": "Impossibile caricare i dati delle email di marketing da Supabase. Aggiorna e riprova.",

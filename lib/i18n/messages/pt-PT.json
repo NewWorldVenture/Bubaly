@@ -5982,6 +5982,7 @@
   "economyView.customFamilyTokensKidsEarn": "Fichas próprias da família que as crianças ganham e gastam em recompensas — sem dinheiro à mistura.",
   "economyView.earnAndSpendFamilyTokens": "Ganhe e gaste fichas da família.",
   "economyView.noCurrenciesYet": "Ainda sem moedas.",
+  "economyView.outOfStock": "Esgotado",
   "economyView.redemptionRequestsWillAppearHere": "Os pedidos de resgate aparecem aqui para aprovação.",
   "economyView.reject": "Rejeitar",
   "email.couldNotLoadMarketingEmail": "Não foi possível carregar os dados de e-mail de marketing do Supabase. Atualize e tente novamente.",

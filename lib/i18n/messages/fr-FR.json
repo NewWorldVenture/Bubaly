@@ -5981,6 +5981,7 @@
   "economyView.customFamilyTokensKidsEarn": "Des jetons familiaux que les enfants gagnent et dépensent en récompenses — sans argent réel.",
   "economyView.earnAndSpendFamilyTokens": "Gagner et dépenser des jetons de famille.",
   "economyView.noCurrenciesYet": "Aucune devise pour l'instant.",
+  "economyView.outOfStock": "Épuisé",
   "economyView.redemptionRequestsWillAppearHere": "Les demandes d’échange apparaîtront ici pour validation.",
   "economyView.reject": "Refuser",
   "email.couldNotLoadMarketingEmail": "Impossible de charger les données e-mail marketing depuis Supabase. Actualisez et réessayez.",

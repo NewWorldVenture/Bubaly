@@ -683,4 +683,174 @@ describe('the Family Economy page', () => {
       });
     });
   });
+
+  describe('a request that never gets an answer', () => {
+    const dropped = () => Promise.reject<Result>(new TypeError('Failed to fetch'));
+    const NETWORK = 'Network problem — check your connection and try again.';
+
+    it('a redemption request the connection drops says so and gives the Redeem button back', async () => {
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+      let tree: ReactNode = await openTab(/^Store$/);
+      actions.requestRedemption.mockImplementationOnce(dropped);
+      await click(byName(card(tree, 'Movie night pick'), 'Redeem', 'button'));
+      expect(actions.requestRedemption).toHaveBeenCalledWith({ rewardId: 'rew-movie', memberId: 'kid-ada' });
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK] });
+      expect(actions.refresh).not.toHaveBeenCalled();
+      tree = view();
+      const redeem = byName(card(tree, 'Movie night pick'), 'Redeem', 'button');
+      expect(redeem.props['data-loading']).toBe(false);
+      expect(redeem.props.disabled).toBe(false);
+      // And it works on the next try.
+      await click(redeem);
+      expect(h.toasts.success).toEqual(['Request sent for approval']);
+      expect(logged).toHaveBeenCalledTimes(1);
+      logged.mockRestore();
+    });
+
+    it('a decision the connection drops says so and gives Approve and Reject back', async () => {
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+      let tree: ReactNode = await openTab(/^Requests/);
+      actions.decideRedemption.mockImplementationOnce(dropped);
+      await click(byName(requestRow(tree, 'Ben wants Ice cream trip'), 'Approve', 'button'));
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK] });
+      expect(actions.refresh).not.toHaveBeenCalled();
+      tree = view();
+      expect(byName(requestRow(tree, 'Ben wants Ice cream trip'), 'Approve', 'button').props.disabled).toBe(false);
+      expect(byName(requestRow(tree, 'Ben wants Ice cream trip'), 'Reject', 'button').props.disabled).toBe(false);
+      actions.decideRedemption.mockImplementationOnce(dropped);
+      await click(byName(requestRow(tree, 'Ben wants Ice cream trip'), 'Reject', 'button'));
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK, NETWORK] });
+      expect(byName(requestRow(view(), 'Ben wants Ice cream trip'), 'Reject', 'button').props.disabled).toBe(false);
+      logged.mockRestore();
+    });
+
+    it('a currency, an award or a reward the connection drops says so, keeps what was typed and gives its button back', async () => {
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+      let tree: ReactNode = await openTab(/^Manage$/);
+      change(byPlaceholder(section(tree, 'New currency'), 'Name (e.g. Stars)'), 'Coins');
+      change(byPlaceholder(section(tree, 'Award tokens'), 'Amount'), '4');
+      change(byPlaceholder(section(tree, 'New reward'), 'Reward (e.g. Movie night pick)'), 'Late bedtime');
+      change(byPlaceholder(section(tree, 'New reward'), 'Cost'), '15');
+      tree = view();
+      actions.createCurrency.mockImplementationOnce(dropped);
+      actions.awardTokens.mockImplementationOnce(dropped);
+      actions.createReward.mockImplementationOnce(dropped);
+      await click(byName(section(tree, 'New currency'), 'Add', 'button'));
+      await click(byName(section(view(), 'Award tokens'), 'Award', 'button'));
+      await click(byName(section(view(), 'New reward'), 'Add', 'button'));
+      expect(h.toasts).toEqual({ success: [], error: [NETWORK, NETWORK, NETWORK] });
+      expect(actions.refresh).not.toHaveBeenCalled();
+      tree = view();
+      expect(byPlaceholder(section(tree, 'New currency'), 'Name (e.g. Stars)').props.value).toBe('Coins');
+      expect(byPlaceholder(section(tree, 'Award tokens'), 'Amount').props.value).toBe('4');
+      expect(byPlaceholder(section(tree, 'New reward'), 'Reward (e.g. Movie night pick)').props.value).toBe('Late bedtime');
+      expect(byPlaceholder(section(tree, 'New reward'), 'Cost').props.value).toBe('15');
+      const add = byName(section(tree, 'New currency'), 'Add', 'button');
+      expect(add.props['data-loading']).toBe(false);
+      expect(add.props.disabled).toBe(false);
+      expect(byName(section(tree, 'Award tokens'), 'Award', 'button').props.disabled).toBe(false);
+      expect(byName(section(tree, 'New reward'), 'Add', 'button').props.disabled).toBe(false);
+      logged.mockRestore();
+    });
+  });
+
+  describe('after a save', () => {
+    it('a saved currency, award or reward empties its box, so a second tap cannot repeat it', async () => {
+      let tree: ReactNode = await openTab(/^Manage$/);
+      change(byName(section(tree, 'New currency'), 'Emoji', 'input'), '🪙');
+      change(byPlaceholder(section(tree, 'New currency'), 'Name (e.g. Stars)'), 'Coins');
+      change(byPlaceholder(section(tree, 'New currency'), 'Unit (optional)'), 'coins');
+      tree = view();
+      await click(byName(section(tree, 'New currency'), 'Add', 'button'));
+      tree = view();
+      expect(byPlaceholder(section(tree, 'New currency'), 'Name (e.g. Stars)').props.value).toBe('');
+      expect(byPlaceholder(section(tree, 'New currency'), 'Unit (optional)').props.value).toBe('');
+      expect(byName(section(tree, 'New currency'), 'Emoji', 'input').props.value).toBe('⭐');
+      expect(byName(section(tree, 'New currency'), 'Add', 'button').props.disabled).toBe(true);
+
+      // An award keeps who and which currency (the next award is often the
+      // same child) and drops the amount and the reason.
+      change(byName(section(tree, 'Award tokens'), 'Family member', 'select'), 'kid-ben');
+      change(byName(section(tree, 'Award tokens'), 'Currency', 'select'), 'cur-gems');
+      change(byPlaceholder(section(tree, 'Award tokens'), 'Amount'), '9');
+      change(byPlaceholder(section(tree, 'Award tokens'), 'Reason (optional)'), 'Homework streak');
+      tree = view();
+      await click(byName(section(tree, 'Award tokens'), 'Award', 'button'));
+      tree = view();
+      expect(byPlaceholder(section(tree, 'Award tokens'), 'Amount').props.value).toBe('');
+      expect(byPlaceholder(section(tree, 'Award tokens'), 'Reason (optional)').props.value).toBe('');
+      expect(byName(section(tree, 'Award tokens'), 'Family member', 'select').props.value).toBe('kid-ben');
+      expect(byName(section(tree, 'Award tokens'), 'Currency', 'select').props.value).toBe('cur-gems');
+      expect(byName(section(tree, 'Award tokens'), 'Award', 'button').props.disabled).toBe(true);
+
+      change(byName(section(tree, 'New reward'), 'Emoji', 'input'), '🛹');
+      change(byPlaceholder(section(tree, 'New reward'), 'Reward (e.g. Movie night pick)'), 'Skate park trip');
+      change(byPlaceholder(section(tree, 'New reward'), 'Cost'), '45');
+      tree = view();
+      await click(byName(section(tree, 'New reward'), 'Add', 'button'));
+      tree = view();
+      expect(byPlaceholder(section(tree, 'New reward'), 'Reward (e.g. Movie night pick)').props.value).toBe('');
+      expect(byPlaceholder(section(tree, 'New reward'), 'Cost').props.value).toBe('');
+      expect(byName(section(tree, 'New reward'), 'Emoji', 'input').props.value).toBe('🎁');
+      expect(byName(section(tree, 'New reward'), 'Add', 'button').props.disabled).toBe(true);
+      expect(h.toasts).toEqual({ success: ['Currency created', 'Tokens awarded', 'Reward created'], error: [] });
+    });
+
+    it('the first currency a parent creates can be awarded and priced straight away, without leaving the tab', async () => {
+      props = { ...PARENT, currencies: [], balances: [], rewards: [], redemptions: [] };
+      let tree: ReactNode = await openTab(/^Manage$/);
+      change(byPlaceholder(section(tree, 'New currency'), 'Name (e.g. Stars)'), 'Stars');
+      tree = view();
+      await click(byName(section(tree, 'New currency'), 'Add', 'button'));
+      expect(actions.refresh).toHaveBeenCalledTimes(1);
+      // The server's re-read: the page now has one currency.
+      props = { ...PARENT, currencies: [STARS], balances: [], rewards: [], redemptions: [] };
+      tree = view();
+      const awardCurrency = byName(section(tree, 'Award tokens'), 'Currency', 'select');
+      expect(optionsOf(awardCurrency)).toEqual([{ value: 'cur-stars', label: '⭐ Stars' }]);
+      // The picker shows the one currency there is, and that is what is sent.
+      expect(awardCurrency.props.value).toBe('cur-stars');
+      expect(byName(section(tree, 'New reward'), 'Currency', 'select').props.value).toBe('cur-stars');
+      change(byPlaceholder(section(tree, 'Award tokens'), 'Amount'), '6');
+      change(byPlaceholder(section(tree, 'New reward'), 'Reward (e.g. Movie night pick)'), 'Stay up late');
+      change(byPlaceholder(section(tree, 'New reward'), 'Cost'), '8');
+      tree = view();
+      const award = byName(section(tree, 'Award tokens'), 'Award', 'button');
+      expect(award.props.disabled).toBe(false);
+      await click(award);
+      expect(actions.awardTokens.mock.calls).toEqual([[{ currencyId: 'cur-stars', memberId: 'kid-ada', amount: 6, reason: '' }]]);
+      const add = byName(section(view(), 'New reward'), 'Add', 'button');
+      expect(add.props.disabled).toBe(false);
+      await click(add);
+      expect(actions.createReward.mock.calls).toEqual([[{ currencyId: 'cur-stars', title: 'Stay up late', emoji: '🎁', cost: 8 }]]);
+    });
+
+    it('a child who has left the family is no longer the one a reward is redeemed for', async () => {
+      let tree: ReactNode = await openTab(/^Store$/);
+      expect(byName(card(tree, 'Ice cream trip'), 'Family member', 'select').props.value).toBe('kid-ada');
+      // The server's re-read: Ada is gone, Ben (40 gems) is the only child.
+      props = { ...PARENT, members: [MUM, BEN] };
+      tree = view();
+      const who = byName(card(tree, 'Ice cream trip'), 'Family member', 'select');
+      expect(optionsOf(who)).toEqual([{ value: 'kid-ben', label: 'Ben (40 💎)' }]);
+      expect(who.props.value).toBe('kid-ben');
+      await click(byName(card(tree, 'Ice cream trip'), 'Redeem', 'button'));
+      expect(actions.requestRedemption.mock.calls).toEqual([[{ rewardId: 'rew-ice', memberId: 'kid-ben' }]]);
+    });
+  });
+
+  describe('a reward with none left', () => {
+    it('cannot be redeemed, and its button says it is out of stock rather than offering it', async () => {
+      props = { ...PARENT, rewards: [{ ...MOVIE, stock: 0 }, ICE] };
+      const tree = await openTab(/^Store$/);
+      // Ada has 12 stars and the reward costs 10: only the stock stops her.
+      expect(text(card(tree, 'Movie night pick'))).toContain('10 ⭐ · 0 left');
+      expect(allByName(card(tree, 'Movie night pick'), 'Redeem', 'button')).toHaveLength(0);
+      const soldOut = byName(card(tree, 'Movie night pick'), 'Out of stock', 'button');
+      expect(soldOut.props.disabled).toBe(true);
+      // A reward with no stock limit is untouched.
+      change(byName(card(tree, 'Ice cream trip'), 'Family member', 'select'), 'kid-ben');
+      expect(byName(card(view(), 'Ice cream trip'), 'Redeem', 'button').props.disabled).toBe(false);
+    });
+  });
 });

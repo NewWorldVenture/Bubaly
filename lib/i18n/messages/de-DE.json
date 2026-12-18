@@ -5981,6 +5981,7 @@
   "economyView.customFamilyTokensKidsEarn": "Eigene Familienmünzen, die Kinder verdienen und für Belohnungen ausgeben – ganz ohne Bargeld.",
   "economyView.earnAndSpendFamilyTokens": "Familienmünzen verdienen und ausgeben.",
   "economyView.noCurrenciesYet": "Noch keine Währungen.",
+  "economyView.outOfStock": "Nicht mehr vorrätig",
   "economyView.redemptionRequestsWillAppearHere": "Einlöseanfragen erscheinen hier zur Freigabe.",
   "economyView.reject": "Ablehnen",
   "email.couldNotLoadMarketingEmail": "Fehler beim Laden: die Marketing-E-Mail-Daten aus Supabase. Bitte aktualisieren und erneut versuchen.",

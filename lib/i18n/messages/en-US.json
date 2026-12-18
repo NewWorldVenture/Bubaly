@@ -6180,6 +6180,7 @@
   "economyView.customFamilyTokensKidsEarn": "Custom family tokens kids earn and spend on rewards — no cash involved.",
   "economyView.earnAndSpendFamilyTokens": "Earn and spend family tokens.",
   "economyView.noCurrenciesYet": "No currencies yet.",
+  "economyView.outOfStock": "Out of stock",
   "economyView.redemptionRequestsWillAppearHere": "Redemption requests will appear here for approval.",
   "economyView.reject": "Reject",
   "email.couldNotLoadMarketingEmail": "Could not load marketing email data from Supabase. Refresh and try again.",
