@@ -3,7 +3,7 @@
 // Answers 404 while the family's family OS switch is off.
 import { NextResponse } from 'next/server';
 import { getUserContext } from '@/lib/supabase/auth';
-import { createServiceClient } from '@/lib/supabase/server';
+import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { readBoundedRequestJson, MAX_SMALL_JSON_BYTES } from '@/lib/server/bounded-request-body';
 import { askChiefOfStaff } from '@/lib/family-os/server';
 import { parseRequestBody, requestResponse } from '@/lib/family-os/http';
@@ -19,7 +19,11 @@ export async function POST(request: Request) {
   const input = body.ok ? parseRequestBody(body.value) : null;
   if (!input) return NextResponse.json({ ok: false, code: 'invalid', message: 'Tell Bubaly what you need, in up to 2,000 characters.' }, { status: 400, headers: noStore });
   try {
-    const answer = await askChiefOfStaff(createServiceClient(), { familyId: ctx.active.familyId, memberId: ctx.active.member.id }, input.text);
+    // The Chief of Staff's own records are written with the service client
+    // (members may not write family_os_* rows); the specialists act through
+    // the caller's own session, so they reach no more than the caller could.
+    const session = { userId: ctx.user.id, role: ctx.active.role, db: await createServer() };
+    const answer = await askChiefOfStaff(createServiceClient(), { familyId: ctx.active.familyId, memberId: ctx.active.member.id }, input.text, undefined, session);
     if (!answer.ok) return NextResponse.json({ ok: false, code: answer.reason }, { status: answer.reason === 'switch_off' ? 404 : 503, headers: noStore });
     return NextResponse.json({ ok: true, ...requestResponse(answer.result) }, { headers: noStore });
   } catch {

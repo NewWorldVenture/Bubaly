@@ -9,6 +9,8 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createChiefOfStaff, type DecideResult, type RequestResult } from './chief-of-staff';
 import { defaultFamilyBotEngine, type BotEngine } from './engine';
+import { createSpecialistDesk, type DeskCaller } from './specialist-desk-runner';
+import { runSpecialistForFamily } from './specialists/server';
 import { SupabaseFamilyOsStore } from './supabase-store';
 
 export type FamilyOsGate = { on: true } | { on: false; reason: 'switch_off' | 'unavailable' };
@@ -22,19 +24,33 @@ export async function familyOsGate(db: SupabaseClient, familyId: string): Promis
 
 export type FamilyOsCaller = { familyId: string; memberId: string };
 
-async function chiefOfStaff(db: SupabaseClient, engine?: BotEngine) {
-  return createChiefOfStaff({ store: new SupabaseFamilyOsStore(db), engine: engine ?? defaultFamilyBotEngine() });
+/**
+ * The signed-in caller's own session, for the specialists. They read and write
+ * the family's data through it, so a specialist can never see or change more
+ * than the person asking could. Left out, requests that are not a family event
+ * get the "family events only for now" answer.
+ */
+export type SpecialistSession = { userId: string; role: DeskCaller['role']; db: DeskCaller['db'] };
+
+async function chiefOfStaff(db: SupabaseClient, engine?: BotEngine, specialists?: DeskCaller) {
+  return createChiefOfStaff({
+    store: new SupabaseFamilyOsStore(db),
+    engine: engine ?? defaultFamilyBotEngine(),
+    specialists: specialists
+      ? createSpecialistDesk({ caller: specialists, run: (scope, agentKey, text, level) => runSpecialistForFamily(scope, agentKey, text, level) })
+      : undefined,
+  });
 }
 
 export type FamilyOsAnswer<T> = { ok: true; result: T } | { ok: false; reason: 'switch_off' | 'unavailable' };
 
 /** "Bubaly, schedule a family dinner next Friday", from a signed-in member. */
 export async function askChiefOfStaff(
-  db: SupabaseClient, caller: FamilyOsCaller, text: string, engine?: BotEngine,
+  db: SupabaseClient, caller: FamilyOsCaller, text: string, engine?: BotEngine, session?: SpecialistSession,
 ): Promise<FamilyOsAnswer<RequestResult>> {
   const gate = await familyOsGate(db, caller.familyId);
   if (!gate.on) return { ok: false, reason: gate.reason };
-  const cos = await chiefOfStaff(db, engine);
+  const cos = await chiefOfStaff(db, engine, session ? { ...session, familyId: caller.familyId, memberId: caller.memberId } : undefined);
   return { ok: true, result: await cos.handleRequest({ familyId: caller.familyId, requestedBy: caller.memberId, text }) };
 }
 

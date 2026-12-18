@@ -8,9 +8,11 @@
 // one function: route the request, run the lead agent at the asker's bot
 // level, and map its report.
 //
-// What the desk returns is a summary for the asker. Writes a specialist
-// proposes stay held where the specialists keep them; this only says how
-// many wait for a yes.
+// What the desk returns is a summary for the asker. Only a write the family's
+// own trust settings held (an approval a parent can answer in Approvals) is
+// counted as waiting for a yes. A write the specialist only proposed is not
+// saved anywhere yet, so it is passed on as a suggestion, never as something
+// waiting (spec §13: never say a thing is queued unless it is).
 
 import type { FamilyMember, PermissionLevel } from './types';
 
@@ -33,8 +35,10 @@ export type SpecialistDeskAnswer = {
   message: string;
   /** Changes that really happened and were re-read. */
   done: string[];
-  /** Proposed changes waiting for a person's yes. */
+  /** Changes the family's trust settings held for a person's yes, each saved as an approval. */
   waitingForYes: number;
+  /** Changes a specialist would make, not saved and not done. */
+  suggested: string[];
 };
 
 export interface SpecialistDesk {
@@ -48,11 +52,16 @@ export type SpecialistReportLike = {
   refusal: string | null;
   message: string;
   done: string[];
-  results: Array<{ status: string }>;
+  results: Array<{ status: string; why?: string }>;
 };
 
 export function fromSpecialistReport(report: SpecialistReportLike): SpecialistDeskAnswer {
-  const waiting = report.results.filter((r) => r.status === 'needs_your_ok' || r.status === 'held_by_family_settings').length;
+  const waiting = report.results.filter((r) => r.status === 'held_by_family_settings').length;
+  const suggested = report.results
+    .filter((r) => r.status === 'needs_your_ok' || r.status === 'suggestion')
+    .map((r) => (r.why ?? '').trim())
+    .filter(Boolean)
+    .slice(0, 3);
   return {
     agentName: report.agentName,
     engine: report.engine,
@@ -60,6 +69,7 @@ export function fromSpecialistReport(report: SpecialistReportLike): SpecialistDe
     message: (report.refusal ?? report.message).slice(0, 600),
     done: report.done.slice(0, 5),
     waitingForYes: waiting,
+    suggested: report.refusal !== null ? [] : suggested,
   };
 }
 
@@ -70,6 +80,7 @@ export function fromSpecialistReport(report: SpecialistReportLike): SpecialistDe
 export function deskReply(answer: SpecialistDeskAnswer, approvers: string | null): string {
   const lines = [answer.message.trim()];
   if (answer.done.length) lines.push(`Done: ${answer.done.join('; ')}.`);
+  if (answer.suggested.length) lines.push(`Not done, only suggested: ${answer.suggested.join('; ')}.`);
   const count = answer.waitingForYes;
   if (count > 0) {
     const what = count === 1 ? 'One change is' : `${count} changes are`;

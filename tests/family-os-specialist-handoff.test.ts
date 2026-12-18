@@ -24,7 +24,7 @@ afterEach(() => vi.useRealTimers());
 
 const ANSWER: SpecialistDeskAnswer = {
   agentName: 'Grocery', engine: 'mock', refused: false, message: 'I looked at the grocery list.',
-  done: ['Read the list (4 items)'], waitingForYes: 1,
+  done: ['Read the list (4 items)'], waitingForYes: 1, suggested: [],
 };
 
 function recordingDesk(answer: SpecialistDeskAnswer | Error = ANSWER) {
@@ -136,9 +136,9 @@ describe('the desk contract', () => {
     const answer = fromSpecialistReport({
       agentName: 'Calendar', engine: 'bubaly_bot_runtime', refusal: null, message: 'Here is the week.',
       done: ['a', 'b', 'c', 'd', 'e', 'f'],
-      results: [{ status: 'ran' }, { status: 'needs_your_ok' }, { status: 'held_by_family_settings' }, { status: 'refused' }],
+      results: [{ status: 'ran' }, { status: 'needs_your_ok', why: 'Add a reminder' }, { status: 'held_by_family_settings' }, { status: 'refused' }],
     });
-    expect(answer).toMatchObject({ refused: false, waitingForYes: 2, engine: 'bubaly_bot_runtime' });
+    expect(answer).toMatchObject({ refused: false, waitingForYes: 1, suggested: ['Add a reminder'], engine: 'bubaly_bot_runtime' });
     expect(answer.done).toHaveLength(5);
     expect(fromSpecialistReport({ agentName: 'x', engine: 'mock', refusal: 'No.', message: 'ignored', done: [], results: [] }))
       .toMatchObject({ refused: true, message: 'No.' });
