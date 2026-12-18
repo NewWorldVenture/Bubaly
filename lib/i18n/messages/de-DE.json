@@ -17258,5 +17258,15 @@
   "socialLeftConnected.title": "Die Social-Media-Tools sind für Ihre Familie gerade nicht verfügbar",
   "socialLeftConnected.body": "Diese Konten sind noch mit Bubaly verbunden. Sie können sie unabhängig von Ihrem Tarif trennen: Beim Trennen wird das Konto entfernt und die Anmeldung gelöscht, die Bubaly dafür speichert.",
   "socialLeftConnected.seePlans": "Tarife ansehen",
-  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Nur ein Elternteil oder Erwachsener kann die Wartung im Haus planen."
+  "actions.onlyAParentOrAdultCanScheduleMaintenance": "Nur ein Elternteil oder Erwachsener kann die Wartung im Haus planen.",
+  "botCatalog.title": "Bubaly-Bots",
+  "botCatalog.hierarchy": "Hierarchie der Familienbots",
+  "botCatalog.administrator": "Familienadministrator",
+  "botCatalog.chiefDetail": "Koordiniert die Bots für die Haushaltsrollen und liefert der Familie ein gemeinsames Ergebnis.",
+  "botCatalog.reports": "Berichtet an die Stabsleitung",
+  "botCatalog.specialistDetail": "Arbeitet bei den zugewiesenen Aufgaben im Haushalt mit der Stabsleitung zusammen.",
+  "botCatalog.personal": "Persönliche Bots",
+  "botCatalog.privacy": "Persönliche Bots gehören nicht zur Familienhierarchie. Private Gespräche werden hier nicht angezeigt.",
+  "botCatalog.back": "Zurück",
+  "botCatalog.notice": "Dieser Katalog zeigt Bot-Rollen, keine aktiven Bots. Bearbeiten oder neu erstellen ist hier nicht möglich."
 }
