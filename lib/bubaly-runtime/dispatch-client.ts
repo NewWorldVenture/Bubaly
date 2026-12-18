@@ -26,7 +26,14 @@ const TOOL_NAMES: ReadonlySet<string> = new Set(RUNTIME_TOOLS);
 
 /** A request the bot cannot take as asked. Its message is safe to show the
  * person, and nothing was sent or changed. */
-export class RuntimeRequestError extends Error {}
+/** A request the bot cannot take as asked. `sentence` is written for the family to read. */
+export class RuntimeRequestError extends Error {
+  readonly sentence: string;
+  constructor(sentence: string) {
+    super(sentence);
+    this.sentence = sentence;
+  }
+}
 
 /** The families an operator has enrolled for synthetic rehearsals. */
 function syntheticFamilies() {

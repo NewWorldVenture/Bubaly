@@ -786,7 +786,7 @@ export async function executeTool(
       if (currentGate.kind === 'pending') return { status: 'pending_approval', approvalId: currentGate.approvalId, summary: currentGate.summary, toolCallId: null };
     }
   } catch (error) {
-    if (error instanceof RuntimeRequestError) return { status: 'error', error: error.message, retryable: false, toolCallId: null };
+    if (error instanceof RuntimeRequestError) return { status: 'error', error: error.sentence, retryable: false, toolCallId: null };
     return { status: 'error', error: 'Your bot has not confirmed this task yet. Retry the same request.', retryable: true, toolCallId: null };
   }
   }
