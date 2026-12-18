@@ -369,3 +369,68 @@ describe('the allowance page', () => {
     expect(text(rowOf(tree, 'Ava'))).toContain('$10 · weekly');
   });
 });
+
+describe('the allowance page, where it used to go wrong', () => {
+  it('CONTROL-3AF056CE6382 a run that paid some allowances before it failed still refreshes, so the paid ones stop showing as due', async () => {
+    io.runDue.mockResolvedValueOnce({ ok: false, error: 'Could not credit the wallet.', ranCount: 1, paidCents: 1000 });
+    await click(byName(screen({ rows: [AVA, { ...DOT, nextRunOn: TODAY }] }), t('allowance.runDueNow'), 'button'));
+    expect(h.toasts.error).toEqual(['Could not credit the wallet.']);
+    expect(io.refresh).toHaveBeenCalledTimes(1);
+    // The server's next render: Ava's was paid and moved on, Dot's is still due.
+    const tree = screen({ rows: [{ ...AVA, nextRunOn: '2026-10-17' }, { ...DOT, nextRunOn: TODAY }] });
+    expect(has(tree, '1 allowance due')).toBe(true);
+    expect(has(tree, '$5')).toBe(true);
+  });
+
+  it('CONTROL-3AF056CE6382 a run whose request never answered says so and gives the button back', async () => {
+    io.runDue.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(screen({ rows: [AVA] }), t('allowance.runDueNow'), 'button'));
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(io.refresh).not.toHaveBeenCalled();
+    const run = byName(screen(), t('allowance.runDueNow'), 'button');
+    expect(run.props.disabled).toBe(false);
+    expect(run.props['data-loading']).toBe(false);
+  });
+
+  it('CONTROL-09CAFD15AC89 a pause whose request never answered says so', async () => {
+    io.toggle.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(rowOf(screen(), 'Ava'), t('uiText.pause'), 'button'));
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(io.refresh).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-EF8B8A4F9F53 a save whose request never answered says so, keeps the dialog and gives Save back', async () => {
+    await click(byName(rowOf(screen(), 'Cal'), 'Set', 'button'));
+    change(amountField(screen()), '4');
+    io.save.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await submit(form(screen()));
+    expect(io.save).toHaveBeenCalledWith({ id: undefined, childWalletId: 'wallet-cal', amountCents: 400, cadence: 'weekly' });
+    expect(h.toasts.error).toEqual([t('globalError.somethingWentWrong')]);
+    const tree = screen();
+    expect(dialogTitles(tree)).toEqual([t('allowance.allowanceFor', { name: 'Cal' })]);
+    const save = byName(tree, t('allowance.saveAllowance'), 'button');
+    expect(save.props.disabled).toBe(false);
+    expect(save.props['data-loading']).toBe(false);
+  });
+
+  it('CONTROL-9370DF77A384 the edit button is named for the child whose allowance it opens', async () => {
+    const tree = screen();
+    const edit = byName(rowOf(tree, 'Ava'), t('allowanceView.editAllowanceFor', { name: 'Ava' }), 'button');
+    expect(t('allowanceView.editAllowanceFor', { name: 'Ava' })).toBe("Edit Ava's allowance");
+    expect(edit).toBe(buttonsIn(rowOf(tree, 'Ava'))[1]);
+    expect(allByName(tree, "Edit Ben's allowance")).toHaveLength(1);
+    // A child with no rule keeps its visible "Set".
+    expect(allByName(rowOf(tree, 'Cal'), /^Edit /)).toHaveLength(0);
+    await click(edit);
+    expect(dialogTitles(screen())).toEqual([t('allowance.allowanceFor', { name: 'Ava' })]);
+  });
+
+  it('CONTROL-73FFF69C3434 the picked cadence is announced as pressed, and only that one', async () => {
+    await click(byName(rowOf(screen(), 'Cal'), 'Set', 'button'));
+    const pressed = () => buttonsIn(cadenceGroup(screen())).map((button) => [text(button), button.props['aria-pressed']]);
+    expect(pressed()).toEqual([['weekly', true], ['biweekly', false], ['monthly', false]]);
+    await click(buttonsIn(cadenceGroup(screen()))[2]);
+    expect(pressed()).toEqual([['weekly', false], ['biweekly', false], ['monthly', true]]);
+  });
+});

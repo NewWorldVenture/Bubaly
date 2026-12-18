@@ -17277,6 +17277,7 @@
   "familyCfoActions.needsYourCode": "Gib deinen Code für die zweistufige Anmeldung ein, bevor du prüfst, was sich die Familie leisten kann.",
   "actions.thisChildAlreadyHasAnAllowance": "Dieses Kind hat schon ein Taschengeld. Aktualisiere die Seite und ändere dieses.",
   "allowanceView.oneOfSeveralAllowances": "Dieses Kind hat mehr als ein Taschengeld, und jedes wird ausgezahlt. Pausiere das, das du nicht willst.",
+  "allowanceView.editAllowanceFor": "Taschengeld von {name} bearbeiten",
   "babysittersView.payoutsAreKeptByParents": "Was die Babysitter bekommen, wird von den Eltern deiner Familie geführt.",
   "savings.overYourWeeklyBudget": "Du liegst {amount} über deinem wöchentlichen Budget für {category}.",
   "savings.overYourMonthlyBudget": "Du liegst {amount} über deinem monatlichen Budget für {category}.",

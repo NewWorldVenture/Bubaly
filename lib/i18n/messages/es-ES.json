@@ -17277,6 +17277,7 @@
   "familyCfoActions.needsYourCode": "Introduce tu código de inicio de sesión en dos pasos antes de comprobar qué se puede permitir la familia.",
   "actions.thisChildAlreadyHasAnAllowance": "Este niño ya tiene una paga. Actualiza la página y cambia esa.",
   "allowanceView.oneOfSeveralAllowances": "Este niño tiene más de una paga y se paga cada una. Pausa la que no quieras.",
+  "allowanceView.editAllowanceFor": "Editar la paga de {name}",
   "babysittersView.payoutsAreKeptByParents": "Lo que se paga a las niñeras lo gestionan los padres de tu familia.",
   "savings.overYourWeeklyBudget": "Te has pasado {amount} de tu presupuesto semanal de {category}.",
   "savings.overYourMonthlyBudget": "Te has pasado {amount} de tu presupuesto mensual de {category}.",

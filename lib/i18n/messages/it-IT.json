@@ -17277,6 +17277,7 @@
   "familyCfoActions.needsYourCode": "Inserisci il codice dell'accesso in due passaggi prima di verificare cosa può permettersi la famiglia.",
   "actions.thisChildAlreadyHasAnAllowance": "Questo bambino ha già una paghetta. Aggiorna la pagina e modifica quella.",
   "allowanceView.oneOfSeveralAllowances": "Questo bambino ha più di una paghetta, e ognuna viene pagata. Metti in pausa quella che non vuoi.",
+  "allowanceView.editAllowanceFor": "Modifica la paghetta di {name}",
   "babysittersView.payoutsAreKeptByParents": "Quanto vengono pagate le babysitter è gestito dai genitori della tua famiglia.",
   "savings.overYourWeeklyBudget": "Hai superato di {amount} il tuo budget settimanale per {category}.",
   "savings.overYourMonthlyBudget": "Hai superato di {amount} il tuo budget mensile per {category}.",
