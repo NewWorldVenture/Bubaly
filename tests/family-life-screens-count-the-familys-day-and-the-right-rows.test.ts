@@ -64,7 +64,12 @@ vi.mock('@/components/ui/action-error', () => ({ ActionError: () => null, useAct
 vi.mock('@/components/ai/why-this', () => ({ WhyThis: () => null }));
 vi.mock('@/components/modules/savings-coach-card', () => ({ SavingsCoachCard: () => null }));
 vi.mock('@/components/modules/subscription-price-history-review', () => ({ SubscriptionPriceHistoryReview: () => null }));
-vi.mock('@/lib/hooks/use-speech-recognition', () => ({ useSpeechRecognition: () => ({ listening: false, transcript: '', supported: false, start: () => {}, stop: () => {}, reset: () => {} }) }));
+// One object for every render: the real hook's start/stop/reset are stable
+// (useCallback), and the journal composer keys an effect on `reset`.
+vi.mock('@/lib/hooks/use-speech-recognition', () => {
+  const speech = { listening: false, transcript: '', supported: false, error: null, start: () => {}, stop: () => {}, reset: () => {} };
+  return { useSpeechRecognition: () => speech };
+});
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {}, push: () => {} }) }));
 vi.mock('@/app/(app)/dashboard/independence/actions', () => ({ startMilestoneAction: mocked.startMilestone, achieveMilestoneAction: vi.fn(), skipMilestoneAction: vi.fn() }));

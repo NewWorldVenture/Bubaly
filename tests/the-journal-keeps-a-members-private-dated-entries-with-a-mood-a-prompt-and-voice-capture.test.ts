@@ -566,6 +566,68 @@ describe('the entry composer', () => {
     expect(db.table('journal_entries')).toEqual([expect.objectContaining({ body: 'Typed first. Then spoken aloud' })]);
   });
 
+  it('saving while still listening saves what was heard, not only what was typed', async () => {
+    await click(byName(screen(), t('journal.newEntry'), 'button'));
+    change(bodyField(screen()), 'Typed first.');
+    await click(byName(dialog(screen()), t('journal.speak'), 'button'));
+    const recognition = FakeRecognition.made[0];
+    recognition.hear('and this part was dictated');
+    expect(text(dialog(screen()))).toContain('And this part was dictated');
+
+    await submit(form(screen()));
+    expect(recognition.stopped).toBe(1);
+    expect(h.toasts.success).toEqual([t('journalModule.entryAdded')]);
+    expect(db.table('journal_entries')).toEqual([expect.objectContaining({ body: 'Typed first. And this part was dictated' })]);
+    expect(text(screen())).toContain('Typed first. And this part was dictated');
+  });
+
+  it('a refused save while listening keeps the dictated words in the draft, once', async () => {
+    await click(byName(screen(), t('journal.newEntry'), 'button'));
+    change(bodyField(screen()), 'Typed first.');
+    await click(byName(dialog(screen()), t('journal.speak'), 'button'));
+    FakeRecognition.made[0].hear('and this part was dictated');
+    h.fault = (table, calls) => (table === 'journal_entries' && calls.includes('insert') ? { message: 'connection reset', code: '08006' } : null);
+    await submit(form(screen()));
+    expect(db.table('journal_entries')).toEqual([]);
+    expect(bodyField(screen()).props.value).toBe('Typed first. And this part was dictated');
+
+    h.fault = null;
+    await submit(form(screen()));
+    expect(db.table('journal_entries')).toEqual([expect.objectContaining({ body: 'Typed first. And this part was dictated' })]);
+  });
+
+  it('an entry that was only dictated can be saved without pressing Stop first', async () => {
+    await click(byName(screen(), t('journal.newEntry'), 'button'));
+    await click(byName(dialog(screen()), t('journal.speak'), 'button'));
+    FakeRecognition.made[0].hear('nothing typed at all');
+    await submit(form(screen()));
+    expect(h.toasts.error).toEqual([]);
+    expect(db.table('journal_entries')).toEqual([expect.objectContaining({ body: 'Nothing typed at all' })]);
+    expect(dialogs(screen())).toHaveLength(0);
+  });
+
+  it('when the browser ends the recognition by itself, what was heard is kept in the entry', async () => {
+    await click(byName(screen(), t('journal.newEntry'), 'button'));
+    change(bodyField(screen()), 'Typed first.');
+    await click(byName(dialog(screen()), t('journal.speak'), 'button'));
+    const recognition = FakeRecognition.made[0];
+    recognition.hear('heard before the pause');
+    // A long silence: the engine stops on its own and the hook reports it.
+    recognition.onend!();
+
+    const ended = screen();
+    expect(allByName(dialog(ended), t('journal.speak'), 'button')).toHaveLength(1);
+    expect(bodyField(ended).props.value).toBe('Typed first. Heard before the pause');
+
+    // Speaking again adds to it, once.
+    await click(byName(dialog(screen()), t('journal.speak'), 'button'));
+    FakeRecognition.made[1].hear('and after it');
+    await click(byName(dialog(screen()), t('journal.stop'), 'button'));
+    expect(bodyField(screen()).props.value).toBe('Typed first. Heard before the pause And after it');
+    await submit(form(screen()));
+    expect(db.table('journal_entries')).toEqual([expect.objectContaining({ body: 'Typed first. Heard before the pause And after it' })]);
+  });
+
   it('the Speak button is not offered where the browser has no speech recognition, and a microphone refusal is shown', async () => {
     vi.stubGlobal('window', { setInterval: () => 0, clearInterval: () => {}, addEventListener: () => {}, removeEventListener: () => {} });
     await click(byName(screen(), t('journal.newEntry'), 'button'));

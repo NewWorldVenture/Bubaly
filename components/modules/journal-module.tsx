@@ -3,7 +3,7 @@
 // Personal Journal — private reflection + growth. Dated entries with a mood, an
 // AI/evergreen reflection prompt, and hands-free Voice Capture in the composer.
 // 100% Supabase-wired via `journal_entries`, scoped to the signed-in member.
-import { useMemo, useState, useId } from 'react';
+import { useEffect, useMemo, useState, useId } from 'react';
 import {
   BookHeart, Plus, Trash2, Pencil, X, Sparkles, Mic, MicOff, Quote,
 } from 'lucide-react';
@@ -193,12 +193,32 @@ function EntryModal({ entry, initialPrompt, familyId, userId, memberId, onClose,
     }
   }
 
+  // The browser ends a recognition by itself after a pause, with no tap on
+  // Stop. What it heard was shown only while listening, so those words left the
+  // screen and were dropped by the next "Speak". Fold them in when it ends.
+  const { listening, transcript: heard, reset: resetSpeech } = speech;
+  useEffect(() => {
+    if (listening || !heard) return;
+    setBody((b) => appendTranscript(b, heard));
+    resetSpeech();
+  }, [listening, heard, resetSpeech]);
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (speech.listening && speech.transcript) { setBody((b) => appendTranscript(b, speech.transcript)); speech.stop(); }
+    // Saved while the microphone is still on: the words heard so far are part
+    // of the entry. `setBody` alone only reaches the NEXT render, so the save
+    // below wrote the typed text without them (or refused an entry that was
+    // only dictated as empty).
+    let draft = body;
+    if (speech.transcript) {
+      draft = appendTranscript(body, speech.transcript);
+      setBody(draft);
+      if (speech.listening) speech.stop();
+      speech.reset();
+    }
     const form = new FormData(e.currentTarget);
     const title = String(form.get('title') ?? '').trim() || null;
-    const finalBody = body.trim();
+    const finalBody = draft.trim();
     if (!finalBody && !title) return toastError(t('journalModule.writeSomethingFirst'));
     setLoading(true);
     const supabase = createClient();
