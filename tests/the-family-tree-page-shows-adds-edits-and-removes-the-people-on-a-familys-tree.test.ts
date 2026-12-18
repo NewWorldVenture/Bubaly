@@ -497,6 +497,14 @@ describe('the add and edit form', () => {
     dialog(screen(), editTitle());
   });
 
+  it('an add whose name is only spaces is refused out loud and the form stays open', async () => {
+    await openAdd('   ');
+    await submit(form(screen()));
+    expect(db.table(TABLE)).toHaveLength(4);
+    expect(h.toasts).toEqual({ success: [], error: [t('actions.nameIsRequired')] });
+    dialog(screen(), addTitle());
+  });
+
   it('an add the database refuses says why and keeps the form open with what was typed', async () => {
     await openAdd('Nonna Pia');
     h.fault = (table, calls) => (table === TABLE && calls.includes('insert') ? { message: REFUSED } : null);
@@ -538,7 +546,7 @@ describe('the add and edit form', () => {
     change(name, '   ');
     await submit(form(screen()));
     expect(db.table(TABLE)).toHaveLength(4);
-    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(h.toasts).toEqual({ success: [], error: [t('actions.nameIsRequired')] });
 
     change(field(screen(), t('familyTree.name'), 'input'), 'Zio Beppe');
     expect(field(screen(), t('familyTree.name'), 'input').props.value).toBe('Zio Beppe');

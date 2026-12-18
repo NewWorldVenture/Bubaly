@@ -87,7 +87,8 @@ export function FamilyTreeModule() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!form || !form.name.trim()) return;
+    if (!form) return;
+    if (!form.name.trim()) return toastError(t('actions.nameIsRequired'));
     setSaving(true);
     const row = {
       name: form.name.trim(),
