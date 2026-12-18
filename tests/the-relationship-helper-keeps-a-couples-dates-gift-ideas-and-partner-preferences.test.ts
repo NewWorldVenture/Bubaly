@@ -25,6 +25,7 @@ import { describeDbError } from '@/lib/supabase/errors';
 import { createInMemorySupabase, withFaults, type FaultCall } from './helpers/in-memory-supabase';
 import { allByName, byName, change, click, deliver, form, has, nodes, render, settle, submit, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { at } from './helpers/source-order';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 type ActionResult = { ok: true; onCalendar?: boolean } | { ok: false; error: string };
@@ -416,7 +417,7 @@ describe('the relationship helper', () => {
       expect(has(listed, 'in 3 days')).toBe(true);
       // Soonest first: the new date is ahead of the November anniversary.
       const titles = text(screen());
-      expect(titles.indexOf('First kiss')).toBeLessThan(titles.indexOf('Our anniversary'));
+      expect(at(titles, 'First kiss')).toBeLessThan(at(titles, 'Our anniversary'));
     });
 
     it('CONTROL-D8CE663304C8 Add your first date is offered when there are no dates and opens the add dialog', async () => {
@@ -843,7 +844,7 @@ describe('the relationship helper', () => {
       expect(has(dialog, '$120 · high priority')).toBe(true);
       expect(has(dialog, 'Wool socks')).toBe(true);
       expect(has(dialog, '$9.50 · low priority')).toBe(true);
-      expect(text(dialog).indexOf('Record player')).toBeLessThan(text(dialog).indexOf('Wool socks'));
+      expect(at(text(dialog), 'Record player')).toBeLessThan(at(text(dialog), 'Wool socks'));
       expect(has(dialog, 'Already claimed')).toBe(false);
       expect(has(dialog, 'Ada’s own wish')).toBe(false);
     });
