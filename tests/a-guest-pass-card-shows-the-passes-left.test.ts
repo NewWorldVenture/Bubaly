@@ -6,6 +6,7 @@
 // program really pays one, and always links the guest-pass terms. The server
 // section around it (guest-pass-section.tsx) shows nothing when the program is
 // off or a read fails: the card decorates a page and gates nothing.
+import { at } from './helpers/source-order';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement } from 'react';
 import type React from 'react';
@@ -169,7 +170,6 @@ describe('the guest-pass card is on the pages that share the link', () => {
 
   it('sits above the referral panel on the referrals page', () => {
     const source = readFileSync('app/(app)/referrals/page.tsx', 'utf8');
-    expect(source.indexOf('{guestPasses}')).toBeGreaterThan(-1);
-    expect(source.indexOf('{guestPasses}')).toBeLessThan(source.indexOf('<ReferralPanel'));
+    expect(at(source, '{guestPasses}')).toBeLessThan(at(source, '<ReferralPanel'));
   });
 });

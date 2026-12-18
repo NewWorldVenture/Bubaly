@@ -57,7 +57,7 @@ export function GuestPassCard({ link, trialDays, slots, left, rewardLabel }: Gue
               key={i}
               aria-hidden="true"
               data-pass={available ? 'left' : 'used'}
-              className={available ? 'h-5 w-5 fill-brand text-brand' : 'h-5 w-5 text-muted'}
+              className={available ? 'h-5 w-5 fill-brand text-brand-text' : 'h-5 w-5 text-muted'}
               strokeDasharray={available ? undefined : '3 2'}
             />
           ))}
