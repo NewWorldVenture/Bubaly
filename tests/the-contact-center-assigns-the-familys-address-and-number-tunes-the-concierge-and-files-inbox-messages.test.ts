@@ -116,6 +116,34 @@ describe('the family address', () => {
     expect(byName(tree, 'Email address name', 'input').props.value).toBe('garcialopez');
   });
 
+  it('CONTROL-35755D1779E0 an address with a dash or dot can be typed key by key, and is claimed as typed', async () => {
+    // The field's own example, typed one key at a time as a parent would.
+    for (const typed of ['smith-family', 'the.riveras']) {
+      resetHookSlots(h.hooks);
+      let tree = page();
+      change(byName(tree, 'Email address name', 'input'), '');
+      for (const key of typed) {
+        tree = page();
+        const field = byName(tree, 'Email address name', 'input');
+        change(field, `${String(field.props.value)}${key}`);
+      }
+      tree = page();
+      expect(byName(tree, 'Email address name', 'input').props.value).toBe(typed);
+      await click(byName(tree, 'Update', 'button'));
+      expect(boundary.assignEmailAction).toHaveBeenLastCalledWith(typed);
+    }
+
+    // Half-typed — ending on the separator — it is shown, but not yet claimable;
+    // what cannot be in an address is still dropped as it is typed.
+    resetHookSlots(h.hooks);
+    change(byName(page(), 'Email address name', 'input'), 'Smith--');
+    const tree = page();
+    expect(byName(tree, 'Email address name', 'input').props.value).toBe('smith-');
+    expect(byName(tree, 'Update', 'button').props.disabled).toBe(true);
+    change(byName(tree, 'Email address name', 'input'), '-Smith Family!');
+    expect(byName(page(), 'Email address name', 'input').props.value).toBe('smithfamily');
+  });
+
   it('CONTROL-8A433A5EB547 the Update button claims the typed address, refreshes, and is held back while the name is unchanged or invalid', async () => {
     let tree = page();
     const update = byName(tree, 'Update', 'button');
