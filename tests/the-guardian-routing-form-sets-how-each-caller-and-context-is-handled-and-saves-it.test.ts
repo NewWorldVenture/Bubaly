@@ -245,4 +245,15 @@ describe('the Guardian routing form', () => {
     expect(saveButton(after).props.disabled).toBe(false);
     expect(text(saveButton(after))).toBe('Save Settings');
   });
+
+  it('CONTROL-8EF9E13CD282 Save Settings says the save failed and is usable again when the server cannot be reached', async () => {
+    server.upsert.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(saveButton(screen())).catch(() => {});
+    await settle();
+    const after = screen();
+    expect(h.toasts.error).toEqual([t('guardian.couldNotSaveTheGuardianMember')]);
+    expect(h.toasts.success).toEqual([]);
+    expect(saveButton(after).props.disabled).toBe(false);
+    expect(text(saveButton(after))).toBe('Save Settings');
+  });
 });
