@@ -112,6 +112,8 @@ create table if not exists public.family_os_event_links (
 );
 -- One event per workflow: a replayed approval cannot write the dinner twice.
 create unique index if not exists family_os_event_links_one_per_workflow on public.family_os_event_links(workflow_id);
+-- Deleting a family reaches these rows through family_id, so it needs a leading index.
+create index if not exists family_os_event_links_family_idx on public.family_os_event_links(family_id);
 
 -- ── notifications: in-app notes to members (nothing leaves the system yet) ──
 create table if not exists public.family_os_notifications (
@@ -125,6 +127,7 @@ create table if not exists public.family_os_notifications (
   read_at      timestamptz,
   created_at   timestamptz not null default now()
 );
+create index if not exists family_os_notifications_family_idx on public.family_os_notifications(family_id, created_at desc);
 create index if not exists family_os_notifications_member_idx on public.family_os_notifications(to_member_id, created_at desc);
 create index if not exists family_os_notifications_workflow_idx on public.family_os_notifications(workflow_id);
 
