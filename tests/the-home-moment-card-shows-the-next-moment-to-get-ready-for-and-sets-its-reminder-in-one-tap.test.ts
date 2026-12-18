@@ -158,6 +158,29 @@ describe('the Home moment card', () => {
     expect(byName(screen(), 'Reminder set', 'button').props.disabled).toBe(true);
   });
 
+  it('CONTROL-29F69975976F a Remind me tap whose request never completes says so and puts the button back', async () => {
+    seed(SOCCER);
+    action.createMomentReminderAction.mockRejectedValue(new Error('Failed to fetch'));
+    await click(byName(screen(), 'Remind me: Leave for Soccer game', 'button'));
+    expect(h.toasts.error).toEqual(['Could not set that reminder.']);
+    expect(h.toasts.success).toEqual([]);
+    const again = byName(screen(), 'Remind me: Leave for Soccer game', 'button');
+    expect(again.props.disabled).toBe(false);
+
+    action.createMomentReminderAction.mockResolvedValue({ ok: true });
+    await click(again);
+    expect(action.createMomentReminderAction).toHaveBeenCalledTimes(2);
+    expect(byName(screen(), 'Reminder set', 'button').props.disabled).toBe(true);
+  });
+
+  it('CONTROL-29F69975976F a refusal without a message falls back to the translated sentence', async () => {
+    seed(SOCCER);
+    action.createMomentReminderAction.mockResolvedValue({ ok: false });
+    await click(byName(screen(), 'Remind me: Leave for Soccer game', 'button'));
+    expect(h.toasts.error).toEqual(['Could not set that reminder.']);
+    expect(byName(screen(), 'Remind me: Leave for Soccer game', 'button').props.disabled).toBe(false);
+  });
+
   it('CONTROL-B0C8CDB3DB53 the chevron is a named link to Moments when the moment has no step that can become a reminder', () => {
     seed(DENTIST);
     const tree = screen();

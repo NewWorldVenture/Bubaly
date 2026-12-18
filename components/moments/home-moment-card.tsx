@@ -110,10 +110,19 @@ export function HomeMomentCard() {
   async function setReminder() {
     if (!primaryReminder || remindState !== 'idle') return;
     setRemindState('saving');
-    const res = await createMomentReminderAction({
-      familyId, title: primaryReminder.title, remindAtISO: primaryReminder.at, eventId: event.id,
-    });
-    if (!res.ok) { setRemindState('idle'); toastError(res.error ?? 'Could not set reminder'); return; }
+    // A request that never completes (offline, a timed-out action) rejects
+    // rather than answering ok:false; without this the button stayed on its
+    // spinner, disabled, and the tap was lost without a word.
+    let res: Awaited<ReturnType<typeof createMomentReminderAction>>;
+    try {
+      res = await createMomentReminderAction({
+        familyId, title: primaryReminder.title, remindAtISO: primaryReminder.at, eventId: event.id,
+      });
+    } catch (cause) {
+      console.error('[home-moment] set reminder failed', cause);
+      res = { ok: false };
+    }
+    if (!res.ok) { setRemindState('idle'); toastError(res.error ?? t('actions.couldNotSetThatReminder')); return; }
     setRemindState('done');
     success(t('homeMomentCard.reminderSet'));
   }
