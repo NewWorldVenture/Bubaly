@@ -19,12 +19,19 @@ export function NewExperimentForm() {
           <Plus className="h-4 w-4" /> {t('adminMarketingExperimentsExperimentsClient.newExperiment')}
         </button>
       ) : (
+        // onSubmit, not a function in `action`: React resets every uncontrolled
+        // field once a form action returns, so a refused create wiped what the
+        // admin had typed.
         <form
-          action={(fd) => start(async () => {
-            const res = await createExperiment(fd);
-            if (res?.ok) { success(t('experimentsClient.experimentCreated')); setOpen(false); }
-            else toastError(res?.error ?? 'Could not create');
-          })}
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            start(async () => {
+              const res = await createExperiment(fd);
+              if (res?.ok) { success(t('experimentsClient.experimentCreated')); setOpen(false); }
+              else toastError(res?.error ?? 'Could not create');
+            });
+          }}
           className="space-y-3 rounded-2xl border border-border bg-surface/40 p-4"
         >
           <input name="name" required placeholder={t('adminMarketingExperimentsExperimentsClient.experimentNameEGHeroCta')} className="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm" />
@@ -61,7 +68,8 @@ export function ExperimentControls({ id, status, variants }: {
     <div className="flex flex-wrap items-center gap-2">
       {status !== 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'running'))} className="rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated">{t('adminMarketingExperimentsExperimentsClient.start')}</button>}
       {status === 'running' && <button disabled={pending} onClick={() => go(() => setExperimentStatus(id, 'paused'))} className="rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated">{t('adminMarketingExperimentsExperimentsClient.pause')}</button>}
-      <select aria-label={t('fieldName.declareWinner')}
+      {/* Only a running experiment takes a winner (setExperimentWinner). */}
+      {status === 'running' && <select aria-label={t('fieldName.declareWinner')}
         disabled={pending}
         defaultValue=""
         onChange={(e) => { if (e.target.value) go(() => setExperimentWinner(id, e.target.value)); }}
@@ -69,7 +77,7 @@ export function ExperimentControls({ id, status, variants }: {
       >
         <option value="">{t('adminMarketingExperimentsExperimentsClient.declareWinner')}</option>
         {variants.map((v) => <option key={v.key} value={v.key}>{v.label}</option>)}
-      </select>
+      </select>}
     </div>
   );
 }

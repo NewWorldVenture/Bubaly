@@ -87,11 +87,24 @@ function formData(formNode: Node, typed: Record<string, string>): FormData {
   return fd;
 }
 
-/** Submit the open form with what the user typed into it. */
-async function send(tree: ReactNode, typed: Record<string, string>): Promise<void> {
+/**
+ * Submit the open form with what the user typed into it, the way the browser
+ * does: its submit handler, whose `new FormData(form)` reads the fields.
+ * Returns whether the handler kept the browser from posting the page.
+ */
+async function send(tree: ReactNode, typed: Record<string, string>): Promise<{ prevented: boolean }> {
   const formNode = form(tree);
-  (formNode.props.action as (fd: FormData) => void)(formData(formNode, typed));
+  const fd = formData(formNode, typed);
+  let prevented = false;
+  const RealFormData = globalThis.FormData;
+  globalThis.FormData = function FormData() { return fd; } as unknown as typeof globalThis.FormData;
+  try {
+    (formNode.props.onSubmit as (event: unknown) => void)({ preventDefault() { prevented = true; }, currentTarget: {} });
+  } finally {
+    globalThis.FormData = RealFormData;
+  }
   await settle();
+  return { prevented };
 }
 
 const sent = () => actions.createExperiment.mock.calls.at(-1)![0];
@@ -134,6 +147,20 @@ describe('the new experiment form', () => {
     expect(h.toasts.error).toEqual(['Add at least two variants.']);
     expect(h.toasts.success).toEqual([]);
     expect(form(newForm())).toBeTruthy();
+  });
+
+  it('CONTROL-FA9DDE9A12C6 a refused create keeps what was typed: the form submits on its own handler, not a form action React resets', async () => {
+    actions.createExperiment.mockResolvedValue({ ok: false, error: 'Add at least two variants.' });
+    const tree = await openForm();
+    // A function in <form action> is a React form action, and React resets
+    // every uncontrolled field once it returns, refused or not.
+    expect(form(tree).props.action).toBeUndefined();
+    const { prevented } = await send(tree, { name: 'Hero CTA copy', variants: 'Only one' });
+    expect(prevented).toBe(true);
+    expect(actions.createExperiment).toHaveBeenCalledTimes(1);
+    expect(sent().get('name')).toBe('Hero CTA copy');
+    expect(h.toasts.error).toEqual(['Add at least two variants.']);
+    expect(form(newForm()).props.action).toBeUndefined();
   });
 
   it('CONTROL-4EA263BE0FB0 the experiment name field is required and sends the typed name', async () => {
@@ -261,6 +288,15 @@ describe('an experiment\'s controls', () => {
     (select.props.onChange as (e: { target: { value: string } }) => void)({ target: { value: 'control' } });
     await settle();
     expect(h.toasts.error).toEqual(['Choose a configured variant.']);
+  });
+
+  it('CONTROL-850AF813A022 a winner is offered only while the experiment runs, the one state the action accepts', () => {
+    for (const status of ['draft', 'paused', 'completed']) {
+      const tree = controls(status);
+      expect(nodes(tree).filter((node) => node.type === 'select')).toHaveLength(0);
+      expect(byName(tree, 'Start', 'button')).toBeTruthy();
+    }
+    expect(nodes(controls('running')).filter((node) => node.type === 'select')).toHaveLength(1);
   });
 
   it('the page mounts both islands', () => {
