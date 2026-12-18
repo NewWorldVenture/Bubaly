@@ -74,7 +74,7 @@ function requireQualityGraph(candidate: Workflow) {
     'npm ci', 'npm run build', 'npm run typecheck',
   ]);
   expect(candidate.jobs.build.steps?.find((step) => step.run === 'npm run build')?.env?.NODE_OPTIONS).toBe('--max-old-space-size=4096');
-  expect(candidate.jobs.build.steps?.find((step) => step.run === 'npm run typecheck')?.env?.NODE_OPTIONS).toBe('--max-old-space-size=8192');
+  expect(candidate.jobs.build.steps?.find((step) => step.run === 'npm run typecheck')?.env?.NODE_OPTIONS).toBe('--max-old-space-size=12288');
 }
 
 function aggregateResults(results: Record<string, { result?: unknown }>, candidate = jobs) {
