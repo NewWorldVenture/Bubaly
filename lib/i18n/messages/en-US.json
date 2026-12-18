@@ -1256,6 +1256,7 @@
   "adminMarketingLoyalty.selectAFamily": "Select a family…",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Silver tier at (lifetime pts)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Cancel & refund",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "Cancel “{name}” for {family} and refund {points} points?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Fulfill",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Fulfillment code (optional)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Mark fulfilled",

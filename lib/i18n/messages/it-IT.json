@@ -1263,6 +1263,7 @@
   "adminMarketingLoyalty.selectAFamily": "Seleziona una famiglia…",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Livello argento a (punti totali)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Annulla e rimborsa",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "Annullare «{name}» per {family} e rimborsare {points} punti?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Evadi",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Codice di evasione (facoltativo)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Segna come evaso",

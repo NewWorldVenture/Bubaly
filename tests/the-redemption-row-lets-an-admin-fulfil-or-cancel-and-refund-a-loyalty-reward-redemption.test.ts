@@ -166,6 +166,7 @@ describe('the admin redemption row', () => {
     expect(text(cancel).trim()).toBe('Cancel & refund');
     expect(cancel.props.disabled).toBe(false);
     await click(cancel);
+    expect(asks).toHaveLength(1);
     expect(actions.cancelRedemptionAction).toHaveBeenCalledTimes(1);
     expect(actions.cancelRedemptionAction).toHaveBeenCalledWith('redemption-9');
 
@@ -178,6 +179,20 @@ describe('the admin redemption row', () => {
     tree = row({ ...PENDING, status: 'cancelled' });
     expect(text(tree)).toContain('cancelled');
     expect(allByName(tree, 'Cancel & refund', 'button')).toHaveLength(0);
+  });
+
+  it('the Cancel & refund button asks first, naming the reward, the family and the points, and cancels nothing when the admin says no', async () => {
+    h.confirmAnswer = false;
+    await click(cancelButton(row(PENDING)));
+    expect(asks).toEqual([{
+      title: 'Cancel “Movie night pass” for The Lovelace family and refund 1,500 points?',
+      body: 'This can’t be undone.',
+      confirmLabel: 'Cancel & refund',
+    }]);
+    expect(actions.cancelRedemptionAction).not.toHaveBeenCalled();
+    expect(tx.pending).toBe(false);
+    expect(text(row(PENDING))).toContain('pending');
+    expect(cancelButton(row(PENDING)).props.disabled).toBe(false);
   });
 
   it('the Cancel & refund button does not swallow a refused cancel', async () => {

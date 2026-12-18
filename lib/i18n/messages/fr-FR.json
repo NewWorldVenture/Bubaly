@@ -1263,6 +1263,7 @@
   "adminMarketingLoyalty.selectAFamily": "Sélectionnez une famille…",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Niveau argent à partir de (points cumulés)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Annuler et rembourser",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "Annuler « {name} » pour {family} et rembourser {points} points ?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Honorer",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Code de traitement (facultatif)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Marquer comme honoré",

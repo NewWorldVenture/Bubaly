@@ -1263,6 +1263,7 @@
   "adminMarketingLoyalty.selectAFamily": "Selecteer een gezin…",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Zilverniveau vanaf (totale punten)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Annuleren en terugbetalen",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "“{name}” voor {family} annuleren en {points} punten terugbetalen?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Uitvoeren",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Uitvoeringscode (optioneel)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Markeer als vervuld",

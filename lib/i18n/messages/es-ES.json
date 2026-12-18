@@ -1263,6 +1263,7 @@
   "adminMarketingLoyalty.selectAFamily": "Selecciona una familia…",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Nivel plata a partir de (puntos totales)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Cancelar y reembolsar",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "¿Cancelar «{name}» de {family} y reembolsar {points} puntos?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Entregar",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Código de entrega (opcional)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Marcar como cumplido",

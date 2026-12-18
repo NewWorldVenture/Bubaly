@@ -1263,6 +1263,7 @@
   "adminMarketingLoyalty.selectAFamily": "Familie auswählen …",
   "adminMarketingLoyalty.silverTierAtLifetimePts": "Silber-Stufe ab (Gesamtpunkte)",
   "adminMarketingLoyaltyRedemptionRow.cancelAmpRefund": "Stornieren & erstatten",
+  "adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ": "„{name}“ für {family} stornieren und {points} Punkte erstatten?",
   "adminMarketingLoyaltyRedemptionRow.fulfill": "Einlösen",
   "adminMarketingLoyaltyRedemptionRow.fulfillmentCodeOptional": "Einlösecode (optional)",
   "adminMarketingLoyaltyRedemptionRow.markFulfilled": "Als erfüllt markieren",
