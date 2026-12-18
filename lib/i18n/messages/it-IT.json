@@ -8871,6 +8871,8 @@
   "lifeEventsDetect.summerStartsInDays": "Le vacanze estive iniziano tra circa {days} giorni; i centri estivi si riempiono per primi.",
   "lifeEventsDetect.termStartsInDays": "{label} inizia tra {days} giorni.",
   "lifeEventsModule.addALabelAndA": "Aggiungi un’etichetta e un valore",
+  "lifeEventsModule.archiveBody": "Scompare da questa pagina insieme alla sua lista di passaggi e non può essere recuperato.",
+  "lifeEventsModule.archiveNamed": "Archiviare «{name}»?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Impossibile caricare i dati su vita e traguardi. Aggiorna e riprova.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Non è stato possibile avviare questa guida.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "Bubaly non è riuscito a controllare cosa sta arrivando. Riprova.",

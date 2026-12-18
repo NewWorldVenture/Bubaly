@@ -8871,6 +8871,8 @@
   "lifeEventsDetect.summerStartsInDays": "Die Sommerferien beginnen in etwa {days} Tagen; Feriencamps sind zuerst ausgebucht.",
   "lifeEventsDetect.termStartsInDays": "{label} beginnt in {days} Tagen.",
   "lifeEventsModule.addALabelAndA": "Fügen Sie eine Bezeichnung und einen Wert hinzu",
+  "lifeEventsModule.archiveBody": "Der Plan verschwindet samt Checkliste von dieser Seite und lässt sich nicht zurückholen.",
+  "lifeEventsModule.archiveNamed": "„{name}“ archivieren?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Fehler beim Laden: die Daten zu Leben und Meilensteinen. Bitte aktualisieren und erneut versuchen.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Dieser Leitfaden konnte nicht gestartet werden.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "Bubaly konnte nicht prüfen, was ansteht. Bitte versuchen Sie es erneut.",

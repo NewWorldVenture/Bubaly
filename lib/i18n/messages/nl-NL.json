@@ -8871,6 +8871,8 @@
   "lifeEventsDetect.summerStartsInDays": "De zomervakantie begint over ongeveer {days} dagen; kampen zitten het eerst vol.",
   "lifeEventsDetect.termStartsInDays": "{label} begint over {days} dagen.",
   "lifeEventsModule.addALabelAndA": "Voeg een label en een waarde toe",
+  "lifeEventsModule.archiveBody": "Het verdwijnt met de checklist van deze pagina en kan niet worden teruggehaald.",
+  "lifeEventsModule.archiveNamed": "“{name}” archiveren?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Kon de gegevens over leven en mijlpalen niet laden. Ververs en probeer het opnieuw.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Kon dat draaiboek niet starten.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "Bubaly kon niet controleren wat eraan komt. Probeer het opnieuw.",

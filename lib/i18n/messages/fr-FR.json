@@ -8871,6 +8871,8 @@
   "lifeEventsDetect.summerStartsInDays": "Les vacances d'été commencent dans environ {days} jours ; les colonies se remplissent en premier.",
   "lifeEventsDetect.termStartsInDays": "{label} commence dans {days} jours.",
   "lifeEventsModule.addALabelAndA": "Ajoutez un libellé et une valeur",
+  "lifeEventsModule.archiveBody": "Il disparaît de cette page avec sa liste d’étapes et ne peut pas être récupéré.",
+  "lifeEventsModule.archiveNamed": "Archiver « {name} » ?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Impossible de charger les données de vie et de jalons. Actualisez et réessayez.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Impossible de démarrer ce guide.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "Bubaly n'a pas pu vérifier ce qui arrive. Veuillez réessayer.",

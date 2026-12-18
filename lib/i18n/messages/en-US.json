@@ -9056,6 +9056,8 @@
   "lifeEventsDetect.summerStartsInDays": "The summer break starts in about {days} days; camps fill up first.",
   "lifeEventsDetect.termStartsInDays": "{label} starts in {days} days.",
   "lifeEventsModule.addALabelAndA": "Add a label and a value",
+  "lifeEventsModule.archiveBody": "It leaves this page with its checklist, and it can’t be brought back.",
+  "lifeEventsModule.archiveNamed": "Archive “{name}”?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Could not load life and milestones data. Refresh and try again.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Could not start that playbook.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "Bubaly could not check what is coming up. Try again.",

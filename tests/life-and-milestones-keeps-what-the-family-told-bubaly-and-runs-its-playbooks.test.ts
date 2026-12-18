@@ -347,8 +347,11 @@ describe('Life & Milestones', () => {
       await saving;
 
       expect(h.toasts).toEqual({ success: ['Saved'], error: [] });
-      expect(dialog(screen())).toBeUndefined();
+      const after = screen();
+      expect(dialog(after)).toBeUndefined();
       expect(db.table('family_facts')).toHaveLength(3);
+      // The page shows what was just saved, without a reload.
+      expect(has(factCard(after, 'Sunday breakfast'), 'Pancakes')).toBe(true);
     });
 
     it('CONTROL-18BECEE0BD32 a save the server refuses shows its reason and keeps the dialog and what was typed', async () => {
@@ -379,6 +382,10 @@ describe('Life & Milestones', () => {
       expect(row('family_facts', PIZZA)).toMatchObject({ is_pinned: true });
       expect(row('family_facts', BEDTIME)).toMatchObject({ is_pinned: false });
       expect(h.toasts.error).toEqual([]);
+      // The cards now offer the opposite: the screen followed the write.
+      const after = screen();
+      expect(byName(factCard(after, 'Friday tradition'), 'Unpin', 'button')).toBeTruthy();
+      expect(byName(factCard(after, 'Bedtime'), 'Pin', 'button')).toBeTruthy();
     });
 
     it('CONTROL-D61F0B4980FE a pin the server refuses is reported and nothing is pinned', async () => {
@@ -409,7 +416,11 @@ describe('Life & Milestones', () => {
       expect(row('family_facts', PIZZA)).toMatchObject({ value: 'Pizza and a movie', category: 'preference', notes: 'Thin crust' });
       expect(db.table('family_facts')).toHaveLength(2);
       expect(h.toasts).toEqual({ success: ['Updated'], error: [] });
-      expect(dialog(screen())).toBeUndefined();
+      const after = screen();
+      expect(dialog(after)).toBeUndefined();
+      expect(has(factCard(after, 'Bedtime'), 'Lights out at nine')).toBe(true);
+      expect(has(factCard(after, 'Bedtime'), 'Weekends only')).toBe(true);
+      expect(has(after, 'Lights out at eight')).toBe(false);
     });
 
     it('CONTROL-7499F804453B Remove asks first, and a declined question removes nothing', async () => {
@@ -431,6 +442,10 @@ describe('Life & Milestones', () => {
       expect(row('family_facts', PIZZA)).toBeUndefined();
       expect(row('family_facts', BEDTIME)).toBeTruthy();
       expect(h.toasts).toEqual({ success: ['Removed'], error: [] });
+      // "Removed" is true of the page too.
+      const after = screen();
+      expect(has(after, 'Pizza and a movie')).toBe(false);
+      expect(has(after, 'Lights out at eight')).toBe(true);
     });
 
     it('CONTROL-7499F804453B a removal the server refuses is reported and the fact stays', async () => {
@@ -569,12 +584,19 @@ describe('Life & Milestones', () => {
       const held = byName(dialog(screen()), 'Start playbook', 'button');
       expect(held.props.disabled).toBe(true);
       expect(held.props['data-loading']).toBe(true);
+      // What the launcher writes: the playbook and its first step.
+      db.seed('life_event_plans', [{ id: 'plan-new', family_id: h.app.familyId, template_key: 'vacation', title: 'Family Vacation', status: 'active', event_date: '2026-12-07', created_by: 'user-parent' }]);
+      db.seed('life_event_plan_items', [{ id: 'step-new', family_id: h.app.familyId, plan_id: 'plan-new', title: 'Renew the passports', category: 'document', due_on: '2026-11-01', is_done: false, sort: 1, note: null }]);
       answer({ ok: true, planId: 'plan-new', created: { items: 14, todos: 4, reminders: 2, handoff: null } });
       await launching;
 
       expect(callsTo('launch')).toEqual([['moving', '2026-12-07']]);
       expect(h.toasts).toEqual({ success: ['Started: 14 steps, 4 tasks and 2 reminders created.'], error: [] });
-      expect(dialog(screen())).toBeUndefined();
+      const after = screen();
+      expect(dialog(after)).toBeUndefined();
+      // The playbook just started is under "Your playbooks", with its checklist.
+      expect(has(planCard(after, 'Family Vacation'), 'Target December 7, 2026 · 0/1 done')).toBe(true);
+      expect(tick(after, 'Renew the passports')).toBeTruthy();
     });
 
     it('CONTROL-2421755E5491 a launch that fails shows the server\'s reason and leaves the dialog open to try again', async () => {
@@ -634,6 +656,10 @@ describe('Life & Milestones', () => {
       expect(row('life_event_plans', MOVE)).toMatchObject({ status: 'completed' });
       expect(row('life_event_plans', PET)).toMatchObject({ status: 'completed' });
       expect(h.toasts).toEqual({ success: ['Marked complete'], error: [] });
+      // The card itself now reads as complete and offers Reopen.
+      const after = screen();
+      expect(allByName(after, 'Complete', 'button')).toHaveLength(0);
+      expect(byName(planCard(after, 'Moving Home'), 'Reopen', 'button')).toBeTruthy();
     });
 
     it('CONTROL-356B57298FCD a Complete the server refuses is reported and the playbook stays active', async () => {
@@ -657,6 +683,45 @@ describe('Life & Milestones', () => {
       expect(row('life_event_plans', PET)).toMatchObject({ status: 'active' });
       expect(row('life_event_plans', MOVE)).toMatchObject({ status: 'active' });
       expect(h.toasts).toEqual({ success: ['Reopened'], error: [] });
+      const after = screen();
+      expect(allByName(after, 'Reopen', 'button')).toHaveLength(0);
+      expect(byName(planCard(after, 'New Pet'), 'Complete', 'button')).toBeTruthy();
+    });
+
+    it('CONTROL-4C84E3337A68 Archive asks first, naming the playbook, and a declined question archives nothing', async () => {
+      h.confirmAnswer = false;
+
+      await click(byName(planCard(screen(), 'Moving Home'), 'Archive', 'button'));
+
+      expect(server.asked).toEqual([{ title: 'Archive “Moving Home”?', body: 'It leaves this page with its checklist, and it can’t be brought back.' }]);
+      expect(server.calls).toEqual([]);
+      expect(row('life_event_plans', MOVE)).toMatchObject({ status: 'active' });
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      expect(has(screen(), 'Order moving boxes')).toBe(true);
+    });
+
+    it('CONTROL-4C84E3337A68 Archive, once confirmed, archives that playbook and it leaves the page with its checklist', async () => {
+      await click(byName(planCard(screen(), 'Moving Home'), 'Archive', 'button'));
+
+      expect(server.asked).toHaveLength(1);
+      expect(callsTo('setStatus')).toEqual([[MOVE, 'archived']]);
+      expect(row('life_event_plans', MOVE)).toMatchObject({ status: 'archived' });
+      expect(row('life_event_plans', PET)).toMatchObject({ status: 'completed' });
+      expect(h.toasts).toEqual({ success: ['Archived'], error: [] });
+      const after = screen();
+      expect(has(after, 'Order moving boxes')).toBe(false);
+      expect(allByName(after, 'Archive', 'button')).toHaveLength(1);
+      expect(byName(planCard(after, 'New Pet'), 'Archive', 'button')).toBeTruthy();
+    });
+
+    it('CONTROL-4C84E3337A68 an Archive the server refuses is reported and the playbook stays on the page', async () => {
+      setRole('parent', 'guest');
+
+      await click(byName(planCard(screen(), 'Moving Home'), 'Archive', 'button'));
+
+      expect(h.toasts).toEqual({ success: [], error: [GUEST_REFUSED] });
+      expect(row('life_event_plans', MOVE)).toMatchObject({ status: 'active' });
+      expect(has(screen(), 'Order moving boxes')).toBe(true);
     });
 
     it('CONTROL-4694AA215035 a step\'s tick marks an open step done and a done step open again', async () => {
@@ -669,6 +734,18 @@ describe('Life & Milestones', () => {
       expect(row('life_event_plan_items', BOXES)).toMatchObject({ is_done: true });
       expect(row('life_event_plan_items', VAN)).toMatchObject({ is_done: false });
       expect(h.toasts).toEqual({ success: [], error: [] });
+    });
+
+    it('CONTROL-4694AA215035 a tick shows on the page at once: the step is struck through and the count moves', async () => {
+      const before = screen();
+      expect(has(planCard(before, 'Moving Home'), '1/2 done')).toBe(true);
+
+      await click(tick(before, 'Order moving boxes'));
+
+      const after = screen();
+      expect(has(planCard(after, 'Moving Home'), '2/2 done')).toBe(true);
+      const title = nodes(tick(after, 'Order moving boxes')).find((node) => node.type === 'span' && text(node) === 'Order moving boxes');
+      expect(String(title!.props.className)).toContain('line-through');
     });
 
     it('CONTROL-4694AA215035 a tick the server refuses is reported and the step stays as it was', async () => {

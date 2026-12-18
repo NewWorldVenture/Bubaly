@@ -8872,6 +8872,8 @@
   "lifeEventsDetect.summerStartsInDays": "As férias de verão começam daqui a cerca de {days} dias; os campos de férias enchem primeiro.",
   "lifeEventsDetect.termStartsInDays": "{label} começa daqui a {days} dias.",
   "lifeEventsModule.addALabelAndA": "Adicione uma etiqueta e um valor",
+  "lifeEventsModule.archiveBody": "Desaparece desta página com a sua lista de passos e não pode ser recuperado.",
+  "lifeEventsModule.archiveNamed": "Arquivar «{name}»?",
   "lifeEventsModule.couldNotLoadLifeAnd": "Não foi possível carregar os dados de vida e marcos. Atualize e tente novamente.",
   "lifeEventsModule.couldNotStartThatPlaybook": "Não foi possível iniciar esse guia.",
   "lifeEventsModule.couldNotWorkOutWhatIsComingUp": "O Bubaly não conseguiu verificar o que está a chegar. Tente novamente.",

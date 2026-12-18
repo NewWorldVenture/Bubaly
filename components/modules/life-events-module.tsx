@@ -24,6 +24,7 @@ import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { forgetFactAction, saveFactAction, setFactPinnedAction } from '@/app/(app)/dashboard/knowledge/actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Textarea, Field, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -77,6 +78,7 @@ export function LifeEventsModule({
   const fmtFullDate = fmtFullDateIn(fmt);
   const { familyId, userId, role } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
 
   const { data: facts, loading: factsLoading, error: factsError, refresh: refreshFacts } = useRealtimeQuery<Fact>({
     table: 'family_facts', familyId, deps: [familyId],
@@ -94,6 +96,11 @@ export function LifeEventsModule({
   const loading = factsLoading || plansLoading || itemsLoading;
   const error = factsError || plansError || itemsError;
   const refresh = () => { void refreshFacts(); void refreshPlans(); void refreshItems(); };
+  // None of the three tables is in the realtime publication
+  // (lib/realtime/published-tables.ts), so nothing re-reads them for this
+  // page: a tick, a Complete, a pin or a new playbook was saved and the screen
+  // went on showing what it showed before, under a toast that said otherwise.
+  // Every write below re-reads what it changed before it reports.
 
   const [factModal, setFactModal] = useState<{ open: true; editing: Fact | null } | null>(null);
   const [startTemplate, setStartTemplate] = useState<string | null>(null);
@@ -128,8 +135,11 @@ export function LifeEventsModule({
     if (!startTemplate) return;
     setLaunching(true);
     const res = await launchLifeEventAction(startTemplate, eventDate);
+    if (!res.ok) { setLaunching(false); toastError(res.error ?? tr('lifeEventsModule.couldNotStartThatPlaybook')); return; }
+    // Start stays held until the new playbook is on the page, so a second tap
+    // cannot start a second one in the meantime.
+    await Promise.all([refreshPlans(), refreshItems()]);
     setLaunching(false);
-    if (!res.ok) { toastError(res.error ?? tr('lifeEventsModule.couldNotStartThatPlaybook')); return; }
     // Say what was actually written, from the server's own count — never a
     // generic "done" for work that may have been partly skipped.
     //
@@ -155,20 +165,36 @@ export function LifeEventsModule({
     // A server action, so the guest refusal is the server's (household-roles
     // N4-R1-SIBLING); it confirms the row it changed (Audit C1-S9-86).
     const res = await setLifeEventItemDoneAction(it.id, !it.is_done);
-    if (!res.ok) toastError(res.error ?? tr('errors.thatChangeWasNotSaved'));
+    if (!res.ok) { toastError(res.error ?? tr('errors.thatChangeWasNotSaved')); return; }
+    await refreshItems();
   }
   async function setPlanStatus(planId: string, status: 'active' | 'completed' | 'archived') {
     const res = await setLifeEventStatusAction(planId, status);
-    if (!res.ok) toastError(res.error ?? 'Could not update'); else success(status === 'archived' ? 'Archived' : status === 'completed' ? 'Marked complete' : 'Reopened');
+    if (!res.ok) { toastError(res.error ?? 'Could not update'); return; }
+    await refreshPlans();
+    success(status === 'archived' ? 'Archived' : status === 'completed' ? 'Marked complete' : 'Reopened');
+  }
+  // An archived playbook leaves this page and no screen brings it back, so the
+  // one tap that does it asks first.
+  async function archivePlan(p: Plan) {
+    if (!(await askConfirm({
+      title: tr('lifeEventsModule.archiveNamed', { name: p.title }),
+      body: tr('lifeEventsModule.archiveBody'),
+      confirmLabel: tr('lifeEvents.archive'),
+    }))) return;
+    await setPlanStatus(p.id, 'archived');
   }
   async function togglePin(f: Fact) {
     const res = await setFactPinnedAction(f.id, !f.is_pinned);
-    if (!res.ok) toastError(res.error);
+    if (!res.ok) { toastError(res.error); return; }
+    await refreshFacts();
   }
   async function removeFact(f: Fact) {
     if (!confirm(tr('lifeEventsModule.removeThis'))) return;
     const res = await forgetFactAction(f.id);
-    if (!res.ok) toastError(res.error); else success(tr('lifeEventsModule.removed'));
+    if (!res.ok) { toastError(res.error); return; }
+    await refreshFacts();
+    success(tr('lifeEventsModule.removed'));
   }
 
   if (loading) return <SkeletonList count={5} />;
@@ -317,7 +343,7 @@ export function LifeEventsModule({
                       {p.status !== 'completed'
                         ? <button onClick={() => setPlanStatus(p.id, 'completed')} className="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-muted hover:text-emerald-400"><CheckCircle2 className="h-3.5 w-3.5" /> {tr('lifeEvents.complete')}</button>
                         : <button onClick={() => setPlanStatus(p.id, 'active')} className="rounded-lg border border-border px-2 py-1 text-muted hover:text-fg">{tr('lifeEvents.reopen')}</button>}
-                      <button onClick={() => setPlanStatus(p.id, 'archived')} aria-label={tr('lifeEvents.archive')} className="rounded-lg border border-border p-1.5 text-muted hover:text-fg"><Archive className="h-3.5 w-3.5" /></button>
+                      <button onClick={() => archivePlan(p)} aria-label={tr('lifeEvents.archive')} className="rounded-lg border border-border p-1.5 text-muted hover:text-fg"><Archive className="h-3.5 w-3.5" /></button>
                     </div>}
                   </div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-muted/10">
@@ -369,7 +395,12 @@ export function LifeEventsModule({
         <FactModal
           familyId={familyId} userId={userId} editing={factModal.editing}
           onClose={() => setFactModal(null)}
-          onSaved={() => { setFactModal(null); success(factModal.editing ? 'Updated' : 'Saved'); }}
+          onSaved={async () => {
+            const edited = Boolean(factModal.editing);
+            setFactModal(null);
+            await refreshFacts();
+            success(edited ? 'Updated' : 'Saved');
+          }}
           onError={toastError}
         />
       )}
@@ -407,7 +438,7 @@ function StartModal({ template, launching, initialDate, onClose, onLaunch }: {
 }
 
 function FactModal({ familyId, userId, editing, onClose, onSaved, onError }: {
-  familyId: string; userId: string | null; editing: Fact | null; onClose: () => void; onSaved: () => void; onError: (m: string) => void;
+  familyId: string; userId: string | null; editing: Fact | null; onClose: () => void; onSaved: () => void | Promise<void>; onError: (m: string) => void;
 }) {
   const tr = useTranslations();
   const [label, setLabel] = useState(editing?.label ?? '');
@@ -424,7 +455,7 @@ function FactModal({ familyId, userId, editing, onClose, onSaved, onError }: {
     });
     setSaving(false);
     if (!res.ok) { onError(res.error); return; }
-    onSaved();
+    await onSaved();
   }
   return (
     // A person typing here is telling Bubaly, not Bubaly learning — and the
