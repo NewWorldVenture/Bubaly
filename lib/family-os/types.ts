@@ -21,9 +21,10 @@ export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
 /**
  * Where a communication identity stands. Spec §13: never show an address or
  * number as active until the provider confirms it. The demo never provisions
- * anything, so every identity it builds is `demo`.
+ * anything, so every identity it builds is `demo`. A real family's identity is
+ * `not_set_up` until provisioning starts (the real-families work owns that).
  */
-export type IdentityStatus = 'demo' | 'pending' | 'active' | 'failed';
+export type IdentityStatus = 'demo' | 'not_set_up' | 'pending' | 'active' | 'failed';
 export type CommIdentity = { kind: 'email' | 'phone'; value: string | null; status: IdentityStatus };
 
 export type FamilyMember = {
@@ -113,8 +114,8 @@ export type Notification = {
   toMemberId: string;
   channel: 'in_app';
   body: string;
-  /** Only `demo_recorded` exists today: nothing left the system. */
-  delivery: 'demo_recorded';
+  /** In-app only today, so nothing leaves the system either way. `demo_recorded` is the demo store's; `recorded` is a real family's. */
+  delivery: 'demo_recorded' | 'recorded';
 };
 
 export type WorkflowState = 'received' | 'awaiting_approval' | 'completed' | 'rejected' | 'expired' | 'failed' | 'refused';

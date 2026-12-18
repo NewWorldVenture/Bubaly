@@ -1,7 +1,7 @@
 // Storage port for the Family OS slice, plus the in-memory adapter the demo and
-// tests use. A Supabase adapter (roadmap phase 1) implements the same port over
-// families / family_members / calendar_events / approval_requests, where RLS
-// adds the database's own tenant check on top of the one here.
+// tests use. lib/family-os/supabase-store.ts implements the same port over
+// families / family_members / calendar_events and the family_os_* tables, where
+// RLS and triggers add the database's own tenant check on top of the one here.
 //
 // Every method takes the family id first and checks it against the record, so
 // tenant isolation does not depend on each caller remembering a filter.
@@ -15,6 +15,8 @@ export class TenantMismatchError extends Error {
 }
 
 export interface FamilyOsStore {
+  /** Which calendar this store writes to: `demo` (in memory) or `bubaly` (the family's real Bubaly calendar). */
+  readonly provider: CalendarEvent['provider'];
   getFamily(familyId: string): Promise<Family | null>;
   /** Events between two instants. `memberId` narrows to what that member owns or attends. */
   listEvents(familyId: string, range: { from: string; to: string }, memberId?: string): Promise<CalendarEvent[]>;
@@ -37,6 +39,7 @@ const overlaps = (e: CalendarEvent, from: string, to: string) => Date.parse(e.st
 const clone = <T>(value: T): T => structuredClone(value);
 
 export class InMemoryFamilyOsStore implements FamilyOsStore {
+  readonly provider = 'demo' as const;
   private families = new Map<string, Family>();
   private events = new Map<string, CalendarEvent>();
   private approvals = new Map<string, Approval>();
