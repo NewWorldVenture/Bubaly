@@ -758,6 +758,35 @@ export function messageTitle(message: FrontDeskMessage): string {
 }
 
 /**
+ * Match a replacement clock only when the notice states both old and new
+ * clocks and an unambiguous date. Other pickup changes stay in the inbox.
+ */
+export function schoolPickupMove(message: FrontDeskMessage, classification: FrontDeskClassification) {
+  if (classification.domain !== 'school') return undefined;
+  const text = textOf(message);
+  if (!/\b(?:pick[ -]?ups?|dismissal)\b/i.test(text) ||
+      !/\b(?:move[ds]?|change[ds]?|reschedul\w*|now|instead|cancel\w*|postpon\w*|new (?:time|date))\b/i.test(text)) return undefined;
+  const dates = [ISO_DATE, MONTH_FIRST, DAY_FIRST, NUMERIC_DATE].flatMap((pattern) =>
+    [...text.matchAll(new RegExp(pattern.source, pattern.flags + 'g'))],
+  );
+  if (dates.length !== 1 || !classification.date) return null;
+  const dateMatch = dates[0];
+  const clauses = text.split(/[\n;!?]|\.(?=\s+[A-Z])/);
+  const pickupClauses = clauses.filter(clause => /\b(?:pick[ -]?up|dismissal)\b[^\n;!?]{0,50}\b(?:moved|changed|rescheduled)\s+from\s+/i.test(clause));
+  if (pickupClauses.length !== 1 || !pickupClauses[0].includes(dateMatch[0])) return null;
+  const pair = /\b(?:moved|changed|rescheduled)\s+from\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)|(?:1[3-9]|2[0-3]):[0-5]\d)\s+to\s+(\d{1,2}(?::\d{2})?\s*(?:am|pm)|(?:1[3-9]|2[0-3]):[0-5]\d)(?![\p{L}\p{N}:])/iu.exec(pickupClauses[0]);
+  if (!pair) return null;
+  // A stated timezone or another clock belongs in human review unless the
+  // clause can be read wholly as the household's wall clock.
+  const rest = pickupClauses[0].replace(dateMatch[0], '').replace(pair[0], '');
+  if (/\d:\d|\b(?:UTC|GMT|[ECMP][DS]T|[ECMP]T|time zone)\b|\b(?:am|pm)\s+(?:or|and)\b|[+-]\d{2}:?\d{2}\b/i.test(rest)) return null;
+  const oldTime = extractTime(pair[1]);
+  const newTime = extractTime(pair[2]);
+  if (!oldTime || !newTime || oldTime === newTime) return null;
+  return { oldLocal: `${classification.date}T${oldTime}:00`, newLocal: `${classification.date}T${newTime}:00` };
+}
+
+/**
  * Turn a classification into ONE proposal, or null when there is nothing
  * honest to propose (no domain, or a message with no words to title a row with).
  *
@@ -775,7 +804,7 @@ export function buildProposal(
   message: FrontDeskMessage,
   classification: FrontDeskClassification,
 ): FrontDeskProposal | null {
-  if (!classification.domain) return null;
+  if (!classification.domain || schoolPickupMove(message, classification) !== undefined) return null;
   const subject = messageTitle(message);
   if (!subject) return null;
 

@@ -33,10 +33,8 @@ type Call = Tables<'call_logs'> & { contact?: Tables<'family_contacts'> | null }
  */
 export type FrontDeskChannel = {
   phone_number: string | null;
-  email_local: string | null;
   provisioning_status: string;
   ai_concierge_enabled: boolean;
-  forward_to_phone: string | null;
 };
 
 /** A voice row the Contact Center filed (`family_inbox_messages`, 0214). */
@@ -143,8 +141,9 @@ function fmtDuration(secs: number | null) {
  * and arrive as props, including which of them failed — `unavailable` renders a
  * retryable notice rather than an empty list that would read as "no calls".
  */
-export function FrontDeskModule({ channel, voice, counts, unavailable }: {
+export function FrontDeskModule({ channel, familyEmail, voice, counts, unavailable }: {
   channel: FrontDeskChannel | null;
+  familyEmail: string | null;
   voice: FrontDeskVoiceMessage[];
   counts: FrontDeskCounts;
   unavailable?: FrontDeskUnavailable;
@@ -266,6 +265,11 @@ export function FrontDeskModule({ channel, voice, counts, unavailable }: {
                       ? tr('frontDesk.aNumberHasBeenRequested')
                       : tr('frontDesk.setOneUpInTheContactCenter')}
                 </p>
+                {familyEmail && (
+                  <p className="mt-2 break-all text-xs text-muted">
+                    {tr('contactCenter.familyEmailAddress')}: <span className="select-all font-medium text-fg">{familyEmail}</span>
+                  </p>
+                )}
               </div>
               <Link href="/dashboard/contact-center"
                 className={cn('flex-shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
