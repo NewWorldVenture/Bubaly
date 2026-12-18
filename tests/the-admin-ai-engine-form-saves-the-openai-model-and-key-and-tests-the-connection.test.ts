@@ -226,4 +226,49 @@ describe('the admin AI engine form', () => {
     expect(text(tree)).toContain('unknown');
     expect(byName(tree, 'Test connection', 'button').props.disabled).toBe(false);
   });
+  it('CONTROL-8CBE65AB9D27 the Save AI engine button says a save that cannot reach the server failed and is usable again', async () => {
+    let tree = screen();
+    actions.saveAIConfigAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(post(tree, { openaiKey: 'sk-offline-key' })).resolves.toBeUndefined();
+    await settle();
+    tree = screen();
+    expect(sent().get('openaiKey')).toBe('sk-offline-key');
+    const save = byName(tree, 'Save AI engine', 'button');
+    expect(save.props.disabled).toBe(false);
+    expect(h.toasts.error).toEqual([t('actions.couldNotSaveAiSettings')]);
+    expect(t('actions.couldNotSaveAiSettings')).toBe('Could not save AI settings.');
+    expect(h.toasts.success).toEqual([]);
+  });
+
+  it('CONTROL-DEDE7C083B45 CONTROL-CC8DBFDA845B a saved change clears the earlier test result, which described the old settings', async () => {
+    let tree = screen();
+    actions.testAIConnectionAction.mockResolvedValueOnce({ ok: true, model: 'gpt-4o-mini', reply: 'OK', latencyMs: 300 });
+    await click(byName(tree, 'Test connection', 'button'));
+    tree = screen();
+    expect(text(tree)).toContain('Connection OK');
+
+    change(field(tree, 'Model', 'select'), 'o4-mini');
+    tree = screen();
+    await post(tree, { openaiKey: 'sk-replacement-key' });
+    await settle();
+    tree = screen();
+    expect(sent().get('model')).toBe('o4-mini');
+    expect(h.toasts.success).toEqual(['AI engine updated']);
+    expect(text(tree)).not.toContain('Connection OK');
+    expect(text(tree)).not.toContain('gpt-4o-mini replied');
+    expect(byName(tree, 'Test connection', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-DEDE7C083B45 a refused save keeps the earlier test result, since nothing changed', async () => {
+    let tree = screen();
+    actions.testAIConnectionAction.mockResolvedValueOnce({ ok: true, model: 'gpt-4o-mini', reply: 'OK', latencyMs: 300 });
+    await click(byName(tree, 'Test connection', 'button'));
+    actions.saveAIConfigAction.mockResolvedValueOnce({ ok: false, error: 'Nope.' });
+    tree = screen();
+    await post(tree, { openaiKey: 'sk-refused' });
+    await settle();
+    tree = screen();
+    expect(h.toasts.error).toEqual(['Nope.']);
+    expect(text(tree)).toContain('Connection OK');
+  });
 });
