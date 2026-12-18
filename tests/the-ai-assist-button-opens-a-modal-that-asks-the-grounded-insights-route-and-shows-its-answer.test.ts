@@ -222,4 +222,78 @@ describe('the AI Assist button and its modal', () => {
     expect(text(dialog(tree))).toContain('Network error. Please try again.');
     expect(generateButton(tree).props.disabled).toBe(false);
   });
+  it('CONTROL-3F1579B1B3E0 Generate says the AI is unavailable, not Network error, when the route fails without a JSON answer', async () => {
+    // A gateway timeout or a platform 5xx page: the request reached the server,
+    // but the body is not JSON.
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 504, json: async () => { throw new SyntaxError('Unexpected token <'); } });
+    const props: Props = { kind: 'billing' };
+    let tree = screen(props);
+    await click(byName(tree, 'AI finance insight', 'button'));
+    tree = screen(props);
+    await click(generateButton(tree));
+    tree = screen(props);
+    expect(text(dialog(tree))).toContain('AI is unavailable right now.');
+    expect(text(dialog(tree))).not.toContain('Network error');
+    expect(generateButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-7410A6BA6156 a reply that arrives after the modal was closed and reopened does not land in the new modal', async () => {
+    let late!: (value: Reply) => void;
+    fetchMock.mockImplementationOnce(() => new Promise<Reply>((resolve) => { late = resolve; }));
+    const props: Props = { kind: 'billing' };
+    let tree = screen(props);
+    await click(byName(tree, 'AI finance insight', 'button'));
+    tree = screen(props);
+    change(nodes(dialog(tree)).filter((node) => node.type === 'textarea')[0], 'old question about rent');
+    tree = screen(props);
+    const running = (generateButton(tree).props.onClick as () => Promise<void>)();
+    tree = screen(props);
+    expect(generateButton(tree).props.disabled).toBe(true);
+
+    (dialog(tree).props.onClose as () => void)();
+    tree = screen(props);
+    expect(dialogs(tree)).toHaveLength(0);
+    await click(byName(tree, 'AI finance insight', 'button'));
+    tree = screen(props);
+    // The reopened modal is ready for a new question, not stuck on the old one.
+    expect(generateButton(tree).props.disabled).toBe(false);
+    expect(text(generateButton(tree))).toContain('Generate');
+
+    late(reply(200, { text: 'Rent is 41% of spending.' }));
+    await running;
+    tree = screen(props);
+    expect(text(dialog(tree))).not.toContain('Rent is 41% of spending.');
+    expect(text(dialog(tree))).toContain('Grounded in your family’s own data.');
+  });
+
+  it('CONTROL-3A173916550F reopening a no-question kind while its first request runs shows only the newest answer and keeps Thinking until it lands', async () => {
+    let first!: (value: Reply) => void;
+    let second!: (value: Reply) => void;
+    fetchMock
+      .mockImplementationOnce(() => new Promise<Reply>((resolve) => { first = resolve; }))
+      .mockImplementationOnce(() => new Promise<Reply>((resolve) => { second = resolve; }));
+    const props: Props = { kind: 'notifications' };
+    let tree = screen(props);
+    const opening = (byName(tree, 'AI digest', 'button').props.onClick as () => void)();
+    tree = screen(props);
+    (dialog(tree).props.onClose as () => void)();
+    tree = screen(props);
+    (byName(tree, 'AI digest', 'button').props.onClick as () => void)();
+    tree = screen(props);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    first(reply(200, { text: 'Stale digest.' }));
+    await opening;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    tree = screen(props);
+    expect(text(dialog(tree))).not.toContain('Stale digest.');
+    expect(generateButton(tree).props.disabled).toBe(true);
+    expect(text(generateButton(tree))).toContain('Thinking…');
+
+    second(reply(200, { text: 'Fresh digest.' }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    tree = screen(props);
+    expect(text(dialog(tree))).toContain('Fresh digest.');
+    expect(generateButton(tree).props.disabled).toBe(false);
+  });
 });
