@@ -578,6 +578,16 @@ export interface Database {
         { id?: string; family_id: string; member_id?: string | null; category?: string; label: string; value: string; notes?: string | null; is_pinned?: boolean; source?: string; confidence?: number | null; expires_at?: string | null; created_by?: string | null },
         Partial<{ member_id: string | null; category: string; label: string; value: string; notes: string | null; is_pinned: boolean; confidence: number | null; expires_at: string | null }>
       >;
+      // 0487, digital twin memory (lib/family-os/memory). `embedding` is pgvector's
+      // text form ('[0.1,…]', 384 values) as PostgREST reads and writes it.
+      // family_id, owner_member_id, source and created_by are pinned by the
+      // member_memory_keeps_its_place trigger, so the Update shape omits them;
+      // confirmed_by/confirmed_at are stamped by that trigger.
+      member_memories: T<
+        { id: string; family_id: string; owner_member_id: string | null; subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding: string | null; embedding_model: string | null; confidence: number; source: 'user' | 'agent' | 'import'; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; supersedes_id: string | null; expires_at: string | null; confirmed_by: string | null; confirmed_at: string | null; created_by: string | null; last_recalled_at: string | null } & Stamps,
+        { id?: string; family_id: string; owner_member_id?: string | null; subject_member_id?: string | null; scope?: 'family' | 'private' | 'guardians'; category: string; content: string; embedding?: string | null; embedding_model?: string | null; confidence?: number; source?: 'user' | 'agent' | 'import'; consent_state?: 'confirmed' | 'proposed' | 'rejected'; is_sensitive?: boolean; agent_ids?: string[]; supersedes_id?: string | null; expires_at?: string | null; created_by?: string | null; last_recalled_at?: string | null },
+        Partial<{ subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding: string | null; embedding_model: string | null; confidence: number; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; expires_at: string | null; last_recalled_at: string | null }>
+      >;
       // `expires_at` is 0268: a suggestion offered with a deadline keeps it
       // through acceptance, rather than becoming a permanent fact.
       family_playbook_suggestions: T<
@@ -2794,6 +2804,15 @@ export interface Database {
           p_kind: 'event' | 'reminder'; p_container: string; p_external: string; p_fields: Json; p_hash: string };
         Returns: Json;
       };
+      // 0487: semantic recall over member_memories. security invoker, so RLS
+      // decides what it can return; exact cosine ranking within one family and
+      // one embedding model. `p_embedding` is pgvector's text form.
+      match_member_memories: {
+        Args: { p_family_id: string; p_embedding: string; p_model: string; p_agent?: string | null; p_limit?: number; p_min_similarity?: number };
+        Returns: { id: string; family_id: string; owner_member_id: string | null; subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding_model: string | null; confidence: number; source: 'user' | 'agent' | 'import'; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; supersedes_id: string | null; expires_at: string | null; confirmed_by: string | null; confirmed_at: string | null; created_by: string | null; created_at: string; updated_at: string; last_recalled_at: string | null; similarity: number }[];
+      };
+      // 0487: stamps last_recalled_at on rows the caller may read; returns how many.
+      touch_member_memories: { Args: { p_family_id: string; p_ids: string[] }; Returns: number };
       count_family_ai_requests_month: {
         Args: { p_family_id: string; p_month_start: string };
         Returns: number;
