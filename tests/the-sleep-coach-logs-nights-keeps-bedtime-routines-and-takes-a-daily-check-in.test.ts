@@ -293,6 +293,37 @@ describe('the sleep coach page', () => {
     expect(allByName(logged, t('sleep.logLastNight'), 'button')).toHaveLength(1);
   });
 
+  it('CONTROL-C91DB5C6AA50 the bar\'s delete button is named for its night and reachable without a mouse', async () => {
+    db.seed('sleep_logs', [night('pat-13', PAT.id, '2026-10-13', 480), night('pat-14', PAT.id, TODAY, 420)]);
+    const tree = await mount();
+    const buttons = allByName(tree, /^Delete night /, 'button');
+    expect(buttons.map((button) => button.props['aria-label'])).toEqual(['Delete night 2026-10-13', `Delete night ${TODAY}`]);
+    for (const button of buttons) {
+      const classes = String(button.props.className).split(/\s+/);
+      // Never display:none, which takes it out of the tab order and off a touch screen.
+      expect(classes).not.toContain('hidden');
+      // Shown by default (phones), faded only where there is room AND a hover to bring it back...
+      expect(classes).toContain('opacity-100');
+      expect(classes.filter((name) => name.endsWith('opacity-0'))).toEqual(['sm:opacity-0']);
+      expect(classes).toContain('sm:group-hover:opacity-100');
+      // ...and brought back by keyboard focus and on any touch screen.
+      expect(classes).toContain('focus-visible:opacity-100');
+      expect(classes).toContain('coarse:opacity-100');
+      expect(button.props.type).toBe('button');
+    }
+  });
+
+  it('the bedtime label is a whole, capitalised label in every language, and the routine card keeps its own fragment', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const locale of ['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT']) {
+      const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
+      expect(catalogue['sleep.lightsOutLabel'], locale).toMatch(/^\p{Lu}\p{L}/u);
+      expect(catalogue['sleep.lightsOut'], locale).toMatch(/^· /);
+    }
+    db.seed('bedtime_routines', [ROUTINE]);
+    expect(has(await mount(), `Work nights ${t('sleep.lightsOut')} 22:30`)).toBe(true);
+  });
+
   it('CONTROL-C91DB5C6AA50 the bar\'s delete button asks first, then removes that night from the database and the chart', async () => {
     db.seed('sleep_logs', [night('pat-13', PAT.id, '2026-10-13', 480), night('pat-14', PAT.id, TODAY, 420)]);
     const tree = await mount();
@@ -466,6 +497,9 @@ describe('the "Log a night" dialog', () => {
   it('CONTROL-318FF66AC1FA the lights-out box takes the bedtime, on the family\'s clock', async () => {
     const opened = await openLog();
     const box = named(opened, 'bedtime');
+    // Its label is a whole label, not the routine card's "· lights out" fragment.
+    expect(t('sleep.lightsOutLabel')).toBe('Lights out');
+    expect(field(opened, 'Lights out')).toBe(box);
     expect(box.props).toMatchObject({ type: 'datetime-local', defaultValue: '2026-10-13T21:30' });
     await typeAndSave(opened, box, '2026-10-13T22:45');
     expect(rowsOf('sleep_logs')[0]).toMatchObject({ bedtime: '2026-10-14T02:45:00.000Z', wake_time: '2026-10-14T11:00:00.000Z', duration_min: 495, sleep_date: TODAY });
@@ -659,6 +693,7 @@ describe('the bedtime routine dialog', () => {
   it('CONTROL-A88EF7A32C47 the lights-out box sets the target bedtime shown on the card', async () => {
     const opened = await openNew();
     const box = named(opened, 'target_bedtime');
+    expect(field(opened, 'Lights out')).toBe(box);
     expect(box.props).toMatchObject({ type: 'time', defaultValue: '22:00' });
     await typeAndSave(opened, box, '23:15');
     expect(rowsOf('bedtime_routines')[0]).toMatchObject({ target_bedtime: '23:15', target_wake: '07:00' });
