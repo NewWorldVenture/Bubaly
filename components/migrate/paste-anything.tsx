@@ -150,7 +150,7 @@ export function PasteAnything({ familyId, timeZone, open: openByDefault = false 
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-2 pl-6 text-[11px] text-muted">
                     {row.kind === 'event' && row.startsAt && !row.pickedDay && <span>{fmtDateTime(row.startsAt)}</span>}
-                    {row.kind !== 'grocery' && !row.startsAt && row.day && !row.pickedDay && <span>{fmtDate(row.day, 'PP')}</span>}
+                    {row.kind !== 'grocery' && !row.startsAt && row.day && !row.pickedDay && <span>{fmtDate(row.day, 'EEE, MMM d')}</span>}
                     {row.kind === 'grocery' && row.quantity && <span>{tr('migratePaste.quantity', { quantity: row.quantity })}</span>}
                     {row.yearGuessed && <span className="text-amber-600">{tr('migratePaste.checkTheYear')}</span>}
                     {row.needsDate && <span className="text-amber-600">{tr('migratePaste.dateNotRead')}</span>}
