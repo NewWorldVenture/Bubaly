@@ -84,6 +84,9 @@ export const MARKETING_SCOPE = [
   // while its sibling was caught, because one is read with `t` and the other
   // with `tr`.
   'aiShowcase', 'blogShareButtons', 'contact', 'contactForm', 'planOutcomes',
+  // The one-plan pricing copy (NEXT_PUBLIC_BUBALY_SINGLE_PLAN), left out when it
+  // shipped, which put raw keys on the live /pricing page.
+  'pricingSinglePlan',
   'pricingContent', 'pricingPricingContent', 'shareButtons', 'socialProof',
   'switching', 'trustStrip',
   // `consentUi` is reached ONLY through the CONSENT_UI table in
