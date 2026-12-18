@@ -575,3 +575,64 @@ describe('the AI reconnect draft', () => {
     expect(text(after)).toContain('Second try');
   });
 });
+
+describe('what a member is told when something does not go through', () => {
+  it('CONTROL-0E3B13079452 a log that succeeds on the second try takes the first try’s error off the screen', async () => {
+    actions.logInteractionAction.mockRejectedValueOnce(new Error('Could not log that interaction.'));
+    const composer = await openComposer();
+    await send(composer, [[field(composer, t('contactTimeline.whatHappenedEGSundayDinner')), 'Walk in the park']]);
+    const refused = screen();
+    expect(alerts(refused)).toEqual(['Could not log that interaction.']);
+
+    const retry = form(refused);
+    await send(retry, [[field(retry, t('contactTimeline.whatHappenedEGSundayDinner')), 'Walk in the park']]);
+    expect(actions.logInteractionAction).toHaveBeenCalledTimes(2);
+    const after = screen();
+    expect(forms(after)).toHaveLength(0);
+    expect(alerts(after)).toEqual([]);
+  });
+
+  it('CONTROL-34366635601F a title of only spaces is refused on the screen instead of closing the composer with nothing saved', async () => {
+    const composer = await openComposer();
+    const title = field(composer, t('contactTimeline.whatHappenedEGSundayDinner'));
+    expect(title.props.name).toBe('title');
+    await send(composer, [[title, '   ']]);
+    // The action returns without saving when the trimmed title is empty, so
+    // sending it and closing would look exactly like a saved touch.
+    expect(actions.logInteractionAction).not.toHaveBeenCalled();
+    const after = screen();
+    expect(forms(after)).toHaveLength(1);
+    expect(alerts(after)).toEqual(['A title is required.']);
+
+    const retry = form(after);
+    await send(retry, [[field(retry, t('contactTimeline.whatHappenedEGSundayDinner')), '  Tea  ']]);
+    expect(logged().title).toBe('  Tea  ');
+    const saved = screen();
+    expect(forms(saved)).toHaveLength(0);
+    expect(alerts(saved)).toEqual([]);
+  });
+
+  it('CONTROL-4E3492FFF496 a draft request that never reaches the server shows an error with Try again, not the route’s error page', async () => {
+    actions.draftReconnectMessageAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(screen(), 'Draft a message with AI', 'button'));
+    expect(x.escaped).toEqual([]);
+    const failed = screen();
+    expect(alerts(failed)).toEqual(['Could not draft a message. Please try again.']);
+    const retry = byName(failed, 'Try again', 'button');
+    expect(retry.props.disabled).toBe(false);
+    await click(retry);
+    const after = screen();
+    expect(alerts(after)).toEqual([]);
+    expect(text(after)).toContain('A warm hello');
+  });
+
+  it('CONTROL-245F42C331BE a regenerate that never reaches the server shows the error in place of the old draft', async () => {
+    const open = await openDraft();
+    actions.draftReconnectMessageAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(open, 'Regenerate', 'button'));
+    expect(x.escaped).toEqual([]);
+    const failed = screen();
+    expect(alerts(failed)).toEqual(['Could not draft a message. Please try again.']);
+    expect(byName(failed, 'Try again', 'button').props.disabled).toBe(false);
+  });
+});
