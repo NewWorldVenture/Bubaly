@@ -5,7 +5,7 @@
 // the next events and assembles a coordinated, one-tap prep bundle per moment
 // (leave-by, packing, snacks, weather, budget, photos), remembering what's done.
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -108,6 +108,15 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
   // names (setMomentPrepDoneAction merges it server-side) and never this list.
   const [taps, setTaps] = useState<Record<string, string[]>>({});
   const done = useMemo(() => ({ ...(savedTicks ?? {}), ...taps }), [savedTicks, taps]);
+  // The ticks as they stand NOW, for the handlers. A handler is a closure over
+  // the render it was tapped in, and "Add" / "Remind" tick their step only
+  // after an await, and the toast's Undo later still: read from that render,
+  // `done` and `taps` are stale, so the follow-up tick wrote the old list over
+  // a step ticked in the meantime, and Undo saw its step as never ticked and
+  // left it ticked. So the handlers read this, and change one step at a time.
+  const latest = useRef(done);
+  useEffect(() => { latest.current = done; }, [done]);
+  const isDone = (eventId: string, itemId: string) => (latest.current[eventId] ?? []).includes(itemId);
   const [pending, setPending] = useState<Set<string>>(new Set()); // `${eventId}:${itemId}` in flight
   // Real forecast for the family's default location — so weather-sensitive moments
   // say exactly what to pack ("Rain likely 70% — umbrellas") instead of a generic
@@ -142,17 +151,25 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
   // One-glance tally for the summary strip.
   const summary = useMemo(() => summarizeMoments(moments, done, clashes), [moments, done, clashes]);
 
+  /** Show ONE step of one event as done or not, leaving every other tick as it is now. */
+  function showStep(eventId: string, itemId: string, on: boolean) {
+    const apply = (list: string[]) => (on ? (list.includes(itemId) ? list : [...list, itemId]) : list.filter((i) => i !== itemId));
+    latest.current = { ...latest.current, [eventId]: apply(latest.current[eventId] ?? []) };
+    setTaps((cur) => ({ ...cur, [eventId]: apply(cur[eventId] ?? savedTicks?.[eventId] ?? []) }));
+  }
+
+  /** Save ONE step; if the save fails, put back that step alone. */
+  async function setStep(eventId: string, itemId: string, nowDone: boolean) {
+    showStep(eventId, itemId, nowDone);
+    const res = await setMomentPrepDoneAction({ eventId, stepId: itemId, done: nowDone });
+    if (!res.ok) { showStep(eventId, itemId, !nowDone); toastError(res.error ?? 'Could not save'); }
+  }
+
   async function toggle(eventId: string, itemId: string) {
     // `done` is empty because the read failed, not because nothing is ticked, so
     // "is this step done?" — and with it which way this tap goes — is unknown.
     if (prepFailed) return toastError(t('momentsView.couldNotLoadYourPrepSteps'));
-    const current = done[eventId] ?? [];
-    const nowDone = !current.includes(itemId);
-    const next = nowDone ? [...current, itemId] : current.filter((i) => i !== itemId);
-    const prev = taps;
-    setTaps({ ...taps, [eventId]: next });
-    const res = await setMomentPrepDoneAction({ eventId, stepId: itemId, done: nowDone });
-    if (!res.ok) { setTaps(prev); toastError(res.error ?? 'Could not save'); }
+    await setStep(eventId, itemId, !isDone(eventId, itemId));
   }
 
   async function addToList(event: MomentEvent, item: PrepItem) {
@@ -169,7 +186,7 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
         onClick: () => {
           void removeMomentGroceryAction({ ids }).then((r) => {
             if (!r.ok) toastError(r.error ?? 'Could not undo');
-            else if (!prepFailed && (done[event.id] ?? []).includes(item.id)) void toggle(event.id, item.id);
+            else if (!prepFailed && isDone(event.id, item.id)) void setStep(event.id, item.id, false);
           }).catch((error: unknown) => {
             // As in routines: a rejection used to leave "Undo" looking done — a
             // silent no-op over items still on the list. Audit C1-S9-74.
@@ -182,7 +199,7 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
       success(t('momentsView.alreadyOnYourList'));
     }
     // The items really were added; the tick is the part we must not guess at.
-    if (!prepFailed && !(done[event.id] ?? []).includes(item.id)) void toggle(event.id, item.id);
+    if (!prepFailed && !isDone(event.id, item.id)) void setStep(event.id, item.id, true);
   }
 
   async function remind(event: MomentEvent, item: PrepItem, leaveByISO: string | null) {
@@ -198,7 +215,7 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
     setPending((p) => { const n = new Set(p); n.delete(key); return n; });
     if (!res.ok) return toastError(res.error ?? 'Could not set reminder');
     success(t('momentsView.reminderSet'));
-    if (!prepFailed && !(done[event.id] ?? []).includes(item.id)) void toggle(event.id, item.id);
+    if (!prepFailed && !isDone(event.id, item.id)) void setStep(event.id, item.id, true);
   }
 
   return (

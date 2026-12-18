@@ -306,3 +306,59 @@ describe('a moment card', () => {
     expect(byName(tree, `Open: ${FORECAST}`, 'a')).toBe(link);
   });
 });
+
+describe('taps that overlap', () => {
+  it('Undo after "Add 3" takes the snacks off the list and unticks the step it ticked', async () => {
+    await click(rowButton(screen(), SNACKS, /^Add 3$/));
+    expect(box(screen(), SNACKS).props['aria-pressed']).toBe(true);
+    expect(spy.actions.map((a) => a.label)).toEqual(['Undo']);
+
+    spy.actions[0].onClick();
+    await settle();
+    await settle();
+    expect(spy.removeGroceries).toHaveBeenCalledWith({ ids: ['g1', 'g2', 'g3'] });
+    // The tick "Add 3" made is taken back with the items: saved and on screen.
+    expect(spy.save).toHaveBeenLastCalledWith({ eventId: 'evt-soccer', stepId: 'shop', done: false });
+    const tree = screen();
+    expect(box(tree, SNACKS).props['aria-pressed']).toBe(false);
+    expect(text(count(tree)!)).toBe('0/5');
+  });
+
+  it('a step ticked while "Add 3" is still running stays ticked when the add lands', async () => {
+    const add = deferred<{ ok: boolean; added: number; ids: string[] }>();
+    spy.addGroceries.mockReturnValueOnce(add.promise);
+    const running = (rowButton(screen(), SNACKS, /^Add 3$/).props.onClick as () => Promise<void>)();
+
+    // Meanwhile the family ticks the kit.
+    await click(box(screen(), PACK));
+    expect(box(screen(), PACK).props['aria-pressed']).toBe(true);
+
+    add.resolve({ ok: true, added: 3, ids: ['g1', 'g2', 'g3'] });
+    await running;
+    await settle();
+    const tree = screen();
+    expect(spy.save.mock.calls.map(([input]) => input)).toEqual([
+      { eventId: 'evt-soccer', stepId: 'pack', done: true },
+      { eventId: 'evt-soccer', stepId: 'shop', done: true },
+    ]);
+    expect(box(tree, PACK).props['aria-pressed']).toBe(true);
+    expect(box(tree, SNACKS).props['aria-pressed']).toBe(true);
+    expect(text(count(tree)!)).toBe('2/5');
+  });
+
+  it('a failed tick puts back only its own step, not one ticked while it was saving', async () => {
+    const first = deferred<{ ok: boolean; error?: string }>();
+    spy.save.mockReturnValueOnce(first.promise);
+    const running = (box(screen(), PACK).props.onClick as () => Promise<void>)();
+
+    await click(box(screen(), PHOTOS));
+    first.resolve({ ok: false, error: 'Preferences are busy' });
+    await running;
+    await settle();
+    const tree = screen();
+    expect(h.toasts.error).toEqual(['Preferences are busy']);
+    expect(box(tree, PACK).props['aria-pressed']).toBe(false);
+    expect(box(tree, PHOTOS).props['aria-pressed']).toBe(true);
+    expect(text(count(tree)!)).toBe('1/5');
+  });
+});

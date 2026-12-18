@@ -62,6 +62,14 @@ vi.mock('react', async (original) => ({
     }];
   },
   useMemo: (fn: () => unknown) => fn(),
+  // MomentsView keeps the latest ticks in a ref, synced by an effect: a ref is
+  // one slot like the state above, and the effect runs as the render ends.
+  useRef: (initial: unknown) => {
+    const index = state.cursor++;
+    if (!(index in state.slots)) state.slots[index] = { current: initial };
+    return state.slots[index];
+  },
+  useEffect: (effect: () => void) => { effect(); },
 }));
 
 vi.mock('@/app/(app)/dashboard/moment-actions', () => ({
