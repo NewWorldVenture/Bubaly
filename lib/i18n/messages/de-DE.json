@@ -12224,6 +12224,8 @@
   "registrationClient.advisory": "Hinweis",
   "registrationClient.cancel": "Abbrechen",
   "registrationClient.delete": "Löschen",
+  "registrationClient.deleteThisInspection": "Diese Hauptuntersuchung löschen?",
+  "registrationClient.deleteThisRegistration": "Diese Zulassung löschen?",
   "registrationClient.edit": "Bearbeiten",
   "registrationClient.expires": "Läuft ab",
   "registrationClient.fail": "Fehlgeschlagen",

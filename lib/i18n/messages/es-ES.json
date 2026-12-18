@@ -12226,6 +12226,8 @@
   "registrationClient.advisory": "Aviso",
   "registrationClient.cancel": "Cancelar",
   "registrationClient.delete": "Eliminar",
+  "registrationClient.deleteThisInspection": "¿Eliminar esta inspección?",
+  "registrationClient.deleteThisRegistration": "¿Eliminar esta matrícula?",
   "registrationClient.edit": "Editar",
   "registrationClient.expires": "Caduca",
   "registrationClient.fail": "Fallo",

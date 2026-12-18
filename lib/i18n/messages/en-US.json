@@ -12401,6 +12401,8 @@
   "registrationClient.advisory": "Advisory",
   "registrationClient.cancel": "Cancel",
   "registrationClient.delete": "Delete",
+  "registrationClient.deleteThisInspection": "Delete this inspection?",
+  "registrationClient.deleteThisRegistration": "Delete this registration?",
   "registrationClient.edit": "Edit",
   "registrationClient.expires": "Expires",
   "registrationClient.fail": "Fail",

@@ -12226,6 +12226,8 @@
   "registrationClient.advisory": "Avis",
   "registrationClient.cancel": "Annuler",
   "registrationClient.delete": "Supprimer",
+  "registrationClient.deleteThisInspection": "Supprimer ce contrôle technique ?",
+  "registrationClient.deleteThisRegistration": "Supprimer cette immatriculation ?",
   "registrationClient.edit": "Modifier",
   "registrationClient.expires": "Expire",
   "registrationClient.fail": "Échec",

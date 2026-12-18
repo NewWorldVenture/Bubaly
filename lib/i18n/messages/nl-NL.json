@@ -12224,6 +12224,8 @@
   "registrationClient.advisory": "Advies",
   "registrationClient.cancel": "Annuleren",
   "registrationClient.delete": "Verwijderen",
+  "registrationClient.deleteThisInspection": "Deze keuring verwijderen?",
+  "registrationClient.deleteThisRegistration": "Deze registratie verwijderen?",
   "registrationClient.edit": "Bewerken",
   "registrationClient.expires": "Verloopt",
   "registrationClient.fail": "Mislukt",

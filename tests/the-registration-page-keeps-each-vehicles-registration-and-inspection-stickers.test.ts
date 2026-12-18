@@ -24,6 +24,8 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const tx = vi.hoisted(() => ({ pending: false }));
+// Every question the confirm prompt was asked, in order.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
 const actions = vi.hoisted(() => ({
   saveRegistrationAction: vi.fn(), deleteRegistrationAction: vi.fn(),
   saveInspectionAction: vi.fn(), deleteInspectionAction: vi.fn(),
@@ -39,7 +41,9 @@ vi.mock('react', async (original) => ({
 }));
 vi.mock('@/app/(app)/dashboard/auto/actions', () => actions);
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
@@ -71,6 +75,7 @@ beforeEach(() => {
   tx.pending = false;
   h.timeZone = 'UTC';
   h.confirmAnswer = true;
+  asked.length = 0;
   for (const action of Object.values(actions)) action.mockReset().mockResolvedValue(undefined);
   lists = { registrations: [REG_VAN, REG_CIVIC], inspections: [INSP_VAN, INSP_CIVIC], vehicles: [VAN, CIVIC], ownOnly: false };
 });
@@ -196,6 +201,7 @@ describe('the registration page', () => {
     it('CONTROL-AFE0540DE9B5 the Delete button on a registration deletes that registration, and shows the reason when the delete is refused', async () => {
       const remove = byName(card(screen(), 'XYZ789'), t('registrationClient.delete'), 'button');
       await click(remove);
+      expect(asked).toEqual([{ title: 'Delete this registration?', body: t('confirm.cannotBeUndone'), confirmLabel: t('registrationClient.delete') }]);
       expect(actions.deleteRegistrationAction.mock.calls).toEqual([['reg-2']]);
       expect(actions.deleteInspectionAction).not.toHaveBeenCalled();
       expect(alerts(screen())).toEqual([]);
@@ -204,6 +210,14 @@ describe('the registration page', () => {
       await click(byName(card(screen(), 'ABC123'), t('registrationClient.delete'), 'button'));
       expect(actions.deleteRegistrationAction.mock.calls).toEqual([['reg-2'], ['reg-1']]);
       expect(alerts(screen())).toEqual(['Could not delete that record.']);
+    });
+
+    it('the Delete button on a registration asks first, and deletes nothing when the answer is no', async () => {
+      h.confirmAnswer = false;
+      await click(byName(card(screen(), 'XYZ789'), t('registrationClient.delete'), 'button'));
+      expect(asked.map((request) => request.title)).toEqual(['Delete this registration?']);
+      expect(actions.deleteRegistrationAction).not.toHaveBeenCalled();
+      expect(alerts(screen())).toEqual([]);
     });
   });
 
@@ -238,6 +252,7 @@ describe('the registration page', () => {
 
     it('CONTROL-089E035C066E the Delete button on an inspection deletes that inspection, and shows the reason when the delete is refused', async () => {
       await click(byName(card(screen(), 'advisory'), t('registrationClient.delete'), 'button'));
+      expect(asked).toEqual([{ title: 'Delete this inspection?', body: t('confirm.cannotBeUndone'), confirmLabel: t('registrationClient.delete') }]);
       expect(actions.deleteInspectionAction.mock.calls).toEqual([['insp-2']]);
       expect(actions.deleteRegistrationAction).not.toHaveBeenCalled();
       expect(alerts(screen())).toEqual([]);
@@ -246,6 +261,14 @@ describe('the registration page', () => {
       await click(byName(card(screen(), 'emissions'), t('registrationClient.delete'), 'button'));
       expect(actions.deleteInspectionAction.mock.calls).toEqual([['insp-2'], ['insp-1']]);
       expect(alerts(screen())).toEqual(['Could not delete that record.']);
+    });
+
+    it('the Delete button on an inspection asks first, and deletes nothing when the answer is no', async () => {
+      h.confirmAnswer = false;
+      await click(byName(card(screen(), 'advisory'), t('registrationClient.delete'), 'button'));
+      expect(asked.map((request) => request.title)).toEqual(['Delete this inspection?']);
+      expect(actions.deleteInspectionAction).not.toHaveBeenCalled();
+      expect(alerts(screen())).toEqual([]);
     });
   });
 
@@ -279,6 +302,29 @@ describe('the registration page', () => {
       const refused = screen();
       expect(dialogTitles(refused)).toEqual([t('dialogTitle.addRegistration')]);
       expect(alerts(refused)).toContain('Could not save that registration.');
+    });
+
+    it('a refused registration save says why inside the dialog, once, and Cancel takes the message away with it', async () => {
+      actions.saveRegistrationAction.mockRejectedValueOnce(new Error('Could not save that registration.'));
+      await post(formIn(await openAddRegistration()));
+      const refused = screen();
+      // The page is behind the dialog's scrim: the reason is in the dialog.
+      expect(alerts(refused)).toEqual(['Could not save that registration.']);
+      expect(inside(dialog(refused)).filter((node) => node.props.role === 'alert').map((node) => text(node))).toEqual(['Could not save that registration.']);
+
+      await click(byName(formIn(refused), t('registrationClient.cancel'), 'button'));
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(alerts(screen())).toEqual([]);
+    });
+
+    it('the registration dialog does not open showing an earlier refused delete', async () => {
+      actions.deleteRegistrationAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+      await click(byName(card(screen(), 'XYZ789'), t('registrationClient.delete'), 'button'));
+      expect(alerts(screen())).toEqual(['Could not delete that record.']);
+
+      const tree = await openAddRegistration();
+      expect(dialogTitles(tree)).toEqual([t('dialogTitle.addRegistration')]);
+      expect(alerts(tree)).toEqual([]);
     });
 
     it('CONTROL-E1871EC78906 the hidden id sends the registration being edited, and is absent when adding', async () => {
@@ -419,6 +465,29 @@ describe('the registration page', () => {
       const refused = screen();
       expect(dialogTitles(refused)).toEqual([t('dialogTitle.addInspection')]);
       expect(alerts(refused)).toContain('Could not save that inspection.');
+    });
+
+    it('a refused inspection save says why inside the dialog, once, and Cancel takes the message away with it', async () => {
+      actions.saveInspectionAction.mockRejectedValueOnce(new Error('Could not save that inspection.'));
+      await post(formIn(await openAddInspection()));
+      const refused = screen();
+      // The page is behind the dialog's scrim: the reason is in the dialog.
+      expect(alerts(refused)).toEqual(['Could not save that inspection.']);
+      expect(inside(dialog(refused)).filter((node) => node.props.role === 'alert').map((node) => text(node))).toEqual(['Could not save that inspection.']);
+
+      await click(byName(formIn(refused), t('registrationClient.cancel'), 'button'));
+      expect(dialogs(screen())).toHaveLength(0);
+      expect(alerts(screen())).toEqual([]);
+    });
+
+    it('the inspection dialog does not open showing an earlier refused delete', async () => {
+      actions.deleteInspectionAction.mockRejectedValueOnce(new Error('Could not delete that record.'));
+      await click(byName(card(screen(), 'advisory'), t('registrationClient.delete'), 'button'));
+      expect(alerts(screen())).toEqual(['Could not delete that record.']);
+
+      const tree = await openAddInspection();
+      expect(dialogTitles(tree)).toEqual([t('dialogTitle.addInspection')]);
+      expect(alerts(tree)).toEqual([]);
     });
 
     it('CONTROL-EDB815212F08 the hidden id sends the inspection being edited, and is absent when adding', async () => {
