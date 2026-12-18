@@ -355,6 +355,79 @@ describe('Mark bought on a gift I have claimed', () => {
   });
 });
 
+describe('what the screen shows after a gift is marked bought', () => {
+  it('reads Purchased with a Bought toggle straight away, and pressing Bought un-marks it', async () => {
+    await click(byName(card(await openList('Bo'), 'Atlas'), 'Mark bought', 'button'));
+    const bought = card(screen(), 'Atlas');
+    expect(text(bought)).toContain('Purchased');
+    expect(allByName(bought, 'Mark bought', 'button')).toHaveLength(0);
+
+    await click(byName(bought, 'Bought', 'button'));
+    expect(wish('w-atlas')).toMatchObject({ is_purchased: false, claimed_by: ADA });
+    const unmarked = card(screen(), 'Atlas');
+    expect(text(unmarked)).toContain('You\'re getting this');
+    expect(allByName(unmarked, 'Mark bought', 'button')).toHaveLength(1);
+    expect(h.toasts.error).toEqual([]);
+  });
+
+  it('keeps calling my claim Claimed, never offering me Claim gift on a gift I already hold', async () => {
+    await click(byName(card(await openList('Bo'), 'Atlas'), 'Mark bought', 'button'));
+    const bought = card(screen(), 'Atlas');
+    expect(allByName(bought, t('wishlists.claimGift'), 'button')).toHaveLength(0);
+    expect(allByName(bought, t('wishlists.claimed'), 'button')).toHaveLength(1);
+  });
+
+  it('shows the same Bought and Claimed controls when the page is opened on a gift I bought earlier', async () => {
+    db.seed('wishlist_items', [wishOf('w-globe', BO, 'Globe', { claimed_by: ADA, claimed_at: '2026-10-04T10:00:00Z', is_purchased: true })]);
+    const globe = card(await openList('Bo'), 'Globe');
+    expect(text(globe)).toContain('Purchased');
+    expect(allByName(globe, 'Bought', 'button')).toHaveLength(1);
+    expect(allByName(globe, t('wishlists.claimed'), 'button')).toHaveLength(1);
+    expect(allByName(globe, t('wishlists.claimGift'), 'button')).toHaveLength(0);
+  });
+
+  it('still offers nothing on a gift someone else bought', async () => {
+    db.seed('wishlist_items', [wishOf('w-globe', BO, 'Globe', { claimed_by: CY, claimed_at: '2026-10-04T10:00:00Z', is_purchased: true })]);
+    const globe = card(await openList('Bo'), 'Globe');
+    expect(text(globe)).toContain('Purchased');
+    expect(nodes(globe).filter((node) => node.type === 'button')).toHaveLength(0);
+  });
+});
+
+describe('what the screen shows after a claim or a release', () => {
+  it('a claimed wish reads "You\'re getting this" straight away, and its button, now Claimed, releases it', async () => {
+    await click(byName(card(await openList('Bo'), 'Drum'), t('wishlists.claimGift'), 'button'));
+    const claimed = card(screen(), 'Drum');
+    expect(text(claimed)).toContain('You\'re getting this');
+    expect(text(claimed)).not.toContain('Unclaimed');
+    expect(allByName(claimed, t('wishlists.claimGift'), 'button')).toHaveLength(0);
+    expect(allByName(claimed, 'Mark bought', 'button')).toHaveLength(1);
+
+    await click(byName(claimed, t('wishlists.claimed'), 'button'));
+    expect(wish('w-drum')).toMatchObject({ claimed_by: null, claimed_at: null });
+    expect(h.toasts).toEqual({ success: ['You claimed this gift 🎁', 'Released'], error: [] });
+  });
+
+  it('a released wish reads Unclaimed straight away and can be claimed again', async () => {
+    await click(byName(card(await openList('Bo'), 'Atlas'), t('wishlists.claimed'), 'button'));
+    const released = card(screen(), 'Atlas');
+    expect(text(released)).toContain('Unclaimed');
+    expect(text(released)).not.toContain('You\'re getting this');
+    expect(allByName(released, 'Mark bought', 'button')).toHaveLength(0);
+    expect(allByName(released, t('wishlists.claimGift'), 'button')).toHaveLength(1);
+  });
+
+  it('releasing a gift I had bought puts it back as not bought, on screen and in the row', async () => {
+    await click(byName(card(await openList('Bo'), 'Atlas'), 'Mark bought', 'button'));
+    await click(byName(card(screen(), 'Atlas'), t('wishlists.claimed'), 'button'));
+
+    expect(wish('w-atlas')).toMatchObject({ claimed_by: null, claimed_at: null, is_purchased: false });
+    const released = card(screen(), 'Atlas');
+    expect(text(released)).toContain('Unclaimed');
+    expect(text(released)).not.toContain('Purchased');
+  });
+});
+
 describe('the claim button on someone else\'s wish', () => {
   it('Claim gift claims an unclaimed wish for me, stamped now, and says so', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
