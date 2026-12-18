@@ -97,7 +97,9 @@ export function TodosModule() {
   const [search, setSearch] = useState('');
   const [addOpen, setAddOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<TodoItem | null>(null);
-  const [newListOpen, setNewListOpen] = useState(false);
+  // What the new-task dialog opens with: the Quick Add text when it was opened
+  // from Pick Date, so a task typed there is not typed again.
+  const [addTitle, setAddTitle] = useState('');
   const [quickTitle, setQuickTitle] = useState('');
   // Held across retries of one quick add and cleared once the attempt is settled
   // (the row lands, or the server answers `already_saved`), so a second press
@@ -337,9 +339,10 @@ export function TodosModule() {
     }
   }
 
-  async function openAdd() {
+  async function openAdd(title = '') {
     if (readOnly) return;
     if (lists.length === 0) { await ensureListId(); }
+    setAddTitle(title);
     setAddOpen(true);
   }
 
@@ -442,10 +445,10 @@ export function TodosModule() {
           action={
             <div className="flex items-center gap-2">
               <AiInsight kind="todos" />
-              <Button variant="outline" size="sm" onClick={() => setTab('assigned')}>
+              <Button variant="outline" size="sm" onClick={() => setTab('mine')}>
                 <UserIcon className="h-4 w-4" /> {tr('todos.myTasks')}
               </Button>
-              {!readOnly && <Button size="sm" onClick={openAdd}><Plus className="h-4 w-4" /> {tr('todos.addTask')}</Button>}
+              {!readOnly && <Button size="sm" onClick={() => openAdd()}><Plus className="h-4 w-4" /> {tr('todos.addTask')}</Button>}
             </div>
           }
         />
@@ -479,7 +482,7 @@ export function TodosModule() {
             <EmptyState icon={CheckSquare}
               title={tab === 'completed' ? 'No completed tasks' : 'All clear!'}
               description={tab === 'completed' ? 'Finished tasks will show up here.' : 'No tasks here yet — add one to get started.'}
-              action={tab !== 'completed' && !readOnly ? <Button onClick={openAdd}><Plus className="h-4 w-4" /> {tr('todos.addTask')}</Button> : undefined} />
+              action={tab !== 'completed' && !readOnly ? <Button onClick={() => openAdd()}><Plus className="h-4 w-4" /> {tr('todos.addTask')}</Button> : undefined} />
           ) : tab === 'completed' ? (
             <>
               <div className="space-y-1.5">{tabItems.map((i) => <TaskRow key={i.id} item={i} />)}</div>
@@ -500,7 +503,7 @@ export function TodosModule() {
           )}
 
           {!readOnly && (
-            <button onClick={openAdd}
+            <button onClick={() => openAdd()}
               className="mt-2 flex w-full items-center gap-2 rounded-xl border-2 border-dashed border-border px-3 py-2.5 text-sm font-medium text-muted transition hover:border-brand/40 hover:text-brand-text">
               <Plus className="h-4 w-4" /> {tr('todos.addTask')}
             </button>
@@ -593,7 +596,7 @@ export function TodosModule() {
                 <CalendarIcon className="h-3.5 w-3.5" /> {tr(labelKey)}
               </button>
             ))}
-            <button onClick={openAdd} disabled={quickBusy}
+            <button onClick={() => openAdd(quickTitle)} disabled={quickBusy}
               className="flex flex-col items-center gap-1 rounded-lg border border-border bg-surface/40 py-2 text-[10px] font-medium text-muted transition hover:border-brand/40 hover:text-brand-text disabled:opacity-50">
               <CalendarIcon className="h-3.5 w-3.5" /> {tr('todos.pickDate')}
             </button>
@@ -602,17 +605,17 @@ export function TodosModule() {
       </div>
 
       {/* Modals */}
-      {newListOpen && !readOnly && (
-        <NewListModal familyId={familyId} selfId={selfId}
-          onClose={() => setNewListOpen(false)}
-          onCreated={() => { setNewListOpen(false); void refreshLists(); }} />
-      )}
       {(addOpen || editingItem) && !readOnly && (
         <ItemModal familyId={familyId} selfId={selfId} members={members} lists={lists}
           item={editingItem ?? undefined}
-          onNewList={() => setNewListOpen(true)}
+          initialTitle={editingItem ? '' : addTitle}
+          onListCreated={refreshLists}
           onClose={() => { setAddOpen(false); setEditingItem(null); }}
-          onSaved={() => { void refreshItems(); }} />
+          onSaved={() => {
+            // The Quick Add text became this task: leave none behind to add twice.
+            if (!editingItem && addTitle) setQuickTitle('');
+            void refreshItems();
+          }} />
       )}
     </div>
   );
@@ -648,7 +651,7 @@ function SummaryDonut({ summary }: { summary: { total: number; overdue: number; 
 }
 
 function NewListModal({ familyId, selfId, onClose, onCreated }: {
-  familyId: string; selfId: string | null; onClose: () => void; onCreated: (id: string) => void;
+  familyId: string; selfId: string | null; onClose: () => void; onCreated: (id: string) => void | Promise<void>;
 }) {
   const tr = useTranslations();
   const { error: toastError } = useToast();
@@ -675,7 +678,8 @@ function NewListModal({ familyId, selfId, onClose, onCreated }: {
         family_id: familyId, name: trimmed, icon, color, is_shared: true, created_by: selfId,
       }).select('id').single();
       if (error || !data) { toastError(describeDbError(error)); return; }
-      onCreated(data.id);
+      // Awaited: the task dialog re-reads the categories before this one closes.
+      await onCreated(data.id);
     } catch (err) {
       toastError(describeDbError(err));
     } finally {
@@ -721,21 +725,30 @@ function NewListModal({ familyId, selfId, onClose, onCreated }: {
   );
 }
 
-function ItemModal({ familyId, selfId, lists, members, item, onClose, onSaved, onNewList }: {
+function ItemModal({ familyId, selfId, lists, members, item, initialTitle = '', onClose, onSaved, onListCreated }: {
   familyId: string; selfId: string | null;
   lists: TodoList[];
   members: ReturnType<typeof useApp>['members'];
-  item?: TodoItem; onClose: () => void; onSaved: () => void; onNewList: () => void;
+  item?: TodoItem; initialTitle?: string; onClose: () => void; onSaved: () => void;
+  /** A category was made from this dialog: re-read them. */
+  onListCreated: () => Promise<void>;
 }) {
   const tr = useTranslations();
   const { error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
-  const [title, setTitle] = useState(item?.title ?? '');
+  const [title, setTitle] = useState(item?.title ?? initialTitle);
   const [notes, setNotes] = useState(item?.notes ?? '');
   const [priority, setPriority] = useState(item?.priority ?? 'medium');
   const [dueDate, setDueDate] = useState(item?.due_date ?? '');
   const [assignedTo, setAssignedTo] = useState(item?.assigned_to_id ?? '');
-  const [listId, setListId] = useState(item?.list_id ?? lists[0]?.id ?? '');
+  // The category the user picked (or made), if any. Until they pick, a new task
+  // goes under the first category as it is NOW, not as it was when the dialog
+  // mounted: the first Add Task of a family makes the "Tasks" category and opens
+  // this dialog before that category has been read back, and a choice seeded
+  // once from an empty list stayed empty and refused every save.
+  const [pickedListId, setPickedListId] = useState(item?.list_id ?? '');
+  const listId = pickedListId || lists[0]?.id || '';
+  const [newListOpen, setNewListOpen] = useState(false);
   // A closed editor's request may still save. Refresh that row, but never let
   // its late response close another editor or change the new draft's UI.
   const active = useRef(true);
@@ -792,6 +805,7 @@ function ItemModal({ familyId, selfId, lists, members, item, onClose, onSaved, o
   }
 
   return (
+    <>
     <Modal open onClose={close} title={item ? tr('dialogTitle.editTask') : tr('dialogTitle.newTask')}>
       <form onSubmit={save} className="space-y-4">
         <Field label={tr('todos.title')} required>
@@ -803,12 +817,12 @@ function ItemModal({ familyId, selfId, lists, members, item, onClose, onSaved, o
         <Field label={tr('todos.category')} hint={item ? 'Set when the task is created' : undefined}>
           {(id) => (
             <div className="flex gap-2">
-              <select id={id} value={listId} onChange={(e) => setListId(e.target.value)} disabled={!!item}
+              <select id={id} value={listId} onChange={(e) => setPickedListId(e.target.value)} disabled={!!item}
                 className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand disabled:opacity-60">
                 {lists.length === 0 && <option value="">{tr('todos.noCategoriesYet')}</option>}
                 {lists.map((l) => <option key={l.id} value={l.id}>{l.icon} {l.name}</option>)}
               </select>
-              {!item && <Button type="button" variant="secondary" size="sm" onClick={onNewList}>New</Button>}
+              {!item && <Button type="button" variant="secondary" size="sm" onClick={() => setNewListOpen(true)}>New</Button>}
             </div>
           )}
         </Field>
@@ -840,5 +854,15 @@ function ItemModal({ familyId, selfId, lists, members, item, onClose, onSaved, o
         </div>
       </form>
     </Modal>
+    {newListOpen && !item && (
+      <NewListModal familyId={familyId} selfId={selfId}
+        onClose={() => setNewListOpen(false)}
+        onCreated={async (id) => {
+          // The category just made is the one this task is being filed under.
+          setPickedListId(id);
+          try { await onListCreated(); } finally { setNewListOpen(false); }
+        }} />
+    )}
+    </>
   );
 }

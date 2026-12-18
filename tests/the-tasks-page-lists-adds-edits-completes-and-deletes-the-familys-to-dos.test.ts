@@ -373,6 +373,75 @@ describe('the tasks page', () => {
       expect(optionValues(field(tree, t('todos.category')))).toEqual([db.table('todo_lists')[0].id]);
     });
 
+    it('CONTROL-FEE5152C9B67 the first Add Task of a family files the task under the new Tasks category even when the dialog opens before that category is read back', async () => {
+      const empty = await show();
+      // The page's re-read of the categories is slow; the insert that makes one is not.
+      const reread = deferred<void>();
+      const real = h.db as InMemorySupabase;
+      h.db = new Proxy(real, {
+        get(target, property, receiver) {
+          if (property !== 'from') return Reflect.get(target, property, receiver);
+          return (table: string) => {
+            const builder = target.from(table) as unknown as PromiseLike<unknown> & Record<string, unknown>;
+            if (table !== 'todo_lists') return builder;
+            let writes = false;
+            const slow: object = new Proxy(builder, {
+              get(object, key) {
+                if (key === 'then') {
+                  return (resolve: (value: unknown) => unknown, reject: (error: unknown) => unknown) =>
+                    (writes ? Promise.resolve() : reread.promise).then(() => object.then(resolve, reject));
+                }
+                const value = Reflect.get(object, key);
+                if (typeof value !== 'function') return value;
+                return (...args: unknown[]) => {
+                  if (key === 'insert') writes = true;
+                  const result = Reflect.apply(value, object, args);
+                  return result === object ? slow : result;
+                };
+              },
+            });
+            return slow;
+          };
+        },
+      });
+
+      await start(byName(headerOf(empty), t('todos.addTask'), 'button'));
+
+      // The dialog is up, and the category it was made for has not been read yet.
+      const early = render(h.hooks, createElement(TodosModule));
+      expect(dialogTitles(early)).toEqual([NEW_TASK]);
+      expect(text(field(early, t('todos.category')))).toBe(t('todos.noCategoriesYet'));
+      const made = db.table('todo_lists')[0].id;
+
+      reread.resolve();
+      const tree = await show();
+      const category = field(tree, t('todos.category'));
+      expect(optionValues(category)).toEqual([made]);
+      expect(category.props.value).toBe(made);
+
+      change(field(tree, t('todos.title')), 'First task');
+      await submit(formIn(dialog(await show(), NEW_TASK)));
+
+      expect(h.toasts.error).toEqual([]);
+      expect(actions.create.mock.calls.map((call) => call[0])).toEqual([expect.objectContaining({ title: 'First task', listId: made })]);
+      const after = await show();
+      expect(dialogTitles(after)).toEqual([]);
+      expect(listed(after)).toEqual(['First task']);
+      expect(text(row(after, 'First task'))).toContain(t('todosModule.defaultListName'));
+    });
+
+    it('CONTROL-6D0D7482DFAE the header My Tasks button opens the My Tasks tab: the tasks I created', async () => {
+      seedHousehold();
+      const header = byName(headerOf(await show()), t('todos.myTasks'), 'button');
+      expect(text(header).trim()).toBe(TAB.mine);
+
+      await click(header);
+
+      const tree = await show();
+      expect(selectedTab(tree)).toEqual([TAB.mine]);
+      expect(listed(tree)).toEqual(['Pay rent', 'Book dentist']);
+    });
+
     it('CONTROL-551E95D6687C each tab lists its own tasks and carries its own count', async () => {
       seedHousehold();
       let tree = await show();
@@ -643,6 +712,43 @@ describe('the tasks page', () => {
       expect(dialogTitles(tree)).toEqual([NEW_TASK]);
       expect(field(tree, t('todos.dueDate')).props.type).toBe('date');
       expect(actions.create).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('quick add, Pick Date', () => {
+    it('CONTROL-97C27E4EA2D0 Pick Date carries the typed task into the dialog, and saving it there empties the Quick Add box', async () => {
+      seedHousehold();
+      change(quickBox(await show()), 'Renew passport');
+      await click(byName(await show(), t('todos.pickDate'), 'button'));
+
+      const tree = await show();
+      expect(dialogTitles(tree)).toEqual([NEW_TASK]);
+      expect(field(tree, t('todos.title')).props.value).toBe('Renew passport');
+      expect(actions.create).not.toHaveBeenCalled();
+
+      change(field(tree, t('todos.dueDate')), '2026-10-20');
+      await submit(formIn(dialog(await show(), NEW_TASK)));
+
+      expect(actions.create.mock.calls.map((call) => call[0])).toEqual([expect.objectContaining({ title: 'Renew passport', dueDate: '2026-10-20' })]);
+      const after = await show();
+      expect(dialogTitles(after)).toEqual([]);
+      expect(listed(after)).toContain('Renew passport');
+      expect(quickBox(after).props.value).toBe('');
+    });
+
+    it('CONTROL-97C27E4EA2D0 a Pick Date dialog that is cancelled keeps the typed task in the Quick Add box, and the next Add Task opens blank', async () => {
+      seedHousehold();
+      change(quickBox(await show()), 'Renew passport');
+      await click(byName(await show(), t('todos.pickDate'), 'button'));
+      await click(byName(dialog(await show(), NEW_TASK), t('todos.cancel'), 'button'));
+
+      const closed = await show();
+      expect(dialogTitles(closed)).toEqual([]);
+      expect(quickBox(closed).props.value).toBe('Renew passport');
+      expect(actions.create).not.toHaveBeenCalled();
+
+      const blank = await openNewTask();
+      expect(field(blank, t('todos.title')).props.value).toBe('');
     });
   });
 
@@ -950,6 +1056,27 @@ describe('the tasks page', () => {
       expect(dialogTitles(after)).toEqual([NEW_TASK]);
       const school = db.table('todo_lists').find((r) => r.name === 'School');
       expect(optionValues(field(after, t('todos.category')))).toEqual(['list-1', 'list-2', school?.id]);
+    });
+
+    it('CONTROL-E5CCD841DC3A a category created from the task dialog is the one selected, and the task is filed under it', async () => {
+      seedHousehold();
+      const tree = await openNewCategory();
+      expect(field(dialog(tree, NEW_TASK), t('todos.category')).props.value).toBe('list-1');
+      change(field(dialog(tree, NEW_CATEGORY), t('todos.name')), 'School');
+
+      await submit(formIn(dialog(await show(), NEW_CATEGORY)));
+
+      const after = await show();
+      expect(dialogTitles(after)).toEqual([NEW_TASK]);
+      const school = db.table('todo_lists').find((r) => r.name === 'School');
+      expect(school).toBeDefined();
+      expect(field(after, t('todos.category')).props.value).toBe(school?.id);
+
+      change(field(after, t('todos.title')), 'Buy pencils');
+      await submit(formIn(dialog(await show(), NEW_TASK)));
+
+      expect(actions.create.mock.calls.map((call) => call[0])).toEqual([expect.objectContaining({ title: 'Buy pencils', listId: school?.id })]);
+      expect(text(row(await show(), 'Buy pencils'))).toContain('School');
     });
 
     it('CONTROL-A074C8FFFCF3 dismissing the category dialog closes it, creates nothing and leaves the task dialog open', async () => {
