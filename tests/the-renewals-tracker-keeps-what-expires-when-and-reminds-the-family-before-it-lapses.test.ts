@@ -184,10 +184,12 @@ describe('the renewals tracker', () => {
         { id: 'ren-today', title: 'Library card', expires_at: '2026-10-10', reminder_days: 0, category: 'id' },
         // Sixteen days out with a fourteen-day reminder: not "soon" yet.
         { id: 'ren-outside', title: 'Streaming plan', expires_at: '2026-10-26', reminder_days: 14, category: 'subscription' },
+        { id: 'ren-far', title: 'Home insurance', expires_at: '2027-08-01', reminder_days: 30, category: 'insurance' },
       ]);
       const tree = screen();
-      expect(headings(tree)).toEqual(['Expired (1)', 'Expiring soon (2)', 'Upcoming (2)']);
-      expect(stats(tree)).toEqual([5, 2, 1]);
+      // Every count differs from every other, so a tally on the wrong card or heading cannot pass.
+      expect(headings(tree)).toEqual(['Expired (1)', 'Expiring soon (2)', 'Upcoming (3)']);
+      expect(stats(tree)).toEqual([6, 2, 1]);
       expect(has(tree, `${t('renewals.expires')} Sep 30, 2026 · 10d ago`)).toBe(true);
       expect(has(tree, `${t('renewals.expires')} Oct 25, 2026 · in 15d`)).toBe(true);
       expect(has(tree, `${t('renewals.expires')} Oct 10, 2026 · today`)).toBe(true);
@@ -254,11 +256,13 @@ describe('the renewals tracker', () => {
         { ...LATER, url: 'javascript:alert(1)' },
         { ...LAPSED, url: null },
       ]);
-      const links = allByName(screen(), t('renewals.renew'), 'a');
-      expect(links).toHaveLength(2);
-      const [safe, unsafe] = links;
-      expect(safe.props).toMatchObject({ href: 'https://dmv.example/renew?id=7', target: '_blank', rel: 'noopener noreferrer' });
-      expect(unsafe.props.href).toBeUndefined();
+      const tree = screen();
+      // An unsafe address gets no Renew link at all, not an anchor that goes nowhere.
+      const links = allByName(tree, t('renewals.renew'), 'a');
+      expect(links).toHaveLength(1);
+      expect(links[0].props).toMatchObject({ href: 'https://dmv.example/renew?id=7', target: '_blank', rel: 'noopener noreferrer' });
+      expect(nodes(tree).filter((node) => node.type === 'a' && !node.props.href)).toHaveLength(0);
+      expect(has(tree, 'Boiler warranty')).toBe(true);
     });
 
     it('CONTROL-4F6373E2CAF2 the Mark renewed button moves that renewal\'s expiry on a year and keeps it active, is offered only for active ones, and reports a failed or refused change', async () => {
