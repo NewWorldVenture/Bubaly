@@ -351,6 +351,21 @@ describe('the contact book', () => {
       expect(listed(screen())).toEqual(['Grace Hopper']);
     });
 
+    it('CONTROL-0FF5F973EEA1 CONTROL-EF1D48EB0214 the tabs say which filter is on, not only show it', async () => {
+      db.seed('family_contacts', [GRACE, ALAN, NORA]);
+      /** Each tab's name and its pressed state, as assistive technology is told it. */
+      const pressed = (tree: ReactNode) => {
+        const tabBar = nodes(tree).find((node) => node.type === 'div' && String(node.props.className ?? '').includes('tab-bar'));
+        return within(tabBar!).filter((node) => node.type === 'button').map((node) => [text(node).trim(), node.props['aria-pressed']]);
+      };
+      const coach = t('sports.coach'); const doctor = t('contactsModule.categoryDoctor'); const neighbor = t('contactsModule.categoryNeighbor');
+      expect(pressed(screen())).toEqual([['All (3)', true], [doctor, false], [coach, false], [neighbor, false]]);
+      await click(byName(screen(), coach, 'button'));
+      expect(pressed(screen())).toEqual([['All (3)', false], [doctor, false], [coach, true], [neighbor, false]]);
+      await click(byName(screen(), 'All (3)', 'button'));
+      expect(pressed(screen())).toEqual([['All (3)', true], [doctor, false], [coach, false], [neighbor, false]]);
+    });
+
     it('CONTROL-EF1D48EB0214 the All tab counts every contact and lifts the category filter', async () => {
       db.seed('family_contacts', [GRACE, ALAN, NORA]);
       await click(byName(screen(), t('contactsModule.categoryNeighbor'), 'button'));
@@ -482,6 +497,37 @@ describe('the contact book', () => {
       const open = await select('Grace Hopper');
       await click(byName(open, 'Copy', 'button'));
       expect(copied).toEqual(['+1 (555) 010-2000']);
+      // ...and says so: without the toast nothing on screen shows the copy happened.
+      expect(t('contactsModule.phoneNumberCopied')).toBe('Phone number copied');
+      expect(h.toasts).toEqual({ success: ['Phone number copied'], error: [] });
+    });
+
+    it('CONTROL-C2499179A8FC a clipboard that refuses the write is reported, not lost', async () => {
+      db.seed('family_contacts', [GRACE]);
+      vi.stubGlobal('navigator', { clipboard: { writeText: async () => { throw new Error('NotAllowedError'); } } });
+      const unhandled: unknown[] = [];
+      const onUnhandled = (reason: unknown) => { unhandled.push(reason); };
+      process.on('unhandledRejection', onUnhandled);
+      try {
+        await click(byName(await select('Grace Hopper'), 'Copy', 'button'));
+        await settle();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      } finally {
+        process.off('unhandledRejection', onUnhandled);
+      }
+      expect(t('contactsModule.couldNotCopyPhoneNumber')).toBe('Could not copy the phone number');
+      expect(h.toasts).toEqual({ success: [], error: ['Could not copy the phone number'] });
+      expect(unhandled).toEqual([]);
+    });
+
+    it('CONTROL-C2499179A8FC a browser with no clipboard at all (an insecure page) is reported the same way', async () => {
+      db.seed('family_contacts', [GRACE]);
+      vi.stubGlobal('navigator', {});
+      const open = await select('Grace Hopper');
+      // The click must not throw out of the handler: that is a crash the user sees nothing of.
+      await expect(click(byName(open, 'Copy', 'button'))).resolves.not.toThrow();
+      await settle();
+      expect(h.toasts).toEqual({ success: [], error: [t('contactsModule.couldNotCopyPhoneNumber')] });
     });
 
     it('CONTROL-91A3A30DF6D9 the phone icon beside the number dials the open contact', async () => {
@@ -781,6 +827,15 @@ describe('the contact book', () => {
       expect(radios.map((node) => node.props.name)).toEqual(Array(11).fill('category'));
       expect(radios.map((node) => node.props.value)).toEqual(['emergency', 'family', 'doctor', 'dentist', 'teacher', 'coach', 'babysitter', 'neighbor', 'work', 'friend', 'other']);
       expect(radios.filter((node) => node.props.defaultChecked).map((node) => node.props.value)).toEqual(['other']);
+      // The group is named: one fieldset holds all eleven radios and its legend is the "Category" the user reads.
+      const groups = within(form(tree)).filter((node) => node.type === 'fieldset');
+      expect(groups).toHaveLength(1);
+      const [legend] = (groups[0].props.children as ReactNode[]).map((child) => nodes(child)[0]);
+      expect(legend.type).toBe('legend');
+      expect(text(legend)).toBe(t('contacts.category'));
+      expect(within(groups[0]).filter((node) => node.type === 'input' && node.props.type === 'radio')).toEqual(radios);
+      // No <label> stands for the group: a label names one control, and one that wraps eleven names none of them.
+      expect(nodes(tree).filter((node) => node.type === 'label' && text(node).trim().startsWith(t('contacts.category')))).toEqual([]);
       const dentist = choice(tree, 'radio', t('contactsModule.categoryDentist'));
       // The label wraps its radio, so clicking the label picks it; the label's text is the radio's name.
       expect(dentist.label.type).toBe('label');
