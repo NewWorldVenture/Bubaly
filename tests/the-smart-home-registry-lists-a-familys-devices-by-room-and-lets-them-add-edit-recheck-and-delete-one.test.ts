@@ -385,6 +385,38 @@ describe('the smart home registry', () => {
       expect(dialogs(screen())).toHaveLength(1);
     });
 
+    it('CONTROL-154EE0B973D0 submitting without a name says a name is required, saves nothing and keeps the dialog', async () => {
+      db.seed('smart_devices', [LAMP]);
+      await openAdd();
+      fill(t('devices.room'), 'Garage');
+      // Spaces are not a name either.
+      const tree = fill(t('devices.name'), '   ');
+
+      await submit(form(tree));
+
+      expect(h.toasts.error).toEqual([t('actions.nameIsRequired')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(writes()).toEqual([]);
+      let after = screen();
+      expect(dialogs(after)).toHaveLength(1);
+      expect(field(after, t('devices.room')).props.value).toBe('Garage');
+      expect(submitButton(after).props.disabled).toBe(false);
+
+      // The same for an edit whose name was cleared: the device keeps its name.
+      await click(byName(form(after), t('devices.cancel'), 'button'));
+      await openEdit('Hall lamp');
+      await submit(form(fill(t('devices.name'), '')));
+      expect(h.toasts.error).toEqual([t('actions.nameIsRequired'), t('actions.nameIsRequired')]);
+      expect(stored('dev-lamp')).toMatchObject({ name: 'Hall lamp' });
+      after = screen();
+      expect(dialogs(after)).toHaveLength(1);
+
+      // Named, the same dialog then saves.
+      await submit(form(fill(t('devices.name'), 'Stair lamp')));
+      expect(stored('dev-lamp')).toMatchObject({ name: 'Stair lamp' });
+      expect(dialogs(screen())).toEqual([]);
+    });
+
     it('CONTROL-6DEB6D6571AC the Name field renames the device', async () => {
       db.seed('smart_devices', [LAMP]);
       const opened = await openEdit('Hall lamp');
