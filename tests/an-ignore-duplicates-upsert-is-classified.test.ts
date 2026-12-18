@@ -28,12 +28,14 @@ const CLASSIFIED: Record<string, { count: number; how: string }> = {
   'app/(app)/dashboard/playbook/playbook-actions.ts': { count: 1, how: '.select(): counts only inserted rows (fixed C1-S9-70)' },
   'app/(app)/dashboard/independence/actions.ts': { count: 1, how: '.select(): insert-only start; an empty result is a rung already on the ladder, left as it is and answered alreadyOnLadder (never "Added", never audited); the module refreshes to its real state' },
   'app/onboarding/actions.ts': { count: 1, how: '.select() + readback of the existing token on a duplicate' },
+  'lib/admin/service-capacity/store.ts': { count: 1, how: '.select(): claims the first alert for a meter; an empty result means another run claimed it, so nothing is sent' },
   'lib/chores/server.ts': { count: 1, how: '.select(): returns only newly earned badges' },
   'lib/planning/prep-server.ts': { count: 1, how: 'idempotent regeneration; reports plans, not steps' },
   'lib/contact-center/urgent-delivery.ts': { count: 1, how: 'readback: verifies the notification identity' },
   'lib/marketing/automation-events.ts': { count: 1, how: '.select() claim, then reads the existing run on a duplicate' },
   'lib/marketing/platform.ts': { count: 1, how: '.select(): an embedding counts and checks only the chunks it inserted; one an overlapping run inserted first is reported skipped and left to that run (RV62-EMBED-OVERLAP-DUPLICATE-KEY)' },
   'lib/server/feature-tiers.ts': { count: 1, how: '.select(): an empty result is a lost insert race, so the save re-reads and retries' },
+  'lib/family-os/supabase-store.ts': { count: 1, how: 'readback: a member bot made on first use; a duplicate is the goal state, so it re-reads the row in this family and returns that' },
   'lib/server/push.ts': { count: 1, how: 'delivery receipt (0440): a duplicate IS the goal state — already recorded; reports nothing' },
 };
 

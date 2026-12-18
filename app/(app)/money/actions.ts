@@ -141,6 +141,11 @@ export async function issueCardAction(input: {
   if (!acct?.card_issuing_enabled) return { ok: false, error: t('actions.finishAccountSetupFirst') };
   if (!wallet) return { ok: false, error: t('actions.childWalletNotFound') };
 
+  // Normalize server-side exactly as updateCardControlsAction does, so a bad
+  // client can't issue a card above the $10,000 cap or with an unknown window.
+  const spendLimitCents = clampSpendLimitCents(input.spendLimitCents);
+  const spendWindow = normalizeSpendWindow(input.spendWindow);
+
   // Trust Engine governs issuing a payment instrument (Trust TODO #1).
   let trustOutcome: Awaited<ReturnType<typeof evaluateTrust>>;
   try {
@@ -148,7 +153,7 @@ export async function issueCardAction(input: {
       actor: { kind: 'member', id: ctx.active.member.id, role: roleOf(ctx.active.role) },
       domain: 'finances', capability: 'create',
       title: `Issue ${input.type} card`,
-      context: { amountCents: input.spendLimitCents ?? undefined }, openApproval: false,
+      context: { amountCents: spendLimitCents ?? undefined }, openApproval: false,
     });
   } catch (error) {
     return actionFailure('evaluate card-issuing policy', t('money.couldNotIssueTheCard'), error);
@@ -169,7 +174,7 @@ export async function issueCardAction(input: {
     const { rowId } = await issueCard(svc, {
       familyId: ctx.active.familyId, childWalletId: wallet.id, cardholderRowId, stripeCardholderId,
       accountId: acct.stripe_account_id, type: input.type,
-      spendLimitCents: input.spendLimitCents, spendWindow: input.spendWindow, userId: ctx.user.id,
+      spendLimitCents, spendWindow, userId: ctx.user.id,
     });
     await logWalletAudit(svc, {
       family_id: ctx.active.familyId, actor_user_id: ctx.user.id, action: 'card_issued',

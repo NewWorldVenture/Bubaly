@@ -17,6 +17,25 @@ describe('promptOfTheDay', () => {
   });
 });
 
+describe('promptOfTheDay on the family\'s day', () => {
+  // 18:00 on 12 October in Los Angeles is already the 13th at Greenwich.
+  const LA_EVENING = new Date('2026-10-13T01:00:00Z');
+  // 05:00 on 13 October in Tokyo is still the 12th at Greenwich.
+  const TOKYO_MORNING = new Date('2026-10-12T20:00:00Z');
+  const OCT_12 = promptOfTheDay(new Date('2026-10-12T12:00:00Z'));
+  const OCT_13 = promptOfTheDay(new Date('2026-10-13T12:00:00Z'));
+
+  it('keeps a family west of Greenwich on its own evening\'s prompt', () => {
+    expect(OCT_12).not.toBe(OCT_13);
+    expect(promptOfTheDay(LA_EVENING, 'America/Los_Angeles')).toBe(OCT_12);
+  });
+  it('moves a family east of Greenwich to its new day\'s prompt at its own midnight', () => {
+    expect(promptOfTheDay(TOKYO_MORNING, 'Asia/Tokyo')).toBe(OCT_13);
+    expect(promptOfTheDay(new Date('2026-10-12T14:59:00Z'), 'Asia/Tokyo')).toBe(OCT_12);
+    expect(promptOfTheDay(new Date('2026-10-12T15:00:00Z'), 'Asia/Tokyo')).toBe(OCT_13);
+  });
+});
+
 describe('dayOfYear', () => {
   it('is 1 on Jan 1 and increments', () => {
     expect(dayOfYear(new Date('2026-01-01T00:00:00Z'))).toBe(1);

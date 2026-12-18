@@ -152,7 +152,7 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('live transport is prohibited in this fixture'); }));
   db = database();
   db.seed('families', [{ id: FAMILY, name: 'Fixture', timezone: 'UTC' }]);
-  db.seed('family_members', [{ id: MEMBER, family_id: FAMILY, display_name: 'Kid', is_active: true, role: 'child' }]);
+  db.seed('family_members', [{ id: MEMBER, family_id: FAMILY, display_name: 'Member', is_active: true, role: 'adult', user_id: null }]);
   db.seed('guardian_member_profiles', [{
     id: PROFILE, family_id: FAMILY, member_id: MEMBER, guardian_phone: GUARDIAN, is_active: true, default_mode_suspected_spam: 'silent_handling',
     default_mode_blocked: 'blocked', default_mode_unknown: 'voicemail_first',
