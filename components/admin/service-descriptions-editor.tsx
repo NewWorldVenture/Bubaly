@@ -11,6 +11,7 @@ import { Loader2, RotateCcw, Search, Check } from 'lucide-react';
 import { SERVICE_DESCRIPTIONS } from '@/lib/services/descriptions';
 import { saveServiceDescriptionAction } from '@/app/(app)/admin/services/actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
 
@@ -22,6 +23,7 @@ export function ServiceDescriptionsEditor({ groups, overrides }: {
 }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [query, setQuery] = useState('');
   // Working values start from override-or-default; saved snapshot tracks "clean".
   const initial = useMemo(() => {
@@ -71,7 +73,14 @@ export function ServiceDescriptionsEditor({ groups, overrides }: {
     return true;
   }
 
-  async function resetToDefault(key: string) {
+  async function resetToDefault(key: string, label: string) {
+    // Reset DELETES the override: the custom copy is gone for every member and
+    // there is no undo, so it asks first, before anything changes on screen.
+    if (!(await askConfirm({
+      title: t('serviceDescriptionsEditor.resetQ', { name: label }),
+      body: t('serviceDescriptionsEditor.resetBody'),
+      confirmLabel: t('serviceDescriptionsEditor.reset'),
+    }))) return;
     const def = SERVICE_DESCRIPTIONS[key] ?? '';
     const inBox = values[key] ?? '';
     setValues((v) => ({ ...v, [key]: def })); // optimistic; persist() settles from the server
@@ -139,7 +148,7 @@ export function ServiceDescriptionsEditor({ groups, overrides }: {
                         {isOverride && (
                           <button
                             type="button" disabled={isBusy}
-                            onClick={() => resetToDefault(it.key)}
+                            onClick={() => resetToDefault(it.key, it.label)}
                             className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-50"
                           >
                             <RotateCcw className="h-3 w-3" />{' '}{t('serviceDescriptionsEditor.reset')}</button>

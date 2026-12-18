@@ -25,7 +25,14 @@ const action = vi.hoisted(() => ({
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The confirm primitive, recording each question so a test can read what was asked.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => {
+    asked.push(request);
+    return h.confirmAnswer;
+  },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/app/(app)/admin/services/actions', async () => {
   const { SERVICE_DESCRIPTIONS: defaults } = await import('@/lib/services/descriptions');
@@ -84,6 +91,7 @@ beforeEach(() => {
   resetHookSlots(h.hooks);
   h.toasts = { success: [], error: [] };
   h.confirmAnswer = true;
+  asked.length = 0;
   action.calls = [];
   action.refuse = null;
   action.hold = null;
@@ -256,5 +264,34 @@ describe('the service catalog editor', () => {
     expect(row(tree, 'Calendar').box.props.value).toBe('Unsaved typing over the custom blurb.');
     expect(row(tree, 'Calendar').text).toContain('Custom');
     expect(has(tree, '1 customized')).toBe(true);
+  });
+  it('CONTROL-11A87454046D Reset asks before it deletes the custom description, and a declined ask writes nothing', async () => {
+    let tree = screen();
+    change(row(tree, 'Calendar').box, 'Unsaved typing over the custom blurb.');
+    tree = screen();
+    h.confirmAnswer = false;
+    await click(reset(tree, 'Calendar'));
+    // The question names the service, in the reader's language, before any write.
+    expect(asked).toEqual([{
+      title: 'Reset “Calendar” to the default description?',
+      body: 'The custom description is removed and every member sees the shipped default again.',
+      confirmLabel: 'Reset',
+    }]);
+    expect(action.calls).toEqual([]);
+    expect(h.toasts.success).toEqual([]);
+    tree = screen();
+    // Nothing moved: the box keeps the typing, the row stays custom.
+    expect(row(tree, 'Calendar').box.props.value).toBe('Unsaved typing over the custom blurb.');
+    expect(row(tree, 'Calendar').text).toContain('Custom');
+    expect(has(tree, '1 customized')).toBe(true);
+
+    // Agreeing goes ahead.
+    h.confirmAnswer = true;
+    await click(reset(tree, 'Calendar'));
+    expect(asked).toHaveLength(2);
+    expect(action.calls).toEqual([{ key: CAL, description: '' }]);
+    tree = screen();
+    expect(row(tree, 'Calendar').box.props.value).toBe(SERVICE_DESCRIPTIONS[CAL]);
+    expect(has(tree, 'All using defaults')).toBe(true);
   });
 });

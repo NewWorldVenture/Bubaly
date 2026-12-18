@@ -13677,6 +13677,8 @@
   "serviceDescriptionsEditor.custom": "Aangepast",
   "serviceDescriptionsEditor.descriptionSaved": "Beschrijving opgeslagen.",
   "serviceDescriptionsEditor.reset": "Opnieuw instellen",
+  "serviceDescriptionsEditor.resetBody": "De aangepaste beschrijving wordt verwijderd en alle leden zien weer de standaardtekst.",
+  "serviceDescriptionsEditor.resetQ": "“{name}” terugzetten naar de standaardbeschrijving?",
   "serviceDescriptionsEditor.searchServices": "Diensten zoeken…",
   "services.allServices": "Alle diensten",
   "services.everythingYourFamilyNeedsAllIn": "Alles wat je gezin nodig heeft, op één plek.",

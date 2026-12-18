@@ -13679,6 +13679,8 @@
   "serviceDescriptionsEditor.custom": "Personnalisé",
   "serviceDescriptionsEditor.descriptionSaved": "Description enregistrée.",
   "serviceDescriptionsEditor.reset": "Réinitialiser",
+  "serviceDescriptionsEditor.resetBody": "La description personnalisée est supprimée et tous les membres voient de nouveau le texte par défaut.",
+  "serviceDescriptionsEditor.resetQ": "Rétablir la description par défaut de « {name} » ?",
   "serviceDescriptionsEditor.searchServices": "Rechercher des services…",
   "services.allServices": "Tous les services",
   "services.everythingYourFamilyNeedsAllIn": "Tout ce dont votre famille a besoin, au même endroit.",

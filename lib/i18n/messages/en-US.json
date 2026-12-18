@@ -13877,6 +13877,8 @@
   "serviceDescriptionsEditor.custom": "Custom",
   "serviceDescriptionsEditor.descriptionSaved": "Description saved.",
   "serviceDescriptionsEditor.reset": "Reset",
+  "serviceDescriptionsEditor.resetBody": "The custom description is removed and every member sees the shipped default again.",
+  "serviceDescriptionsEditor.resetQ": "Reset “{name}” to the default description?",
   "serviceDescriptionsEditor.searchServices": "Search services…",
   "services.allServices": "All Services",
   "services.everythingYourFamilyNeedsAllIn": "Everything your family needs, all in one place.",

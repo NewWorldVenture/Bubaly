@@ -13677,6 +13677,8 @@
   "serviceDescriptionsEditor.custom": "Individuell",
   "serviceDescriptionsEditor.descriptionSaved": "Beschreibung gespeichert.",
   "serviceDescriptionsEditor.reset": "Zurücksetzen",
+  "serviceDescriptionsEditor.resetBody": "Die individuelle Beschreibung wird entfernt und alle Mitglieder sehen wieder den Standardtext.",
+  "serviceDescriptionsEditor.resetQ": "„{name}“ auf die Standardbeschreibung zurücksetzen?",
   "serviceDescriptionsEditor.searchServices": "Dienste suchen…",
   "services.allServices": "Alle Dienste",
   "services.everythingYourFamilyNeedsAllIn": "Alles, was Ihre Familie braucht, an einem Ort.",

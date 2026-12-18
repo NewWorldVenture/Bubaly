@@ -13678,6 +13678,8 @@
   "serviceDescriptionsEditor.custom": "Personalizado",
   "serviceDescriptionsEditor.descriptionSaved": "Descrição guardada.",
   "serviceDescriptionsEditor.reset": "Repor",
+  "serviceDescriptionsEditor.resetBody": "A descrição personalizada é removida e todos os membros voltam a ver o texto predefinido.",
+  "serviceDescriptionsEditor.resetQ": "Repor a descrição predefinida de «{name}»?",
   "serviceDescriptionsEditor.searchServices": "Procurar serviços…",
   "services.allServices": "Todos os serviços",
   "services.everythingYourFamilyNeedsAllIn": "Tudo o que a sua família precisa, num só lugar.",
