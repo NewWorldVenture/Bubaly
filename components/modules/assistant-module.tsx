@@ -40,6 +40,8 @@ import {
   consumeAssistantStream, readAssistantConversation, rememberAssistantConversation,
 } from '@/lib/ai/conversation-session';
 import { MAX_AI_CHAT_MESSAGE_CHARS } from '@/lib/ai/chat-request';
+// Enter sends, except the Enter that only confirms an input-method candidate.
+import { shouldSendOnEnter } from '@/lib/messages/thread-state';
 import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 // Quick-suggestion chips shown above an active conversation. Each holds a
@@ -964,7 +966,7 @@ function Composer({
             placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.describeWhatYouNeed')}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); } }}
+            onKeyDown={(e) => { if (shouldSendOnEnter({ key: e.key, shiftKey: e.shiftKey, isComposing: e.nativeEvent.isComposing, keyCode: e.keyCode })) { e.preventDefault(); onSend(); } }}
             enterKeyHint="send"
             disabled={disabled}
             aria-label={t('assistant.askBubaly')}
@@ -988,7 +990,7 @@ function Composer({
             placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.askAnythingOrGiveA')}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); } }}
+            onKeyDown={(e) => { if (shouldSendOnEnter({ key: e.key, shiftKey: e.shiftKey, isComposing: e.nativeEvent.isComposing, keyCode: e.keyCode })) { e.preventDefault(); onSend(); } }}
             enterKeyHint="send"
             disabled={disabled}
             aria-label={t('assistant.messageBubaly')}

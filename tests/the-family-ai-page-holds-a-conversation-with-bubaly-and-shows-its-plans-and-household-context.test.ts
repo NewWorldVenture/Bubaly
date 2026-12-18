@@ -291,6 +291,28 @@ describe('the Family AI page', () => {
       expect(composer(panel(after, 'chat'), 'bar').props.value).toBe('');
     });
 
+    it('CONTROL-81E22083517D Enter that only confirms an input-method candidate (Japanese, Chinese, Korean typing) does not send the half-written request from the welcome box', async () => {
+      const tree = await mount();
+      change(composer(panel(tree, 'chat'), 'hero'), 'にちようび');
+      const typed = composer(panel(screen(), 'chat'), 'hero');
+
+      const composing = enter({ nativeEvent: { isComposing: true } });
+      keyDown(typed, composing);
+      // Safari reports the confirming Enter after composition has ended, as key code 229.
+      const safari = enter({ keyCode: 229 });
+      keyDown(typed, safari);
+      await flush();
+      expect(composing.preventDefault).not.toHaveBeenCalled();
+      expect(safari.preventDefault).not.toHaveBeenCalled();
+      expect(ai.requests).toEqual([]);
+      expect(composer(panel(screen(), 'chat'), 'hero').props.value).toBe('にちようび');
+
+      // The Enter after the candidate is chosen is the send.
+      keyDown(typed, enter());
+      await flush();
+      expect(ai.requests.map((request) => request.body.message)).toEqual(['にちようび']);
+    });
+
     it('CONTROL-66D22605D694 the welcome Send button stays off until there is something to send, then posts it and the saved chat appears in the list', async () => {
       desktop = true;
       const tree = await mount();
@@ -378,6 +400,26 @@ describe('the Family AI page', () => {
       const after = screen();
       expect(has(panel(after, 'chat'), 'Who is picking up Mia?')).toBe(true);
       expect(composer(panel(after, 'chat'), 'bar').props.value).toBe('');
+    });
+
+    it('CONTROL-078883D1A8F0 Enter that only confirms an input-method candidate does not send the half-written message from the docked box', async () => {
+      const tree = await say(await mount(), 'Hello');
+      change(composer(panel(tree, 'chat'), 'bar'), 'らいしゅう');
+      const typed = composer(panel(screen(), 'chat'), 'bar');
+
+      const composing = enter({ nativeEvent: { isComposing: true } });
+      keyDown(typed, composing);
+      const safari = enter({ keyCode: 229 });
+      keyDown(typed, safari);
+      await flush();
+      expect(composing.preventDefault).not.toHaveBeenCalled();
+      expect(safari.preventDefault).not.toHaveBeenCalled();
+      expect(ai.requests.map((request) => request.body.message)).toEqual(['Hello']);
+      expect(composer(panel(screen(), 'chat'), 'bar').props.value).toBe('らいしゅう');
+
+      keyDown(typed, enter());
+      await flush();
+      expect(ai.requests.map((request) => request.body.message)).toEqual(['Hello', 'らいしゅう']);
     });
 
     it('CONTROL-BFCE616AF1FE the docked Send button posts the message, locks the composer while Bubaly answers, and Stop ends the wait', async () => {
