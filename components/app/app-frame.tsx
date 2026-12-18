@@ -5,6 +5,7 @@ import { settleAll } from '@/lib/supabase/settle';
 import { isDashboardView } from '@/lib/constants/dashboards';
 import { resolveFamilyPlanLevel } from '@/lib/server/plan';
 import { getFeatureTiersByHref } from '@/lib/server/feature-tiers';
+import { withFamilyOsSwitch } from '@/lib/family-os/switch';
 import { AppProvider } from '@/components/app/app-context';
 import { AppShell } from '@/components/app/app-shell';
 import { RegisterSW } from '@/components/pwa/register-sw';
@@ -73,7 +74,9 @@ export async function AppFrame({ children }: { children: React.ReactNode }) {
   const defaultDashboard = isDashboardView(prefs?.default_dashboard)
     ? prefs.default_dashboard
     : 'personal';
-  const featureTiers = await getFeatureTiersByHref(supabase);
+  // Family OS opens per family with the bot (lib/family-os/switch.ts); for any
+  // other family its nav entry reads as Off and the page answers 404.
+  const featureTiers = withFamilyOsSwitch(await getFeatureTiersByHref(supabase), ctx.active.familyId, 'off');
 
   return (
     <AppProvider

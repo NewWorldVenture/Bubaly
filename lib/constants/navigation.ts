@@ -207,6 +207,7 @@ export const APP_NAV_GROUPS: NavGroup[] = [
     title: 'Family AI OS',
     layout: 'grid',
     items: [
+      { href: '/dashboard/family-os', label: 'Family OS', icon: Bot, minLevel: 0 },
       { href: '/dashboard/family-operations', label: 'Operations', icon: Command, minLevel: 2 },
       { href: '/dashboard/conflicts', label: 'AI Conflict Resolution', icon: CalendarClock, minLevel: 2 },
       { href: '/dashboard/autonomous-family-management', label: 'Autonomous AI', icon: Bot, minLevel: 2 },
@@ -287,6 +288,7 @@ export const PRIMARY_NAV: NavItem[] = [
   { href: '/home', label: 'Home', icon: Home },
   { href: '/dashboard/calendar', label: 'Calendar', icon: Calendar },
   { href: '/dashboard/todos', label: 'Tasks', icon: CheckSquare },
+  { href: '/dashboard/family-os', label: 'Family OS', icon: Bot },
   {
     href: '/dashboard/meals', label: 'Meals', icon: UtensilsCrossed,
     children: [

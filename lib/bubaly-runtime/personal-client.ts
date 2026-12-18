@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, createPrivateKey, randomUUID, sign } from 'node:crypto';
 import type { BotTarget, SaveRequest } from '@/lib/bots/personalization';
 import { validTarget } from '@/lib/bots/personalization';
+import type { ProposeRequest } from '@/lib/family-os/specialists/runtime-engine';
 
 export type PersonalAuthority = Readonly<{ accountId: string; email: string; scopeKey: string }>;
 export type PersonalRuntimeConfig = Readonly<{ origin: string; keyId: string; privateKey: string }>;
@@ -25,7 +26,7 @@ export function createPersonalRuntimeClient(config: PersonalRuntimeConfig, send:
   const key = createPrivateKey(config.privateKey);
   if (key.asymmetricKeyType !== 'ed25519' || !/^[\w-]{1,64}$/.test(config.keyId)) throw new Error('Invalid bot runtime signer');
 
-  async function request<T>(action: 'ensure' | 'read' | 'save' | 'identity' | 'receipt', authority: PersonalAuthority, payload: unknown = null): Promise<T> {
+  async function request<T>(action: 'ensure' | 'read' | 'save' | 'identity' | 'receipt' | 'chat' | 'reply' | 'history' | 'propose', authority: PersonalAuthority, payload: unknown = null): Promise<T> {
     const path = '/api/bubaly/personal/' + action;
     const body = JSON.stringify({ ...authority, payload });
     const now = Math.floor(Date.now() / 1000);
@@ -49,6 +50,14 @@ export function createPersonalRuntimeClient(config: PersonalRuntimeConfig, send:
     read: (authority: PersonalAuthority) => target('read', authority),
     save: (authority: PersonalAuthority, value: SaveRequest) => request<unknown>('save', authority, value),
     identity: (authority: PersonalAuthority) => request<{ runtimeActorId: string; runtimeSpaceId: string; runtimeBotId: string; agentId: string }>('identity', authority),
+    /** A specialist agent's proposed tool calls. Untrusted: the runner validates them. */
+    propose: (authority: PersonalAuthority, value: ProposeRequest) => request<unknown>('propose', authority, value),
     receipt: (authority: PersonalAuthority, value: unknown) => request<{ kind: string; operationKey: string; runtimeTaskId: string; receiptHash: string }>('receipt', authority, value),
+    /** The member's message to their own bot. The bot server picks the bound bot. */
+    chat: (authority: PersonalAuthority, value: { text: string; clientNonce: string }) => request<unknown>('chat', authority, value),
+    /** More of the bot's reply to an earlier message. */
+    reply: (authority: PersonalAuthority, value: { taskId: string }) => request<unknown>('reply', authority, value),
+    /** Recent lines between the member and their own bot. */
+    history: (authority: PersonalAuthority) => request<unknown>('history', authority),
   };
 }
