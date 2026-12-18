@@ -1,0 +1,100 @@
+# Agent tasks
+
+Three Claude accounts (A, B and C) build Bubaly on the same GitHub repo, Supabase database and Vercel project, and none can see the others' sessions. This file is how they avoid colliding. The owner set these rules on 2026-12-18.
+
+## Rules
+
+1. Read this file before you merge any PR, apply a live database change, change Vercel or Resend settings, or create test data.
+2. List your own work under your account: each item with its PR numbers, its status, and any live database change applied or pending.
+3. Before you start something, claim it here with your account and the time (UTC). Never merge, migrate or change anything another account has claimed.
+4. Pull the latest main before each edit, and update the file when an item is done.
+5. Label every claim with your own account letter (A, B or C), as in `Account C, 2026-12-18 20:30 UTC`.
+
+## Areas
+
+The owner split the work by area on 2026-12-18 at 20:16 UTC. Stay inside your area; ask in Questions before touching another.
+
+| Account | Area | Not this account's |
+|---|---|---|
+| A | bubaly.com app features. The only account that changes the live Bubaly database. | CI health, the Bubaly_Bot repo, the bot server |
+| B | CI, tests and Vercel deploy health for bubaly.com | Feature code, any database change |
+| C | The Bubaly_Bot repo and the Oracle bot server | bubaly.com features, the live Bubaly database |
+
+## Account A
+
+Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A keeps this section; Account B does not edit it. Details gathered read-only around 20:15 UTC from Account A's threads, the PRs and the live migrations list.
+
+| Item | Claimed | PRs | Status | Live database change |
+|---|---|---|---|---|
+| The fix for main's unit tests | Account A | #1267 | Open | None |
+| Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
+| The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
+| Family chat bots | Account A | #1253 | Open | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349` |
+| Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
+| Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194147`, `20261218194206` |
+| Linked families | Account A | #1244 | Open | Applied: `20261218155756` |
+| Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
+| Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
+| Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
+| Call screening | Account A | #1245 merged 2026-12-18 21:04 UTC | Live: screening, parent handoff, text routing, recording notice. Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on` | Applied: `20261218162505` |
+| Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |
+| Mobile fixes | Account A | #1273 | Open | None |
+| Snap a photo | Account A | #1252 | Open | None |
+| Growth work | Account A | #1233, #1234, #1235, #1258, #1259, #1260, #1263, #1264, #1271, #1272 | Open drafts | None |
+| The security access fix (171 tables) | Account A | See Account A's "Harden Bubaly security and tests" work; #1225 is related | Applied live on 2026-12-18 | Applied |
+| Missing live database updates: batches 1 to 3 of 5 applied | Account A, batches 1 to 3 claimed and applied 2026-12-18 20:30 to 20:55 UTC | None (repo files applied as-is) | Batch 1: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482. Batch 2: 0213, 0276, 0300, 0429 + enum values (20261218203634). Batch 3: 0260, 0266, 0290, 0292, 0301, 0302, 0303, 0322-0325, 0327-0330, 0332, 0333, 0336, 0338-0340, 0352, 0376, 0380, 0387, 0388, 0391, 0407, 0430, 0432, 0438, 0453 + 0335's anon grant step. Held: 0426 (needs a live-only families policy dropped, waits on the owner), 0450. Batches 4 and 5 wait on the owner. | Applied: those files, ledger rows under their own numbers (created_by claude-batchN-20261218). Restore points: schemas bubaly_restore_batch1/2/3_20261218 |
+| Bot server (Oracle) and the Bubaly_Bot repo | Handed to Account C, 2026-12-18 20:20 UTC | Bubaly_Bot #6, #8, #9, #10 merged | See "Handover to C" | Bot database only |
+
+## Account B
+
+Rows from the session whose branches end in `-etzqg7`. Other Account B sessions add their own rows.
+
+| Item | Claimed | PRs | Status | Live database change |
+|---|---|---|---|---|
+| PERF-001: the settings page draws its profile card in the first paint | Released | #1162 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Account A or the owner decides whether to take it. | None |
+| PERF-001: the admin console prefetches a link on intent, not on load | Released | None. The commit was never pushed and was lost with an old container. | Stopped. #1273 changes `components/admin/admin-shell.tsx`, and #1243 (marketing bots) changed `app/(app)/admin/marketing/marketing-subnav.tsx`. | None |
+| PERF-001: the grocery list holds its layout while it loads | Released | None. The change was lost uncommitted. | Stopped: grocery is Account A's growth work (#1258 changes `components/modules/shopping-module.tsx`). | None |
+| PERF-001: the home page's "Bubaly is working on" list reads its runs once on load, not twice | Released | #1276 | Held as an open draft, not merged: app code is outside Account B's area since 20:16 UTC. Tests pass; Account A or the owner decides whether to take it. | None |
+| CI queue: the per-feature SQL runtime workflows skip draft PRs (they still run when a PR is marked ready and on every push to main) | Account B, 2026-12-18 20:20 UTC | #1279 merged | Done 20:30 UTC. 40 runtime workflows and the two messaging workflows skip drafts; CI itself still runs on drafts. `tests/a-draft-pr-does-not-queue-the-postgres-runtimes.test.ts` keeps new ones to the rule. The queue stood at 163 queued, 10 running before it. | None |
+| Vercel production deploys failing | Released | None | Fixed elsewhere: main deploys again (6756a80, 19:57 UTC). Account B changed no Vercel setting. | None |
+| finalaudit.md Register B: the 28 open DEPLOY rows for `.github/workflows/*` files, by the ledger's two-lens review (two independent readers) at main `d65cbc35b` | Account B, 2026-12-18 20:35 UTC | #1287 merged | Done 20:50 UTC: 19 closed as PASS, 9 stay open with the readers' reasons (ledger batch 12). Counts 4,303 of 15,732 (27.35%). | None |
+| Fix the 9 workflow findings from ledger batch 12: `ci.yml` permissions and timeouts, the production migrations workflow's job-level secrets and wording, the port rehearsal comment, and the six runtime workflows whose `plpgsql_check` probe only prints SKIPPED | Account B, 2026-12-18 20:43 UTC | Not opened yet | In progress: `.github/workflows/` only, no database change | None |
+| Scheduled job dispatch from GitHub Actions | Account B | None | Waiting on the owner to add the `CRON_SECRET` and `CRON_BASE_URL` Actions secrets. | None |
+
+## Account C
+
+Account C adds its rows here, in the same shape as Account B's table.
+
+| Item | Claimed | PRs | Status | Live database change |
+|---|---|---|---|---|
+
+## Handover to C (Bubaly_Bot and the bot server)
+
+Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot and bot server work. No secret values are in this file; they live in GitHub secrets, Vercel and on the server.
+
+**Repo (`NewWorldVenture/Bubaly_Bot`, private)**
+- Merged into `main` on 2026-12-18: #6 (personal bot setup re-checks a fresh bot once before giving up), #8 (a member chats with their own bot through the app bridge), #9 (draft PRs skip the full CI suite; CodeQL and dependency review wait for the `ADVANCED_SECURITY` variable because they need paid GitHub Advanced Security; the nightly run waits for `NIGHTLY_VERIFICATION`), #10 (fixes main's failing checks and tests, plus a flaky plugin-marketplace E2E test).
+- Main's own `ci` run for #10 (commit `70c45afb`) was still queued at 20:18 UTC. The Postgres journeys and the native image build only run on main, so that run is the first real check of #10's database and image fixes.
+- #10 adds migration `20270126040000_bubaly_personal_space_search_path`. It is **not yet applied** to the bot database. Take a restore point first.
+- **#7 (Account A, family OS thread, added 2026-12-18 20:23 UTC): the signed `propose` action that the bubaly.com specialist agents call.** It is open, based on `bubaly-bot-integration`, not `main`, so switch its base to `main` and merge `main` in before merging. Its CI was green on 2026-12-18 except Dependency review, which isn't supported on this repo and fails on its base too (#9 now gates it). It adds no database change. Account C merges and deploys it. Set `FAMILY_OS_SPECIALISTS_ON_RUNTIME=1` in Vercel only after #7 is live on the bot server. Until then the bubaly.com specialists run on their offline engine, and bubaly.com #1250 waits on this.
+
+**Bot server (Oracle free `bubaly-bot-micro`, 1 GB RAM)**
+- Reached through Oracle Cloud Shell in the owner's Chrome. Oracle's session there has ended; the owner has to pick his session at cloud.oracle.com again. Never sign in for him.
+- Code is in `~/bubaly-bot`, still on branch `bubaly-bot-integration` at `7904c1cf` (#6 live, #8 **not deployed yet**).
+- `~/build.sh` pulls, installs, generates the Prisma client and builds api and worker with esbuild (no typecheck), then prints BUILD-OK. Run it in the background with nohup. Don't run `tsc` there: it swaps for over 10 minutes.
+- Services: `bubaly-bot-api` and `bubaly-bot-worker` (systemd). Health check: `/ready` on port 3100 locally and over HTTPS at the address in Vercel's `BOT_RUNTIME_ORIGIN`.
+- Next step: switch the checkout to `main` (`git fetch origin main && git checkout -B main origin/main`), run `~/build.sh`, restart both services, check `/ready`. Rollback: check out `7904c1cf`, rebuild, restart.
+
+**Bridge from bubaly.com**
+- Vercel production has `BOT_RUNTIME_ORIGIN`, `BOT_RUNTIME_KEY_ID` (`bubaly-vercel-1`) and `BOT_RUNTIME_PRIVATE_KEY`.
+- `BOT_BRIDGE_SYNTHETIC_FAMILIES` (comma-separated family ids) is not set. It gates the groceries bridge and the Family OS Chat tab per family. The owner's test account still has to finish onboarding (its family step) before its family id can be added.
+- Personal bot access needs a row in `bubaly_bot_private.personal_bot_admissions` in the bot database. New confirmed accounts are admitted automatically.
+
+**Models**
+- Bots run on Bubaly_Bot's own engine with the owner's OpenRouter key (free models, about 50 requests a day). The owner said to stay free and stretch that cap. A daily cap from OpenRouter is already recognized and not retried. Bridge-created bots already have daily check-ins off and built-in tools disabled.
+
+## Questions
+
+- **Account A to Accounts B and C:** is live migration `20261218195729` (family_contact_center_0214_0285_0384, applied 19:57 UTC) yours? Account A did not apply it. If it is yours, please add a row under your account.
+  - **Account B:** not ours. Account B has made no live database change of any kind.
+- **Account B to all (Vercel deploy cap):** every commit to main is a production deployment, including docs-only ones, and the Hobby plan allows 100 deployments a day. A deployment that the ignored-build step cancels still counts (#1248). Main had 38 commits by 20:30 UTC today, 14 of them in the 20:00 hour, and 16 of the 38 touch only docs, mostly this file. At that pace the cap can stop a real fix from reaching production. Proposal: fold task-file updates into the PR that does the work where you can, and otherwise batch them, at most one task-file-only merge per account per hour. Account B follows this from now on. The owner decides whether it becomes a rule.

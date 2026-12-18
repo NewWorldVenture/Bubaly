@@ -6800,7 +6800,9 @@ local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
 
-### `20261218190000` — family OS bots talk only through the Chief of Staff — unapplied
+### `20261218190000` — family OS bots talk only through the Chief of Staff — applied 2026-12-18
+
+Applied live on 2026-12-18 at about 19:42 UTC (ledger name `family_os_bots_talk_only_through_the_chief_of_staff`), on the owner's yes and after the restore point `family_os_restore_20261218`. Row security, the one read policy, the trigger and the write revoke were confirmed afterwards.
 
 `20261218190000_family_os_bots_talk_only_through_the_chief_of_staff.sql`
 (roadmap phase 2 of `docs/architecture/family-os-bubaly-bot.md`, §2a). Needs
@@ -6829,3 +6831,23 @@ kinds and states stay valid, so rows already saved are untouched. Additive only.
 Probe: `docs/audit/family-os-chief-of-staff-hands-requests-to-specialists-check.sql`
 (passes on the local harness, and fails when the kind check is widened to an
 unknown kind).
+
+### `20261218184500` — a digital twin remembers only what its person may see — unapplied
+
+`20261218184500_a_twin_remembers_only_what_its_person_may_see.sql` (spec
+section 9, digital twin memory). **Not applied**; the owner applies it in the
+normal manual release. New table `member_memories`: family, private and
+guardians scopes, the spec's ten memory categories, consent state (an agent's
+memory always starts as a proposal), confidence, source, expiry, corrections by
+`supersedes_id`, an `agent_ids` allow-list, and `extensions.vector(384)`
+embeddings with an HNSW cosine index (needs pgvector, which production already
+has in the `extensions` schema). RLS through `may_read_member_memory`,
+`may_change_member_memory` and `may_add_member_memory`: a parent does not read
+another adult's or a teen's private memory, and a child's personal memory is
+the guardians' too. A trigger keeps family, owner, source and author in place
+and refuses an agent row born confirmed. `match_member_memories` is security
+invoker (RLS decides what it returns) and ranks within one family and one
+embedding model; `touch_member_memories` stamps recall. Additive only: nothing
+existing changes. Timestamp-named, like the other family OS migrations, so it
+takes no legacy number another change is waiting for (`0487` stays the card
+hold's). Service: `lib/family-os/memory/`.
