@@ -26,6 +26,9 @@ const sources = Object.fromEntries([
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React },
 }).outputText]));
+// lib/constants/single-plan reads process.env, which a browser page lacks. An
+// empty env is two-plan mode, the same as the unit tests run.
+sources['@/lib/constants/single-plan'] = `const process = { env: {} };\n${sources['@/lib/constants/single-plan']}`;
 
 type Control = 'plain' | 'confirmation' | 'step-up' | 'privacy' | 'closed' | 'lock' | 'trial';
 type Probe = {

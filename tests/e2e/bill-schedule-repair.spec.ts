@@ -36,6 +36,9 @@ const sources = Object.fromEntries([
 ].map(file => [`@/${file.replace(/\.tsx?$/, '')}`, ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React },
 }).outputText]));
+// lib/constants/single-plan reads process.env, which a browser page lacks. An
+// empty env is two-plan mode, the same as the unit tests run.
+sources['@/lib/constants/single-plan'] = `const process = { env: {} };\n${sources['@/lib/constants/single-plan']}`;
 sources['@/lib/constants/family-prices.json'] = `module.exports = ${fs.readFileSync('lib/constants/family-prices.json', 'utf8')}; module.exports.default = module.exports;`;
 
 const initial = { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', family_id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', name: 'Synthetic unpaid rent', amount: 100,
