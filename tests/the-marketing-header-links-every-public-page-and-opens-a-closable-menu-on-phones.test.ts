@@ -270,9 +270,9 @@ describe('the marketing site header', () => {
     expect(existsSync('app/(auth)/login/page.tsx')).toBe(true);
   });
 
-  it('CONTROL-9C4AD17BD214 the header Get Started Free link goes to sign-up on tablets and desktops', () => {
+  it('CONTROL-9C4AD17BD214 the header Start free trial link goes to sign-up on tablets and desktops', () => {
     const tree = header();
-    const frees = allByName(tree, 'Get Started Free', 'a');
+    const frees = allByName(tree, 'Start free trial', 'a');
     expect(frees).toHaveLength(2);
     const top = frees.find((a) => !nodes(drawer(tree)).includes(a))!;
     expect(top.props.href).toBe('/welcome');
@@ -342,9 +342,9 @@ describe('the marketing site header', () => {
     expect(isOpen(header())).toBe(false);
   });
 
-  it('CONTROL-EC628377C7B9 the drawer Get Started Free button goes to sign-up and closes the drawer', async () => {
+  it('CONTROL-EC628377C7B9 the drawer Start free trial button goes to sign-up and closes the drawer', async () => {
     const tree = await openMenu();
-    const signUp = byName(nav(tree, 'Mobile navigation'), 'Get Started Free', 'a');
+    const signUp = byName(nav(tree, 'Mobile navigation'), 'Start free trial', 'a');
     expect(signUp.props.href).toBe('/welcome');
     await click(signUp);
     expect(isOpen(header())).toBe(false);
