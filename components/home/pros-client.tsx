@@ -18,15 +18,34 @@ import { Field } from '@/components/home/field';
 import { EmptyState } from '@/components/ui/states';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { safeWebLink } from '@/lib/utils/safe-link';
+import { useConfirm } from '@/components/ui/confirm';
 
 type Contractor = Tables<'home_contractors'>;
 const tradeLabel = (v: string | null) => TRADES.find((t) => t.value === v)?.label ?? v ?? '';
+// The Website field is plain text and people type "www.acme.com". That is a
+// site, so it is read as https. safeWebLink still decides what becomes a link:
+// anything that is not a web address (another scheme, embedded credentials)
+// gets no link at all rather than a "Site" button that goes nowhere.
+const BARE_HOST = /^[\w-]+(\.[\w-]+)*\.[a-z]{2,}([/:?#]|$)/i;
+const withScheme = (v: string) => (BARE_HOST.test(v.trim()) ? `https://${v.trim()}` : v);
 
 export function ProsClient({ contractors, initialTrade }: { contractors: Contractor[]; initialTrade: string }) {
   const tr = useTranslations();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page. Opening or leaving the dialog starts
+  // clean, so neither is shown for the other's action.
+  const openDialog = () => { clear(); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  // A delete blanks the contractor's phone, email and notes and nothing
+  // restores it: ask first.
+  const remove = async (c: Contractor) => {
+    if (!(await confirm({ title: tr('confirm.deleteNamed', { name: c.name }), body: tr('confirm.cannotBeUndone'), confirmLabel: tr('a11y.delete') }))) return;
+    start(async () => { await run(() => deleteContractorAction(c.id)); });
+  };
 
   // AI find-a-pro
   const [trade, setTrade] = useState(initialTrade || 'hvac');
@@ -52,13 +71,13 @@ export function ProsClient({ contractors, initialTrade }: { contractors: Contrac
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{tr('prosClient.findAPro')}</h1>
           <p className="text-sm text-muted">{tr('prosClient.getAiHiringGuidanceThenSave')}</p>
         </div>
-        <Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {tr('prosClient.saveAContractor')}</Button>
+        <Button onClick={openDialog}><Plus className="h-4 w-4" /> {tr('prosClient.saveAContractor')}</Button>
       </div>
 
       {/* AI sourcing */}
@@ -104,15 +123,15 @@ export function ProsClient({ contractors, initialTrade }: { contractors: Contrac
               <div className="mt-3 flex flex-wrap gap-2">
                 {c.phone && <a href={`tel:${c.phone}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-2.5 text-xs font-medium text-brand-fg"><Phone className="h-3.5 w-3.5" />{' '}{tr('prosClient.call')}</a>}
                 {c.email && <a href={`mailto:${c.email}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated"><Mail className="h-3.5 w-3.5" />{' '}{tr('prosClient.email')}</a>}
-                {c.website && <a href={safeWebLink(c.website) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated"><Globe className="h-3.5 w-3.5" />{' '}{tr('prosClient.site')}</a>}
-                <button aria-label={tr('a11y.delete')} onClick={() => start(async () => { await run(() => deleteContractorAction(c.id)); })} className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /></button>
+                {c.website && safeWebLink(withScheme(c.website)) && <a href={safeWebLink(withScheme(c.website)) ?? undefined} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs hover:bg-elevated"><Globe className="h-3.5 w-3.5" />{' '}{tr('prosClient.site')}</a>}
+                <button aria-label={tr('a11y.delete')} onClick={() => remove(c)} className="ml-auto inline-flex h-8 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /></button>
               </div>
             </Card>
           ))}
         </div>
       )}
 
-      <Modal open={open} onClose={() => setOpen(false)} title={tr('prosClient.saveAContractor')}>
+      <Modal open={open} onClose={closeDialog} title={tr('prosClient.saveAContractor')}>
         <form action={(fd) => start(async () => { if (await run(() => saveContractorAction(fd))) setOpen(false); })} className="space-y-3">
           <Field label={tr('prosClient.name')}><Input name="name" required placeholder={tr('prosClient.acmeHeatingAir')} /></Field>
           <div className="grid grid-cols-2 gap-3">
@@ -131,7 +150,8 @@ export function ProsClient({ contractors, initialTrade }: { contractors: Contrac
           </div>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="is_preferred" /> {tr('prosClient.preferredPro')}</label>
           <Field label={tr('prosClient.notes')}><Textarea name="notes" rows={2} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{tr('prosClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('prosClient.save')}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{tr('prosClient.cancel')}</Button><Button type="submit" loading={pending}>{tr('prosClient.save')}</Button></div>
         </form>
       </Modal>
     </div>

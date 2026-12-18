@@ -57,6 +57,8 @@ export function RunControls({
   const router = useRouter();
   const { success, error: toastError } = useToast();
   const [busy, setBusy] = useState<Busy>(null);
+  // Which failed step is being retried, so only its row shows as working.
+  const [busyStep, setBusyStep] = useState<string | null>(null);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [editing, setEditing] = useState<EditableStep | null>(null);
   const [, startTransition] = useTransition();
@@ -73,10 +75,20 @@ export function RunControls({
   const control = (action: 'pause' | 'resume' | 'cancel' | 'rerun', stepId?: string) => {
     if (busy) return;
     setBusy(action);
+    setBusyStep(stepId ?? null);
     startTransition(async () => {
-      const res = await controlRunAction(runId, action, stepId ? { stepId } : {});
-      setBusy(null);
-      setConfirmCancel(false);
+      let res: Awaited<ReturnType<typeof controlRunAction>>;
+      try {
+        res = await controlRunAction(runId, action, stepId ? { stepId } : {});
+      } catch {
+        // The request never got an answer (offline): say so, and give the buttons back.
+        toastError(t('globalError.somethingWentWrong'));
+        return;
+      } finally {
+        setBusy(null);
+        setBusyStep(null);
+        setConfirmCancel(false);
+      }
       if (!res.ok) {
         toastError(res.error);
         return;
@@ -90,8 +102,16 @@ export function RunControls({
     if (!editing || busy) return;
     setBusy('edit');
     startTransition(async () => {
-      const res = await onEditStep(editing.id, edits);
-      setBusy(null);
+      let res: Awaited<ReturnType<EditStepAction>>;
+      try {
+        res = await onEditStep(editing.id, edits);
+      } catch {
+        // The request never got an answer (offline): say so, and keep the dialog and what was typed.
+        toastError(t('globalError.somethingWentWrong'));
+        return;
+      } finally {
+        setBusy(null);
+      }
       if (!res.ok) {
         toastError(res.error);
         return;
@@ -133,11 +153,11 @@ export function RunControls({
                 <span className="min-w-0 flex-1 truncate text-sm text-fg/90">{step.description}</span>
                 <Button
                   type="button" variant="outline" size="sm" className={cn(ACTION, 'shrink-0')}
-                  loading={busy === 'rerun'} disabled={busy !== null}
+                  loading={busy === 'rerun' && busyStep === step.id} disabled={busy !== null}
                   onClick={() => control('rerun', step.id)}
                   aria-label={t('itemAction.tryAgain', { name: step.description })}
                 >
-                  {busy !== 'rerun' && <RotateCcw className="h-3.5 w-3.5" aria-hidden />} Try again
+                  {!(busy === 'rerun' && busyStep === step.id) && <RotateCcw className="h-3.5 w-3.5" aria-hidden />} Try again
                 </Button>
               </li>
             ))}

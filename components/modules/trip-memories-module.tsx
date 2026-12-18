@@ -33,6 +33,9 @@ export function TripMemoriesModule() {
   // can_manage_family). The photo lives in the documents bucket, whose delete
   // policy admits any member, so the screen must not let anyone else start one.
   const canDelete = isManager(role);
+  // 0481's trip_memories_insert admits every member but a guest; a guest is not
+  // offered a form whose save (and photo upload) the database would refuse.
+  const canAdd = role !== 'guest';
   const { success, error: toastError } = useToast();
   const memberById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
 
@@ -74,30 +77,49 @@ export function TripMemoriesModule() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!form || !form.title.trim()) return;
+    if (!form) return;
+    // Said out loud: a Save that does nothing reads as a broken button.
+    if (!form.title.trim()) return toastError(t('actions.aTitleIsRequired'));
     setSaving(true);
     const supabase = createClient();
     let photo_path: string | null = null;
+    // The photo goes up first and the row second. Whatever stops the row leaves
+    // an object no memory points at, invisible here and impossible to delete
+    // from this page, so it is removed again.
+    const discardUpload = async () => {
+      if (!photo_path) return;
+      const removal = await removeFamilyDocument(supabase, photo_path);
+      if (removal.error) console.error('[trip-memories] an upload no memory points at could not be removed', removal.error);
+    };
     try {
       if (form.file) {
         const { path, error } = await uploadFamilyDocument(supabase, { familyId, folder: 'trip-memories', file: form.file });
         if (error) { setSaving(false); return toastError(error); }
         photo_path = path;
       }
-      const { error } = await supabase.from('trip_memories').insert({
-        family_id: familyId,
-        vacation_id: form.vacation_id || null,
-        title: form.title.trim(),
-        memory_date: form.memory_date,
-        note: form.note.trim() || null,
-        location: form.location.trim() || null,
-        photo_path,
-        member_id: form.member_id || null,
-        created_by: userId,
-      });
-      if (error) return toastError(describeDbError(error));
+      let insertError: unknown = null;
+      try {
+        ({ error: insertError } = await supabase.from('trip_memories').insert({
+          family_id: familyId,
+          vacation_id: form.vacation_id || null,
+          title: form.title.trim(),
+          memory_date: form.memory_date,
+          note: form.note.trim() || null,
+          location: form.location.trim() || null,
+          photo_path,
+          member_id: form.member_id || null,
+          created_by: userId,
+        }));
+      } catch (cause) {
+        await discardUpload();
+        throw cause;
+      }
+      if (insertError) { await discardUpload(); return toastError(describeDbError(insertError)); }
       success(t('tripMemoriesModule.memorySaved'));
       setForm(null);
+      // `trip_memories` is not in the realtime publication, so nothing else
+      // re-reads the list: without this the new memory shows only on reload.
+      await refreshMemories();
     } finally {
       setSaving(false);
     }
@@ -122,6 +144,9 @@ export function TripMemoriesModule() {
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-86.
     const { data: removed, error } = await supabase.from('trip_memories').delete().eq('id', m.id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('tripMemoriesModule.deleted'));
+    // Re-read either way (no realtime on this table): a deleted memory leaves
+    // the page, and one somebody else already removed stops being offered.
+    await refreshMemories();
   }
 
   if (loading) return <SkeletonList />;
@@ -133,7 +158,7 @@ export function TripMemoriesModule() {
         <h1 className="flex items-center gap-2 text-base font-semibold"><BookHeart className="h-4 w-4 text-brand-text" /> {t('tripMemories.tripMemories')}</h1>
         <div className="flex items-center gap-2">
           <AiInsight kind="memories" iconOnly />
-          <Button onClick={() => setForm(blank(family?.timezone ?? 'UTC'))}><Plus className="h-4 w-4" /> {t('tripMemories.addMemory')}</Button>
+          {canAdd && <Button onClick={() => setForm(blank(family?.timezone ?? 'UTC'))}><Plus className="h-4 w-4" /> {t('tripMemories.addMemory')}</Button>}
         </div>
       </div>
 
@@ -163,7 +188,7 @@ export function TripMemoriesModule() {
                       {canDelete && <button onClick={() => remove(m)} className="text-muted hover:text-danger" aria-label={t('tripMemories.delete')}><Trash2 className="h-4 w-4" /></button>}
                     </div>
                     <p className="mt-0.5 text-xs text-muted">
-                      {fmtDate(m.memory_date)}{m.location ? <> · <MapPin className="inline h-3 w-3" /> {m.location}</> : ''}{mem ? ` · ${mem.display_name}` : ''}
+                      {fmtDate(m.memory_date, 'MMM d, yyyy')}{m.location ? <> · <MapPin className="inline h-3 w-3" /> {m.location}</> : ''}{mem ? ` · ${mem.display_name}` : ''}
                     </p>
                     {m.note && <p className="mt-1 text-sm text-fg/90">{m.note}</p>}
                   </div>

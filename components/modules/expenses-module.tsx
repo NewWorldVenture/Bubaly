@@ -98,6 +98,11 @@ export function ExpensesModule() {
   const loading = splitsLoading || sharesLoading;
   const error = splitsError || sharesError;
   const refresh = () => { void refreshSplits(); void refreshShares(); };
+  // Neither table is in the realtime publication (lib/realtime/published-tables.ts),
+  // so no event ever brings this page's own write back: a saved split, a
+  // settle and a delete each re-read what they changed, or the screen kept
+  // showing the ledger as it was until a reload.
+  const reread = () => Promise.all([refreshSplits(), refreshShares()]);
 
   const [form, setForm] = useState<ReturnType<typeof blank> | null>(null);
 
@@ -166,6 +171,7 @@ export function ExpensesModule() {
       }
       success(tr('expensesModule.expenseSplit'));
       setForm(null);
+      await reread();
     } catch (err) {
       toastError(describeDbError(err));
     } finally {
@@ -180,7 +186,8 @@ export function ExpensesModule() {
         .update({ settled: !s.settled, settled_at: !s.settled ? new Date().toISOString() : null })
         .eq('id', s.id).eq('family_id', familyId).select('id');
       if (error) throw error;
-      if (wroteNoRows(toggled)) toastError(tr('errors.thatChangeWasNotSaved'));
+      if (wroteNoRows(toggled)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
+      await refreshShares();
     });
   }
 
@@ -191,6 +198,8 @@ export function ExpensesModule() {
       if (error) throw error;
       if (wroteNoRows(removed)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
       success(tr('expensesModule.deleted'));
+      // Its shares go with it (ON DELETE CASCADE), so both lists are re-read.
+      await reread();
     });
   }
 
