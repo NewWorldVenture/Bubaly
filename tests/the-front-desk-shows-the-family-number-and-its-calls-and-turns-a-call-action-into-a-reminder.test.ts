@@ -456,4 +456,37 @@ describe('turning a call action item into a reminder', () => {
     tree = screen();
     expect(text(itemButton(tree, 'Call back about the checkup')).trim()).toBe(t('frontDesk.added'));
   });
+
+  it('CONTROL-2C7CEB567A30 an item added on one call does not show as Added on the next call opened', async () => {
+    let tree: Tree = await openCall('Dr. Patel office');
+    await click(itemButton(tree, 'Call back about the checkup'));
+    tree = screen();
+    expect(text(itemButton(tree, 'Call back about the checkup')).trim()).toBe(t('frontDesk.added'));
+
+    // On a wide screen the list stays beside the panel: open the next call from it.
+    await click(row(tree, 'School office'));
+    tree = screen();
+    const next = itemButton(tree, 'Sign the field trip form');
+    expect(text(next).trim()).toBe(t('frontDesk.remind'));
+    expect(next.props.disabled).toBe(false);
+    await click(next);
+    expect(remind.action).toHaveBeenLastCalledWith(expect.objectContaining({ title: 'Sign the field trip form' }));
+    tree = screen();
+    expect(text(itemButton(tree, 'Sign the field trip form')).trim()).toBe(t('frontDesk.added'));
+
+    // And going back to the first call still shows what was added there.
+    await click(row(tree, 'Dr. Patel office'));
+    tree = screen();
+    expect(text(itemButton(tree, 'Call back about the checkup')).trim()).toBe(t('frontDesk.added'));
+    expect(text(itemButton(tree, 'Bring the insurance card')).trim()).toBe(t('frontDesk.remind'));
+  });
+
+  it('CONTROL-2C7CEB567A30 a reminder from a call with no name or number is noted as from an unknown caller, in the reader\'s language', async () => {
+    db.seed('call_logs', [call('call-e', { action_items: ['Return the call'], received_at: '2026-10-10T09:00:00Z' })]);
+    const tree = await openCall(t('frontDesk.unknownCaller'));
+    await click(itemButton(tree, 'Return the call'));
+    expect(remind.action).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Return the call', notes: t('frontDesk.fromCallWith', { caller: t('frontDesk.unknownCaller') }),
+    }));
+  });
 });
