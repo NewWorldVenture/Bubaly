@@ -27,6 +27,7 @@ vi.mock('react', async (original) => (await import('./helpers/hook-slots')).with
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 const router = vi.hoisted(() => ({ refresh: (() => {}) as () => void, refreshed: 0, listingsAtRefresh: -1 }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));

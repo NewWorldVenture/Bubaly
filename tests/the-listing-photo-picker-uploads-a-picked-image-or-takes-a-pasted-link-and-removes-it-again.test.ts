@@ -21,11 +21,15 @@ const net = vi.hoisted(() => ({
   gate: null as Promise<void> | null,
   uploadError: null as { message: string } | null,
   uploads: [] as { bucket: string; path: string; options: unknown }[],
+  asked: [] as { title: string; body?: string }[],
 }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string }) => { net.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/lib/supabase/client', async () => {
   const { clientFor } = await import('./helpers/module-harness');
   return {
@@ -95,6 +99,7 @@ beforeEach(() => {
   net.gate = null;
   net.uploadError = null;
   net.uploads = [];
+  net.asked = [];
   value = '';
   onChange = vi.fn((url: string) => { value = url; });
   onOwnedPathChange = vi.fn();
@@ -200,6 +205,48 @@ describe('the listing photo picker', () => {
     expect(addButton(tree)).toBeDefined();
   });
 
+  it('CONTROL-8D4702589428 Remove asks before it deletes an uploaded photo, and a decline keeps it', async () => {
+    let tree = screen();
+    choose(fileInput(tree), image());
+    await settle();
+    const [path] = stored();
+    tree = screen();
+
+    h.confirmAnswer = false;
+    await click(byName(tree, new RegExp(t('photoUpload.remove')), 'button'));
+    expect(net.asked).toEqual([{ title: t('confirm.removeNamed', { name: t('photoUpload.listingPhoto') }), body: t('confirm.cannotBeUndone') }]);
+    expect(stored()).toEqual([path]);
+    expect(onChange).not.toHaveBeenCalledWith('');
+    tree = screen();
+    expect(preview(tree)?.props.src).toBe(`${PUBLIC}${path}`);
+
+    h.confirmAnswer = true;
+    await click(byName(tree, new RegExp(t('photoUpload.remove')), 'button'));
+    expect(net.asked).toHaveLength(2);
+    expect(stored()).toEqual([]);
+    tree = screen();
+    expect(preview(tree)).toBeUndefined();
+  });
+
+  it('CONTROL-8D4702589428 Remove on a saved listing’s photo clears the field and leaves the stored photo until the listing is saved', async () => {
+    // The edit dialog hands the picker the listing's saved photo; this picker
+    // did not upload it.
+    const saved = `${USER_ID}/saved-bike.png`;
+    h.storage.objects.set(MARKETPLACE_PHOTOS_BUCKET, new Set([saved]));
+    value = `${PUBLIC}${saved}`;
+    let tree = screen();
+    expect(preview(tree)?.props.src).toBe(value);
+
+    await click(byName(tree, new RegExp(t('photoUpload.remove')), 'button'));
+    expect(onChange).toHaveBeenCalledWith('');
+    // A Cancel of the edit must leave the listing's photo intact.
+    expect(stored()).toEqual([saved]);
+    expect(h.toasts.error).toEqual([]);
+    tree = screen();
+    expect(preview(tree)).toBeUndefined();
+    expect(addButton(tree)).toBeDefined();
+  });
+
   it('CONTROL-8D4702589428 a Remove storage refuses keeps the photo on screen and says it could not be removed', async () => {
     let tree = screen();
     choose(fileInput(tree), image());
@@ -253,5 +300,33 @@ describe('the listing photo picker', () => {
     // Nothing was uploaded for a link.
     expect(net.uploads).toEqual([]);
     expect(onOwnedPathChange).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-9839E0D3BAB7 a link typed one character at a time stays in the URL field until it is whole', async () => {
+    let tree = screen();
+    await click(byName(tree, t('photoUpload.orPasteALink'), 'button'));
+    const typed = 'https://images.example/desk.jpg';
+    for (const length of [1, 9, typed.length]) {
+      tree = screen();
+      const fields = urlInputs(tree);
+      expect(fields, `the URL field after ${length - 1} characters`).toHaveLength(1);
+      (fields[0].props.onChange as (event: unknown) => void)({ target: { value: typed.slice(0, length) } });
+    }
+    expect(onChange).toHaveBeenLastCalledWith(typed);
+    tree = screen();
+    // The field keeps what was typed, and the whole link is the photo.
+    expect(urlInputs(tree)).toHaveLength(1);
+    expect(urlInputs(tree)[0].props.value).toBe(typed);
+    expect(preview(tree)?.props.src).toBe(typed);
+  });
+
+  it('CONTROL-9839E0D3BAB7 half a typed link shows no broken photo', async () => {
+    let tree = screen();
+    await click(byName(tree, t('photoUpload.orPasteALink'), 'button'));
+    tree = screen();
+    (urlInputs(tree)[0].props.onChange as (event: unknown) => void)({ target: { value: 'h' } });
+    tree = screen();
+    expect(preview(tree)).toBeUndefined();
+    expect(urlInputs(tree)).toHaveLength(1);
   });
 });
