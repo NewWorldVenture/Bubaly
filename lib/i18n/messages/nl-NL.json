@@ -15223,6 +15223,7 @@
   "trustModule.onlyTool": "alleen {tool}",
   "trustModule.pickAnExpiry": "Kies een vervaldatum",
   "trustModule.pickBothMembers": "Kies beide leden",
+  "trustModule.pickBothTimes": "Vul zowel een begin- als een eindtijd in, of laat beide leeg",
   "trustModule.policiesEmptySub": "Stel regels op zoals ‘Afspraken onder $50 automatisch goedkeuren’ of ‘Alleen mama mag logeerpartijen goedkeuren’. De AI toetst ze vóór elke actie.",
   "trustModule.policyDeleted": "Beleid verwijderd",
   "trustModule.savePolicy": "Regel opslaan",

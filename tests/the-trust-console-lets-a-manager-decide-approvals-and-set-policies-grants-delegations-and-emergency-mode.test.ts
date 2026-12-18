@@ -538,6 +538,32 @@ describe('the trust console', () => {
       }]]);
     });
 
+    it('saving an edited policy keeps the conditions the form has no field for', async () => {
+      // The narrow rule Autopilot writes: auto-approve ONE tool. `tags` and
+      // `source` have no input in the form; losing them widens it to the domain.
+      const learned = policy({
+        id: 'pol-7', name: 'Always add milk', domain: 'shopping', capability: 'automate', effect: 'auto_approve',
+        conditions: { tags: ['add_grocery_item'], source: 'autopilot_suggestion', maxAmountCents: 2000 },
+      });
+      data.policies = [learned];
+      await click(only(byTitle(await openTab(TAB.policies), t('trust.edit')), 'edit button'));
+
+      await submit(form(screen()));
+      expect(lastCall(actions.savePolicyAction).conditions).toEqual(
+        { tags: ['add_grocery_item'], source: 'autopilot_suggestion', maxAmountCents: 2000 });
+
+      // The keys the form does edit are still the form's to change or clear.
+      data.policies = [learned];
+      await click(only(byTitle(screen(), t('trust.edit')), 'edit button'));
+      const editing = screen();
+      const amount = formField(editing, t('trust.maxAmount'), 'maxAmount');
+      const from = formField(editing, t('trust.timeFrom'), 'timeStart');
+      const to = formField(editing, t('trust.timeTo'), 'timeEnd');
+      await submit(form(editing), { ...typed(amount, ''), ...typed(from, '09:00'), ...typed(to, '17:00') });
+      expect(lastCall(actions.savePolicyAction).conditions).toEqual(
+        { tags: ['add_grocery_item'], source: 'autopilot_suggestion', timeStart: '09:00', timeEnd: '17:00' });
+    });
+
     it('CONTROL-34E59B3C5B66 the delete button removes that policy after a confirm that names it, and leaves it on a decline', async () => {
       data.policies = [RIDES, SITTER];
       const tree = await openTab(TAB.policies);
@@ -773,6 +799,23 @@ describe('the trust console', () => {
       expect(to.props).toMatchObject({ type: 'time', defaultValue: '' });
       await submit(form(opened), { name: 'Overnight', ...typed(from, '22:00'), ...typed(to, '06:15') });
       expect(lastCall(actions.savePolicyAction).conditions).toEqual({ timeStart: '22:00', timeEnd: '06:15' });
+    });
+
+    it('a time window with only one end is refused, not saved without a window', async () => {
+      const opened = await newPolicyDialog();
+      const from = formField(opened, t('trust.timeFrom'), 'timeStart');
+      const to = formField(opened, t('trust.timeTo'), 'timeEnd');
+
+      await submit(form(opened), { name: 'School hours', ...typed(from, '07:45') });
+      await submit(form(screen()), { name: 'School hours', ...typed(to, '15:30') });
+      expect(actions.savePolicyAction).not.toHaveBeenCalled();
+      expect(h.toasts.error).toEqual([t('trustModule.pickBothTimes'), t('trustModule.pickBothTimes')]);
+      expect(t('trustModule.pickBothTimes')).not.toBe('trustModule.pickBothTimes');
+      expect(dialogTitles(screen())).toEqual([t('trustModule.newPolicy')]);
+      expect(h.pageRefreshes).toBe(0);
+
+      await submit(form(screen()), { name: 'School hours', ...typed(from, '07:45'), ...typed(to, '15:30') });
+      expect(lastCall(actions.savePolicyAction).conditions).toEqual({ timeStart: '07:45', timeEnd: '15:30' });
     });
 
     it('CONTROL-D8FD3FAB13B4 the Priority field sets which policy wins', async () => {
@@ -1070,6 +1113,22 @@ describe('the trust console', () => {
       const sent = String(lastCall(actions.createDelegationAction).expiresAt);
       expect(sent).toMatch(/^2027-01-0[456]T\d{2}:30:00\.000Z$/);
       expect(new Date(sent).toISOString()).toBe(sent);
+    });
+
+    it('the expiry typed in the box is a time on the family\'s clock, the one the list shows it on', async () => {
+      // 09:30 in the box is 09:30 where the family lives, whatever zone the device is in.
+      for (const [zone, instant] of [
+        ['America/New_York', '2027-01-05T14:30:00.000Z'],
+        ['Asia/Tokyo', '2027-01-05T00:30:00.000Z'],
+        ['UTC', '2027-01-05T09:30:00.000Z'],
+      ] as const) {
+        h.timeZone = zone;
+        const opened = await newDelegationDialog();
+        await submit(form(opened), typed(expiryBox(opened), EXPIRY_BOX));
+        expect(lastCall(actions.createDelegationAction).expiresAt).toBe(instant);
+        // Read back on the same clock, the row shows the hour that was typed.
+        expect(createFormat('en-US', t, zone).fmtDate(instant, 'MMM d, h:mm a')).toBe('Jan 5, 9:30 AM');
+      }
     });
 
     it('CONTROL-56FE64A4C4D9 Cancel closes the form without creating', async () => {

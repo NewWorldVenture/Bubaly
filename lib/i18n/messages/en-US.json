@@ -15392,6 +15392,7 @@
   "trustModule.onlyTool": "only {tool}",
   "trustModule.pickAnExpiry": "Pick an expiry",
   "trustModule.pickBothMembers": "Pick both members",
+  "trustModule.pickBothTimes": "Set both a start and an end time, or leave both empty",
   "trustModule.policyDeleted": "Policy deleted",
   "trustModule.seeEverythingThatNeedsYou": "See everything that needs you",
   "trustModule.temporarilyElevatePermissionsSoThe": "Temporarily elevate permissions so the family can act fast during a crisis. Every action taken under Emergency Mode is fully logged and reviewable.",

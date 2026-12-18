@@ -15225,6 +15225,7 @@
   "trustModule.onlyTool": "solo {tool}",
   "trustModule.pickAnExpiry": "Elige una caducidad",
   "trustModule.pickBothMembers": "Elige ambos miembros",
+  "trustModule.pickBothTimes": "Indica la hora de inicio y la de fin, o deja ambas vacías",
   "trustModule.policiesEmptySub": "Define reglas como «Aprobar automáticamente citas de menos de 50 $» o «Solo mamá puede aprobar planes de noche». La IA las evalúa antes de cada acción.",
   "trustModule.policyDeleted": "Política eliminada",
   "trustModule.savePolicy": "Guardar política",

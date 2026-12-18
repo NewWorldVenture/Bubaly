@@ -15223,6 +15223,7 @@
   "trustModule.onlyTool": "nur {tool}",
   "trustModule.pickAnExpiry": "Wählen Sie ein Ablaufdatum",
   "trustModule.pickBothMembers": "Wählen Sie beide Mitglieder",
+  "trustModule.pickBothTimes": "Geben Sie eine Start- und eine Endzeit an oder lassen Sie beide leer",
   "trustModule.policiesEmptySub": "Lege Regeln fest wie „Termine unter 50 $ automatisch freigeben“ oder „Nur Mama darf Übernachtungen freigeben“. Die KI prüft sie vor jeder Aktion.",
   "trustModule.policyDeleted": "Richtlinie gelöscht",
   "trustModule.savePolicy": "Regel speichern",

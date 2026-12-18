@@ -15225,6 +15225,7 @@
   "trustModule.onlyTool": "uniquement {tool}",
   "trustModule.pickAnExpiry": "Choisissez une date d’expiration",
   "trustModule.pickBothMembers": "Choisissez les deux membres",
+  "trustModule.pickBothTimes": "Indiquez une heure de début et une heure de fin, ou laissez les deux vides",
   "trustModule.policiesEmptySub": "Définissez des règles comme « Approuver automatiquement les rendez-vous de moins de 50 $ » ou « Seule maman peut approuver les nuits à l’extérieur ». L’IA les applique avant chaque action.",
   "trustModule.policyDeleted": "Règle supprimée",
   "trustModule.savePolicy": "Enregistrer la règle",

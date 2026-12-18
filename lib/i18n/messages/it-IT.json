@@ -15225,6 +15225,7 @@
   "trustModule.onlyTool": "solo {tool}",
   "trustModule.pickAnExpiry": "Scegli una scadenza",
   "trustModule.pickBothMembers": "Scegli entrambi i membri",
+  "trustModule.pickBothTimes": "Indica sia l’ora di inizio sia quella di fine, oppure lascia vuote entrambe",
   "trustModule.policiesEmptySub": "Definisci regole come «Approva automaticamente gli appuntamenti sotto i 50 $» o «Solo la mamma può approvare i pigiama party». L’IA le valuta prima di ogni azione.",
   "trustModule.policyDeleted": "Regola eliminata",
   "trustModule.savePolicy": "Salva regola",
