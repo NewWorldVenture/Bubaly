@@ -124,6 +124,32 @@ describe('the wallet activation page', () => {
     expect(checkbox(tree).props['aria-checked']).toBe(true);
   });
 
+  it('CONTROL-402B633A8E4C the Activate Family Wallet button says it could not activate when the action throws, and can be pressed again', async () => {
+    action.activate.mockRejectedValue(new Error('fetch failed'));
+    let tree = page();
+    await click(checkbox(tree));
+    tree = page();
+    await click(activateButton(tree));
+    tree = page();
+    expect(h.toasts.error).toEqual(['Could not activate the Family Wallet.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(action.refresh).not.toHaveBeenCalled();
+    expect(activateButton(tree).props['data-loading']).toBe(false);
+    expect(activateButton(tree).props.disabled).toBe(false);
+  });
+
+  it('CONTROL-402B633A8E4C the Activate Family Wallet button shows the translated fallback when a refusal carries no message', async () => {
+    action.activate.mockResolvedValue({ ok: false });
+    let tree = page();
+    await click(checkbox(tree));
+    tree = page();
+    await click(activateButton(tree));
+    tree = page();
+    expect(h.toasts.error).toEqual(['Could not activate the Family Wallet.']);
+    expect(action.refresh).not.toHaveBeenCalled();
+    expect(activateButton(tree).props.disabled).toBe(false);
+  });
+
   it('shows a member who cannot activate why, with no checkbox and no activate button', () => {
     const tree = page(false);
     expect(text(tree)).toContain('Family Wallet');

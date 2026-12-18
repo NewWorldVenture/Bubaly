@@ -27,9 +27,16 @@ export function WalletActivation({ canActivate }: { canActivate: boolean }) {
 
   async function activate() {
     setLoading(true);
-    const res = await activateFamilyWalletAction();
-    setLoading(false);
-    if (!res.ok) return toastError(res.error ?? 'Could not activate the wallet');
+    let res: Awaited<ReturnType<typeof activateFamilyWalletAction>>;
+    try {
+      res = await activateFamilyWalletAction();
+    } catch {
+      // A dropped connection or a crashed action: say so, and re-arm the button.
+      return toastError(t('actions.couldNotActivateTheFamily'));
+    } finally {
+      setLoading(false);
+    }
+    if (!res.ok) return toastError(res.error ?? t('actions.couldNotActivateTheFamily'));
     success(t('walletActivation.familyWalletActivated'));
     router.refresh();
   }
