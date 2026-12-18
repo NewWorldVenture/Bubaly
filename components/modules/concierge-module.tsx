@@ -103,6 +103,12 @@ export function ConciergeModule() {
     setMessages(nextMessages);
     setInput('');
     setSending(true);
+    // A turn the concierge never answered is taken back out of the chat and put
+    // back in the box, so sending it again adds it once, not a second copy.
+    const unsend = () => {
+      setMessages(prev => (prev[prev.length - 1] === userMsg ? prev.slice(0, -1) : prev));
+      setInput(current => current || userMsg.content);
+    };
 
     try {
       const res = await fetch('/api/ai/assist', {
@@ -120,6 +126,7 @@ export function ConciergeModule() {
       if (!res.ok) {
         const reason = typeof data?.error === 'string' ? data.error.trim() : '';
         toastError(reason || tr('conciergeModule.couldNotReachTheConcierge'));
+        unsend();
         return;
       }
       if (!data) throw new Error('AI error');
@@ -127,6 +134,7 @@ export function ConciergeModule() {
       setMessages(prev => [...prev, assistantMsg]);
     } catch {
       toastError(tr('conciergeModule.couldNotReachTheConcierge'));
+      unsend();
     } finally {
       setSending(false);
     }

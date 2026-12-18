@@ -332,6 +332,33 @@ describe('the concierge', () => {
       expect(sendButton(screen()).props.disabled).toBe(false);
     });
 
+    it('CONTROL-A127F9784937 a message that failed to send goes back in the box, and sending it again puts it in the chat once', async () => {
+      await startChat(t('conciergeModule.kind.getaway.label'));
+      const said = 'Two nights near the coast';
+      const timesShown = (tree: ReactNode) => text(tree).split(said).length - 1;
+      for (const failure of [
+        () => fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch')),
+        () => fetchMock.mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({ error: 'Too many AI requests. Please wait a moment.' }) }),
+      ]) {
+        failure();
+        const failed = await say(said);
+        // Not a turn the concierge answered: it is back in the box, ready to send again.
+        expect(timesShown(failed)).toBe(0);
+        expect(composer(failed).props.value).toBe(said);
+      }
+
+      aiReplies('How about Cascais?');
+      await click(sendButton(screen()));
+      const answered = screen();
+      expect(timesShown(answered)).toBe(1);
+      expect(has(answered, 'How about Cascais?')).toBe(true);
+      const body = JSON.parse(String((fetchMock.mock.calls.at(-1)![1] as { body: string }).body)) as { messages: { role: string; content: string }[] };
+      expect(body.messages).toEqual([
+        { role: 'assistant', content: t('conciergeModule.kind.getaway.prompt') },
+        { role: 'user', content: said },
+      ]);
+    });
+
     it('CONTROL-A127F9784937 a message the AI route refuses shows the route’s own reason, not a generic one', async () => {
       await startChat(t('conciergeModule.kind.getaway.label'));
       fetchMock.mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({ error: 'Too many AI requests. Please wait a moment.' }) });
