@@ -216,6 +216,7 @@ describe('the wallet gift page', () => {
     expect(decline).toHaveLength(2);
     expect(t('giftView.decline')).toBe('Decline');
     await click(decline[1]);
+    expect(actions.asked).toHaveLength(1);
     expect(actions.dismiss.mock.calls).toEqual([[{ giftPaymentId: 'gift-2' }]]);
     expect(h.toasts.success).toEqual([t('giftView.giftDeclined')]);
     expect(actions.refresh).toHaveBeenCalledTimes(1);
@@ -229,6 +230,76 @@ describe('the wallet gift page', () => {
     expect(h.toasts.error).toEqual(['Gift not found.']);
     expect(h.toasts.success).toEqual([]);
     expect(actions.refresh).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-61F917529F2A Decline asks first, naming the amount and the giver, and a No leaves the gift waiting', async () => {
+    h.confirmAnswer = false;
+    await click(labelled(screen(), t('giftView.decline'))[1]);
+    expect(actions.asked).toEqual([{
+      title: t('giftView.declineGiftFrom', { amount: '$25.50', name: 'Uncle Omar' }),
+      body: t('giftView.aDeclinedGiftIsNotAdded'),
+      confirmLabel: t('giftView.decline'),
+    }]);
+    expect(actions.asked[0].title).toBe('Decline the $25.50 gift from Uncle Omar?');
+    expect(actions.dismiss).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(actions.refresh).not.toHaveBeenCalled();
+    // Nothing is left locked: the same button asks again, and a Yes declines.
+    h.confirmAnswer = true;
+    const again = labelled(screen(), t('giftView.decline'))[1];
+    expect(again.props.disabled).toBe(false);
+    await click(again);
+    expect(actions.asked).toHaveLength(2);
+    expect(actions.dismiss.mock.calls).toEqual([[{ giftPaymentId: 'gift-2' }]]);
+  });
+
+  it('CONTROL-61F917529F2A Decline on a gift with no giver name still asks, about the amount', async () => {
+    props.pending = [{ ...FROM_ROSE, giverName: null }];
+    h.confirmAnswer = false;
+    await click(labelled(screen(), t('giftView.decline'))[0]);
+    expect(actions.asked.map((request) => request.title)).toEqual([t('giftView.declineThisGift', { amount: '$50' })]);
+    expect(actions.asked[0].title).toBe('Decline this $50 gift?');
+    expect(actions.dismiss).not.toHaveBeenCalled();
+  });
+
+  it('CONTROL-1D06F0321836 a second tap on Approve while the first is in flight sends nothing more, and the row is locked until the answer', async () => {
+    const pending = held();
+    actions.approve.mockReturnValue(pending.promise);
+    const approve = reading(screen(), t('giftView.approve'))[0];
+    expect(approve.props.disabled).toBe(false);
+    const first = (approve.props.onClick as () => Promise<void>)();
+    const second = (approve.props.onClick as () => Promise<void>)();
+    await settle();
+    expect(actions.approve).toHaveBeenCalledTimes(1);
+    const busy = screen();
+    expect(reading(busy, t('giftView.approve')).map((node) => node.props.disabled)).toEqual([true, true]);
+    expect(labelled(busy, t('giftView.decline')).map((node) => node.props.disabled)).toEqual([true, true]);
+
+    pending.release({ ok: false, error: 'Blocked by the household policy.' });
+    await Promise.all([first, second]);
+    expect(actions.approve).toHaveBeenCalledTimes(1);
+    expect(h.toasts).toEqual({ success: [], error: ['Blocked by the household policy.'] });
+    // Refused, so the gift is still there to act on.
+    const after = screen();
+    expect(reading(after, t('giftView.approve')).map((node) => node.props.disabled)).toEqual([false, false]);
+    expect(labelled(after, t('giftView.decline')).map((node) => node.props.disabled)).toEqual([false, false]);
+  });
+
+  it('CONTROL-61F917529F2A a second tap on Decline while the first is in flight asks once and declines once', async () => {
+    const pending = held();
+    actions.dismiss.mockReturnValue(pending.promise);
+    const decline = labelled(screen(), t('giftView.decline'))[0];
+    const first = (decline.props.onClick as () => Promise<void>)();
+    const second = (decline.props.onClick as () => Promise<void>)();
+    await settle();
+    expect(actions.asked).toHaveLength(1);
+    expect(actions.dismiss).toHaveBeenCalledTimes(1);
+    expect(labelled(screen(), t('giftView.decline')).map((node) => node.props.disabled)).toEqual([true, true]);
+    pending.release({ ok: true });
+    await Promise.all([first, second]);
+    expect(actions.dismiss).toHaveBeenCalledTimes(1);
+    expect(h.toasts.success).toEqual([t('giftView.giftDeclined')]);
+    expect(actions.refresh).toHaveBeenCalledTimes(1);
   });
 
   it('CONTROL-160E18D4AB99 with no links yet, the empty state explains and its own New Gift Link button opens the dialog', async () => {
@@ -287,6 +358,27 @@ describe('the wallet gift page', () => {
     const later = screen();
     expect(reading(later, 'Copied')).toHaveLength(0);
     expect(reading(later, 'Copy')).toHaveLength(2);
+  });
+
+  it('CONTROL-7ED40012EE5E a Copy the browser refuses says it could not copy, and does not claim Copied', async () => {
+    actions.writeText.mockRejectedValue(new Error('NotAllowedError'));
+    await click(reading(screen(), 'Copy')[0]);
+    expect(actions.writeText.mock.calls).toEqual([[`${ORIGIN}/gift/gift_aaa111`]]);
+    expect(h.toasts).toEqual({ success: [], error: [t('payHandleManager.couldNotCopy')] });
+    expect(t('payHandleManager.couldNotCopy')).toBe('Could not copy');
+    const after = screen();
+    expect(reading(after, 'Copied')).toHaveLength(0);
+    expect(reading(after, 'Copy')).toHaveLength(2);
+  });
+
+  it('CONTROL-D37CCC1E7D35 a Copy link the browser refuses, with no clipboard at all, says it could not copy', async () => {
+    vi.stubGlobal('navigator', {});
+    const tree = await openQr(1);
+    await click(button(dialogs(tree)[0], 'Copy link'));
+    expect(h.toasts).toEqual({ success: [], error: [t('payHandleManager.couldNotCopy')] });
+    const after = screen();
+    expect(reading(dialogs(after)[0], 'Copied!')).toHaveLength(0);
+    expect(reading(dialogs(after)[0], 'Copy link')).toHaveLength(1);
   });
 
   it('CONTROL-5D8F97CA39B4 the QR dialog closes by its own close', async () => {
