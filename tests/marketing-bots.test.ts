@@ -197,3 +197,20 @@ describe('the daily cron is wired and gated', () => {
     }
   });
 });
+
+describe('the model route needs no key on Vercel and never picks a paid model', () => {
+  const client = readFileSync('lib/marketing-bots/openrouter.ts', 'utf8');
+  it('uses OpenRouter free models when the key is set, else the gateway with the deployment identity', () => {
+    expect(client).toContain("'https://openrouter.ai/api/v1/chat/completions'");
+    expect(client).toContain("'https://ai-gateway.vercel.sh/v1/chat/completions'");
+    expect(client).toContain("'x-vercel-oidc-token'");
+    expect(client).toContain('if (!isFreeModel(model)) return null;');
+  });
+  it('pins the gateway to one low-cost model that an admin cannot change', () => {
+    expect(client).toMatch(/export const GATEWAY_MODEL = 'google\/gemini-2\.5-flash-lite';/);
+    expect(client).toContain('model: GATEWAY_MODEL,');
+  });
+  it('never falls back to the paid OpenAI key', () => {
+    expect(client).not.toMatch(/OPENAI_API_KEY|api\.openai\.com/);
+  });
+});

@@ -9,7 +9,7 @@ import { EmptyState, ErrorState } from '@/components/ui/states';
 import { SubmitButton } from '@/components/ui/submit-button';
 import { listBots } from '@/lib/marketing-bots/store';
 import { listPendingDrafts } from '@/lib/marketing-bots/review';
-import { isOpenRouterConfigured } from '@/lib/marketing-bots/openrouter';
+import { isModelConfigured } from '@/lib/marketing-bots/openrouter';
 import { addStarterTeamAction, runBotNowAction, runTeamNowAction } from './actions';
 import { botLabels, utcMinute } from './labels';
 
@@ -42,7 +42,7 @@ export default async function MarketingBotsPage({ searchParams }: { searchParams
   const pendingByBot = new Map<string, number>();
   for (const d of pending ?? []) if (d.botId) pendingByBot.set(d.botId, (pendingByBot.get(d.botId) ?? 0) + 1);
   const director = bots.find((b) => b.state.config.kind === 'director' && b.state.lastReport);
-  const configured = isOpenRouterConfigured();
+  const configured = isModelConfigured();
   const team = teamNotice(params.team);
 
   return (

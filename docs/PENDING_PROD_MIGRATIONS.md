@@ -6776,7 +6776,9 @@ behavior. Neither is production compatibility evidence.
 prerequisites, then test a31st-day bill through February and back to March31
 using synthetic data in the designated acceptance environment.
 
-### `20261218150000` — the family OS runs behind a family switch — unapplied
+### `20261218150000` — the family OS runs behind a family switch — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger `20261218155115`). Its member trigger body, `family_os_keep_members_in_family()`, was re-applied in the jsonb form this file now carries on 2026-12-18 at about 18:32 UTC (ledger name `family_os_keep_members_in_family_reads_jsonb`); it checks the same columns on the same five tables. The pre-change definitions are saved in `family_os_restore_20261218`.
 
 `20261218150000_family_os_runs_behind_a_family_switch.sql` (roadmap phase 1 of
 `docs/architecture/family-os-bubaly-bot.md`). Adds seven tables for Bubaly, the
@@ -6822,3 +6824,55 @@ Applied live on 2026-12-18 on the owner's yes, after a restore point
 its constraint and trigger list). Checked after: 553 bots for 553 active
 members, none missing, none retired; the bucket is private with no policies;
 both triggers are in place.
+
+### `20261218190000` — family OS bots talk only through the Chief of Staff — applied 2026-12-18
+
+Applied live on 2026-12-18 at about 19:42 UTC (ledger name `family_os_bots_talk_only_through_the_chief_of_staff`), on the owner's yes and after the restore point `family_os_restore_20261218`. Row security, the one read policy, the trigger and the write revoke were confirmed afterwards.
+
+`20261218190000_family_os_bots_talk_only_through_the_chief_of_staff.sql`
+(roadmap phase 2 of `docs/architecture/family-os-bubaly-bot.md`, §2a). Needs
+`20261218150000` first. Adds `family_os_messages`, the family hub's message
+path: each row names one member (whose bot it is) and one of four edges,
+`member_to_bot`, `bot_to_member`, `bot_to_chief` or `chief_to_bot`, so a
+bot-to-bot message cannot be stored. A trigger refuses a row naming another
+family's member or workflow and refuses any change after a message is sent.
+Members only read: their own talk with their bot is theirs alone; what passes
+between their bot and the Chief of Staff is also read by the family's
+managers. Every write is the server's, through the service role. Additive only.
+Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql`
+(passes on the local harness, and fails when the trigger, the edge check or
+the write revoke is removed; a negative control widens the read rule).
+
+### `20261218200000` — family OS Chief of Staff hands requests to specialists — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger name `family_os_chief_of_staff_hands_requests_to_specialists`), with the restore point `family_os_restore_20261218` saved first. Both checks were confirmed afterwards.
+
+`20261218200000_family_os_chief_of_staff_hands_requests_to_specialists.sql`
+(roadmap phase 3 of `docs/architecture/family-os-bubaly-bot.md`). Needs
+`20261218150000` first. Widens two checks on `family_os_workflows`: the kind
+may also be `specialist_request` (a request that is not a family event, handed
+to the specialist agents), and the state may also be `answered`. The existing
+kinds and states stay valid, so rows already saved are untouched. Additive only.
+Probe: `docs/audit/family-os-chief-of-staff-hands-requests-to-specialists-check.sql`
+(passes on the local harness, and fails when the kind check is widened to an
+unknown kind).
+
+### `20261218184500` — a digital twin remembers only what its person may see — unapplied
+
+`20261218184500_a_twin_remembers_only_what_its_person_may_see.sql` (spec
+section 9, digital twin memory). **Not applied**; the owner applies it in the
+normal manual release. New table `member_memories`: family, private and
+guardians scopes, the spec's ten memory categories, consent state (an agent's
+memory always starts as a proposal), confidence, source, expiry, corrections by
+`supersedes_id`, an `agent_ids` allow-list, and `extensions.vector(384)`
+embeddings with an HNSW cosine index (needs pgvector, which production already
+has in the `extensions` schema). RLS through `may_read_member_memory`,
+`may_change_member_memory` and `may_add_member_memory`: a parent does not read
+another adult's or a teen's private memory, and a child's personal memory is
+the guardians' too. A trigger keeps family, owner, source and author in place
+and refuses an agent row born confirmed. `match_member_memories` is security
+invoker (RLS decides what it returns) and ranks within one family and one
+embedding model; `touch_member_memories` stamps recall. Additive only: nothing
+existing changes. Timestamp-named, like the other family OS migrations, so it
+takes no legacy number another change is waiting for (`0487` stays the card
+hold's). Service: `lib/family-os/memory/`.
