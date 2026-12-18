@@ -321,7 +321,16 @@ function RemoveFactorModal({ factor, needsCode, onClose, onRemoved }: {
   }
 
   return (
-    <Modal open onClose={onClose} title={t('securityPanel.removeTitle')} description={t('securityPanel.removeHelp')}>
+    // While Supabase is answering, Escape / the backdrop must not drop the
+    // dialog: a refusal would have nowhere to show. Cancel is off then too.
+    // A session that already stepped up sees no code field, so it is not
+    // asked for one.
+    <Modal
+      open
+      onClose={busy ? () => {} : onClose}
+      title={t('securityPanel.removeTitle')}
+      description={needsCode ? t('securityPanel.removeHelp') : t('securityPanel.removeHelpSteppedUp')}
+    >
       <div className="space-y-4">
         {needsCode && (
           <div>

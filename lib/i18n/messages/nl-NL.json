@@ -13340,6 +13340,7 @@
   "securityPanel.remove": "Verwijderen",
   "securityPanel.removeConfirm": "Authenticator verwijderen",
   "securityPanel.removeHelp": "Voer een actuele code uit je authenticator in om te bevestigen. Daarna log je weer in met alleen je wachtwoord.",
+  "securityPanel.removeHelpSteppedUp": "Daarna log je weer in met alleen je wachtwoord.",
   "securityPanel.removeTitle": "Authenticator verwijderen",
   "securityPanel.removed": "Authenticator verwijderd",
   "securityPanel.scanHelp": "Open je authenticator-app, voeg een account toe en scan de QR-code. Voer daarna de 6-cijferige code in die wordt getoond.",

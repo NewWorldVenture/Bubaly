@@ -13342,6 +13342,7 @@
   "securityPanel.remove": "Retirer",
   "securityPanel.removeConfirm": "Retirer l'authentificateur",
   "securityPanel.removeHelp": "Saisissez un code actuel de votre authentificateur pour confirmer. Ensuite, votre mot de passe seul vous connectera de nouveau.",
+  "securityPanel.removeHelpSteppedUp": "Ensuite, votre mot de passe seul vous connectera de nouveau.",
   "securityPanel.removeTitle": "Retirer l'authentificateur",
   "securityPanel.removed": "Authentificateur retiré",
   "securityPanel.scanHelp": "Ouvrez votre application d'authentification, ajoutez un compte et scannez le code QR. Saisissez ensuite le code à 6 chiffres affiché.",

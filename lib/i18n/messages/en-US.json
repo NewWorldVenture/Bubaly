@@ -13540,6 +13540,7 @@
   "securityPanel.remove": "Remove",
   "securityPanel.removeConfirm": "Remove authenticator",
   "securityPanel.removeHelp": "Enter a current code from your authenticator to confirm. After this, your password alone signs you in again.",
+  "securityPanel.removeHelpSteppedUp": "After this, your password alone signs you in again.",
   "securityPanel.removeTitle": "Remove authenticator",
   "securityPanel.removed": "Authenticator removed",
   "securityPanel.scanHelp": "Open your authenticator app, add an account, and scan the QR code. Then enter the 6-digit code it shows.",

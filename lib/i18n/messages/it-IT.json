@@ -13342,6 +13342,7 @@
   "securityPanel.remove": "Rimuovi",
   "securityPanel.removeConfirm": "Rimuovi app di autenticazione",
   "securityPanel.removeHelp": "Inserisci un codice attuale dalla tua app di autenticazione per confermare. Dopo, la tua password da sola ti farà accedere di nuovo.",
+  "securityPanel.removeHelpSteppedUp": "Dopo, la tua password da sola ti farà accedere di nuovo.",
   "securityPanel.removeTitle": "Rimuovi app di autenticazione",
   "securityPanel.removed": "App di autenticazione rimossa",
   "securityPanel.scanHelp": "Apri la tua app di autenticazione, aggiungi un account e scansiona il codice QR. Poi inserisci il codice a 6 cifre che mostra.",

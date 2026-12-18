@@ -33,7 +33,17 @@ vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ auth: { mfa } }
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
-vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
+// The harness Modal, plus the description the real one renders under its title.
+vi.mock('@/components/ui/modal', async () => {
+  const { ui } = await import('./helpers/module-harness');
+  const { cloneElement } = await import('react');
+  return {
+    Modal: (props: Record<string, unknown>) => {
+      const shell = ui.Modal(props);
+      return shell && cloneElement<Record<string, unknown>>(shell, { 'aria-description': props.description });
+    },
+  };
+});
 
 const { SecurityPanel } = await import('@/components/settings/security-panel');
 
@@ -467,6 +477,51 @@ describe('the two-step sign-in card', () => {
       expect(dialog(tree)).toBeUndefined();
       expect(has(tree, 'Work phone')).toBe(false);
       expect(has(tree, 'Kitchen tablet')).toBe(true);
+    });
+
+    it('the removal dialog asks for a code only in words it can act on: a stepped-up session is not told to enter one', async () => {
+      let tree: ReactNode = await shown();
+      await click(allByName(tree, t('securityPanel.remove'), 'button')[0]);
+      tree = view();
+      expect(groups(dialog(tree)!)).toHaveLength(1);
+      expect(dialog(tree)!.props['aria-description']).toBe(t('securityPanel.removeHelp'));
+
+      resetHookSlots(h.hooks);
+      server.currentLevel = 'aal2';
+      tree = await shown();
+      await click(allByName(tree, t('securityPanel.remove'), 'button')[0]);
+      tree = view();
+      const stepped = dialog(tree)!;
+      expect(groups(stepped)).toHaveLength(0);
+      expect(stepped.props['aria-description']).toBe('After this, your password alone signs you in again.');
+      expect(String(stepped.props['aria-description'])).not.toContain('code');
+    });
+
+    it('the removal dialog cannot be dismissed while a removal is in flight, so a refusal is still shown', async () => {
+      server.currentLevel = 'aal2';
+      let tree: ReactNode = await shown();
+      await click(allByName(tree, t('securityPanel.remove'), 'button')[0]);
+
+      const answer = deferred<void>();
+      mfa.unenroll.mockImplementationOnce(async () => {
+        await answer.promise;
+        return { data: null, error: { code: 'unexpected_failure', message: 'Database error deleting factor', status: 500 } };
+      });
+      const running = click(byName(dialog(view())!, t('securityPanel.removeConfirm'), 'button'));
+      tree = view();
+      (dialog(tree)!.props.onClose as () => void)();
+      tree = view();
+      expect(dialog(tree)).toBeDefined();
+
+      answer.resolve();
+      tree = await after(running);
+      const modal = dialog(tree)!;
+      expect(text(alerts(modal)[0])).toContain('Supabase said: Database error deleting factor');
+      expect(has(tree, 'Work phone')).toBe(true);
+
+      // Once it has answered, the dialog closes as usual.
+      (modal.props.onClose as () => void)();
+      expect(dialog(view())).toBeUndefined();
     });
 
     it('CONTROL-6C5BB4902BD3 a refused removal keeps the dialog open with Supabase\'s words and the authenticator stays listed', async () => {

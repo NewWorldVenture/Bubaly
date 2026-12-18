@@ -13340,6 +13340,7 @@
   "securityPanel.remove": "Entfernen",
   "securityPanel.removeConfirm": "Authenticator entfernen",
   "securityPanel.removeHelp": "Geben Sie zur Bestätigung einen aktuellen Code aus Ihrem Authenticator ein. Danach meldet Sie Ihr Passwort wieder allein an.",
+  "securityPanel.removeHelpSteppedUp": "Danach meldet Sie Ihr Passwort wieder allein an.",
   "securityPanel.removeTitle": "Authenticator entfernen",
   "securityPanel.removed": "Authenticator entfernt",
   "securityPanel.scanHelp": "Öffnen Sie Ihre Authenticator-App, fügen Sie ein Konto hinzu und scannen Sie den QR-Code. Geben Sie dann den angezeigten 6-stelligen Code ein.",
