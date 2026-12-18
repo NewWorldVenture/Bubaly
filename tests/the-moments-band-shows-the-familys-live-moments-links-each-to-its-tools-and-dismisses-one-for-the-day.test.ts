@@ -8,7 +8,7 @@
 // The REAL MomentOrganizer, rendered with tests/helpers/module-harness.tsx.
 // Only module boundaries are replaced: the server action, the router, the
 // toast, the locale provider and next/link (a plain anchor).
-import { createElement, type ReactNode } from 'react';
+import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
@@ -147,4 +147,20 @@ describe('the Moments "Right now" band', () => {
     expect(byName(tree, 'Tomorrow’s plan', 'a').props.href).toBe('/dashboard/calendar');
   });
 
+  it('CONTROL-14665134142E two capabilities that open the same page still get distinct React keys', () => {
+    // Bedtime's "Routines" and "Tomorrow's plan" both open /dashboard/calendar.
+    // Keyed by href alone, React sees two siblings with one key, which it warns
+    // about and may drop or duplicate one of on the next render.
+    resetHookSlots(h.hooks);
+    const raw = MomentOrganizer({ moments: [BEDTIME] }) as ReactElement;
+    const all = (node: ReactNode): ReactElement<Record<string, unknown>>[] => {
+      if (Array.isArray(node)) return node.flatMap(all);
+      if (!isValidElement<Record<string, unknown>>(node)) return [];
+      return [node, ...all(node.props.children as ReactNode)];
+    };
+    const linkEls = all(raw).filter((el) => typeof el.props.href === 'string');
+    expect(linkEls).toHaveLength(BEDTIME.capabilities.length);
+    const keys = linkEls.map((el) => el.key);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
 });

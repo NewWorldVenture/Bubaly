@@ -76,7 +76,7 @@ export function MomentOrganizer({ moments }: { moments: OrganizerMoment[] }) {
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {m.capabilities.map((c) => (
-                  <Link key={c.href} href={c.href}
+                  <Link key={`${c.href}|${c.label}`} href={c.href}
                     className="inline-flex items-center gap-1 rounded-full border border-border/70 bg-bg/40 px-2.5 py-1 text-xs font-medium transition hover:border-brand/40 hover:bg-brand/5">
                     {c.label} <ChevronRight className="h-3 w-3 text-muted" />
                   </Link>
