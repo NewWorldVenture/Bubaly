@@ -186,6 +186,13 @@ describe('the signups tracker', () => {
       expect(has(tree, '120')).toBe(true);
     });
 
+    it('shows when registration opens for a signup that has an opening day', () => {
+      db.seed('opportunities', [{ ...LATER, opens_at: '2026-11-03' }, SOON]);
+      const tree = screen();
+      expect(has(tree, `${t('signups.registrationOpens')} Nov 3, 2026`)).toBe(true);
+      expect(nodes(tree).filter((node) => node.type === 'span' && text(node).startsWith(t('signups.registrationOpens')))).toHaveLength(1);
+    });
+
     it('a read that failed shows the error instead of the list', () => {
       db.seed('opportunities', [SOON]);
       h.readErrors = { opportunities: 'network down' };
@@ -471,6 +478,14 @@ describe('the signups tracker', () => {
       expect(field(picked, t('signups.registrationOpens')).props.value).toBe('2026-11-03');
       await submit(form(picked));
       expect(added()).toMatchObject({ opens_at: '2026-11-03', deadline: null });
+    });
+
+    it('a double tap on Add signup saves it once', async () => {
+      const typed = titled(await openAdd(), 'Robotics club');
+      const sent = form(typed);
+      await Promise.all([submit(sent), submit(sent)]);
+      expect(db.table('opportunities')).toHaveLength(1);
+      expect(h.toasts).toEqual({ success: ['Signup added'], error: [] });
     });
 
     it('CONTROL-F5165F6E4349 the Deadline date is saved as the day picked', async () => {
