@@ -525,4 +525,62 @@ describe('the visit history', () => {
       expect(h.toasts).toEqual({ success: [], error: [t('errors.thatChangeWasNotSaved')] });
     });
   });
+
+  // health_visits is not a realtime table (lib/realtime/published-tables.ts):
+  // nothing re-reads the list unless the module does, so each write has to.
+  describe('the screen after a write', () => {
+    it('a visit just added is on the list, with what was typed, before the toast says so', async () => {
+      db.seed('health_visits', [CLEANING]);
+      await openAdd();
+      type(TITLE, 'Flu shot');
+      type(t('healthVisits.provider'), 'Dr. Nakamura');
+      const toastsBefore: string[][] = [];
+      const push = h.toasts.success.push.bind(h.toasts.success);
+      h.toasts.success.push = (...messages: string[]) => { toastsBefore.push(titles(screen())); return push(...messages); };
+
+      await submit(form(type(t('healthVisits.cost'), '19.99')));
+
+      const after = screen();
+      expect(titles(after)).toEqual(['Flu shot', 'Teeth cleaning']);
+      for (const shown of ['Dr. Nakamura', '19.99']) expect(has(card(after, 'Flu shot'), shown), shown).toBe(true);
+      expect(toastsBefore).toEqual([['Flu shot', 'Teeth cleaning']]);
+    });
+
+    it('an edited visit shows its new details on the list', async () => {
+      db.seed('health_visits', [CLEANING, CHECKUP]);
+      await click(byName(card(screen(), 'Annual checkup'), t('a11y.edit'), 'button'));
+      type(TITLE, 'Annual physical');
+
+      await submit(form(type(t('healthVisits.outcomeNotes'), 'Referred to a specialist')));
+
+      const after = screen();
+      expect(titles(after)).toEqual(['Annual physical', 'Teeth cleaning']);
+      expect(has(card(after, 'Annual physical'), 'Referred to a specialist')).toBe(true);
+      expect(has(after, 'All clear')).toBe(false);
+    });
+
+    it('a deleted visit leaves the list, and the others stay', async () => {
+      db.seed('health_visits', [CLEANING, CHECKUP]);
+
+      await click(byName(card(screen(), 'Annual checkup'), t('a11y.delete'), 'button'));
+
+      expect(h.toasts.success).toEqual([t('healthVisitsModule.visitDeleted')]);
+      expect(titles(screen())).toEqual(['Teeth cleaning']);
+    });
+
+    it('a follow-up 90 days out by the family\'s calendar is listed even where the device is a day behind', () => {
+      // Kiritimati reads 11 October; UTC, Los Angeles and Tokyo all read the
+      // 10th, from where 9 January is 91 days off and outside the window.
+      h.app.family = { id: FAMILY, name: 'Fixture family', timezone: 'Pacific/Kiritimati' };
+      h.timeZone = 'Pacific/Kiritimati';
+      db.seed('health_visits', [visit({ id: 'v-edge', title: 'Brace check', follow_up_date: '2027-01-09' })]);
+
+      const tree = screen();
+
+      expect(has(tree, t('healthVisits.upcomingFollowUps'))).toBe(true);
+      const banner = nodes(tree).filter((node) => node.type === 'li' && !String(node.props.className).includes('rounded-2xl'));
+      expect(banner).toHaveLength(1);
+      expect(text(banner[0])).toMatch(/Brace check.*\b90d\b/);
+    });
+  });
 });
