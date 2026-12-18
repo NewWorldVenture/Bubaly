@@ -191,7 +191,7 @@ export function LoginForm() {
         <Button type="submit" loading={loading} className="w-full">{t('login.signIn')}</Button>
         </fieldset>
       </form>
-      <a href="/login?reset=1" onClick={retireForNavigation} className="mt-3 block text-sm font-medium text-brand-text hover:underline">{t('authRecovery.forgotPassword')}</a>
+      <a href="/login?reset=1" onClick={retireForNavigation} className="mt-2 inline-flex items-center text-sm font-medium text-brand-text hover:underline coarse:min-h-11">{t('authRecovery.forgotPassword')}</a>
       </>
       )}
 

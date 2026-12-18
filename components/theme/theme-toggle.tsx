@@ -24,7 +24,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={resolved === 'dark' ? t('root.switchToLightMode') : t('root.switchToDarkMode')}
       className={cn(
-        'inline-flex h-10 w-10 items-center justify-center rounded-full glass text-fg transition hover:bg-elevated focus-ring',
+        'inline-flex h-10 w-10 coarse:min-h-11 coarse:min-w-11 items-center justify-center rounded-full glass text-fg transition hover:bg-elevated focus-ring',
         className,
       )}
     >

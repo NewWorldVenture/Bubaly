@@ -282,7 +282,7 @@ export function DeclutterModule() {
                         {z.is_active && (
                           <div className="mt-3 flex flex-wrap items-center gap-1.5">
                             {missionsForZone(z).slice(0, 2).map((t) => (
-                              <button key={t.title} onClick={() => setMissionForm({ open: true, mission: null, zoneId: z.id, preset: { ...t, title: templateTitle(tr, z.kind, t.title) } })} className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-xs text-brand-text hover:bg-brand/20 coarse:min-h-9">+ {templateTitle(tr, z.kind, t.title)} · {t.minutes}m</button>
+                              <button key={t.title} onClick={() => setMissionForm({ open: true, mission: null, zoneId: z.id, preset: { ...t, title: templateTitle(tr, z.kind, t.title) } })} className="rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-xs text-brand-text hover:bg-brand/20 coarse:min-h-11">+ {templateTitle(tr, z.kind, t.title)} · {t.minutes}m</button>
                             ))}
                             {openHere > 0 && <span className="text-xs text-muted">{openHere} open</span>}
                           </div>

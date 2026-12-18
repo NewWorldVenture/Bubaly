@@ -60,6 +60,9 @@ export function Logo({
           alt={t('logo.bubaly')}
           width={1143}
           height={618}
+          // Drawn 56px tall (about 104px wide): without sizes the browser picks
+          // the 2x of the 1143px source, a 3840px file, on every page (M-046).
+          sizes="128px"
           priority
           className="h-14 w-auto object-contain"
         />

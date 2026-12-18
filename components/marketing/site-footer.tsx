@@ -82,8 +82,8 @@ export async function SiteFooter() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 px-5 py-10 sm:px-8 md:grid-cols-3 lg:grid-cols-6 lg:px-10">
         <div className="col-span-2 md:col-span-3 lg:col-span-2">
           <Logo />
-          <p className="mt-3 max-w-[240px] text-[11px] font-semibold leading-5 text-muted">{t('siteFooter.lessManagingLifeMoreLiving')}</p>
-          <p className="mt-2 max-w-[240px] text-[11px] leading-5 text-muted">{t('siteFooter.theAiOperatingSystemFor')}</p>
+          <p className="mt-3 max-w-[240px] text-xs font-semibold leading-5 text-muted lg:text-[11px]">{t('siteFooter.lessManagingLifeMoreLiving')}</p>
+          <p className="mt-2 max-w-[240px] text-xs leading-5 text-muted lg:text-[11px]">{t('siteFooter.theAiOperatingSystemFor')}</p>
           {/* Language and the social accounts share one row: both are "where
               else can I go / in what language", and a visitor who has just
               switched language is looking right here. Wraps rather than
@@ -115,11 +115,11 @@ export async function SiteFooter() {
         </div>
         {GROUPS.map((g) => (
           <div key={g.titleKey}>
-            <h4 className="text-[11px] font-semibold text-fg">{t(g.titleKey)}</h4>
-            <ul className="mt-3 space-y-2.5">
+            <h4 className="text-xs font-semibold text-fg lg:text-[11px]">{t(g.titleKey)}</h4>
+            <ul className="mt-2 space-y-1 sm:mt-3 sm:space-y-2.5">
               {g.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[10px] text-muted transition hover:text-fg">
+                  <Link href={l.href} className="inline-flex items-center text-sm text-muted transition hover:text-fg coarse:min-h-11 lg:text-[10px]">
                     {t(l.labelKey)}
                   </Link>
                 </li>
@@ -131,14 +131,14 @@ export async function SiteFooter() {
 
       {/* Bottom legal bar */}
       <div className="border-t border-border/60">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-5 py-5 text-[11px] text-muted sm:flex-row sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-muted sm:flex-row lg:text-[11px] sm:px-8 lg:px-10">
           <p>{t('siteFooter.copyright', { year: new Date().getUTCFullYear() })}</p>
 
           <nav aria-label={t('siteFooter.legalNavLabel')} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href="/privacy" className="transition hover:text-fg">{t('siteFooter.privacy')}</Link>
-            <Link href="/terms" className="transition hover:text-fg">{t('siteFooter.terms')}</Link>
-            <Link href="/acceptable-use" className="transition hover:text-fg">{t('siteFooter.acceptableUse')}</Link>
-            <Link href="/cookies" className="transition hover:text-fg">{t('siteFooter.cookies')}</Link>
+            <Link href="/privacy" className="inline-flex items-center transition hover:text-fg coarse:min-h-11">{t('siteFooter.privacy')}</Link>
+            <Link href="/terms" className="inline-flex items-center transition hover:text-fg coarse:min-h-11">{t('siteFooter.terms')}</Link>
+            <Link href="/acceptable-use" className="inline-flex items-center transition hover:text-fg coarse:min-h-11">{t('siteFooter.acceptableUse')}</Link>
+            <Link href="/cookies" className="inline-flex items-center transition hover:text-fg coarse:min-h-11">{t('siteFooter.cookies')}</Link>
             <ConsentReopenLink />
           </nav>
         </div>

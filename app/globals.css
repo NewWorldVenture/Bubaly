@@ -933,6 +933,10 @@ body::before {
      device — phones AND tablets (iPad Safari included), width-independent —
      while desktop keeps the clean hover-reveal. */
   .coarse\:opacity-100 { opacity: 1 !important; }
+  /* M-045: grows the tappable area of a small control (a round checkbox, a
+     switch) to 44px without changing how it looks. */
+  .touch-hit-44 { position: relative; }
+  .touch-hit-44::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 2.75rem); height: max(100%, 2.75rem); transform: translate(-50%, -50%); }
 }
 
 /* ============================================================
@@ -1116,5 +1120,17 @@ body::before {
 .bp-choice input:focus-visible+.bp-tile,.bp button:focus-visible,.bp-input:focus-visible{outline-color:#007596}
 .bp-preview button:focus-visible{outline-color:#fff}
 @media(max-width:690px){.bp-layout{grid-template-columns:1fr}.bp-preview{min-height:0;border-radius:27px;padding:16px 12px 20px}.bp-face{width:min(79%,238px)}.bp-form{padding:15px}}
+/* Phones (M-044): the heading, intro and kicker sit on the page background, so
+   they follow the theme instead of fixed light-page colours (they were near
+   invisible on the dark default). The preview shrinks so the form starts in the
+   first screen, and Save / Skip stay pinned to the bottom while the form scrolls. */
+.bp h1{color:rgb(var(--fg))}.bp-intro{color:rgb(var(--muted))}.bp-kicker{color:rgb(var(--brand-text))}
+.bp-kicker,.bp-studio{font-size:12px}
+@media(max-width:690px){
+  .bp h1{font-size:clamp(30px,9vw,40px);margin:8px 0 10px}.bp-intro{margin-bottom:14px}
+  .bp-face{width:min(60%,190px)}.bp-preview strong{font-size:clamp(28px,8vw,36px)}.bp-caption{margin:4px 0 10px}
+  .bp-form{color:#231c3a}
+  .bp-actions{position:sticky;bottom:0;z-index:1;margin:0 -15px -15px;padding:10px 15px calc(12px + var(--safe-bottom));background:#fff;border-top:1px solid #e6daef;border-radius:0 0 27px 27px}
+}
 @media(prefers-reduced-motion:reduce){.bp-face{animation:none}}
 /* Bubaly Bot Studio end */

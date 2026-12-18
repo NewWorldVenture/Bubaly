@@ -16,5 +16,5 @@ export default async function BotStudioPage({ searchParams }: { searchParams?: P
   try { runtime = await authenticatedPersonalRuntime(); } catch { redirect('/home'); }
   const target = await runtime.client.read(runtime.authority);
   const query = await searchParams ?? {};
-  return <main className="mx-auto max-w-5xl p-4"><BotStudio target={target} returnToOnboarding={query.returnTo === 'onboarding'} /></main>;
+  return <main className="mx-auto max-w-5xl px-[max(1rem,var(--safe-left))] pb-[calc(1rem+var(--safe-bottom))] pt-[calc(1rem+var(--safe-top))]"><BotStudio target={target} returnToOnboarding={query.returnTo === 'onboarding'} /></main>;
 }

@@ -496,7 +496,7 @@ function HabitModal({ habit, members, defaultMemberId, onClose, onSave, blocked,
             <div className="mt-2 flex flex-wrap gap-2">
               {HABIT_PRESETS.filter((p) => p.category === presetCategory).map((p) => (
                 <button key={p.key} type="button" onClick={() => applyPreset(p)} aria-pressed={presetKey === p.key}
-                  className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-9', presetKey === p.key ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:text-fg')}>
+                  className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-11', presetKey === p.key ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:text-fg')}>
                   {p.emoji} {p.title}{p.target !== 1 ? ` · ${presetTarget(p, memberAge)}${p.unit ? ` ${p.unit}` : '×'}/day` : ''}
                 </button>
               ))}

@@ -245,7 +245,7 @@ export function SignupForm() {
             type="button"
             disabled={!ready}
             onClick={() => { if (mounted.current && phase.current === 'idle') { phoneOpener.current = 'noEmail'; setShowPhone(true); } }}
-            className="mx-auto block pt-1 text-center text-sm font-medium text-muted underline-offset-4 hover:text-fg hover:underline"
+            className="mx-auto block pt-1 text-center text-sm font-medium text-muted underline-offset-4 hover:text-fg hover:underline coarse:min-h-11"
           >
             {t('signup.continueWithoutEmail')}
           </button>

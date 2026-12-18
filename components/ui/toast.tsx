@@ -403,7 +403,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <button
                   tabIndex={queued ? -1 : undefined}
                   onClick={() => { t.action!.onClick(); dismiss(t.id); }}
-                  className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold text-brand-text hover:bg-brand/10"
+                  className="shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold text-brand-text hover:bg-brand/10 coarse:min-h-11"
                 >
                   {t.action.label}
                 </button>
@@ -412,7 +412,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 data-toast-dismiss
                 tabIndex={queued ? -1 : undefined}
                 onClick={() => dismiss(t.id)}
-                className="text-muted hover:text-fg"
+                className="-my-1 -mr-1 grid shrink-0 place-items-center rounded-md p-1 text-muted hover:text-fg coarse:min-h-11 coarse:min-w-11"
                 aria-label={tr('toast.dismiss')}
               >
                 <X className="h-4 w-4" />

@@ -623,7 +623,7 @@ function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
         {CHIPS.map(([Icon, key]) => { const label = t(key); return (
           <button
             key={key} type="button" onClick={() => void send(label)}
-            className="focus-ring inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface/40 px-4 text-sm text-fg transition hover:border-brand/40 hover:bg-elevated"
+            className="focus-ring inline-flex h-10 shrink-0 coarse:min-h-11 items-center gap-2 rounded-full border border-border bg-surface/40 px-4 text-sm text-fg transition hover:border-brand/40 hover:bg-elevated"
           >
             <Icon className="h-4 w-4 text-brand-text" aria-hidden />
             {label}
@@ -710,9 +710,11 @@ function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
       </div>
 
       {/* Docked input bar */}
-      <div className="mt-4 pb-[env(safe-area-inset-bottom)]">
+      {/* Sticky so the composer stays reachable above the phone tab bar however
+          long the thread gets (M-043). */}
+      <div className="sticky bottom-[calc(4rem+var(--safe-bottom))] z-10 -mx-2 mt-4 bg-bg/95 px-2 pb-2 pt-2 backdrop-blur lg:bottom-0 lg:pb-[env(safe-area-inset-bottom)]">
         <Composer key={`${convId}:${threadLoading}`} variant="bar" {...composerProps} />
-        <p className="mt-3 text-center text-xs text-muted">{t('assistant.aiCanMakeMistakesPleaseDouble')}</p>
+        <p className="mt-2 text-center sm:mt-3 text-xs text-muted">{t('assistant.aiCanMakeMistakesPleaseDouble')}</p>
       </div>
     </>
   );
@@ -816,7 +818,7 @@ function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
               </>
             )}
           </div>
-          <button type="button" onClick={newChat} aria-label={t('assistant.newChat')} className="focus-ring coarse:min-h-11 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/40 px-3 py-1.5 text-sm font-semibold text-fg transition hover:bg-elevated">
+          <button type="button" onClick={newChat} aria-label={t('assistant.newChat')} className="focus-ring coarse:min-h-11 coarse:min-w-11 justify-center inline-flex items-center gap-1.5 rounded-full border border-border bg-surface/40 px-3 py-1.5 text-sm font-semibold text-fg transition hover:bg-elevated">
             <Plus className="h-4 w-4" aria-hidden /> <span className="hidden sm:inline">{t('assistant.newChat')}</span>
           </button>
         </div>
@@ -994,7 +996,7 @@ function Composer({
             aria-label={t('assistant.messageBubaly')}
           />
           {mic}
-          <button type="button" onClick={onSend} disabled={!canSend} aria-label={t('assistant.send')} className="ai-send grid h-10 w-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-40">
+          <button type="button" onClick={onSend} disabled={!canSend} aria-label={t('assistant.send')} className="ai-send grid h-10 w-10 shrink-0 place-items-center rounded-full text-white disabled:opacity-40 coarse:min-h-11 coarse:min-w-11">
             <Send className="h-4 w-4" aria-hidden />
           </button>
         </div>
