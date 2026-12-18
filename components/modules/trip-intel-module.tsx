@@ -22,6 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { EmptyState } from '@/components/ui/states';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { geocodeCity, fetchForecast, weatherInfo, type Forecast } from '@/lib/weather/open-meteo';
 import { driveEstimate, haversineMiles, fallbackDriveSeconds, metersToMiles, type LatLng } from '@/lib/trips/routing';
@@ -99,7 +100,11 @@ export function TripIntelModule({ upcoming, memberOptions, tripPlans, departureP
 }) {
   const tr = useTranslations();
   // Dates follow the reader, not the browser (I18N-002).
-  const fmtDateTime = fmtDateTimeIn(useFormat());
+  const fmt = useFormat();
+  const fmtDateTime = fmtDateTimeIn(fmt);
+  // An all-day row is a date, not an instant: printed as one, it was the evening
+  // before (with a time nobody chose) for a family west of UTC.
+  const fmtWhen = (e: UpcomingEvent) => (e.allDay ? fmt.fmtDate(allDayDate(e.startsAt), 'EEE, MMM d') : fmtDateTime(e.startsAt));
   const [researchEvent, setResearchEvent] = useState<UpcomingEvent | null>(null);
   const [departureEvent, setDepartureEvent] = useState<UpcomingEvent | null>(null);
 
@@ -151,7 +156,7 @@ export function TripIntelModule({ upcoming, memberOptions, tripPlans, departureP
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{e.title}</p>
                   <p className="truncate text-xs text-muted">
-                    {e.location} · {fmtDateTime(e.startsAt)}{e.memberName ? ` · ${e.memberName}` : ''}
+                    {e.location} · {fmtWhen(e)}{e.memberName ? ` · ${e.memberName}` : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -266,14 +271,21 @@ function ResearchModal({ event, memberOptions, onClose, canSave }: {
   async function save() {
     if (!recs) return;
     setSaving(true);
-    const res = await saveTripPlanAction({
-      title: event.title, destination: event.location,
-      destLat: geo?.lat || null, destLng: geo?.lng || null,
-      startDate: day, members: selectedMembers,
-      interests: interests || null, recommendations: recs,
-      weatherSummary: geo?.weather ?? null, eventId: event.id,
-    });
-    setSaving(false);
+    let res: Awaited<ReturnType<typeof saveTripPlanAction>>;
+    try {
+      res = await saveTripPlanAction({
+        title: event.title, destination: event.location,
+        destLat: geo?.lat || null, destLng: geo?.lng || null,
+        startDate: day, members: selectedMembers,
+        interests: interests || null, recommendations: recs,
+        weatherSummary: geo?.weather ?? null, eventId: event.id,
+      });
+    } catch {
+      // A request that never arrived: say so, and give the button back.
+      return toastError(tr('tripIntelModule.networkProblemPleaseTryAgain'));
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(tr('tripIntelModule.tripResearchSaved'));
     onClose();
@@ -404,13 +416,21 @@ function TripPlanCard({ plan }: { plan: SavedTripPlan }) {
   const { fmtDate } = useFormat();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [open, setOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   async function remove() {
+    if (!(await askConfirm({ title: tr('confirm.deleteNamed', { name: plan.title }), body: tr('confirm.cannotBeUndone') }))) return;
     setDeleting(true);
-    const res = await deleteTripPlanAction({ id: plan.id });
-    setDeleting(false);
+    let res: Awaited<ReturnType<typeof deleteTripPlanAction>>;
+    try {
+      res = await deleteTripPlanAction({ id: plan.id });
+    } catch {
+      return toastError(tr('tripIntelModule.networkProblemPleaseTryAgain'));
+    } finally {
+      setDeleting(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(tr('tripIntelModule.removed'));
     router.refresh();
@@ -498,7 +518,9 @@ function DepartureModal({ event, onClose, canSave }: { event: UpcomingEvent; onC
     // Live traffic factor for the departure window + weather penalty at the dest.
     // Rush hour on the FAMILY's clock, not this device's.
     const trafficFactor = trafficFactorForTime(event.startsAt, timeZone);
-    const fc = await fetchForecast(destLL.lat, destLL.lng, 7);
+    // The forecast is best-effort: a request that throws left this spinning forever.
+    let fc: Forecast | null = null;
+    try { fc = await fetchForecast(destLL.lat, destLL.lng, 7); } catch { /* plan without weather */ }
     const { delay: weatherDelay, summary: weatherSummary } = weatherForDate(fc, eventDay(event.startsAt, event.allDay, timeZone));
 
     setResult({ driveSeconds, trafficFactor, weatherDelay, weatherSummary, originLL, destLL, miles, usedFallback });
@@ -513,15 +535,21 @@ function DepartureModal({ event, onClose, canSave }: { event: UpcomingEvent; onC
   async function save() {
     if (!result || !plan) return;
     setSaving(true);
-    const res = await saveDeparturePlanAction({
-      title: event.title, eventId: event.id, eventStart: event.startsAt,
-      origin: home, originLat: result.originLL?.lat ?? null, originLng: result.originLL?.lng ?? null,
-      destination: event.location, destLat: result.destLL?.lat ?? null, destLng: result.destLL?.lng ?? null,
-      prepMinutes: prep, parkMinutes: park, bufferMinutes: buffer,
-      driveSeconds: result.driveSeconds, trafficFactor: result.trafficFactor,
-      weatherDelayMinutes: result.weatherDelay, weatherSummary: result.weatherSummary,
-    });
-    setSaving(false);
+    let res: Awaited<ReturnType<typeof saveDeparturePlanAction>>;
+    try {
+      res = await saveDeparturePlanAction({
+        title: event.title, eventId: event.id, eventStart: event.startsAt,
+        origin: home, originLat: result.originLL?.lat ?? null, originLng: result.originLL?.lng ?? null,
+        destination: event.location, destLat: result.destLL?.lat ?? null, destLng: result.destLL?.lng ?? null,
+        prepMinutes: prep, parkMinutes: park, bufferMinutes: buffer,
+        driveSeconds: result.driveSeconds, trafficFactor: result.trafficFactor,
+        weatherDelayMinutes: result.weatherDelay, weatherSummary: result.weatherSummary,
+      });
+    } catch {
+      return toastError(tr('tripIntelModule.networkProblemPleaseTryAgain'));
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(tr('tripIntelModule.addedToYourCalendarWe'));
     onClose();
@@ -540,7 +568,9 @@ function DepartureModal({ event, onClose, canSave }: { event: UpcomingEvent; onC
 
         <div>
           <label htmlFor={`${a11yId}-f3`} className="mb-1.5 block text-xs font-medium text-muted">{tr('tripIntel.startingFromHomeAddressOrCity')}</label>
-          <input id={`${a11yId}-f3`} value={home} onChange={(e) => setHome(e.target.value)} placeholder={tr('tripIntel.eG123MainStAtlanta')}
+          {/* A result belongs to the start it was measured from: kept after an edit,
+              it was saved under the new address with the old drive time. */}
+          <input id={`${a11yId}-f3`} value={home} onChange={(e) => { setHome(e.target.value); setResult(null); }} placeholder={tr('tripIntel.eG123MainStAtlanta')}
             className="h-10 w-full rounded-xl border border-border bg-bg px-3 text-sm focus-ring" />
         </div>
 
@@ -608,6 +638,7 @@ function DepartureCard({ plan }: { plan: SavedDeparturePlan }) {
   const router = useRouter();
   const { timeZone } = useFamilyClock();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [refreshing, setRefreshing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [now, setNow] = useState(() => new Date());
@@ -647,7 +678,9 @@ function DepartureCard({ plan }: { plan: SavedDeparturePlan }) {
       const trafficFactor = trafficFactorForTime(plan.eventStart, timeZone);
       let weatherDelay = plan.weatherDelayMinutes, weatherSummary = plan.weatherSummary;
       if (plan.destLat != null && plan.destLng != null) {
-        const fc = await fetchForecast(plan.destLat, plan.destLng, 7);
+        // Best-effort, like the drive: without a forecast the stored weather stands.
+        let fc: Forecast | null = null;
+        try { fc = await fetchForecast(plan.destLat, plan.destLng, 7); } catch { /* keep the stored weather */ }
         const day = eventDay(plan.eventStart, false, timeZone);
         const match = fc?.daily.find((d) => d.date === day) ?? fc?.daily[0];
         if (match) {
@@ -660,15 +693,24 @@ function DepartureCard({ plan }: { plan: SavedDeparturePlan }) {
       if (!res.ok) { toastError(res.error); return; }
       success(tr('tripIntelModule.updatedWithLiveTrafficWeather'));
       router.refresh();
+    } catch {
+      toastError(tr('tripIntelModule.networkProblemPleaseTryAgain'));
     } finally {
       setRefreshing(false);
     }
   }
 
   async function remove() {
+    if (!(await askConfirm({ title: tr('confirm.deleteNamed', { name: plan.title }), body: tr('confirm.cannotBeUndone') }))) return;
     setDeleting(true);
-    const res = await deleteDeparturePlanAction({ id: plan.id });
-    setDeleting(false);
+    let res: Awaited<ReturnType<typeof deleteDeparturePlanAction>>;
+    try {
+      res = await deleteDeparturePlanAction({ id: plan.id });
+    } catch {
+      return toastError(tr('tripIntelModule.networkProblemPleaseTryAgain'));
+    } finally {
+      setDeleting(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(tr('tripIntelModule.removed'));
     router.refresh();

@@ -67,10 +67,12 @@ concurrency:
 
 jobs:
   social-raise:
+    # Draft PRs skip this job (it queued ~40 Postgres runs per push); marking the PR ready runs it.
     if: >-
       github.repository == 'NewWorldVenture/Bubaly' &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) &&
+      !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # No service container, for the reason invite-rejoin-role-runtime.yml gives:
@@ -90,17 +92,22 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Start a job-owned PostgreSQL 16 with pgvector
+      # plpgsql_check is installed with the server because the released probes
+      # below include plpgsql-bodies-resolve-check.sql, which only prints SKIPPED
+      # and exits 0 when the extension is missing. The check after the start
+      # fails this step instead, so the probe cannot pass by not running.
+      - name: Start a job-owned PostgreSQL 16 with pgvector and plpgsql_check
         shell: bash
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgvector
+          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-pgvector postgresql-16-plpgsql-check
           sudo pg_ctlcluster 16 main start || true
           port="$(pg_lsclusters --no-header | awk '$1 == 16 && $2 == "main" { print $3 }')"
           [[ "$port" =~ ^[0-9]+$ ]]
           [[ "$(pg_lsclusters --no-header | awk '$1 == 16 && $2 == "main" { print $4 }')" == online ]]
           echo "PGPORT=$port" >> "$GITHUB_ENV"
+          sudo -u postgres psql -X -p "$port" -Atc "select 1 from pg_available_extensions where name = 'plpgsql_check'" | grep -qx 1
           sudo -u postgres psql -X -p "$port" -v ON_ERROR_STOP=1 -q \
             -c "alter user postgres password 'ci-only-not-a-production-secret'"
 

@@ -37,7 +37,7 @@ describe('the app shell on a phone', () => {
   it("makes the admin sidebar's links back to the family app 24 px targets", () => {
     const shell = readFileSync('components/admin/admin-shell.tsx', 'utf8');
     for (const href of ['/dashboard/briefing', '/dashboard']) {
-      expect(shell).toContain(`<Link href="${href}" className="flex min-h-6 items-center gap-1.5 px-1 text-xs text-muted hover:text-fg">`);
+      expect(shell).toContain(`<IntentLink href="${href}" className="flex min-h-6 items-center gap-1.5 px-1 text-xs text-muted hover:text-fg">`);
     }
   });
 

@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { ErrorState } from '@/components/ui/states';
 import { SubmitButton } from '@/components/ui/submit-button';
 import { getBot } from '@/lib/marketing-bots/store';
-import { isOpenRouterConfigured } from '@/lib/marketing-bots/openrouter';
+import { isModelConfigured } from '@/lib/marketing-bots/openrouter';
 import { isBotId } from '@/lib/marketing-bots/validate';
 import { removeBotAction, runBotNowAction, setBotActiveAction, updateBotAction } from '../actions';
 import { BotForm } from '../bot-form';
@@ -44,7 +44,7 @@ export default async function MarketingBotPage({
   if (!bot) return <AppNotFound backHref="/admin/marketing/bots" />;
   const { config, runs, lastReport, pendingBrief } = bot.state;
   const lastRun = runs[0];
-  const configured = isOpenRouterConfigured();
+  const configured = isModelConfigured();
 
   return (
     <div className="space-y-4">
