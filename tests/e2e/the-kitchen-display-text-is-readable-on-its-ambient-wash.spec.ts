@@ -42,7 +42,7 @@ const icons = fs.readFileSync(path.join(path.dirname(require.resolve('lucide-rea
 // The display's real modules, transpiled; these stand in for the rest.
 const isolated = new Set([
   'react', 'lucide-react', 'next/link', 'next/navigation',
-  '@/lib/supabase/client', '@/components/ui/toast', '@/components/ui/avatar',
+  '@/lib/supabase/client', '@/components/ui/toast', '@/components/ui/confirm', '@/components/ui/avatar',
   '@/components/i18n/locale-provider', '@/components/i18n/use-format',
   '@/lib/constants/navigation', '@/lib/display/imagery', '@/lib/storage/use-family-media',
   './ask-tile', './handled-today-tile', './use-wake-lock', './ambient-clock', './display-weather', './photo-frame', './hints-ticker',
@@ -113,6 +113,8 @@ async function display(page: Page, { finished = false } = {}) {
         return { upsert: (write: Probe['writes'][number]) => { probe.writes.push(structuredClone(write)); return Promise.resolve({ error: null }); } };
       } }) },
       '@/components/ui/toast': { useToast: () => ({ success: none, error: (m: string) => probe.errors.push(m) }) },
+      // Only a RUNNING timer's dismiss asks; these probes dismiss none.
+      '@/components/ui/confirm': { useConfirm: () => async () => true },
       '@/components/ui/avatar': { Avatar: none },
       '@/components/i18n/locale-provider': { useTranslations: () => tr, useLocale: () => ({ code: 'en-US' }), useFamilyTimeZone: () => 'UTC' },
       '@/components/i18n/use-format': { useFormat: () => ({ fmtDate: () => '' }) },

@@ -11,6 +11,7 @@ import { Plus, Timer as TimerIcon, X } from 'lucide-react';
 import { TIMER_PRESETS, formatDuration } from '@/lib/display/ambient';
 import { cn } from '@/lib/utils/cn';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
+import { useConfirm } from '@/components/ui/confirm';
 
 type RunningTimer = {
   id: string;
@@ -23,6 +24,7 @@ type RunningTimer = {
 
 const LS_KEY = 'display.timers';
 const uid = () => Math.random().toString(36).slice(2, 9);
+const MAX_CUSTOM_MINUTES = 24 * 60;
 
 function loadTimers(): RunningTimer[] {
   try {
@@ -63,6 +65,7 @@ function chime() {
 export function KitchenTimers() {
   const tr = useTranslations();
   const locale = useLocale();
+  const confirm = useConfirm();
   const minutesLabel = (m: number) =>
     new Intl.NumberFormat(locale.code, { style: 'unit', unit: 'minute', unitDisplay: 'short' }).format(m);
   const [timers, setTimers] = useState<RunningTimer[]>([]);
@@ -97,11 +100,21 @@ export function KitchenTimers() {
     const next = [...timers, t];
     setTimers(next); saveTimers(next); setPicking(false); setCustomMin('');
   }
-  function dismiss(id: string) {
+  async function dismiss(id: string) {
+    const target = timers.find((t) => t.id === id);
+    // A finished timer is only acknowledged; a running one loses its countdown,
+    // and on a touch kiosk a stray tap is easy, so that one asks first.
+    if (target && !target.done
+      && !(await confirm({ title: tr('confirm.removeNamed', { name: target.label }), body: tr('confirm.cannotBeUndone') }))) return;
     const next = timers.filter((t) => t.id !== id);
     setTimers(next); saveTimers(next);
     chimed.current.delete(id);
   }
+
+  // Start is offered only for a length the form will actually start, so a tap
+  // on it never silently does nothing.
+  const customMinutes = parseInt(customMin, 10);
+  const customValid = Number.isFinite(customMinutes) && customMinutes > 0 && customMinutes <= MAX_CUSTOM_MINUTES;
 
   const active = timers.filter((t) => !t.done || t.endsAt > Date.now() - 10 * 60_000);
 
@@ -125,16 +138,16 @@ export function KitchenTimers() {
           className="mt-2 flex items-center gap-1.5"
           onSubmit={(e) => {
             e.preventDefault();
-            const m = parseInt(customMin, 10);
+            const m = customMinutes;
             // The timer's NAME, which the family reads. "min" is an abbreviation that
             // differs by locale (de "Min."), and Intl knows all eleven.
-            if (Number.isFinite(m) && m > 0 && m <= 24 * 60) start(minutesLabel(m), '⏱️', m * 60);
+            if (customValid) start(minutesLabel(m), '⏱️', m * 60);
           }}
         >
           <input value={customMin} onChange={(e) => setCustomMin(e.target.value.replace(/\D/g, ''))}
             inputMode="numeric" placeholder="Minutes…" aria-label={tr('kitchenTimers.customTimerMinutes')}
             className="h-9 w-full min-w-0 flex-1 rounded-lg border border-white/15 bg-black/25 px-2.5 text-sm text-white outline-none placeholder:text-white/70 focus:border-brand" />
-          <button type="submit" className="h-9 shrink-0 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:opacity-50" disabled={!customMin}>{tr('kitchenTimers.start')}</button>
+          <button type="submit" className="h-9 shrink-0 rounded-lg bg-brand px-3 text-sm font-semibold text-white disabled:opacity-50" disabled={!customValid}>{tr('kitchenTimers.start')}</button>
           <button type="button" aria-label={tr('a11y.close')} onClick={() => setPicking(false)} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10 text-white/70 hover:bg-white/20"><X className="h-4 w-4" /></button>
         </form>
       </div>
@@ -174,7 +187,7 @@ export function KitchenTimers() {
                         {t.done ? tr('kitchenTimers.done') : formatDuration(remaining)}
                       </p>
                     </div>
-                    <button onClick={() => dismiss(t.id)} aria-label={tr('kitchenTimers.dismissTimer', { name: t.label })}
+                    <button onClick={() => { void dismiss(t.id); }} aria-label={tr('kitchenTimers.dismissTimer', { name: t.label })}
                       className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-black/25 text-white/70 hover:bg-black/45 hover:text-white">
                       <X className="h-4 w-4" />
                     </button>

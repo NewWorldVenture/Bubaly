@@ -255,6 +255,46 @@ describe('the kitchen timers widget', () => {
     expect(allByName(tree, /^Dismiss .* timer$/, 'button')).toHaveLength(2);
   });
 
+  it('Dismiss on a RUNNING timer asks before it cancels the countdown, and a no keeps it running', async () => {
+    let tree = screen();
+    await click(byName(tree, 'Start a timer', 'button'));
+    tree = screen();
+    await click(byName(tree, /Homework/, 'button'));
+    tree = screen();
+    expect(has(tree, '25:00')).toBe(true);
+
+    h.confirmAnswer = false;
+    await click(byName(tree, 'Dismiss Homework timer', 'button'));
+    tree = screen();
+    expect(asked).toEqual([{ title: 'Remove “Homework”?', body: 'This can’t be undone.' }]);
+    expect(has(tree, 'Homework')).toBe(true);
+    expect(has(tree, '25:00')).toBe(true);
+    expect(saved()).toEqual([expect.objectContaining({ label: 'Homework', done: false })]);
+
+    h.confirmAnswer = true;
+    await click(byName(tree, 'Dismiss Homework timer', 'button'));
+    tree = screen();
+    expect(asked).toHaveLength(2);
+    expect(has(tree, 'Homework')).toBe(false);
+    expect(has(tree, 'Start a timer')).toBe(true);
+    expect(saved()).toEqual([]);
+  });
+
+  it('Start stays disabled for a number of minutes the form would refuse, so a tap never silently does nothing', async () => {
+    let tree = screen();
+    await click(byName(tree, 'Start a timer', 'button'));
+    tree = screen();
+    change(minutesField(tree), '0');
+    tree = screen();
+    expect(byName(tree, 'Start', 'button').props.disabled).toBe(true);
+    change(minutesField(tree), '1441');
+    tree = screen();
+    expect(byName(tree, 'Start', 'button').props.disabled).toBe(true);
+    change(minutesField(tree), '1440');
+    tree = screen();
+    expect(byName(tree, 'Start', 'button').props.disabled).toBe(false);
+  });
+
   it('the running timers survive a reload of the display, read back from this device', async () => {
     let tree = screen();
     await click(byName(tree, 'Start a timer', 'button'));
