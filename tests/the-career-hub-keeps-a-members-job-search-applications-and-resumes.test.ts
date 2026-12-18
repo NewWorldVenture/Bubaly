@@ -328,6 +328,20 @@ describe('the career hub', () => {
       expect(optionValues(who)).not.toContain('');
     });
 
+    it('an edited search saves: the locked Who select is left out of the form, and the search keeps its member', async () => {
+      db.seed('career_profiles', [{ ...PROFILE, member_id: 'member-2' }]);
+      const tree = await open(screen(), t('career.editProfile'));
+      expect(field(tree, 'Who').props).toMatchObject({ disabled: true, defaultValue: 'member-2' });
+      await submit(form(tree), { title: 'Platform roles', headline: 'Go dev' });
+      expect(h.toasts.error).toEqual([]);
+      expect(db.table('career_profiles')).toHaveLength(1);
+      expect(db.table('career_profiles')[0]).toMatchObject({ id: 'profile-1', member_id: 'member-2', title: 'Platform roles', headline: 'Go dev' });
+      expect(h.toasts.success).toEqual([t('careerModule.profileSaved')]);
+      expect(dialogTitles(screen())).toEqual([]);
+      deliver(h, 'career_profiles');
+      expect(has(screen(), 'Ben · Platform roles')).toBe(true);
+    });
+
     it('CONTROL-70EDB59DF91E Delete profile removes the search with its applications and resumes after a confirm', async () => {
       seedSearch();
       db.seed('job_applications', [{ id: 'app-1', profile_id: 'profile-1', company: 'Acme', role_title: 'Engineer' }]);
