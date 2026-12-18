@@ -110,7 +110,14 @@ export function ScanModule() {
         accept="image/*,application/pdf"
         capture="environment"
         className="hidden"
-        onChange={(e) => onFile(e.target.files?.[0] ?? null)}
+        onChange={(e) => {
+          const file = e.target.files?.[0] ?? null;
+          // Emptied once its file is taken: a browser fires no change for the
+          // file the input already holds, so the same flyer picked again after
+          // Discard (or after a failed read) would otherwise do nothing.
+          e.target.value = '';
+          onFile(file);
+        }}
       />
 
       <div
@@ -181,7 +188,7 @@ export function ScanModule() {
             ))}
           </ul>
           <div className="mt-4 flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => { setEvents(null); setSelected(new Set()); }}>{t('scan.discard')}</Button>
+            <Button variant="ghost" onClick={() => { setEvents(null); setSelected(new Set()); setPreview(null); setFileName(null); }}>{t('scan.discard')}</Button>
             <Button onClick={addSelected} loading={adding} disabled={selected.size === 0}>
               Add {selected.size} {t('scan.toCalendar')}
             </Button>

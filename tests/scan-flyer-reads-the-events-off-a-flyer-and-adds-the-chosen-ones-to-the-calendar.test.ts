@@ -209,6 +209,28 @@ describe('Scan Flyer reads the events off a flyer and adds the chosen ones to th
     expect(text(after)).toContain(t('scan.magicImportInbox'));
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(h.toasts.success).toEqual([]);
+    // The zone is back to its empty prompt, not still showing the flyer just thrown away.
+    expect(text(dropZone(after))).toContain('Take a photo or upload a flyer');
+    expect(text(dropZone(after))).not.toContain('picnic.png');
+    expect(nodes(dropZone(after)).some((n) => n.type === 'img')).toBe(false);
+  });
+
+  it('CONTROL-199C34291B11 after Discard the same flyer can be picked again and is scanned again', async () => {
+    fetchMock.mockResolvedValueOnce(Response.json({ events: [PICNIC] }));
+    const target = { files: [flyer()], value: 'C:\\fakepath\\picnic.png' };
+    (fileInput(page()).props.onChange as (event: unknown) => void)({ target });
+    await flush();
+    // The picker is emptied once its file is taken: a browser fires no change
+    // event for the file the input already holds, so the same flyer chosen
+    // again after Discard would otherwise do nothing.
+    expect(target.value).toBe('');
+    await click(byName(page(), t('scan.discard'), 'button'));
+
+    fetchMock.mockResolvedValueOnce(Response.json({ events: [PICNIC] }));
+    (fileInput(page()).props.onChange as (event: unknown) => void)({ target: { files: [flyer()], value: '' } });
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(eventToggles(page())).toHaveLength(1);
   });
 
   it('CONTROL-ECB93A7591BC Add to calendar posts only the chosen events, says how many were added, and clears the list', async () => {
