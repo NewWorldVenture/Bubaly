@@ -44,7 +44,7 @@ export function ConnectionsModule() {
   const router = useRouter();
   const { success, error: toastError } = useToast();
 
-  const { data: rows, loading, error, refresh } = useRealtimeQuery<Connection>({
+  const { data: rows, loading, error, refresh, setData } = useRealtimeQuery<Connection>({
     table: 'family_connections', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('family_connections').select('*').eq('family_id', familyId),
   });
@@ -63,6 +63,11 @@ export function ConnectionsModule() {
     const { data: removed, error: err } = await sb.from('family_connections').delete().eq('family_id', familyId).eq('provider', p.id).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(removed)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // family_connections is not in the realtime publication, so no event will
+    // re-read the list: drop the deleted rows here or the card keeps saying
+    // "Connected" with a Disconnect button for a connection that is gone.
+    const gone = new Set(removed.map((row) => row.id));
+    setData((current) => current.filter((row) => !gone.has(row.id)));
     success(t('connections.nameDisconnected', { name: p.name }));
   }
 

@@ -143,6 +143,21 @@ describe('the Connections hub', () => {
     expect(h.toasts.error).toEqual([]);
   });
 
+  it('CONTROL-D85CAAC0666C after Disconnect the card shows the service as not connected, with Open secure setup in place of Disconnect', async () => {
+    const tree = screen();
+    await click(byName(card(tree, 'Google Calendar'), 'Disconnect', 'button'));
+    expect(h.toasts.success).toEqual(['Google Calendar disconnected']);
+    const after = screen();
+    const google = card(after, 'Google Calendar');
+    expect(text(google)).toContain('Not connected');
+    expect(text(google)).not.toContain('ada@example.com');
+    expect(allByName(google, 'Disconnect', 'button')).toHaveLength(0);
+    expect(allByName(google, 'Open secure setup', 'button')).toHaveLength(1);
+    expect(text(after)).toContain('1 service connected across 1 categories.');
+    // Outlook, still connected, keeps its Disconnect.
+    expect(allByName(card(after, 'Outlook Calendar'), 'Disconnect', 'button')).toHaveLength(1);
+  });
+
   it('CONTROL-D85CAAC0666C Disconnect on the syncing Outlook card removes Outlook, not Google', async () => {
     const tree = screen();
     expect(text(card(tree, 'Outlook Calendar'))).toContain('Syncing…');
