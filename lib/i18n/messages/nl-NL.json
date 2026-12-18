@@ -17386,5 +17386,6 @@
   "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet.",
   "nutrition.fat": "Vet",
   "nutritionView.log": "Vastleggen",
-  "nutritionView.nothingLoggedOn": "Niets vastgelegd op {date}"
+  "nutritionView.nothingLoggedOn": "Niets vastgelegd op {date}",
+  "drivingSafetyView.pickWhenTheTripStarted": "Kies wanneer de rit begon."
 }

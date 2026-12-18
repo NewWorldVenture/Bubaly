@@ -17386,5 +17386,6 @@
   "botCatalog.notice": "Dieser Katalog zeigt Bot-Rollen, keine aktiven Bots. Bearbeiten oder neu erstellen ist hier nicht möglich.",
   "nutrition.fat": "Fett",
   "nutritionView.log": "Erfassen",
-  "nutritionView.nothingLoggedOn": "Am {date} nichts erfasst"
+  "nutritionView.nothingLoggedOn": "Am {date} nichts erfasst",
+  "drivingSafetyView.pickWhenTheTripStarted": "Wähle aus, wann die Fahrt begonnen hat."
 }

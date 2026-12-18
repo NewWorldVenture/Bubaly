@@ -17386,5 +17386,6 @@
   "botCatalog.notice": "Il catalogo mostra i ruoli, non i bot attivi. Qui non è possibile modificare o ricreare i bot.",
   "nutrition.fat": "Grassi",
   "nutritionView.log": "Registra",
-  "nutritionView.nothingLoggedOn": "Nulla di registrato il {date}"
+  "nutritionView.nothingLoggedOn": "Nulla di registrato il {date}",
+  "drivingSafetyView.pickWhenTheTripStarted": "Scegli quando è iniziato il viaggio."
 }

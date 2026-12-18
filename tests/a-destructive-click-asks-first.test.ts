@@ -112,6 +112,8 @@ const ADOPTED: [string, string, string][] = [
   ['components/modules/contact-timeline-module.tsx', 'remove', 'confirm.deleteNamed'],
   ['components/twin/activity-projection.tsx', 'remove', 'confirm.deleteNamed'],
   ['components/family/check-in-view.tsx', 'remove', 'checkInView.deleteCheckInQ'],
+  // A logged trip: its driver, time, speed and score, behind a bare bin icon.
+  ['components/family/driving-safety-view.tsx', 'remove', 'drivingSafetyView.deleteThisTrip'],
   ['components/meals/nutrition-view.tsx', 'remove', 'confirm.removeNamed'],
   // A favorite: its name, rating, link and the family's note on why they love it.
   ['components/meals/favorites-view.tsx', 'remove', 'confirm.removeNamed'],

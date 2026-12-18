@@ -17386,5 +17386,6 @@
   "botCatalog.notice": "Este catálogo muestra funciones, no bots activos. Aquí no se pueden editar ni volver a crear bots.",
   "nutrition.fat": "Grasas",
   "nutritionView.log": "Registrar",
-  "nutritionView.nothingLoggedOn": "El {date} no se registró nada"
+  "nutritionView.nothingLoggedOn": "El {date} no se registró nada",
+  "drivingSafetyView.pickWhenTheTripStarted": "Elige cuándo empezó el viaje."
 }
