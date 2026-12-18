@@ -8,7 +8,6 @@
 // that skipped the calendar would say "nothing today" and be wrong.
 import 'server-only';
 import type { ServiceScope } from '@/lib/services/types';
-import type { TaskStatus } from '@/lib/database.types';
 import { briefingCalendarBounds, calendarWindowFilter } from '@/lib/briefing/calendar-window';
 import { expandForFamily } from '@/lib/calendar/recurrence';
 import { composeBriefing } from './compose';
@@ -33,15 +32,37 @@ export const BRIEFING_ROW_LIMIT = 200;
 export type BriefingReadFailure = { ok: false; error: string; unread: string[] };
 export type BriefingResult = { ok: true; briefing: FamilyBriefing; text: string; rewritten: boolean } | BriefingReadFailure;
 
-type Read = { table: string; run: () => PromiseLike<{ data: unknown; error: unknown }> };
+type Reply = { data: unknown; error: unknown };
+type Read = { table: string; run: () => PromiseLike<Reply> };
 
-const OPEN_TASK_STATUSES: TaskStatus[] = ['todo', 'in_progress', 'submitted'];
-const FINISHED_TASK_STATUSES: TaskStatus[] = ['done', 'approved'];
+/**
+ * The few builder calls these reads use, typed loosely on purpose. Eleven
+ * reads through the fully typed client, each widened to a promise, cost the
+ * type checker far more than they are worth; rows.ts types every column the
+ * briefing uses, and the in-memory tests run every one of these queries.
+ */
+interface BriefingQuery extends PromiseLike<Reply> {
+  select(columns: string): BriefingQuery;
+  eq(column: string, value: unknown): BriefingQuery;
+  neq(column: string, value: unknown): BriefingQuery;
+  in(column: string, values: readonly unknown[]): BriefingQuery;
+  gte(column: string, value: unknown): BriefingQuery;
+  lt(column: string, value: unknown): BriefingQuery;
+  lte(column: string, value: unknown): BriefingQuery;
+  or(filters: string): BriefingQuery;
+  order(column: string, options?: { ascending?: boolean; nullsFirst?: boolean }): BriefingQuery;
+  limit(count: number): BriefingQuery;
+}
+type BriefingDb = { from(table: keyof typeof BRIEFING_SELECTS): BriefingQuery };
+
+const OPEN_TASK_STATUSES = ['todo', 'in_progress', 'submitted'] as const;
+const FINISHED_TASK_STATUSES = ['done', 'approved'] as const;
 
 /** Read one family's rows for a briefing as of `today` in `timeZone`. */
 export async function readBriefingRows(
-  db: ServiceScope['db'], familyId: string, today: string, timeZone: string,
+  client: ServiceScope['db'], familyId: string, today: string, timeZone: string,
 ): Promise<{ ok: true; rows: BriefingRows } | BriefingReadFailure> {
+  const db = client as unknown as BriefingDb;
   const bounds = briefingCalendarBounds(today, timeZone, 0, BRIEFING_DAYS_AHEAD);
   const lastDay = addDays(today, BRIEFING_DAYS_AHEAD);
   const since = `${addDays(today, -BRIEFING_DAYS_BACK)}T00:00:00.000Z`;
