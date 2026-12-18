@@ -363,8 +363,15 @@ export function WeeklyBriefingModule() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({}),
       });
-      if (res.status === 402) throw new Error('Weekly AI Briefing is a Family+ feature.');
-      if (!res.ok) throw new Error('Failed to generate weekly briefing');
+      if (!res.ok) {
+        // The route answers every refusal with a translated `error` (plan,
+        // rate limit, AI not configured, feature off): show it, not a guess.
+        const body = await res.json().catch(() => null) as { error?: unknown } | null;
+        const reason = typeof body?.error === 'string' && body.error.trim() ? body.error : null;
+        throw new Error(reason ?? t(res.status === 402
+          ? 'weeklyBriefing.weeklyAiBriefingIsA'
+          : 'weeklyBriefing.failedToGenerateWeeklyBriefing'));
+      }
       const { briefing, generatedAt: at } = await res.json() as { briefing: WeeklyBriefingData; generatedAt: string };
       setData(briefing);
       setGeneratedAt(at);

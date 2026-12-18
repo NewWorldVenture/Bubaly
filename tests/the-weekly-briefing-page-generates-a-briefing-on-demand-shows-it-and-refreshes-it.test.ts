@@ -205,4 +205,37 @@ describe('the weekly briefing page', () => {
     expect(has(tree, t('weeklyBriefing.failedToGenerateWeeklyBriefing'))).toBe(true);
     expect(byName(tree, t('weeklyBriefing.refresh'), 'button').props.disabled).toBe(false);
   });
+  it('CONTROL-E10A8B69E976 a refused Generate shows the reason the endpoint gave, not a generic failure', async () => {
+    const tooMany = t('weeklyBriefing.tooManyWeeklyBriefingRequests');
+    const notConfigured = t('ai.theAiEngineIsnT');
+    replies.push({ status: 429, body: { error: tooMany } });
+    let tree = page();
+    await click(ctaButton(tree));
+    tree = page();
+    expect(has(tree, tooMany)).toBe(true);
+    expect(has(tree, t('weeklyBriefing.failedToGenerateWeeklyBriefing'))).toBe(false);
+
+    replies.push({ status: 503, body: { error: notConfigured, code: 'not_configured' } });
+    await click(ctaButton(tree));
+    tree = page();
+    expect(has(tree, notConfigured)).toBe(true);
+    expect(has(tree, tooMany)).toBe(false);
+    expect(has(tree, t('weeklyBriefingModule.lookBackAtHowLast'))).toBe(true);
+  });
+
+  it('CONTROL-E10A8B69E976 a plan refusal shows the line the server wrote in the reader\'s language, and the translated Family+ line when it gave none', async () => {
+    // The route translates its refusal for the reader (German here).
+    const german = 'Das wöchentliche KI-Briefing ist eine Family+-Funktion.';
+    replies.push({ status: 402, body: { error: german } });
+    let tree = page();
+    await click(ctaButton(tree));
+    tree = page();
+    expect(has(tree, german)).toBe(true);
+
+    replies.push({ status: 402, body: null });
+    await click(ctaButton(tree));
+    tree = page();
+    expect(has(tree, german)).toBe(false);
+    expect(has(tree, t('weeklyBriefing.weeklyAiBriefingIsA'))).toBe(true);
+  });
 });
