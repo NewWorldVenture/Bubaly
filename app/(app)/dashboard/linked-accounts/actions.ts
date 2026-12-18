@@ -33,11 +33,11 @@ async function ownLinkedRow(accountId: string) {
 
 export async function unlinkAccountAction(formData: FormData): Promise<void> {
   const accountId = String(formData.get('accountId') ?? '');
-  let target = `${PATH}?error=unlink_failed`;
+  let query = 'error=unlink_failed';
   try {
     const { ctx, row } = await ownLinkedRow(accountId);
     if (!row) {
-      target = `${PATH}?error=not_found`;
+      query = 'error=not_found';
     } else {
       const admin = createServiceClient();
       // Google lets us withdraw the grant; Microsoft Graph has no revoke
@@ -48,44 +48,45 @@ export async function unlinkAccountAction(formData: FormData): Promise<void> {
         if (refresh) revoked = await revokeGoogleToken(refresh).then(() => true).catch(() => false);
       }
       const { error } = await admin.from('sync_accounts').delete()
-        .eq('id', row.id).eq('user_id', ctx.user.id).eq('family_id', ctx.active.familyId);
+        .eq('id', row.id).eq('user_id', ctx.user.id).eq('family_id', ctx.active.familyId).select('id');
+      // A row already gone is unlinked; an error is not.
       if (error) throw new Error('Could not delete the linked account');
       await logSyncAudit(admin, {
         user_id: ctx.user.id, family_id: ctx.active.familyId, provider: row.provider, action: 'unlink',
         detail: { revoked },
       });
-      target = `${PATH}?unlinked=${row.provider}&revoked=${revoked ? '1' : '0'}`;
+      query = `unlinked=${row.provider}&revoked=${revoked ? '1' : '0'}`;
     }
   } catch (err) {
     if (err && typeof err === 'object' && 'digest' in err) throw err; // redirect from requireUserContext
     console.error('[linked-accounts] unlink failed');
   }
   revalidatePath(PATH);
-  redirect(target);
+  redirect(`${PATH}?${query}`);
 }
 
 export async function setAccountKindAction(formData: FormData): Promise<void> {
   const accountId = String(formData.get('accountId') ?? '');
   const kind = formData.get('kind');
-  let target = `${PATH}?error=update_failed`;
+  let query = 'error=update_failed';
   try {
     const { ctx, row } = await ownLinkedRow(accountId);
     if (!row || !isAccountKind(kind)) {
-      target = `${PATH}?error=not_found`;
+      query = 'error=not_found';
     } else {
       const metadata = (row.metadata && typeof row.metadata === 'object' && !Array.isArray(row.metadata)) ? row.metadata : {};
       const marker = readLinkedMarker(metadata)!;
       const admin = createServiceClient();
-      const { error } = await admin.from('sync_accounts')
+      const { data: updated, error } = await admin.from('sync_accounts')
         .update({ metadata: { ...metadata, linkedAccount: { ...marker, kind } } as Json, updated_by: ctx.user.id })
-        .eq('id', row.id).eq('user_id', ctx.user.id).eq('family_id', ctx.active.familyId);
-      if (error) throw new Error('Could not update the linked account');
-      target = `${PATH}?relabelled=1`;
+        .eq('id', row.id).eq('user_id', ctx.user.id).eq('family_id', ctx.active.familyId).select('id');
+      if (error || (updated ?? []).length !== 1) throw new Error('Could not update the linked account');
+      query = 'relabelled=1';
     }
   } catch (err) {
     if (err && typeof err === 'object' && 'digest' in err) throw err;
     console.error('[linked-accounts] relabel failed');
   }
   revalidatePath(PATH);
-  redirect(target);
+  redirect(`${PATH}?${query}`);
 }

@@ -74,7 +74,8 @@ describe('connected calendar accounts summary', () => {
     ];
     const html = renderToStaticMarkup(await SyncAccountsPage());
     expect(state.filters).toEqual([['family_id', 'family-one'], ['user_id', 'viewer']]);
-    expect(state.fields).toBe('provider, sync_status, sync_direction, last_synced_at');
+    // metadata is read only to leave read-only linked accounts off this page.
+    expect(state.fields).toBe('provider, sync_status, sync_direction, last_synced_at, metadata');
     expect(html).not.toContain('fixture-private@example.test');
     expect(html.match(/>Not connected</g)).toHaveLength(3);
     for (const path of ['google', 'microsoft', 'apple']) {

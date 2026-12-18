@@ -107,7 +107,7 @@ export default async function LinkedAccountsPage({ searchParams }: { searchParam
         <p key={n.key} role="status" className={`rounded-lg border px-3 py-2 text-sm ${TONE_CLASS[n.tone]}`}>{t(n.key)}</p>
       ))}
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {LINK_PROVIDERS.map((p) => (
           <Card key={p}>
             <form action={`/api/linked-accounts/${p}/start`} method="get" className="space-y-3">
