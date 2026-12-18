@@ -15649,6 +15649,7 @@
   "vehiclesClient.toyota": "Toyota",
   "vehiclesClient.vehicles": "Veicoli",
   "vehiclesClient.year": "Anno",
+  "vehiclesClient.formerMember": "Ex membro della famiglia",
   "video.catalogAndPublishVideoContent": "Cataloga e pubblica contenuti video in tutto il sito.",
   "video.couldNotLoadMarketingVideos": "Impossibile caricare i video di marketing da Supabase. Aggiorna e riprova.",
   "video.delete": "Elimina",

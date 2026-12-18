@@ -42,6 +42,9 @@ export function VehiclesClient({ vehicles, members }: { vehicles: Vehicle[]; mem
     if (!(await confirm({ title: t('confirm.deleteNamed', { name: vehicleLabel(v) }), body: t('confirm.cannotBeUndone'), confirmLabel: t('vehiclesClient.delete') }))) return;
     start(async () => { await run(() => deleteVehicleAction(v.id)); });
   };
+  // A driver who has left the family is not in `members`; the list still
+  // offers them, so an edit that leaves the list alone keeps the driver
+  // instead of the browser falling back to "no one".
   const driverName = (id: string | null) => members.find((m) => m.id === id)?.display_name ?? null;
 
   return (
@@ -108,7 +111,7 @@ export function VehiclesClient({ vehicles, members }: { vehicles: Vehicle[]; mem
             <Field label={t('vehiclesClient.mileage')}><Input type="number" name="mileage" defaultValue={editing?.mileage ?? ''} /></Field>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Field label={t('vehiclesClient.primaryDriver')}><Select name="primary_driver" defaultValue={editing?.primary_driver ?? ''}><option value="">—</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name ?? 'Member'}</option>)}</Select></Field>
+            <Field label={t('vehiclesClient.primaryDriver')}><Select name="primary_driver" defaultValue={editing?.primary_driver ?? ''}><option value="">—</option>{editing?.primary_driver && !members.some((m) => m.id === editing.primary_driver) && <option value={editing.primary_driver}>{t('vehiclesClient.formerMember')}</option>}{members.map((m) => <option key={m.id} value={m.id}>{m.display_name ?? 'Member'}</option>)}</Select></Field>
             <Field label={t('vehiclesClient.status')}><Select name="status" defaultValue={editing?.status ?? 'active'}><option value="active">{t('vehiclesClient.active')}</option><option value="sold">{t('vehiclesClient.sold')}</option><option value="stored">{t('vehiclesClient.stored')}</option></Select></Field>
           </div>
           <Field label={t('vehiclesClient.notes')}><Textarea name="notes" rows={2} defaultValue={editing?.notes ?? ''} /></Field>

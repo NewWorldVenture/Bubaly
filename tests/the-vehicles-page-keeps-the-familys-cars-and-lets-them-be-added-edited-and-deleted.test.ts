@@ -420,6 +420,18 @@ describe('the vehicles page', () => {
       expect(sent).toMatchObject({ id: 'vehicle-1', primary_driver: 'member-2' });
     });
 
+    it('a car whose primary driver has left the family keeps that driver when it is edited and the list is left alone', async () => {
+      props = { vehicles: [{ ...VAN, primary_driver: 'member-gone' }, CIVIC], members: MEMBERS };
+      const form = formIn(await openEdit('Blue van'));
+      const control = field(form, t('vehiclesClient.primaryDriver'));
+      // A select shows the option matching its value, and with no such option
+      // the browser falls back to the first one (no one) and posts that.
+      expect(control.props.defaultValue).toBe('member-gone');
+      expect(options(control)).toEqual([['', '—'], ['member-gone', t('vehiclesClient.formerMember')], ['member-1', 'Ada'], ['member-2', 'Ben'], ['member-3', 'Member']]);
+      await post(form);
+      expect(posted()).toMatchObject({ id: 'vehicle-1', primary_driver: 'member-gone' });
+    });
+
     it('CONTROL-2E784E582831 the Status list offers Active, Sold and Stored and sends the one picked', async () => {
       const { control, posted: sent } = await typeAndSave(t('vehiclesClient.status'), ['select', 'status', 'active'], 'stored');
       expect(options(control)).toEqual([['active', 'Active'], ['sold', 'Sold'], ['stored', 'Stored']]);

@@ -15647,6 +15647,7 @@
   "vehiclesClient.toyota": "Toyota",
   "vehiclesClient.vehicles": "Voertuigen",
   "vehiclesClient.year": "Jaar",
+  "vehiclesClient.formerMember": "Voormalig gezinslid",
   "video.catalogAndPublishVideoContent": "Catalogiseer en publiceer videocontent op de hele site.",
   "video.couldNotLoadMarketingVideos": "Kon de marketingvideo’s uit Supabase niet laden. Ververs en probeer het opnieuw.",
   "video.delete": "Verwijderen",
