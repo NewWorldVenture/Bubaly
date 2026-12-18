@@ -248,7 +248,7 @@
       "Three template-only names have no captured consumer. Source-only names are not automatically template defects, because many are CI/platform bindings.",
       "No runtime, network, provider, build, test or post-write checks were performed."
     ],
-    "addendum": "ALEXA_SKILL_ID was added by hand when the variable was introduced, not by a rescan; the counts above describe the original bounded scan."
+    "addendum": "ALEXA_SKILL_ID, INSTACART_API_KEY and INSTACART_API_BASE_URL were added by hand when each variable was introduced, not by a rescan; the counts above describe the original bounded scan."
   },
   "variables": [
     {
@@ -1664,6 +1664,64 @@
           "path": "app/api/guardian/escalate/route.ts",
           "line": 23
         }
+      },
+      "configuredState": "not-inspected"
+    },
+    {
+      "name": "INSTACART_API_BASE_URL",
+      "provider": "Instacart Developer Platform",
+      "purpose": "Which documented Instacart host the key belongs to (production or development).",
+      "purposeStatus": "source-evidenced",
+      "classification": "public-config",
+      "classificationBasis": "A host name, not a credential; only two documented values are accepted.",
+      "sensitiveConfiguration": false,
+      "browserExposure": "Not approved for browser exposure by this registry.",
+      "templateDefinitions": [
+        {
+          "path": ".env.example",
+          "line": 250,
+          "kind": "template-name"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "lib/grocery/instacart-send.ts",
+          "line": 48,
+          "kind": "environment-read"
+        }
+      ],
+      "behavior": {
+        "requiredness": "optional-override",
+        "observation": "instacartConfig accepts only https://connect.instacart.com or https://connect.dev.instacart.tools; any other value, or none, uses production. Added by hand when the variable was introduced, not by a rescan."
+      },
+      "configuredState": "not-inspected"
+    },
+    {
+      "name": "INSTACART_API_KEY",
+      "provider": "Instacart Developer Platform",
+      "purpose": "Bearer key for the create-shopping-list-page call behind the grocery list's Send to Instacart button and the groceries.sendToInstacart tool.",
+      "purposeStatus": "source-evidenced",
+      "classification": "secret",
+      "classificationBasis": "An API credential; read through configuredSecret.",
+      "sensitiveConfiguration": false,
+      "browserExposure": "Not approved for browser exposure by this registry.",
+      "templateDefinitions": [
+        {
+          "path": ".env.example",
+          "line": 245,
+          "kind": "template-name"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "lib/grocery/instacart-send.ts",
+          "line": 46,
+          "kind": "environment-read"
+        }
+      ],
+      "behavior": {
+        "requiredness": "optional-provider-branch",
+        "observation": "Unset, blank or a published placeholder: no call is made and the family gets a plain Instacart search link with no error. Set: one Instacart shopping-list page per open list. Bubaly never orders or pays. Added by hand when the variable was introduced, not by a rescan."
       },
       "configuredState": "not-inspected"
     },

@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState, useId, useRef } from 'react';
 import {
   ShoppingBag, Plus, Trash2, Check, Search, X, ChevronDown, ChevronUp,
-  ShoppingCart, Pencil, Archive, Loader2, Copy, ExternalLink, PackageCheck,
+  ShoppingCart, Pencil, Archive, Loader2, Copy, ExternalLink, PackageCheck, Send,
 } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
@@ -12,8 +12,9 @@ import { useAction } from '@/lib/hooks/use-action';
 import { createClient } from '@/lib/supabase/client';
 import {
   addGroceryItemsAction, clearCheckedGroceriesAction, recordShoppingTripAction,
-  removeGroceryItemAction, setGroceryItemCheckedAction,
+  removeGroceryItemAction, sendGroceryListToInstacartAction, setGroceryItemCheckedAction,
 } from '@/app/(app)/dashboard/grocery/actions';
+import { isManager } from '@/lib/constants/roles';
 import { describeGroceryAdd, groceryAddWasNoOp } from '@/lib/groceries/add-summary';
 import { RETAILERS, buildShoppingText, itemSearchUrl, retailerById } from '@/lib/grocery/retailers';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
@@ -57,7 +58,7 @@ function presetName(t: Tr, p: (typeof STORE_PRESETS)[number]): string {
 export function ShoppingModule() {
   const t = useTranslations();
   const plural = usePlural();
-  const { familyId, userId } = useApp();
+  const { familyId, userId, role } = useApp();
   const { success, error: toastError } = useToast();
   const { run, isPending } = useAction({ onError: (e) => toastError(describeDbError(e)) });
 
@@ -70,6 +71,10 @@ export function ShoppingModule() {
   const [editingList, setEditingList] = useState<GroceryList | null>(null);
   const [retailerId, setRetailerId] = useState<string | null>(null);
   const [boughtOpen, setBoughtOpen] = useState(false);
+  // The Instacart page made for exactly these open lines. A changed list (an item
+  // added, ticked or removed) no longer matches `forItems`, so the stale link is
+  // not shown and the button makes a new one.
+  const [instacart, setInstacart] = useState<{ url: string; mode: 'list' | 'search'; count: number; forItems: string } | null>(null);
 
   const { data: lists, loading: listsLoading, error: listsError, refresh: refreshLists } = useRealtimeQuery<GroceryList>({
     table: 'grocery_lists', familyId, deps: [familyId],
@@ -122,6 +127,27 @@ export function ShoppingModule() {
   const checkedCount = checkedItems.length;
   const totalCount = items.length;
   const retailer = retailerId ? retailerById(retailerId) : undefined;
+  const openSignature = useMemo(() => `${activeListId ?? ''}:${openItems.map((i) => i.id).join(',')}`, [activeListId, openItems]);
+  const instacartReady = instacart && instacart.forItems === openSignature ? instacart : null;
+  const canSendToInstacart = isManager(role);
+
+  /**
+   * One Instacart shopping-list page for everything still to buy. The family
+   * opens it, picks a store, checks out and pays on Instacart; Bubaly orders
+   * and pays nothing. When the page cannot be made (no key on this deployment,
+   * Instacart busy) the answer is a plain Instacart search and the store chip
+   * switches to Instacart, so each line gets its own search link — no error.
+   */
+  function sendToInstacart() {
+    return run('instacart', async () => {
+      if (!activeListId) return;
+      const signature = openSignature;
+      const result = await sendGroceryListToInstacartAction({ listId: activeListId });
+      if (!result.ok) { toastError(result.error); return; }
+      if (result.mode === 'search') setRetailerId('instacart');
+      setInstacart({ url: result.url, mode: result.mode, count: result.itemCount, forItems: signature });
+    });
+  }
 
   /**
    * Copy-paste hand-off. Bubaly holds no retailer ordering credentials, so it
@@ -339,6 +365,19 @@ export function ShoppingModule() {
                     ))}
                   </div>
                   <div className="ml-auto flex flex-wrap items-center gap-2">
+                    {canSendToInstacart && !instacartReady && (
+                      <Button variant="outline" size="sm" onClick={sendToInstacart} disabled={isPending('instacart')}>
+                        {isPending('instacart') ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
+                        {' '}{t('shoppingModule.sendToInstacart')}
+                      </Button>
+                    )}
+                    {instacartReady && (
+                      <a href={instacartReady.url} target="_blank" rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1 rounded-xl border border-brand/60 bg-brand/10 px-2.5 py-1.5 text-xs font-semibold hover:bg-brand/20 transition">
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        {' '}{instacartReady.mode === 'list' ? t('shoppingModule.openYourInstacartList') : t('shoppingModule.searchOnInstacart')}
+                      </a>
+                    )}
                     <Button variant="ghost" size="sm" onClick={copyList} disabled={isPending('copy-list')}>
                       <Copy className="h-3.5 w-3.5" /> {t('shoppingModule.copyList')}
                     </Button>
@@ -350,6 +389,15 @@ export function ShoppingModule() {
                     )}
                   </div>
                 </div>
+                {instacartReady && (
+                  <p className="mt-2 text-[11px] text-muted" role="status">
+                    {instacartReady.mode === 'list'
+                      ? t('shoppingModule.yourInstacartListIsReady', { count: instacartReady.count })
+                      : t('shoppingModule.instacartOpensAsASearch')}
+                    {' '}
+                    {t('shoppingModule.youCheckOutOnInstacart')}
+                  </p>
+                )}
                 <p className="mt-2 text-[11px] text-muted">
                   {retailer
                     ? t('shoppingModule.useTheLinkOnAn', { store: retailer.name })
