@@ -155,7 +155,7 @@ export async function OfficeOrbit({ className }: { className?: string }) {
         <ul>
           {OFFICE_ORBIT.map(({ id, icon: Icon }, i) => {
             const angle = (i / OFFICE_ORBIT.length) * 2 * Math.PI - Math.PI / 2;
-            const x = 50 + 36 * Math.cos(angle);
+            const x = 50 + 32 * Math.cos(angle);
             const y = 50 + 38 * Math.sin(angle);
             return (
               <li
