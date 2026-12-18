@@ -2776,7 +2776,7 @@ export interface Database {
         { id?: string; family_id: string; goal_id: string; term: string; translation: string; example?: string | null; part_of_speech?: string | null; tags?: string[]; ease?: number; interval_days?: number; repetitions?: number; lapses?: number; due_on?: string; last_reviewed_on?: string | null; is_suspended?: boolean; notes?: string | null; created_by?: string | null },
         Partial<{ term: string; translation: string; example: string | null; part_of_speech: string | null; tags: string[]; ease: number; interval_days: number; repetitions: number; lapses: number; due_on: string; last_reviewed_on: string | null; is_suspended: boolean; notes: string | null }>
       >;
-      // ── Helper passes (20261218160000) ─────────────────────────
+      // ── Helper passes (20261218162646) ─────────────────────────
       // A parent's client writes passes (the guard pins the author, the window
       // and the server-only marks); events and questions are filed by the
       // service role, and a parent writes only a question's answer.

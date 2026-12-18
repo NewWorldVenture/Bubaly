@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { HELPER_SECTIONS, HELPER_TEMPLATES, MAX_PASS_MINUTES, TEMPLATE_SPECS } from '../lib/helpers/templates';
 
 const ROOT = join(__dirname, '..');
-const MIGRATION_PATH = 'supabase/migrations/20261218160000_helper_passes.sql';
+const MIGRATION_PATH = 'supabase/migrations/20261218162646_helper_passes.sql';
 const RAW = readFileSync(join(ROOT, MIGRATION_PATH), 'utf8');
 const TYPES = readFileSync(join(ROOT, 'lib/helpers/types.ts'), 'utf8');
 const PROBE = readFileSync(join(ROOT, 'docs/audit/helper-passes-check.sql'), 'utf8');
@@ -176,7 +176,7 @@ describe('a helper pass is a parent\'s to make', () => {
     expect(PROBE).toMatch(/^begin;$/m);
     expect(PROBE).toMatch(/^rollback;$/m);
     expect(PROBE).toMatch(/raise exception 'helper passes are not a parent''s alone/);
-    expect(PENDING).toContain('`20261218160000_helper_passes.sql`');
+    expect(PENDING).toContain('`20261218162646_helper_passes.sql`');
     expect(PENDING).toContain('helper-passes-check.sql');
   });
 });

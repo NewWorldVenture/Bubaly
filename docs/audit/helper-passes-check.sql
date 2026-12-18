@@ -1,5 +1,5 @@
 -- A helper pass is a parent's to make, and only within its kind's ceiling.
--- (20261218160000_helper_passes.sql)
+-- (20261218162646_helper_passes.sql)
 --
 -- A babysitter, grandparent, tutor or house sitter gets a time-limited link,
 -- not a family membership. The rows behind the link say what a stranger to
@@ -49,7 +49,7 @@ declare
   failures int := 0;
 begin
   if to_regclass('public.helper_passes') is null then
-    raise exception 'helper_passes is missing: 20261218160000_helper_passes.sql has not been applied';
+    raise exception 'helper_passes is missing: 20261218162646_helper_passes.sql has not been applied';
   end if;
 
   -- ── fixtures, as the server ──────────────────────────────────────────────

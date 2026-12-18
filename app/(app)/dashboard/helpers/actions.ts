@@ -3,7 +3,7 @@
 // app/(app)/dashboard/helpers/actions.ts — a parent's half of helper passes.
 //
 // A pass is a parent's to make, extend, revoke and re-link, and the database
-// says so too (supabase/migrations/20261218160000_helper_passes.sql: RLS on
+// says so too (supabase/migrations/20261218162646_helper_passes.sql: RLS on
 // can_manage_family plus guard triggers). Every action here checks the role
 // first anyway, so a teen gets a sentence instead of a 42501, and writes
 // through the caller's own client, so RLS is the boundary. Two writes go
