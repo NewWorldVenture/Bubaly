@@ -135,4 +135,20 @@ describe('the Home referral card', () => {
     expect(dismissButton(tree).props.disabled).toBe(false);
     expect(boundary).toEqual([]);
   });
+
+  it('CONTROL-2E6757ADB1BF a dismissal whose request fails outright keeps Home on screen and says it could not save', async () => {
+    const failure = new TypeError('Failed to fetch');
+    actions.dismissReferralHomeCardAction.mockRejectedValue(failure);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await click(dismissButton(card()));
+    await settle();
+    expect(logged).toHaveBeenCalledWith('[referrals/home-card] dismiss failed', failure);
+    logged.mockRestore();
+    // Not thrown to the error boundary, which would replace the whole Home page.
+    expect(boundary).toEqual([]);
+    const tree = card();
+    expect(section(tree)).toBeDefined();
+    expect(h.toasts.error).toEqual(['Could not save your preference. Try again.']);
+    expect(dismissButton(tree).props.disabled).toBe(false);
+  });
 });
