@@ -10499,6 +10499,8 @@
   "notes.untitled": "Ohne Titel",
   "notes.updated": "Aktualisiert",
   "notes.colorLabel": "Notizfarbe",
+  "notes.noMatchingNotes": "Keine passenden Notizen",
+  "notes.noMatchingNotesHint": "Nichts passt zu dieser Suche oder diesem Filter. Entfernen Sie sie, um alle Notizen zu sehen.",
   "notesModule.aiAssistFailed": "Die KI-Unterstützung ist fehlgeschlagen",
   "notesModule.aiSummaryAddedToNote": "KI-Zusammenfassung zur Notiz hinzugefügt",
   "notesModule.createNotesChecklistsMeetingMinutes": "Notizen, Checklisten, Besprechungsprotokolle oder Familienankündigungen erstellen.",

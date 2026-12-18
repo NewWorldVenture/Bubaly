@@ -10499,6 +10499,8 @@
   "notes.untitled": "Naamloos",
   "notes.updated": "Bijgewerkt",
   "notes.colorLabel": "Notitiekleur",
+  "notes.noMatchingNotes": "Geen overeenkomende notities",
+  "notes.noMatchingNotesHint": "Niets voldoet aan deze zoekopdracht of dit filter. Haal ze weg om alle notities te zien.",
   "notesModule.aiAssistFailed": "AI-hulp mislukt",
   "notesModule.aiSummaryAddedToNote": "AI-samenvatting toegevoegd aan notitie",
   "notesModule.createNotesChecklistsMeetingMinutes": "Maak notities, checklists, notulen of gezinsmededelingen.",

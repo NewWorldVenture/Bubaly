@@ -10499,6 +10499,8 @@
   "notes.untitled": "Sin título",
   "notes.updated": "Actualizado",
   "notes.colorLabel": "Color de la nota",
+  "notes.noMatchingNotes": "No hay notas que coincidan",
+  "notes.noMatchingNotesHint": "Nada coincide con esta búsqueda o este filtro. Quítalos para ver todas las notas.",
   "notesModule.aiAssistFailed": "La asistencia de la IA ha fallado",
   "notesModule.aiSummaryAddedToNote": "Resumen de IA añadido a la nota",
   "notesModule.createNotesChecklistsMeetingMinutes": "Crea notas, listas, actas de reuniones o anuncios para la familia.",

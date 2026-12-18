@@ -10499,6 +10499,8 @@
   "notes.untitled": "Sans titre",
   "notes.updated": "Mis à jour",
   "notes.colorLabel": "Couleur de la note",
+  "notes.noMatchingNotes": "Aucune note correspondante",
+  "notes.noMatchingNotesHint": "Rien ne correspond à cette recherche ou à ce filtre. Retirez-les pour voir toutes les notes.",
   "notesModule.aiAssistFailed": "L’assistance IA a échoué",
   "notesModule.aiSummaryAddedToNote": "Résumé IA ajouté à la note",
   "notesModule.createNotesChecklistsMeetingMinutes": "Créez des notes, checklists, comptes rendus ou annonces familiales.",

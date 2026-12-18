@@ -229,6 +229,32 @@ describe('the notes board', () => {
       expect(board(screen())).toEqual(['Wifi']);
     });
 
+    it('CONTROL-D1230093440D a search that matches nothing says no notes match, not that the family has no notes yet', async () => {
+      change(searchBox(screen()), 'zeppelin');
+
+      const nothing = screen();
+      expect(board(nothing)).toEqual([]);
+      expect(has(nothing, 'No matching notes')).toBe(true);
+      expect(has(nothing, t('notes.noMatchingNotesHint'))).toBe(true);
+      expect(t('notes.noMatchingNotesHint')).not.toBe('notes.noMatchingNotesHint');
+      expect(has(nothing, t('notes.noNotesYet'))).toBe(false);
+      expect(has(nothing, t('notesModule.createNotesChecklistsMeetingMinutes'))).toBe(false);
+      // The family's notes are still counted, and clearing the search brings them back.
+      expect(text(tab(nothing, 'All Notes'))).toBe('All Notes3');
+      await click(byName(nothing, t('a11y.clearSearch'), 'button'));
+      expect(board(screen())).toEqual(['Holiday plan', 'Shopping', 'Wifi']);
+    });
+
+    it('CONTROL-B0F2831E7B75 the Pinned tab with nothing pinned says no notes match, not that the family has no notes yet', async () => {
+      row('note-plan')!.is_pinned = false;
+      await click(tab(screen(), 'Pinned'));
+
+      const nothing = screen();
+      expect(board(nothing)).toEqual([]);
+      expect(has(nothing, t('notes.noMatchingNotes'))).toBe(true);
+      expect(has(nothing, t('notes.noNotesYet'))).toBe(false);
+    });
+
     it('CONTROL-40BB2045370C the clear button appears once there is a search, is named Clear search, and brings every note back', async () => {
       expect(allByName(screen(), t('a11y.clearSearch'))).toHaveLength(0);
       change(searchBox(screen()), 'wifi');
@@ -793,6 +819,24 @@ describe('the notes board', () => {
       const after = screen();
       expect(has(after, t('notes.aiSummary'))).toBe(false);
       expect(byName(after, /AI Assist/, 'button').props.disabled).toBe(false);
+      expect(content(after).props.value).toBe('Call the plumber');
+    });
+
+    it('CONTROL-035C6C54934B AI Assist says it failed, in plain words, when the route answers with something that is not JSON', async () => {
+      const tree = await openNewNote();
+      change(content(tree), 'Call the plumber');
+      // What a gateway timeout page does to `res.json()`.
+      fetchMock.mockResolvedValueOnce({
+        ok: false,
+        json: async () => { throw new SyntaxError('Unexpected token \'<\', "<!DOCTYPE "... is not valid JSON'); },
+      });
+
+      await click(byName(screen(), /AI Assist/, 'button'));
+
+      expect(h.toasts.error).toEqual(['AI assist failed']);
+      const after = screen();
+      expect(byName(after, /AI Assist/, 'button').props.disabled).toBe(false);
+      expect(has(after, t('notes.aiSummary'))).toBe(false);
       expect(content(after).props.value).toBe('Call the plumber');
     });
 
