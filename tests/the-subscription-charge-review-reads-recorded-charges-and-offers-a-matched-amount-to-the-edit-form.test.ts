@@ -155,6 +155,25 @@ describe('the recorded-charge review under a tracked subscription', () => {
     expect(has(tree, 'Source: transactions/')).toBe(false);
   });
 
+  it('CONTROL-DB2DB10557D8 the Review button shows the retry message, not a parser or network exception, when the read fails without a JSON answer', async () => {
+    fetchMock.mockResolvedValueOnce({
+      ok: false, status: 502,
+      json: async () => { throw new SyntaxError('Unexpected token \'<\', "<!DOCTYPE "... is not valid JSON'); },
+    });
+    let tree = view();
+    await click(reviewButton(tree));
+    tree = view();
+    expect(byRole(tree, 'alert').map(text)).toEqual(['Recorded charges could not be reviewed. Try again.']);
+    expect(has(tree, 'DOCTYPE')).toBe(false);
+
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(reviewButton(tree));
+    tree = view();
+    expect(byRole(tree, 'alert').map(text)).toEqual(['Recorded charges could not be reviewed. Try again.']);
+    expect(text(reviewButton(tree))).toBe('Refresh recorded charges');
+    expect(reviewButton(tree).props.disabled).toBe(false);
+  });
+
   it('CONTROL-486EFB2C29F4 each charge group\'s summary names the group, its charge count and cadence, and a unique match starts expanded while ambiguous groups start collapsed', async () => {
     fetchMock.mockResolvedValueOnce(reply(body(matchedRows)));
     let tree = view();
