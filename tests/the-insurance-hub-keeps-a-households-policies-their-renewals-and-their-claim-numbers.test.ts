@@ -79,7 +79,8 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-10-10T15:00:00Z'));
   resetHookSlots(h.hooks);
-  db = createInMemorySupabase();
+  // 0084: `is_active boolean not null default true`, which the list's read filters on.
+  db = createInMemorySupabase({ defaults: { [TABLE]: { is_active: true } } });
   faultOn = null;
   h.db = withFaults(db, (table, calls) => faultOn?.(table, calls) ?? null);
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
@@ -231,6 +232,22 @@ describe('the insurance hub', () => {
       expect(db.table(TABLE)[0]).toMatchObject({ family_id: FAMILY, created_by: h.app.userId, insurer: 'Harbor Life' });
       expect(h.toasts.success).toEqual([t('insuranceModule.policyAdded')]);
       expect(dialogs(screen())).toHaveLength(0);
+    });
+
+    // The table is not in the realtime publication: nothing but the page's own
+    // re-read can put the new policy on it.
+    it('a saved policy is on the page at once, with its premium in the total', async () => {
+      seed();
+      const tree = await openAdd();
+      expect(field(tree, t('insurance.premium')).props.name).toBe('premium_amount');
+      await submit(form(tree), { insurer: 'Harbor Life', policy_type: 'life', premium_amount: '50' });
+      expect(h.refreshes).toEqual([TABLE]);
+      const after = screen();
+      expect(cards(after).map((node) => ['Acme Mutual', 'Smile Co', 'Harbor Life'].find((name) => has(node, name))).sort())
+        .toEqual(['Acme Mutual', 'Harbor Life', 'Smile Co']);
+      // 1,320 a year before; 50 a month more.
+      expect(has(after, '$1,920')).toBe(true);
+      expect(has(after, '$1,320')).toBe(false);
     });
 
     it('CONTROL-484BAA1DDCCA the dialog is titled Add a policy and its own close dismisses it without saving', async () => {
@@ -465,6 +482,22 @@ describe('the insurance hub', () => {
       expect(stored('pol-dental')).toMatchObject({ is_active: true });
       expect(h.toasts).toEqual({ success: [t('insuranceModule.policyRemoved')], error: [] });
       expect(dialogs(screen())).toHaveLength(0);
+    });
+
+    // Unpublished table, and the list reads active policies only: the page's own
+    // re-read is what takes the card away.
+    it('a removed policy leaves the page at once, and takes its premium out of the total', async () => {
+      seed();
+      const tree = await openDetail('Acme Mutual');
+      expect(has(tree, '$1,320')).toBe(true);
+      await click(byName(dialogs(tree)[0], t('insurance.remove'), 'button'));
+      expect(stored('pol-auto')).toMatchObject({ is_active: false });
+      expect(h.refreshes).toEqual([TABLE]);
+      const after = screen();
+      expect(cards(after).map((node) => has(node, 'Smile Co'))).toEqual([true]);
+      expect(has(after, 'Acme Mutual')).toBe(false);
+      expect(has(after, '$1,320')).toBe(false);
+      expect(has(after, '$120')).toBe(true);
     });
 
     it('a removal that fails, or that the database refuses, is reported and leaves the policy open', async () => {
