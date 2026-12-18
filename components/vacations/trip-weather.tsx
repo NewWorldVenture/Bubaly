@@ -36,7 +36,13 @@ export function TripWeather({ vacationId }: { vacationId: string }) {
 
   // Only the days inside the trip: a snapshot cached before the trip came into
   // the forecast horizon is this week's weather, not the trip's.
-  const days = useMemo(() => forecastDaysWithin([...snapshots].sort((a, b) => a.forecast_date.localeCompare(b.forecast_date)), trip?.start_date, trip?.end_date), [snapshots, trip]);
+  // And only the place fetched last: snapshots are kept per location, so a
+  // second place would otherwise put two cards on every day and mix the advice.
+  const days = useMemo(() => {
+    const latest = snapshots.reduce<Weather | null>((best, s) => (!best || s.fetched_at > best.fetched_at ? s : best), null);
+    const current = latest ? snapshots.filter((s) => s.location_label === latest.location_label) : [];
+    return forecastDaysWithin(current.sort((a, b) => a.forecast_date.localeCompare(b.forecast_date)), trip?.start_date, trip?.end_date);
+  }, [snapshots, trip]);
   const advice = useMemo(() => tripWeatherAdvice(days as WeatherDayLike[]), [days]);
 
   async function refresh() {

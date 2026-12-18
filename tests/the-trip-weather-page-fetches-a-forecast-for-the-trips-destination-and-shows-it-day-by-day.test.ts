@@ -178,6 +178,30 @@ describe('the trip weather page', () => {
     expect(locationBox(tree).props.value).toBe('  Lyon, France  ');
   });
 
+  it('CONTROL-9866275D1929 fetching a different place replaces the old place\'s forecast on screen instead of mixing the two', async () => {
+    seedParis();
+    let tree = screen();
+    expect(cards(tree)).toHaveLength(2);
+    change(locationBox(tree), 'Lyon');
+    tree = screen();
+    reply = (location) => routeWrites(location, LYON_DAYS);
+    await click(fetchButton(tree));
+    expect(h.toasts.success).toEqual([t('tripWeather.updatedFor', { location: 'Lyon' })]);
+
+    tree = screen();
+    // One card per trip day, and they are Lyon's: overcast, then storms.
+    const shown = cards(tree);
+    expect(shown).toHaveLength(2);
+    expect(shown[0]).toContain('Overcast');
+    expect(shown[1]).toContain('Thunderstorm');
+    expect(shown.some((card) => card.includes('Rain') || card.includes('Clear'))).toBe(false);
+    // Paris's rain advice is not Lyon's, and the footer names the place fetched.
+    expect(has(tree, 'Rain likely — pack umbrellas and rain jackets.')).toBe(false);
+    expect(has(tree, 'Thunderstorms expected — keep an indoor backup plan.')).toBe(true);
+    expect(has(tree, `${t('tripWeather.forecastFor')} Lyon`)).toBe(true);
+    expect(has(tree, `${t('tripWeather.forecastFor')} Paris`)).toBe(false);
+  });
+
   it('CONTROL-9866275D1929 a blank location box on a trip with no destination asks for one and sends nothing', async () => {
     db.seed('vacations', [{ ...TRIP, destination: null }]);
     let tree = screen();
