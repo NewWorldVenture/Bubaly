@@ -14511,7 +14511,7 @@
   "timetable.teacher": "Insegnante",
   "timetable.time": "Ora",
   "timetable.timetable": "Orario",
-  "timetableModule.aVisualMonFriClass": "Un orario visivo da lunedì a venerdì per ogni studente — con settimane A/B alternate per orari a rotazione.",
+  "timetableModule.aVisualWeeklyClass": "Un orario settimanale visivo per ogni studente, lezioni del fine settimana comprese — con settimane A/B alternate per orari a rotazione.",
   "timetableModule.addClassesWithADay": "Aggiungi lezioni con giorno e ora per creare un orario settimanale visivo. Usa gli schemi settimana A/B per orari a rotazione.",
   "timetableModule.classRemoved": "Lezione rimossa",
   "timetableModule.failedToAddClass": "Impossibile aggiungere la lezione",

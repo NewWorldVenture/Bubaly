@@ -16,7 +16,7 @@
 // in New York, so "this week" is read on the family's clock or it is wrong.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { SOURCE_MESSAGES, getMessages } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { allByName, byName, change, click, form, has, nodes, render, settle, submit, text, type Node } from './helpers/module-harness';
@@ -732,6 +732,23 @@ describe('the timetable of a family with a weekend class', () => {
     const bo = await show();
     expect(columnDays(bo)).toEqual([MON, TUE, WED, THU, FRI, SAT]);
     expect(subjects(bo, SAT)).toEqual(['Football']);
+  });
+
+  it('the page description does not promise Monday to Friday when the grid shows the weekend, in any language', async () => {
+    db.seed(TABLE, [lesson('c-foot', 'Football', { day_of_week: SAT, time_slot: '10:00 AM' })]);
+    const tree = await show();
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI, SAT]);
+
+    const header = one(nodes(tree).filter((n) => n.type === 'header'), 'page header');
+    const description = text(header).slice(t('timetable.timetable').length);
+    const keys = Object.entries(SOURCE_MESSAGES).filter(([, value]) => value && description.startsWith(value)).map(([key]) => key);
+    const key = one(keys, 'the description\'s catalogue key');
+    const weekdaysOnly = /Mon–Fri|Mo–Fr|lunes a viernes|lundi au vendredi|lunedì a venerdì|ma t\/m vr|segunda a sexta/i;
+    for (const locale of ['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const) {
+      const said = translate(getMessages(locale), key);
+      expect(said, locale).not.toMatch(weekdaysOnly);
+      expect(said.length, locale).toBeGreaterThan(0);
+    }
   });
 
   it('shows a weekend class only in the weeks it runs', async () => {

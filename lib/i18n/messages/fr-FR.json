@@ -14511,7 +14511,7 @@
   "timetable.teacher": "Enseignant",
   "timetable.time": "Heure",
   "timetable.timetable": "Emploi du temps",
-  "timetableModule.aVisualMonFriClass": "Un emploi du temps visuel du lundi au vendredi pour chaque élève — avec alternance de semaines A/B pour les plannings tournants.",
+  "timetableModule.aVisualWeeklyClass": "Un emploi du temps hebdomadaire visuel pour chaque élève, cours du week-end compris — avec alternance de semaines A/B pour les plannings tournants.",
   "timetableModule.addClassesWithADay": "Ajoutez des cours avec un jour et une heure pour construire un emploi du temps hebdomadaire visuel. Utilisez les semaines A/B pour les plannings tournants.",
   "timetableModule.classRemoved": "Cours supprimé",
   "timetableModule.failedToAddClass": "Échec de l’ajout du cours",

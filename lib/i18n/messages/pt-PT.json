@@ -14510,7 +14510,7 @@
   "timetable.teacher": "Professor",
   "timetable.time": "Hora",
   "timetable.timetable": "Horário",
-  "timetableModule.aVisualMonFriClass": "Um horário visual de segunda a sexta para cada aluno — com semanas A/B alternadas para horários rotativos.",
+  "timetableModule.aVisualWeeklyClass": "Um horário semanal visual para cada aluno, com as aulas de fim de semana incluídas — e semanas A/B alternadas para horários rotativos.",
   "timetableModule.addClassesWithADay": "Adicione aulas com dia e hora para criar um horário semanal visual. Use padrões de semana A/B para horários rotativos.",
   "timetableModule.classRemoved": "Aula removida",
   "timetableModule.failedToAddClass": "Falha ao adicionar a aula",

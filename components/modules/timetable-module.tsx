@@ -159,7 +159,7 @@ export function TimetableModule() {
     <div>
       <PageHeader
         title={t('timetable.timetable')}
-        description={t('timetableModule.aVisualMonFriClass')}
+        description={t('timetableModule.aVisualWeeklyClass')}
         action={<div className="flex items-center gap-2">{canAskInsight && <AiInsight kind="timetable" iconOnly />}<Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('timetable.addClass')}</Button></div>}
       />
 

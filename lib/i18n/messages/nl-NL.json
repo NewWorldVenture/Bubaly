@@ -14509,7 +14509,7 @@
   "timetable.teacher": "Leerkracht",
   "timetable.time": "Tijd",
   "timetable.timetable": "Rooster",
-  "timetableModule.aVisualMonFriClass": "Een visueel lesrooster van ma t/m vr voor elke leerling — met afwisselende A/B-weken voor roterende roosters.",
+  "timetableModule.aVisualWeeklyClass": "Een visueel weekrooster voor elke leerling, weekendlessen inbegrepen — met afwisselende A/B-weken voor roterende roosters.",
   "timetableModule.addClassesWithADay": "Voeg lessen met dag en tijd toe om een visueel weekrooster te maken. Gebruik A/B-weekpatronen voor roterende roosters.",
   "timetableModule.classRemoved": "Les verwijderd",
   "timetableModule.failedToAddClass": "Les toevoegen mislukt",
