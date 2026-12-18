@@ -64,7 +64,11 @@ const actions = vi.hoisted(() => {
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The harness confirm, recording each question so a test can read what was asked.
+const asked = vi.hoisted(() => [] as { title: string; body?: string; confirmLabel?: string }[]);
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string; confirmLabel?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/card', async () => {
   const { createElement: el } = await import('react');
@@ -105,6 +109,7 @@ beforeEach(() => {
   resetHookSlots(h.hooks);
   h.toasts = { success: [], error: [] };
   h.confirmAnswer = true;
+  asked.length = 0;
   store.loadFails = 0;
   store.next = null;
   seed();
@@ -307,5 +312,66 @@ describe('the AI memory panel', () => {
     expect(text(tree)).toContain('Only a parent or adult can change what Bubaly remembers.');
     expect(buttons(tree)).toHaveLength(0);
     expect(nodes(tree).filter((n) => n.type === 'a')).toHaveLength(3);
+  });
+
+  // A destructive control asks before it acts, and a "no" leaves everything
+  // where it was — on the server and on the screen.
+  it('CONTROL-1559DFCC4371 Forget on a fact asks first, by name, and a no keeps the fact', async () => {
+    h.confirmAnswer = false;
+    let tree: ReactNode = await mount();
+    await click(byName(tree, 'Forget: Bedtime', 'button'));
+    tree = screen();
+    expect(asked).toEqual([{ title: 'Forget “Bedtime”?', body: 'This can’t be undone.', confirmLabel: 'Forget' }]);
+    expect(actions.forgetAiMemoryAction).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    expect(text(tree)).toContain('Bedtime — 8pm');
+    h.confirmAnswer = true;
+    await click(byName(tree, 'Forget: Bedtime', 'button'));
+    tree = screen();
+    expect(asked).toHaveLength(2);
+    expect(actions.forgetAiMemoryAction).toHaveBeenCalledWith({ id: 'fact-2', kind: 'fact' });
+    expect(has(tree, 'Bedtime')).toBe(false);
+  });
+
+  it('CONTROL-E10E655377FF Forget on a routine asks first, by name, and a no keeps the routine', async () => {
+    h.confirmAnswer = false;
+    let tree: ReactNode = await mount();
+    await click(byName(tree, 'Forget: School run', 'button'));
+    tree = screen();
+    expect(asked).toEqual([{ title: 'Forget “School run”?', body: 'This can’t be undone.', confirmLabel: 'Forget' }]);
+    expect(actions.forgetRoutineAction).not.toHaveBeenCalled();
+    expect(text(tree)).toContain('School run');
+    h.confirmAnswer = true;
+    await click(byName(tree, 'Forget: School run', 'button'));
+    tree = screen();
+    expect(actions.forgetRoutineAction).toHaveBeenCalledWith({ id: 'rt-1' });
+    expect(has(tree, 'School run')).toBe(false);
+  });
+
+  it('CONTROL-F86A4CF22BF3 Reset asks first, naming the member, and a no keeps what Bubaly learned', async () => {
+    h.confirmAnswer = false;
+    let tree: ReactNode = await mount();
+    await click(byName(tree, 'Reset: Ada', 'button'));
+    await click(byName(tree, 'Reset: A family member', 'button'));
+    tree = screen();
+    expect(asked).toEqual([
+      { title: 'Reset what Bubaly learned about Ada?', body: 'This can’t be undone.', confirmLabel: 'Reset' },
+      { title: 'Reset what Bubaly learned about A family member?', body: 'This can’t be undone.', confirmLabel: 'Reset' },
+    ]);
+    expect(actions.resetMemberTraitsAction).not.toHaveBeenCalled();
+    expect(text(tree)).toContain('Follows through 74% of the time');
+  });
+
+  it('the suggestion answers and the inline Clear question do not ask a second time', async () => {
+    let tree: ReactNode = await mount();
+    await click(byName(tree, 'Confirm: Favourite snack', 'button'));
+    tree = screen();
+    await click(byName(tree, 'Dismiss: Shoe size', 'button'));
+    tree = screen();
+    await click(byName(tree, 'Clear', 'button'));
+    tree = screen();
+    await click(byName(tree, /Yes, forget it all/, 'button'));
+    expect(asked).toEqual([]);
+    expect(actions.clearAiMemoryAction).toHaveBeenCalledTimes(1);
   });
 });

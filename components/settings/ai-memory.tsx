@@ -35,6 +35,7 @@ import {
   type AiMemoryItem, type AiRoutineItem, type AiTraitItem,
 } from '@/app/(app)/dashboard/settings/ai-actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -46,6 +47,7 @@ function categoryLabel(category: string): string {
 export function AIMemoryPanel({ canManage }: { canManage: boolean }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [items, setItems] = useState<AiMemoryItem[] | null>(null);
   const [routines, setRoutines] = useState<AiRoutineItem[]>([]);
   const [traits, setTraits] = useState<AiTraitItem[]>([]);
@@ -70,6 +72,14 @@ export function AIMemoryPanel({ canManage }: { canManage: boolean }) {
     success(done);
     await reload();
   }, [reload, success, toastError]);
+
+  // Forget and Reset take something back for good, so they ask first, by
+  // name, the way Clear does. Answering a suggestion (That's right / No) is
+  // the question itself and does not.
+  const actAfterAsking = useCallback(async (title: string, confirmLabel: string, ...args: Parameters<typeof act>) => {
+    if (!(await askConfirm({ title, body: t('confirm.cannotBeUndone'), confirmLabel }))) return;
+    await act(...args);
+  }, [act, askConfirm, t]);
 
   // A failed read is not an empty household. Say so, and give the family a way
   // to try again rather than a paragraph of reassurance.
@@ -190,7 +200,7 @@ export function AIMemoryPanel({ canManage }: { canManage: boolean }) {
                   <Button
                     variant="ghost"
                     disabled={busy !== null}
-                    onClick={() => void act(item.id, () => forgetAiMemoryAction({ id: item.id, kind: 'fact' }), t('aiMemory.forgotten'))}
+                    onClick={() => void actAfterAsking(t('aiMemory.forgetQuestion', { name: item.label }), t('aiMemory.forget'), item.id, () => forgetAiMemoryAction({ id: item.id, kind: 'fact' }), t('aiMemory.forgotten'))}
                     aria-label={t('aiMemory.forgetNamed', { name: item.label })}
                   >
                     {busy === item.id ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden /> : <Trash2 className="mr-1.5 h-4 w-4" aria-hidden />}
@@ -237,7 +247,7 @@ export function AIMemoryPanel({ canManage }: { canManage: boolean }) {
                   <Button
                     variant="ghost"
                     disabled={busy !== null}
-                    onClick={() => void act(`routine:${r.id}`, () => forgetRoutineAction({ id: r.id }), t('aiMemory.routineForgotten'))}
+                    onClick={() => void actAfterAsking(t('aiMemory.forgetQuestion', { name: r.name }), t('aiMemory.forget'), `routine:${r.id}`, () => forgetRoutineAction({ id: r.id }), t('aiMemory.routineForgotten'))}
                     aria-label={t('aiMemory.forgetNamed', { name: r.name })}
                   >
                     {busy === `routine:${r.id}` ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden /> : <Trash2 className="mr-1.5 h-4 w-4" aria-hidden />}
@@ -273,7 +283,7 @@ export function AIMemoryPanel({ canManage }: { canManage: boolean }) {
                   <Button
                     variant="ghost"
                     disabled={busy !== null}
-                    onClick={() => void act(`trait:${tr.memberId}`, () => resetMemberTraitsAction({ memberId: tr.memberId }), t('aiMemory.traitsReset'))}
+                    onClick={() => void actAfterAsking(t('aiMemory.resetQuestion', { name: tr.memberName ?? t('aiMemory.aFamilyMember') }), t('aiMemory.reset'), `trait:${tr.memberId}`, () => resetMemberTraitsAction({ memberId: tr.memberId }), t('aiMemory.traitsReset'))}
                     aria-label={t('aiMemory.resetNamed', { name: tr.memberName ?? t('aiMemory.aFamilyMember') })}
                   >
                     {busy === `trait:${tr.memberId}` ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden /> : <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden />}
