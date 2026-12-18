@@ -6275,6 +6275,7 @@
   "familyDashboard.viewMealPlan": "Maaltijdplan bekijken",
   "familyDashboard.viewMembers": "Leden bekijken",
   "familyDashboard.viewTasks": "Taken bekijken",
+  "familyDashboard.mealsOnDay": "Maaltijden op {day}",
   "familyDigitalTwin.aLivingModelOfEach": "Een levend model van elk gezinslid — voorkeuren, verantwoordelijkheden en AI-inzichten die het hele platform voeden.",
   "familyDigitalTwin.addWhatYouKnowAbout": "Voeg toe wat je over een gezinslid weet — dat scherpt de aanbevelingen overal aan.",
   "familyDigitalTwin.couldNotLoadYourFamily": "Kon je gezin uit Supabase niet laden. Ververs en probeer het opnieuw.",

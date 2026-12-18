@@ -375,4 +375,126 @@ describe('the family dashboard', () => {
     expect(text(family.box)).not.toContain(t('familyDashboard.manage'));
     expect(text(family.box)).not.toContain(t('familyDashboard.inviteAFamilyMember'));
   });
+
+  // ── what the cards say ─────────────────────────────────────────────────────
+  // Each of these failed against the dashboard as it was.
+
+  it('Chores Progress counts an approved chore as completed, and its three figures add up to every chore', async () => {
+    // A chore that needs approval finishes as 'approved'; one that does not, as 'done' (lib/services/tasks).
+    db.seed('chore_assignments', [
+      assignment('a', { status: 'todo' }), assignment('b', { status: 'in_progress' }), assignment('c', { status: 'submitted' }),
+      assignment('d', { status: 'approved' }), assignment('e', { status: 'approved' }), assignment('f', { status: 'done' }),
+    ]);
+    const chores = card(await dashboard(), t('familyDashboard.choresProgress'));
+    expect(nodes(chores.box).filter((node) => node.type === 'span').map(text)).toEqual(['50%', t('familyDashboard.completed')]);
+    const figures = nodes(chores.box).filter((node) => node.type === 'div' && children(node).length === 2
+      && children(node).every((child) => child.type === 'p')).map((pair) => children(pair).map(text));
+    expect(figures).toEqual([
+      ['3', t('familyDashboard.completed')],
+      // Started or handed in, and not finished: never the finished ones.
+      ['2', t('familyDashboard.progress.inProgress')],
+      ['1', t('familyDashboard.progress.remaining')],
+    ]);
+  });
+
+  it('Tasks Due calls a chore due late this evening due today, and a chore from Monday overdue rather than due in minus two days', async () => {
+    db.seed('chores', [{ id: 'chore-late', family_id: FAMILY, title: 'Bins' }, { id: 'chore-tonight', family_id: FAMILY, title: 'Homework' }, { id: 'chore-tomorrow', family_id: FAMILY, title: 'Lawn' }]);
+    db.seed('chore_assignments', [
+      assignment('late', { due_at: '2026-09-07T04:00:00Z' }),
+      // 10 PM on Wednesday in New York, which is already Thursday in UTC.
+      assignment('tonight', { due_at: '2026-09-10T02:00:00Z' }),
+      // 10 PM on Thursday: tomorrow, not "in 2 days".
+      assignment('tomorrow', { due_at: '2026-09-11T02:00:00Z' }),
+    ]);
+    const tasks = card(await dashboard(), t('familyDashboard.tasksDue'));
+    expect(nodes(tasks.box).filter((node) => node.type === 'li').map((row) => text(row))).toEqual([
+      `Bins${t('todos.overdue')}Maya`,
+      `Homework${t('familyDashboard.dueToday')}Maya`,
+      `Lawn${t('familyDashboard.dueInOneDay')}Maya`,
+    ]);
+    expect(text(tasks.box)).not.toContain('-');
+  });
+
+  const birthdaysSoon = (tree: ReactNode) => {
+    const tile = links(tree).filter((link) => text(link).includes(t('familyDashboard.birthdaysSoon')));
+    expect(tile).toHaveLength(1);
+    return text(nodes(tile[0]).filter((node) => node.type === 'p')[0]);
+  };
+
+  it('Birthdays Soon counts a birthday in the first days of January when it is the last week of December', async () => {
+    vi.setSystemTime(new Date('2026-12-29T17:00:00Z'));
+    db.seed('family_members', [
+      { id: 'm-jan', family_id: FAMILY, user_id: null, role: 'child', is_active: true, display_name: 'Jan', color: null, birthday: '2012-01-02', created_at: '2026-01-03T00:00:00Z' },
+    ]);
+    const tree = await dashboard();
+    // Jan's on 2 January; Sam's (12 September) and Maya's (4 March) are not this week.
+    expect(birthdaysSoon(tree)).toBe('1');
+    expect(text(card(tree, t('familyDashboard.aiAssistant')).box)).toContain(t('familyDashboard.birthdaysOne'));
+  });
+
+  it('Birthdays Soon is the family’s week in Tokyo: the birthday seven days out counts and yesterday’s is over', async () => {
+    // 16:00Z is 01:00 on Thursday 10 September in Tokyo, and noon on Wednesday the 9th in New York.
+    // Sam's birthday (12 September) is in the week either way.
+    const teen = (id: string, birthday: string) =>
+      ({ id, family_id: FAMILY, user_id: null, role: 'teen', is_active: true, display_name: id, color: null, birthday, created_at: '2026-01-03T00:00:00Z' });
+    db.seed('family_members', [teen('Ren', '2011-09-17')]);
+    // Seven days out from the 10th; eight from the 9th.
+    expect(birthdaysSoon(await dashboard('parent', 'Asia/Tokyo'))).toBe('2');
+    expect(birthdaysSoon(await dashboard('parent', 'America/New_York'))).toBe('1');
+
+    db.seed('family_members', [teen('Yuki', '2010-09-09')]);
+    // Yesterday in Tokyo; today in New York.
+    expect(birthdaysSoon(await dashboard('parent', 'Asia/Tokyo'))).toBe('2');
+    expect(birthdaysSoon(await dashboard('parent', 'America/New_York'))).toBe('2');
+  });
+
+  const weekStrip = (tree: ReactNode) => {
+    const meals = card(tree, t('familyDashboard.mealsThisWeek'));
+    return meals.links.filter((link) => link.props.href === '/dashboard/meals' && !meals.headerLinks.includes(link));
+  };
+
+  it('CONTROL-3434A12E5075 each day link in the week strip is named for its day, so it is not seven unnamed links', async () => {
+    busyHousehold();
+    const strip = weekStrip(await dashboard());
+    expect(strip.map((link) => link.props['aria-label'])).toEqual([
+      'Monday, Sep 7', 'Tuesday, Sep 8', 'Wednesday, Sep 9', 'Thursday, Sep 10', 'Friday, Sep 11', 'Saturday, Sep 12', 'Sunday, Sep 13',
+    ].map((day) => t('familyDashboard.mealsOnDay', { day })));
+    expect(t('familyDashboard.mealsOnDay', { day: 'Monday, Sep 7' })).toBe('Meals on Monday, Sep 7');
+  });
+
+  it('the week strip is the family’s Monday-to-Sunday in Tokyo: this Sunday’s dinner shows and last Sunday’s does not', async () => {
+    // Thursday 10 September in Tokyo: the week is Mon 7 – Sun 13.
+    db.seed('meal_plans', [
+      { id: 'plan-last-sunday', family_id: FAMILY, plan_date: '2026-09-06', meal_type: 'breakfast', meal_id: 'meal-1' },
+      { id: 'plan-this-sunday', family_id: FAMILY, plan_date: '2026-09-13', meal_type: 'dinner', meal_id: 'meal-2' },
+    ]);
+    const strip = weekStrip(await dashboard('parent', 'Asia/Tokyo'));
+    expect(strip.map((link) => text(link))).toEqual(['', '', '', '', '', '', '🍽️']);
+    expect(strip[6].props['aria-label']).toBe(t('familyDashboard.mealsOnDay', { day: 'Sunday, Sep 13' }));
+  });
+
+  it('each suggestion in the assistant card is a link to the page its "→" names, not text that only looks like one', async () => {
+    busyHousehold();
+    const assistant = card(await dashboard(), t('familyDashboard.aiAssistant'));
+    const suggestions = assistant.links.filter((link) => !assistant.footerLinks.includes(link));
+    expect(suggestions.map((link) => [text(link), link.props.href])).toEqual([
+      [`${t('familyDashboard.openTasksMany', { n: 3 })}${t('familyDashboard.viewTasks')} →`, '/dashboard/chores'],
+      [`${t('familyDashboard.upcomingEventsOne')}${t('familyDashboard.viewCalendar')} →`, '/dashboard/calendar'],
+      [`${t('familyDashboard.birthdaysOne')}${t('familyDashboard.viewMembers')} →`, '/dashboard/settings#members'],
+      [`${t('familyDashboard.overdueRemindersMany', { n: 2 })}${t('familyDashboard.checkReminders')} →`, '/dashboard/reminders'],
+      [`${t('familyDashboard.unreadMessagesMany', { n: 4 })}${t('familyDashboard.openMessages')} →`, '/dashboard/messages'],
+    ]);
+    suggestions.forEach((link) => expectRoute(link.props.href));
+  });
+
+  it('the grocery suggestion links to the grocery list', async () => {
+    db.seed('meal_plans', [{ id: 'plan-1', family_id: FAMILY, plan_date: '2026-09-08', meal_type: 'dinner', meal_id: 'meal-1' }]);
+    const assistant = card(await dashboard(), t('familyDashboard.aiAssistant'));
+    const suggestions = assistant.links.filter((link) => !assistant.footerLinks.includes(link));
+    // Beside Sam's birthday on Saturday, which is the household's other suggestion.
+    expect(suggestions.map((link) => [text(link), link.props.href])).toEqual([
+      [`${t('familyDashboard.mealsNoGroceries')}${t('familyDashboard.buildList')} →`, '/dashboard/grocery'],
+      [`${t('familyDashboard.birthdaysOne')}${t('familyDashboard.viewMembers')} →`, '/dashboard/settings#members'],
+    ]);
+  });
 });

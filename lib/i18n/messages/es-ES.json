@@ -6275,6 +6275,7 @@
   "familyDashboard.viewMealPlan": "Ver plan de comidas",
   "familyDashboard.viewMembers": "Ver miembros",
   "familyDashboard.viewTasks": "Ver tareas",
+  "familyDashboard.mealsOnDay": "Comidas del {day}",
   "familyDigitalTwin.aLivingModelOfEach": "Un modelo vivo de cada persona de la familia: preferencias, responsabilidades y conclusiones de la IA que mueven toda la plataforma.",
   "familyDigitalTwin.addWhatYouKnowAbout": "Añade lo que sepas de cada persona: afina las recomendaciones en todas partes.",
   "familyDigitalTwin.couldNotLoadYourFamily": "Error al cargar tu familia de Supabase. Actualiza y vuelve a intentarlo.",

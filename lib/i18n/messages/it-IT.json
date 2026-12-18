@@ -6275,6 +6275,7 @@
   "familyDashboard.viewMealPlan": "Vedi piano pasti",
   "familyDashboard.viewMembers": "Vedi membri",
   "familyDashboard.viewTasks": "Vedi attività",
+  "familyDashboard.mealsOnDay": "Pasti di {day}",
   "familyDigitalTwin.aLivingModelOfEach": "Un modello vivo di ogni familiare: preferenze, responsabilità e osservazioni dell’IA che alimentano l’intera piattaforma.",
   "familyDigitalTwin.addWhatYouKnowAbout": "Aggiungi quello che sai di un familiare: rende più precise le raccomandazioni ovunque.",
   "familyDigitalTwin.couldNotLoadYourFamily": "Impossibile caricare la tua famiglia da Supabase. Aggiorna e riprova.",

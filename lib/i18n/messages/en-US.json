@@ -6474,6 +6474,7 @@
   "familyDashboard.progress.remaining": "Remaining",
   "familyDashboard.viewMembers": "View members",
   "familyDashboard.viewTasks": "View tasks",
+  "familyDashboard.mealsOnDay": "Meals on {day}",
   "familyDigitalTwin.aLivingModelOfEach": "A living model of each family member — preferences, responsibilities and AI insights that power the whole platform.",
   "familyDigitalTwin.addWhatYouKnowAbout": "Add what you know about a member — it sharpens recommendations everywhere.",
   "familyDigitalTwin.couldNotLoadYourFamily": "Could not load your family from Supabase. Refresh and try again.",
