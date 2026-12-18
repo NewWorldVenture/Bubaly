@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils/cn';
 import { SPECIALIST_AGENTS, agentState, agentNameKey, agentPurposeKey, AGENT_STATE_LABEL, type AgentState } from '@/lib/family-os/agents';
 import { groupByDay, memberBotEligibility, memberColor, type CommunicationItem, type DashboardMember } from '@/lib/family-os/dashboard';
 import type { FamilyOsSnapshot, Section } from '@/lib/family-os/load';
+import { botChannels, buildFamilyTree, type BotChannel, type ChannelState, type MemberBotState } from '@/lib/family-os/tree';
 
 export type Fmt = {
   fmtDate: (value: string | Date | null | undefined, pattern?: string) => string;
@@ -233,6 +234,14 @@ const BOT_ELIGIBILITY_TEXT = {
   not_offered: 'familyOsSections.personalBotNotOfferedFor',
 } as const;
 
+/** A bot's address in one line, with whether it is a sample or still being set up. */
+function channelText(channel: BotChannel, tr: Fmt['t']): string {
+  if (!channel) return tr('familyOsSections.notSetUpYet');
+  if (channel.state === 'sample') return `${channel.address} (${tr('familyTree.sampleReachesNobody')})`;
+  if (channel.state === 'being_set_up') return `${channel.address} (${tr('familyTree.beingSetUp')})`;
+  return channel.address;
+}
+
 export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; fmt: Fmt; canManage: boolean }) {
   const tr = fmt.t;
   return withSection(tr, snap.members, (members) => members.length === 0 ? <Empty>{tr('familyOsSections.noActiveMembers')}</Empty> : (
@@ -241,6 +250,7 @@ export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapsho
         const weekEvents = (snap.events.data ?? []).filter((e) => e.assignee_id === m.id);
         const todos = (snap.todos.data?.items ?? []).filter((t) => t.assigned_to_id === m.id);
         const next = weekEvents[0];
+        const channels = botChannels(snap.botIdentities.data ?? [], m.id);
         return (
           <Card key={m.id} className="space-y-3" data-testid="family-os-member">
             <div className="flex items-center gap-3">
@@ -254,9 +264,9 @@ export function MembersSection({ snap, fmt, canManage }: { snap: FamilyOsSnapsho
               <dt className="text-muted"><Bot className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.bot')}</dt>
               <dd>{tr(BOT_ELIGIBILITY_TEXT[memberBotEligibility(m)])}</dd>
               <dt className="text-muted"><Mail className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.email')}</dt>
-              <dd className="text-muted">{tr('familyOsSections.notSetUpYet')}</dd>
+              <dd className={channels.email ? 'min-w-0 truncate' : 'text-muted'}>{channelText(channels.email, tr)}</dd>
               <dt className="text-muted"><Phone className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.phone')}</dt>
-              <dd className="text-muted">{tr('familyOsSections.notSetUpYet')}</dd>
+              <dd className={channels.phone ? 'min-w-0 truncate' : 'text-muted'}>{channelText(channels.phone, tr)}</dd>
               <dt className="text-muted"><CalendarDays className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.calendar')}</dt>
               <dd>{snap.events.error ? '—' : tr('familyOsSections.countThisWeek', { count: weekEvents.length })}{next ? ` · ${tr('familyOsSections.nextOn', { when: `${fmt.fmtDate(next.starts_at, 'EEE')} ${next.all_day ? '' : fmt.fmtTime(next.starts_at)}`.trim() })}` : ''}</dd>
               <dt className="text-muted"><ClipboardList className="inline h-3.5 w-3.5" aria-hidden />{' '}{tr('familyOsSections.tasks')}</dt>
@@ -460,4 +470,154 @@ export function CommunicationsSection({ snap, fmt }: { snap: FamilyOsSnapshot; f
       </SectionCard>
     </div>
   );
+}
+
+// ─── Family tree ────────────────────────────────────────────────────────────
+//
+// The family's design, drawn from its own rows: parents talk to the Chief of
+// Staff, outside people reach the Chief of Staff by phone or email, the Chief of
+// Staff sends work down to each member's bot, and each bot reports back up.
+// Members talk to each other directly. Bots never message each other.
+
+const TREE_STATE_LABEL: Record<MemberBotState, string> = {
+  on: 'familyTree.stateOn',
+  partly_paused: 'familyTree.statePartlyPaused',
+  paused: 'familyTree.statePaused',
+  off: 'familyTree.stateOff',
+  unknown: 'familyTree.stateUnknown',
+  parent_sets_up: 'familyTree.stateParentSetsUp',
+  needs_login: 'familyTree.stateNeedsLogin',
+  not_offered: 'familyTree.stateNotOffered',
+};
+
+const TREE_STATE_TONE: Record<MemberBotState, 'success' | 'warning' | 'danger' | 'neutral'> = {
+  on: 'success', partly_paused: 'warning', paused: 'warning', off: 'danger',
+  unknown: 'neutral', parent_sets_up: 'neutral', needs_login: 'neutral', not_offered: 'neutral',
+};
+
+const CHANNEL_NOTE: Record<ChannelState, string | null> = {
+  live: null,
+  sample: 'familyTree.sampleReachesNobody',
+  being_set_up: 'familyTree.beingSetUp',
+};
+
+const treeBox = 'rounded-xl border border-border bg-surface p-3 shadow-sm';
+
+function ChannelLine({ icon: Icon, label, channel, emptyKey, tr }: {
+  icon: React.ComponentType<{ className?: string }>; label: string; channel: BotChannel; emptyKey: string; tr: Fmt['t'];
+}) {
+  const note = channel ? CHANNEL_NOTE[channel.state] : null;
+  return (
+    <p className="flex min-w-0 items-center gap-1.5 text-xs">
+      <Icon className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden />
+      <span className="sr-only">{label}:</span>
+      {channel
+        ? <span className="min-w-0 truncate">{channel.address}{note && <span className="text-muted">{' '}({tr(note)})</span>}</span>
+        : <span className="text-muted">{tr(emptyKey)}</span>}
+    </p>
+  );
+}
+
+function Arrow({ label, direction = 'right' }: { label?: string; direction?: 'right' | 'down' | 'both' }) {
+  const glyph = direction === 'down' ? '↓' : direction === 'both' ? '↕' : '→';
+  return (
+    <div className="flex items-center justify-center gap-2 text-xs text-muted" aria-hidden>
+      <span className="text-lg leading-none text-brand-text">{glyph}</span>{label && <span>{label}</span>}
+    </div>
+  );
+}
+
+export function FamilyTreeSection({ snap, fmt, canManage }: { snap: FamilyOsSnapshot; fmt: Fmt; canManage: boolean }) {
+  const tr = fmt.t;
+  return withSection(tr, snap.members, (members) => {
+    if (members.length === 0) return <Empty>{tr('familyOsSections.noActiveMembers')}</Empty>;
+    const tree = buildFamilyTree(members, snap.settings.data, snap.botIdentities.data ?? []);
+    const identity = snap.identity.data;
+    const chiefChannel = (address: string | null, live: boolean): BotChannel => (address && live ? { address, state: 'live' } : null);
+    return (
+      <Card className="space-y-4" data-testid="family-tree">
+        <CardHeader className="mb-0 sm:mb-0">
+          <CardTitle className="flex items-center gap-2"><UserRound className="h-4 w-4 text-brand-text" aria-hidden />{tr('familyTree.title')}</CardTitle>
+          {canManage && <Link href="/dashboard/family-os/controls" className={linkCls}>{tr('familyOs.botControls')}</Link>}
+        </CardHeader>
+        <p className="text-sm text-muted">{tr('familyTree.intro')}</p>
+        {snap.settings.error !== null && <SectionError message={snap.settings.error} tr={tr} />}
+        {snap.botIdentities.error !== null && <SectionError message={snap.botIdentities.error} tr={tr} />}
+
+        {/* Parents and outside people, both talking to the Chief of Staff. */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className={treeBox} data-testid="family-tree-parents">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tr('familyTree.parents')}</p>
+            {tree.parents.length === 0
+              ? <p className="mt-1 text-sm text-muted">{tr('familyTree.noParents')}</p>
+              : (
+                <ul className="mt-2 flex flex-wrap gap-3">
+                  {tree.parents.map((p) => (
+                    <li key={p.id} className="flex items-center gap-2">
+                      <Avatar name={p.display_name} color={memberColor(p)} src={p.avatar_url} size={28} />
+                      <span className="text-sm font-medium">{p.display_name}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+          </div>
+          <div className={cn(treeBox, 'bg-elevated')}>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">{tr('familyTree.outsidePeople')}</p>
+            <p className="mt-1 text-sm">{tr('familyTree.outsidePeopleReach')}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <Arrow direction="both" label={tr('familyTree.parentsAndChief')} />
+          <Arrow direction="down" label={tr('familyTree.byPhoneOrEmail')} />
+        </div>
+
+        {/* The Chief of Staff. */}
+        <div className={cn(treeBox, 'border-brand/40')} data-testid="family-tree-chief">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="flex items-center gap-2 font-semibold"><Sparkles className="h-4 w-4 text-brand-text" aria-hidden />{tr('familyTree.chiefOfStaff')}</p>
+            <Badge tone={TREE_STATE_TONE[tree.chiefState]}>{tr(TREE_STATE_LABEL[tree.chiefState])}</Badge>
+          </div>
+          <div className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2">
+            <ChannelLine icon={Mail} label={tr('familyOsSections.familyEmail')} channel={chiefChannel(identity?.email.address ?? null, !!identity?.email.live)} emptyKey="familyTree.noFamilyEmail" tr={tr} />
+            <ChannelLine icon={Phone} label={tr('familyOsSections.familyPhone')} channel={chiefChannel(identity?.phone.number ?? null, !!identity?.phone.live)} emptyKey="familyTree.noFamilyPhone" tr={tr} />
+          </div>
+        </div>
+        <Arrow direction="both" label={tr('familyTree.chiefAndBots')} />
+
+        {/* Each member beside their own bot. The left rail is the family talking to
+            each other; the right rail is the Chief of Staff's line to every bot. */}
+        <ol className="space-y-3 sm:border-l-2 sm:border-r-2 sm:border-l-info/50 sm:border-r-success/60 sm:px-3" aria-label={tr('familyTree.membersAndBots')}>
+          {tree.rows.map(({ member, bot }) => (
+            <li key={member.id} className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,1fr)_2rem_minmax(0,1fr)]" data-testid="family-tree-row">
+              <div className={cn(treeBox, 'flex items-center gap-3')}>
+                <Avatar name={member.display_name} color={memberColor(member)} src={member.avatar_url} size={36} />
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{member.display_name}</p>
+                  <p className="text-xs text-muted">{fmt.roleName(member.role)}</p>
+                </div>
+              </div>
+              <div className="hidden sm:block"><Arrow /></div>
+              <div className="sm:hidden"><Arrow direction="down" /></div>
+              <div className={treeBox} data-testid="family-tree-bot">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="flex min-w-0 items-center gap-1.5 text-sm font-semibold"><Bot className="h-4 w-4 shrink-0 text-brand-text" aria-hidden /><span className="truncate">{tr('familyTree.botFor', { name: member.display_name })}</span></p>
+                  <Badge tone={TREE_STATE_TONE[bot.state]}>{tr(TREE_STATE_LABEL[bot.state])}</Badge>
+                </div>
+                <div className="mt-1.5 space-y-1">
+                  <ChannelLine icon={Mail} label={tr('familyOsSections.email')} channel={bot.email} emptyKey="familyTree.noEmailYet" tr={tr} />
+                  <ChannelLine icon={Phone} label={tr('familyOsSections.phone')} channel={bot.phone} emptyKey="familyTree.noPhoneYet" tr={tr} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <ul className="space-y-1 border-t border-border pt-3 text-xs text-muted">
+          <li className="flex items-center gap-2"><span className="inline-block h-3 w-0.5 bg-info/60" aria-hidden />{tr('familyTree.legendFamily')}</li>
+          <li className="flex items-center gap-2"><span className="inline-block h-3 w-0.5 bg-success/70" aria-hidden />{tr('familyTree.legendChief')}</li>
+          <li className="flex items-center gap-2"><ShieldCheck className="h-3 w-3" aria-hidden />{tr('familyTree.legendNoBotToBot')}</li>
+        </ul>
+      </Card>
+    );
+  });
 }

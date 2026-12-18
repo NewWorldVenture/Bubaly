@@ -1,5 +1,5 @@
 // /dashboard/family-os — the Family OS dashboard (spec §7): Home, Family
-// Members, AI Bot Center, Family Calendar and Communications, with one
+// tree, Family Members, AI Bot Center, Family Calendar and Communications, with one
 // "Ask Bubaly anything" input across the top.
 //
 // Everything on it is read from the family's own data through its RLS client
@@ -21,7 +21,7 @@ import { HomeAskBar } from '@/components/dashboard/home-ask-bar';
 import { loadFamilyOs } from '@/lib/family-os/load';
 import { DASHBOARD_TABS, parseTab, type DashboardTab } from '@/lib/family-os/dashboard';
 import {
-  BotsSection, CalendarSection, CommunicationsSection, HomeSection, MembersSection, type Fmt,
+  BotsSection, CalendarSection, CommunicationsSection, FamilyTreeSection, HomeSection, MembersSection, type Fmt,
 } from '@/components/family-os/family-os-sections';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,6 +32,7 @@ export const dynamic = 'force-dynamic';
 
 const TAB_LABEL: Record<DashboardTab, string> = {
   home: 'familyOs.home',
+  tree: 'familyTree.tab',
   members: 'familyOs.familyMembers',
   bots: 'familyOs.aiBotCenter',
   calendar: 'familyOs.familyCalendar',
@@ -92,6 +93,7 @@ export default async function FamilyOsPage({ searchParams }: { searchParams: Pro
 
       <h2 className="sr-only">{t(TAB_LABEL[tab])}</h2>
       {tab === 'home' && <HomeSection snap={snap} fmt={fmt} />}
+      {tab === 'tree' && <FamilyTreeSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'members' && <MembersSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'bots' && <BotsSection snap={snap} fmt={fmt} canManage={canManage} />}
       {tab === 'calendar' && <CalendarSection snap={snap} fmt={fmt} />}

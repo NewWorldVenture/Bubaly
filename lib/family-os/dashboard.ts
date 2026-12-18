@@ -101,7 +101,7 @@ export function mergeCommunications(items: CommunicationItem[], limit = 20): Com
     .slice(0, limit);
 }
 
-export const DASHBOARD_TABS = ['home', 'members', 'bots', 'calendar', 'communications'] as const;
+export const DASHBOARD_TABS = ['home', 'tree', 'members', 'bots', 'calendar', 'communications'] as const;
 export type DashboardTab = (typeof DASHBOARD_TABS)[number];
 export function parseTab(value: string | null | undefined): DashboardTab {
   return (DASHBOARD_TABS as readonly string[]).includes(value ?? '') ? (value as DashboardTab) : 'home';
