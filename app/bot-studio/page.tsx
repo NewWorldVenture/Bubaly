@@ -1,4 +1,5 @@
 import { BotStudio } from '@/components/bots/bot-studio';
+import { BotAddresses } from '@/components/bots/bot-addresses';
 import { authenticatedPersonalRuntime } from '@/lib/bubaly-runtime/personal-server';
 import { getUser } from '@/lib/supabase/auth';
 import { redirect } from 'next/navigation';
@@ -16,5 +17,5 @@ export default async function BotStudioPage({ searchParams }: { searchParams?: P
   try { runtime = await authenticatedPersonalRuntime(); } catch { redirect('/home'); }
   const target = await runtime.client.read(runtime.authority);
   const query = await searchParams ?? {};
-  return <main className="mx-auto max-w-5xl p-4"><BotStudio target={target} returnToOnboarding={query.returnTo === 'onboarding'} /></main>;
+  return <main className="mx-auto max-w-5xl p-4"><BotStudio target={target} returnToOnboarding={query.returnTo === 'onboarding'} /><BotAddresses /></main>;
 }

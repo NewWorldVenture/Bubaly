@@ -173,3 +173,29 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST \
   https://www.bubaly.com/api/contact-center/email
 # 401 = the route ran and refused.  307 = it never ran.
 ```
+
+---
+
+## Member bot addresses (`family+name@bubaly.com`)
+
+Each family member's own Bubaly Bot can have an address beside the family's
+Chief of Staff address: `smith+dan@bubaly.com` next to `smith@bubaly.com`. A
+family can never claim a local-part with a `+`, so the two never collide.
+
+- **Routing.** The same webhook takes them. `routeMemberBotMessage`
+  (`lib/contact-center/member-bots.ts`) runs before the family's routing and
+  files the message in `member_bot_inbox`, which only that member reads (and a
+  parent, when the member is a teen or a child). An unknown `+` address is
+  dropped, never handed to the family's shared inbox.
+- **Provider.** The inbound route must hand over the full recipient, `+` and
+  all. A catch-all rule (for example Cloudflare Email Routing's catch-all to a
+  Worker that posts to this webhook) does. Turn off any "subaddressing" option
+  that folds `smith+dan` into `smith`: that would send a member's mail to the
+  family.
+- **Status.** A real member address is `provisioning` until the first message
+  arrives through it, then `active`. Demo addresses (`status = demo`) never
+  receive mail.
+- **Numbers.** Member numbers go through `lib/telephony/provider.ts`.
+  `TELEPHONY_PROVIDER` is unset by default, so only demo numbers (555-01xx,
+  which reach nobody) exist, and a real request waits as `requested`. No number
+  is bought by this code.

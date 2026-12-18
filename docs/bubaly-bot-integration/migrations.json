@@ -17998,7 +17998,7 @@
     {
       "filename": "20261217120000_bubaly_runtime_operations.sql",
       "version": "20261217120000",
-      "sha256": "d4008fbdb95fa1266bb337190be684af6dfbf6c1d394de91c5344d62c916a9b4",
+      "sha256": "2d9fe022e026688d97a2463a09354c5ca440a41e8feaa9c2c1ca9e59f5099b3a",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18022,15 +18022,19 @@
           "line": 23
         },
         {
+          "statement": "DROP TRIGGER",
+          "line": 34
+        },
+        {
           "statement": "REVOKE",
-          "line": 36
+          "line": 37
         }
       ]
     },
     {
       "filename": "20261217120100_personal_bot_admission.sql",
       "version": "20261217120100",
-      "sha256": "9b97f64a879a51963fc4c3613f7b29636d64c051c4fa39ff689e4e31baedd08e",
+      "sha256": "c663dbc3d9d008affde17b70f361127392e3061fb5aafa424dfc3deb9e0266aa",
       "newAgainstProduction": null,
       "reviewFlags": [
         {
@@ -18054,16 +18058,92 @@
           "line": 51
         },
         {
+          "statement": "DROP TRIGGER",
+          "line": 54
+        },
+        {
           "statement": "SECURITY DEFINER",
-          "line": 65
+          "line": 66
         },
         {
           "statement": "REVOKE",
-          "line": 76
+          "line": 77
         },
         {
           "statement": "GRANT",
-          "line": 77
+          "line": 78
+        }
+      ]
+    },
+    {
+      "filename": "20261218130000_member_bot_identities.sql",
+      "version": "20261218130000",
+      "sha256": "1d0b467c047fa869f097e03864ccd4e7b4353b471e72d7dca0d565be16a03e0c",
+      "newAgainstProduction": null,
+      "reviewFlags": [
+        {
+          "statement": "CREATE UNIQUE INDEX",
+          "line": 46
+        },
+        {
+          "statement": "CREATE UNIQUE INDEX",
+          "line": 50
+        },
+        {
+          "statement": "CREATE INDEX",
+          "line": 53
+        },
+        {
+          "statement": "DROP TRIGGER",
+          "line": 56
+        },
+        {
+          "statement": "CREATE INDEX",
+          "line": 75
+        },
+        {
+          "statement": "CREATE UNIQUE INDEX",
+          "line": 79
+        },
+        {
+          "statement": "ALTER TABLE",
+          "line": 82
+        },
+        {
+          "statement": "ALTER TABLE",
+          "line": 83
+        },
+        {
+          "statement": "SECURITY DEFINER",
+          "line": 91
+        },
+        {
+          "statement": "REVOKE",
+          "line": 103
+        },
+        {
+          "statement": "GRANT",
+          "line": 104
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 107
+        },
+        {
+          "statement": "DROP POLICY",
+          "line": 113
+        },
+        {
+          "statement": "REVOKE",
+          "line": 118
+        },
+        {
+          "statement": "GRANT",
+          "line": 119
+        },
+        {
+          "statement": "GRANT",
+          "line": 120
         }
       ]
     }
