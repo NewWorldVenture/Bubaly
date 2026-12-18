@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { AppNotFound } from '@/components/app/app-not-found';
 import { Pause, Play } from 'lucide-react';
 import { createServiceClient } from '@/lib/supabase/server';
 import { getTranslations } from '@/lib/i18n/server';
@@ -35,13 +35,13 @@ export default async function MarketingBotPage({
   const L = botLabels(t);
   const { id } = await params;
   const query = await searchParams;
-  if (!isBotId(id)) notFound();
+  if (!isBotId(id)) return <AppNotFound backHref="/admin/marketing/bots" />;
   const { bot, error } = await getBot(createServiceClient(), id);
   if (error) {
     console.error('[admin-marketing-bots] bot read failed', error);
     return <ErrorState message={t('adminMarketingBots.readFailed')} />;
   }
-  if (!bot) notFound();
+  if (!bot) return <AppNotFound backHref="/admin/marketing/bots" />;
   const { config, runs, lastReport, pendingBrief } = bot.state;
   const lastRun = runs[0];
   const configured = isOpenRouterConfigured();
@@ -145,7 +145,7 @@ export default async function MarketingBotPage({
                   <input type="checkbox" name="confirm" required className="h-4 w-4" />
                   {t('adminMarketingBots.removeConfirm')}
                 </label>
-                <SubmitButton className="rounded-lg bg-danger px-4 py-2 font-semibold text-white hover:brightness-95">{t('adminMarketingBots.remove')}</SubmitButton>
+                <SubmitButton className="rounded-lg bg-danger px-4 py-2 font-semibold text-danger-fg hover:brightness-95">{t('adminMarketingBots.remove')}</SubmitButton>
               </form>
             </details>
           </Card>

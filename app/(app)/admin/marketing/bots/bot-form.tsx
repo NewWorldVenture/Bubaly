@@ -45,7 +45,7 @@ export async function BotForm({
       ) : (
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t('adminMarketingBots.fieldKind')}</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {BOT_KINDS.map((k) => (
               <label key={k} className="flex cursor-pointer gap-2 rounded-xl border border-border bg-surface/40 p-3 text-sm has-[:checked]:border-brand">
                 <input type="radio" name="kind" value={k} defaultChecked={k === kind} className="mt-1 accent-[var(--brand)]" />
@@ -67,7 +67,7 @@ export async function BotForm({
         <span className="font-medium">{t('adminMarketingBots.fieldGoal')}</span>
         <textarea name="goal" rows={3} maxLength={1200} defaultValue={bot?.goal ?? ''} placeholder={t('adminMarketingBots.fieldGoalPlaceholder')} className={areaCls} />
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className={labelCls}>
           <span className="font-medium">{t('adminMarketingBots.fieldAudience')}</span>
           <input name="audience" maxLength={400} defaultValue={bot?.audience ?? ''} placeholder={t('adminMarketingBots.fieldAudiencePlaceholder')} className={inputCls} />
@@ -122,7 +122,7 @@ export async function BotForm({
         </label>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className={labelCls}>
           <span className="font-medium">{t('adminMarketingBots.fieldCadence')}</span>
           <select name="cadence" defaultValue={bot?.cadence ?? ''} className={inputCls}>

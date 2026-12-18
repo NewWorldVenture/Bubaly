@@ -10,6 +10,9 @@ import { randomUUID } from 'node:crypto';
 import type { Json } from '@/lib/database.types';
 import { getMarketingCustomersWithError, summarizeCustomers } from '@/lib/marketing/customers';
 import { BASIC_MONTHLY_CENTS, PLUS_MONTHLY_CENTS } from '@/lib/constants/plans';
+import { isSinglePlanMode, singlePlanAnnualCents, singlePlanMonthlyCents } from '@/lib/constants/single-plan';
+import { readAll } from '@/lib/supabase/read-all';
+import { settle, settleAll } from '@/lib/supabase/settle';
 import { callFreeModel } from './openrouter';
 import { parseBotOutput, type Draft } from './drafts';
 import { buildBotPrompt, type GroundingFacts } from './prompt';
@@ -28,8 +31,20 @@ export type RunOutcome = {
   error: RunError | null;
 };
 
+const USD = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
 function dollars(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
+  return USD.format(cents / 100);
+}
+
+/** The plans a bot may quote: the one plan when it is switched on, else the tiers. */
+export function pricingFacts(): string[] {
+  const monthly = singlePlanMonthlyCents();
+  const annual = singlePlanAnnualCents();
+  if (isSinglePlanMode() && monthly !== null && annual !== null) {
+    return [`one Bubaly plan: ${dollars(monthly)} a month, or ${dollars(annual)} a year`];
+  }
+  return ['a free plan', `Basic ${dollars(BASIC_MONTHLY_CENTS)} a month`, `Plus ${dollars(PLUS_MONTHLY_CENTS)} a month`];
 }
 
 async function countRows(query: PromiseLike<{ count: number | null; error: unknown }>): Promise<number | null> {
@@ -40,14 +55,15 @@ async function countRows(query: PromiseLike<{ count: number | null; error: unkno
 /** Every fact a bot may cite. A read that fails leaves its fact out, never a guess. */
 export async function gatherFacts(supabase: DB, state: BotState, team: StoredBot[], now: Date): Promise<GroundingFacts> {
   const wantsStats = state.config.kind === 'analytics' || state.config.kind === 'director';
-  const [customersRead, voiceRead, rulesRead, contentRead, codes, referrals] = await Promise.all([
-    getMarketingCustomersWithError(supabase).catch((error: unknown) => ({ customers: [], error, truncated: false })),
+  const customersRead = await getMarketingCustomersWithError(supabase)
+    .catch((error: unknown) => ({ customers: [], error, truncated: false }));
+  const [voiceRead, rulesRead, contentRead] = await settleAll([
     supabase.from('marketing_settings').select('value').eq('key', 'brand_voice').maybeSingle(),
     supabase.from('marketing_brand_rules').select('name, instructions').eq('active', true).order('rule_key').limit(20),
     supabase.from('marketing_content_items').select('title').is('deleted_at', null).order('created_at', { ascending: false }).limit(30),
-    countRows(supabase.from('referral_codes').select('id', { count: 'exact', head: true })),
-    countRows(supabase.from('referrals').select('id', { count: 'exact', head: true })),
   ]);
+  const codes = await countRows(settle(supabase.from('referral_codes').select('id', { count: 'exact', head: true })));
+  const referrals = await countRows(settle(supabase.from('referrals').select('id', { count: 'exact', head: true })));
 
   const customers = customersRead.error ? null : summarizeCustomers(customersRead.customers);
   const voiceValue = voiceRead.data?.value;
@@ -61,7 +77,7 @@ export async function gatherFacts(supabase: DB, state: BotState, team: StoredBot
   return {
     today: new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now),
     siteUrl: SITE_URL,
-    pricing: [`a free plan`, `Basic ${dollars(BASIC_MONTHLY_CENTS)} a month`, `Plus ${dollars(PLUS_MONTHLY_CENTS)} a month`],
+    pricing: pricingFacts(),
     customers: customers && { total: customers.total, paying: customers.paying, newThisMonth: customers.newThisMonth, lapsed: customers.lapsed },
     referral: codes !== null && referrals !== null ? { codes, referrals } : null,
     channelStats,
@@ -74,15 +90,28 @@ export async function gatherFacts(supabase: DB, state: BotState, team: StoredBot
   };
 }
 
+/** A paged read in the { data, error } shape, with a rejection turned into an error. */
+async function statusRead<T>(read: () => PromiseLike<{ rows: T[]; error: unknown }>): Promise<{ data: T[] | null; error: unknown }> {
+  try {
+    const r = await read();
+    return r.error ? { data: null, error: r.error } : { data: r.rows, error: null };
+  } catch (error) {
+    return { data: null, error };
+  }
+}
+
 /** The channel numbers the analyst and director report on. */
 async function channelFigures(supabase: DB): Promise<string[]> {
   const lines: string[] = [];
-  const [content, social, email, ads] = await Promise.all([
-    supabase.from('marketing_content_items').select('status').is('deleted_at', null).limit(5000),
-    supabase.from('marketing_social_posts').select('status').is('deleted_at', null).limit(5000),
-    supabase.from('marketing_email_campaigns').select('status, recipients, opens, clicks, unsubscribes').is('deleted_at', null).limit(5000),
-    supabase.from('marketing_ad_campaigns').select('status, spend_cents, impressions, clicks, conversions').is('deleted_at', null).limit(5000),
-  ]);
+  // One capped, paged read at a time: a failed or oversized read leaves its line out.
+  const content = await statusRead(() => readAll((from, to) =>
+    supabase.from('marketing_content_items').select('status').is('deleted_at', null).order('id').range(from, to), { max: 5000 }));
+  const social = await statusRead(() => readAll((from, to) =>
+    supabase.from('marketing_social_posts').select('status').is('deleted_at', null).order('id').range(from, to), { max: 5000 }));
+  const email = await statusRead(() => readAll((from, to) =>
+    supabase.from('marketing_email_campaigns').select('status, recipients, opens, clicks, unsubscribes').is('deleted_at', null).order('id').range(from, to), { max: 5000 }));
+  const ads = await statusRead(() => readAll((from, to) =>
+    supabase.from('marketing_ad_campaigns').select('status, spend_cents, impressions, clicks, conversions').is('deleted_at', null).order('id').range(from, to), { max: 5000 }));
   const tally = (rows: { status: string }[] | null) => {
     const by: Record<string, number> = {};
     for (const r of rows ?? []) by[r.status] = (by[r.status] ?? 0) + 1;

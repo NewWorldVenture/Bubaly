@@ -7,6 +7,7 @@ import 'server-only';
 // page, which is where each of those steps already asks.
 
 import type { Json } from '@/lib/database.types';
+import { settleAll } from '@/lib/supabase/settle';
 import { GENERATED_BY } from './runner';
 import type { DB } from './store';
 
@@ -40,7 +41,7 @@ function bot(m: Record<string, unknown>): { botId: string | null; botName: strin
 }
 
 export async function listPendingDrafts(supabase: DB): Promise<{ drafts: PendingDraft[]; error: unknown | null }> {
-  const [content, social, email, ads] = await Promise.all([
+  const [content, social, email, ads] = await settleAll([
     supabase.from('marketing_content_items').select('id, title, kind, body, metadata, created_at')
       .is('deleted_at', null).eq('status', 'review')
       .filter('metadata->>generated_by', 'eq', GENERATED_BY).filter('metadata->>review', 'eq', 'pending')
