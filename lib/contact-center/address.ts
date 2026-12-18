@@ -117,10 +117,16 @@ export function channelAddress(local: string | null | undefined): string | null 
  * Extract the bubaly.com local-part from a raw inbound "To" header, which may be
  * a bare address, a "Name <addr>" form, or a comma-separated list. Returns the
  * first bubaly.com recipient's local-part (lowercased), or null if none.
+ *
+ * The match must start where the address starts. Without that,
+ * `smith+dan@bubaly.com` read as `dan@bubaly.com` and was delivered to
+ * whichever family owns `dan`. An address with a `+` is never a family
+ * address, because family local-parts cannot contain one. The match must also
+ * end where the domain ends, so `dan@bubaly.com.example.net` is not ours.
  */
 export function parseRecipientLocal(toHeader: string | null | undefined): string | null {
   if (!toHeader) return null;
-  const re = new RegExp(`([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)@${BUBALY_DOMAIN.replace('.', '\\.')}`, 'i');
+  const re = new RegExp(`(?<![a-z0-9._+-])([a-z0-9](?:[a-z0-9._-]*[a-z0-9])?)@${BUBALY_DOMAIN.replace('.', '\\.')}(?![a-z0-9-]|\\.[a-z0-9])`, 'i');
   const match = toHeader.match(re);
   return match ? match[1].toLowerCase() : null;
 }
