@@ -229,7 +229,7 @@ export function TryBubaly() {
   const showEnglishNote = !locale.code.toLowerCase().startsWith('en');
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8">
       {/* Input */}
       <form
         className="showcase-card min-w-0 p-5 sm:p-6"
@@ -325,7 +325,7 @@ export function TryBubaly() {
         ) : (
           <div>
             <h3 className="text-lg font-bold text-white">{t('tryBubaly.resultsTitle')}</h3>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {groups.calendar.length > 0 ? (
                 <Group icon={CalendarDays} title={t('tryBubaly.group.calendar')} count={groups.calendar.length}>
                   {groups.calendar.map((item) => <ItemRow key={item.id} item={item} f={f} t={t} />)}
