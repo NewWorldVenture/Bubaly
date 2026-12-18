@@ -11305,6 +11305,8 @@
   "playDates.delete": "Löschen",
   "playDates.location": "Ort",
   "playDates.mark": "Markieren",
+  "playDates.markCompleted": "Als erledigt markieren",
+  "playDates.markConfirmed": "Als bestätigt markieren",
   "playDates.noPlayDatesYet": "Noch keine Spieltermine",
   "playDates.notes": "Notizen",
   "playDates.nothingComingUpScheduleOne": "Nichts geplant – planen Sie etwas!",

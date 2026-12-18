@@ -11305,6 +11305,8 @@
   "playDates.delete": "Verwijderen",
   "playDates.location": "Locatie",
   "playDates.mark": "Markeren",
+  "playDates.markCompleted": "Markeren als afgerond",
+  "playDates.markConfirmed": "Markeren als bevestigd",
   "playDates.noPlayDatesYet": "Nog geen speelafspraken",
   "playDates.notes": "Notities",
   "playDates.nothingComingUpScheduleOne": "Niets op komst — plan er een!",

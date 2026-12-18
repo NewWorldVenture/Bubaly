@@ -29,7 +29,19 @@ vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/m
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+// English unless a test reads the page in another language (`lang.code`).
+const lang = vi.hoisted(() => ({ code: null as string | null }));
+vi.mock('@/components/i18n/locale-provider', async () => {
+  const base = (await import('./helpers/module-harness')).localeProviderModule(h);
+  const { getMessages } = await import('@/lib/i18n/messages');
+  const { translate: tr } = await import('@/lib/i18n/translate');
+  const english = base.useTranslations();
+  return {
+    ...base,
+    useTranslations: () => (key: string, params?: Record<string, string | number>) =>
+      lang.code ? tr(getMessages(lang.code as never), key, params) : english(key, params),
+  };
+});
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
@@ -243,6 +255,19 @@ describe('moving a play date along, calling it off and deleting it', () => {
     expect(shown(card(tree, 'Park after school'))).toContain('Completed');
     expect(allByName(tree, /^Mark /)).toHaveLength(0);
     expect(h.toasts.error).toEqual([]);
+  });
+
+  it('the Mark button reads whole in each language, not an English status tacked on', async () => {
+    db.seed('play_dates', [playDate('pd-1', { title: 'Park after school' }), playDate('pd-2', { title: 'Zoo trip', status: 'confirmed' })]);
+    lang.code = 'de-DE';
+    try {
+      const tree = screen();
+      byName(card(tree, 'Park after school'), 'Als bestätigt markieren', 'button');
+      byName(card(tree, 'Zoo trip'), 'Als erledigt markieren', 'button');
+      expect(allByName(tree, /confirmed|completed/)).toHaveLength(0);
+    } finally {
+      lang.code = null;
+    }
   });
 
   it('the Mark button says the change was not saved when the play date is gone, and does not say Updated', async () => {

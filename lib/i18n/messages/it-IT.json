@@ -11307,6 +11307,8 @@
   "playDates.delete": "Elimina",
   "playDates.location": "Luogo",
   "playDates.mark": "Segna",
+  "playDates.markCompleted": "Segna come completato",
+  "playDates.markConfirmed": "Segna come confermato",
   "playDates.noPlayDatesYet": "Ancora nessun incontro di gioco",
   "playDates.notes": "Note",
   "playDates.nothingComingUpScheduleOne": "Niente in arrivo: organizzane uno!",

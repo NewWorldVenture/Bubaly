@@ -11480,6 +11480,8 @@
   "playDates.delete": "Delete",
   "playDates.location": "Location",
   "playDates.mark": "Mark",
+  "playDates.markCompleted": "Mark completed",
+  "playDates.markConfirmed": "Mark confirmed",
   "playDates.noPlayDatesYet": "No play dates yet",
   "playDates.notes": "Notes",
   "playDates.nothingComingUpScheduleOne": "Nothing coming up — schedule one!",
