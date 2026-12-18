@@ -3,6 +3,7 @@ import { getTranslations } from '@/lib/i18n/server';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { stripeFromKey, STRIPE_PLANS } from '@/lib/stripe';
+import { buyerNeedsWithdrawalConsent, requestCountry, WITHDRAWAL_CONSENT_CODE } from '@/lib/billing/withdrawal-consent';
 import { canonicalStripePlan, isStripePlanKey, verifyStripePlanPrice } from '@/lib/billing/price-catalog';
 import { rememberStripeCustomer } from '@/lib/billing/customer-ref';
 import { getStripeSettings, effectiveSecretKey } from '@/lib/stripe/settings';
@@ -44,12 +45,18 @@ export async function POST(req: NextRequest) {
         { status: body.reason === 'too_large' ? 413 : 400 },
       );
     }
-    const { plan } = (body.value && typeof body.value === 'object' ? body.value : {}) as { plan?: unknown };
+    const { plan, startNow } = (body.value && typeof body.value === 'object' ? body.value : {}) as { plan?: unknown; startNow?: unknown };
     if (!isStripePlanKey(plan)) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
     // One-plan mode (lib/constants/single-plan.ts) no longer sells Family Basic.
     if (!isPurchasablePlan(canonicalStripePlan(plan))) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
     const priceId = STRIPE_PLANS[plan];
     if (!priceId) return NextResponse.json({ error: t('checkout.invalidPlan') }, { status: 400 });
+    // EU/EEA and UK buyers ask to start inside their 14-day cancellation period
+    // before paying for the one plan (lib/billing/withdrawal-consent.ts).
+    const askedToStartNow = buyerNeedsWithdrawalConsent(requestCountry(req.headers));
+    if (askedToStartNow && startNow !== true) {
+      return NextResponse.json({ error: t('withdrawalConsent.required'), code: WITHDRAWAL_CONSENT_CODE }, { status: 400 });
+    }
 
     // Super Admin → Stripe Setup first, then the environment. With neither,
     // stripeFromKey threw and the catch below answered a generic 500.
@@ -135,7 +142,7 @@ export async function POST(req: NextRequest) {
     // and carries an idempotency key, so two tabs or a retry cannot leave two
     // payable sessions that each complete into a billed subscription.
     const session = await createSubscriptionCheckout(stripe, createServiceClient(), {
-      familyId, customerId, priceId, plan, origin, settings: stripeSettings,
+      familyId, customerId, priceId, plan, origin, settings: stripeSettings, startNowAcknowledged: askedToStartNow,
     });
 
     // Record the open checkout so the abandoned-checkout cron can follow up if
