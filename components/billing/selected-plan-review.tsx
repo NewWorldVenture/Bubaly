@@ -4,9 +4,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { Button } from '@/components/ui/button';
-import { PLAN_META, annualSavingsPct, slugToStripePlan, stripePlanFor } from '@/lib/billing/plans';
+import { PLAN_META, annualSavingsPct, isPurchasablePlan, slugToStripePlan, stripePlanFor } from '@/lib/billing/plans';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
 import type { ReviewPlan } from '@/lib/billing/review-selection';
 import { cn } from '@/lib/utils/cn';
+
+// One-plan mode sells only the one plan: no tier choice, and a Basic hint
+// becomes the one plan on the same interval.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
 
 /** A URL selection is a review hint. Only the explicit confirmation can pay. */
 export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLiveSubscription, canceling, pending, syncPending, onRefresh, onConfirm }: {
@@ -22,14 +27,14 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
 }) {
   const tr = useTranslations();
   const locale = useLocale();
-  const [selected, setSelected] = useState<ReviewPlan>(initialPlan);
+  const [selected, setSelected] = useState<ReviewPlan>(() => isPurchasablePlan(initialPlan) ? initialPlan : stripePlanFor(2, PLAN_META[initialPlan].interval));
   const chosen = PLAN_META[selected];
   const current = hasLiveSubscription ? slugToStripePlan(currentSlug) : null;
   const currentMeta = current ? PLAN_META[current] : null;
   const isCurrent = selected === current && !canceling;
   const ref = useRef<HTMLElement>(null);
   const money = (cents: number) => new Intl.NumberFormat(locale.code, { style: 'currency', currency: 'USD' }).format(cents / 100);
-  const name = (level: number) => level === 2 ? 'Family+' : 'Family Basic';
+  const name = (level: number) => level === 2 ? (SINGLE_PLAN_MODE ? SINGLE_PLAN.name : 'Family+') : 'Family Basic';
   const cadence = (annual: boolean) => tr(annual ? 'billing.yearly' : 'billing.monthly');
 
   useEffect(() => { ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, []);
@@ -41,7 +46,7 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
       <p className="text-sm text-muted">{tr('billingReview.current', {
         plan: currentMeta ? `${name(currentMeta.level)} · ${cadence(currentMeta.interval === 'annual')}` : 'Bubaly Free',
       })}</p>
-      <fieldset disabled={pending || syncPending} className="space-y-2">
+      {!SINGLE_PLAN_MODE && <fieldset disabled={pending || syncPending} className="space-y-2">
         <legend className="mb-2 text-sm font-semibold">{tr('billingReview.plan')}</legend>
         <div className="grid grid-cols-2 gap-2">
           {([1, 2] as const).map(level => (
@@ -52,7 +57,7 @@ export function SelectedPlanReview({ initialPlan, familyName, currentSlug, hasLi
             </button>
           ))}
         </div>
-      </fieldset>
+      </fieldset>}
       <fieldset disabled={pending || syncPending} className="space-y-2">
         <legend className="mb-2 text-sm font-semibold">{tr('billingReview.interval')}</legend>
         <div className="grid grid-cols-2 gap-2">

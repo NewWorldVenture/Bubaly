@@ -234,3 +234,46 @@ describe('the selected plan review', () => {
     expect(text(tree)).toContain('Current plan: Family+ · Monthly');
   });
 });
+
+describe('the selected plan review in one-plan mode', () => {
+  // One-plan mode is read when the modules load, so the component is loaded
+  // fresh with the switch on. The amounts are test values only.
+  async function loadSinglePlan() {
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_BUBALY_SINGLE_PLAN', 'on');
+    vi.stubEnv('NEXT_PUBLIC_BUBALY_PLAN_MONTHLY_CENTS', '1000');
+    vi.stubEnv('NEXT_PUBLIC_BUBALY_PLAN_ANNUAL_CENTS', '9000');
+    const single = await import('@/lib/constants/single-plan');
+    expect(single.isSinglePlanMode()).toBe(true);
+    return (await import('@/components/billing/selected-plan-review')).SelectedPlanReview;
+  }
+
+  it('CONTROL-C2199F7AD72D offers no Family Basic tier that is not sold, names the one plan, and never confirms Basic', async () => {
+    const Review = await loadSinglePlan();
+    const { draw, onConfirm } = setup({ initialPlan: 'basic_monthly' }, Review);
+    let tree = draw();
+    // Family Basic is not sold in one-plan mode: no tier button offers it.
+    expect(allByName(tree, 'Family Basic')).toHaveLength(0);
+    expect(nodes(tree).filter((node) => node.type === 'legend' && text(node) === 'Selected plan')).toHaveLength(0);
+    expect(reviewed(tree)).toBe('plus_monthly');
+    expect(text(tree)).toContain('Bubaly · Monthly');
+    expect(text(tree)).not.toContain('Family+');
+    expect(text(tree)).toContain(`${usd(1000)} billed every month`);
+
+    await click(byName(tree, 'Yearly', 'button'));
+    tree = draw();
+    expect(reviewed(tree)).toBe('plus_annual');
+    expect(text(tree)).toContain('Bubaly · Yearly');
+    expect(text(tree)).toContain(`${usd(9000)} billed every year`);
+    await click(confirmButton(tree));
+    expect(onConfirm).toHaveBeenCalledWith('plus_annual');
+  });
+
+  it('CONTROL-90C54CE5E065 a Basic hint in one-plan mode confirms the one plan, not Family Basic', async () => {
+    const Review = await loadSinglePlan();
+    const { draw, onConfirm } = setup({ initialPlan: 'basic_annual' }, Review);
+    await click(confirmButton(draw()));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
+    expect(onConfirm).toHaveBeenCalledWith('plus_annual');
+  });
+});
