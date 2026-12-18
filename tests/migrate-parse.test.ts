@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseICS, parseCSV, csvToItems, matchColumn } from '@/lib/migrate/parse';
+import { parseICS, parseCSV, csvToItems, csvToNotes, matchColumn } from '@/lib/migrate/parse';
 
 const ICS = `BEGIN:VCALENDAR
 VERSION:2.0
@@ -139,5 +139,26 @@ describe('matchColumn + csvToItems', () => {
     expect(items).toHaveLength(2);
     expect(items[0]).toEqual({ name: 'Milk', extra: '1 gal' });
     expect(items[1]).toEqual({ name: 'Eggs', extra: '12' });
+  });
+});
+
+describe('csvToNotes', () => {
+  it('takes the title from a title column and the text from the note column', () => {
+    expect(csvToNotes(parseCSV('Title,Note\nWifi,On the fridge\n,Only a body here'))).toEqual([
+      { name: 'Wifi', extra: 'On the fridge' },
+      { name: 'Only a body here', extra: 'Only a body here' },
+    ]);
+  });
+
+  it('without a title column, names a note by a short first line and keeps the whole text', () => {
+    const long = 'a'.repeat(120);
+    expect(csvToNotes(parseCSV(`Note\n"First line\nsecond line"\n${long}`))).toEqual([
+      { name: 'First line', extra: 'First line\nsecond line' },
+      { name: `${'a'.repeat(79)}…`, extra: long },
+    ]);
+  });
+
+  it('a title-only file imports titles with no text', () => {
+    expect(csvToNotes(parseCSV('Title\nPlumber comes Tuesday'))).toEqual([{ name: 'Plumber comes Tuesday', extra: null }]);
   });
 });

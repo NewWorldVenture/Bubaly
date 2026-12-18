@@ -118,11 +118,17 @@ export async function deleteVehicleAction(id: string) {
 export async function saveLicenseAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // The licence form has no status field, so defaulting a missing one to
+  // 'active' on an edit reset whatever the row held (correcting the expiry
+  // date on a suspended licence made it active again). As for policies below:
+  // the default belongs to a new licence only; an edit writes a status only
+  // when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     member_id: str(fd, 'member_id'), holder_name: str(fd, 'holder_name') ?? 'Driver', license_number: str(fd, 'license_number'),
     state: str(fd, 'state'), license_class: str(fd, 'license_class'), endorsements: str(fd, 'endorsements'),
     restrictions: str(fd, 'restrictions'), issued_on: str(fd, 'issued_on'), expires_on: str(fd, 'expires_on'),
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'driver_licenses', id, row, familyId, userId, 'Could not save that license.');
   revalidate('/dashboard/auto', '/dashboard/auto/licenses');
@@ -137,10 +143,16 @@ export async function deleteLicenseAction(id: string) {
 export async function saveRegistrationAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // The registration form has no status field, so defaulting a missing one to
+  // 'active' on an edit reset whatever the row held (a renewal date corrected
+  // on an expired registration made it active again). As for policies below:
+  // the default belongs to a new registration only; an edit writes a status
+  // only when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     vehicle_id: str(fd, 'vehicle_id'), plate: str(fd, 'plate'), state: str(fd, 'state'),
     registered_on: str(fd, 'registered_on'), expires_on: str(fd, 'expires_on'), fee: num(fd, 'fee'),
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'vehicle_registrations', id, row, familyId, userId, 'Could not save that registration.');
   revalidate('/dashboard/auto', '/dashboard/auto/registration');
@@ -173,6 +185,13 @@ export async function deleteInspectionAction(id: string) {
 export async function savePolicyAction(fd: FormData) {
   const { familyId, userId, supabase } = await ctx();
   const id = str(fd, 'id');
+  // `status` is not the "Active policy" checkbox — that is `is_active`, sent on
+  // every save. The policy form has no status field at all, so defaulting a
+  // missing one to 'active' on an edit put every edited policy back to active,
+  // whatever it held (a premium corrected on a cancelled policy un-cancelled
+  // it). The default belongs to a new policy only; an edit writes a status
+  // only when one was actually sent.
+  const status = str(fd, 'status');
   const row = {
     vehicle_id: str(fd, 'vehicle_id'), provider: str(fd, 'provider'), policy_number: str(fd, 'policy_number'),
     naic: str(fd, 'naic'), coverage_summary: str(fd, 'coverage_summary'), liability_limits: str(fd, 'liability_limits'),
@@ -180,7 +199,7 @@ export async function savePolicyAction(fd: FormData) {
     agent_name: str(fd, 'agent_name'), agent_phone: str(fd, 'agent_phone'), claims_phone: str(fd, 'claims_phone'),
     roadside_phone: str(fd, 'roadside_phone'), effective_on: str(fd, 'effective_on'), expires_on: str(fd, 'expires_on'),
     premium: num(fd, 'premium'), premium_period: str(fd, 'premium_period'), is_active: fd.get('is_active') === 'on',
-    status: str(fd, 'status') ?? 'active', notes: str(fd, 'notes'), updated_by: userId,
+    ...(id && status === null ? {} : { status: status ?? 'active' }), notes: str(fd, 'notes'), updated_by: userId,
   };
   await saveRow(supabase, 'auto_insurance_policies', id, row, familyId, userId, 'Could not save that policy.');
   revalidate('/dashboard/auto', '/dashboard/auto/insurance');

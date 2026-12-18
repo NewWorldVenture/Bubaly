@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { Field, Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { progressBarA11y } from '@/lib/ui/a11y';
 import { expiryStatus } from '@/lib/pantry/logic';
@@ -267,6 +268,7 @@ function LeftoverSection({ data, onAdd }: { data: KitchenData; onAdd: () => void
   const tr = useTranslations();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [busy, setBusy] = useState<string | null>(null);
 
   async function setStatus(id: string, status: string) {
@@ -277,7 +279,10 @@ function LeftoverSection({ data, onAdd }: { data: KitchenData; onAdd: () => void
     success(status === 'eaten' ? 'Marked eaten 🎉' : status === 'frozen' ? 'Frozen ❄️' : 'Updated');
     router.refresh();
   }
-  async function remove(id: string) {
+  // Asks first: the row is deleted outright, with what it was, where it is and
+  // its eat-by date, and the button sits a thumb's width from "Freeze".
+  async function remove(id: string, name: string) {
+    if (!(await askConfirm({ title: tr('confirm.removeNamed', { name }), body: tr('confirm.cannotBeUndone') }))) return;
     setBusy(id);
     const res = await deleteLeftoverAction({ id });
     setBusy(null);
@@ -308,10 +313,16 @@ function LeftoverSection({ data, onAdd }: { data: KitchenData; onAdd: () => void
         <div className="space-y-1.5">
           {data.leftovers.map((l) => {
             const u = leftoverUrgency(l.useBy, data.todayKey);
+            // The name the family gave it leads. The meal it came from used to
+            // REPLACE it, so "Roast chicken" and "Gravy" from the same Sunday
+            // dinner were two rows both reading "Sunday dinner".
+            const title = l.name || l.sourceMeal || '';
+            const from = l.name && l.sourceMeal && l.sourceMeal !== l.name ? l.sourceMeal : null;
             return (
               <div key={l.id} className="flex items-center gap-2 rounded-xl border border-border bg-bg/40 px-3 py-2">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{l.sourceMeal || l.name}</p>
+                  <p className="truncate text-sm font-medium">{title}</p>
+                  {from && <p className="truncate text-[11px] text-muted">{from}</p>}
                   <p className={cn('text-[11px] font-semibold', TONE[u.tone])}>{u.label}</p>
                 </div>
                 <div className="flex flex-shrink-0 items-center gap-0.5">
@@ -323,7 +334,7 @@ function LeftoverSection({ data, onAdd }: { data: KitchenData; onAdd: () => void
                     className="rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-sky-500 transition">
                     <Snowflake className="h-3.5 w-3.5" />
                   </button>
-                  <button onClick={() => remove(l.id)} disabled={busy === l.id} title={tr('kitchenDashboard.remove')}
+                  <button onClick={() => remove(l.id, title)} disabled={busy === l.id} title={tr('kitchenDashboard.remove')}
                     className="rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-rose-500 transition">
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -409,7 +420,9 @@ function ChefModal({ onClose }: { onClose: () => void }) {
 
   async function ask(prompt?: string) {
     const q = (prompt ?? request).trim();
-    if (!q) return;
+    // Cmd/Ctrl+Enter reaches here with the buttons already disabled: one
+    // question out at a time, or the same request is sent (and billed) twice.
+    if (!q || loading) return;
     setRequest(q);
     setLoading(true);
     try {
