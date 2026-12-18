@@ -17,7 +17,7 @@ import { AiInsight } from '@/components/ai/ai-insight';
 import { mayAskInsight } from '@/lib/ai/insights';
 import { cn } from '@/lib/utils/cn';
 import {
-  buildWeekGrid, classFormFields, weekParity, WEEKDAYS, WEEKDAY_LABELS,
+  buildWeekGrid, classFormFields, classOccursInWeek, slotStartMinutes, weekParity, WEEKDAYS, WEEKDAY_LABELS,
   WEEK_PATTERN_LABELS, type WeekPattern, type ClassLike,
 } from '@/lib/school/timetable';
 import type { Tables } from '@/lib/database.types';
@@ -39,6 +39,9 @@ const SUBJECT_COLORS: Record<string, string> = {
 };
 const DEFAULT_COLOR = 'bg-surface border-border text-fg';
 const subjectColor = (s: string) => SUBJECT_COLORS[s] ?? DEFAULT_COLOR;
+
+// Saturday, then Sunday: the days after the school week, in the order they come.
+const WEEKEND = [6, 0] as const;
 
 const blankForm = {
   id: '', member_id: '', subject: '', teacher: '', room: '',
@@ -84,6 +87,27 @@ export function TimetableModule() {
 
   const grid = useMemo(() => buildWeekGrid(filtered, week), [filtered, week]);
   const classById = useMemo(() => new Map((classes ?? []).map((c) => [c.id, c])), [classes]);
+  // The School page's class form offers all seven days, and the grid drew
+  // Monday to Friday only: a Saturday class was saved, read and never shown,
+  // and a family with nothing else was told "No classes scheduled". A weekend
+  // day gets a column when a class the grid is showing falls on it. A daily
+  // class (no weekday) stays a school-day class.
+  const weekend = useMemo(() => {
+    const byDay: Record<number, ClassLike[]> = {};
+    for (const day of WEEKEND) {
+      const onDay = filtered
+        .filter((c) => c.day_of_week === day && classOccursInWeek(c, week))
+        .sort((a, b) => slotStartMinutes(a.time_slot) - slotStartMinutes(b.time_slot));
+      if (onDay.length) byDay[day] = onDay;
+    }
+    return byDay;
+  }, [filtered, week]);
+  const days: number[] = [...WEEKDAYS, ...WEEKEND.filter((day) => weekend[day])];
+  const classesOn = (day: number) => grid[day] ?? weekend[day] ?? [];
+  // The Day picker offers a weekend day only for a class that is already on
+  // it, so the picker shows the day the class has rather than "Mon".
+  const editedDay = form.id ? classById.get(form.id)?.day_of_week : null;
+  const dayOptions: number[] = [...WEEKDAYS, ...WEEKEND.filter((day) => day === editedDay)];
 
   function openNew() { setForm(blankForm); setOpen(true); }
   function openEdit(c: SchoolClass) {
@@ -129,7 +153,7 @@ export function TimetableModule() {
   if (loading) return <SkeletonList count={5} />;
   if (error) return <ErrorState message={error} />;
 
-  const totalShown = WEEKDAYS.reduce((n, d) => n + grid[d].length, 0);
+  const totalShown = days.reduce((n, d) => n + classesOn(d).length, 0);
 
   return (
     <div>
@@ -167,15 +191,15 @@ export function TimetableModule() {
           description={t('timetableModule.addClassesWithADay')}
           action={<Button onClick={openNew} className="gap-1.5"><Plus className="h-4 w-4" /> {t('timetable.addClass')}</Button>} />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-          {WEEKDAYS.map((day) => (
+        <div className={cn('grid grid-cols-1 gap-3', days.length === 5 ? 'md:grid-cols-5' : days.length === 6 ? 'md:grid-cols-6' : 'md:grid-cols-7')}>
+          {days.map((day) => (
             <div key={day} className="rounded-2xl border border-border bg-surface/30 p-2.5">
               <div className="px-1.5 pb-2 text-sm font-semibold text-fg">{WEEKDAY_LABELS[day]}</div>
               <div className="space-y-2">
-                {grid[day].length === 0 ? (
+                {classesOn(day).length === 0 ? (
                   <div className="px-1.5 py-3 text-xs text-muted">{t('timetable.noClasses')}</div>
                 ) : (
-                  grid[day].map((cl) => {
+                  classesOn(day).map((cl) => {
                     const c = classById.get(cl.id)!;
                     return (
                       <div key={cl.id} className={cn('group rounded-xl border p-2.5', subjectColor(c.subject))}>
@@ -227,7 +251,7 @@ export function TimetableModule() {
             <Field label="Day">
               {(id) => (
                 <Select id={id} value={form.day_of_week} onChange={(e) => setForm((f) => ({ ...f, day_of_week: e.target.value }))}>
-                  {WEEKDAYS.map((d) => <option key={d} value={String(d)}>{WEEKDAY_LABELS[d]}</option>)}
+                  {dayOptions.map((d) => <option key={d} value={String(d)}>{WEEKDAY_LABELS[d]}</option>)}
                   <option value="">{t('timetable.everyDay')}</option>
                 </Select>
               )}

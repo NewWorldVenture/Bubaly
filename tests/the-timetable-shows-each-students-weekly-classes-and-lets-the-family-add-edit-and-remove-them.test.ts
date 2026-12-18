@@ -148,6 +148,9 @@ const cardsIn = (tree: ReactNode) => nodes(tree).filter((n) => n.type === 'div' 
 const subjects = (tree: ReactNode, day: number) =>
   cardsIn(column(tree, day)).map((card) => text(one(nodes(card).filter((n) => cls(n).includes('font-semibold text-sm')), 'subject line')));
 const week = (tree: ReactNode) => DAYS.map((day) => subjects(tree, day));
+/** The weekdays the grid has a column for, left to right. */
+const columnDays = (tree: ReactNode) =>
+  nodes(tree).filter((n) => n.type === 'div' && cls(n).includes('rounded-2xl') && cls(n).includes('p-2.5')).map((n) => Number(n.key));
 /** The card for one class under one weekday. */
 const card = (tree: ReactNode, day: number, id: string) => one(cardsIn(column(tree, day)).filter((n) => n.key === id), `card ${id} on day ${day}`);
 const dialogs = (tree: ReactNode) => nodes(tree).filter((n) => n.props.role === 'dialog');
@@ -229,6 +232,8 @@ describe('the timetable', () => {
     expect(has(tree, t('timetable.noClassesScheduled'))).toBe(false);
     // No class alternates, so there is no week to choose.
     expect(allByName(tree, /weeks/, 'button')).toHaveLength(0);
+    // Nobody has a weekend class, so the grid is the five school days.
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI]);
   });
 
   it('the Add class button in the header opens a blank Add class form, also after a class was open for editing', async () => {
@@ -687,5 +692,95 @@ describe('the timetable of a family with alternating weeks', () => {
     expect(text(weekButton(tree, /^A weeks/))).toBe('A weeks');
     expect(isActive(weekButton(tree, /^B weeks/))).toBe(true);
     expect(week(tree)[3]).toEqual(['Chess', 'Reading']);
+  });
+});
+
+// The School page's class form offers all seven days. The timetable drew
+// Monday to Friday only, so a Saturday class was saved, read and never shown.
+describe('the timetable of a family with a weekend class', () => {
+  const SAT = 6; const SUN = 0;
+
+  it('tells a family whose only class is on a Saturday about it, instead of "No classes scheduled"', async () => {
+    db.seed(TABLE, [lesson('c-foot', 'Football', { day_of_week: SAT, time_slot: '10:00 AM', room: 'Pitch 2' })]);
+    const tree = await show();
+
+    expect(has(tree, t('timetable.noClassesScheduled'))).toBe(false);
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI, SAT]);
+    expect(text(column(tree, SAT))).toContain('Sat');
+    expect(subjects(tree, SAT)).toEqual(['Football']);
+    expect(text(card(tree, SAT, 'c-foot'))).toContain('Pitch 2');
+    expect(text(column(tree, MON))).toContain(t('timetable.noClasses'));
+  });
+
+  it('shows Saturday and Sunday after Friday, in time order, without the daily classes of the school week', async () => {
+    seedPlainWeek();
+    db.seed(TABLE, [
+      lesson('c-foot', 'Football', { day_of_week: SAT, time_slot: '10:00 AM' }),
+      lesson('c-swim', 'Swim club', { member_id: CY, day_of_week: SAT, time_slot: '8:00 AM' }),
+      lesson('c-lang', 'Greek school', { member_id: CY, day_of_week: SUN, time_slot: '11:00 AM' }),
+    ]);
+    const tree = await show();
+
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI, SAT, SUN]);
+    // Reading is every school day; it is not put on the weekend.
+    expect(subjects(tree, SAT)).toEqual(['Swim club', 'Football']);
+    expect(subjects(tree, SUN)).toEqual(['Greek school']);
+    expect(week(tree)[4]).toEqual(['Reading']);
+
+    // The student filter applies to the weekend too: Bo has Saturday only.
+    change(studentFilter(tree), BO);
+    const bo = await show();
+    expect(columnDays(bo)).toEqual([MON, TUE, WED, THU, FRI, SAT]);
+    expect(subjects(bo, SAT)).toEqual(['Football']);
+  });
+
+  it('shows a weekend class only in the weeks it runs', async () => {
+    db.seed(TABLE, [
+      lesson('c-math', 'Math'),
+      lesson('c-foot', 'Football', { day_of_week: SAT, week_pattern: 'b' }),
+    ]);
+    const tree = await show();
+    // The family is in an A week.
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI]);
+
+    await click(weekButton(tree, /^B weeks/));
+
+    const b = await show();
+    expect(columnDays(b)).toEqual([MON, TUE, WED, THU, FRI, SAT]);
+    expect(subjects(b, SAT)).toEqual(['Football']);
+  });
+
+  it('a Saturday class opens for editing on Saturday, stays there when saved, and can be removed', async () => {
+    db.seed(TABLE, [lesson('c-math', 'Math'), lesson('c-foot', 'Football', { day_of_week: SAT })]);
+    await click(byName(card(await show(), SAT, 'c-foot'), t('timetable.edit'), 'button'));
+
+    const day = field(screen(), 'Day', 'select');
+    expect(day.props.value).toBe('6');
+    // The picker offers the day the class is on, so what it shows is what is saved.
+    expect(options(day)).toEqual([['1', 'Mon'], ['2', 'Tue'], ['3', 'Wed'], ['4', 'Thu'], ['5', 'Fri'], ['6', 'Sat'], ['', 'Every day']]);
+    change(field(screen(), t('timetable.room'), 'input'), 'Pitch 2');
+    const tree = await save();
+
+    expect(stored('c-foot')).toMatchObject({ day_of_week: SAT, room: 'Pitch 2' });
+    expect(text(card(tree, SAT, 'c-foot'))).toContain('Pitch 2');
+
+    await click(byName(card(tree, SAT, 'c-foot'), t('timetable.remove'), 'button'));
+
+    expect(asked).toEqual([{ title: 'Remove “Football”?', body: 'This can’t be undone.' }]);
+    expect(storedBySubject('Football')).toHaveLength(0);
+    expect(columnDays(await show())).toEqual([MON, TUE, WED, THU, FRI]);
+  });
+
+  it('a Saturday class can be moved into the school week', async () => {
+    db.seed(TABLE, [lesson('c-foot', 'Football', { day_of_week: SAT })]);
+    await click(byName(card(await show(), SAT, 'c-foot'), t('timetable.edit'), 'button'));
+    change(field(screen(), 'Day', 'select'), '3');
+    // Saturday is still offered while the form is open, to change it back.
+    expect(options(field(screen(), 'Day', 'select')).map(([value]) => value)).toEqual(['1', '2', '3', '4', '5', '6', '']);
+    const tree = await save();
+
+    expect(stored('c-foot').day_of_week).toBe(WED);
+    expect(columnDays(tree)).toEqual([MON, TUE, WED, THU, FRI]);
+    expect(subjects(tree, WED)).toEqual(['Football']);
   });
 });
