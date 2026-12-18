@@ -578,6 +578,16 @@ export interface Database {
         { id?: string; family_id: string; member_id?: string | null; category?: string; label: string; value: string; notes?: string | null; is_pinned?: boolean; source?: string; confidence?: number | null; expires_at?: string | null; created_by?: string | null },
         Partial<{ member_id: string | null; category: string; label: string; value: string; notes: string | null; is_pinned: boolean; confidence: number | null; expires_at: string | null }>
       >;
+      // the twin memory migration (20261218184500), digital twin memory (lib/family-os/memory). `embedding` is pgvector's
+      // text form ('[0.1,…]', 384 values) as PostgREST reads and writes it.
+      // family_id, owner_member_id, source and created_by are pinned by the
+      // member_memory_keeps_its_place trigger, so the Update shape omits them;
+      // confirmed_by/confirmed_at are stamped by that trigger.
+      member_memories: T<
+        { id: string; family_id: string; owner_member_id: string | null; subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding: string | null; embedding_model: string | null; confidence: number; source: 'user' | 'agent' | 'import'; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; supersedes_id: string | null; expires_at: string | null; confirmed_by: string | null; confirmed_at: string | null; created_by: string | null; last_recalled_at: string | null } & Stamps,
+        { id?: string; family_id: string; owner_member_id?: string | null; subject_member_id?: string | null; scope?: 'family' | 'private' | 'guardians'; category: string; content: string; embedding?: string | null; embedding_model?: string | null; confidence?: number; source?: 'user' | 'agent' | 'import'; consent_state?: 'confirmed' | 'proposed' | 'rejected'; is_sensitive?: boolean; agent_ids?: string[]; supersedes_id?: string | null; expires_at?: string | null; created_by?: string | null; last_recalled_at?: string | null },
+        Partial<{ subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding: string | null; embedding_model: string | null; confidence: number; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; expires_at: string | null; last_recalled_at: string | null }>
+      >;
       // `expires_at` is 0268: a suggestion offered with a deadline keeps it
       // through acceptance, rather than becoming a permanent fact.
       family_playbook_suggestions: T<
@@ -1653,7 +1663,7 @@ export interface Database {
       marketing_email_campaigns: T<
         { id: string; campaign_id: string | null; segment_id: string | null; subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; segment_id?: string | null; subject?: string; preview_text?: string | null; body_html?: string; from_name?: string | null; status?: string; scheduled_at?: string | null; sent_at?: string | null; recipients?: number; opens?: number; clicks?: number; bounces?: number; unsubscribes?: number; provider_ref?: string | null; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json }>
+        Partial<{ subject: string; preview_text: string | null; body_html: string; from_name: string | null; status: string; scheduled_at: string | null; sent_at: string | null; recipients: number; opens: number; clicks: number; bounces: number; unsubscribes: number; provider_ref: string | null; metadata: Json; deleted_at: string | null }>
       >;
       marketing_content_items: T<
         { id: string; campaign_id: string | null; title: string; kind: string; channel: string | null; brief: string | null; body: string | null; status: string; publish_at: string | null; metadata: Json; created_by: string | null; updated_by: string | null; deleted_at: string | null } & Stamps,
@@ -1698,7 +1708,7 @@ export interface Database {
       marketing_social_posts: T<
         { id: string; campaign_id: string | null; platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; platform?: string; content?: string; link?: string | null; status?: string; scheduled_at?: string | null; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json }>
+        Partial<{ platform: string; content: string; link: string | null; status: string; scheduled_at: string | null; metadata: Json; deleted_at: string | null }>
       >;
       library_feeds: T<
         { id: string; family_id: string; kind: string; title: string; feed_url: string; site_url: string | null; image_url: string | null; author: string | null; description: string | null; last_fetched_at: string | null; last_error: string | null; created_by: string | null } & Stamps,
@@ -1738,7 +1748,7 @@ export interface Database {
       marketing_ad_campaigns: T<
         { id: string; campaign_id: string | null; platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json; created_by: string | null; deleted_at: string | null } & Stamps,
         { id?: string; campaign_id?: string | null; platform?: string; name: string; objective?: string | null; budget_cents?: number; spend_cents?: number; impressions?: number; clicks?: number; conversions?: number; utm?: Json; status?: string; metadata?: Json; created_by?: string | null; deleted_at?: string | null },
-        Partial<{ platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json }>
+        Partial<{ platform: string; name: string; objective: string | null; budget_cents: number; spend_cents: number; impressions: number; clicks: number; conversions: number; utm: Json; status: string; metadata: Json; deleted_at: string | null }>
       >;
       marketing_automation_workflows: T<
         { id: string; name: string; trigger: string; steps: Json; status: string; run_count: number; metadata: Json; created_by: string | null; updated_by: string | null; deleted_at: string | null } & Stamps,
@@ -1836,9 +1846,9 @@ export interface Database {
         Partial<{ name: string | null; phone: string | null; email: string | null; notes: string | null; avatar_url: string | null; trust_level: GuardianTrustLevel; trust_override: boolean; member_id: string | null; spam_score: number; is_verified: boolean; verified_at: string | null; total_calls: number; total_sms: number; last_contact_at: string | null }>
       >;
       guardian_member_profiles: T<
-        { id: string; family_id: string; member_id: string; guardian_phone: string | null; default_mode_immediate: GuardianRoutingMode; default_mode_close: GuardianRoutingMode; default_mode_trusted: GuardianRoutingMode; default_mode_known: GuardianRoutingMode; default_mode_unknown: GuardianRoutingMode; default_mode_suspected_spam: GuardianRoutingMode; default_mode_blocked: GuardianRoutingMode; context_overrides: Json; ai_persona_name: string; ai_greeting_template: string | null; emergency_always_ring: boolean; voicemail_greeting: string | null; current_context: GuardianContext | null; is_active: boolean } & Stamps,
-        { id?: string; family_id: string; member_id: string; guardian_phone?: string | null; default_mode_immediate?: GuardianRoutingMode; default_mode_close?: GuardianRoutingMode; default_mode_trusted?: GuardianRoutingMode; default_mode_known?: GuardianRoutingMode; default_mode_unknown?: GuardianRoutingMode; default_mode_suspected_spam?: GuardianRoutingMode; default_mode_blocked?: GuardianRoutingMode; context_overrides?: Json; ai_persona_name?: string; ai_greeting_template?: string | null; emergency_always_ring?: boolean; voicemail_greeting?: string | null; current_context?: GuardianContext | null; is_active?: boolean },
-        Partial<{ guardian_phone: string | null; default_mode_immediate: GuardianRoutingMode; default_mode_close: GuardianRoutingMode; default_mode_trusted: GuardianRoutingMode; default_mode_known: GuardianRoutingMode; default_mode_unknown: GuardianRoutingMode; default_mode_suspected_spam: GuardianRoutingMode; default_mode_blocked: GuardianRoutingMode; context_overrides: Json; ai_persona_name: string; ai_greeting_template: string | null; emergency_always_ring: boolean; voicemail_greeting: string | null; current_context: GuardianContext | null; is_active: boolean }>
+        { id: string; family_id: string; member_id: string; guardian_phone: string | null; default_mode_immediate: GuardianRoutingMode; default_mode_close: GuardianRoutingMode; default_mode_trusted: GuardianRoutingMode; default_mode_known: GuardianRoutingMode; default_mode_unknown: GuardianRoutingMode; default_mode_suspected_spam: GuardianRoutingMode; default_mode_blocked: GuardianRoutingMode; context_overrides: Json; ai_persona_name: string; ai_greeting_template: string | null; emergency_always_ring: boolean; voicemail_greeting: string | null; current_context: GuardianContext | null; is_active: boolean; known_contacts_reach_directly: boolean; teen_unknown_callers_may_connect: boolean } & Stamps,
+        { id?: string; family_id: string; member_id: string; guardian_phone?: string | null; default_mode_immediate?: GuardianRoutingMode; default_mode_close?: GuardianRoutingMode; default_mode_trusted?: GuardianRoutingMode; default_mode_known?: GuardianRoutingMode; default_mode_unknown?: GuardianRoutingMode; default_mode_suspected_spam?: GuardianRoutingMode; default_mode_blocked?: GuardianRoutingMode; context_overrides?: Json; ai_persona_name?: string; ai_greeting_template?: string | null; emergency_always_ring?: boolean; voicemail_greeting?: string | null; current_context?: GuardianContext | null; is_active?: boolean; known_contacts_reach_directly?: boolean; teen_unknown_callers_may_connect?: boolean },
+        Partial<{ guardian_phone: string | null; default_mode_immediate: GuardianRoutingMode; default_mode_close: GuardianRoutingMode; default_mode_trusted: GuardianRoutingMode; default_mode_known: GuardianRoutingMode; default_mode_unknown: GuardianRoutingMode; default_mode_suspected_spam: GuardianRoutingMode; default_mode_blocked: GuardianRoutingMode; context_overrides: Json; ai_persona_name: string; ai_greeting_template: string | null; emergency_always_ring: boolean; voicemail_greeting: string | null; current_context: GuardianContext | null; is_active: boolean; known_contacts_reach_directly: boolean; teen_unknown_callers_may_connect: boolean }>
       >;
       guardian_routing_rules: T<
         { id: string; family_id: string; member_id: string | null; name: string; description: string | null; is_active: boolean; priority: number; condition_contact_id: string | null; condition_trust_levels: string[] | null; condition_time_start: string | null; condition_time_end: string | null; condition_days_of_week: number[] | null; condition_contexts: string[] | null; condition_caller_pattern: string | null; action_routing_mode: GuardianRoutingMode; action_notify_members: string[] | null; created_by: string | null; ai_suggested: boolean; approved_by: string | null; approved_at: string | null } & Stamps,
@@ -2805,6 +2815,15 @@ export interface Database {
           p_kind: 'event' | 'reminder'; p_container: string; p_external: string; p_fields: Json; p_hash: string };
         Returns: Json;
       };
+      // the twin memory migration (20261218184500): semantic recall over member_memories. security invoker, so RLS
+      // decides what it can return; exact cosine ranking within one family and
+      // one embedding model. `p_embedding` is pgvector's text form.
+      match_member_memories: {
+        Args: { p_family_id: string; p_embedding: string; p_model: string; p_agent?: string | null; p_limit?: number; p_min_similarity?: number };
+        Returns: { id: string; family_id: string; owner_member_id: string | null; subject_member_id: string | null; scope: 'family' | 'private' | 'guardians'; category: string; content: string; embedding_model: string | null; confidence: number; source: 'user' | 'agent' | 'import'; consent_state: 'confirmed' | 'proposed' | 'rejected'; is_sensitive: boolean; agent_ids: string[]; supersedes_id: string | null; expires_at: string | null; confirmed_by: string | null; confirmed_at: string | null; created_by: string | null; created_at: string; updated_at: string; last_recalled_at: string | null; similarity: number }[];
+      };
+      // the twin memory migration (20261218184500): stamps last_recalled_at on rows the caller may read; returns how many.
+      touch_member_memories: { Args: { p_family_id: string; p_ids: string[] }; Returns: number };
       count_family_ai_requests_month: {
         Args: { p_family_id: string; p_month_start: string };
         Returns: number;
@@ -2904,6 +2923,7 @@ export interface Database {
       apply_resend_campaign_counter: { Args: { p_svix_id: string; p_received_at: string; p_campaign_id: string; p_field: string }; Returns: string };
       invest_decide_order: { Args: { p_order_id: string; p_approve: boolean }; Returns: Json };
       guardian_review_suggestion: { Args: { p_suggestion_id: string; p_decision: string; p_note?: string | null }; Returns: Json };
+      guardian_set_my_known_contacts_preference: { Args: { p_family_id: string; p_value: boolean }; Returns: boolean };
       marketplace_complete_handoff: { Args: { p_order_id: string; p_code: string }; Returns: Json };
       loyalty_award_points: { Args: { p_family_id: string; p_points: number; p_kind?: string; p_reason?: string | null; p_source?: string | null; p_reward_id?: string | null; p_actor_id?: string | null }; Returns: Json };
       loyalty_redeem_reward: { Args: { p_family_id: string; p_reward_id: string; p_actor_id?: string | null }; Returns: Json };

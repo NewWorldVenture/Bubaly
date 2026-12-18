@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { createServer } from '@/lib/supabase/server';
 import { settleAll } from '@/lib/supabase/settle';
-import { isManager } from '@/lib/constants/roles';
+import { isAdmin } from '@/lib/constants/roles';
 import type { UserContext } from '@/lib/supabase/auth';
 import { Avatar } from '@/components/ui/avatar';
 import { DashboardWeather } from '@/components/dashboard/dashboard-weather';
@@ -43,11 +43,18 @@ function dayBounds(tz: string) {
   return {
     start: new Date(today.start),
     end: new Date(today.end),
-    in7: new Date(zonedDayBoundsMs(addDaysToDayKey(todayKey, 7), tz).start),
     in14: new Date(zonedDayBoundsMs(addDaysToDayKey(todayKey, 14), tz).start),
-    weekStart: new Date(zonedDayBoundsMs(weekStartKey, tz).start),
-    weekEnd: new Date(zonedDayBoundsMs(addDaysToDayKey(weekStartKey, 7), tz).start),
+    // DATE columns are compared as day keys: the ISO date of a family's local
+    // midnight is the day before for every family east of Greenwich.
+    todayKey,
+    weekStartKey,
+    weekEndKey: addDaysToDayKey(weekStartKey, 7),
   };
+}
+
+/** Whole calendar days from one day key to another (negative when `to` is earlier). */
+function daysBetweenDayKeys(from: string, to: string): number {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }
 
 function StatCard({ href, label, value, icon: Icon, bg, linkLabel }: {
@@ -81,7 +88,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
   const { fmtTime, fmtDate } = createFormat(locale.code, undefined, ctx.active.family.timezone || 'UTC');
   const familyId = ctx.active.familyId;
   const supabase = await createServer();
-  const { start, end, in7, in14, weekStart, weekEnd } = dayBounds(ctx.active.family.timezone || 'UTC');
+  const { start, end, in14, todayKey, weekStartKey, weekEndKey } = dayBounds(ctx.active.family.timezone || 'UTC');
   const calendarRead = CALENDAR_SOURCE_ARCHIVE_ENABLED ? Promise.resolve(null)
     : readCompleteCalendarOccurrences(scopeFromUserContext(ctx, supabase, { tz: ctx.active.family.timezone ?? '' }), {
       from: start.toISOString(), to: in14.toISOString(),
@@ -97,6 +104,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
     { data: dueTasks },
     { count: doneCount },
     { count: totalCount },
+    { count: notStartedCount },
     { data: overdueReminders },
     { count: unreadMessages },
   ] = await settleAll([
@@ -111,8 +119,8 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
       .eq('family_id', familyId).gte('due_at', start.toISOString()).lt('due_at', end.toISOString()).in('status', ['todo', 'in_progress']),
     supabase.from('meal_plans').select('plan_date, meal_type, meal_id')
       .eq('family_id', familyId)
-      .gte('plan_date', weekStart.toISOString().slice(0, 10))
-      .lt('plan_date', weekEnd.toISOString().slice(0, 10))
+      .gte('plan_date', weekStartKey)
+      .lt('plan_date', weekEndKey)
       .order('plan_date'),
     supabase.from('family_members').select('*').eq('family_id', familyId).eq('is_active', true).order('created_at'),
     // Only lists the family has not archived (readOnOpenGroceryLists).
@@ -121,10 +129,15 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
     supabase.from('chore_assignments')
       .select('id, due_at, status, member_id, chore_id')
       .eq('family_id', familyId).in('status', ['todo', 'in_progress']).order('due_at').limit(4),
+    // Finished is 'approved' as well as 'done': a chore that needs approval
+    // (the default) never passes through 'done' (lib/services/tasks,
+    // FINISHED_STATUSES), so counting 'done' alone read 0% for such a family.
     supabase.from('chore_assignments').select('id', { count: 'exact', head: true })
-      .eq('family_id', familyId).eq('status', 'done'),
+      .eq('family_id', familyId).in('status', ['approved', 'done']),
     supabase.from('chore_assignments').select('id', { count: 'exact', head: true })
       .eq('family_id', familyId),
+    supabase.from('chore_assignments').select('id', { count: 'exact', head: true })
+      .eq('family_id', familyId).eq('status', 'todo'),
     supabase.from('family_reminders').select('id, title, remind_at').eq('family_id', familyId)
       .not('status', 'in', '(done,dismissed)').lt('remind_at', start.toISOString()).order('remind_at').limit(3),
     // Unread means waiting for ME: not deleted, not my own (a sender is never
@@ -143,7 +156,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
   const calendarUnavailable = calendarData === null;
   const calendarEvents = calendarData ? projectCalendarOccurrences(calendarData.occurrences).events : [];
   const timezone = ctx.active.family.timezone || 'UTC';
-  const todayKey = dayKeyInTz(start, timezone), tomorrowKey = dayKeyInTz(end, timezone), horizonKey = dayKeyInTz(in14, timezone);
+  const tomorrowKey = dayKeyInTz(end, timezone), horizonKey = dayKeyInTz(in14, timezone);
   const todayCalendarEvents = calendarEvents.filter(event => event.all_day
     ? event.startDate === todayKey
     : Date.parse(event.starts_at) >= start.getTime() && Date.parse(event.starts_at) < end.getTime());
@@ -160,41 +173,39 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
     : { data: [] as { id: string; title: string }[] };
   const choreTitleById = new Map((dueChores ?? []).map((c) => [c.id, c.title]));
 
-  // Birthdays in next 7 days
-  const todayMMDD = start.toISOString().slice(5, 10);
-  const in7MMDD = in7.toISOString().slice(5, 10);
-  const birthdayCount = (members ?? []).filter((m) => {
-    if (!m.birthday) return false;
-    const bd = m.birthday.slice(5);
-    return bd >= todayMMDD && bd <= in7MMDD;
-  }).length;
+  // Birthdays today or in the next 7 days, on the FAMILY's calendar. The days
+  // are listed rather than compared as a 'MM-DD' range: a range from '12-28' to
+  // '01-04' contains nothing, so no January birthday was ever "soon".
+  const birthdayDays = new Set(Array.from({ length: 8 }, (_, i) => addDaysToDayKey(todayKey, i).slice(5)));
+  const birthdayCount = (members ?? []).filter((m) => m.birthday && birthdayDays.has(m.birthday.slice(5, 10))).length;
 
   const total = totalCount ?? 0;
   const done = doneCount ?? 0;
+  const notStarted = notStartedCount ?? 0;
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   const r = 40; const circ = 2 * Math.PI * r;
 
   const greeting = phaseGreeting(dayPhase(new Date(), ctx.active.family.timezone || 'UTC'), tr);
 
   // Suggestions derived from real family data — never fabricated.
-  const suggestions: { icon: typeof Calendar; text: string; cta: string }[] = [];
+  const suggestions: { icon: typeof Calendar; text: string; cta: string; href: string }[] = [];
   if ((openChores ?? 0) > 0) {
-    suggestions.push({ icon: CheckCircle2, text: openChores === 1 ? tr('familyDashboard.openTasksOne') : tr('familyDashboard.openTasksMany', { n: openChores ?? 0 }), cta: tr('familyDashboard.viewTasks') });
+    suggestions.push({ icon: CheckCircle2, text: openChores === 1 ? tr('familyDashboard.openTasksOne') : tr('familyDashboard.openTasksMany', { n: openChores ?? 0 }), cta: tr('familyDashboard.viewTasks'), href: '/dashboard/chores' });
   }
   if (!groceryUnavailable && (weekPlans?.length ?? 0) > 0 && (groceryItems?.length ?? 0) === 0) {
-    suggestions.push({ icon: ShoppingCart, text: tr('familyDashboard.mealsNoGroceries'), cta: tr('familyDashboard.buildList') });
+    suggestions.push({ icon: ShoppingCart, text: tr('familyDashboard.mealsNoGroceries'), cta: tr('familyDashboard.buildList'), href: '/dashboard/grocery' });
   }
   if (upcomingCalendarEvents.length > 0) {
-    suggestions.push({ icon: Calendar, text: upcomingCalendarEvents.length === 1 ? tr('familyDashboard.upcomingEventsOne') : tr('familyDashboard.upcomingEventsMany', { n: upcomingCalendarEvents.length }), cta: tr('familyDashboard.viewCalendar') });
+    suggestions.push({ icon: Calendar, text: upcomingCalendarEvents.length === 1 ? tr('familyDashboard.upcomingEventsOne') : tr('familyDashboard.upcomingEventsMany', { n: upcomingCalendarEvents.length }), cta: tr('familyDashboard.viewCalendar'), href: '/dashboard/calendar' });
   }
   if (birthdayCount > 0) {
-    suggestions.push({ icon: Cake, text: birthdayCount === 1 ? tr('familyDashboard.birthdaysOne') : tr('familyDashboard.birthdaysMany', { n: birthdayCount }), cta: tr('familyDashboard.viewMembers') });
+    suggestions.push({ icon: Cake, text: birthdayCount === 1 ? tr('familyDashboard.birthdaysOne') : tr('familyDashboard.birthdaysMany', { n: birthdayCount }), cta: tr('familyDashboard.viewMembers'), href: '/dashboard/settings#members' });
   }
   if ((overdueReminders?.length ?? 0) > 0) {
-    suggestions.push({ icon: Bell, text: overdueReminders!.length === 1 ? tr('familyDashboard.overdueRemindersOne') : tr('familyDashboard.overdueRemindersMany', { n: overdueReminders!.length }), cta: tr('familyDashboard.checkReminders') });
+    suggestions.push({ icon: Bell, text: overdueReminders!.length === 1 ? tr('familyDashboard.overdueRemindersOne') : tr('familyDashboard.overdueRemindersMany', { n: overdueReminders!.length }), cta: tr('familyDashboard.checkReminders'), href: '/dashboard/reminders' });
   }
   if ((unreadMessages ?? 0) > 0) {
-    suggestions.push({ icon: MessageCircle, text: unreadMessages === 1 ? tr('familyDashboard.unreadMessagesOne') : tr('familyDashboard.unreadMessagesMany', { n: unreadMessages ?? 0 }), cta: tr('familyDashboard.openMessages') });
+    suggestions.push({ icon: MessageCircle, text: unreadMessages === 1 ? tr('familyDashboard.unreadMessagesOne') : tr('familyDashboard.unreadMessagesMany', { n: unreadMessages ?? 0 }), cta: tr('familyDashboard.openMessages'), href: '/dashboard/messages' });
   }
 
   // Week meal map — just show meal_type per slot (no join needed)
@@ -351,8 +362,8 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
           </p>
           {suggestions.length > 0 && (
             <div className="space-y-2.5">
-              {suggestions.map(({ icon: Icon, text, cta }) => (
-                <div key={text} className="flex gap-3 rounded-xl bg-surface/40 p-3">
+              {suggestions.map(({ icon: Icon, text, cta, href }) => (
+                <Link key={text} href={href} className="flex gap-3 rounded-xl bg-surface/40 p-3 transition hover:bg-elevated">
                   <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-500/15">
                     <Icon className="h-4 w-4 text-brand-text" />
                   </div>
@@ -360,7 +371,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
                     <p className="text-xs leading-5 text-fg/80">{text}</p>
                     <p className="text-xs font-semibold text-brand-text">{cta} →</p>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           )}
@@ -383,7 +394,9 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
             const type = meal?.meal_type ?? 'dinner';
             return (
               <div key={day} className="flex flex-col items-center gap-1.5">
-                <Link href="/dashboard/meals" className={cn(
+                <Link href="/dashboard/meals"
+                  aria-label={tr('familyDashboard.mealsOnDay', { day: fmtDate(addDaysToDayKey(weekStartKey, i), 'EEEE, MMM d') })}
+                  className={cn(
                   'flex h-14 w-full flex-col items-center justify-center rounded-xl text-2xl transition hover:bg-elevated',
                   name ? 'bg-elevated' : 'border border-dashed border-border'
                 )}>
@@ -428,8 +441,8 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
             <div className="space-y-3">
               {[
                 { color: 'bg-violet-500', label: tr('familyDashboard.completed'), val: done },
-                { color: 'bg-yellow-400', label: tr('familyDashboard.progress.inProgress'), val: Math.max(0, total - done - (openChores ?? 0)) },
-                { color: 'bg-elevated', label: tr('familyDashboard.progress.remaining'), val: openChores ?? 0 },
+                { color: 'bg-yellow-400', label: tr('familyDashboard.progress.inProgress'), val: Math.max(0, total - done - notStarted) },
+                { color: 'bg-elevated', label: tr('familyDashboard.progress.remaining'), val: notStarted },
               ].map(({ color, label, val }) => (
                 <div key={label} className="flex items-center gap-3">
                   <div className={cn('h-3 w-3 rounded-full', color)} />
@@ -491,8 +504,11 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
           {dueTasks && dueTasks.length > 0 ? (
             <ul className="space-y-3">
               {dueTasks.map((t) => {
-                const isToday = t.due_at ? t.due_at.slice(0, 10) === start.toISOString().slice(0, 10) : false;
-                const daysUntil = t.due_at ? Math.ceil((new Date(t.due_at).getTime() - start.getTime()) / 86400000) : null;
+                // Calendar days on the family's calendar, so 10 PM tonight is
+                // today and last Monday is overdue rather than "in -2 days".
+                const daysUntil = t.due_at ? daysBetweenDayKeys(todayKey, dayKeyInTz(new Date(t.due_at), timezone)) : null;
+                const isToday = daysUntil === 0;
+                const isOverdue = daysUntil != null && daysUntil < 0;
                 const member = (members ?? []).find((m) => m.id === t.member_id);
                 const choreTitle = choreTitleById.get(t.chore_id) ?? 'Task';
                 return (
@@ -500,8 +516,8 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
                     <div className="h-4 w-4 shrink-0 rounded-full border-2 border-border" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{choreTitle}</p>
-                      <p className={cn('text-xs', isToday ? 'font-semibold text-orange-400' : 'text-muted')}>
-                        {isToday ? tr('familyDashboard.dueToday') : daysUntil != null ? (daysUntil === 1 ? tr('familyDashboard.dueInOneDay') : tr('familyDashboard.dueInDays', { n: daysUntil })) : tr('familyDashboard.noDueDate')}
+                      <p className={cn('text-xs', isToday || isOverdue ? 'font-semibold text-orange-400' : 'text-muted')}>
+                        {isOverdue ? tr('todos.overdue') : isToday ? tr('familyDashboard.dueToday') : daysUntil != null ? (daysUntil === 1 ? tr('familyDashboard.dueInOneDay') : tr('familyDashboard.dueInDays', { n: daysUntil })) : tr('familyDashboard.noDueDate')}
                       </p>
                     </div>
                     {member && (
@@ -528,7 +544,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
         <div className="rounded-2xl border border-border bg-surface/40 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{tr('familyDashboard.recentActivity')}</h2>
-            <Link href="/dashboard/calendar" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.viewAll')}</Link>
+            <Link href="/dashboard/activity" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.viewAll')}</Link>
           </div>
           <ul className="space-y-3">
             {(todayEvents ?? []).slice(0, 3).map((e, i) => (
@@ -562,7 +578,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
         <div className="rounded-2xl border border-border bg-surface/40 p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-semibold">{tr('familyDashboard.familyMembers')}</h2>
-            {isManager(ctx.active.role) && (
+            {isAdmin(ctx.active.role) && (
               <Link href="/dashboard/settings#members" className="text-xs font-semibold text-brand-text">{tr('familyDashboard.manage')}</Link>
             )}
           </div>
@@ -579,7 +595,7 @@ export async function FamilyDashboard({ ctx }: { ctx: UserContext }) {
               </li>
             ))}
           </ul>
-          {isManager(ctx.active.role) && (
+          {isAdmin(ctx.active.role) && (
             <Link href="/dashboard/settings#members" className="mt-4 flex items-center gap-2 text-xs font-medium text-brand-text hover:text-violet-200">
               <Users className="h-3.5 w-3.5" /> {tr('familyDashboard.inviteAFamilyMember')}
             </Link>

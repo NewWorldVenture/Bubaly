@@ -75,7 +75,7 @@ describe('the Knowledge Graph module', () => {
     const tree = await screen();
     // Mum's degree, as the hub list states it.
     const hub = nodes(tree).find((n) => n.type === 'li' && text(n).startsWith('Mum'));
-    expect(hub && text(hub)).toBe('Mum1200 links');
+    expect(hub && text(hub)).toBe('Mum1,200 links');
   });
 
   it('says it could not load rather than drawing part of a graph past its ceiling', async () => {

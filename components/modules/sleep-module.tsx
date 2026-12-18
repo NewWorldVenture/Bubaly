@@ -208,7 +208,9 @@ export function SleepModule() {
                   <li key={l.id} className="group relative flex h-full flex-1 flex-col justify-end" title={`${l.sleep_date}: ${fmtHours(l.duration_min)}`}>
                     <div className={cn('rounded-t-md transition', short ? 'bg-amber-400/70' : 'bg-brand/70')} style={{ height: `${(l.duration_min / maxMinutes) * 100}%` }} />
                     <span className="mt-1 text-center text-[10px] text-muted">{fmtDay(l.sleep_date)}</span>
-                    <button onClick={() => deleteLog(l)} aria-label={t('sleep.deleteNight', { date: l.sleep_date })} className="absolute -top-1 right-0 hidden rounded p-0.5 text-muted hover:text-rose-400 group-hover:block"><Trash2 className="h-3 w-3" /></button>
+                    {/* Always in the tab order and shown on focus; on a phone or any
+                        touch screen it is always visible, since there is no hover. */}
+                    <button type="button" onClick={() => deleteLog(l)} aria-label={t('sleep.deleteNight', { date: l.sleep_date })} className="absolute -top-1 right-0 rounded p-0.5 text-muted opacity-100 transition hover:text-rose-400 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 coarse:opacity-100"><Trash2 className="h-3 w-3" /></button>
                   </li>
                 );
               })}
@@ -332,7 +334,7 @@ function LogForm({ familyId, userId, memberId, existing, onClose, onSaved }: { f
     <Modal open title={t('sleep.logANight')} description={t('sleepModule.theNightIsFiledUnder')} onClose={onClose}>
       <form onSubmit={onSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <Field label={t('sleep.lightsOut')} required>{(id) => <Input id={id} name="bedtime" type="datetime-local" defaultValue={defaultBed} />}</Field>
+          <Field label={t('sleep.lightsOutLabel')} required>{(id) => <Input id={id} name="bedtime" type="datetime-local" defaultValue={defaultBed} />}</Field>
           <Field label={t('sleep.wokeUp')} required>{(id) => <Input id={id} name="wake_time" type="datetime-local" defaultValue={defaultWake} />}</Field>
         </div>
         <div className="grid grid-cols-3 gap-3">
@@ -384,7 +386,7 @@ function RoutineForm({ familyId, userId, memberId, age, routine, onClose, onSave
       <form onSubmit={onSubmit} className="space-y-4">
         <Field label={t('sleep.name')}>{(id) => <Input id={id} name="name" defaultValue={routine?.name ?? 'School-night routine'} />}</Field>
         <div className="grid grid-cols-3 gap-3">
-          <Field label={t('sleep.lightsOut')}>{(id) => <Input id={id} name="target_bedtime" type="time" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>
+          <Field label={t('sleep.lightsOutLabel')}>{(id) => <Input id={id} name="target_bedtime" type="time" defaultValue={routine?.target_bedtime.slice(0, 5) ?? (age !== null && age < 13 ? '20:30' : '22:00')} />}</Field>
           <Field label={t('sleep.wake')}>{(id) => <Input id={id} name="target_wake" type="time" defaultValue={routine?.target_wake.slice(0, 5) ?? '07:00'} />}</Field>
           <Field label={t('sleep.windDownMin')}>{(id) => <Input id={id} name="wind_down_min" type="number" min={0} max={240} defaultValue={routine?.wind_down_min ?? 30} />}</Field>
         </div>
