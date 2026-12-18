@@ -9,7 +9,7 @@
 //
 // The REAL TripItinerary, rendered with tests/helpers/module-harness.tsx against
 // an InMemorySupabase. Only module boundaries are replaced: the realtime hook,
-// the Supabase client, app context, toast, confirm, the locale provider and the
+// the Supabase client, app context, toast, the confirm prompt, the locale provider and the
 // UI primitives (plain host elements).
 //
 // The form's fields are controlled and carry no `name`: each is found by the
@@ -26,12 +26,17 @@ import { allByName, byName, change, click, form, has, nodes, render, settle, sub
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
+// Every question the confirm prompt was asked, in order.
+const asked = vi.hoisted(() => [] as { title: string; body?: string }[]);
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/module-harness')).realtimeQueryModule(h));
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: { title: string; body?: string }) => { asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
@@ -80,6 +85,7 @@ beforeEach(() => {
   h.db = withFaults(db, (table, calls) => faultOn?.(table, calls) ?? null);
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true; h.timeZone = 'UTC';
+  asked.length = 0;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => { vi.restoreAllMocks(); });
@@ -350,6 +356,74 @@ describe('the trip itinerary', () => {
       expect(dialogTitles(after)).toEqual([t('dialogTitle.editItem')]);
       expect(field(after, t('tripItinerary.title')).props.value).toBe('Brunch at Flora');
       expect(submitButton(after).props.disabled).toBe(false);
+    });
+  });
+
+  describe('deleting a plan', () => {
+    const seedPlans = () => {
+      db.seed(DAYS, [DAY_1]);
+      db.seed(ITEMS, [
+        { id: 'item-1', day_id: 'day-1', day_part: 'morning', title: 'Aquarium', start_time: '08:00:00' },
+        { id: 'item-2', day_id: 'day-1', day_part: 'morning', title: 'Brunch at Odette', start_time: '09:15:00' },
+      ]);
+    };
+    const deleteSecond = async () => {
+      const deletes = allByName(screen(), t('a11y.delete'), 'button');
+      expect(deletes).toHaveLength(2);
+      await click(deletes[1]);
+    };
+
+    it('CONTROL-B319385D409C CONTROL-EA7B0418D304 edit and delete are on the plan without a hover, so a touch screen and a keyboard reach them', () => {
+      seedPlans();
+      const row = planRow(screen(), 'Brunch at Odette');
+      const holder = nodes(row).find((node) => node.type === 'span' && Array.isArray(node.props.children)
+        && node.props.children.some((child: unknown) => isValidElement(child) && child.type === 'button'));
+      expect(holder).toBeDefined();
+      const classes = String(holder!.props.className).split(/\s+/);
+      // `hidden` is display:none: nothing to tap, nothing to tab to.
+      expect(classes).not.toContain('hidden');
+      expect(classes.filter((name) => name.includes('group-hover:'))).toEqual([]);
+      expect(allByName(holder, t('a11y.edit'), 'button')).toHaveLength(1);
+      expect(allByName(holder, t('a11y.delete'), 'button')).toHaveLength(1);
+    });
+
+    it('CONTROL-EA7B0418D304 the delete button asks first, naming the plan, and a decline deletes nothing', async () => {
+      seedPlans();
+      h.confirmAnswer = false;
+      await deleteSecond();
+      expect(asked).toEqual([{ title: t('confirm.deleteNamed', { name: 'Brunch at Odette' }), body: t('confirm.cannotBeUndone') }]);
+      expect(asked[0].title).toBe('Delete “Brunch at Odette”?');
+      expect(writes(ITEMS)).toHaveLength(0);
+      expect(db.table(ITEMS)).toHaveLength(2);
+      expect(has(screen(), 'Brunch at Odette')).toBe(true);
+    });
+
+    it('CONTROL-EA7B0418D304 the delete button, once confirmed, deletes that plan only and takes it off the screen', async () => {
+      seedPlans();
+      await deleteSecond();
+      expect(asked).toHaveLength(1);
+      expect(db.table(ITEMS).map((row) => row.id)).toEqual(['item-1']);
+      expect(h.toasts.error).toEqual([]);
+      const after = screen();
+      expect(has(after, 'Brunch at Odette')).toBe(false);
+      expect(has(after, 'Aquarium')).toBe(true);
+      expect(allByName(after, t('a11y.delete'), 'button')).toHaveLength(1);
+    });
+
+    it('CONTROL-EA7B0418D304 a delete the database fails or refuses is reported, and the plan stays on the screen', async () => {
+      seedPlans();
+      faultOn = (table, calls) => (table === ITEMS && calls.some((c) => c.method === 'delete') ? fail : null);
+      await deleteSecond();
+      expect(h.toasts.error).toEqual([failed]);
+      expect(db.table(ITEMS)).toHaveLength(2);
+      expect(has(screen(), 'Brunch at Odette')).toBe(true);
+      faultOn = null;
+
+      // A delete that matched no row (RLS, or someone else removed it) did not delete anything.
+      db.replace(ITEMS, [db.table(ITEMS)[0]]);
+      await deleteSecond();
+      expect(h.toasts.error).toEqual([failed, t('errors.thatChangeWasNotSaved')]);
+      expect(db.table(ITEMS)).toHaveLength(1);
     });
   });
 

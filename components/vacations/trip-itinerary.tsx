@@ -7,6 +7,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Textarea, Field, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
   const dollars = (cents: number | null | undefined) => dollarsIn(cents, locale.code);
   const { familyId, userId, members } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
 
   const tripQuery = useRealtimeQuery<Trip>({
     table: 'vacations', familyId, deps: [familyId, vacationId],
@@ -129,9 +131,10 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
     }
   }
 
-  async function removeItem(id: string) {
-    if (!confirm(t('tripItinerary.deleteThisItem'))) return;
-    const { data: removed, error } = await createClient().from('vacation_itinerary_items').delete().eq('id', id).select('id');
+  async function removeItem(it: Item) {
+    // The app's own dialog, naming the plan — not the browser's confirm().
+    if (!(await askConfirm({ title: t('confirm.deleteNamed', { name: it.title }), body: t('confirm.cannotBeUndone') }))) return;
+    const { data: removed, error } = await createClient().from('vacation_itinerary_items').delete().eq('id', it.id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
     else void itemsQuery.refresh();
@@ -185,9 +188,10 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
                           <li key={it.id} className="group rounded-lg bg-surface/60 p-2 text-sm">
                             <div className="flex items-start justify-between gap-1">
                               <span className="flex-1">{lookup(ITEM_KINDS, it.kind).emoji} {it.title}</span>
-                              <span className="hidden shrink-0 gap-0.5 group-hover:flex">
+                              {/* Always shown: hidden-until-hover left a touch screen and a keyboard with no way to edit or delete. */}
+                              <span className="flex shrink-0 gap-0.5">
                                 <button aria-label={t('a11y.edit')} onClick={() => editItem(it)} className="text-muted hover:text-fg"><Pencil className="h-3 w-3" /></button>
-                                <button aria-label={t('a11y.delete')} onClick={() => removeItem(it.id)} className="text-muted hover:text-danger"><Trash2 className="h-3 w-3" /></button>
+                                <button aria-label={t('a11y.delete')} onClick={() => removeItem(it)} className="text-muted hover:text-danger"><Trash2 className="h-3 w-3" /></button>
                               </span>
                             </div>
                             {(it.start_time || it.location || it.cost_cents != null) && (
