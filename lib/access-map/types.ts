@@ -51,6 +51,16 @@ export type AccessAction =
 
 export type AccessActionType = AccessAction['type'];
 
+/** One kind of action, by its type. */
+export type AccessActionOf<K extends AccessActionType> = Extract<AccessAction, { type: K }>;
+export type ChangeRoleAction = AccessActionOf<'change_role'>;
+export type PauseOrResumeBotAction = AccessActionOf<'pause_bot' | 'resume_bot'>;
+export type RemoveMemberAction = AccessActionOf<'remove_member'>;
+export type RevokeInviteAction = AccessActionOf<'revoke_invite'>;
+export type ChangeExpiryAction = AccessActionOf<'change_expiry'>;
+export type ChangeScopeAction = AccessActionOf<'change_scope'>;
+export type RevokeGrantAction = AccessActionOf<'revoke_grant'>;
+
 export type AccessNode = {
   /** Unique within its provider. The map keys a node by provider and id together. */
   id: string;

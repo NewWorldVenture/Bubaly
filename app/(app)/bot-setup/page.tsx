@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from '@/lib/i18n/server';
+import { titleWithoutDoubledBrand } from '@/lib/marketing/seo';
 import { safeInternalRedirect } from '@/lib/auth/redirect';
 import { ErrorState } from '@/components/ui/states';
 import { BotEditorScreen } from '@/components/member-bots/bot-editor';
@@ -8,7 +9,8 @@ import { getMyBotAction } from '@/app/(app)/family/bot-actions';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
-  return { title: t('memberBots.setup.metaTitle') };
+  // "Set up your Bubaly" ends in the brand the template would add again.
+  return { title: titleWithoutDoubledBrand(t('memberBots.setup.metaTitle')) };
 }
 export const dynamic = 'force-dynamic';
 

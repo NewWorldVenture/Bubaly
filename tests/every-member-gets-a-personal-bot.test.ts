@@ -37,7 +37,19 @@ const botOf = (memberId: string) => db.table('family_os_member_bots').find((b) =
 
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  db = createInMemorySupabase({ userId: state.viewer.userId });
+  // The columns' defaults, as 20261218150000 and 20261218174500 give them: a
+  // bot is made with the member's name and level only, and the database fills
+  // in the rest (a child's tone stays 'warm' until someone may change it).
+  db = createInMemorySupabase({
+    userId: state.viewer.userId,
+    defaults: {
+      family_os_member_bots: {
+        permission_level: 'draft', paused: false, share_free_busy: false, avatar: '🤖', tone: 'warm', focus_areas: [],
+        permission_ceiling: null, member_can_edit: true, personalized_at: null, member_setup_at: null, retired_at: null,
+        shape: 'bot', color: 'violet', image_path: null,
+      },
+    },
+  });
   Object.assign(db.auth, {
     getUser: async () => ({ data: { user: { id: state.viewer.userId } }, error: null }),
     admin: {

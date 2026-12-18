@@ -39,7 +39,9 @@ import { firstName } from '@/lib/utils/format';
 import { datetimeLocalToInstant, instantToDatetimeLocal } from '@/lib/time/datetime-local';
 import { assignableMemberRoles, roleLabel, type MemberRole } from '@/lib/constants/roles';
 import {
-  ACCESS_RINGS, type AccessAction, type AccessMapNode, type AccessNodeKind, type AccessRing, type AccessViewer,
+  ACCESS_RINGS, type AccessMapNode, type AccessNodeKind, type AccessRing, type AccessViewer,
+  type ChangeExpiryAction, type ChangeRoleAction, type ChangeScopeAction, type PauseOrResumeBotAction,
+  type RemoveMemberAction, type RevokeGrantAction, type RevokeInviteAction,
 } from '@/lib/access-map/types';
 import { addFamilyMemberAction, removeFamilyMemberAction, updateFamilyMemberAction } from '@/app/(app)/family/member-actions';
 import { saveMemberBotAction } from '@/app/(app)/family/bot-actions';
@@ -48,7 +50,6 @@ import {
 } from '@/app/(app)/family/access-actions';
 
 type T = ReturnType<typeof useTranslations>;
-type ActionOf<K extends AccessAction['type']> = Extract<AccessAction, { type: K }>;
 
 // ── Ring copy and colours ────────────────────────────────────────────────────
 const RING_TITLE: Record<AccessRing, string> = {
@@ -132,8 +133,8 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
   const [highlight, setHighlight] = useState<string | null>(null);
   const [adding, setAdding] = useState<MemberRole | null>(null);
   const [inviting, setInviting] = useState(false);
-  const [expiryFor, setExpiryFor] = useState<{ node: AccessMapNode; action: ActionOf<'change_expiry'> } | null>(null);
-  const [scopeFor, setScopeFor] = useState<{ node: AccessMapNode; action: ActionOf<'change_scope'> } | null>(null);
+  const [expiryFor, setExpiryFor] = useState<{ node: AccessMapNode; action: ChangeExpiryAction } | null>(null);
+  const [scopeFor, setScopeFor] = useState<{ node: AccessMapNode; action: ChangeScopeAction } | null>(null);
 
   const byRing = useMemo(() => {
     const out: Record<AccessRing, AccessMapNode[]> = { family: [], extended: [], temporary: [] };
@@ -166,7 +167,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
     }
   }
 
-  function changeRole(node: AccessMapNode, action: ActionOf<'change_role'>, role: MemberRole) {
+  function changeRole(node: AccessMapNode, action: ChangeRoleAction, role: MemberRole) {
     if (role === action.current) return;
     void run(keyOf(node), async () => {
       const res = await updateFamilyMemberAction({ memberId: action.memberId, changes: { role } });
@@ -179,7 +180,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
     });
   }
 
-  function setPaused(node: AccessMapNode, action: ActionOf<'pause_bot'> | ActionOf<'resume_bot'>) {
+  function setPaused(node: AccessMapNode, action: PauseOrResumeBotAction) {
     const paused = action.type === 'pause_bot';
     void run(keyOf(node), async () => {
       const res = await saveMemberBotAction({ memberId: action.memberId, expectedUpdatedAt: action.expectedUpdatedAt, changes: { paused } });
@@ -190,7 +191,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
     });
   }
 
-  async function removeMember(node: AccessMapNode, action: ActionOf<'remove_member'>) {
+  async function removeMember(node: AccessMapNode, action: RemoveMemberAction) {
     const name = firstName(node.label);
     const ok = await confirm({
       title: t('accessMap.removeTitle', { name }),
@@ -211,7 +212,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
     });
   }
 
-  async function revokeInvite(node: AccessMapNode, action: ActionOf<'revoke_invite'>) {
+  async function revokeInvite(node: AccessMapNode, action: RevokeInviteAction) {
     const ok = await confirm({
       title: t('accessMap.revokeInviteTitle', { email: node.label }),
       body: t('accessMap.revokeInviteBody'),
@@ -226,7 +227,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
     });
   }
 
-  async function revokeGrant(node: AccessMapNode, action: ActionOf<'revoke_grant'>) {
+  async function revokeGrant(node: AccessMapNode, action: RevokeGrantAction) {
     const ok = await confirm({
       title: t('accessMap.revokeGrantTitle', { name: node.label }),
       body: t('accessMap.revokeGrantBody', { name: node.label }),
@@ -305,7 +306,7 @@ export function AccessMap({ viewer, nodes, unavailable, supplied }: {
             </div>
 
             {ringNodes.length > 0 ? (
-              <ul className="grid gap-2 lg:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                 {ringNodes.map((node) => (
                   <AccessRow
                     key={keyOf(node)}
@@ -445,15 +446,19 @@ function RingDiagram({ byRing, t, onPick }: {
       {placed.map(({ node, ring, r, x, y }) => {
         const key = keyOf(node);
         const waiting = node.status === 'pending' || node.status === 'expired';
+        // A paused or ended node keeps its label at full strength (a fade would
+        // take its text under 4.5:1); its state is the circle's dashed or
+        // dotted line, and the chip on its row in the list.
+        const dash = waiting ? '4 3' : node.status === 'paused' ? '1 3' : undefined;
         return (
           <g key={key} transform={`translate(${x} ${y})`} role="button" tabIndex={0}
             aria-label={t('accessMap.showInList', { name: node.label })}
-            className={cn('group cursor-pointer outline-none', (node.status === 'paused' || node.status === 'expired') && 'opacity-60')}
+            className="group cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             onClick={() => onPick(key)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(key); } }}>
             <title>{node.label}</title>
             <circle r={r} className={cn(RING_NODE_CLASS[ring], 'group-hover:stroke-[3] group-focus-visible:stroke-[3]')}
-              strokeWidth={2} strokeDasharray={waiting ? '4 3' : undefined} />
+              strokeWidth={2} strokeDasharray={dash} strokeLinecap={node.status === 'paused' ? 'round' : undefined} />
             <text textAnchor="middle" dominantBaseline="central" fontSize={Math.round(r * 0.95)} aria-hidden>{faceOf(node)}</text>
             {r >= 13 && (
               <text y={r + 12} textAnchor="middle" className="fill-fg stroke-surface text-[11px]" strokeWidth={3}
@@ -475,13 +480,13 @@ function AccessRow({
   onRole, onPause, onRemove, onRevokeInvite, onRevokeGrant, onExpiry, onScope,
 }: {
   node: AccessMapNode; self: boolean; highlighted: boolean; busy: boolean; locked: boolean; t: T;
-  onRole: (action: ActionOf<'change_role'>, role: MemberRole) => void;
-  onPause: (action: ActionOf<'pause_bot'> | ActionOf<'resume_bot'>) => void;
-  onRemove: (action: ActionOf<'remove_member'>) => void;
-  onRevokeInvite: (action: ActionOf<'revoke_invite'>) => void;
-  onRevokeGrant: (action: ActionOf<'revoke_grant'>) => void;
-  onExpiry: (action: ActionOf<'change_expiry'>) => void;
-  onScope: (action: ActionOf<'change_scope'>) => void;
+  onRole: (action: ChangeRoleAction, role: MemberRole) => void;
+  onPause: (action: PauseOrResumeBotAction) => void;
+  onRemove: (action: RemoveMemberAction) => void;
+  onRevokeInvite: (action: RevokeInviteAction) => void;
+  onRevokeGrant: (action: RevokeGrantAction) => void;
+  onExpiry: (action: ChangeExpiryAction) => void;
+  onScope: (action: ChangeScopeAction) => void;
 }) {
   const { fmtDate, fmtRelative } = useFormat();
   const key = keyOf(node);
@@ -653,7 +658,7 @@ function AddMemberModal({ initialRole, roles, t, onClose, onAdded }: {
 }
 
 function ExpiryModal({ name, action, t, onClose, onSaved }: {
-  name: string; action: ActionOf<'change_expiry'>; t: T; onClose: () => void; onSaved: () => void;
+  name: string; action: ChangeExpiryAction; t: T; onClose: () => void; onSaved: () => void;
 }) {
   const { error: toastError } = useToast();
   // The input's value has no zone: it is read, and shown, on the FAMILY's
@@ -695,7 +700,7 @@ function ExpiryModal({ name, action, t, onClose, onSaved }: {
 }
 
 function ScopeModal({ name, action, t, onClose, onSaved }: {
-  name: string; action: ActionOf<'change_scope'>; t: T; onClose: () => void; onSaved: () => void;
+  name: string; action: ChangeScopeAction; t: T; onClose: () => void; onSaved: () => void;
 }) {
   const { error: toastError } = useToast();
   const [picked, setPicked] = useState<Set<string>>(() => new Set(action.current));
