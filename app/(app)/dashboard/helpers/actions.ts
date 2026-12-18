@@ -23,7 +23,8 @@ import { isManager } from '@/lib/constants/roles';
 import { logAudit } from '@/lib/server/audit';
 import { describeActionError } from '@/lib/supabase/errors';
 import { HELPER_TEMPLATES, TEMPLATE_SPECS, clampMinutes, resolveSections } from '@/lib/helpers/templates';
-import { newPassToken, passPath, passState } from '@/lib/helpers/pass';
+import { passPath, passState } from '@/lib/helpers/pass';
+import { newPassToken } from '@/lib/helpers/token';
 import { recordHelperEvent } from '@/lib/helpers/server';
 
 const PAGE = '/dashboard/helpers';

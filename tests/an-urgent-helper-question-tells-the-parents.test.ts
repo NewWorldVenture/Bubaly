@@ -27,7 +27,7 @@ vi.mock('@/lib/helpers/answer', () => ({ answerHelperQuestion: mocks.answerHelpe
 vi.mock('@/lib/helpers/load-card', () => ({ loadHelperCard: mocks.loadHelperCard }));
 
 import { POST } from '@/app/api/helper-pass/[token]/ask/route';
-import { newPassToken } from '@/lib/helpers/pass';
+import { newPassToken } from '@/lib/helpers/token';
 
 const FAMILY = '11111111-1111-4111-8111-111111111111';
 const OTHER_FAMILY = '99999999-9999-4999-8999-999999999999';

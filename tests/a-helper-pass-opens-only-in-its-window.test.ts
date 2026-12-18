@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({ familyLockedCode: vi.fn() }));
 vi.mock('@/lib/server/account-standing', () => ({ familyLockedCode: mocks.familyLockedCode }));
 
 import { findUsablePass } from '@/lib/helpers/server';
-import { hashPassToken, newPassToken } from '@/lib/helpers/pass';
+import { hashPassToken, newPassToken } from '@/lib/helpers/token';
 
 const FAMILY = '11111111-1111-4111-8111-111111111111';
 const NOW = new Date('2026-12-18T18:00:00Z');

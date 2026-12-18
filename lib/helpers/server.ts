@@ -30,7 +30,8 @@ import { enforceRequestRateLimit } from '@/lib/server/request-rate-limit';
 import { SOURCE_MESSAGES, translate } from '@/lib/i18n/messages';
 import { notify } from '@/lib/services/notifications';
 import { systemScopeForFamily } from '@/lib/services/scope';
-import { hashPassToken, looksLikePassToken, passState, type HelperPassRow } from './pass';
+import { looksLikePassToken, passState, type HelperPassRow } from './pass';
+import { hashPassToken } from './token';
 import type { HelperEventKind } from './types';
 
 type DB = SupabaseClient<Database>;

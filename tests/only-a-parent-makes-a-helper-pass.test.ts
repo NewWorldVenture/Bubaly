@@ -27,7 +27,7 @@ vi.mock('@/lib/server/audit', () => ({ logAudit: mocks.logAudit }));
 
 import { createHelperPassAction } from '@/app/(app)/dashboard/helpers/actions';
 import { resolveSections } from '@/lib/helpers/templates';
-import { hashPassToken } from '@/lib/helpers/pass';
+import { hashPassToken } from '@/lib/helpers/token';
 
 const FAMILY = '11111111-1111-4111-8111-111111111111';
 const OTHER_FAMILY = '99999999-9999-4999-8999-999999999999';

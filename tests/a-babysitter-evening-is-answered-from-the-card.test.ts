@@ -10,7 +10,8 @@ import { answerHelperQuestion, HELPER_ANSWER_EN, topicOf } from '@/lib/helpers/a
 import {
   checkCodeWord, childConcernAboutHelper, codeWordReply, helpersLookingAfter, KID_BOT_HELPER_EN, whoIsLookingAfterMe,
 } from '@/lib/helpers/kid-bot';
-import { hashPassToken, looksLikePassToken, newPassToken, passIsUsable, passState, tokenMatchesHash, type HelperPassRow } from '@/lib/helpers/pass';
+import { looksLikePassToken, passIsUsable, passState, type HelperPassRow } from '@/lib/helpers/pass';
+import { hashPassToken, newPassToken, tokenMatchesHash } from '@/lib/helpers/token';
 import { resolveSections } from '@/lib/helpers/templates';
 import type { HelperAnswer } from '@/lib/helpers/types';
 

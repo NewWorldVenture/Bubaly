@@ -8,8 +8,10 @@
 // Whether a pass works is decided here, on every request, from the row and the
 // clock. There is no job that has to run for a pass to stop working: a pass
 // whose end has passed is simply refused.
+//
+// This file is safe for the browser (the parent's pass list reads passState).
+// Making and checking tokens needs node:crypto and lives in ./token.ts.
 
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { HelperSection, HelperTemplate } from './templates';
 
 /** A link opens this long before the pass starts, so a sitter can read up first. */
@@ -32,24 +34,9 @@ export type HelperPassRow = {
 
 export type PassState = 'scheduled' | 'active' | 'ended' | 'revoked';
 
-export function newPassToken(): { token: string; hash: string } {
-  const token = randomBytes(32).toString('base64url');
-  return { token, hash: hashPassToken(token) };
-}
-
-export function hashPassToken(token: string): string {
-  return createHash('sha256').update(token, 'utf8').digest('hex');
-}
-
 /** A token is 43 base64url characters; anything else is refused before a read. */
 export function looksLikePassToken(token: unknown): token is string {
   return typeof token === 'string' && /^[A-Za-z0-9_-]{43}$/.test(token);
-}
-
-export function tokenMatchesHash(token: string, hash: string): boolean {
-  const a = Buffer.from(hashPassToken(token), 'hex');
-  const b = Buffer.from(hash, 'hex');
-  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 export function passState(
