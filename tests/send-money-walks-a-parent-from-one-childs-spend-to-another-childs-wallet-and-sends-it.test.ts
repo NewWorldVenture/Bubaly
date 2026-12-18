@@ -123,6 +123,21 @@ describe('Send Money', () => {
     expect(has(tree, 'Need at least 2 child wallets to send money between them.')).toBe(true);
   });
 
+  it('a member who may not move money is told so, and is offered no wallet to send from', () => {
+    // The page passes canManage = isManager(role); sendMoneyAction refuses
+    // everyone else. Their page reads only their own wallet, so the view used to
+    // tell them they "need at least 2 child wallets" instead of the reason.
+    open([ARI], false);
+    expect(walletButtons()).toHaveLength(0);
+    expect(has(tree, 'Only a parent/guardian can move money between wallets.')).toBe(true);
+    expect(has(tree, 'Need at least 2 child wallets to send money between them.')).toBe(false);
+
+    open([ARI, BEN, CAL], false);
+    expect(walletButtons()).toHaveLength(0);
+    expect(has(tree, 'Only a parent/guardian can move money between wallets.')).toBe(true);
+    expect(byName(tree, 'Back to Wallet', 'a').props.href).toBe('/wallet');
+  });
+
   it('CONTROL-87265832EBEA Back on the recipient step returns to choosing the sender, and a different sender can be picked', async () => {
     open();
     await press(walletButton('Ari'));
