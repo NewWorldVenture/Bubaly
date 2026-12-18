@@ -1,6 +1,6 @@
 # Private integration and rollout review
 
-This branch enables a signed private runtime peer. The active dispatch profile is deliberately limited to explicitly allowlisted synthetic families, adult grocery addition of one item, and the existing app effect authority. Other configured-runtime writes fail closed. There is no app-local runtime fallback. Scripted inference in the private rehearsal is not evidence of a paid model integration or production capacity.
+This branch enables a signed private runtime peer, dark-launched: with no enrolled family it changes nothing in production. The active dispatch profile is deliberately limited to explicitly allowlisted synthetic families, adult grocery addition of one item, and the existing app effect authority. An enrolled call that the runtime cannot confirm fails closed; there is no app-local fallback for it. Calls from families that are not enrolled never reach the runtime. Scripted inference in the private rehearsal is not evidence of a paid model integration or production capacity.
 
 ## Deployment checklist (not executed)
 
@@ -47,7 +47,7 @@ Run `BUBALY_INTEGRATION_FIXTURE=... npx playwright test -c playwright.bot-integr
 
 Local fixes necessary for this sandbox included a consistent `localhost` web origin, the normal GoTrue JWT issuer setting, gateway CORS/HEAD forwarding, and creating the Graphile schema before provisioning its runtime grants. Authentication checks were retained.
 
-Runtime configuration is mandatory at the canonical AI write gate: missing peer configuration rejects the write before any domain effect. Existing request retries retain their key; an unavailable peer or unconfirmed receipt never enables local execution. `tests/bubaly-runtime-required.test.ts` covers the missing-configuration denial.
+The canonical AI write gate sends a call to the runtime only for a family listed in `BOT_BRIDGE_SYNTHETIC_FAMILIES`, and only its `groceries.addItems`. Every other family and tool keeps the app's own path, so a deployment without the runtime behaves exactly as before. For an enrolled call the bridge fails closed: missing peer configuration rejects the write before any domain effect, existing request retries retain their key, and an unavailable peer or unconfirmed receipt never enables local execution. `tests/bubaly-runtime-required.test.ts` covers the missing-configuration denial and which calls the bridge takes.
 
 
 ## Account and family erasure
