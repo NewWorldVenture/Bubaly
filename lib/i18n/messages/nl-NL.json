@@ -7261,6 +7261,8 @@
   "graphModule.describeTheRelationship": "Beschrijf de relatie",
   "graphModule.emmaSoccerGrandmaSHouse": "Emma, voetbal, oma’s huis…",
   "graphModule.linked": "Gekoppeld",
+  "graphModule.linkCount.one": "{count} koppeling",
+  "graphModule.linkCount.other": "{count} koppelingen",
   "graphModule.nameIsRequired": "Naam is verplicht",
   "graphModule.noFamilyDataToProject": "Nog geen gezinsgegevens om te projecteren — voeg leden, teams enz. toe.",
   "graphModule.pickBothEnds": "Kies beide uiteinden",

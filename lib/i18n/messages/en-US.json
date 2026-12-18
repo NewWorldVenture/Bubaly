@@ -7455,6 +7455,8 @@
   "graphModule.describeTheRelationship": "Describe the relationship",
   "graphModule.emmaSoccerGrandmaSHouse": "Emma, Soccer, Grandma's house…",
   "graphModule.linked": "Linked",
+  "graphModule.linkCount.one": "{count} link",
+  "graphModule.linkCount.other": "{count} links",
   "graphModule.nameIsRequired": "Name is required",
   "graphModule.noFamilyDataToProject": "No family data to project yet — add members, teams, etc.",
   "graphModule.pickBothEnds": "Pick both ends",

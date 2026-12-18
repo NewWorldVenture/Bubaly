@@ -7262,6 +7262,8 @@
   "graphModule.describeTheRelationship": "Descreva a relação",
   "graphModule.emmaSoccerGrandmaSHouse": "Emma, futebol, casa da avó…",
   "graphModule.linked": "Associado",
+  "graphModule.linkCount.one": "{count} ligação",
+  "graphModule.linkCount.other": "{count} ligações",
   "graphModule.nameIsRequired": "O nome é obrigatório",
   "graphModule.noFamilyDataToProject": "Ainda não há dados familiares para projetar — adicione membros, equipas, etc.",
   "graphModule.pickBothEnds": "Escolha ambas as extremidades",

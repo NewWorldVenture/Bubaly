@@ -132,8 +132,8 @@ const pick = (list: Node[], name: string | RegExp) => {
 /** What the twin projector does to the database, for the mocked server action. */
 function projectorWrites(result: { ok: boolean; error?: string; entities?: number; edges?: number }) {
   return async () => {
-    db.seed('graph_entities', [entity('e-9', 'Minivan', 'item')]);
-    db.seed('graph_edges', [edge('g-9', 'e-9', 'carries', 'e-1', 0.6)]);
+    db.seed('graph_entities', [entity('e-8', 'Garage', 'place'), entity('e-9', 'Minivan', 'item')]);
+    db.seed('graph_edges', [edge('g-8', 'e-8', 'shelters', 'e-9', 0.4), edge('g-9', 'e-9', 'parked_at', 'e-8', 0.6)]);
     return result;
   };
 }
@@ -173,7 +173,7 @@ describe('the knowledge graph screen', () => {
   it('CONTROL-10A39FE2AF5F "Rebuild from data" runs the twin projection, stays on "Syncing…" until the new graph is read back, then shows it and says how much was synced', async () => {
     seedGraph();
     const answer = gate<void>();
-    const writes = projectorWrites({ ok: true, entities: 6, edges: 4 });
+    const writes = projectorWrites({ ok: true, entities: 7, edges: 5 });
     twin.project.mockImplementation(async () => { await answer.promise; return writes(); });
     const before = screen();
     const rebuild = byName(before, 'Rebuild from data', 'button');
@@ -196,9 +196,9 @@ describe('the knowledge graph screen', () => {
     const after = screen();
     expect(byName(after, 'Rebuild from data', 'button').props.disabled).toBe(false);
     expect(text(pick(entityList(after), /^Minivan/))).toBe('Minivanitem');
-    expect(has(after, 'Entities (6)')).toBe(true);
-    expect(h.toasts.success).toEqual([t('modules.twinSynced', { entities: 6, edges: 4 })]);
-    expect(h.toasts.success[0]).toBe('Twin synced — 6 entities, 4 links from your data');
+    expect(has(after, 'Entities (7)')).toBe(true);
+    expect(h.toasts.success).toEqual([t('modules.twinSynced', { entities: 7, edges: 5 })]);
+    expect(h.toasts.success[0]).toBe('Twin synced — 7 entities, 5 links from your data');
     expect(h.toasts.error).toEqual([]);
   });
 
@@ -226,7 +226,7 @@ describe('the knowledge graph screen', () => {
 
   it('CONTROL-10A39FE2AF5F a rebuild whose result cannot be read back says the screen is behind and makes no success claim', async () => {
     seedGraph();
-    twin.project.mockImplementation(projectorWrites({ ok: true, entities: 6, edges: 4 }));
+    twin.project.mockImplementation(projectorWrites({ ok: true, entities: 7, edges: 5 }));
     const tree = screen();
     h.fault = (table, calls) => (table === 'graph_entities' && calls.includes('select') ? fail : null);
 
@@ -296,7 +296,7 @@ describe('the knowledge graph screen', () => {
 
   it('CONTROL-9DF5AAE953E8 the empty state\'s "Build from my family data" runs the twin projection, shows "Syncing…" meanwhile, and replaces the empty state with the built graph', async () => {
     const answer = gate<void>();
-    const writes = projectorWrites({ ok: true, entities: 1, edges: 0 });
+    const writes = projectorWrites({ ok: true, entities: 2, edges: 2 });
     twin.project.mockImplementation(async () => { await answer.promise; return writes(); });
     const empty = screen();
 
@@ -315,8 +315,8 @@ describe('the knowledge graph screen', () => {
     expect(twin.project).toHaveBeenCalledTimes(1);
     const built = screen();
     expect(has(built, 'Build your family\'s graph')).toBe(false);
-    expect(entityList(built).map((node) => text(node))).toEqual(['Minivanitem']);
-    expect(h.toasts.success).toEqual(['Twin synced — 1 entities, 0 links from your data']);
+    expect(entityList(built).map((node) => text(node))).toEqual(['Garageplace', 'Minivanitem']);
+    expect(h.toasts.success).toEqual(['Twin synced — 2 entities, 2 links from your data']);
   });
 
   it('CONTROL-E40452E623D9 the empty state\'s "Add manually" opens the "Add entity" dialog', async () => {
@@ -361,6 +361,9 @@ describe('the knowledge graph screen', () => {
     const hubs = buttons(within(card(first, t('graph.householdHubs'))));
     // Most connected first; Rex has no links and is not a hub.
     expect(hubs.map((node) => text(node))).toEqual(['Soccer', 'Emma', 'Riverside Field', 'Coach Dana']);
+    // Each hub says how many links it has, in the singular for one.
+    expect(nodes(within(card(first, t('graph.householdHubs')))).filter((node) => node.type === 'li').map((node) => text(node)))
+      .toEqual(['Soccer3 links', 'Emma1 link', 'Riverside Field1 link', 'Coach Dana1 link']);
     expect(has(card(first, t('graph.householdHubs')), 'The most connected things — where coordination concentrates.')).toBe(true);
 
     await click(pick(hubs, 'Coach Dana'));
@@ -799,6 +802,27 @@ describe('the knowledge graph screen', () => {
     await submitForm(fillLink({ from: 'e-5', relationship: 'adores', to: 'e-4', strength: '7' }));
 
     expect(db.table('graph_edges').find((row) => row.relation === 'adores')).toMatchObject({ weight: 1 });
+  });
+
+  it('CONTROL-23E65A6D3AC7 a strength of 0 is saved as 0, so the link ripples nothing on; a field left empty falls back to 0.8', async () => {
+    seedGraph();
+    await openLinkDialog();
+    const zero = fillLink({ from: 'e-5', relationship: 'ignores', to: 'e-1', strength: '0' });
+    expect(field(zero, 'Strength (0–1) — how strongly a change propagates').props.value).toBe('0');
+
+    await submitForm(zero);
+
+    expect(db.table('graph_edges').find((row) => row.relation === 'ignores')).toMatchObject({ weight: 0 });
+    await click(pick(entityList(screen()), /^Rex/));
+    const rex = selectedCard(screen());
+    expect(rex.connections.map((node) => text(node))).toEqual(['ignores Emma']);
+    expect(rex.ripples).toHaveLength(0);
+    expect(has(rex.panel, 'Nothing downstream — this is a leaf.')).toBe(true);
+
+    await openLinkDialog();
+    await submitForm(fillLink({ from: 'e-4', relationship: 'feeds', to: 'e-5', strength: '' }));
+
+    expect(db.table('graph_edges').find((row) => row.relation === 'feeds')).toMatchObject({ weight: 0.8 });
   });
 
   it('CONTROL-A8EC2365A6A5 Cancel in the link dialog closes it without saving', async () => {
