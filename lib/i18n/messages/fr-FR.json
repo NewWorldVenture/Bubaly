@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "Impossible de supprimer ce contrat.",
   "actions.couldNotDeleteThatRecord": "Impossible de supprimer cet enregistrement.",
   "actions.missingSubmission": "Soumission manquante.",
+  "actions.onlyAParentOrAdultCanManageApps": "Seul un parent ou un adulte peut gérer les applications du foyer.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Seul un verdict refusé ou « à améliorer » peut être contesté.",
   "actions.onlyTheSubmitterCanDisputeThat": "Seule la personne qui a remis cette corvée, ou un parent, peut contester le verdict.",
   "actions.submissionNotFound": "Soumission introuvable.",

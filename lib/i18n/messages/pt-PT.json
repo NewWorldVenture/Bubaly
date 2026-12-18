@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "Não foi possível eliminar essa apólice.",
   "actions.couldNotDeleteThatRecord": "Não foi possível eliminar esse registo.",
   "actions.missingSubmission": "Submissão em falta.",
+  "actions.onlyAParentOrAdultCanManageApps": "Só um pai, uma mãe ou um adulto pode gerir as aplicações do agregado.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Só uma decisão recusada ou marcada como «precisa de melhorar» pode ser contestada.",
   "actions.onlyTheSubmitterCanDisputeThat": "Só quem entregou esta tarefa, ou um dos pais, pode contestar a decisão.",
   "actions.submissionNotFound": "Submissão não encontrada.",

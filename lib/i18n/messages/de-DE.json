@@ -206,6 +206,7 @@
   "actions.couldNotDeleteThatPolicy": "Diese Police konnte nicht gelöscht werden.",
   "actions.couldNotDeleteThatRecord": "Dieser Eintrag konnte nicht gelöscht werden.",
   "actions.missingSubmission": "Einreichung fehlt.",
+  "actions.onlyAParentOrAdultCanManageApps": "Nur ein Elternteil oder Erwachsener kann die Apps des Haushalts verwalten.",
   "actions.onlyARejectedVerdictCanBeDisputed": "Nur eine abgelehnte oder als „verbesserungswürdig“ bewertete Entscheidung kann angefochten werden.",
   "actions.onlyTheSubmitterCanDisputeThat": "Nur die Person, die diese Aufgabe eingereicht hat, oder ein Elternteil kann die Entscheidung anfechten.",
   "actions.submissionNotFound": "Einreichung nicht gefunden.",
