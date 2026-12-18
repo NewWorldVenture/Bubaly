@@ -99,6 +99,14 @@ function pinToTop(tree: ReactNode): Node {
   return box;
 }
 
+const rows = (tree: ReactNode) => nodes(tree).filter((node) => node.type === 'li');
+const rowTitles = (tree: ReactNode) => rows(tree).map((li) => text(nodes(li).find((node) => node.type === 'p')));
+function rowOf(tree: ReactNode, title: string): Node {
+  const row = rows(tree).find((li) => rowTitles(li)[0] === title || text(nodes(li).find((node) => node.type === 'p')) === title);
+  if (!row) throw new Error(`no row for ${title}`);
+  return row;
+}
+
 async function openComposer(): Promise<ReactNode> {
   await click(byName(screen(), /New$/, 'button'));
   return screen();
@@ -146,7 +154,8 @@ describe('the announcements board', () => {
 
     await click(byName(broken, 'Try again', 'button'));
 
-    expect(h.refreshes).toEqual(['family_announcements', 'announcement_reads']);
+    // The retry re-reads both lists (the board then re-reads the receipts it marks).
+    expect(h.refreshes.slice(0, 2)).toEqual(['family_announcements', 'announcement_reads']);
     const healed = screen();
     expect(nodes(healed).find((node) => node.props.role === 'alert')).toBeUndefined();
     expect(has(healed, 'Picnic Saturday')).toBe(true);
@@ -163,8 +172,13 @@ describe('the announcements board', () => {
 
     await click(pin);
     expect(db.table('family_announcements').find((r) => r.id === 'ann-1')?.is_pinned).toBe(true);
-    await click(unpin);
+    // The screen shows it: Picnic now offers Unpin (family_announcements has no realtime event to do this).
+    expect(byTitle(rowOf(screen(), 'Picnic Saturday'), t('dialogTitle.unpin'))).toHaveLength(1);
+    await click(byTitle(rowOf(screen(), 'Dentist moved'), t('dialogTitle.unpin'))[0]);
     expect(db.table('family_announcements').find((r) => r.id === 'ann-2')?.is_pinned).toBe(false);
+    // Pinned first: Picnic now leads, and Dentist offers Pin again.
+    expect(rowTitles(screen())).toEqual(['Picnic Saturday', 'Dentist moved']);
+    expect(byTitle(rowOf(screen(), 'Dentist moved'), t('dialogTitle.pin'))).toHaveLength(1);
     expect(h.toasts.error).toEqual([]);
 
     faultOn = (table, calls) => (table === 'family_announcements' && calls.some((c) => c.method === 'update') ? fail : null);
@@ -196,11 +210,28 @@ describe('the announcements board', () => {
     await click(picnicDelete());
     expect(db.table('family_announcements').map((r) => r.id)).toEqual(['ann-2']);
     expect(h.toasts.success).toEqual([t('announcementsModule.announcementRemoved')]);
+    // Gone from the screen too, not only from the database.
+    expect(rowTitles(screen())).toEqual(['Dentist moved']);
 
     faultOn = (table, calls) => (table === 'family_announcements' && calls.some((c) => c.method === 'delete') ? fail : null);
     await click(byTitle(screen(), label)[0]);
     expect(h.toasts.error).toEqual([failed]);
     expect(db.table('family_announcements')).toHaveLength(1);
+  });
+
+  it('opening the board marks what the viewer sees as read and counts that read on screen', async () => {
+    db.seed('family_announcements', [PICNIC]);
+    db.seed('announcement_reads', [{ id: 'read-ben', family_id: FAMILY, announcement_id: 'ann-1', member_id: 'member-2' }]);
+    screen();
+    await settle();
+    expect(db.table('announcement_reads').map((r) => r.member_id).sort()).toEqual(['member-1', 'member-2']);
+    const tree = screen();
+    expect(text(rowOf(tree, 'Picnic Saturday'))).toContain('2/2 read');
+    // Once read, it is not written again.
+    const upserts = h.calls.filter((call) => call.table === 'announcement_reads' && call.calls.includes('upsert')).length;
+    screen();
+    await settle();
+    expect(h.calls.filter((call) => call.table === 'announcement_reads' && call.calls.includes('upsert'))).toHaveLength(upserts);
   });
 
   describe('the compose dialog', () => {
@@ -228,6 +259,8 @@ describe('the announcements board', () => {
       })]);
       expect(h.toasts.success).toEqual([t('announcementsModule.announcementPosted')]);
       expect(dialogs(screen())).toHaveLength(0);
+      // The posted announcement is on the board.
+      expect(rowTitles(screen())).toEqual(['School closed Monday']);
 
       // Reopened, the draft is gone.
       const again = await openComposer();
