@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { OFFICE_DAY, OFFICE_ORBIT, OFFICE_TILES } from '@/components/marketing/family-office-home';
 import { AGENTS } from '@/lib/agents/roster';
 import { HIGH_STAKES_AI_DOMAINS } from '@/lib/trust/engine';
-import { FAMILY_EMAIL_MIN_PLAN_LEVEL } from '@/lib/constants/plans';
 
 // The homepage sells the family office. These pin what keeps it honest: every
 // tile points at an app route that exists, unfinished work is badged, the
@@ -57,9 +56,10 @@ describe('every tile rests on a real app route', () => {
     else expect(existsSync(`${evidence}/page.tsx`), `${id} → ${evidence}`).toBe(true);
   });
 
-  it('badges the family inbox as Family+, matching the plan gate', () => {
-    expect(FAMILY_EMAIL_MIN_PLAN_LEVEL).toBe(2);
-    expect(OFFICE_TILES.find((tile) => tile.id === 'inbox')?.status).toBe('plus');
+  it('shows the family inbox as included: there is one plan with everything in it', () => {
+    expect(OFFICE_TILES.find((tile) => tile.id === 'inbox')?.status).toBe('live');
+    expect(en['officeHome.trialNote']).not.toMatch(/Family Basic|Family\+/);
+    expect(en['officeHome.grid.footnote']).not.toMatch(/Family Basic|Family\+/);
   });
 
   it('does not sell the phone line or extended-family RSVPs as available', () => {
