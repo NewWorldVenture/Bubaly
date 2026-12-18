@@ -17377,5 +17377,8 @@
   "botCatalog.personal": "Persoonlijke bots",
   "botCatalog.privacy": "Persoonlijke bots staan los van de gezinshiërarchie. Privégesprekken worden hier niet getoond.",
   "botCatalog.back": "Terug",
-  "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet."
+  "botCatalog.notice": "Deze catalogus toont rollen, geen actieve bots. Bewerken of opnieuw aanmaken kan hier niet.",
+  "nutrition.fat": "Vet",
+  "nutritionView.log": "Vastleggen",
+  "nutritionView.nothingLoggedOn": "Niets vastgelegd op {date}"
 }

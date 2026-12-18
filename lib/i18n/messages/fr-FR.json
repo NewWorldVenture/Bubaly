@@ -17377,5 +17377,8 @@
   "botCatalog.personal": "Bots personnels",
   "botCatalog.privacy": "Les bots personnels sont distincts de la hiérarchie familiale. Les conversations privées ne sont pas affichées ici.",
   "botCatalog.back": "Retour",
-  "botCatalog.notice": "Ce catalogue présente des rôles, pas les bots actifs. Il ne permet ni de modifier ni de recréer les bots."
+  "botCatalog.notice": "Ce catalogue présente des rôles, pas les bots actifs. Il ne permet ni de modifier ni de recréer les bots.",
+  "nutrition.fat": "Lipides",
+  "nutritionView.log": "Enregistrer",
+  "nutritionView.nothingLoggedOn": "Rien d’enregistré le {date}"
 }

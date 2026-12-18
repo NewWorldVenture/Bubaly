@@ -12,6 +12,7 @@
 //
 // The dialog's fields are controlled and carry no `name`, so each one is found
 // by the label the user reads and proven by the column its typed value lands in.
+import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
@@ -121,6 +122,14 @@ function tab(tree: ReactNode, name: string): Node {
   return found;
 }
 
+const pressed = (tree: ReactNode) => tabs(tree).map((node) => node.props['aria-pressed']);
+/** The day the page is showing: the date field above the list, not the dialog's. */
+const dayField = (tree: ReactNode) => {
+  const found = allByName(tree, t('nutrition.date'), 'input');
+  expect(found).toHaveLength(1);
+  return found[0];
+};
+
 /** Open the dialog from the header button, and return the screen with it open. */
 async function openLog(): Promise<ReactNode> {
   await click(allByName(screen(), t('nutrition.logFood'), 'button')[0]);
@@ -190,12 +199,15 @@ describe('the nutrition tracker', () => {
     db.seed('nutrition_logs', [OATS, SOUP, TOAST]);
     const tree = screen();
     expect(tabNames(tree)).toEqual(['Ada', 'Ben']);
+    // Which tab is selected is said, not only coloured.
+    expect(pressed(tree)).toEqual([true, false]);
     expect(items(tree)).toEqual(['Oatmeal', 'Lentil soup']);
     expect(total(tree, t('nutrition.calories'))).toBe('750');
 
     await click(tab(tree, 'Ben'));
 
     const bens = screen();
+    expect(pressed(bens)).toEqual([false, true]);
     expect(items(bens)).toEqual(['Toast']);
     expect(total(bens, t('nutrition.calories'))).toBe('120');
     expect(total(bens, t('nutrition.water'))).toBe('0.5L');
@@ -229,6 +241,68 @@ describe('the nutrition tracker', () => {
     await click(buttons[1]);
 
     expect(dialogs(screen()).map((node) => node.props['aria-label'])).toEqual([t('nutrition.logFood')]);
+  });
+
+  describe('the day shown', () => {
+    const YESTERDAY = { id: 'log-7', member_id: 'member-1', logged_on: '2026-10-09', meal: 'lunch', item: 'Rice bowl', calories: 640, protein_g: 18, carbs_g: 90, fat_g: 12, water_ml: 0 };
+
+    it('starts on the family\'s today, and picking another day shows that day\'s entries and totals', () => {
+      db.seed('nutrition_logs', [OATS, YESTERDAY]);
+      const tree = screen();
+      expect(dayField(tree).props).toMatchObject({ type: 'date', value: TODAY });
+      expect(items(tree)).toEqual(['Oatmeal']);
+
+      change(dayField(tree), '2026-10-09');
+
+      const before = screen();
+      expect(dayField(before).props.value).toBe('2026-10-09');
+      expect(items(before)).toEqual(['Rice bowl']);
+      expect(headings(before)).toEqual(['Lunch']);
+      expect(total(before, t('nutrition.calories'))).toBe('640');
+      expect(total(before, t('nutrition.carbsFat'))).toBe('90 / 12g');
+
+      // Cleared, the field goes back to today rather than to no day at all.
+      change(dayField(before), '');
+      const back = screen();
+      expect(dayField(back).props.value).toBe(TODAY);
+      expect(items(back)).toEqual(['Oatmeal']);
+    });
+
+    it('a day with nothing logged names the day instead of saying "today", and the dialog opened there logs on that day', async () => {
+      db.seed('nutrition_logs', [OATS]);
+      change(dayField(screen()), '2026-10-07');
+
+      const empty = screen();
+      expect(has(empty, t('nutritionView.nothingLoggedOn', { date: 'Wed, Oct 7' }))).toBe(true);
+      expect(has(empty, t('nutrition.nothingLoggedToday'))).toBe(false);
+      expect(has(empty, t('nutritionView.logAMealOrSnack'))).toBe(false);
+      expect(total(empty, t('nutrition.calories'))).toBe('0');
+
+      expect(field(await openLog(), t('nutrition.date')).props.value).toBe('2026-10-07');
+    });
+
+    it('an entry logged on another day can be found there and removed', async () => {
+      db.seed('nutrition_logs', [OATS, YESTERDAY]);
+      change(dayField(screen()), '2026-10-09');
+
+      await click(byName(screen(), t('nutritionView.delete'), 'button'));
+
+      expect(asked).toEqual([{ title: t('confirm.removeNamed', { name: 'Rice bowl' }), body: t('confirm.cannotBeUndone') }]);
+      expect(logged().map((row) => row.id)).toEqual(['log-1']);
+      expect(items(screen())).toEqual([]);
+    });
+  });
+
+  it.each(['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'])('%s has the dialog\'s Fat label and Log button and the other-day empty state in its own words', (locale) => {
+    const messages = JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
+    const english = SOURCE_MESSAGES as Record<string, string>;
+    const keys = ['nutrition.fat', 'nutritionView.log', 'nutritionView.nothingLoggedOn'];
+    expect(keys.map((key) => typeof messages[key])).toEqual(['string', 'string', 'string']);
+    expect(messages['nutritionView.nothingLoggedOn']).toContain('{date}');
+    expect(keys.filter((key) => messages[key] === english[key])).toEqual(locale === 'en-US' ? keys : []);
+    const source = readFileSync('components/meals/nutrition-view.tsx', 'utf8');
+    expect(source).toContain("<Field label={t('nutrition.fat')}>");
+    expect(source).toContain("{t('nutritionView.log')}</Button>");
   });
 
   describe('the bin on an entry', () => {
@@ -364,12 +438,13 @@ describe('the nutrition tracker', () => {
       expect(items(screen())).toEqual(['Greek yogurt']);
     });
 
-    it('CONTROL-D2A4A3539B47 Member offers every family member, and the entry is saved for the one picked', async () => {
+    it('CONTROL-D2A4A3539B47 Member offers the members who have a tab, and the screen moves to the one the entry was logged for', async () => {
       const open = await openLog();
       const member = field(open, t('nutrition.member'));
       expect(member.type).toBe('select');
       expect(member.props.value).toBe('member-1');
-      expect(options(member)).toEqual(expect.arrayContaining([['member-1', 'Ada'], ['member-2', 'Ben']]));
+      // No blank choice and no inactive member: an entry for either would be saved and shown under no tab.
+      expect(options(member)).toEqual([['member-1', 'Ada'], ['member-2', 'Ben']]);
 
       change(member, 'member-2');
       expect(field(screen(), t('nutrition.member')).props.value).toBe('member-2');
@@ -378,8 +453,9 @@ describe('the nutrition tracker', () => {
 
       expect(logged()).toHaveLength(1);
       expect(logged()[0]).toMatchObject({ item: 'Pear', member_id: 'member-2' });
-      await click(tab(screen(), 'Ben'));
-      expect(items(screen())).toEqual(['Pear']);
+      const after = screen();
+      expect(pressed(after)).toEqual([false, true]);
+      expect(items(after)).toEqual(['Pear']);
     });
 
     it('CONTROL-D4C1D9D9FFF5 Meal offers the four meals, and the entry is saved and listed under the one picked', async () => {
@@ -397,7 +473,7 @@ describe('the nutrition tracker', () => {
       expect(headings(screen())).toEqual(['Snack']);
     });
 
-    it('CONTROL-1F48B5D4CD7A Date is a date field, and the entry is saved on the day picked', async () => {
+    it('CONTROL-1F48B5D4CD7A Date is a date field, the entry is saved on the day picked, and the screen moves to that day to show it', async () => {
       const open = await openLog();
       const date = field(open, t('nutrition.date'));
       expect(date.props).toMatchObject({ type: 'date', value: TODAY });
@@ -409,6 +485,9 @@ describe('the nutrition tracker', () => {
 
       expect(logged()).toHaveLength(1);
       expect(logged()[0]).toMatchObject({ item: 'Leftover pasta', logged_on: '2026-10-08' });
+      const after = screen();
+      expect(dayField(after).props.value).toBe('2026-10-08');
+      expect(items(after)).toEqual(['Leftover pasta']);
     });
 
     it('CONTROL-8D409330F4EF Calories is a number field, saved as a whole number and added to the day\'s calories', async () => {
@@ -459,11 +538,13 @@ describe('the nutrition tracker', () => {
       expect(total(after, t('nutrition.carbsFat'))).toBe('95.3 / 6g');
     });
 
-    it('CONTROL-735A5EBA2C16 the fat field, after Carbs, takes tenths of a gram, saved as typed and added to the day\'s fat', async () => {
+    it('CONTROL-735A5EBA2C16 Fat, after Carbs, takes tenths of a gram, saved as typed and added to the day\'s fat', async () => {
       db.seed('nutrition_logs', [OATS]);
       const open = await openLog();
       const inputs = nodes(form(open).props.children as ReactNode).filter((node) => node.type === 'input');
-      const fat = inputs[inputs.indexOf(field(open, t('nutrition.carbs'))) + 1];
+      const fat = field(open, t('nutrition.fat'));
+      expect(t('nutrition.fat')).toBe('Fat');
+      expect(inputs[inputs.indexOf(field(open, t('nutrition.carbs'))) + 1]).toBe(fat);
       expect(inputs[inputs.indexOf(fat) + 1]).toBe(field(open, t('nutrition.waterMl')));
       expect(fat.props).toMatchObject({ type: 'number', step: '0.1', value: '' });
 
@@ -510,6 +591,8 @@ describe('the nutrition tracker', () => {
     it('CONTROL-7FA808F9DB49 the form\'s submit button is off until a food item is typed, and off again while the entry is being saved', async () => {
       const open = await openLog();
       const idle = submitButton(open);
+      expect(t('nutritionView.log')).toBe('Log');
+      expect(text(idle)).toBe(t('nutritionView.log'));
       expect(idle.props.disabled).toBe(true);
       fill(t('nutrition.foodItem'), '  ');
       expect(submitButton(screen()).props.disabled).toBe(true);

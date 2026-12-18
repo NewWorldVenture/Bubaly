@@ -26,7 +26,7 @@ type Log = Tables<'nutrition_logs'>;
 export function NutritionView() {
   const t = useTranslations();
   const askConfirm = useConfirm();
-  const { fmtNumber } = useFormat();
+  const { fmtNumber, fmtDate } = useFormat();
   const { familyId, userId, members, selfMember, role } = useApp();
   const { success, error: toastError } = useToast();
   const memberById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
@@ -37,6 +37,11 @@ export function NutritionView() {
   const today = clock.todayKey();
   const [member, setMember] = useState<string>(selfMember?.id ?? members[0]?.id ?? '');
   const [form, setForm] = useState(false);
+  // The day on screen: the family's today until someone picks another. An entry
+  // can be logged for any day, so any day has to be reachable — otherwise a
+  // meal logged for yesterday is saved, announced, and never seen or removable.
+  const [picked, setPicked] = useState<string | null>(null);
+  const day = picked ?? today;
 
   // nutrition_logs is not in the realtime publication (REALTIME_TABLES), so no
   // channel ever tells this screen about a write — its own included. Every
@@ -51,8 +56,8 @@ export function NutritionView() {
   // else only the entries they logged (lib/health/record-scope).
   const scope = recordScope(role, userId, memberById.get(member));
   const logs = useMemo(() => (member ? rowsInScope(rows ?? [], member, scope, userId) : rows ?? []), [rows, member, scope, userId]);
-  const todayLogs = useMemo(() => logs.filter((l) => l.logged_on === today), [logs, today]);
-  const totals = useMemo(() => dailyTotals(logs, today, member || undefined), [logs, today, member]);
+  const todayLogs = useMemo(() => logs.filter((l) => l.logged_on === day), [logs, day]);
+  const totals = useMemo(() => dailyTotals(logs, day, member || undefined), [logs, day, member]);
   const byMeal = useMemo(() => groupByMeal(todayLogs), [todayLogs]);
 
   async function remove(l: Log) {
@@ -67,6 +72,14 @@ export function NutritionView() {
     else await refresh();
   }
 
+  // Read the list back, then go to where the entry is: the member and the day
+  // it was logged for, which need not be the ones that were on screen.
+  async function showLogged(entry: { member_id: string | null; logged_on: string }) {
+    await refresh();
+    if (entry.member_id) setMember(entry.member_id);
+    setPicked(entry.logged_on === today ? null : entry.logged_on);
+  }
+
   // A genuine read failure must surface + be retryable, not silently render as an
   // empty tracker. (Missing-table/offline are already degraded to empty by the hook.)
   if (error) return <ErrorState message={t('nutritionView.couldNotLoadNutritionLogs')} onRetry={refresh} />;
@@ -76,14 +89,18 @@ export function NutritionView() {
       <PageHeader title={t('nutrition.nutritionTracker')} description={t('nutritionView.logMealsAndTrackCalories')}
         action={<Button onClick={() => setForm(true)}><Plus className="h-4 w-4" /> {t('nutrition.logFood')}</Button>} />
 
-      {/* Member tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      {/* Member tabs, and the day shown */}
+      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1">
         {members.filter((m) => m.is_active).map((m) => (
-          <button key={m.id} onClick={() => setMember(m.id)}
+          <button key={m.id} type="button" aria-pressed={member === m.id} onClick={() => setMember(m.id)}
             className={cn('flex shrink-0 items-center gap-2 rounded-full px-3 py-1.5 text-sm whitespace-nowrap transition', member === m.id ? 'bg-brand text-brand-fg' : 'bg-surface/60 hover:bg-surface')}>
             <Avatar name={m.display_name} color={m.color} size={20} /> {m.display_name}
           </button>
         ))}
+      </div>
+        <Input type="date" aria-label={t('nutrition.date')} value={day} className="w-auto shrink-0"
+          onChange={(e) => setPicked(e.target.value && e.target.value !== today ? e.target.value : null)} />
       </div>
 
       {scope === 'authored' && member && (
@@ -92,7 +109,7 @@ export function NutritionView() {
         </p>
       )}
 
-      {/* Today's totals */}
+      {/* The day's totals */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label={t('nutrition.calories')} value={fmtNumber(totals.calories)} icon={Flame} tint="text-amber-400" />
         <Stat label={t('nutrition.protein')} value={`${totals.protein_g}g`} icon={Apple} tint="text-emerald-400" />
@@ -101,7 +118,9 @@ export function NutritionView() {
       </div>
 
       {loading ? <SkeletonList /> : todayLogs.length === 0 ? (
-        <EmptyState icon={Apple} title={t('nutrition.nothingLoggedToday')} description={t('nutritionView.logAMealOrSnack')}
+        <EmptyState icon={Apple}
+          title={day === today ? t('nutrition.nothingLoggedToday') : t('nutritionView.nothingLoggedOn', { date: fmtDate(day) })}
+          description={day === today ? t('nutritionView.logAMealOrSnack') : undefined}
           action={<Button onClick={() => setForm(true)}><Plus className="h-4 w-4" /> {t('nutrition.logFood')}</Button>} />
       ) : (
         <div className="space-y-4">
@@ -124,8 +143,8 @@ export function NutritionView() {
         </div>
       )}
 
-      {form && <LogModal members={members} defaultMember={member} familyId={familyId} userId={userId} today={today}
-        onLogged={refresh} onClose={() => setForm(false)} />}
+      {form && <LogModal members={members} defaultMember={member} familyId={familyId} userId={userId} today={day}
+        onLogged={showLogged} onClose={() => setForm(false)} />}
     </div>
   );
 }
@@ -141,16 +160,20 @@ function Stat({ label, value, icon: Icon, tint }: { label: string; value: string
 
 function LogModal({ members, defaultMember, familyId, userId, today, onLogged, onClose }: {
   members: Tables<'family_members'>[]; defaultMember: string; familyId: string; userId: string;
-  /** The family's day — the default `logged_on`. */
+  /** The day on screen (the family's today unless another was picked) — the default `logged_on`. */
   today: string;
-  /** Read the list back, so the entry and the totals show it without a reload. */
-  onLogged: () => Promise<void>;
+  /** Read the list back and show the entry's member and day, so it is on screen without a reload. */
+  onLogged: (entry: { member_id: string | null; logged_on: string }) => Promise<void>;
   onClose: () => void;
 }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
   const [saving, setSaving] = useState(false);
   const [v, setV] = useState({ member_id: defaultMember, meal: 'breakfast', item: '', calories: '', protein_g: '', carbs_g: '', fat_g: '', water_ml: '', logged_on: today });
+
+  // Only a member with a tab can be picked: an entry for nobody, or for an
+  // inactive member, would be saved and then shown under no tab at all.
+  const choices = members.filter((m) => m.is_active || m.id === defaultMember);
 
   const num = (x: string) => { const n = parseFloat(x); return Number.isFinite(n) ? n : 0; };
 
@@ -165,7 +188,7 @@ function LogModal({ members, defaultMember, familyId, userId, today, onLogged, o
     }).select('id').single();
     if (error) { setSaving(false); return toastError(describeDbError(error)); }
     if (!logged) { setSaving(false); return toastError(t('errors.thatChangeWasNotSaved')); }
-    await onLogged();
+    await onLogged({ member_id: v.member_id || null, logged_on: v.logged_on });
     setSaving(false);
     success(t('nutritionView.logged'));
     onClose();
@@ -176,7 +199,7 @@ function LogModal({ members, defaultMember, familyId, userId, today, onLogged, o
       <form onSubmit={submit} className="space-y-4">
         <Field label={t('nutrition.foodItem')}>{(id) => <Input id={id} value={v.item} onChange={(e) => setV({ ...v, item: e.target.value })} placeholder={t('nutritionView.oatmealWithBerries')} required autoFocus />}</Field>
         <div className="grid grid-cols-3 gap-3">
-          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}><option value="">—</option>{members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>
+          <Field label={t('nutrition.member')}>{(id) => <Select id={id} value={v.member_id} onChange={(e) => setV({ ...v, member_id: e.target.value })}>{!defaultMember && <option value="">—</option>}{choices.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}</Select>}</Field>
           <Field label={t('nutrition.meal')}>{(id) => <Select id={id} value={v.meal} onChange={(e) => setV({ ...v, meal: e.target.value })}>{MEALS.map((m) => <option key={m} value={m}>{MEAL_META[m].label}</option>)}</Select>}</Field>
           <Field label={t('nutrition.date')}>{(id) => <Input id={id} type="date" value={v.logged_on} onChange={(e) => setV({ ...v, logged_on: e.target.value })} />}</Field>
         </div>
@@ -184,12 +207,12 @@ function LogModal({ members, defaultMember, familyId, userId, today, onLogged, o
           <Field label={t('nutrition.calories')}>{(id) => <Input id={id} type="number" value={v.calories} onChange={(e) => setV({ ...v, calories: e.target.value })} placeholder="320" />}</Field>
           <Field label={t('nutrition.protein')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.protein_g} onChange={(e) => setV({ ...v, protein_g: e.target.value })} placeholder="12" />}</Field>
           <Field label={t('nutrition.carbs')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.carbs_g} onChange={(e) => setV({ ...v, carbs_g: e.target.value })} placeholder="45" />}</Field>
-          <Field label="Fat">{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder="8" />}</Field>
+          <Field label={t('nutrition.fat')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.1" value={v.fat_g} onChange={(e) => setV({ ...v, fat_g: e.target.value })} placeholder="8" />}</Field>
         </div>
         <Field label={t('nutrition.waterMl')} hint={t('nutritionView.optional')}>{(id) => <Input id={id} type="number" value={v.water_ml} onChange={(e) => setV({ ...v, water_ml: e.target.value })} placeholder="250" />}</Field>
         <div className="flex justify-end gap-2 pt-2">
           <Button type="button" variant="outline" onClick={onClose}>{t('nutrition.cancel')}</Button>
-          <Button type="submit" loading={saving} disabled={!v.item.trim()}>Log</Button>
+          <Button type="submit" loading={saving} disabled={!v.item.trim()}>{t('nutritionView.log')}</Button>
         </div>
       </form>
     </Modal>
