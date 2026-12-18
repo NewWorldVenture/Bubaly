@@ -152,6 +152,9 @@ describe('the trip memories page', () => {
     expect(sunset).toContain('Kaanapali');
     expect(sunset).toContain(' · Ben');
     expect(sunset).toContain('Turtles at dusk');
+    // A memory's day carries its year: the 2025 and 2026 trips must not read alike.
+    expect(sunset).toContain('Aug 1, 2026');
+    expect(text(card(tree, GELATO.title))).toContain('Apr 12, 2025');
     const img = nodes(card(tree, SUNSET.title)).find((node) => node.type === 'img');
     expect(img?.props.src).toBe(`https://signed.invalid/documents/${PHOTO}`);
     expect(img?.props.alt).toBe(SUNSET.title);
@@ -236,7 +239,39 @@ describe('the trip memories page', () => {
       expect(bucket()).toContain(added[0].photo_path);
       expect(h.toasts.success).toEqual([t('tripMemoriesModule.memorySaved')]);
       expect(h.toasts.error).toEqual([]);
-      expect(dialogs(screen())).toHaveLength(0);
+      const after = screen();
+      expect(dialogs(after)).toHaveLength(0);
+      // The page shows the new memory at once, under its trip, without a reload.
+      expect(headings(after)[0]).toBe(`${MAUI.title}· 2`);
+      expect(text(card(after, 'Snorkel at Molokini'))).toContain('Molokini crater');
+    });
+
+    it('a blank title is refused out loud, and nothing is saved or uploaded', async () => {
+      await openForm();
+      typeTitle('   ');
+      change(field(screen(), t('tripMemories.photoOptional')), [{ name: 'orphan.jpg', size: 1024, type: 'image/jpeg' }]);
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([t('actions.aTitleIsRequired')]);
+      expect(h.toasts.success).toEqual([]);
+      expect(saved()).toEqual([]);
+      expect(bucket()).toEqual([]);
+      expect(dialogs(screen())).toHaveLength(1);
+    });
+
+    it('a refused save removes the photo it uploaded, so no file is left that no memory points at', async () => {
+      h.fault = (table, calls) => (table === 'trip_memories' && calls.includes('insert') ? fail : null);
+      await openForm();
+      typeTitle('Refused with a photo');
+      change(field(screen(), t('tripMemories.photoOptional')), [{ name: 'beach.jpg', size: 2048, type: 'image/jpeg' }]);
+
+      await submit(form(screen()));
+
+      expect(h.toasts.error).toEqual([describeDbError(fail)]);
+      expect(saved()).toEqual([]);
+      expect(bucket()).toEqual([]);
+      expect(dialogs(screen())).toHaveLength(1);
     });
 
     it('a memory with only a title is saved for today with nothing else', async () => {
@@ -442,6 +477,10 @@ describe('the trip memories page', () => {
       expect(bucket()).not.toContain(PHOTO);
       expect(h.toasts.success).toEqual([t('tripMemoriesModule.deleted')]);
       expect(h.toasts.error).toEqual([]);
+      // The page drops the memory at once, without a reload.
+      const after = screen();
+      expect(has(after, SUNSET.title)).toBe(false);
+      expect(has(after, GELATO.title)).toBe(true);
     });
 
     it('declining the question keeps the memory and its photo', async () => {
@@ -474,6 +513,22 @@ describe('the trip memories page', () => {
       expect(allByName(card(screen(), SUNSET.title), t('tripMemories.delete'), 'button')).toHaveLength(1);
       as('teen');
       expect(allByName(screen(), t('tripMemories.delete'), 'button')).toHaveLength(0);
+    });
+  });
+
+  describe('who may add a memory', () => {
+    // 0481 trip_memories_insert: any member but a guest adds their own memory.
+    it.each(['parent', 'adult', 'teen', 'child', 'caregiver'])('a %s is offered Add memory', (role) => {
+      as(role);
+      expect(allByName(screen(), t('tripMemories.addMemory'), 'button')).toHaveLength(1);
+    });
+
+    it('a guest, whom the database refuses, is offered no Add memory', () => {
+      seed();
+      as('guest');
+      const tree = screen();
+      expect(allByName(tree, t('tripMemories.addMemory'), 'button')).toHaveLength(0);
+      expect(has(tree, SUNSET.title)).toBe(true);
     });
   });
 });
