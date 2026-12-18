@@ -12,6 +12,7 @@ import { runLearningForFamily } from '@/lib/guardian/learning-run';
 import { runUnderLearningLease } from '@/lib/guardian/learning-lease';
 import { describeActionError, wroteNoRows } from '@/lib/supabase/errors';
 import type { Database, GuardianContext } from '@/lib/database.types';
+import { boughtBotNumberOf, provisionMemberBotNumber, releaseMemberBotNumber, type BotNumberFailure } from '@/lib/guardian/bot-number';
 
 type ActionResult<T = void> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -451,6 +452,12 @@ export async function assignGuardianPhoneAction(input: {
     }
   }
 
+  // A number Bubaly bought bills every month until it is released. Typing over
+  // it, or clearing it, would leave it billing with no bot to answer it.
+  const bought = await boughtBotNumberOf(supabase, familyId, input.member_id);
+  if (!bought.ok) return actionFailure('check the bot number', t('guardian.couldNotAssignTheGuardianPhone'), bought.error);
+  if (bought.phone && bought.phone !== phone) return { ok: false, error: t('guardianBotNumber.releaseFirst') };
+
   // Guard against assigning the same Guardian number to two members.
   if (phone) {
     const { data: clash, error: clashError } = await supabase.from('guardian_member_profiles')
@@ -693,4 +700,90 @@ export async function acknowledgeEscalationAction(escalationId: string): Promise
   }
   revalidatePath('/guardian');
   return { ok: true };
+}
+
+// ── Real bot numbers (Twilio) ────────────────────────────────────────────────
+
+/** What a parent is told for each way a purchase or release can end. */
+const BOT_NUMBER_ERROR_KEYS: Record<BotNumberFailure, string> = {
+  demo: 'guardianBotNumber.demoOnly',
+  invalid_area_code: 'guardianBotNumber.invalidAreaCode',
+  already_has_number: 'guardianBotNumber.alreadyHasNumber',
+  family_limit: 'guardianBotNumber.familyLimit',
+  none_available: 'guardianBotNumber.noneAvailable',
+  provider_error: 'guardianBotNumber.providerError',
+  save_failed: 'guardianBotNumber.saveFailed',
+  read_failed: 'guardianBotNumber.readFailed',
+  no_number: 'guardianBotNumber.noNumber',
+  not_bought_by_bubaly: 'guardianBotNumber.notBoughtByBubaly',
+};
+
+/**
+ * Buy a real Twilio number for a member's bot. Manager-only, the member must be
+ * in this family, and nothing is bought unless the owner has switched purchases
+ * on (lib/guardian/bot-number.ts). The number goes on the member's profile with
+ * its calls and texts already pointed at Guardian.
+ */
+export async function getBotNumberAction(input: { memberId: string; areaCode?: string }): Promise<ActionResult<{ phone: string }>> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  if (typeof input?.memberId !== 'string' || !input.memberId) return { ok: false, error: t('actions.familyMemberNotFound') };
+  const supabase = await createServer();
+  const familyId = ctx.active.familyId;
+
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianBotNumber.readFailed'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  const areaCode = typeof input.areaCode === 'string' ? input.areaCode.trim() : '';
+  const result = await provisionMemberBotNumber(createServiceClient(), familyId, input.memberId, areaCode || undefined);
+  if (!result.ok) return { ok: false, error: t(BOT_NUMBER_ERROR_KEYS[result.reason]) };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.bot_number_bought',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, guardian_phone: result.phoneNumber },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { phone: result.phoneNumber } };
+}
+
+/**
+ * Give a member's bought number back to Twilio. Manager-only. The number leaves
+ * the profile only once Twilio confirms it is gone, and a number Bubaly did not
+ * buy for this member is never released.
+ */
+export async function releaseBotNumberAction(input: { memberId: string }): Promise<ActionResult<{ phone: string }>> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  if (!isManager(ctx.active.role)) return guardianForbidden();
+  if (typeof input?.memberId !== 'string' || !input.memberId) return { ok: false, error: t('actions.familyMemberNotFound') };
+  const supabase = await createServer();
+  const familyId = ctx.active.familyId;
+
+  const member = await memberIsInFamily(supabase, familyId, input.memberId);
+  if (!member.ok) return actionFailure('check the Guardian member', t('guardianBotNumber.readFailed'), member.error);
+  if (!member.found) return { ok: false, error: t('actions.familyMemberNotFound') };
+
+  const result = await releaseMemberBotNumber(createServiceClient(), familyId, input.memberId);
+  if (!result.ok) return { ok: false, error: t(BOT_NUMBER_ERROR_KEYS[result.reason]) };
+
+  await logGuardianAudit({
+    family_id: familyId,
+    actor_user_id: ctx.user.id,
+    actor: 'parent',
+    action: 'profile.bot_number_released',
+    entity_type: 'guardian_member_profiles',
+    detail: { member_id: input.memberId, guardian_phone: result.phoneNumber },
+  });
+
+  revalidatePath('/guardian/settings');
+  revalidatePath('/guardian');
+  return { ok: true, data: { phone: result.phoneNumber } };
 }

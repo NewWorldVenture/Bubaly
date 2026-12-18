@@ -347,7 +347,7 @@ export async function POST(req: NextRequest) {
         : (responseText || tr('screen.thankYouILlPass'))),
       twimlRecord({
         action: `${BASE_URL}/api/guardian/status/voicemail?commId=${sess.communication_id ?? ''}`,
-        text: 'Please leave your message after the tone. Press any key when done.',
+        text: 'Please leave your message after the tone. It will be recorded. Press any key when done.',
         maxLength: 120,
       }),
     ));

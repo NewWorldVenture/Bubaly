@@ -2,6 +2,7 @@
 // The AI acts as an executive-assistant receptionist for the family.
 
 import type { MemberProfile } from './pipeline';
+import { withRecordingNotice } from './recording-notice';
 import { SCREENING_INTENTS, type MemberStage, type ScreeningIntent } from './handoff';
 import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
@@ -202,16 +203,16 @@ export async function screeningTurn(params: {
  */
 export function buildInitialGreeting(profile: MemberProfile | null, memberName: string, familyName: string): string {
   const persona = profile?.ai_persona_name ?? 'Bubaly';
-  if (profile?.ai_greeting_template) return profile.ai_greeting_template;
-  return `Hello! You've reached the ${familyName} family. I'm ${persona}, the AI assistant for ${memberName}. Who am I speaking with, and how can I help you today?`;
+  if (profile?.ai_greeting_template) return withRecordingNotice(profile.ai_greeting_template);
+  return withRecordingNotice(`Hello! You've reached the ${familyName} family. I'm ${persona}, the AI assistant for ${memberName}. Who am I speaking with, and how can I help you today?`);
 }
 
 /**
  * Generate a voicemail prompt.
  */
 export function buildVoicemailPrompt(profile: MemberProfile | null, memberName: string): string {
-  if (profile?.voicemail_greeting) return profile.voicemail_greeting;
-  return `You've reached ${memberName}. I'm not available right now, but please leave your name and message after the tone and I'll get back to you as soon as possible. Thank you!`;
+  if (profile?.voicemail_greeting) return withRecordingNotice(profile.voicemail_greeting);
+  return withRecordingNotice(`You've reached ${memberName}. I'm not available right now, but please leave your name and message after the tone and I'll get back to you as soon as possible. Thank you!`);
 }
 
 /**

@@ -6,6 +6,8 @@ import { createServer } from '@/lib/supabase/server';
 import { RoutingSettings } from '@/components/guardian/routing-settings';
 import { GuardianNumberForm } from '@/components/guardian/guardian-number-form';
 import { ScreeningPreferences } from '@/components/guardian/screening-preferences';
+import { BotNumbers, type BotNumberMember } from '@/components/guardian/bot-numbers';
+import { BOT_NUMBER_JOURNAL_ENTITY, botNumberPurchasesEnabled, botNumberReleasesEnabled, wasBoughtByBubaly, type BotNumberJournalRow } from '@/lib/guardian/bot-number';
 import type { ScreeningFamily, ScreeningMember, ScreeningStage } from '@/components/guardian/screening-preferences';
 import { isManager } from '@/lib/constants/roles';
 import { ErrorState } from '@/components/ui/states';
@@ -33,7 +35,7 @@ export default async function GuardianSettingsPage() {
   // error itself is kept, because the branch below turns on it.
   const role = ctx.active.role;
   const manages = isManager(role);
-  const [{ data: profile, error: profileError }, { data: member }, familyMembersRead, familyProfilesRead] = await Promise.all([
+  const [{ data: profile, error: profileError }, { data: member }, familyMembersRead, familyProfilesRead, botNumberJournalRead] = await Promise.all([
     // Same cast, same erasure — see the note in guardian/contacts.
     settle<{ data: Record<string, unknown> | null; error: { message: string } | null }>(supabase.from('guardian_member_profiles')
       .select('*')
@@ -57,8 +59,18 @@ export default async function GuardianSettingsPage() {
       : null,
     manages
       ? settle<{ data: unknown; error: unknown }>(supabase.from('guardian_member_profiles')
-        .select('member_id, known_contacts_reach_directly, teen_unknown_callers_may_connect')
+        .select('member_id, known_contacts_reach_directly, teen_unknown_callers_may_connect, guardian_phone')
         .eq('family_id', familyId))
+      : null,
+    // Which bot numbers Bubaly bought (and so may release): the purchase
+    // journal in lib/guardian/bot-number.ts. Manager-only, like the reads above.
+    manages
+      ? settle<{ data: unknown; error: unknown }>(supabase.from('guardian_audit_log')
+        .select('entity_id, action, detail, created_at')
+        .eq('family_id', familyId)
+        .eq('entity_type', BOT_NUMBER_JOURNAL_ENTITY)
+        .order('created_at', { ascending: false })
+        .limit(1000))
       : null,
   ]);
 
@@ -104,6 +116,7 @@ export default async function GuardianSettingsPage() {
     guardianPhone,
   };
   const screeningFamily = manages ? familyScreening(memberId, familyMembersRead, familyProfilesRead) : null;
+  const botNumberMembers = manages ? familyBotNumbers(memberId, familyMembersRead, familyProfilesRead, botNumberJournalRead) : null;
 
   const profileSource: RoutingProfileSource = profile
     ? { status: 'ok', profile: profile as unknown as RoutingProfile }
@@ -119,6 +132,14 @@ export default async function GuardianSettingsPage() {
         initialPhone={guardianPhone}
         twilioEnabled={twilioEnabled}
       />
+
+      {botNumberMembers && (
+        <BotNumbers
+          members={botNumberMembers}
+          purchasesEnabled={botNumberPurchasesEnabled()}
+          releasesEnabled={botNumberReleasesEnabled()}
+        />
+      )}
 
       <ScreeningPreferences self={screeningSelf} family={screeningFamily} />
 
@@ -191,4 +212,40 @@ function familyScreening(
       };
     });
   return { status: 'ok', members };
+}
+
+/**
+ * Everyone in the family who can have a bot (the viewer included, guests not),
+ * with their bot number and whether Bubaly bought it. Null when any read failed:
+ * the card is left out rather than offering to buy a number for a member whose
+ * number was simply not read.
+ */
+function familyBotNumbers(
+  selfId: string,
+  membersRead: { data: unknown; error: unknown } | null,
+  profilesRead: { data: unknown; error: unknown } | null,
+  journalRead: { data: unknown; error: unknown } | null,
+): BotNumberMember[] | null {
+  if (!membersRead || !profilesRead || !journalRead || membersRead.error || profilesRead.error || journalRead.error
+    || !Array.isArray(membersRead.data) || !Array.isArray(profilesRead.data) || !Array.isArray(journalRead.data)) {
+    if (journalRead?.error) console.error('[guardian/settings] bot number journal read failed', { error: journalRead.error });
+    return null;
+  }
+  type Row = { id?: unknown; display_name?: unknown; role?: unknown; is_active?: unknown };
+  type ProfileRow = { member_id?: unknown; guardian_phone?: unknown };
+  const phones = new Map((profilesRead.data as ProfileRow[]).map((p) => [p.member_id, typeof p.guardian_phone === 'string' && p.guardian_phone ? p.guardian_phone : null]));
+  const journal = journalRead.data as BotNumberJournalRow[];
+  return (membersRead.data as Row[])
+    .filter((m) => typeof m.id === 'string' && m.is_active !== false && m.role !== 'guest')
+    .sort((a, b) => (a.id === selfId ? -1 : b.id === selfId ? 1 : 0))
+    .map((m) => {
+      const id = m.id as string;
+      const phone = phones.get(id) ?? null;
+      return {
+        id,
+        name: typeof m.display_name === 'string' && m.display_name ? m.display_name : '—',
+        phone,
+        bought: wasBoughtByBubaly(journal, id, phone),
+      };
+    });
 }

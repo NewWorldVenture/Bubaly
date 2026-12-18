@@ -84,8 +84,12 @@ settings card tells people to test by calling from another phone.
 
 ## Phone providers and costs (US, December 2026)
 
-Nothing has been bought. Bot numbers stay demo numbers until the product owner
-chooses a provider and approves the cost.
+The product owner chose Twilio, with demo numbers for now. Nothing has been
+bought. The Twilio hookup is built and stays off until the owner adds the keys
+and turns purchases on: see
+[TWILIO_SETUP_FOR_BOT_NUMBERS.md](TWILIO_SETUP_FOR_BOT_NUMBERS.md) for the
+exact steps and the prices Guardian actually pays (speech recognition,
+voices, recording, texts and texting registration).
 
 | Option | Number | Calls | Notes |
 | --- | --- | --- | --- |
@@ -100,8 +104,9 @@ talks. Model calls are extra.
 ## Legal points
 
 - **Recording consent.** About a dozen US states need everyone on a call to
-  agree to recording. Guardian records voicemail; the greeting should say the
-  call may be recorded before recording starts.
+  agree to recording. Every screening greeting and voicemail prompt now opens
+  with "This call may be recorded and transcribed.", and a family's own
+  greeting can't remove it.
 - **Saying it's an AI.** The bot already says it is an AI assistant and never
   claims to be a person.
 - **Calling and texting out.** Outbound robocalls and marketing texts fall
@@ -113,10 +118,12 @@ talks. Model calls are extra.
 
 ## Not done yet
 
-- **Texts reaching the right person.** `lib/guardian/message-screen.ts` decides
-  texts and email the same way as calls, but the live text lane still notifies
-  the whole family. Wiring it needs per-recipient notifications, a matching
-  completion check, and the routing inputs saved with the text's decision.
+- **Texts for teens.** A text to a member's bot now alerts only the right
+  person, under the same rules as calls (`lib/guardian/sms-routing.ts`). One
+  difference: a teen sees an unknown sender's text only when "unknown callers
+  may reach me" is on; otherwise the parents are told.
+- **Who can read a text's body.** Only notifications are routed. The stored
+  text keeps its existing access rules.
 - **Email.** `screenInboundEmail` is ready for the email-linking work to call
   once a member's mailbox is linked.
 - **Model choice.** Guardian's screening calls Anthropic or OpenAI keys

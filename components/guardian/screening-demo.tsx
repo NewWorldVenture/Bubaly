@@ -51,7 +51,7 @@ export function ScreeningDemo({ runs, family, t }: { runs: DemoRun[]; family: re
           <Users className="h-4 w-4" />
           {t('guardianDemo.familyHeading')}
         </h2>
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {family.map((m) => (
             <li key={m.id} className="rounded-xl border border-border bg-elevated px-3 py-2">
               <p className="text-sm font-medium">

@@ -7,6 +7,7 @@ import { getTranslations } from '@/lib/i18n/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { runDecisionPipeline } from '@/lib/guardian/pipeline';
 import { buildInitialGreeting, buildVoicemailPrompt } from '@/lib/guardian/ai-screen';
+import { withRecordingNotice } from '@/lib/guardian/recording-notice';
 import {
   wrapTwiml, twimlSay, twimlGather, twimlRecord, twimlDial, twimlHangup,
   lookupCallerName,
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
     return finish(wrapTwiml(
       twimlRecord({
         action: `${BASE_URL}/api/guardian/status/voicemail`,
-        text: 'Hello! Please leave a message and we’ll get back to you.',
+        text: withRecordingNotice('Hello! Please leave a message and we’ll get back to you.'),
         maxLength: 120,
       }),
     ));
