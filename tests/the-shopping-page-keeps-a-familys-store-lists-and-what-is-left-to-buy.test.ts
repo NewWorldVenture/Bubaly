@@ -15,7 +15,8 @@
 // app context, toast, the locale provider and the UI primitives.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { SOURCE_MESSAGES, getMessages } from '@/lib/i18n/messages';
+import { groceryCategoryLabel } from '@/lib/i18n/grocery-category';
 import { pluralize, translate } from '@/lib/i18n/translate';
 import { describeDbError } from '@/lib/supabase/errors';
 import { RETAILERS, itemSearchUrl } from '@/lib/grocery/retailers';
@@ -25,6 +26,8 @@ import { allByName, byName, change, click, form, has, nodes, render, settle, sub
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
+/** The language the page is read in, and every question `useConfirm()` was asked. */
+const reader = vi.hoisted(() => ({ locale: 'en-US' as 'en-US' | 'de-DE', asked: [] as Record<string, unknown>[] }));
 const actions = vi.hoisted(() => ({
   add: vi.fn(), setChecked: vi.fn(), remove: vi.fn(), clearChecked: vi.fn(), recordTrip: vi.fn(),
 }));
@@ -34,8 +37,24 @@ vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/m
 vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
-vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+// The harness's confirm, which also keeps what was asked, so a test can read the question the family saw.
+vi.mock('@/components/ui/confirm', () => {
+  const ask = async (request: Record<string, unknown>) => { reader.asked.push(request); return h.confirmAnswer; };
+  return { useConfirm: () => ask };
+});
+// The harness's locale provider, reading the REAL catalogue of whichever language the test picked (en-US unless it says otherwise).
+vi.mock('@/components/i18n/locale-provider', async () => {
+  const base = (await import('./helpers/module-harness')).localeProviderModule(h);
+  const catalogues = await import('@/lib/i18n/messages');
+  const lookup = await import('@/lib/i18n/translate');
+  return {
+    ...base,
+    useTranslations: () => (key: string, params?: Record<string, string | number>) =>
+      lookup.translate(catalogues.getMessages(reader.locale), key, params),
+    usePlural: () => (key: string, count: number, params?: Record<string, string | number>) =>
+      lookup.pluralize(catalogues.getMessages(reader.locale), reader.locale, key, count, params),
+  };
+});
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/modal', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/components/ui/input', async () => (await import('./helpers/module-harness')).ui);
@@ -63,6 +82,10 @@ vi.mock('@/app/(app)/dashboard/grocery/actions', () => ({
 const { ShoppingModule } = await import('@/components/modules/shopping-module');
 
 const t = (key: string, params?: Record<string, string | number>) => translate(SOURCE_MESSAGES, key, params);
+const plural = (key: string, count: number) => pluralize(SOURCE_MESSAGES, 'en-US', key, count);
+const DE = getMessages('de-DE');
+const tDe = (key: string, params?: Record<string, string | number>) => translate(DE, key, params);
+const pluralDe = (key: string, count: number) => pluralize(DE, 'de-DE', key, count);
 const fail = { code: 'XX000', message: 'database unavailable' };
 const failed = describeDbError(fail);
 
@@ -126,6 +149,7 @@ beforeEach(() => {
   h.db = gated(db);
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null;
   h.toasts = { success: [], error: [] }; h.confirmAnswer = true; h.timeZone = 'UTC';
+  reader.locale = 'en-US'; reader.asked = [];
 
   // The server actions, standing in at the network boundary: each does to the
   // database what the real one reports having done, so the screen's re-read
@@ -402,18 +426,18 @@ describe('the shopping page', () => {
     it('CONTROL-4BD1CD51B4A4 typing in the search box narrows the list to the items that match, whatever the case', async () => {
       seedShop();
       const tree = await screen();
-      const search = byPlaceholder(tree, 'Search…');
+      const search = byPlaceholder(tree, t('shoppingModule.searchPlaceholder'));
       expect(search.props.value).toBe('');
       expect(search.props.inputMode).toBe('search');
 
       change(search, 'APPL');
       const narrowed = await screen();
-      expect(byPlaceholder(narrowed, 'Search…').props.value).toBe('APPL');
+      expect(byPlaceholder(narrowed, t('shoppingModule.searchPlaceholder')).props.value).toBe('APPL');
       expect(shown(narrowed, 'Apples')).toBe(true);
       expect(shown(narrowed, 'Milk')).toBe(false);
       expect(shown(narrowed, 'Bread')).toBe(false);
 
-      change(byPlaceholder(narrowed, 'Search…'), 'r');
+      change(byPlaceholder(narrowed, t('shoppingModule.searchPlaceholder')), 'r');
       const other = await screen();
       expect(shown(other, 'Bread')).toBe(true);
       expect(shown(other, 'Rice')).toBe(true);
@@ -425,7 +449,7 @@ describe('the shopping page', () => {
       const tree = await screen();
       expect(allByName(tree, t('a11y.clearSearch'), 'button')).toHaveLength(0);
 
-      change(byPlaceholder(tree, 'Search…'), 'milk');
+      change(byPlaceholder(tree, t('shoppingModule.searchPlaceholder')), 'milk');
       const narrowed = await screen();
       expect(shown(narrowed, 'Apples')).toBe(false);
       const clear = byName(narrowed, t('a11y.clearSearch'), 'button');
@@ -433,10 +457,121 @@ describe('the shopping page', () => {
 
       await click(clear);
       const whole = await screen();
-      expect(byPlaceholder(whole, 'Search…').props.value).toBe('');
+      expect(byPlaceholder(whole, t('shoppingModule.searchPlaceholder')).props.value).toBe('');
       expect(shown(whole, 'Apples')).toBe(true);
       expect(shown(whole, 'Milk')).toBe(true);
       expect(allByName(whole, t('a11y.clearSearch'), 'button')).toHaveLength(0);
+    });
+
+    it('a search that matches nothing says nothing matches, and does not call a list with items on it empty', async () => {
+      seedShop();
+      const tree = await screen();
+      change(byPlaceholder(tree, t('shoppingModule.searchPlaceholder')), 'zzz');
+      const none = await screen();
+      expect(has(none, t('shoppingModule.noMatchesTitle', { query: 'zzz' }))).toBe(true);
+      expect(has(none, 'Nothing on this list matches “zzz”')).toBe(true);
+      expect(has(none, t('shoppingModule.noMatchesBody'))).toBe(true);
+      expect(has(none, t('shopping.listIsEmpty'))).toBe(false);
+      expect(has(none, t('shoppingModule.addItemsBelowToGet'))).toBe(false);
+      // The five items are still on the list: the progress beside the message says so.
+      expect(has(none, '2/5')).toBe(true);
+      expect(shown(none, 'Milk')).toBe(false);
+
+      // Clearing the search brings the list back and takes the message away.
+      await click(byName(none, t('a11y.clearSearch'), 'button'));
+      const whole = await screen();
+      expect(shown(whole, 'Milk')).toBe(true);
+      expect(has(whole, t('shoppingModule.noMatchesBody'))).toBe(false);
+    });
+
+    it('a list with nothing on it says it is empty, with or without a search typed', async () => {
+      db.seed('grocery_lists', [PHARMACY]);
+      const tree = await screen();
+      expect(has(tree, t('shopping.listIsEmpty'))).toBe(true);
+      expect(has(tree, t('shoppingModule.addItemsBelowToGet'))).toBe(true);
+      expect(has(tree, t('shoppingModule.noMatchesBody'))).toBe(false);
+
+      change(byPlaceholder(tree, t('shoppingModule.searchPlaceholder')), 'zzz');
+      const searched = await screen();
+      expect(has(searched, t('shopping.listIsEmpty'))).toBe(true);
+      expect(has(searched, t('shoppingModule.noMatchesBody'))).toBe(false);
+    });
+
+    it('the search box and the quick-add box are named for a screen reader, not only by a placeholder', async () => {
+      seedShop();
+      const tree = await screen();
+      const search = byName(tree, t('shoppingModule.searchThisList'), 'input');
+      expect(search.props['aria-label']).toBe('Search this list');
+      expect(search).toBe(byPlaceholder(tree, t('shoppingModule.searchPlaceholder')));
+      const add = byName(tree, t('shoppingModule.itemToAdd'), 'input');
+      expect(add.props['aria-label']).toBe('Item to add');
+      expect(add).toBe(byPlaceholder(tree, t('shopping.addItem')));
+    });
+  });
+
+  describe('counts and labels in the reader’s language', () => {
+    const sidebarLine = (tree: ReactNode, list: string) => text(byName(tree, new RegExp(list), 'button'));
+    const categoryLine = (tree: ReactNode, label: string) => {
+      const found = nodes(tree).find((node) => node.type === 'button' && text(node).startsWith(label));
+      if (!found) throw new Error(`no category ${label}`);
+      return text(found);
+    };
+
+    it('one item is “1 item”, in the sidebar, on the category heading and on the Clear button', async () => {
+      db.seed('grocery_lists', [PHARMACY]);
+      db.seed('grocery_items', [ASPIRIN]);
+      const tree = await screen();
+      expect(sidebarLine(tree, 'Pharmacy')).toBe('💊Pharmacy1 item');
+      expect(categoryLine(tree, 'Personal Care')).toBe('Personal Care1 item');
+      expect(text(tree)).not.toMatch(/1 items/);
+
+      await click(byName(itemRowOnScreen(tree, 'Aspirin').props.children as ReactNode, t('uiText.checkItem'), 'button'));
+      const ticked = await screen();
+      expect(categoryLine(ticked, 'Personal Care')).toBe('Personal Care1 item1 done');
+      expect(text(byName(ticked, /^Clear/, 'button')).trim()).toBe('Clear 1 done');
+    });
+
+    it('several items are counted in the plural', async () => {
+      seedShop();
+      const tree = await screen();
+      expect(sidebarLine(tree, 'Costco run')).toBe('🏪Costco run5 items');
+      // Only the open list shows a count.
+      expect(sidebarLine(tree, 'Pharmacy')).toBe('💊Pharmacy');
+      expect(text(byName(tree, /^Clear/, 'button')).trim()).toBe('Clear 2 done');
+    });
+
+    it('a family reading in German sees the counts, the search box and the Add button in German', async () => {
+      reader.locale = 'de-DE';
+      seedShop();
+      const tree = await screen();
+      expect(sidebarLine(tree, 'Costco run')).toBe('🏪Costco run5 Artikel');
+      expect(text(byName(tree, new RegExp(`${pluralDe('shoppingModule.clearDone', 2)}$`), 'button')).trim()).toBe('2 erledigte Artikel entfernen');
+      const pantry = groceryCategoryLabel(tDe, 'Pantry');
+      expect(categoryLine(tree, pantry)).toBe(`${pantry}2 Artikel2 erledigt`);
+      const search = byPlaceholder(tree, 'Suchen…');
+      expect(search.props['aria-label']).toBe('Diese Liste durchsuchen');
+      const box = byPlaceholder(tree, tDe('shopping.addItem'));
+      expect(box.props['aria-label']).toBe('Artikel zum Hinzufügen');
+      // No English count is left on the screen.
+      expect(text(tree)).not.toMatch(/\d+ items?\b|\d+ done\b/);
+
+      change(box, 'Joghurt');
+      const typed = await screen();
+      expect(text(submitButton(typed))).toBe('Hinzufügen');
+
+      change(byPlaceholder(typed, 'Suchen…'), 'zzz');
+      const none = await screen();
+      expect(has(none, 'Nichts auf dieser Liste passt zu „zzz“')).toBe(true);
+      expect(has(none, tDe('shopping.listIsEmpty'))).toBe(false);
+    });
+
+    it('a single item on a German list is counted in the singular form', async () => {
+      reader.locale = 'de-DE';
+      db.seed('grocery_lists', [PHARMACY]);
+      db.seed('grocery_items', [{ ...ASPIRIN, is_checked: true }]);
+      const tree = await screen();
+      expect(text(byName(tree, new RegExp(`${pluralDe('shoppingModule.clearDone', 1)}$`), 'button')).trim()).toBe('1 erledigten Artikel entfernen');
+      expect(sidebarLine(tree, 'Pharmacy')).toBe('💊Pharmacy1 Artikel');
     });
   });
 
@@ -540,7 +675,8 @@ describe('the shopping page', () => {
       const tree = await screen();
       const dairy = categoryButton(tree, 'Dairy & Eggs');
       expect(text(dairy)).toContain('2');
-      expect(text(categoryButton(tree, 'Pantry'))).toContain('2 done');
+      expect(text(categoryButton(tree, 'Pantry'))).toBe(`Pantry${plural('shoppingModule.itemCount', 2)}${plural('shoppingModule.doneCount', 2)}`);
+      expect(text(dairy)).toBe(`Dairy & Eggs${plural('shoppingModule.itemCount', 2)}`);
 
       await click(dairy);
       const folded = await screen();
@@ -742,7 +878,7 @@ describe('the shopping page', () => {
       const typed = await screen();
       const add = submitButton(typed);
       expect(buttonsIn(typed)).toEqual([add]);
-      expect(text(add)).toBe('Add');
+      expect(text(add)).toBe(t('a11y.add'));
       expect(add.props.type).toBe('submit');
       expect(add.props.disabled).toBe(false);
 
@@ -850,6 +986,27 @@ describe('the shopping page', () => {
       expect(text(label[0])).toBe(t('shopping.quickStartFromStore'));
       expect(presets(open).map((node) => text(node))).toEqual(
         ['🛒Grocery', '🏪Costco', '🟡Walmart', '🎯Target', '🌿Whole Foods', '📦Amazon Fresh', "🌺Trader Joe's", '📝Custom']);
+    });
+
+    it('the chosen store preset and the chosen icon are announced as pressed, and only those', async () => {
+      seedShop();
+      const open = await openNew();
+      const pressed = (buttons: Node[]) => buttons.filter((node) => node.props['aria-pressed'] === true).map((node) => text(node));
+      // Every one of them says whether it is the pick, so a screen reader hears a toggle and not a plain button.
+      expect(presets(open).map((node) => typeof node.props['aria-pressed'])).toEqual(Array(8).fill('boolean'));
+      expect(fieldButtons(open, t('shopping.icon')).map((node) => typeof node.props['aria-pressed'])).toEqual(Array(10).fill('boolean'));
+      expect(pressed(presets(open))).toEqual(['🛒Grocery']);
+      expect(pressed(fieldButtons(open, t('shopping.icon')))).toEqual(['🛒']);
+
+      await click(preset(open, 'Whole Foods'));
+      const picked = await screen();
+      expect(pressed(presets(picked))).toEqual(['🌿Whole Foods']);
+      expect(pressed(fieldButtons(picked, t('shopping.icon')))).toEqual(['🌿']);
+
+      await click(fieldButtons(picked, t('shopping.icon'))[9]);
+      const iconed = await screen();
+      expect(pressed(fieldButtons(iconed, t('shopping.icon')))).toEqual(['🐾']);
+      expect(pressed(presets(iconed))).toEqual(['🌿Whole Foods']);
     });
 
     it('CONTROL-118FA024D5D9 a store preset fills in the name and icon and files the list under that store', async () => {
@@ -1038,7 +1195,11 @@ describe('the shopping page', () => {
       const icons = fieldButtons(open, t('shopping.icon'));
       expect(icons.map((node) => text(node))).toEqual(['🛒', '🏪', '🎯', '📦', '🌿', '🌺', '🏠', '🍕', '💊', '🐾']);
       expect(icons.map((node) => node.props.type)).toEqual(Array(10).fill('button'));
+      // The list's own icon is the pressed one, until another is picked.
+      expect(icons.filter((node) => node.props['aria-pressed'] === true).map((node) => text(node))).toEqual(['🏪']);
+      expect(icons.map((node) => typeof node.props['aria-pressed'])).toEqual(Array(10).fill('boolean'));
       await click(icons[7]);
+      expect(fieldButtons(await screen(), t('shopping.icon')).filter((node) => node.props['aria-pressed'] === true).map((node) => text(node))).toEqual(['🍕']);
       await submit(form(await screen()));
 
       expect(listRow('list-costco')).toMatchObject({ name: 'Costco run', list_icon: '🍕' });
@@ -1055,6 +1216,12 @@ describe('the shopping page', () => {
       await click(archive);
       await settle();
 
+      // It asked first, naming the list and saying it does not come back.
+      expect(reader.asked).toEqual([{
+        title: 'Archive “Costco run”?',
+        body: t('shoppingModule.archiveBody'),
+        confirmLabel: t('shopping.archive'),
+      }]);
       expect(typeof listRow('list-costco')!.archived_at).toBe('string');
       expect(Number.isNaN(Date.parse(String(listRow('list-costco')!.archived_at)))).toBe(false);
       expect(listRow('list-pharmacy')!.archived_at).toBeNull();
@@ -1075,6 +1242,24 @@ describe('the shopping page', () => {
       expect(listRow('list-pharmacy')!.archived_at).toBeNull();
       expect(h.toasts.success).toHaveLength(1);
       expect(heading(await screen())).toEqual([t('shopping.myLists'), 'Pharmacy']);
+    });
+
+    it('Archive asks before it archives, and a family that says no keeps the list and the open dialog', async () => {
+      seedShop();
+      h.confirmAnswer = false;
+      await click(byName(await openEdit(), t('shopping.archive'), 'button'));
+      await settle();
+
+      expect(reader.asked).toHaveLength(1);
+      expect(reader.asked[0].title).toBe(t('shoppingModule.archiveNamed', { name: 'Costco run' }));
+      expect(reader.asked[0].body).toBe('The list and everything on it will disappear from your lists. Bubaly has no way to bring an archived list back.');
+      expect(listRow('list-costco')!.archived_at).toBeNull();
+      expect(h.calls.some((call) => call.table === 'grocery_lists' && call.calls.includes('update'))).toBe(false);
+      expect(h.toasts).toEqual({ success: [], error: [] });
+      const after = await screen();
+      expect(dialogTitles(after)).toEqual([t('shopping.editList')]);
+      expect(heading(after)).toEqual([t('shopping.myLists'), 'Costco run']);
+      expect(shown(after, 'Milk')).toBe(true);
     });
 
     it('CONTROL-2798D8B6E321 Cancel in the edit dialog closes it without saving', async () => {
