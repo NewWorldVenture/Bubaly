@@ -234,6 +234,79 @@ describe('the sports hub', () => {
       expect(has(screen(), t('sports.noUpcomingEvents'))).toBe(false);
     });
 
+    // Seven events ahead, a day apart from the 11th, then one in three weeks.
+    const BUSY = [
+      ...Array.from({ length: 7 }, (_, i) => ({ id: `busy-${i + 1}`, title: `Match ${i + 1}`, starts_at: `2026-10-${11 + i}T18:00:00+00:00` })),
+      { id: 'busy-8', title: 'Season final', starts_at: '2026-10-31T18:00:00+00:00' },
+    ];
+    const titles = (tree: ReactNode) => eventRows(tree).map((row) => row[0].replace('🏆', ''));
+    const ALL_TITLES = ['Match 1', 'Match 2', 'Match 3', 'Match 4', 'Match 5', 'Match 6', 'Match 7', 'Season final'];
+
+    it('Overview lists the first five events with a "Show all" toggle that names how many there are', async () => {
+      db.seed('sports_events', BUSY);
+      const first = screen();
+      expect(titles(first)).toEqual(ALL_TITLES.slice(0, 5));
+      const more = byName(first, t('listToggle.showAll', { n: 8 }), 'button');
+      expect(text(more)).toBe('Show all 8');
+      expect(more.props['aria-expanded']).toBe(false);
+
+      await click(more);
+
+      const open = screen();
+      expect(titles(open)).toEqual(ALL_TITLES);
+      expect(allByName(open, t('listToggle.showAll', { n: 8 }), 'button')).toEqual([]);
+      const fewer = byName(open, t('listToggle.showFewer'), 'button');
+      expect(fewer.props['aria-expanded']).toBe(true);
+
+      // An event past the fifth can be deleted now that it has a row.
+      await click(byName(open, t('sportsModule.deleteEventTitle', { title: 'Match 7' }), 'button'));
+      expect(db.table('sports_events').map((row) => row.id)).not.toContain('busy-7');
+      expect(titles(screen())).toEqual(ALL_TITLES.filter((title) => title !== 'Match 7'));
+
+      await click(byName(screen(), t('listToggle.showFewer'), 'button'));
+      expect(titles(screen())).toEqual(ALL_TITLES.slice(0, 5));
+    });
+
+    it('with five events or fewer there is nothing more to show, so no toggle', () => {
+      db.seed('sports_events', BUSY.slice(0, 5));
+      const tree = screen();
+      expect(titles(tree)).toEqual(ALL_TITLES.slice(0, 5));
+      expect(allByName(tree, /^Show all/, 'button')).toEqual([]);
+      expect(allByName(tree, t('listToggle.showFewer'), 'button')).toEqual([]);
+    });
+
+    it('the Schedule tab is the full schedule: every event ahead, with no toggle', async () => {
+      db.seed('sports_events', BUSY);
+      await click(tab(screen(), 'sportsModule.schedule'));
+      const tree = screen();
+      expect(titles(tree)).toEqual(ALL_TITLES);
+      expect(allByName(tree, /^Show all/, 'button')).toEqual([]);
+      expect(allByName(tree, t('listToggle.showFewer'), 'button')).toEqual([]);
+    });
+
+    const stat = (tree: ReactNode) => {
+      const tile = withClass(nodes(tree), 'stat-card').find((node) => has(node, t('sports.upcomingEvents')));
+      if (!tile) throw new Error('no Upcoming Events stat');
+      return text(tile);
+    };
+
+    it('the Upcoming Events stat captioned "Next 14 days" counts the events in the next 14 days', () => {
+      expect(t('familySports.next14Days')).toBe('Next 14 days');
+      // Now is Oct 10, 15:00 UTC. Seven fall inside the window; the final on the 31st does not.
+      db.seed('sports_events', [...BUSY, { id: 'past', title: 'Last week', starts_at: '2026-10-03T18:00:00+00:00' }]);
+      expect(stat(screen())).toBe('7Upcoming EventsNext 14 days');
+    });
+
+    it('the 14 days are counted from now: an event 14 days ahead to the minute is listed but not counted', () => {
+      // Now is Oct 10, 15:00 UTC, so the window closes on the 24th at 15:00 UTC.
+      db.seed('sports_events', [
+        { id: 'in', title: 'Just inside', starts_at: '2026-10-24T14:59:00+00:00' },
+        { id: 'out', title: 'Just outside', starts_at: '2026-10-24T15:00:00+00:00' },
+      ]);
+      expect(stat(screen())).toBe('1Upcoming EventsNext 14 days');
+      expect(titles(screen())).toEqual(['Just inside', 'Just outside']);
+    });
+
     it('CONTROL-78234F2BD75D the row button, named for the event, deletes that event once confirmed and reports a refusal', async () => {
       db.seed('sports_events', [PRACTICE, HOME_GAME]);
       const name = t('sportsModule.deleteEventTitle', { title: 'Evening practice' });
@@ -821,6 +894,53 @@ describe('the sports hub', () => {
       await click(saveButton(GAME_DIALOG));
 
       expect(db.table('game_results')[0]).toMatchObject({ notes: 'Went to overtime' });
+      // The note is shown on the result's own line, under its team and date.
+      expect(card(screen(), t('sports.recentResults'))).toContain('WHawks vs Storm FCBasketball · Oct 3Went to overtime0-0');
+    });
+
+    it('the Result follows the two scores typed until the member picks one', async () => {
+      await startGame();
+      const shown = () => field(dialog(screen(), GAME_DIALOG), t('sports.result')).props.value;
+      // One score is not a result yet.
+      enter(GAME_DIALOG, t('sports.ourScore'), '1');
+      expect(shown()).toBe('win');
+      enter(GAME_DIALOG, t('sports.theirScore'), '4');
+      expect(shown()).toBe('loss');
+      enter(GAME_DIALOG, t('sports.ourScore'), '4');
+      expect(shown()).toBe('tie');
+      enter(GAME_DIALOG, t('sports.ourScore'), '10');
+      expect(shown()).toBe('win');
+      enter(GAME_DIALOG, t('sports.ourScore'), '1');
+      expect(shown()).toBe('loss');
+
+      await click(saveButton(GAME_DIALOG));
+
+      expect(db.table('game_results')[0]).toMatchObject({ our_score: 1, their_score: 4, result: 'loss' });
+      const after = screen();
+      expect(card(after, t('sports.recentResults'))).toContain('LHawks vs Storm FC');
+      expect(card(after, t('sports.recentResults'))).toContain('1-4');
+      expect(eventRows(after)).toEqual([['1', 'Hawks', '0', '1', '0', '0.000']]);
+
+      // A result the member picks is kept whatever the scores say (a forfeit,
+      // a shoot-out), and the next dialog starts from the scores again.
+      await openGame();
+      enter(GAME_DIALOG, t('sports.team'), 'team-2');
+      enter(GAME_DIALOG, t('sports.opponent'), 'Comets');
+      enter(GAME_DIALOG, t('sports.date'), '2026-10-04');
+      enter(GAME_DIALOG, t('sports.ourScore'), '2');
+      enter(GAME_DIALOG, t('sports.theirScore'), '2');
+      expect(shown()).toBe('tie');
+      change(field(dialog(screen(), GAME_DIALOG), t('sports.result')), 'win');
+      enter(GAME_DIALOG, t('sports.theirScore'), '3');
+      expect(shown()).toBe('win');
+      await click(saveButton(GAME_DIALOG));
+      expect(db.table('game_results').find((row) => row.opponent === 'Comets')).toMatchObject({ our_score: 2, their_score: 3, result: 'win' });
+      expect(card(screen(), t('sports.recentResults'))).toContain('WHawks vs Comets');
+
+      await openGame();
+      enter(GAME_DIALOG, t('sports.ourScore'), '0');
+      enter(GAME_DIALOG, t('sports.theirScore'), '5');
+      expect(shown()).toBe('loss');
     });
 
     it('CONTROL-9050792F14E9 Log Result is disabled until a team, an opponent and a date are given, shows Saving while it writes, then closes with a toast; a failed write keeps the dialog and what was typed', async () => {

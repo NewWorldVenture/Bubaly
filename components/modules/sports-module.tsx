@@ -34,6 +34,17 @@ type Tab = (typeof TABS)[number];
 const EVENT_TYPES = ['game', 'practice', 'tournament', 'scrimmage', 'meeting', 'tryout', 'camp', 'other'];
 const SPORT_EMOJIS: Record<string, string> = { Soccer: '⚽', Basketball: '🏀', Baseball: '⚾', Softball: '🥎', Football: '🏈', Tennis: '🎾', Swimming: '🏊', Track: '🏃', Volleyball: '🏐', Gymnastics: '🤸', Hockey: '🏒', Lacrosse: '🥍', Wrestling: '🤼', Golf: '⛳', default: '🏆' };
 const RESULT_OPTIONS = ['win', 'loss', 'tie'] as const;
+// How many upcoming events Overview lists before "Show all".
+const OVERVIEW_EVENTS = 5;
+const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000;
+
+/** The result two typed scores imply, or null until both are given. */
+function resultFromScores(ours: string, theirs: string): GameResult | null {
+  if (ours.trim() === '' || theirs.trim() === '') return null;
+  const a = Number(ours); const b = Number(theirs);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return a > b ? 'win' : a < b ? 'loss' : 'tie';
+}
 
 export function SportsModule() {
   const format = useFormat();
@@ -50,7 +61,8 @@ export function SportsModule() {
 
   const [eventForm, setEventForm] = useState({ title: '', event_type: 'game', sport: '', team: '', starts_at: '', location: '', notes: '', member_id: '' });
   const [teamForm, setTeamForm] = useState({ sport: '', team_name: '', season: '', coach: '', member_id: '' });
-  const [gameForm, setGameForm] = useState({ team_id: '', opponent: '', our_score: '', their_score: '', date: '', result: 'win' as string, notes: '' });
+  const [gameForm, setGameForm] = useState({ team_id: '', opponent: '', our_score: '', their_score: '', date: '', result: '' as string, notes: '' });
+  const [showAllEvents, setShowAllEvents] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // --- Date helpers ---
@@ -81,7 +93,15 @@ export function SportsModule() {
   const activeTeams = useMemo(() => teams.filter((t) => t.is_active), [teams]);
 
   // --- Derived data ---
-  const upcoming = useMemo(() => events.filter((e) => e.starts_at >= now).slice(0, 5), [events, now]);
+  // Every event ahead. Overview lists the first few with a "Show all" toggle
+  // and the Schedule tab lists them all: the list used to be cut to five
+  // everywhere, so a sixth event could be neither seen nor deleted.
+  const upcoming = useMemo(() => events.filter((e) => e.starts_at >= now), [events, now]);
+  // The stat captioned "Next 14 days" counts exactly that window.
+  const next14Days = useMemo(() => {
+    const from = Date.parse(now);
+    return upcoming.filter((e) => Date.parse(e.starts_at) < from + FOURTEEN_DAYS_MS).length;
+  }, [upcoming, now]);
   const upcomingGames = useMemo(() => events.filter((e) => e.starts_at >= now && (e.event_type === 'game' || e.event_type === 'tournament')).slice(0, 3), [events, now]);
   const gamesThisMonth = useMemo(() => gameResults.filter((g) => !!g.date && clock.dayKeyOf(g.date).slice(0, 7) === monthKey), [gameResults, monthKey, clock]);
   const activeSports = useMemo(() => [...new Set(activeTeams.map((t) => t.sport).filter(Boolean))], [activeTeams]);
@@ -148,6 +168,11 @@ export function SportsModule() {
     refreshTeams();
   }
 
+  // The result follows the scores typed (1-4 is a loss) until the member picks
+  // one; it used to sit on Win whatever the scores said. With a score missing
+  // there is nothing to derive from, so it stays on Win as before.
+  const gameResult = (gameForm.result || resultFromScores(gameForm.our_score, gameForm.their_score) || 'win') as GameResult;
+
   async function saveGameResult() {
     if (!gameForm.team_id || !gameForm.opponent || !gameForm.date) return;
     setSaving(true);
@@ -156,14 +181,14 @@ export function SportsModule() {
       family_id: familyId, team_id: gameForm.team_id, opponent: gameForm.opponent,
       our_score: gameForm.our_score ? Number(gameForm.our_score) : 0,
       their_score: gameForm.their_score ? Number(gameForm.their_score) : 0,
-      date: gameForm.date, result: gameForm.result as GameResult, notes: gameForm.notes || null,
+      date: gameForm.date, result: gameResult, notes: gameForm.notes || null,
       created_by: userId,
     });
     setSaving(false);
     if (err) { toastError(tr('sportsModule.failedToSaveResult')); return; }
     success(tr('sportsModule.gameResultAdded'));
     setGameOpen(false);
-    setGameForm({ team_id: '', opponent: '', our_score: '', their_score: '', date: '', result: 'win', notes: '' });
+    setGameForm({ team_id: '', opponent: '', our_score: '', their_score: '', date: '', result: '', notes: '' });
     refreshGames();
   }
 
@@ -188,6 +213,8 @@ export function SportsModule() {
   if (error) return <ErrorState message={error} />;
 
   const show = (t: Tab) => tab === 'sportsModule.overview' || tab === t;
+  const fullSchedule = tab === 'sportsModule.schedule' || showAllEvents;
+  const listedEvents = fullSchedule ? upcoming : upcoming.slice(0, OVERVIEW_EVENTS);
   const standingsCard = (
         <div className="rounded-2xl border border-border bg-surface/40 p-5">
           <div className="mb-4 flex items-center justify-between"><h2 className="font-semibold">{tr('sports.teamStandings')}</h2><button onClick={() => setTab('sportsModule.standings')} className="text-xs font-semibold text-brand-text">{tr('sports.viewAllRarr')}</button></div>
@@ -237,7 +264,7 @@ export function SportsModule() {
         {tab === 'sportsModule.overview' && <div className="grid-stats gap-3">
           {[
             { icon: Trophy, label: tr('sports.statActiveSports'), value: activeSports.length, sub: tr('sports.statThisSeason'), bg: 'bg-violet-600/20 text-violet-300' },
-            { icon: Calendar, label: tr('sports.upcomingEvents'), value: upcoming.length, sub: tr('familySports.next14Days'), bg: 'bg-blue-600/20 text-blue-300' },
+            { icon: Calendar, label: tr('sports.upcomingEvents'), value: next14Days, sub: tr('familySports.next14Days'), bg: 'bg-blue-600/20 text-blue-300' },
             { icon: Zap, label: tr('sports.statGamesThisMonth'), value: gamesThisMonth.length, sub: tr('sports.statAcrossAllSports'), bg: 'bg-emerald-600/20 text-emerald-300' },
             { icon: Users, label: tr('sports.statActiveTeams'), value: activeTeams.length, sub: tr('sports.statThisSeason'), bg: 'bg-orange-600/20 text-orange-300' },
           ].map(({ icon: Icon, label, value, sub, bg }) => (
@@ -275,7 +302,7 @@ export function SportsModule() {
                     <th className="w-8 px-4 py-3" />
                   </tr></thead>
                   <tbody className="divide-y divide-border">
-                    {upcoming.map((e) => {
+                    {listedEvents.map((e) => {
                       const d = new Date(e.starts_at);
                       const member = e.member_id ? memberById.get(e.member_id) : undefined;
                       const isGame = e.event_type === 'game' || e.event_type === 'tournament';
@@ -306,7 +333,12 @@ export function SportsModule() {
                   </tbody>
                 </table>
               </div>
-              <div className="border-t border-border p-4 text-center">
+              <div className="space-y-2 border-t border-border p-4 text-center">
+                {tab === 'sportsModule.overview' && upcoming.length > OVERVIEW_EVENTS && (
+                  <button type="button" onClick={() => setShowAllEvents((v) => !v)} aria-expanded={showAllEvents} className="mx-auto block text-xs text-muted hover:text-fg">
+                    {showAllEvents ? tr('listToggle.showFewer') : tr('listToggle.showAll', { n: upcoming.length })}
+                  </button>
+                )}
                 <button onClick={() => setTab('sportsModule.schedule')} className="mx-auto flex items-center gap-1 text-xs font-semibold text-brand-text">{tr('sports.viewFullSchedule')} <ChevronRight className="h-3.5 w-3.5" /></button>
               </div>
             </>
@@ -371,6 +403,7 @@ export function SportsModule() {
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold">{team?.team_name ?? 'Unknown'} vs {r.opponent}</p>
                         <p className="text-xs text-muted">{team?.sport ?? 'Sports'} &middot; {r.date ? format.fmtDate(r.date, 'MMM d') : ''}</p>
+                        {r.notes && <p className="text-xs text-muted break-words">{r.notes}</p>}
                       </div>
                       <p className="text-sm font-bold tabular-nums">{scoreStr}</p>
                     </div>
@@ -485,7 +518,7 @@ export function SportsModule() {
           </div>
           <Field label={tr('sports.date')}>{(id) => <Input id={id} type="date" value={gameForm.date} onChange={(e) => setGameForm((f) => ({ ...f, date: e.target.value }))} />}</Field>
           <Field label={tr('sports.result')}>{(id) => (
-            <Select id={id} value={gameForm.result} onChange={(e) => setGameForm((f) => ({ ...f, result: e.target.value }))}>
+            <Select id={id} value={gameResult} onChange={(e) => setGameForm((f) => ({ ...f, result: e.target.value }))}>
               {RESULT_OPTIONS.map((r) => <option key={r} value={r}>{r.charAt(0).toUpperCase() + r.slice(1)}</option>)}
             </Select>
           )}</Field>
