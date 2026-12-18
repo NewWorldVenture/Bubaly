@@ -919,4 +919,75 @@ describe('the family locator', () => {
       expect(allByName(screen(), 'Add place', 'button')).toHaveLength(0);
     });
   });
+
+  describe('the place alerts', () => {
+    const arrival = (n: number) => ({
+      id: `event-${n}`, family_id: FAMILY, member_id: BEN.id, place_id: null, place_name: `Stop ${n}`, event_type: 'arrived',
+      occurred_at: new Date(Date.parse(NOW) - n * 60_000).toISOString(),
+    });
+    const alertsCard = (tree: ReactNode) => {
+      const card = nodes(tree).find((node) => node.type === 'div' && cls(node) === 'sidebar-card' && has(node, t('locator.placeAlerts')));
+      if (!card) throw new Error('no place alerts card');
+      return card;
+    };
+    const shown = (tree: ReactNode) => nodes(alertsCard(tree)).filter((node) => node.type === 'p' && /^Stop \d+$/.test(text(node))).map((node) => text(node));
+
+    it('CONTROL-59F310F866C3 View all shows every arrival instead of the newest six, and Show fewer goes back', async () => {
+      db.seed('location_events', [1, 2, 3, 4, 5, 6, 7, 8].map(arrival));
+      const tree = screen();
+      expect(shown(tree)).toEqual(['Stop 1', 'Stop 2', 'Stop 3', 'Stop 4', 'Stop 5', 'Stop 6']);
+      const viewAll = byName(alertsCard(tree), t('locator.viewAll'), 'button');
+      expect(viewAll.props['aria-expanded']).toBe(false);
+
+      await click(viewAll);
+      const all = screen();
+      expect(shown(all)).toEqual(['Stop 1', 'Stop 2', 'Stop 3', 'Stop 4', 'Stop 5', 'Stop 6', 'Stop 7', 'Stop 8']);
+      expect(allByName(alertsCard(all), t('locator.viewAll'), 'button')).toHaveLength(0);
+      const fewer = byName(alertsCard(all), t('listToggle.showFewer'), 'button');
+      expect(fewer.props['aria-expanded']).toBe(true);
+
+      await click(fewer);
+      const back = screen();
+      expect(shown(back)).toEqual(['Stop 1', 'Stop 2', 'Stop 3', 'Stop 4', 'Stop 5', 'Stop 6']);
+      expect(byName(alertsCard(back), t('locator.viewAll'), 'button').props['aria-expanded']).toBe(false);
+    });
+
+    it('CONTROL-59F310F866C3 View all is not offered when every arrival is already on screen', () => {
+      db.seed('location_events', [1, 2, 3].map(arrival));
+      const tree = screen();
+      expect(shown(tree)).toEqual(['Stop 1', 'Stop 2', 'Stop 3']);
+      expect(nodes(alertsCard(tree)).filter((node) => node.type === 'button')).toHaveLength(0);
+    });
+  });
+
+  it('CONTROL-337943DFEBB6 the rail the Location history card scrolls to is on the page at every width the card is', () => {
+    db.seed('family_places', [SCHOOL]);
+    const tree = screen();
+    const card = byName(tree, /^Location history/, 'a');
+    // The card is the small-screen way to the rail: it goes away at xl.
+    expect(cls(card).split(/\s+/)).toContain('xl:hidden');
+    const { aside } = rail(tree);
+    // So the rail must not be display:none below xl: it holds the only
+    // geofence switches, place alerts and history there are.
+    expect(cls(aside).split(/\s+/)).not.toContain('hidden');
+    expect(cls(aside).split(/\s+/)).toContain('flex');
+    expect(geofenceSwitch(aside, 'School')).toBeTruthy();
+    expect(has(aside, t('locator.placeAlerts'))).toBe(true);
+  });
+
+  it('CONTROL-58861B04AB63 a place with a coordinate left blank is not saved at latitude or longitude zero', async () => {
+    await openAddPlace();
+    await submit(form(fill({ name: 'Library', longitude: '-97.5' })));
+    await submit(form(fill({ latitude: '30.5', longitude: '' })));
+    await submit(form(fill({ latitude: '   ', longitude: '-97.5' })));
+    expect(actions.savePlace).not.toHaveBeenCalled();
+    expect(h.toasts.error).toEqual(Array(3).fill(t('locatorModule.validCoordinatesAreRequired')));
+    expect(h.toasts.success).toEqual([]);
+    expect(dialogTitles(screen())).toEqual([t('dialogTitle.addPlace')]);
+
+    // A real zero is a real coordinate.
+    await submit(form(fill({ latitude: '0', longitude: '0' })));
+    expect(actions.savePlace).toHaveBeenCalledTimes(1);
+    expect(actions.savePlace.mock.calls[0][0]).toMatchObject({ latitude: 0, longitude: 0 });
+  });
 });
