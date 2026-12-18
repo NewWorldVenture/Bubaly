@@ -31,8 +31,8 @@ type FaqItemKeys = { id: string; q: string; a: string; links?: { href: string; l
 /** A section of the page — a card in the topic grid, an entry in the side nav. */
 type FaqSection = { id: string; label: string; blurb: string; icon: FaqIcon; items: FaqItemKeys[] };
 
-// Every answer here is held to what the product does today: the trial and
-// prices to lib/constants/family-prices.json and the entitlement code, the
+// Every answer here is held to what the product does today: one plan with
+// everything included, the trial and prices to the entitlement code, the
 // assistant to lib/trust/engine.ts and Settings → Bubaly AI, privacy to the
 // Trust Center's own copy (several answers ARE the Trust Center's keys, so the
 // two pages cannot drift apart). tests/marketing-faq-nav-and-tabs.test.ts pins
@@ -50,6 +50,8 @@ const FAQ_SECTIONS: FaqSection[] = [
       { id: 'what-is-bubaly', q: 'faq.whatIsBubalyQ', a: 'faq.whatIsBubalyA', links: [{ href: '/how-it-works', label: 'faq.linkHowItWorks' }] },
       { id: 'who-is-it-for', q: 'faq.whoIsItForQ', a: 'faq.whoIsItForA', links: [{ href: '/features', label: 'faq.linkFeatures' }] },
       { id: 'setup-time', q: 'faq.setupTimeQ', a: 'faq.setupTimeA' },
+      { id: 'family-inbox', q: 'faq.familyInboxQ', a: 'faq.familyInboxA' },
+      { id: 'snap-a-photo', q: 'faq.snapPhotoQ', a: 'faq.snapPhotoA' },
       { id: 'everyone-needs-an-account', q: 'faq.everyoneAccountQ', a: 'faq.everyoneAccountA' },
     ],
   },
@@ -59,9 +61,13 @@ const FAQ_SECTIONS: FaqSection[] = [
     blurb: 'faq.topicAiBlurb',
     icon: 'ai',
     items: [
-      { id: 'ai-takes-action', q: 'faq.doesTheAiAssistantActually', a: 'faq.itTakesRealActionWhen', links: [{ href: '/ai', label: 'faq.linkAi' }] },
+      { id: 'chief-of-staff', q: 'faq.chiefOfStaffQ', a: 'faq.chiefOfStaffA', links: [{ href: '/ai', label: 'faq.linkAi' }] },
+      { id: 'specialists', q: 'faq.specialistsQ', a: 'faq.specialistsA' },
+      { id: 'ai-takes-action', q: 'faq.doesTheAiAssistantActually', a: 'faq.itTakesRealActionWhen' },
       { id: 'ai-asks-first', q: 'faq.aiAsksFirstQ', a: 'faq.aiAsksFirstA', links: [{ href: '/security#ai-trust', label: 'faq.linkAiTrust' }] },
       { id: 'ai-shows-its-work', q: 'faq.aiLedgerQ', a: 'faq.aiLedgerA' },
+      { id: 'ai-memory', q: 'faq.aiMemoryQ', a: 'faq.aiMemoryA' },
+      { id: 'member-bots', q: 'faq.memberBotsQ', a: 'faq.memberBotsA' },
       { id: 'ai-training', q: 'faq.aiTrainingQ', a: 'faq.aiTrainingA' },
       { id: 'ai-switch-off', q: 'faq.aiOffQ', a: 'faq.aiOffA' },
     ],
@@ -88,8 +94,11 @@ const FAQ_SECTIONS: FaqSection[] = [
     items: [
       { id: 'roles', q: 'faq.howDoRolesWork', a: 'faq.thereAreSixRolesParent' },
       { id: 'babysitters-and-grandparents', q: 'faq.canIInviteABabysitter', a: 'faq.absolutelyInviteThemAsA' },
+      { id: 'access-map', q: 'faq.accessMapQ', a: 'faq.accessMapA' },
+      { id: 'care-check-ins', q: 'faq.careCheckInsQ', a: 'faq.careCheckInsA' },
       { id: 'how-many-members', q: 'faq.memberLimitQ', a: 'faq.memberLimitA' },
       { id: 'more-than-one-family', q: 'faq.moreFamiliesQ', a: 'faq.moreFamiliesA' },
+      { id: 'extended-family', q: 'faq.extendedFamilyQ', a: 'faq.extendedFamilyA' },
     ],
   },
   {
@@ -124,9 +133,11 @@ const FAQ_SECTIONS: FaqSection[] = [
     items: [
       { id: 'cost', q: 'faq.whatDoesItCost', a: 'faq.whatDoesItCostA', links: [{ href: '/pricing', label: 'faq.linkPricing' }] },
       { id: 'trial-ends', q: 'faq.trialEndsQ', a: 'faq.trialEndsA' },
-      { id: 'basic-or-plus', q: 'faq.basicVsPlusQ', a: 'faq.basicVsPlusA', links: [{ href: '/pricing', label: 'faq.linkComparePlans' }] },
+      { id: 'whats-included', q: 'faq.whatsIncludedQ', a: 'faq.whatsIncludedA' },
+      { id: 'yearly', q: 'faq.yearlyQ', a: 'faq.yearlyA' },
       { id: 'per-person', q: 'faq.perPersonQ', a: 'faq.perPersonA' },
       { id: 'cancel', q: 'faq.cancelQ', a: 'faq.cancelA' },
+      { id: 'guest-passes', q: 'faq.guestPassesQ', a: 'faq.guestPassesA' },
     ],
   },
   {
@@ -146,7 +157,7 @@ const FAQ_SECTIONS: FaqSection[] = [
 ];
 
 /** The chips under the search box: the questions most visitors arrive with. */
-const POPULAR = ['what-is-bubaly', 'cost', 'ai-asks-first', 'is-my-data-private', 'calendar-sync'];
+const POPULAR = ['what-is-bubaly', 'chief-of-staff', 'cost', 'babysitters-and-grandparents', 'is-my-data-private'];
 
 const HELP_CARDS: { href: string; icon: LucideIcon; title: string; body: string }[] = [
   { href: '/contact', icon: Mail, title: 'faq.helpContactTitle', body: 'faq.helpContactBody' },
