@@ -26,6 +26,7 @@ import {
 import type { Metadata } from 'next';
 import { resolveMarketingMetadata } from '@/lib/marketing/seo';
 import { getTranslations } from '@/lib/i18n/server';
+import { HeroFlow, HeroOrbit } from '@/components/marketing/hero-variants';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -45,11 +46,13 @@ export async function generateMetadata(): Promise<Metadata> {
 // switching from Cozi and the rest → real families (hidden until something is
 // published, and reading account counts only) → the closing call to action →
 // answers. Nothing on this page reads public_handled_stats().
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const t = await getTranslations();
+  const hero = (await searchParams).hero;
   return (
     <PageWrap>
       <SiteStructuredData />
+      {hero === 'b' ? <HeroOrbit /> : hero === 'c' ? <HeroFlow /> : (<>
       {/* ── 1. Hero: a chief of staff for the family ── */}
       <Container className="max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 sm:pt-12 lg:px-10 lg:pt-10">
         <section className="grid grid-cols-1 items-center gap-12 lg:min-h-[640px] lg:grid-cols-2 lg:gap-10">
@@ -78,6 +81,8 @@ export default async function HomePage() {
           </div>
         </section>
       </Container>
+
+      </>)}
 
       {/* ── 2. Four promises ── */}
       <OfficePromiseStrip />
