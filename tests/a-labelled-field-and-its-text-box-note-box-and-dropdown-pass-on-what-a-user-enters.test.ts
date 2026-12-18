@@ -182,6 +182,25 @@ describe('the labelled form field and its controls', () => {
     expect(save).toHaveBeenCalledWith({ name: '', notes: '', colour: 'purple' });
   });
 
+  // `appearance-none` takes away the browser's own dropdown arrow on every
+  // platform, and `pr-10` keeps room for one; something has to be drawn there,
+  // or the dropdown looks exactly like a text box.
+  it('CONTROL-30F07B996D59 the dropdown draws its own arrow in the space it keeps for one', () => {
+    const tree = page();
+    const pick = host(controlFor(tree, 'Favourite colour'), Select);
+    const classes = String(pick.props.className).split(/\s+/);
+    expect(classes).toContain('appearance-none');
+    expect(classes).toContain('pr-10');
+    const arrow = classes.find((name) => name.startsWith('bg-[url('));
+    expect(arrow, 'an arrow image replaces the native one').toBeDefined();
+    expect(decodeURIComponent(arrow!)).toContain('<path');
+    expect(classes).toContain('bg-no-repeat');
+    expect(classes.some((name) => name.startsWith('bg-[position:right_'))).toBe(true);
+    // The input and the note box are not dropdowns and draw no arrow.
+    expect(String(host(controlFor(tree, 'Child name'), Input).props.className)).not.toContain('bg-[url(');
+    expect(String(host(controlFor(tree, 'Notes'), Textarea).props.className)).not.toContain('bg-[url(');
+  });
+
   it('CONTROL-4458A110602C the label names its control, marks it required for a screen reader and points it at the hint', () => {
     const tree = page();
     const label = nodes(tree).find((node) => node.type === 'label' && text(node).startsWith('Child name'))!;
