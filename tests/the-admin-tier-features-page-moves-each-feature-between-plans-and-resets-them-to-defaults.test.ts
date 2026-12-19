@@ -110,6 +110,23 @@ describe('the admin tier features page', () => {
     expect(activeTier(row(view(), 'Meals'))).toBe('Free');
   });
 
+  it('CONTROL-209B9B8433CD a refused tier change shows the reason the server gave, not a blanket admin-only message', async () => {
+    // A super admin who only needs to step up, or who raced another edit, was
+    // told "admin only": the action's own message was dropped.
+    actions.setFeatureTierAction.mockResolvedValue({ ok: false, error: 'The feature tiers changed while saving. Reload and try again.' });
+    const view = mount();
+    await click(byName(row(view(), 'Calendar'), 'Plus', 'button'));
+    expect(h.toasts.error).toEqual(['The feature tiers changed while saving. Reload and try again.']);
+    expect(activeTier(row(view(), 'Calendar'))).toBe('Off');
+  });
+
+  it('CONTROL-209B9B8433CD a refused tier change with no reason falls back to the generic message', async () => {
+    actions.setFeatureTierAction.mockResolvedValue({ ok: false, error: '' });
+    const view = mount();
+    await click(byName(row(view(), 'Calendar'), 'Free', 'button'));
+    expect(h.toasts.error).toEqual(['Could not update — admin only']);
+  });
+
   it('CONTROL-EE23D0871AEC Reset to defaults asks first and does nothing on a decline', async () => {
     const tree = mount()();
     const reset = byName(tree, 'Reset to defaults', 'button');
@@ -129,6 +146,13 @@ describe('the admin tier features page', () => {
     expect(actions.resetFeatureTiersAction).toHaveBeenCalledWith();
     expect(reload).toHaveBeenCalledTimes(1);
     expect(h.toasts.error).toEqual([]);
+  });
+
+  it('CONTROL-EE23D0871AEC a failed reset shows the reason the server gave', async () => {
+    actions.resetFeatureTiersAction.mockResolvedValue({ ok: false, error: 'Enter your admin code to continue.' });
+    await click(byName(mount()(), 'Reset to defaults', 'button'));
+    expect(h.toasts.error).toEqual(['Enter your admin code to continue.']);
+    expect(reload).not.toHaveBeenCalled();
   });
 
   it('CONTROL-EE23D0871AEC a failed reset says so and leaves the page as it was', async () => {
