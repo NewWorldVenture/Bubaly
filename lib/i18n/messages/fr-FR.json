@@ -13427,6 +13427,8 @@
   "save.notFound": "Introuvable",
   "save.slugRequired": "slug requis",
   "save.tooManyRequests": "Trop de requêtes",
+  "saveButton.couldNotRemove": "Impossible de retirer cette annonce de vos éléments enregistrés. Vérifiez votre connexion et réessayez.",
+  "saveButton.couldNotSave": "Impossible d’enregistrer cette annonce. Vérifiez votre connexion et réessayez.",
   "saved.theListingsYouVeD": "Les annonces que vous avez ♥ — elles sont là quand vous voulez.",
   "savings.addFunds": "Ajouter des fonds",
   "savings.addGoal": "Ajouter un objectif",

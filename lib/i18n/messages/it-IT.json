@@ -13427,6 +13427,8 @@
   "save.notFound": "Non trovato",
   "save.slugRequired": "slug obbligatorio",
   "save.tooManyRequests": "Troppe richieste",
+  "saveButton.couldNotRemove": "Non è stato possibile rimuovere l’annuncio dai salvati. Controlla la connessione e riprova.",
+  "saveButton.couldNotSave": "Non è stato possibile salvare l’annuncio. Controlla la connessione e riprova.",
   "saved.theListingsYouVeD": "Gli annunci a cui hai messo ♥: sono qui quando sei pronto.",
   "savings.addFunds": "Aggiungi fondi",
   "savings.addGoal": "Aggiungi obiettivo",

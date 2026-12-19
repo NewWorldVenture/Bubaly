@@ -5,6 +5,14 @@
 // once, is disabled while the write is in flight, and goes back (with the
 // server's sentence in a toast) when the write is refused.
 //
+// The page is the heart's other source: every save re-renders the page's
+// hearts with what the member has saved now, and a heart takes that answer
+// over its own. The action flips whatever the server holds, so a heart that is
+// behind the server (drawn before the listing was saved in another tab) gets
+// the opposite of what it asked for, and asks once more. A call that never
+// arrives puts the heart back and says so; a session that has ended is left to
+// Next's redirect to sign in.
+//
 // The REAL SaveButton, rendered with tests/helpers/module-harness.tsx, and the
 // REAL toggleSaveAction behind it, writing to an InMemorySupabase. Only module
 // boundaries are replaced: the server's database client, its signed-in
@@ -14,10 +22,12 @@ import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Heart } from 'lucide-react';
+import { redirect } from 'next/navigation';
 import type { LocaleCode } from '@/lib/i18n/locales';
 import { createInMemorySupabase, withFaults, type FaultCall, type InMemorySupabase } from './helpers/in-memory-supabase';
 import { byName, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { at } from './helpers/source-order';
 
 type Actions = typeof import('@/app/(app)/marketplace/actions');
 type Answer = Awaited<ReturnType<Actions['toggleSaveAction']>>;
@@ -367,5 +377,302 @@ describe('the marketplace heart', () => {
     expect(h.toasts).toEqual({ success: [], error: ['Die gespeicherte Anzeige konnte nicht entfernt werden.'] });
     expect(mine()).toEqual([BIKE]);
     expect(byName(heartOf(fromPage(BIKE)), 'Aus Gespeichertem entfernen', 'button').props['aria-pressed']).toBe(true);
+  });
+
+  // A press saved (the page has not re-rendered this heart since), and the
+  // next press, a removal, fails: the heart goes back to what it showed, which
+  // is what the server holds.
+  it('CONTROL-1B40CF2DB6F4 a removal that fails straight after a save, before the page has re-rendered, puts the heart back to filled', async () => {
+    const props = fromPage(BIKE);
+    await click(byName(heartOf(props), 'Save this listing', 'button'));
+    expect(mine()).toEqual([BIKE]);
+
+    faultOn = (table, calls) => (table === 'marketplace_saves' && calls.some((call) => call.method === 'delete')
+      ? { code: 'XX000', message: 'database unavailable' } : null);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await click(byName(heartOf(props), 'Remove from saved', 'button'));
+    expect(h.toasts).toEqual({ success: [], error: ['Could not remove the saved listing.'] });
+    expect(mine()).toEqual([BIKE]);
+
+    const after = heartOf(props);
+    const still = byName(after, 'Remove from saved', 'button');
+    expect(buttons(after)).toEqual([still]);
+    expect(still.props['aria-pressed']).toBe(true);
+    expect(filled(still)).toBe(true);
+  });
+
+  // /marketplace/alerts draws a listing once under EACH alert it matches, every
+  // one with its own heart, and each save revalidates the page, which
+  // re-renders every heart with what the member has saved now. A heart that
+  // kept the answer it mounted with went on reading "Save this listing" after
+  // the listing was saved from its other heart — and the action flips whatever
+  // the server holds, so pressing it REMOVED the save while the heart filled in.
+  it('CONTROL-1B40CF2DB6F4 the heart follows the page: once the listing is saved from its other heart on the alerts page it reads "Remove from saved", and pressing it removes the save', async () => {
+    const page = readFileSync('app/(app)/marketplace/alerts/page.tsx', 'utf8');
+    // One section per alert, and in each a heart per match.
+    expect(at(page, '{rows.map((s) => {')).toBeLessThan(at(page, '{matches.slice(0, 12).map((l) => {'));
+    expect(at(page, '{matches.slice(0, 12).map((l) => {')).toBeLessThan(at(page, '<SaveButton listingId={l.id} saved={savedIds.has(l.id)} />'));
+
+    const first = heartOf(fromPage(BIKE));
+    expect(buttons(first)).toEqual([byName(first, 'Save this listing', 'button')]);
+
+    // Saved from the same listing's heart under the member's other alert: the
+    // action runs and the page re-renders this one with what is saved now.
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: true });
+    expect(server.revalidatePath).toHaveBeenCalledTimes(1);
+    expect(fromPage(BIKE).saved).toBe(true);
+    const fresh = heartOf(fromPage(BIKE));
+    const remove = byName(fresh, 'Remove from saved', 'button');
+    expect(buttons(fresh)).toEqual([remove]);
+    expect(remove.props['aria-pressed']).toBe(true);
+    expect(remove.props.disabled).toBe(false);
+    expect(filled(remove)).toBe(true);
+
+    // And the press does what the name says.
+    await click(remove);
+    expect(server.toggle).toHaveBeenCalledTimes(1);
+    expect(server.toggle).toHaveBeenCalledWith(BIKE);
+    expect(await server.toggle.mock.results[0].value).toEqual({ ok: true, saved: false });
+    expect(mine()).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    const after = heartOf(fromPage(BIKE));
+    const empty = byName(after, 'Save this listing', 'button');
+    expect(buttons(after)).toEqual([empty]);
+    expect(empty.props['aria-pressed']).toBe(false);
+    expect(filled(empty)).toBe(false);
+  });
+
+  it('CONTROL-1B40CF2DB6F4 the heart follows the page: once the save is removed from the listing\'s other heart it reads "Save this listing", and pressing it saves again', async () => {
+    // This heart saves the listing; the page answers; the heart is filled.
+    await click(byName(heartOf(fromPage(BIKE)), 'Save this listing', 'button'));
+    expect(byName(heartOf(fromPage(BIKE)), 'Remove from saved', 'button').props['aria-pressed']).toBe(true);
+
+    // The member removes it from the listing's OTHER heart.
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: false });
+    expect(fromPage(BIKE).saved).toBe(false);
+    const stale = heartOf(fromPage(BIKE));
+    const save = byName(stale, 'Save this listing', 'button');
+    expect(buttons(stale)).toEqual([save]);
+    expect(save.props['aria-pressed']).toBe(false);
+    expect(filled(save)).toBe(false);
+
+    await click(save);
+    expect(server.toggle).toHaveBeenCalledTimes(2);
+    expect(await server.toggle.mock.results[1].value).toEqual({ ok: true, saved: true });
+    expect(mine()).toEqual([BIKE]);
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    const after = heartOf(fromPage(BIKE));
+    expect(buttons(after)).toEqual([byName(after, 'Remove from saved', 'button')]);
+    expect(filled(byName(after, 'Remove from saved', 'button'))).toBe(true);
+  });
+
+  // The action is a blind flip that answers with the new state. A heart the
+  // page drew BEFORE the listing was saved somewhere else (another tab, the
+  // phone) asks for the state the server is already in, so the flip goes the
+  // wrong way. The heart used to ignore the answer: it filled in over a save
+  // it had just deleted.
+  it('CONTROL-1B40CF2DB6F4 "Save this listing" on a heart drawn before the listing was saved in another tab leaves the listing saved and the heart filled', async () => {
+    db.seed('marketplace_saves', [saveRow(FAMILY, SIBLING, BIKE)]);
+    const others = everyoneElses();
+    const drawn = fromPage(BIKE);
+    expect(drawn.saved).toBe(false);
+    const heart = byName(heartOf(drawn), 'Save this listing', 'button');
+
+    // Another tab saves it. This tab's page is not told.
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: true });
+    expect(mine()).toEqual([BIKE]);
+
+    await click(heart);
+    expect(server.toggle).toHaveBeenCalledWith(BIKE);
+    // What the member asked for is what is stored, and what the heart shows.
+    expect(mine()).toEqual([BIKE]);
+    expect(everyoneElses()).toEqual(others);
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    for (const props of [drawn, fromPage(BIKE)]) {
+      const after = heartOf(props);
+      const pressed = byName(after, 'Remove from saved', 'button');
+      expect(buttons(after)).toEqual([pressed]);
+      expect(pressed.props['aria-pressed']).toBe(true);
+      expect(pressed.props.disabled).toBe(false);
+      expect(pressed.props['aria-busy']).toBe(false);
+      expect(filled(pressed)).toBe(true);
+    }
+  });
+
+  it('CONTROL-1B40CF2DB6F4 "Remove from saved" on a heart drawn before the save was removed in another tab leaves the listing unsaved and the heart empty', async () => {
+    db.seed('marketplace_saves', [saveRow(FAMILY, ME, BIKE), saveRow(FAMILY, ME, DESK)]);
+    const drawn = fromPage(BIKE);
+    expect(drawn.saved).toBe(true);
+    const heart = byName(heartOf(drawn), 'Remove from saved', 'button');
+
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: false });
+    expect(mine()).toEqual([DESK]);
+
+    await click(heart);
+    expect(server.toggle).toHaveBeenCalledWith(BIKE);
+    expect(mine()).toEqual([DESK]);
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    for (const props of [drawn, fromPage(BIKE)]) {
+      const after = heartOf(props);
+      const empty = byName(after, 'Save this listing', 'button');
+      expect(buttons(after)).toEqual([empty]);
+      expect(empty.props['aria-pressed']).toBe(false);
+      expect(empty.props.disabled).toBe(false);
+      expect(filled(empty)).toBe(false);
+    }
+  });
+
+  it('CONTROL-1B40CF2DB6F4 when the server answers the opposite of what was asked and the second ask fails, the heart shows what the server last said, with its reason', async () => {
+    const drawn = fromPage(BIKE);
+    const heart = byName(heartOf(drawn), 'Save this listing', 'button');
+    // Saved in another tab; and from now on the database refuses new saves.
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: true });
+    faultOn = (table, calls) => (table === 'marketplace_saves' && calls.some((call) => call.method === 'insert')
+      ? { code: 'XX000', message: 'database unavailable' } : null);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await click(heart);
+    // The first ask removed the other tab's save; the second could not put it back.
+    expect(server.toggle).toHaveBeenCalledTimes(2);
+    expect(await server.toggle.mock.results[0].value).toEqual({ ok: true, saved: false });
+    expect(await server.toggle.mock.results[1].value).toEqual({ ok: false, error: 'Could not save the listing.' });
+    expect(mine()).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not save the listing.'] });
+    for (const props of [drawn, fromPage(BIKE)]) {
+      const after = heartOf(props);
+      const empty = byName(after, 'Save this listing', 'button');
+      expect(buttons(after)).toEqual([empty]);
+      expect(empty.props['aria-pressed']).toBe(false);
+      expect(empty.props.disabled).toBe(false);
+      expect(filled(empty)).toBe(false);
+    }
+  });
+
+  it('CONTROL-1B40CF2DB6F4 a press that fails after the page has answered shows the page\'s answer: saved meanwhile from the listing\'s other heart, this one ends filled', async () => {
+    const held = gate();
+    server.toggle.mockImplementation(async (listingId) => { await held.promise; return server.real.toggleSaveAction(listingId); });
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    // This heart is pressed while the save from the listing's other heart is
+    // on its way; that one lands first and the page answers.
+    await click(byName(heartOf(fromPage(BIKE)), 'Save this listing', 'button'));
+    expect(await server.real.toggleSaveAction(BIKE)).toEqual({ ok: true, saved: true });
+    expect(mine()).toEqual([BIKE]);
+    const during = heartOf(fromPage(BIKE));
+    const busy = byName(during, 'Remove from saved', 'button');
+    expect(busy.props.disabled).toBe(true);
+    expect(busy.props['aria-busy']).toBe(true);
+
+    // This heart's own call cannot read the member's saves, and says so.
+    faultOn = (table, calls) => (table === 'marketplace_saves' && calls.some((call) => call.method === 'select') && !calls.some((call) => call.method === 'delete')
+      ? { code: 'XX000', message: 'database unavailable' } : null);
+    held.open();
+    await settle();
+    expect(server.toggle).toHaveBeenCalledTimes(1);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not check the saved listing.'] });
+    // Still saved, by the other heart, and this one says so.
+    expect(mine()).toEqual([BIKE]);
+    const after = heartOf(fromPage(BIKE));
+    const pressed = byName(after, 'Remove from saved', 'button');
+    expect(buttons(after)).toEqual([pressed]);
+    expect(pressed.props['aria-pressed']).toBe(true);
+    expect(pressed.props.disabled).toBe(false);
+    expect(filled(pressed)).toBe(true);
+  });
+
+  // A call that never answers (connection dropped, session gone) rejects. It
+  // used to reject out of the transition: the heart kept the state it had
+  // flipped to, over nothing saved, and no message said what had failed.
+  it('CONTROL-1B40CF2DB6F4 a save that never reaches the server puts the heart back to empty and says so', async () => {
+    const dropped = new TypeError('Failed to fetch');
+    server.toggle.mockRejectedValue(dropped);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const props = fromPage(BIKE);
+
+    await click(byName(heartOf(props), 'Save this listing', 'button'));
+    expect(server.toggle).toHaveBeenCalledTimes(1);
+    expect(server.toggle).toHaveBeenCalledWith(BIKE);
+    expect(server.escaped).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not save that listing. Check your connection and try again.'] });
+    expect(logged).toHaveBeenCalledWith(expect.any(String), dropped);
+    expect(mine()).toEqual([]);
+
+    const after = heartOf(props);
+    const empty = byName(after, 'Save this listing', 'button');
+    expect(buttons(after)).toEqual([empty]);
+    expect(empty.props['aria-pressed']).toBe(false);
+    expect(empty.props.disabled).toBe(false);
+    expect(empty.props['aria-busy']).toBe(false);
+    expect(filled(empty)).toBe(false);
+  });
+
+  it('CONTROL-1B40CF2DB6F4 a removal that never reaches the server puts the heart back to filled and says so', async () => {
+    db.seed('marketplace_saves', [saveRow(FAMILY, ME, BIKE)]);
+    const dropped = new TypeError('Failed to fetch');
+    server.toggle.mockRejectedValue(dropped);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const props = fromPage(BIKE);
+
+    await click(byName(heartOf(props), 'Remove from saved', 'button'));
+    expect(server.toggle).toHaveBeenCalledTimes(1);
+    expect(server.escaped).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not remove that listing from your saved items. Check your connection and try again.'] });
+    expect(logged).toHaveBeenCalledWith(expect.any(String), dropped);
+    expect(mine()).toEqual([BIKE]);
+
+    const after = heartOf(props);
+    const still = byName(after, 'Remove from saved', 'button');
+    expect(buttons(after)).toEqual([still]);
+    expect(still.props['aria-pressed']).toBe(true);
+    expect(still.props.disabled).toBe(false);
+    expect(still.props['aria-busy']).toBe(false);
+    expect(filled(still)).toBe(true);
+  });
+
+  // A session that has ended: the action's requireUserContext redirects to
+  // sign in, and Next hands the caller that redirect as a rejection it carries
+  // out itself. It is not a dropped connection and must not be told as one.
+  it('CONTROL-1B40CF2DB6F4 a press after the session has ended is left to the redirect to sign in, with no "check your connection" message', async () => {
+    const toSignIn = (() => { try { redirect('/login'); } catch (signal) { return signal; } })();
+    expect(toSignIn).toMatchObject({ digest: expect.stringMatching(/^NEXT_REDIRECT;.*\/login/) });
+    server.toggle.mockRejectedValue(toSignIn);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await click(byName(heartOf(fromPage(BIKE)), 'Save this listing', 'button'));
+    expect(server.toggle).toHaveBeenCalledTimes(1);
+    // It goes on out of the transition, where Next's redirect boundary takes it.
+    expect(server.escaped).toEqual([toSignIn]);
+    server.escaped = [];
+    expect(h.toasts).toEqual({ success: [], error: [] });
+    expect(logged).not.toHaveBeenCalled();
+    expect(mine()).toEqual([]);
+  });
+
+  it.each([
+    ['de-DE', 'Diese Anzeige konnte nicht gespeichert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', 'Diese Anzeige konnte nicht aus Ihren gespeicherten Anzeigen entfernt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'],
+    ['es-ES', 'No se ha podido guardar ese anuncio. Comprueba tu conexión e inténtalo de nuevo.', 'No se ha podido quitar ese anuncio de tus guardados. Comprueba tu conexión e inténtalo de nuevo.'],
+    ['fr-FR', 'Impossible d’enregistrer cette annonce. Vérifiez votre connexion et réessayez.', 'Impossible de retirer cette annonce de vos éléments enregistrés. Vérifiez votre connexion et réessayez.'],
+    ['it-IT', 'Non è stato possibile salvare l’annuncio. Controlla la connessione e riprova.', 'Non è stato possibile rimuovere l’annuncio dai salvati. Controlla la connessione e riprova.'],
+    ['nl-NL', 'Deze advertentie kon niet worden opgeslagen. Controleer je verbinding en probeer het opnieuw.', 'Deze advertentie kon niet uit je opgeslagen advertenties worden verwijderd. Controleer je verbinding en probeer het opnieuw.'],
+    ['pt-PT', 'Não foi possível guardar esse anúncio. Verifique a ligação e tente novamente.', 'Não foi possível remover esse anúncio dos guardados. Verifique a ligação e tente novamente.'],
+  ] as const)('CONTROL-1B40CF2DB6F4 a %s member is told in their own language that the save, and the removal, never reached the server', async (locale, couldNotSave, couldNotRemove) => {
+    server.locale = locale;
+    server.toggle.mockRejectedValue(new TypeError('Failed to fetch'));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const empty = nodes(heartOf(fromPage(BIKE))).filter((node) => node.type === 'button');
+    expect(empty).toHaveLength(1);
+    expect(empty[0].props['aria-pressed']).toBe(false);
+    await click(empty[0]);
+    expect(h.toasts).toEqual({ success: [], error: [couldNotSave] });
+
+    resetHookSlots(h.hooks);
+    db.seed('marketplace_saves', [saveRow(FAMILY, ME, DESK)]);
+    const pressed = nodes(heartOf(fromPage(DESK))).filter((node) => node.type === 'button');
+    expect(pressed).toHaveLength(1);
+    expect(pressed[0].props['aria-pressed']).toBe(true);
+    await click(pressed[0]);
+    expect(h.toasts).toEqual({ success: [], error: [couldNotSave, couldNotRemove] });
+    expect(mine()).toEqual([DESK]);
   });
 });

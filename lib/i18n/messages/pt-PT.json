@@ -13426,6 +13426,8 @@
   "save.notFound": "Não encontrado",
   "save.slugRequired": "slug obrigatório",
   "save.tooManyRequests": "Demasiados pedidos",
+  "saveButton.couldNotRemove": "Não foi possível remover esse anúncio dos guardados. Verifique a ligação e tente novamente.",
+  "saveButton.couldNotSave": "Não foi possível guardar esse anúncio. Verifique a ligação e tente novamente.",
   "saved.theListingsYouVeD": "Os anúncios a que deu ♥ — estão aqui quando quiser.",
   "savings.addFunds": "Adicionar fundos",
   "savings.addGoal": "Adicionar meta",

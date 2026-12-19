@@ -13612,6 +13612,8 @@
   "save.notFound": "Not found",
   "save.slugRequired": "slug required",
   "save.tooManyRequests": "Too many requests",
+  "saveButton.couldNotRemove": "Could not remove that listing from your saved items. Check your connection and try again.",
+  "saveButton.couldNotSave": "Could not save that listing. Check your connection and try again.",
   "saved.theListingsYouVeD": "The listings you’ve ♥’d — they’re here whenever you’re ready.",
   "savings.addFunds": "Add funds",
   "savings.addGoal": "Add goal",

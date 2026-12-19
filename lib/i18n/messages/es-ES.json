@@ -13427,6 +13427,8 @@
   "save.notFound": "No encontrado",
   "save.slugRequired": "Se requiere slug",
   "save.tooManyRequests": "Demasiadas solicitudes",
+  "saveButton.couldNotRemove": "No se ha podido quitar ese anuncio de tus guardados. Comprueba tu conexión e inténtalo de nuevo.",
+  "saveButton.couldNotSave": "No se ha podido guardar ese anuncio. Comprueba tu conexión e inténtalo de nuevo.",
   "saved.theListingsYouVeD": "Los anuncios que has marcado con ♥: aquí los tienes cuando quieras.",
   "savings.addFunds": "Añadir fondos",
   "savings.addGoal": "Añadir objetivo",

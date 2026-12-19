@@ -13425,6 +13425,8 @@
   "save.notFound": "Niet gevonden",
   "save.slugRequired": "slug vereist",
   "save.tooManyRequests": "Te veel verzoeken",
+  "saveButton.couldNotRemove": "Deze advertentie kon niet uit je opgeslagen advertenties worden verwijderd. Controleer je verbinding en probeer het opnieuw.",
+  "saveButton.couldNotSave": "Deze advertentie kon niet worden opgeslagen. Controleer je verbinding en probeer het opnieuw.",
   "saved.theListingsYouVeD": "De advertenties waar je een ♥ bij hebt gezet — ze staan hier wanneer je zover bent.",
   "savings.addFunds": "Saldo toevoegen",
   "savings.addGoal": "Doel toevoegen",

@@ -13425,6 +13425,8 @@
   "save.notFound": "Nicht gefunden",
   "save.slugRequired": "slug erforderlich",
   "save.tooManyRequests": "Zu viele Anfragen",
+  "saveButton.couldNotRemove": "Diese Anzeige konnte nicht aus Ihren gespeicherten Anzeigen entfernt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "saveButton.couldNotSave": "Diese Anzeige konnte nicht gespeichert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "saved.theListingsYouVeD": "Die Anzeigen, die Sie mit ♥ markiert haben – hier, wann immer Sie so weit sind.",
   "savings.addFunds": "Guthaben aufladen",
   "savings.addGoal": "Ziel hinzufügen",
