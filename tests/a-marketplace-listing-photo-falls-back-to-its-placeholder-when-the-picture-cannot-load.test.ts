@@ -10,6 +10,13 @@
 // imports nothing but React, so nothing else is replaced. The browser's part —
 // the `error` event of an <img> — is delivered by calling the handler the
 // component put on the element, which is all React does with that event.
+//
+// Six of the screens above are server pages, so the <img> is already in the
+// HTML and the browser starts on it before React is listening. An `error` fired
+// in that gap is fired once and never again (React replays clicks made before
+// hydration, not image errors), so the last block here hands the component the
+// element the browser holds at that moment — finished and empty, finished and
+// drawn, or still loading — the way React does when it attaches a ref.
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nodes, render, text, type Node } from './helpers/module-harness';
@@ -20,6 +27,7 @@ const h = await vi.hoisted(async () => (await import('./helpers/module-state')).
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 
 const { ListingImage } = await import('@/components/marketplace/listing-image');
+const { renderToStaticMarkup } = await import('react-dom/server');
 
 const SCOOTER = 'https://images.example/scooter.jpg';
 const BIKE = 'https://images.example/bike.jpg';
@@ -44,6 +52,28 @@ function failToLoad(img: Node): void {
   const onError = img.props.onError;
   expect(typeof onError).toBe('function');
   (onError as (event: unknown) => void)({ type: 'error', currentTarget: {}, target: {} });
+}
+
+/**
+ * The element the browser holds for an <img>. Assigning `src` — even the same
+ * address — starts the load over, and `onReload` is what that second attempt
+ * ends in.
+ */
+function browserImage(img: Node, state: { complete: boolean; naturalWidth: number }, onReload: () => void) {
+  const reloads: string[] = [];
+  const element = {
+    complete: state.complete,
+    naturalWidth: state.naturalWidth,
+    get src() { return String(img.props.src); },
+    set src(address: string) { reloads.push(address); onReload(); },
+  };
+  return { element, reloads };
+}
+
+/** React handing the component its element: at hydration, or when it mounts. */
+function attach(img: Node, element: unknown): void {
+  expect(typeof img.props.ref).toBe('function');
+  (img.props.ref as (element: unknown) => void)(element);
 }
 
 beforeEach(() => { resetHookSlots(h.hooks); });
@@ -153,5 +183,67 @@ describe('a marketplace listing photo', () => {
     const after = grid();
     expect(pictures(after).map((node) => node.props.src)).toEqual([BIKE]);
     expect(placeholders(after).map((node) => node.props['data-placeholder'])).toEqual(['Blue scooter']);
+  });
+
+  describe('on a server-rendered page, where the browser starts on the picture before React is listening', () => {
+    it('a picture that had already failed is loaded again, so the failure is heard and the placeholder replaces it', () => {
+      // What the server sends: the <img> itself, and no placeholder.
+      const html = renderToStaticMarkup(photo({ src: SCOOTER }));
+      expect(html).toContain(`<img src="${SCOOTER}"`);
+      expect(html).not.toContain(PLACEHOLDER);
+
+      resetHookSlots(h.hooks);
+      const img = pictures(show({ src: SCOOTER }))[0];
+      // The address was dead: the browser is finished with it, has no pixels,
+      // and has already fired the one `error` it fires. The second attempt
+      // fails too, this time with the handler attached.
+      const { element, reloads } = browserImage(img, { complete: true, naturalWidth: 0 }, () => failToLoad(img));
+      attach(img, element);
+
+      expect(reloads).toEqual([SCOOTER]);
+      const after = show({ src: SCOOTER });
+      expect(pictures(after)).toHaveLength(0);
+      expect(placeholders(after)).toHaveLength(1);
+      expect(text(after)).toBe(PLACEHOLDER);
+    });
+
+    it('a finished picture with no pixels is asked for again, not written off: if it loads this time it stays', () => {
+      const img = pictures(show({ src: SCOOTER }))[0];
+      // The second attempt succeeds, so no `error` follows it.
+      const { element, reloads } = browserImage(img, { complete: true, naturalWidth: 0 }, () => {});
+      attach(img, element);
+
+      expect(reloads).toEqual([SCOOTER]);
+      const after = show({ src: SCOOTER });
+      expect(pictures(after).map((node) => node.props.src)).toEqual([SCOOTER]);
+      expect(placeholders(after)).toHaveLength(0);
+    });
+
+    it.each([
+      ['had already loaded', { complete: true, naturalWidth: 640 }],
+      ['is still on its way', { complete: false, naturalWidth: 0 }],
+    ])('a picture that %s is not fetched a second time', (_when, state) => {
+      const img = pictures(show({ src: SCOOTER }))[0];
+      const { element, reloads } = browserImage(img, state, () => failToLoad(img));
+      attach(img, element);
+
+      expect(reloads).toEqual([]);
+      const after = show({ src: SCOOTER });
+      expect(pictures(after).map((node) => node.props.src)).toEqual([SCOOTER]);
+      expect(placeholders(after)).toHaveLength(0);
+      // React attaches a ref again whenever it is a new function, so the same
+      // one on every render is what keeps a re-render from repeating the check.
+      expect(pictures(after)[0].props.ref).toBe(img.props.ref);
+    });
+
+    it('the picture leaving the screen is not mistaken for one to load again', () => {
+      const img = pictures(show({ src: SCOOTER }))[0];
+      // React detaches with null when the <img> is removed.
+      attach(img, null);
+
+      const after = show({ src: SCOOTER });
+      expect(pictures(after).map((node) => node.props.src)).toEqual([SCOOTER]);
+      expect(placeholders(after)).toHaveLength(0);
+    });
   });
 });
