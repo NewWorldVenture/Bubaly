@@ -17,7 +17,7 @@ import {
   type AuditRecord, type DimensionKey, type Grade,
 } from '@/lib/experience/scorecard';
 import type { Tables } from '@/lib/database.types';
-import { useTranslations } from '@/components/i18n/locale-provider';
+import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 type Row = Tables<'experience_audits'>;
 
@@ -44,6 +44,7 @@ function Delta({ delta }: { delta: number | null }) {
 
 export function ExperienceScorecardModule() {
   const t = useTranslations();
+  const plural = usePlural();
   const { familyId } = useApp();
 
   const { data, loading, error, refresh } = useRealtimeQuery<Row>({
@@ -108,7 +109,10 @@ export function ExperienceScorecardModule() {
               <div className="mt-2 flex items-center gap-2 text-xs text-muted">
                 <span>{t('experienceScorecard.sinceLastAudit')}</span> <Delta delta={card.overallDelta} />
               </div>
-              <p className="mt-1 text-xs text-muted">{card.auditedSurfaces} {t('experienceScorecard.surfaces')} {card.needsWorkCount} {t('experienceScorecard.belowTheBar')}</p>
+              {/* The count is worded by the catalogue's plural forms. It used to be
+                  the number beside a fixed "surfaces ·", so a scorecard with one
+                  audited surface read "1 surfaces" in every language. */}
+              <p className="mt-1 text-xs text-muted">{plural('experienceScorecard.surfaceCount', card.auditedSurfaces)} · {card.needsWorkCount} {t('experienceScorecard.belowTheBar')}</p>
             </div>
 
             <div className="rounded-2xl border border-border bg-surface/40 p-5 md:col-span-2">
@@ -132,7 +136,7 @@ export function ExperienceScorecardModule() {
             <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
               <span>
-                <strong>{card.needsWorkCount}</strong> surface{card.needsWorkCount === 1 ? '' : 's'} {t('experienceScorecard.belowThePremiumBarScoreLt')}
+                <strong>{plural('experienceScorecard.surfaceCount', card.needsWorkCount)}</strong> {t('experienceScorecard.belowThePremiumBarScoreLt')}
                 {card.weakestDimensions.length > 0 && <> {t('experienceScorecard.weakestDimensionOverall')} <strong>{EXPERIENCE_DIMENSIONS.find((x) => x.key === card.weakestDimensions[0])?.label}</strong>.</>}
               </span>
             </div>

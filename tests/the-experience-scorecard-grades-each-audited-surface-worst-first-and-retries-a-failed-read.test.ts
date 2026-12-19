@@ -11,22 +11,40 @@
 // shared ErrorState, EmptyState, SkeletonList and PageHeader. Only module
 // boundaries are replaced: the realtime hook (the one that shows exactly what
 // the component's own fetcher answered, so a failed read and its retry are
-// what the user would see), app context and the locale provider.
+// what the user would see), app context and the locale provider. The locale
+// provider is the harness's English one, except in the cases that read the
+// page as a German family does: those hand the component the real merged
+// de-DE catalogue and German plural rules, as the app's provider would.
 import { existsSync, readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
+import type { LocaleCode } from '@/lib/i18n/locales';
 import { createInMemorySupabase, withFaults, type FaultCall, type InMemorySupabase } from './helpers/in-memory-supabase';
 import { allByName, byName, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
+/** The language the page is read in. */
+const reader = vi.hoisted(() => ({ locale: 'en-US' as LocaleCode }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/module-harness')).fetchedQueryModule(h));
 vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
-vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+vi.mock('@/components/i18n/locale-provider', async () => {
+  const english = (await import('./helpers/module-harness')).localeProviderModule(h);
+  const { getMessages } = await import('@/lib/i18n/messages');
+  const { pluralize, translate: lookUp } = await import('@/lib/i18n/translate');
+  type Params = Record<string, string | number>;
+  return {
+    ...english,
+    useTranslations: () => (reader.locale === 'en-US' ? english.useTranslations()
+      : (key: string, params?: Params) => lookUp(getMessages(reader.locale), key, params)),
+    usePlural: () => (reader.locale === 'en-US' ? english.usePlural()
+      : (key: string, count: number, params?: Params) => pluralize(getMessages(reader.locale), reader.locale, key, count, params)),
+  };
+});
 
 const { ExperienceScorecardModule } = await import('@/components/modules/experience-scorecard-module');
 
@@ -110,11 +128,16 @@ function dimensionBars(tree: ReactNode): [string, unknown, string][] {
     });
 }
 
-const overallCard = (tree: ReactNode) => {
+/** The "N surfaces · M below the bar" line of the overall card. */
+const summary = (tree: ReactNode) => classed(overallCard(tree), 'p', 'mt-1').map(text);
+/** The amber below-the-bar warning, when it is on screen. */
+const warning = (tree: ReactNode) => classed(tree, 'div', 'border-amber-500/30').map(text);
+
+function overallCard(tree: ReactNode): Node {
   const card = nodes(tree).find((node) => node.type === 'div' && node.props.className === 'rounded-2xl border border-border bg-surface/40 p-5');
   if (!card) throw new Error('no overall card on screen');
   return card;
-};
+}
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
@@ -130,6 +153,7 @@ beforeEach(() => {
   });
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null; h.realtime = {};
   h.timeZone = 'UTC';
+  reader.locale = 'en-US';
 });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
@@ -292,7 +316,7 @@ describe('the experience scorecard', () => {
     expect(classed(overall, 'span', 'text-4xl').map(text)).toEqual(['76']);
     expect(classed(overall, 'span', 'rounded-lg border').map(text)).toEqual(['C']);
     expect(text(overall)).toContain('Since last audit: -3');
-    expect(classed(overall, 'p', 'mt-1').map(text)).toEqual(['3 surfaces · 1 below the bar']);
+    expect(summary(tree)).toEqual(['3 surfaces · 1 below the bar']);
 
     // Performance is averaged over the two surfaces that measured it.
     expect(dimensionBars(tree)).toEqual([
@@ -304,8 +328,7 @@ describe('the experience scorecard', () => {
       ['Consistency', { width: '80%' }, '80'],
     ]);
 
-    expect(classed(tree, 'div', 'border-amber-500/30').map(text))
-      .toEqual(['1 surface below the premium bar (score < 70). Weakest dimension overall: Error recovery.']);
+    expect(warning(tree)).toEqual(['1 surface below the premium bar (score < 70). Weakest dimension overall: Error recovery.']);
   });
 
   it('leaves out the below-the-bar warning when every surface is at or above 70', async () => {
@@ -319,8 +342,8 @@ describe('the experience scorecard', () => {
       ['Onboarding', 'journey', '70 · C', 'new'],
       ['Calendar', 'module', '92 · A', 'new'],
     ]);
-    expect(classed(tree, 'div', 'border-amber-500/30')).toHaveLength(0);
-    expect(classed(overallCard(tree), 'p', 'mt-1').map(text)).toEqual(['2 surfaces · 0 below the bar']);
+    expect(warning(tree)).toHaveLength(0);
+    expect(summary(tree)).toEqual(['2 surfaces · 0 below the bar']);
     // No surface has an earlier audit, so there is no movement to report.
     expect(text(overallCard(tree))).toContain('Since last audit: new');
   });
@@ -359,6 +382,77 @@ describe('the experience scorecard', () => {
     expect(text(overallCard(tree))).toContain('Since last audit: 0');
   });
 
+  it('counts a single audited surface as "1 surface", in the overall card and in the below-the-bar warning', async () => {
+    db.seed('experience_audits', [
+      audit('chores', 'Chores', 'module', '2026-09-20', [60, 40, 70, null, 55, 65]),
+    ]);
+    const tree = await show();
+
+    expect(surfaceRows(tree)).toEqual([['Chores', 'module', '57 · F', 'new', '60', '40', '70', '—', '55', '65']]);
+    expect(summary(tree)).toEqual(['1 surface · 1 below the bar']);
+    expect(warning(tree)).toEqual(['1 surface below the premium bar (score < 70). Weakest dimension overall: Error recovery.']);
+  });
+
+  it('counts two surfaces below the bar in the plural', async () => {
+    db.seed('experience_audits', [
+      audit('chores', 'Chores', 'module', '2026-09-20', [60, 40, 70, null, 55, 65]),
+      audit('pantry', 'Pantry', 'module', '2026-09-21', [50, 50, 50, 50, 50, 50]),
+      audit('calendar', 'Calendar', 'module', '2026-10-01', [95, 90, 92, 88, 96, 94]),
+    ]);
+    const tree = await show();
+
+    expect(summary(tree)).toEqual(['3 surfaces · 2 below the bar']);
+    expect(warning(tree)).toEqual(['2 surfaces below the premium bar (score < 70). Weakest dimension overall: Error recovery.']);
+  });
+
+  describe('read by a German family', () => {
+    it('counts one surface in the German singular, with no English word for it', async () => {
+      reader.locale = 'de-DE';
+      db.seed('experience_audits', [
+        audit('chores', 'Chores', 'module', '2026-09-20', [60, 40, 70, null, 55, 65]),
+      ]);
+      const tree = await show();
+
+      expect(heading(tree)).toEqual(['Erlebnis-Scorecard']);
+      expect(summary(tree)).toEqual(['1 Oberfläche · 1 unter der Leiste']);
+      expect(warning(tree)).toHaveLength(1);
+      expect(warning(tree)[0].startsWith('1 Oberfläche unter der Premium-Schwelle (Wert < 70).')).toBe(true);
+      expect(warning(tree)[0]).not.toMatch(/\bsurfaces?\b/i);
+    });
+
+    it('counts several surfaces in the German plural, with no English word for them', async () => {
+      reader.locale = 'de-DE';
+      db.seed('experience_audits', [
+        audit('chores', 'Chores', 'module', '2026-09-20', [60, 40, 70, null, 55, 65]),
+        audit('pantry', 'Pantry', 'module', '2026-09-21', [50, 50, 50, 50, 50, 50]),
+        audit('calendar', 'Calendar', 'module', '2026-10-01', [95, 90, 92, 88, 96, 94]),
+      ]);
+      const tree = await show();
+
+      expect(summary(tree)).toEqual(['3 Oberflächen · 2 unter der Leiste']);
+      expect(warning(tree)).toHaveLength(1);
+      expect(warning(tree)[0].startsWith('2 Oberflächen unter der Premium-Schwelle (Wert < 70).')).toBe(true);
+      expect(warning(tree)[0]).not.toMatch(/\bsurfaces?\b/i);
+    });
+
+    it('still offers the retry, in German, when the audits cannot be read', async () => {
+      reader.locale = 'de-DE';
+      faultOn = () => DOWN;
+      const broken = await show();
+
+      expect(errorMessage(broken)).toBe('Fehler beim Laden: die Erlebnis-Scorecard. Bitte aktualisieren und erneut versuchen.');
+      const retry = byName(broken, 'Erneut versuchen', 'button');
+      expect(buttons(broken)).toEqual([retry]);
+
+      faultOn = null;
+      await click(retry);
+
+      const healed = again();
+      expect(errorMessage(healed)).toBeUndefined();
+      expect(nodes(healed).filter((node) => node.type === 'h3').map(text)).toEqual(['Noch keine Prüfungen']);
+    });
+  });
+
   it('reads only this family\'s audits, and only the last 365 days of them', async () => {
     db.seed('experience_audits', [
       // Inside the year: counted, and the base for Calendar's movement.
@@ -380,7 +474,7 @@ describe('the experience scorecard', () => {
     ]);
     expect(text(tree)).not.toContain('Pantry');
     expect(text(tree)).not.toContain('Wallet');
-    expect(classed(overallCard(tree), 'p', 'mt-1').map(text)).toEqual(['2 surfaces · 0 below the bar']);
+    expect(summary(tree)).toEqual(['2 surfaces · 0 below the bar']);
     expect(reads).toEqual([{
       table: 'experience_audits',
       calls: [
