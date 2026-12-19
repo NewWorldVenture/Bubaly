@@ -4,9 +4,10 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   ArrowLeft, ArrowRight, Upload, FileText, CalendarDays, CheckSquare, ShoppingCart,
-  StickyNote, CheckCircle2, Loader2, X, FileUp, PartyPopper, Sparkles, Users, Copy,
+  StickyNote, CheckCircle2, Loader2, X, PartyPopper, Sparkles, Users, Copy, Bot, RefreshCw, FileUp,
 } from 'lucide-react';
-import { COMPETITORS, CSV_NAME_COLUMNS, TARGET_LABELS, type Competitor, type ImportTarget } from '@/lib/migrate/competitors';
+import { SWITCH_SOURCES, OTHER_SOURCE, CSV_NAME_COLUMNS, TARGET_LABELS, type Competitor, type ImportTarget } from '@/lib/migrate/competitors';
+import { KeepInSync } from '@/components/migrate/keep-in-sync';
 import {
   parseICS, parseCSV, parseVCard, csvToItems, csvToNotes, csvToContacts, dedupeContacts,
   type ImportedContact, type ImportedEvent, type CsvTable,
@@ -29,13 +30,6 @@ const CSV_TARGETS: ImportTarget[] = ['tasks', 'grocery', 'notes', 'contacts'];
 const REVIEW_LIMIT = 200;
 const uid = () => Math.random().toString(36).slice(2);
 
-/** "Another app?" — an export from an app that is not on the list. It has no
- *  name and no steps of its own (the screen says both through the catalogue),
- *  and it is recorded as `other`, not as whichever app happened to be first. */
-const OTHER_APP: Competitor = {
-  key: 'other', name: '', blurb: '', accent: 'bg-zinc-600', transfers: [], formats: ['ics', 'csv'], steps: [],
-};
-
 /** One row's "who does this belong to" picker. */
 function MemberSelect({ members, value, label, nobodyLabel, onChange }: {
   members: ExistingMember[]; value: string; label: string; nobodyLabel: string; onChange: (next: string) => void;
@@ -53,14 +47,24 @@ function MemberSelect({ members, value, label, nobodyLabel, onChange }: {
   );
 }
 
-export function MigrateWizard() {
+/** A source's copy: catalogue keys where it has them, its English otherwise. */
+function sourceCopy(c: Competitor, tr: (key: string, params?: Record<string, string | number>) => string) {
+  return {
+    blurb: c.blurbKey ? tr(c.blurbKey) : c.blurb ?? '',
+    transfers: c.transferKeys ? c.transferKeys.map((k) => tr(k)) : c.transfers ?? [],
+    steps: c.stepKeys ? c.stepKeys.map((k) => tr(k)) : c.steps ?? [],
+  };
+}
+
+export function MigrateWizard({ initialSource }: { initialSource?: string } = {}) {
   const tr = useTranslations();
   // The date follows the reader, not the browser: toLocaleDateString() with no
   // argument takes whatever the machine reports (I18N-002).
   const { fmtDate } = useFormat();
   const router = useRouter();
-  const [step, setStep] = useState<'pick' | 'upload' | 'review' | 'done'>('pick');
-  const [source, setSource] = useState<Competitor | null>(null);
+  const startSource = initialSource ? SWITCH_SOURCES.find((c) => c.key === initialSource) ?? null : null;
+  const [step, setStep] = useState<'pick' | 'upload' | 'review' | 'done'>(startSource ? 'upload' : 'pick');
+  const [source, setSource] = useState<Competitor | null>(startSource);
   const [files, setFiles] = useState<ParsedFile[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ImportResult | null>(null);
@@ -210,10 +214,9 @@ export function MigrateWizard() {
     setAssignments({}); setSkips({}); setError(null);
   }
 
-  const otherApp = source?.key === OTHER_APP.key;
-  const exportSteps = otherApp
-    ? [tr('migrateWizard.otherAppStepFindExport'), tr('migrateWizard.otherAppStepSaveFiles'), tr('migrateWizard.otherAppStepUpload')]
-    : source?.steps ?? [];
+  // "Another app?" is recorded as `other`, never as whichever app was first.
+  const otherApp = source?.key === OTHER_SOURCE.key;
+  const exportSteps = source ? sourceCopy(source, tr).steps : [];
   /** The day an event is on. An all-day event carries a DATE, which the parser
    *  holds as midnight UTC: shown as an instant, a family west of Greenwich saw
    *  it on the day before. Its date part is the day, in every zone. */
@@ -236,23 +239,35 @@ export function MigrateWizard() {
     return (
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {COMPETITORS.map((c) => (
-            <button key={c.key} type="button" onClick={() => { setSource(c); setStep('upload'); }}
-              className="group flex flex-col rounded-2xl border border-border bg-surface/40 p-5 text-left transition hover:border-brand/40 hover:bg-elevated">
-              <div className="flex items-center gap-3">
-                <span className={cn('grid h-11 w-11 place-items-center rounded-xl text-lg font-black text-white', c.accent)}>{c.name[0]}</span>
-                <div><p className="font-semibold">{c.name}</p><p className="text-xs text-muted">{c.formats.map((f) => f.toUpperCase()).join(' · ')}</p></div>
-              </div>
-              <p className="mt-3 text-sm text-muted">{c.blurb}</p>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {c.transfers.map((t) => <li key={t} className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] text-muted">{t}</li>)}
-              </ul>
-              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-text">{tr('migrateWizard.migrateFrom', { app: c.name })} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" /></span>
-            </button>
-          ))}
-          <button type="button" onClick={() => { setSource(OTHER_APP); setStep('upload'); }}
+          {SWITCH_SOURCES.filter((c) => c.key !== OTHER_SOURCE.key).map((c) => {
+            const copy = sourceCopy(c, tr);
+            return (
+              <button key={c.key} type="button" onClick={() => { setSource(c); setStep('upload'); }}
+                className="group flex flex-col rounded-2xl border border-border bg-surface/40 p-5 text-left transition hover:border-brand/40 hover:bg-elevated">
+                <div className="flex items-center gap-3">
+                  <span className={cn('grid h-11 w-11 place-items-center rounded-xl text-lg font-black text-white', c.accent)} aria-hidden>{c.name[0]}</span>
+                  <div>
+                    <p className="font-semibold">{c.name}</p>
+                    <p className="text-xs text-muted">
+                      {c.formats.length > 0 ? c.formats.map((f) => f.toUpperCase()).join(' · ') : tr('switchFrom.noExport')}
+                      {c.liveLink && <> · {tr('switchFrom.liveLinkBadge')}</>}
+                    </p>
+                  </div>
+                </div>
+                {c.discontinued && <p className="mt-3 inline-flex w-fit rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] text-amber-600">{tr('switchFrom.discontinued')}</p>}
+                <p className="mt-3 text-sm text-muted">{copy.blurb}</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {copy.transfers.map((t) => <li key={t} className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] text-muted">{t}</li>)}
+                </ul>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-text">
+                  {tr('migrateWizard.migrateFrom', { app: c.name })} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden />
+                </span>
+              </button>
+            );
+          })}
+          <button type="button" onClick={() => { setSource(OTHER_SOURCE); setStep('upload'); }}
             className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border p-5 text-center text-muted transition hover:border-brand/40 hover:text-fg">
-            <FileUp className="h-7 w-7" />
+            <FileUp className="h-7 w-7" aria-hidden />
             <p className="mt-2 text-sm font-medium">{tr('migrateWizard.anotherApp')}</p>
             <p className="text-xs">{tr('migrateWizard.uploadAnyIcsOrCsvExport')}</p>
           </button>
@@ -470,20 +485,35 @@ export function MigrateWizard() {
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_1.2fr]">
         {/* Instructions */}
-        <div className="rounded-2xl border border-border bg-surface/40 p-5">
-          <div className="flex items-center gap-3">
-            <span className={cn('grid h-10 w-10 place-items-center rounded-xl text-lg font-black text-white', source?.accent)}>{otherApp ? <FileUp className="h-5 w-5" /> : source?.name[0]}</span>
-            <div><p className="font-semibold">{otherApp ? tr('migrateWizard.exportFromAnotherApp') : <>{tr('migrateWizard.exportFrom')} {source?.name}</>}</p><p className="text-xs text-muted">{tr('migrateWizard.followTheseStepsThenUploadThe')}</p></div>
+        <div className="space-y-4">
+          <div className="rounded-2xl border border-border bg-surface/40 p-5">
+            <div className="flex items-center gap-3">
+              <span className={cn('grid h-10 w-10 place-items-center rounded-xl text-lg font-black text-white', source?.accent)} aria-hidden>{otherApp ? <FileUp className="h-5 w-5" /> : source?.name[0]}</span>
+              <div>
+                <p className="font-semibold">{otherApp ? tr('migrateWizard.exportFromAnotherApp') : <>{tr('migrateWizard.exportFrom')} {source?.name}</>}</p>
+                <p className="text-xs text-muted">{source && source.formats.length === 0 ? tr('switchFrom.noExportIntro') : tr('migrateWizard.followTheseStepsThenUploadThe')}</p>
+              </div>
+            </div>
+            <ol className="mt-4 space-y-2.5">
+              {exportSteps.map((s, i) => (
+                <li key={i} className="flex gap-3 text-sm">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/15 text-[11px] font-bold text-brand-text">{i + 1}</span>
+                  <span className="text-fg/85">{s}</span>
+                </li>
+              ))}
+            </ol>
+            {source?.pasteFirst ? (
+              <a href="#paste-anything" className="mt-4 flex items-center gap-1.5 rounded-xl bg-brand/10 p-3 text-xs font-medium text-brand-text"><Bot className="h-4 w-4 shrink-0" aria-hidden /> {tr('switchFrom.goToPasteAnything')}</a>
+            ) : (
+              <p className="mt-4 flex items-center gap-1.5 rounded-xl bg-white/5 p-3 text-xs text-muted"><Sparkles className="h-4 w-4 shrink-0 text-brand-text" aria-hidden /> {tr('migrateWizard.acceptsIcsCsvAndVcf')}</p>
+            )}
           </div>
-          <ol className="mt-4 space-y-2.5">
-            {exportSteps.map((s, i) => (
-              <li key={i} className="flex gap-3 text-sm">
-                <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/15 text-[11px] font-bold text-brand-text">{i + 1}</span>
-                <span className="text-fg/85">{s}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 flex items-center gap-1.5 rounded-xl bg-white/5 p-3 text-xs text-muted"><Sparkles className="h-4 w-4 shrink-0 text-brand-text" /> {tr('migrateWizard.acceptsIcsCsvAndVcf')}</p>
+          {source?.liveLink && (
+            <KeepInSync appName={source.key === 'other' ? tr('switchFrom.other.feedName') : source.name} hintKey={source.liveLinkHintKey} />
+          )}
+          {source && !source.liveLink && source.formats.length > 0 && (
+            <p className="flex items-start gap-1.5 px-1 text-[11px] text-muted"><RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {tr('switchSync.noLiveLink', { app: source.name })}</p>
+          )}
         </div>
 
         {/* Upload + preview */}
