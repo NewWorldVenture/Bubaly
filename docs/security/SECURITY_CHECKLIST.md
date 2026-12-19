@@ -48,15 +48,19 @@ It is not recorded in the migration ledger, because it is not a file in
 | 5 | High | Medical and account memory readable and editable by every member, children included | **Done** (applied today catch-up item 3) |
 | 6 | Medium | Public key can call the rate limiter with any key (can lock someone out of sign-in) | **Done** (applied today catch-up item 4) |
 | 7 | Medium | Public key can call the marketing job claim, which does no caller check | **Done** (applied today catch-up item 5) |
-| 8 | Medium | Inbound email trusts a sender-written authentication header and fails open (`lib/contact-center/inbound-mail.ts:141-153, 190-216, 293-305`) | Open |
-| 9 | Medium | A text from a member's phone number is treated as that member, with no PIN or approval (`lib/contact-center/server.ts:388-418, 496-514`) | Open |
+| 8 | Medium | Inbound email trusts a sender-written authentication header and fails open (`lib/contact-center/inbound-mail.ts:141-153, 190-216, 293-305`) | Fixed in #1316: only Resend's own DMARC verdict counts; an unverified sender gets no auto-reply and no contact match |
+| 9 | Medium | A text from a member's phone number is treated as that member, with no PIN or approval (`lib/contact-center/server.ts:388-418, 496-514`) | Fixed in #1314: the text is filed with a generic reply and acted on only after a parent or adult presses Handle it |
 | 10 | Medium | Urgent alerts from strangers are shown to every member, children and guests included (`lib/contact-center/urgent-delivery.ts:157`) | Owner (product decision) |
 | 11 | Medium | No CAPTCHA on phone sign-up and sign-in (`components/auth/phone-auth.tsx:143`) | Skipped by owner decision, 2026-12-18 |
 | 12 | Medium | Leaked-password protection is off in Supabase Auth | Skipped by owner decision, 2026-12-18 |
-| 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Open |
-| 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Open |
-| 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Open |
+| 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Fixed in #1312: links use `appBaseUrl()` |
+| 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Query-string secret refused in #1316; client IP from `x-real-ip`, then `x-vercel-forwarded-for`, then the right-most `X-Forwarded-For` entry in #1312. Per-instance limiter still open |
+| 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Search path **Done** live 2026-12-19 (set to `public, pg_temp`; prior settings, all empty, saved in `bubaly_restore_20261218.search_path_lock_prior`). Extensions in `public` left as is: moving them can break callers |
 | 16 | High | On 171 older tables production lets any member, children and guests included, change or delete what main limits to parents, owners or the server: bills, budgets, bank accounts, the password vault, child logins, insurance, emergency contacts, every Guardian call-screening table (allowlist, rules, transcripts, audit log), investing, gifts, location history, social and calendar sync, AI plans. 20 of them are also readable by everyone in the family (password vault, medical profiles, tax documents, licences, location). Same family only: no table leaks across families | **Done** (applied live 2026-12-18 on the owner's yes, see Policy parity) |
+| 17 | High | A member's chat bot acts for anyone who writes in the family chat, and anyone who wrote the message can undo its work (review of #1297) | **Done** live 2026-12-19 for undo (`undo_family_chat_bot_action`: only the member or a parent or adult; the writer can only withdraw a request still waiting for a parent). App side in #1318: a sibling's request waits for a parent |
+| 18 | High | The member a sensitive memory is about (a child, say) can clear `is_sensitive`, which shows it to every member (review of #1228) | **Done** live 2026-12-19 (`member_memory_keeps_its_place`: only a parent or adult can clear it; rolled-back check: a child gets 42501). Code and probe in #1323 |
+| 19 | High | Mail to `smith+dan@bubaly.com` reaches dan's family whatever the `smith` part says (review of #1262, `parseRecipientLocal`) | Fix in another thread's #1232 |
+| 20 | Low | Event comments readable by every member (review of #1272) | Open |
 
 Not a gap (checked): a member moving their own row to another family is
 already refused on production by the existing row rule; the catch-up adds an
@@ -147,8 +151,8 @@ rollbacks exact.
 | §9 | Memory scoped by family, member and permission; children's private data protected | Done (items 4, 5) |
 | §9 | Chief of Staff has no blanket access to private memory | Done in code: `lib/ai/context/policy.ts` keeps journals, health, location, messages and credentials out of AI context. No Chief of Staff agent exists yet; it must use the signed-in member's client, never the service role, to inherit these rules. |
 | §10 | Webhook validation | Done (Stripe, Svix/Resend, Twilio, Alexa signatures checked) |
-| §3, §10 | Inbound email validated and processed safely | Open (item 8) |
-| §10 | Prompt-injection defences | Done for chat (`lib/ai/safety/untrusted.ts` fences untrusted text). Open for SMS identity (item 9). |
+| §3, §10 | Inbound email validated and processed safely | Fixed in #1316 (item 8); recipient parsing in #1232 (item 19) |
+| §10 | Prompt-injection defences | Done for chat (`lib/ai/safety/untrusted.ts` fences untrusted text). SMS identity fixed in #1314 (item 9). |
 | §10 | Rate limiting | Partly: limiter exists; item 6 done; per-instance (item 14) |
 | §10 | Secrets handling | Done for what was checked: service key only on the server, webhook secrets in env |
 | §10 | MFA, CAPTCHA, leaked-password protection | CAPTCHA and leaked-password protection skipped by owner decision, 2026-12-18 (items 11, 12); MFA not checked in this pass |
