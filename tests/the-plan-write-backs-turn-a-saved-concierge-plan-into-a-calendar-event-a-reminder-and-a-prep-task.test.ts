@@ -148,6 +148,27 @@ describe('the plan write-backs row', () => {
     expect(labels(draw())).toEqual(['Add to calendar', 'Remind me', 'Task added']);
   });
 
+  it('CONTROL-F2405784000F an apply that never reaches the server says so and gives the button back instead of spinning for good', async () => {
+    const dropped = new Error('Failed to fetch');
+    actions.applyConciergePlanAction.mockRejectedValue(dropped);
+    await click(byName(await mount(), 'Remind me', 'button'));
+    expect(actions.applyConciergePlanAction.mock.calls).toEqual([[PLAN_ID, ['reminder']]]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not finish applying that plan. Try again.'] });
+    expect(logged).toHaveBeenCalledWith('[concierge] plan write-back failed', dropped);
+
+    const after = draw();
+    // Nothing is claimed as added, and the same button can be tapped again.
+    expect(labels(after)).toEqual(['Add to calendar', 'Remind me', 'Add a prep task']);
+    const retry = byName(after, 'Remind me', 'button');
+    expect(retry.props.disabled).toBe(false);
+    expect(spinning(retry)).toBe(false);
+
+    actions.applyConciergePlanAction.mockResolvedValue({ ok: true, applied: ['reminder'] });
+    await click(retry);
+    expect(h.toasts.success).toEqual(['Reminder set']);
+    expect(labels(draw())).toEqual(['Add to calendar', 'Reminder set', 'Add a prep task']);
+  });
+
   it('CONTROL-F2405784000F an apply the server says was already in place marks the button done without announcing a new record', async () => {
     actions.applyConciergePlanAction.mockResolvedValue({ ok: true, applied: [] });
     await click(byName(await mount(), 'Add to calendar', 'button'));
