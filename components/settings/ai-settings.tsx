@@ -62,7 +62,7 @@ function LevelPicker({
           onClick={() => onChange(level.value)}
           title={level.hint}
           className={cn(
-            'min-h-9 rounded-md px-3 text-sm transition-colors disabled:opacity-60',
+            'min-h-9 rounded-md px-3 text-sm transition-colors disabled:opacity-60 coarse:min-h-11',
             value === level.value ? 'bg-brand text-white' : 'text-muted hover:bg-elevated',
           )}
         >

@@ -54,7 +54,7 @@ export function AIOrb() {
         aria-label={t('aiOrb.askTheAiAssistant')}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="group fixed bottom-[calc(9rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-blue-600 text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-24 lg:right-6"
+        className="app-fab group fixed bottom-[calc(9rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-blue-600 text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-24 lg:right-6"
       >
         <Sparkles className="h-6 w-6" />
         <span className="pointer-events-none absolute right-16 hidden whitespace-nowrap rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-semibold text-fg shadow-lg group-hover:block lg:block lg:opacity-0 lg:transition-opacity lg:group-hover:opacity-100">
@@ -78,7 +78,7 @@ export function AIOrb() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label={t('aiOrb.close')}
-                className="grid h-9 w-9 place-items-center rounded-full bg-elevated text-muted transition hover:text-fg"
+                className="grid h-9 w-9 place-items-center rounded-full bg-elevated text-muted transition hover:text-fg coarse:min-h-11 coarse:min-w-11"
               >
                 <X className="h-5 w-5" />
               </button>

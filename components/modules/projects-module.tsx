@@ -330,7 +330,7 @@ function ProjectForm({ familyId, userId, members, contractors, project, defaultO
             <p className="text-xs font-semibold text-brand-text"><Wand2 className="mr-1 inline h-3.5 w-3.5" />{tr('projects.starterScopes')}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {suggestions.map((t) => (
-                <button type="button" key={t.key} onClick={() => applyTemplate(t)} aria-pressed={applied?.key === t.key} className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-9', applied?.key === t.key ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:text-fg')}>
+                <button type="button" key={t.key} onClick={() => applyTemplate(t)} aria-pressed={applied?.key === t.key} className={cn('rounded-full border px-3 py-1 text-xs coarse:min-h-11', applied?.key === t.key ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:text-fg')}>
                   {kindMeta(t.kind).emoji} {t.key.replace('-', ' ')} · {t.materials.length} {tr('projects.materials')} {t.diy ? 'DIY' : 'hire'}
                 </button>
               ))}
@@ -516,7 +516,7 @@ function ProjectDetail({ project, familyId, userId, members, contractors, materi
             <ul className="space-y-1.5">
               {materials.map((m) => (
                 <li key={m.id} className={cn('flex items-center gap-3 rounded-xl border px-3 py-2', m.is_purchased ? 'border-border/60 bg-surface/30' : 'border-border bg-surface/60')}>
-                  <button onClick={() => togglePurchased(m)} aria-label={m.is_purchased ? `Mark ${m.name} not purchased` : `Mark ${m.name} purchased`} className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full border coarse:h-8 coarse:w-8', m.is_purchased ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border hover:border-brand')}>{m.is_purchased ? <Check className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3 w-3 text-muted" />}</button>
+                  <button onClick={() => togglePurchased(m)} aria-label={m.is_purchased ? `Mark ${m.name} not purchased` : `Mark ${m.name} purchased`} className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full border touch-hit-44', m.is_purchased ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border hover:border-brand')}>{m.is_purchased ? <Check className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3 w-3 text-muted" />}</button>
                   <div className="min-w-0 flex-1">
                     <p className={cn('truncate text-sm', m.is_purchased && 'text-muted line-through')}>{m.name} <span className="text-xs text-muted">×{m.quantity}{m.unit ? ` ${m.unit}` : ''}</span></p>
                     <p className="text-[11px] text-muted">{money(materialLineCents(m))}{m.is_purchased && m.actual_cost_cents !== null && m.est_cost_cents !== null && m.actual_cost_cents !== m.est_cost_cents ? ` (est. ${money(Math.round(m.est_cost_cents * m.quantity))})` : ''}{m.store ? ` · ${m.store}` : ''}</p>

@@ -594,7 +594,7 @@ export default async function AdminDashboardPage() {
               { href: '/admin/integrations', label: 'Integrations', icon: Plug },
             ].map((a) => (
               <Link key={a.href} href={a.href} className="group flex flex-col items-start gap-2 rounded-xl border border-border bg-surface/40 p-3 transition hover:border-brand/40 hover:bg-elevated">
-                <a.icon className="h-5 w-5 text-brand-text" />
+                <a.icon className="h-5 w-5 text-brand-text coarse:min-h-11 coarse:min-w-11" />
                 <span className="flex items-center gap-1 text-xs font-medium">{a.label}<ArrowUpRight className="h-3 w-3 text-muted transition group-hover:text-brand-text" /></span>
               </Link>
             ))}

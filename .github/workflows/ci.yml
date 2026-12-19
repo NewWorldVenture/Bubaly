@@ -6,11 +6,16 @@ on:
     branches: [main]
     paths-ignore:
       - 'finalaudit.md'
+      - 'docs/AGENT_TASKS.md'
 
-# Cancel superseded runs on the same ref.
+# A pull request cancels its own superseded runs. Main does not: under a busy
+# Actions queue a full run takes longer than the gap between merges, so
+# cancelling left main with no finished run at all (none from 13:40 to past
+# 01:00 UTC on 2026-12-18). With cancel-in-progress off, the running main run
+# finishes and only the newest waiting main run is kept behind it.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # No job pushes, comments or writes; checkouts keep no token either.
 permissions:
@@ -102,8 +107,8 @@ jobs:
       #
       # It is load-bearing, verified rather than assumed: a JSX text node planted
       # in components/marketing/site-header.tsx is caught by name, file and line
-      # across both surfaces that cover it, exit 1. Removed, exit 0 across all
-      # eight declared surfaces.
+      # across both surfaces that cover it, exit 1. Removed, exit 0 across every
+      # declared surface (GATED_SURFACES in scripts/i18n-scan.mjs).
       #
       # Cheap (a static scan, no network, no database), so it runs beside lint
       # rather than in the slower jobs.
@@ -227,10 +232,10 @@ jobs:
       # carried 14 moderate advisories, all transitive through @expo/config and
       # @expo/config-plugins, whose fix is a breaking Expo upgrade. None high or
       # critical, so this passes today and stops anything worse arriving.
-      # On 2026-10-02 a high advisory with no patched release arrived through
-      # expo (node-forge GHSA-86w9-cpqp-85rv), and on 2026-10-03 another
-      # (braces GHSA-vfj7-8cjw-p6xm). Each is accepted by id in
-      # mobile/npm-audit-allowlist.json; any other high advisory still fails.
+      # High advisories with no usable fix are accepted by id in
+      # mobile/npm-audit-allowlist.json, each with its reason and the date it
+      # was added (braces GHSA-vfj7-8cjw-p6xm, decode-uri-component
+      # GHSA-qr28-fpjm-wq7f); any other high advisory still fails.
       - name: Dependency audit (production dependencies)
         run: node ../scripts/audit-npm-advisories.mjs --omit=dev --audit-level=high --allowlist=npm-audit-allowlist.json
 

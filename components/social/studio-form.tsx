@@ -358,7 +358,7 @@ export function StudioForm({ accounts, defaultTimezone }: { accounts: AccountLit
               {PLATFORMS.map((p) => <option key={p} value={p}>{PROVIDERS[p].label}</option>)}
             </select>
           </div>
-          <button type="button" onClick={runAi} disabled={aiBusy} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-brand-fg disabled:opacity-60">
+          <button type="button" onClick={runAi} disabled={aiBusy} className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">
             {aiBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />} {tr('studio.generate')}
           </button>
           {aiError && <p className="mt-2 text-xs text-danger">{aiError}</p>}
@@ -391,13 +391,13 @@ export function StudioForm({ accounts, defaultTimezone }: { accounts: AccountLit
             {scheduleTime.ok ? tr('socialSchedule.instant', { instant: scheduleTime.scheduledFor }) : tr(scheduleTime.key)}
           </p>}
           <div className="space-y-2">
-            <button type="button" disabled={locked} onClick={() => submit('draft')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-border text-sm font-medium hover:bg-elevated disabled:opacity-60">
+            <button type="button" disabled={locked} onClick={() => submit('draft')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-border text-sm font-medium hover:bg-elevated disabled:opacity-60 coarse:min-h-11">
               <Save className="h-4 w-4" /> {tr('studio.saveDraft')}
             </button>
-            <button type="button" disabled={locked || !scheduledFor} onClick={() => submit('schedule')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-elevated text-sm font-medium hover:bg-elevated/70 disabled:opacity-50">
+            <button type="button" disabled={locked || !scheduledFor} onClick={() => submit('schedule')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-elevated text-sm font-medium hover:bg-elevated/70 disabled:opacity-50 coarse:min-h-11">
               <CalendarClock className="h-4 w-4" /> {tr('studio.schedule')}
             </button>
-            <button type="button" disabled={locked || hasErrors || selectedAccounts.length === 0} onClick={() => submit('publish')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-medium text-brand-fg shadow-glow disabled:opacity-50">
+            <button type="button" disabled={locked || hasErrors || selectedAccounts.length === 0} onClick={() => submit('publish')} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand text-sm font-medium text-brand-fg shadow-glow disabled:opacity-50 coarse:min-h-11">
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {tr('studio.publishNow')}
             </button>
             {hasErrors && <p className="text-center text-[11px] text-danger">{tr('studio.resolveValidationErrorsToPublish')}</p>}

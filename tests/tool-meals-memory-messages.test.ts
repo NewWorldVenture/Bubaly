@@ -141,6 +141,8 @@ describe('registration', () => {
   it('lists the meal-planning tools together for the planner', () => {
     expect(listTools({ domains: ['meal_planning'] }).map((t) => t.name).sort()).toEqual([
       'meals.foodProfile', 'meals.getMealPlan', 'meals.listRecipes', 'meals.planWeek', 'meals.setSlot',
+      // Saving a recipe from a pasted link is part of planning meals too.
+      'recipes.importFromLink',
     ]);
   });
 

@@ -19,6 +19,9 @@ import { AiInsight } from '@/components/ai/ai-insight';
 import { Modal } from '@/components/ui/modal';
 import { Input } from '@/components/ui/input';
 import { GifPicker } from '@/components/messages/gif-picker';
+import { BotNote } from '@/components/messages/bot-note';
+import { BotModeControl } from '@/components/messages/bot-mode';
+import { useBotActions, wakeMemberBots } from '@/components/messages/bot-client';
 import { Avatar } from '@/components/ui/avatar';
 import { SkeletonList, EmptyState } from '@/components/ui/states';
 import { roleLabel } from '@/lib/constants/roles';
@@ -108,6 +111,7 @@ function MessagesWorkspace() {
   const [inboxError, setInboxError] = useState<string | null>(null);
   const [activeConv, setActiveConv] = useState<Conversation | null>(null);
   const activeConvId = activeConv?.id;
+  const botActions = useBotActions(activeConvId ?? null);
   const activeConversationRef = useRef(activeConv);
   activeConversationRef.current = activeConv;
   const [messages, setMessages] = useState<Message[]>([]);
@@ -643,6 +647,8 @@ function MessagesWorkspace() {
       }, current);
       if (!current()) return;
       acceptMessage(message);
+      // Each member's bot reads the new message and acts for its own member.
+      if (!submitted.edit) wakeMemberBots(message.id);
       sendIds.current.delete(key);
       const next = draftRef.current === submitted ? clearConfirmedDraft(submitted, submitted) : draftRef.current;
       drafts.current.set(convId, next);
@@ -1169,7 +1175,7 @@ function MessagesWorkspace() {
           </div>
           <div className="relative">
             <button onClick={() => setFilterOpen((v) => !v)} aria-label={tr('messages.filterConversations')}
-              className={cn('grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:text-fg',
+              className={cn('grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:text-fg coarse:min-h-11 coarse:min-w-11',
                 unreadOnly && 'border-brand/50 text-brand-text')}>
               <SlidersHorizontal className="h-4 w-4" />
             </button>
@@ -1337,6 +1343,14 @@ function MessagesWorkspace() {
                       const reactions = (msg.reactions as Record<string, string[]>) ?? {};
                       const replyMsg = msg.reply_to_id ? messages.find((m) => m.id === msg.reply_to_id) ?? replyParents.get(msg.reply_to_id) : null;
 
+                      if (msg.kind === 'bot_note') {
+                        return (
+                          <div key={msg.id} id={`message-${msg.id}`}>
+                            <BotNote name={msg.sender_name} content={msg.content}
+                              action={msg.bot_action_id ? botActions.get(msg.bot_action_id) : undefined} onError={toastError} />
+                          </div>
+                        );
+                      }
                       return (
                         <div key={msg.id} id={`message-${msg.id}`}
                           className={cn('group relative flex', isMine ? 'flex-row-reverse' : 'flex-row', !sameSender && 'mt-3')}>
@@ -1536,16 +1550,16 @@ function MessagesWorkspace() {
 
                 {/* Trailing tools */}
                 <button type="button" onClick={() => fileRef.current?.click()} disabled={uploadingFile || recording || micPending || Boolean(editMessage) || Boolean(failedAttachment)} aria-label={tr('messages.attachFile')}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50">
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
                   {uploadingFile ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}
                 </button>
                 <button type="button" onClick={() => imageRef.current?.click()} disabled={uploadingFile || recording || micPending || Boolean(editMessage) || Boolean(failedAttachment)} aria-label={tr('messages.sendAPhoto')}
-                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50">
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg disabled:opacity-50 coarse:min-h-11 coarse:min-w-11">
                   <ImageIcon className="h-4 w-4" />
                 </button>
                 <div className="relative">
                   <button type="button" disabled={recording || micPending} onClick={() => setShowPicker(!showPicker)} aria-label={tr('messages.emoji')} aria-expanded={showPicker}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg">
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-fg coarse:min-h-11 coarse:min-w-11">
                     <Smile className="h-4 w-4" />
                   </button>
                   {showPicker && (
@@ -1553,7 +1567,7 @@ function MessagesWorkspace() {
                       <div className="grid grid-cols-4 gap-1">
                         {QUICK_EMOJIS.map((e) => (
                           <button key={e} type="button" onClick={() => { const next = draftRef.current.text + e; draftRef.current = { ...draftRef.current, text: next }; setText(next); setShowPicker(false); inputRef.current?.focus(); }}
-                            className="h-8 w-8 rounded-lg text-lg hover:bg-surface transition">{e}</button>
+                            className="h-8 w-8 rounded-lg text-lg hover:bg-surface transition coarse:min-h-11 coarse:min-w-11">{e}</button>
                         ))}
                       </div>
                     </div>
@@ -1561,7 +1575,7 @@ function MessagesWorkspace() {
                 </div>
                 <div className="relative">
                   <button type="button" disabled={recording || micPending || sending || Boolean(editMessage)} onClick={() => { setShowGifPicker((v) => !v); setShowPicker(false); }} aria-label="GIF" aria-expanded={showGifPicker}
-                    className="grid h-8 shrink-0 place-items-center rounded-full px-2 text-[11px] font-bold text-muted transition hover:bg-surface hover:text-fg">
+                    className="grid h-8 shrink-0 place-items-center rounded-full px-2 text-[11px] font-bold text-muted transition hover:bg-surface hover:text-fg coarse:min-h-11">
                     GIF
                   </button>
                   {showGifPicker && <GifPicker onPick={(url, title) => void sendGif(url, title)} onClose={() => setShowGifPicker(false)} />}
@@ -1577,7 +1591,7 @@ function MessagesWorkspace() {
               ) : recording ? (
                 <div className="flex shrink-0 items-center gap-1.5">
                   <button type="button" onClick={() => stopRecording(true)} aria-label={tr('messages.cancelRecording')}
-                    className="grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-rose-400">
+                    className="grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-rose-400 coarse:min-h-11 coarse:min-w-11">
                     <Trash2 className="h-4 w-4" />
                   </button>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-rose-400" aria-live="polite">
@@ -1760,6 +1774,7 @@ function ConversationSettings({ conversation, members, userId, isCurrent, onComm
 }) {
   const { error: toastError } = useToast();
   const [name, setName] = useState(conversation.name ?? '');
+  const ownMemberId = members.find((m) => m.user_id === userId && m.is_active)?.id ?? null;
   const tr = useTranslations();
   const [description, setDescription] = useState(conversation.description ?? '');
   const [saving, setSaving] = useState(false);
@@ -1789,6 +1804,7 @@ function ConversationSettings({ conversation, members, userId, isCurrent, onComm
   return <Modal open onClose={close} title={tr('messagesChat.settings')}><form onSubmit={save} className="space-y-4">
     <label className="block text-sm">{tr('messagesChat.name')}<Input value={name} onChange={(event) => setName(event.target.value)} maxLength={200} required /></label>
     <label className="block text-sm">{tr('messagesChat.description')}<textarea value={description} onChange={(event) => setDescription(event.target.value)} maxLength={2000} rows={3} className="mt-1 w-full rounded-xl border border-border bg-elevated p-3" /></label>
+    {ownMemberId && <BotModeControl familyId={conversation.family_id} memberId={ownMemberId} conversationId={conversation.id} onError={toastError} />}
     {conversation.is_family_chat && <p className="text-sm text-muted">{tr('messagesChat.familyRoster')}</p>}
     <p className="text-xs text-muted">{tr('messagesChat.membershipNotice')}</p>
     <div className="flex justify-end gap-2"><Button variant="ghost" onClick={close} type="button">{tr('messagesChat.cancel')}</Button><Button type="submit" loading={saving} disabled={!name.trim()}>{tr('messagesChat.saveSettings')}</Button></div>

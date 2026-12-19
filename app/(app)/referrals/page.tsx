@@ -8,6 +8,7 @@ import { isManager } from '@/lib/constants/roles';
 import { summarizeReferrals, referralLink } from '@/lib/referrals/core';
 import { getFormat } from '@/lib/utils/format-server';
 import { ReferralPanel } from '@/components/referrals/referral-panel';
+import { GuestPassSection } from '@/components/referrals/guest-pass-section';
 import { getTranslations } from '@/lib/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -73,6 +74,10 @@ export default async function ReferralsPage() {
       createdAt: r.created_at,
     }));
 
+    // The guest-pass card renders null on any failure of its own (it gates
+    // nothing); resolved here so the page still renders in one pass.
+    const guestPasses = await GuestPassSection({ familyId, familyName: ctx.active.family.name, userId: ctx.user.id });
+
     return (
       <div className="space-y-6">
         <header className="flex items-center gap-3">
@@ -98,6 +103,8 @@ export default async function ReferralsPage() {
             </div>
           ))}
         </div>}
+
+        {guestPasses}
 
         <ReferralPanel
           code={code}

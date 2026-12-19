@@ -318,7 +318,7 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
                           aria-pressed={prepFailed ? undefined : isDone}
                           disabled={prepFailed}
                           aria-label={prepFailed ? label : isDone ? `Mark "${label}" not done` : `Mark "${label}" done`}
-                          className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition disabled:opacity-50',
+                          className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-md border-2 transition disabled:opacity-50 coarse:min-h-11 coarse:min-w-11',
                             prepFailed ? 'border-dashed border-border text-transparent'
                               : isDone ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border text-transparent hover:border-brand')}
                         >
@@ -349,7 +349,7 @@ export function MomentsView({ departures, departuresFailed = false, savedTicks, 
                           >
                             <Bell className="h-3.5 w-3.5" />{' '}{t('momentsView.remind')}</button>
                         ) : item.actionHref ? (
-                          <Link href={item.actionHref} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg" aria-label={t('itemAction.openTitled', { name: item.label })}>
+                          <Link href={item.actionHref} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11" aria-label={t('itemAction.openTitled', { name: item.label })}>
                             <ChevronRight className="h-4 w-4" />
                           </Link>
                         ) : null}
