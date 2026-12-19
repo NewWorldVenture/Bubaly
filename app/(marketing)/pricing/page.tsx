@@ -10,6 +10,7 @@ import { getPricingFeatureTiers } from '@/lib/marketing/pricing-tiers';
 import { FEATURE_CATALOG, FEATURE_SECTIONS } from '@/lib/constants/feature-catalog';
 import type { FeatureTier } from '@/lib/constants/feature-catalog';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
+import { planDifferenceRows } from '@/lib/marketing/plan-difference';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -51,6 +52,7 @@ export default async function PricingPage() {
       <PricingContent
         familiesCount={stats.families}
         featureMatrix={matrix}
+        planDifference={planDifferenceRows(resolved)}
         handledStats={{ handledCompleted: stats.handledCompleted, handled30d: stats.handled30d }}
         sampleNumbers={sampleBriefNumbers()}
         caseStudies={caseStudies.slice(0, 2).map((study) => ({
