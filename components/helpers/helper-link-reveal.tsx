@@ -45,11 +45,11 @@ export function HelperLinkReveal({ link, onDone }: { link: RevealedLink; onDone:
   return (
     <section aria-labelledby="helper-link" className="space-y-3 rounded-2xl border-2 border-brand/50 bg-brand/5 p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2 id="helper-link" className="text-base font-bold">{t('helpers.linkReadyFor', { name: link.helperName })}</h2>
           <p className="mt-0.5 text-xs font-semibold text-amber-600 dark:text-amber-400">{t('helpers.linkShownOnce')}</p>
         </div>
-        <Button type="button" size="icon" variant="ghost" onClick={onDone} aria-label={t('helpers.closeLink')}>
+        <Button type="button" size="icon" variant="ghost" className="h-11 w-11 flex-shrink-0" onClick={onDone} aria-label={t('helpers.closeLink')}>
           <X className="h-4 w-4" aria-hidden />
         </Button>
       </div>
