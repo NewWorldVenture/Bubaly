@@ -8548,6 +8548,7 @@
   "insight.requestBodyIsTooLarge": "Request body is too large.",
   "insight.tooManyBehaviorInsightRequests": "Too many behavior insight requests. Please try again shortly.",
   "insightActions.invalidInsight": "Invalid insight",
+  "insightHero.couldNotDismissInsight": "Couldn’t dismiss this insight. Try again.",
   "insightHero.dismissInsight": "Dismiss insight",
   "insightHero.insightOfTheDay": "Insight of the day",
   "insights.couldNotLoadDataFor": "Could not load data for this insight.",

@@ -8365,6 +8365,7 @@
   "insight.requestBodyIsTooLarge": "El cuerpo de la solicitud es demasiado grande.",
   "insight.tooManyBehaviorInsightRequests": "Demasiadas solicitudes de análisis de comportamiento. Inténtalo de nuevo en breve.",
   "insightActions.invalidInsight": "Análisis no válido",
+  "insightHero.couldNotDismissInsight": "No se pudo descartar esta idea. Inténtalo de nuevo.",
   "insightHero.dismissInsight": "Descartar análisis",
   "insightHero.insightOfTheDay": "Idea del día",
   "insights.couldNotLoadDataFor": "No se han podido cargar los datos de este análisis.",

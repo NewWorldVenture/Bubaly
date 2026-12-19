@@ -8365,6 +8365,7 @@
   "insight.requestBodyIsTooLarge": "Der Anfragetext ist zu groß.",
   "insight.tooManyBehaviorInsightRequests": "Zu viele Anfragen zu Verhaltenserkenntnissen. Bitte versuchen Sie es in Kürze erneut.",
   "insightActions.invalidInsight": "Ungültige Erkenntnis",
+  "insightHero.couldNotDismissInsight": "Diese Erkenntnis konnte nicht ausgeblendet werden. Versuchen Sie es erneut.",
   "insightHero.dismissInsight": "Hinweis ausblenden",
   "insightHero.insightOfTheDay": "Erkenntnis des Tages",
   "insights.couldNotLoadDataFor": "Die Daten für diese Erkenntnis konnten nicht geladen werden.",

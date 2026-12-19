@@ -37,6 +37,7 @@ export function InsightHero({ insight }: { insight: { id: string; kind: string; 
   const t = useTranslations();
   const router = useRouter();
   const [dismissed, setDismissed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   if (dismissed) return null;
 
@@ -45,9 +46,21 @@ export function InsightHero({ insight }: { insight: { id: string; kind: string; 
 
   function dismiss() {
     setDismissed(true); // optimistic
+    setFailed(null);
     startTransition(async () => {
-      const res = await dismissInsightAction(insight.id);
-      if (!res.ok) { setDismissed(false); return; }
+      let res: { ok: boolean; error?: string };
+      try {
+        res = await dismissInsightAction(insight.id);
+      } catch {
+        // The request never reached the server: nothing was dismissed, so the
+        // card must come back rather than vanish until the next reload.
+        res = { ok: false };
+      }
+      if (!res.ok) {
+        setDismissed(false);
+        setFailed(res.error || t('insightHero.couldNotDismissInsight'));
+        return;
+      }
       router.refresh();
     });
   }
@@ -80,6 +93,7 @@ export function InsightHero({ insight }: { insight: { id: string; kind: string; 
               impact: insight.impact ?? 50, alternatives: insight.alternatives ?? 0,
             })}
           />
+          {failed && <p role="alert" className="mt-2 text-xs text-danger">{failed}</p>}
         </div>
       </div>
       <button type="button" onClick={dismiss} disabled={pending} aria-label={t('insightHero.dismissInsight')}

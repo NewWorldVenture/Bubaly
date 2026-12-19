@@ -8365,6 +8365,7 @@
   "insight.requestBodyIsTooLarge": "Le corps de la requête est trop volumineux.",
   "insight.tooManyBehaviorInsightRequests": "Trop de demandes d’analyses comportementales. Veuillez réessayer dans un instant.",
   "insightActions.invalidInsight": "Analyse invalide",
+  "insightHero.couldNotDismissInsight": "Impossible d’ignorer cette observation. Réessayez.",
   "insightHero.dismissInsight": "Ignorer l'analyse",
   "insightHero.insightOfTheDay": "L'observation du jour",
   "insights.couldNotLoadDataFor": "Impossible de charger les données de cette analyse.",

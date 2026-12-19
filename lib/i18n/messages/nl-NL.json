@@ -8365,6 +8365,7 @@
   "insight.requestBodyIsTooLarge": "De aanvraaginhoud is te groot.",
   "insight.tooManyBehaviorInsightRequests": "Te veel verzoeken om gedragsinzichten. Probeer het zo dadelijk opnieuw.",
   "insightActions.invalidInsight": "Ongeldig inzicht",
+  "insightHero.couldNotDismissInsight": "Dit inzicht kon niet worden verborgen. Probeer het opnieuw.",
   "insightHero.dismissInsight": "Inzicht negeren",
   "insightHero.insightOfTheDay": "Inzicht van de dag",
   "insights.couldNotLoadDataFor": "Kan de gegevens voor dit inzicht niet laden.",

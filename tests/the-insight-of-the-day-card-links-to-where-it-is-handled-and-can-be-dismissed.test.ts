@@ -108,4 +108,33 @@ describe('the insight of the day card', () => {
     expect(text(after)).toContain('Maths worksheet due tomorrow');
     expect(byName(after, 'Dismiss insight', 'button').props.disabled).toBe(false);
   });
+
+  it('CONTROL-C0AB714C06A9 a dismiss the server refuses tells the user why, and a retry that succeeds clears it', async () => {
+    server.dismissInsightAction.mockResolvedValueOnce({ ok: false, error: 'Invalid insight' });
+    await click(byName(card(), 'Dismiss insight', 'button'));
+
+    const after = card();
+    const alerts = nodes(after).filter((node) => node.props.role === 'alert');
+    expect(alerts).toHaveLength(1);
+    expect(text(alerts[0])).toBe('Invalid insight');
+
+    // Retry from the restored card: it goes, and the message goes with it.
+    server.dismissInsightAction.mockResolvedValueOnce({ ok: true });
+    await click(byName(after, 'Dismiss insight', 'button'));
+    expect(server.dismissInsightAction).toHaveBeenCalledTimes(2);
+    expect(server.refresh).toHaveBeenCalledTimes(1);
+    expect(card()).toBeNull();
+  });
+
+  it('CONTROL-C0AB714C06A9 a dismiss whose request never reaches the server puts the card back with a translated message', async () => {
+    server.dismissInsightAction.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(card(), 'Dismiss insight', 'button'));
+    expect(server.refresh).not.toHaveBeenCalled();
+
+    const after = card();
+    expect(text(after)).toContain('Maths worksheet due tomorrow');
+    const alerts = nodes(after).filter((node) => node.props.role === 'alert');
+    expect(alerts).toHaveLength(1);
+    expect(text(alerts[0])).toBe('Couldn’t dismiss this insight. Try again.');
+  });
 });
