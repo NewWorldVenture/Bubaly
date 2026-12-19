@@ -2,8 +2,9 @@
 // the home page and the AI home dashboard. It shows every run that is not
 // finished as one link to that run's page ("Planning next week's meals — 2 of 3
 // steps complete"), with an "All runs" link to the run history in its header.
-// The server hands it the first list; two Realtime reads (plan steps and runs)
-// then rebuild the same list in the browser through the pure workingRunsFrom.
+// The server hands it the first list; one Realtime read keyed on the runs table
+// then rebuilds the same list in the browser through the pure workingRunsFrom,
+// and a plain channel on the plan steps table asks that read to run again.
 //
 // It writes nothing, so there is no role to refuse: every member who can see
 // the home page sees the family's runs.
@@ -20,8 +21,48 @@ import { resetHookSlots } from './helpers/hook-slots';
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
-vi.mock('@/lib/hooks/use-realtime-query', async () => (await import('./helpers/module-harness')).fetchedQueryModule(h));
-vi.mock('@/lib/supabase/client', async () => (await import('./helpers/module-harness')).supabaseClientModule(h));
+// Every channel the card opens itself, so a test can deliver a step change.
+type OpenChannel = { name: string; table?: string; filter?: string; onChange?: () => void; removed: boolean };
+const channels = vi.hoisted(() => [] as OpenChannel[]);
+
+vi.mock('@/lib/hooks/use-realtime-query', async () => {
+  const base = (await import('./helpers/module-harness')).fetchedQueryModule(h);
+  type Options = Parameters<typeof base.useRealtimeQuery>[0];
+  // The real hook's `refresh` is one function for a key (useCallback), and the
+  // card's steps channel is keyed on it; a new function each render would
+  // reopen that channel on every pass.
+  const refreshes = new Map<string, () => Promise<void>>();
+  return {
+    useRealtimeQuery: (options: Options) => {
+      const live = base.useRealtimeQuery(options);
+      const key = `${options.table}:${JSON.stringify(options.deps ?? [])}`;
+      if (!refreshes.has(key)) refreshes.set(key, async () => { await h.realtime[options.table](); });
+      return { ...live, refresh: refreshes.get(key)! };
+    },
+  };
+});
+vi.mock('@/lib/supabase/client', async () => {
+  const { clientFor } = await import('./helpers/module-harness');
+  return {
+    createClient: () => ({
+      ...clientFor(h),
+      channel: (name: string) => {
+        const record: OpenChannel = { name, removed: false };
+        channels.push(record);
+        const channel = {
+          record,
+          on: (_kind: string, config: { table: string; filter: string }, onChange: () => void) => {
+            record.table = config.table; record.filter = config.filter; record.onChange = onChange;
+            return channel;
+          },
+          subscribe: () => channel,
+        };
+        return channel;
+      },
+      removeChannel: async (channel: { record: OpenChannel }) => { channel.record.removed = true; return 'ok'; },
+    }),
+  };
+});
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
 
@@ -38,7 +79,7 @@ const run = (id: string, summary: string | null, state: string, planId: string |
 });
 const step = (planId: string, status: string, family = FAMILY) => ({ family_id: family, plan_id: planId, status });
 
-/** Mount, then let both Realtime reads answer, as the browser would. */
+/** Mount, then let the Realtime read answer, as the browser would. */
 async function card(props: Partial<Props> = {}): Promise<ReactNode> {
   const element = () => createElement(WorkingOn, { familyId: FAMILY, initial: [], historyHref: '/dashboard/concierge/runs', ...props });
   let tree = render(h.hooks, element());
@@ -53,6 +94,7 @@ beforeEach(() => {
   db = createInMemorySupabase();
   h.db = db;
   h.rows = {}; h.readErrors = {}; h.refreshes = []; h.calls = []; h.fault = null; h.realtime = {};
+  channels.length = 0;
 });
 afterEach(() => { vi.restoreAllMocks(); });
 
@@ -133,7 +175,7 @@ describe('the working on card', () => {
       [run('run-server', 'Server-rendered run', 'queued', null, '2026-12-18T09:00:00Z')], [],
     );
 
-    // First paint: the list the server rendered, before either read answers.
+    // First paint: the list the server rendered, before the read answers.
     const element = () => createElement(WorkingOn, { familyId: FAMILY, initial, historyHref: null });
     const first = render(h.hooks, element());
     expect(rowLinks(first).map((link) => link.props.href)).toEqual(['/dashboard/concierge/runs/run-server']);
@@ -143,10 +185,16 @@ describe('the working on card', () => {
     expect(rowLinks(tree).map((link) => link.props.href)).toEqual(['/dashboard/concierge/runs/run-meals']);
     expect(text(rowLinks(tree)[0])).toContain('1 of 2 steps complete');
 
-    // The executor finishes a step: the step subscription re-reads.
+    // The card opened one channel of its own, on this family's plan steps.
+    expect(channels.map((channel) => [channel.table, channel.filter])).toEqual([['ai_plan_steps', `family_id=eq.${FAMILY}`]]);
+    const readsBefore = h.refreshes.length;
+
+    // The executor finishes a step: the steps channel asks the one read to run again.
     db.table('ai_plan_steps')[1].status = 'completed';
-    await h.realtime.ai_plan_steps();
+    channels[0].onChange!();
+    await settle();
     tree = render(h.hooks, element());
+    expect(h.refreshes.slice(readsBefore)).toEqual(['family_automation_runs']);
     expect(text(rowLinks(tree)[0])).toContain('2 of 2 steps complete');
 
     // The run finishes: the run subscription re-reads and the link is gone.
