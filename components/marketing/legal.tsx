@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { ChevronRight } from 'lucide-react';
 import { Section } from '@/components/marketing/sections';
@@ -116,10 +117,10 @@ export async function LegalPage({
                   {s.body.map((block, j) =>
                     Array.isArray(block) ? (
                       <ul key={j} className="list-disc space-y-2 pl-5 marker:text-brand-text/60">
-                        {block.map((item, k) => <li key={k}>{t(item)}</li>)}
+                        {block.map((item, k) => <li key={k}>{withLinks(t(item), t)}</li>)}
                       </ul>
                     ) : (
-                      <p key={j}>{t(block)}</p>
+                      <p key={j}>{withLinks(t(block), t)}</p>
                     ),
                   )}
                 </div>
@@ -145,4 +146,28 @@ export async function LegalPage({
       <MarketingAeoSection path={path} name={title} description={summary} />
     </>
   );
+}
+
+/**
+ * Outside links a policy sentence may name by placeholder, so the link sits in
+ * the sentence in every language. The link text is a catalogue key too.
+ */
+const POLICY_LINKS: Record<string, { href: string; labelKey: string }> = {
+  '{googlePolicy}': {
+    href: 'https://developers.google.com/terms/api-services-user-data-policy',
+    labelKey: 'privacy.googleUserDataPolicy',
+  },
+};
+
+function withLinks(text: string, t: (key: string) => string): ReactNode {
+  if (!text.includes('{')) return text;
+  return text.split(/(\{googlePolicy\})/g).map((part, i) => {
+    const link = POLICY_LINKS[part];
+    if (!link) return part;
+    return (
+      <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" className="font-medium text-brand-text hover:underline">
+        {t(link.labelKey)}
+      </a>
+    );
+  });
 }
