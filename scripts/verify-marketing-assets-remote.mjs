@@ -1,4 +1,5 @@
 import nextEnv from '@next/env';
+import { isKeySafeUrl } from './lib/key-safe-url.mjs';
 
 nextEnv.loadEnvConfig(process.cwd());
 
@@ -9,29 +10,49 @@ if (!url || !key) {
   console.error('NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.');
   process.exit(1);
 }
+if (!isKeySafeUrl(url)) {
+  console.error('NEXT_PUBLIC_SUPABASE_URL must be https (plain http only on localhost) with no embedded credentials.');
+  process.exit(1);
+}
 
 const headers = { apikey: key, Authorization: `Bearer ${key}` };
+// Each resource orders by a unique key last, so offset pages neither skip nor
+// repeat rows. Every request has a deadline and refuses redirects (the service
+// key must not follow one), and a server that ignores offset cannot loop us:
+// past MAX_PAGES the run fails instead of hanging the workflow.
+const PAGE = 1000;
+const MAX_PAGES = 200;
 const getRows = async (resource, label) => {
   const rows = [];
-  for (let offset = 0; ; offset += 1000) {
+  for (let pageIndex = 0; pageIndex < MAX_PAGES; pageIndex += 1) {
     const separator = resource.includes('?') ? '&' : '?';
-    const response = await fetch(`${url}/rest/v1/${resource}${separator}limit=1000&offset=${offset}`, { headers });
+    const response = await fetch(`${url}/rest/v1/${resource}${separator}limit=${PAGE}&offset=${pageIndex * PAGE}`, {
+      headers,
+      redirect: 'error',
+      signal: AbortSignal.timeout(30_000),
+    });
     if (!response.ok) {
-      console.error(`${label} query failed (HTTP ${response.status}). Apply migrations 0231 and 0232 first.`);
+      console.error(`${label} query failed (HTTP ${response.status}). Apply migrations 0237 and 0238 first.`);
       process.exit(1);
     }
     const page = await response.json();
+    if (!Array.isArray(page)) {
+      console.error(`${label} query did not return a list of rows.`);
+      process.exit(1);
+    }
     rows.push(...page);
-    if (page.length < 1000) return rows;
+    if (page.length < PAGE) return rows;
   }
+  console.error(`${label} filled all ${MAX_PAGES} pages (${MAX_PAGES * PAGE} rows) without a short page; refusing to page further.`);
+  process.exit(1);
 };
 
 const assets = await getRows(
-  'marketing_assets?select=id,name,kind,content_hash,license,source_url,attribution&deleted_at=is.null&order=created_at.asc',
+  'marketing_assets?select=id,name,kind,content_hash,license,source_url,attribution&deleted_at=is.null&order=created_at.asc,id.asc',
   'marketing_assets',
 );
 const videos = await getRows(
-  'marketing_videos?select=id,title,provider,url,storage_path,source_hash,license,source_url,attribution&deleted_at=is.null&order=created_at.asc',
+  'marketing_videos?select=id,title,provider,url,storage_path,source_hash,license,source_url,attribution&deleted_at=is.null&order=created_at.asc,id.asc',
   'marketing_videos',
 );
 const blogs = await getRows(
