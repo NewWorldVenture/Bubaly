@@ -15,6 +15,8 @@
 // Real data only: every line on screen is one the member typed or one the bot
 // wrote. Suggestions come from the caller (built from the family's real data);
 // with none, the screen shows none rather than inventing examples.
+import { BUBALY_FOCUS_COMPOSER_EVENT, BUBALY_HOME_COMPOSER_ID, BUBALY_PREFILL_EVENT } from '@/components/bubaly-bot/shell-events';
+import { BUBALY_ASK_EVENT } from '@/components/bubaly-home/ask';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
@@ -305,6 +307,25 @@ function ConversationFrame(props: FrameProps) {
     if (isHome && coarse) return;
     textareaRef.current?.focus({ preventScroll: true });
   }, [autoFocus, isHome]);
+
+  // On home, the rest of the app hands prompts to this composer: the family
+  // tiles and chips (`bubaly:ask`) and the app-wide Ask Bubaly button or
+  // Ctrl/Cmd+K (`bubaly:prefill`, `bubaly:focus-composer`). The prompt is put
+  // in the box and focused; nothing is sent until the member presses Send.
+  useEffect(() => {
+    if (!isHome) return;
+    const take = (event: Event) => {
+      const prompt = (event as CustomEvent<{ prompt?: unknown }>).detail?.prompt;
+      if (typeof prompt === 'string' && prompt.trim()) {
+        setInput(prompt.trim());
+        event.preventDefault();
+      }
+      window.setTimeout(() => textareaRef.current?.focus({ preventScroll: false }), 0);
+    };
+    const events = [BUBALY_ASK_EVENT, BUBALY_PREFILL_EVENT, BUBALY_FOCUS_COMPOSER_EVENT];
+    for (const name of events) window.addEventListener(name, take);
+    return () => { for (const name of events) window.removeEventListener(name, take); };
+  }, [isHome]);
 
   // Grow the composer with its text where `field-sizing` is not supported.
   useLayoutEffect(() => {
@@ -636,7 +657,10 @@ function Composer({
   const t = useTranslations();
   const [voiceError, setVoiceError] = useState<string | null>(null);
   const isHome = variant === 'home';
-  const inputId = useId();
+  const generatedId = useId();
+  // The home composer carries the id the app frame looks for, so Ask Bubaly
+  // on /home focuses it instead of opening a second conversation in a sheet.
+  const inputId = variant === 'home' ? BUBALY_HOME_COMPOSER_ID : generatedId;
   const canSend = !sendBlocked && value.trim().length > 0;
 
   return (
