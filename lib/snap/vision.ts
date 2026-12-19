@@ -9,12 +9,12 @@ import 'server-only';
 //
 // Cost: the default model is OpenRouter's free router (`openrouter/free`),
 // which picks a free model that can see images. SNAP_VISION_MODEL can name a
-// specific `:free` model instead. Nothing here falls back to a paid model
-// unless SNAP_VISION_FALLBACK=openai is set on purpose, because Bubaly runs on
-// free services only.
+// specific `:free` model instead. There is no other provider: all of Bubaly's
+// AI runs on Bubaly_Bot's engine (OpenRouter), never OpenAI, and on free
+// services only.
 
 import { UNTRUSTED_CONTENT_RULE } from '@/lib/ai/safety/untrusted';
-import { DOCUMENT_TIMEOUT_MS, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_TEXT_CHARS, documentType, extractDocumentText, type DocumentInput } from '@/lib/ai/document-text';
+import { DOCUMENT_TIMEOUT_MS, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_TEXT_CHARS, documentType, type DocumentInput } from '@/lib/ai/document-text';
 import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { SNAP_KINDS } from '@/lib/snap/catalog';
@@ -29,11 +29,11 @@ export const DEFAULT_SNAP_VISION_MODEL = 'openrouter/free';
 const MAX_RESPONSE_BYTES = 512 * 1024;
 
 export type SnapReadResult =
-  | { ok: true; text: string; hint: string | null; truncated: boolean; method: 'plain_text' | 'openrouter' | 'fallback'; model: string | null }
+  | { ok: true; text: string; hint: string | null; truncated: boolean; method: 'plain_text' | 'openrouter'; model: string | null }
   | { ok: false; reason: 'unsupported' | 'invalid_file' | 'too_large' | 'not_configured' | 'provider_unavailable'; retryable: boolean };
 
 export function snapVisionConfigured(): boolean {
-  return Boolean(process.env.OPENROUTER_API_KEY) || process.env.SNAP_VISION_FALLBACK === 'openai';
+  return Boolean(process.env.OPENROUTER_API_KEY);
 }
 
 const PROMPT = [
@@ -112,23 +112,11 @@ export async function readSnapFile(
     ? AbortSignal.any([opts.signal, AbortSignal.timeout(DOCUMENT_TIMEOUT_MS)])
     : AbortSignal.timeout(DOCUMENT_TIMEOUT_MS);
 
-  if (process.env.OPENROUTER_API_KEY) {
-    try {
-      const read = await readWithOpenRouter(input, mediaType, deadline);
-      if (read.ok || process.env.SNAP_VISION_FALLBACK !== 'openai') return read;
-    } catch (error) {
-      console.error('[snap/vision] OpenRouter read failed', error instanceof Error ? error.name : 'error');
-      if (process.env.SNAP_VISION_FALLBACK !== 'openai') return { ok: false, reason: 'provider_unavailable', retryable: true };
-    }
+  if (!process.env.OPENROUTER_API_KEY) return { ok: false, reason: 'not_configured', retryable: true };
+  try {
+    return await readWithOpenRouter(input, mediaType, deadline);
+  } catch (error) {
+    console.error('[snap/vision] OpenRouter read failed', error instanceof Error ? error.name : 'error');
+    return { ok: false, reason: 'provider_unavailable', retryable: true };
   }
-
-  if (process.env.SNAP_VISION_FALLBACK === 'openai') {
-    // Opt-in only: the paperwork inbox's own (paid) vision route.
-    const { resolveProviderForTask } = await import('@/lib/ai/routing');
-    const read = await extractDocumentText(input, (signal) => resolveProviderForTask('vision', { db: opts.db, failClosed: true, signal }), deadline);
-    if (!read.ok) return read;
-    return { ok: true, text: read.text, hint: null, truncated: read.truncated, method: 'fallback', model: null };
-  }
-
-  return { ok: false, reason: 'not_configured', retryable: true };
 }
