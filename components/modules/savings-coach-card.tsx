@@ -59,7 +59,11 @@ export function SavingsCoachCard() {
     try {
       const res = await fetch('/api/ai/savings', { method: 'POST' });
       const d = await res.json().catch(() => null);
-      setState({ loading: false, ...readSavingsAnswer(res.ok, d, fallback) });
+      const answer = readSavingsAnswer(res.ok, d, fallback);
+      // A 200 with nothing to read (a body that is not JSON, an empty reply)
+      // stopped the spinner and showed nothing at all. Say so instead.
+      const blank = !answer.error && !answer.summary && answer.suggestions.length === 0;
+      setState({ loading: false, ...answer, ...(blank ? { error: fallback } : {}) });
     } catch {
       setState({ loading: false, summary: '', suggestions: [], error: fallback });
     }

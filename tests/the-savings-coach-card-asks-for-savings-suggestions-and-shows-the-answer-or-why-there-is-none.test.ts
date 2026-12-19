@@ -152,4 +152,21 @@ describe('the savings coach card', () => {
     expect(text(card())).not.toContain('Back again.');
     expect(analyze(card()).props.disabled).toBe(false);
   });
+
+  it('says recommendations are unavailable, instead of going blank, when a successful answer carries nothing to read', async () => {
+    // A 200 whose body is not JSON (a proxy page, a cut-off reply).
+    fetched.mockResolvedValueOnce({ ok: true, json: async () => { throw new SyntaxError('not json'); } });
+    await click(analyze(card()));
+    expect(alerts(card())).toEqual([UNAVAILABLE]);
+    expect(analyze(card()).props.disabled).toBe(false);
+
+    // A 200 with neither a summary nor a suggestion.
+    fetched.mockResolvedValueOnce(answer({ summary: 'Clears the alert.', suggestions: [], source: 'ai' }));
+    await click(analyze(card()));
+    expect(alerts(card())).toEqual([]);
+    fetched.mockResolvedValueOnce(answer({ summary: '', suggestions: [], source: 'ai' }));
+    await click(analyze(card()));
+    expect(alerts(card())).toEqual([UNAVAILABLE]);
+    expect(text(card())).not.toContain('Clears the alert.');
+  });
 });
