@@ -3121,6 +3121,7 @@
   "billingModule.couldNotChangeThePlan": "Impossible de changer de formule.",
   "billingModule.couldNotUpdateTheSubscription": "Impossible de mettre à jour l’abonnement.",
   "billingModule.goalRemoved": "Objectif supprimé",
+  "billingModule.paymentReceivedSwitchingOn": "Paiement reçu. Votre abonnement s’active dans un instant.",
   "billingModule.planUpdatedYourNextInvoice": "Formule mise à jour. Votre prochaine facture sera calculée au prorata.",
   "billingModule.savingsGoalAdded": "Objectif d’épargne ajouté",
   "billingModule.setASavingsGoalTo": "Fixez un objectif d’épargne pour suivre votre progression.",

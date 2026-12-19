@@ -13,9 +13,20 @@ export type BillingInterval = 'monthly' | 'annual';
 /** The four purchasable plans (also the Stripe price keys in lib/stripe.ts). */
 export type StripePlan = 'basic_monthly' | 'basic_annual' | 'plus_monthly' | 'plus_annual';
 
+/**
+ * Whether a stored provider_ref can be a Stripe subscription id. Stripe ids
+ * never hold whitespace; seeded rows do (Seed data 1, Seed data 2, ...). One family carried 500
+ * such rows marked trialing, so checkout answered "already subscribed" and
+ * change-plan tried to update a Stripe subscription that does not exist: the
+ * family could not pay at all.
+ */
+export function isProviderSubscriptionRef(ref: string | null | undefined): ref is string {
+  return typeof ref === 'string' && ref.length > 0 && !/\s/.test(ref);
+}
+
 /** Only a live provider subscription can be changed or resumed in place. */
 export function canChangeSubscriptionInPlace<T extends { status: string; provider_ref: string | null }>(subscription: T | null | undefined): subscription is T & { provider_ref: string } {
-  return !!subscription?.provider_ref && ['active', 'trialing', 'past_due'].includes(subscription.status);
+  return isProviderSubscriptionRef(subscription?.provider_ref) && ['active', 'trialing', 'past_due'].includes(subscription!.status);
 }
 
 export const STRIPE_PLAN_KEYS: StripePlan[] = ['basic_monthly', 'basic_annual', 'plus_monthly', 'plus_annual'];

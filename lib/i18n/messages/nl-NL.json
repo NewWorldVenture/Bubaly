@@ -3121,6 +3121,7 @@
   "billingModule.couldNotChangeThePlan": "Kan het abonnement niet wijzigen.",
   "billingModule.couldNotUpdateTheSubscription": "Kan het abonnement niet bijwerken.",
   "billingModule.goalRemoved": "Doel verwijderd",
+  "billingModule.paymentReceivedSwitchingOn": "Betaling ontvangen. Je abonnement wordt zo ingeschakeld.",
   "billingModule.planUpdatedYourNextInvoice": "Abonnement bijgewerkt. Je volgende factuur wordt naar rato berekend.",
   "billingModule.savingsGoalAdded": "Spaardoel toegevoegd",
   "billingModule.setASavingsGoalTo": "Stel een spaardoel in om je voortgang te volgen.",

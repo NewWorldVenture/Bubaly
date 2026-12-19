@@ -3293,6 +3293,7 @@
   "billingModule.couldNotChangeThePlan": "Could not change the plan.",
   "billingModule.couldNotUpdateTheSubscription": "Could not update the subscription.",
   "billingModule.goalRemoved": "Goal removed",
+  "billingModule.paymentReceivedSwitchingOn": "Payment received. Your plan switches on in a moment.",
   "billingModule.planUpdatedYourNextInvoice": "Plan updated. Your next invoice is prorated.",
   "billingModule.savingsGoalAdded": "Savings goal added",
   "billingModule.setASavingsGoalTo": "Set a savings goal to track your progress.",

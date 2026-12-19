@@ -205,8 +205,10 @@ export async function createSubscriptionCheckout(
     mode: 'subscription',
     payment_method_types: ['card'],
     line_items: [{ price: input.priceId, quantity: 1 }, ...feeItems],
-    success_url: `${input.origin}/dashboard/billing?success=1`,
-    cancel_url: `${input.origin}/dashboard/billing`,
+    // Both land on the plan view (view=manage). The bare page is the Finances
+    // dashboard, which says nothing about the payment just made or abandoned.
+    success_url: `${input.origin}/dashboard/billing?view=manage&success=1`,
+    cancel_url: `${input.origin}/dashboard/billing?view=manage`,
     metadata: { family_id: input.familyId, plan: input.plan },
     subscription_data: { metadata: { family_id: input.familyId } },
     allow_promotion_codes: true,

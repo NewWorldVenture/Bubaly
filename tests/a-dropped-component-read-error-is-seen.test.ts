@@ -37,7 +37,7 @@ describe('the service fee is never silently undisclosed (billing)', () => {
     // refused read reached `serviceFeeEnabled(null)` → false → no notice, and a
     // configured fee went unmentioned until the Stripe page.
     expect(page).toMatch(/const \{ data, error \} = await createServiceClient\(\)\s*\n\s*\.from\('stripe_settings'\)/);
-    expect(at(page, 'if (error) {')).toBeLessThan(at(page, 'else if (serviceFeeEnabled(data))'));
+    expect(at(page, 'if (error) {')).toBeLessThan(at(page, 'else if (serviceFeeAddInvoiceItems(data))'));
   });
 
   it('the error branch says something true either way, and logs', () => {
