@@ -6,11 +6,16 @@ on:
     branches: [main]
     paths-ignore:
       - 'finalaudit.md'
+      - 'docs/AGENT_TASKS.md'
 
-# Cancel superseded runs on the same ref.
+# A pull request cancels its own superseded runs. Main does not: under a busy
+# Actions queue a full run takes longer than the gap between merges, so
+# cancelling left main with no finished run at all (none from 13:40 to past
+# 01:00 UTC on 2026-12-18). With cancel-in-progress off, the running main run
+# finishes and only the newest waiting main run is kept behind it.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 # No job pushes, comments or writes; checkouts keep no token either.
 permissions:
