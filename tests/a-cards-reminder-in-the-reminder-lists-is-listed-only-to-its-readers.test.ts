@@ -335,4 +335,23 @@ describe("the assistant's reminders.listDue tells a reader an accepted card's re
     await household();
     expect(await assistantDue(reader)).toEqual(sorted(EXPECTED[reader]));
   });
+  // Unread, every card's reminder is hidden from a reader who is not a
+  // manager: Ava would have been told only the bins were due, a short list
+  // that reads as complete, while the policy that names her was simply
+  // unread. The list fails instead, as a failure worth retrying.
+  it('a failed read of the cards fails the list, retryably, for every reader', async () => {
+    const db = await household();
+    const faulty = withFaults(db, (table, calls) => (table === 'autopilot_suggestions' && calls.some((c) => c.method === 'eq' && c.args[0] === 'action_type') ? { message: 'Fixture read refused' } : null));
+    const tool = reminderTools.find((t) => t.name === 'reminders.listDue')!;
+    for (const reader of ['ava', 'mum']) {
+      as(reader);
+      const scope = { db: faulty, familyId: FAMILY, userId: `u-${reader}`, memberId: reader, role: h.viewer.role, actorKind: 'member', tz: 'UTC', now: new Date(NOW) } as ServiceScope;
+      const res = await tool.execute(scope, {});
+      expect(res, reader).toEqual({ ok: false, error: 'Could not load your reminders.', code: 'db', retryable: true });
+      expect(JSON.stringify(res), reader).not.toContain('Fixture read refused');
+    }
+    expect(console.error).toHaveBeenCalledWith('[service:reminders] autopilot reminder cards read failed', expect.anything());
+    // Read again once the cards can be read, the list is the reader's as before.
+    expect(await assistantDue('ava', db)).toEqual(sorted(EXPECTED.ava));
+  });
 });

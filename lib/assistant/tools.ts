@@ -136,15 +136,27 @@ export function buildAssistantTools(supabase: DB, ctx: AssistantCtx): ToolSpec[]
   // on the title alone, Kit's "renew" completed the managers' "Renew dental
   // insurance (Smile Co)" in place of his own "Renew library books" and read
   // its title back to him. A hidden reminder is no match.
-  const visibleReminderLookup = () => ({
-    limit: 1,
-    viewer: { role: ctx.role, memberId: ctx.memberId },
-    cards: reminderCardsReader(supabase, ctx.familyId, {
-      keyOf: (cardId) => mintSuggestionReminderKey(ctx.familyId, cardId),
-      sourceTagOf: mintSuggestionSourceTag,
-      onError: (cause) => console.error('[assistant] autopilot reminder cards read failed', cause),
-    }),
-  });
+  //
+  // A failed read of the cards fails the lookup. Unread, every card's reminder
+  // is hidden from a child or a teen, so Kit's "renew" would have been told
+  // there was no match, or acted on the next match behind it, while the card
+  // that may name him was simply unread. `unread()` is the read's failure.
+  const visibleReminderLookup = () => {
+    let failure: { cause: unknown } | null = null;
+    return {
+      limit: 1,
+      viewer: { role: ctx.role, memberId: ctx.memberId },
+      cards: reminderCardsReader(supabase, ctx.familyId, {
+        keyOf: (cardId) => mintSuggestionReminderKey(ctx.familyId, cardId),
+        sourceTagOf: mintSuggestionSourceTag,
+        onError: (cause) => {
+          failure = { cause };
+          console.error('[assistant] autopilot reminder cards read failed', cause);
+        },
+      }),
+      unread: () => failure,
+    };
+  };
 
   return [
     {
@@ -347,11 +359,14 @@ export function buildAssistantTools(supabase: DB, ctx: AssistantCtx): ToolSpec[]
         const q = str(a.title);
         if (!q) return { ok: false, error: 'title is required' };
         // The soonest match this reader may be shown (visibleReminderLookup).
+        const lookup = visibleReminderLookup();
         const { data: rows, error: lookupError } = await readVisibleReminders((from, to) => supabase.from('family_reminders')
           .select('id, title, notes, kind, priority, recurrence, remind_at, member_id, location_name, idempotency_key, tags, created_by')
           .eq('family_id', ctx.familyId).eq('status', 'active').ilike('title', `%${escapeLike(q)}%`)
-          .order('remind_at', { ascending: true, nullsFirst: false }).order('id').range(from, to), visibleReminderLookup());
+          .order('remind_at', { ascending: true, nullsFirst: false }).order('id').range(from, to), lookup);
         if (lookupError) return toolFailure('find the reminder', lookupError);
+        const unread = lookup.unread();
+        if (unread) return toolFailure('find the reminder', unread.cause);
         const r = rows?.[0];
         if (!r) return { ok: false, error: `No active reminder matching “${q}”.` };
         // The assistant SPEAKS the answer — "Completed …" — and a completion that
@@ -409,10 +424,13 @@ export function buildAssistantTools(supabase: DB, ctx: AssistantCtx): ToolSpec[]
         const remind_at = reminderInstant(requested, familyTz);
         if (!remind_at) return { ok: false, error: MODEL_READER.t('reminders.timeUnreadable') };
         // The soonest match this reader may be shown (visibleReminderLookup).
+        const lookup = visibleReminderLookup();
         const { data: rows, error: lookupError } = await readVisibleReminders((from, to) => supabase.from('family_reminders')
           .select('id, title, idempotency_key, tags').eq('family_id', ctx.familyId).eq('status', 'active').ilike('title', `%${escapeLike(q)}%`)
-          .order('remind_at', { ascending: true, nullsFirst: false }).order('id').range(from, to), visibleReminderLookup());
+          .order('remind_at', { ascending: true, nullsFirst: false }).order('id').range(from, to), lookup);
         if (lookupError) return toolFailure('find the reminder', lookupError);
+        const unread = lookup.unread();
+        if (unread) return toolFailure('find the reminder', unread.cause);
         const r = rows?.[0];
         if (!r) return { ok: false, error: `No active reminder matching “${q}”.` };
         // "Moved … to a new time" is spoken back; zero rows is the same failure.
