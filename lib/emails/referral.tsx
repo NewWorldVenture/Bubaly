@@ -32,7 +32,7 @@ export function ReferralEmail({
           {inviterName} thinks your family would like Bubaly
         </h1>
         <p style={{ color: '#94a0b8', lineHeight: 1.6, marginBottom: 24 }}>
-          {inviterName} from {familyName} uses Bubaly to keep the family calendar, lists, meals and admin in one calm place — and to hand the busywork to a family assistant that actually does it. Sign up with their code and you get <strong style={{ color: '#edf0f7' }}>{rewardLabel}</strong> when you upgrade.
+          {inviterName} from {familyName} uses Bubaly to keep the family calendar, lists, meals and admin in one calm place. Bubaly Bot, the family&apos;s chief of staff, does the busywork for them. Sign up with their code and you get <strong style={{ color: '#edf0f7' }}>{rewardLabel}</strong> when you subscribe.
         </p>
 
         <div style={{ background: '#091019', border: '1px solid #23364e', borderRadius: 16, padding: 20, marginBottom: 24 }}>
@@ -58,7 +58,7 @@ export function ReferralEmail({
         </a>
 
         <p style={{ color: '#94a0b8', fontSize: 13, lineHeight: 1.6 }}>
-          Free to start, no credit card. If you weren&apos;t expecting this, you can safely ignore this email.
+          Every family starts with five days free. No card needed. If you weren&apos;t expecting this, you can safely ignore this email.
         </p>
         <p style={{ color: '#94a0b8', fontSize: 12, marginTop: 8 }}>
           Or copy this link: <span style={{ color: '#7c5dff' }}>{link}</span>

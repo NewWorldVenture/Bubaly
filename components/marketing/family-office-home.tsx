@@ -5,8 +5,8 @@
 // pins each one):
 //   - Every tile in the "everything" grid names the app route that does what it
 //     says (OFFICE_TILES[].evidence), and the test fails if that route is gone.
-//   - A tile carries a status. "plus" means the plan gate in
-//     lib/constants/plans.ts; "soon" means the code is not switched on for
+//   - A tile carries a status. Everything is in the one plan, so there is no
+//     plan badge; "soon" means the code is not switched on for
 //     families yet. The family phone line and its call and text screening are
 //     built (lib/guardian, lib/contact-center/phone.ts) but production has no
 //     phone carrier configured, so they are "soon" until it does.
@@ -53,7 +53,7 @@ import { cn } from '@/lib/utils/cn';
 
 const BOT_NAME = DEFAULT_PERSONALIZATION.name;
 
-type TileStatus = 'live' | 'plus' | 'soon' | 'partial';
+type TileStatus = 'live' | 'soon' | 'partial';
 
 /** The "everything" grid. `evidence` is the app route that does what the tile says. */
 export const OFFICE_TILES: ReadonlyArray<{
@@ -64,7 +64,7 @@ export const OFFICE_TILES: ReadonlyArray<{
   evidence: string | null;
   wide?: boolean;
 }> = [
-  { id: 'inbox', icon: Inbox, status: 'plus', evidence: 'app/(app)/dashboard/contact-center', wide: true },
+  { id: 'inbox', icon: Inbox, status: 'live', evidence: 'app/(app)/dashboard/contact-center', wide: true },
   { id: 'phone', icon: PhoneCall, status: 'soon', evidence: 'app/(app)/dashboard/front-desk' },
   { id: 'memberBots', icon: BookHeart, status: 'soon', evidence: null },
   { id: 'tree', icon: Network, status: 'live', evidence: 'app/(app)/dashboard/family-tree' },
@@ -95,10 +95,7 @@ const MEMBER_PALETTES = ['violet', 'blue', 'teal', 'amber'] as const;
 
 function StatusBadge({ status, label }: { status: TileStatus; label: string }) {
   if (status === 'live') return null;
-  const tone = status === 'plus'
-    ? 'border-sky-300/40 text-sky-200'
-    : 'border-amber-300/40 text-amber-200';
-  return <span className={cn('inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold', tone)}>{label}</span>;
+  return <span className="inline-flex shrink-0 items-center rounded-full border border-amber-300/40 px-2.5 py-0.5 text-[11px] font-bold text-amber-200">{label}</span>;
 }
 
 /* ───────────────────────── Hero visual ───────────────────────── */
@@ -247,7 +244,6 @@ function Connector() {
 /** How the family office is organised: the outside world, the chief of staff, parents, members and specialists. */
 export async function FamilyOfficeMap() {
   const t = await getTranslations();
-  const plus = t('officeHome.status.plus');
   const soon = t('officeHome.status.soon');
   return (
     <Container className="max-w-[1440px] px-5 pt-20 sm:px-8 sm:pt-24 lg:px-10">
@@ -264,7 +260,6 @@ export async function FamilyOfficeMap() {
               <li className="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-white/85">
                 <Mail aria-hidden="true" className="h-4 w-4 text-sky-300" />
                 {t('officeHome.map.channelEmail')}
-                <StatusBadge status="plus" label={plus} />
               </li>
               <li className="flex flex-wrap items-center gap-2 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm text-white/85">
                 <PhoneCall aria-hidden="true" className="h-4 w-4 text-sky-300" />
@@ -375,7 +370,6 @@ export async function OfficeEverythingGrid() {
   const t = await getTranslations();
   const labels: Record<TileStatus, string> = {
     live: '',
-    plus: t('officeHome.status.plus'),
     soon: t('officeHome.status.soon'),
     partial: t('officeHome.status.rsvpSoon'),
   };

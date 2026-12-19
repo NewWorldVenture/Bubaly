@@ -26,9 +26,16 @@ const CHOICES: { v: 'yes' | 'maybe' | 'no'; icon: typeof Check; cls: string }[] 
   { v: 'no', icon: X, cls: 'bg-rose-500/15 text-rose-300 border-rose-500/40' },
 ];
 
+/** The most options a vote holds: createMealVote keeps only the first twelve. */
+const MAX_OPTIONS = 12;
+
 export function MealVoteClient({ votes, recipes }: { votes: VoteView[]; recipes: RecipeLite[] }) {
   const tr = useTranslations();
-  const { selfMember } = useApp();
+  const { selfMember, role } = useApp();
+  // A guest looks and does not write: the database refuses a guest's vote,
+  // close, reopen, ballot and grocery add (migrations 0464, 0481), so none of
+  // them is offered.
+  const canWrite = role !== 'guest';
   const { success, error: toastError } = useToast();
   const [pending, start] = useTransition();
   const [createOpen, setCreateOpen] = useState(false);
@@ -59,7 +66,7 @@ export function MealVoteClient({ votes, recipes }: { votes: VoteView[]; recipes:
           <h1 className="flex items-center gap-2 text-xl font-bold"><Vote className="h-5 w-5 text-brand-text" /> {tr('dashboardRecipesVoteVoteClient.mealVoting')}</h1>
           <p className="text-sm text-muted">{tr('dashboardRecipesVoteVoteClient.proposeMealsLetTheFamilyVote')}</p>
         </div>
-        <Button onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" /> {tr('dashboardRecipesVoteVoteClient.newVote')}</Button>
+        {canWrite && <Button onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" /> {tr('dashboardRecipesVoteVoteClient.newVote')}</Button>}
       </div>
 
       {votes.length === 0 ? (
@@ -78,7 +85,7 @@ export function MealVoteClient({ votes, recipes }: { votes: VoteView[]; recipes:
                     <p className="font-semibold">{v.title}</p>
                     <p className="text-xs text-muted">{[v.mealDate, v.mealType].filter(Boolean).join(' · ') || 'No date set'} · {closed ? 'Closed' : 'Open'}</p>
                   </div>
-                  <div className="flex gap-1.5">
+                  {canWrite && <div className="flex gap-1.5">
                     {closed ? (
                       <>
                         <button onClick={() => addToGrocery(v.id)} disabled={pending} className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1 text-xs hover:bg-elevated"><ShoppingCart className="h-3.5 w-3.5" />{' '}{tr('voteClient.grocery')}</button>
@@ -87,7 +94,7 @@ export function MealVoteClient({ votes, recipes }: { votes: VoteView[]; recipes:
                     ) : (
                       <button onClick={() => act(() => closeMealVote(v.id), 'Vote closed')} disabled={pending} className="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white"><Lock className="h-3.5 w-3.5" />{' '}{tr('voteClient.closePickWinner')}</button>
                     )}
-                  </div>
+                  </div>}
                 </div>
 
                 <div className="space-y-2">
@@ -101,7 +108,7 @@ export function MealVoteClient({ votes, recipes }: { votes: VoteView[]; recipes:
                           <span className="min-w-0 flex-1 truncate text-sm font-medium">{o.label}{isWinner && <Trophy className="ml-1 inline h-3.5 w-3.5 text-amber-300" />}</span>
                           <span className="shrink-0 text-xs text-muted">👍 {t?.yes ?? 0} · 🤷 {t?.maybe ?? 0} · 👎 {t?.no ?? 0}</span>
                         </div>
-                        {!closed && (
+                        {!closed && canWrite && (
                           <div className="mt-2 flex gap-1.5">
                             {CHOICES.map((c) => (
                               <button key={c.v} onClick={() => act(() => castBallot({ voteId: v.id, optionId: o.id, choice: c.v }))} disabled={pending}
@@ -147,9 +154,19 @@ function CreateVoteModal({ recipes, onClose }: { recipes: RecipeLite[]; onClose:
     for (const line of extra.split('\n').map((s) => s.trim()).filter(Boolean)) options.push({ recipeId: null, label: line, photoUrl: null });
     if (!title.trim()) return toastError(tr('voteClient.addATitle'));
     if (options.length < 2) return toastError(tr('voteClient.pickAtLeastTwoOptions'));
+    // The action keeps only the first twelve; say so rather than create a vote
+    // missing what was picked.
+    if (options.length > MAX_OPTIONS) return toastError(tr('voteClient.pickAtMostOptions', { count: MAX_OPTIONS }));
     setSaving(true);
-    const res = await createMealVote({ title, mealDate: mealDate || null, options });
-    setSaving(false);
+    let res: Awaited<ReturnType<typeof createMealVote>>;
+    try {
+      res = await createMealVote({ title, mealDate: mealDate || null, options });
+    } catch {
+      // No answer: the vote may or may not have landed.
+      return toastError(tr('voteClient.couldNotConfirmTheVoteWasCreated'));
+    } finally {
+      setSaving(false);
+    }
     if (res.ok) { success(tr('voteClient.voteCreated')); onClose(); } else toastError(res.error);
   }
 
