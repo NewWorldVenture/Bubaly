@@ -5,6 +5,11 @@
 // "Swap" follow-up on each day that sends a request back to Bubaly through
 // `onAsk` (the module's `ask`, which posts it as the member's next message).
 //
+// Swap asks about a meal the row lists: the dinner when the day has one,
+// otherwise the first meal shown. It used to ask for the dinner whatever the
+// row held, so Swap beside a lone lunch had Bubaly replace a dinner nobody
+// pointed at; and a lone lunch carried no slot name, so it read as the dinner.
+//
 // The card writes nothing itself, so there is no role or plan to refuse here:
 // what Bubaly may do with the request is decided by the tool it then calls.
 //
@@ -13,6 +18,7 @@
 // meals.getMealPlan and meals.planWeek tools answer with. The only boundaries
 // mocked are React's hooks (the harness slots), the locale provider (the real
 // en-US catalogue) and next/link (a plain anchor).
+import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { allByName, byName, click, nodes, render, text, type Node } from './helpers/module-harness';
@@ -56,6 +62,44 @@ const week = weekCard('6 meals planned for the week of Monday, December 21', [
 ]);
 
 const DAYS = ['Mon, Dec 21', 'Tue, Dec 22', 'Wed, Dec 23', 'Thu, Dec 24', 'Fri, Dec 25'];
+
+// A week that is not all dinners: a lone lunch, a lone breakfast, a lone snack,
+// a day with breakfast and lunch but no dinner, and a day with lunch and dinner.
+const mixed = weekCard('7 meals planned for the week of Monday, December 21', [
+  { date: '2026-12-21', meal_type: 'lunch', name: 'Minestrone' },
+  { date: '2026-12-22', meal_type: 'breakfast', name: 'Pancakes' },
+  { date: '2026-12-23', meal_type: 'snack', name: 'Fruit salad' },
+  { date: '2026-12-24', meal_type: 'lunch', name: 'Quiche' },
+  { date: '2026-12-24', meal_type: 'breakfast', name: 'Porridge' },
+  { date: '2026-12-25', meal_type: 'dinner', name: 'Roast chicken' },
+  { date: '2026-12-25', meal_type: 'lunch', name: 'Ramen' },
+]);
+
+// What the result pane shows right after Bubaly plans one lunch (meals.setSlot).
+const oneLunch = MealPlanCardSchema.parse(cardFromToolResult(
+  'meals.setSlot',
+  { date: '2026-12-22', meal_type: 'lunch', meal_name: 'Minestrone' },
+  {
+    ok: true,
+    summary: 'Planned Minestrone for lunch on Tuesday, December 22',
+    data: { id: '3f2c8a52-0d0b-4c52-9d5c-1c5a8f6f2b11', date: '2026-12-22', meal_type: 'lunch', name: 'Minestrone', replaced: false },
+  },
+));
+
+// A card a tool hands over ready-made may name a slot the planner does not
+// have, or a day with nothing on it.
+const offPlan = MealPlanCardSchema.parse({
+  kind: 'meal_plan',
+  title: 'The weekend',
+  days: [
+    { date: '2026-12-26', label: 'Sat, Dec 26', meals: [{ meal_type: 'brunch', name: 'Shakshuka' }] },
+    { date: '2026-12-27', label: 'Sun, Dec 27', meals: [] },
+  ],
+  href: '/dashboard/meals',
+});
+
+const TRANSLATED = ['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const;
+const catalogue = (locale: string) => JSON.parse(readFileSync(`lib/i18n/messages/${locale}.json`, 'utf8')) as Record<string, string>;
 
 type CardProps = Parameters<typeof MealPlanCardView>[0];
 const view = (props: CardProps) => render(h.hooks, createElement(MealPlanCardView, props));
@@ -227,6 +271,102 @@ describe('the meal plan card', () => {
     const short = view({ card: { ...week, days: week.days.slice(0, 4) }, compact: true });
     expect(dayLabels(short)).toEqual(DAYS.slice(0, 4));
     expect(text(short)).not.toContain('more');
+  });
+
+  it('CONTROL-0E9261E5C421 the Swap button on a day with no dinner asks about the meal its row lists, never a dinner the row does not show', async () => {
+    // The plainest case: Bubaly has just planned one lunch, and the card for it
+    // has one row and one Swap.
+    const onAsk = vi.fn();
+    const single = view({ card: oneLunch, onAsk });
+    expect(dayLabels(single)).toEqual(['Tue, Dec 22']);
+    expect(text(rowFor(single, 'Tue, Dec 22'))).toContain('Minestrone');
+    await click(swapIn(rowFor(single, 'Tue, Dec 22')));
+    expect(onAsk).toHaveBeenCalledTimes(1);
+    expect(onAsk).toHaveBeenLastCalledWith("Swap Tue, Dec 22's lunch for something else");
+
+    // A week with other slots in it: each row asks about a meal it shows.
+    resetHookSlots(h.hooks);
+    const asked = vi.fn();
+    const tree = view({ card: mixed, onAsk: asked });
+    expect(dayLabels(tree)).toEqual(DAYS);
+    expect(buttons(tree)).toHaveLength(5);
+
+    await click(swapIn(rowFor(tree, 'Mon, Dec 21')));
+    expect(asked).toHaveBeenLastCalledWith("Swap Mon, Dec 21's lunch for something else");
+    await click(swapIn(rowFor(tree, 'Tue, Dec 22')));
+    expect(asked).toHaveBeenLastCalledWith("Swap Tue, Dec 22's breakfast for something else");
+    await click(swapIn(rowFor(tree, 'Wed, Dec 23')));
+    expect(asked).toHaveBeenLastCalledWith("Swap Wed, Dec 23's snack for something else");
+    // Breakfast and lunch but no dinner: the first meal the row lists.
+    expect(text(rowFor(tree, 'Thu, Dec 24'))).toContain('Porridge');
+    await click(swapIn(rowFor(tree, 'Thu, Dec 24')));
+    expect(asked).toHaveBeenLastCalledWith("Swap Thu, Dec 24's breakfast for something else");
+    // Lunch and dinner: the dinner, as before.
+    await click(swapIn(rowFor(tree, 'Fri, Dec 25')));
+    expect(asked).toHaveBeenLastCalledWith("Swap Fri, Dec 25's dinner for something else");
+    expect(asked).toHaveBeenCalledTimes(5);
+    // Four of the five rows hold no dinner, and none of them asked for one.
+    expect(asked.mock.calls.map((call) => String(call[0])).filter((request) => request.includes('dinner'))).toEqual([
+      "Swap Fri, Dec 25's dinner for something else",
+    ]);
+
+    // A slot the planner has no name for is asked about as that day's meal; a
+    // day with nothing on it is asked about as its dinner, the slot a plan fills.
+    resetHookSlots(h.hooks);
+    const other = vi.fn();
+    const weekend = view({ card: offPlan, onAsk: other });
+    await click(swapIn(rowFor(weekend, 'Sat, Dec 26')));
+    expect(other).toHaveBeenLastCalledWith("Swap Sat, Dec 26's meal for something else");
+    await click(swapIn(rowFor(weekend, 'Sun, Dec 27')));
+    expect(other).toHaveBeenLastCalledWith("Swap Sun, Dec 27's dinner for something else");
+    expect(other).toHaveBeenCalledTimes(2);
+  });
+
+  it('names the slot of a breakfast, lunch or snack even when it is the only meal of its day, so it is not read as the dinner', () => {
+    const tree = view({ card: mixed });
+    expect(lines(rowFor(tree, 'Mon, Dec 21'))).toEqual(['Lunch: Minestrone']);
+    expect(lines(rowFor(tree, 'Tue, Dec 22'))).toEqual(['Breakfast: Pancakes']);
+    expect(lines(rowFor(tree, 'Wed, Dec 23'))).toEqual(['Snack: Fruit salad']);
+    expect(lines(rowFor(tree, 'Thu, Dec 24'))).toEqual(['Breakfast: Porridge', 'Lunch: Quiche']);
+    expect(lines(rowFor(tree, 'Fri, Dec 25'))).toEqual(['Lunch: Ramen', 'Dinner: Roast chicken']);
+
+    // The card for one planned lunch says it is a lunch.
+    resetHookSlots(h.hooks);
+    expect(lines(rowFor(view({ card: oneLunch }), 'Tue, Dec 22'))).toEqual(['Lunch: Minestrone']);
+
+    // The compact layout is dinners-first, so there the slot name matters most:
+    // a day with no dinner shows what it has, named.
+    resetHookSlots(h.hooks);
+    const compact = view({ card: mixed, compact: true });
+    expect(lines(rowFor(compact, 'Mon, Dec 21'))).toEqual(['Lunch: Minestrone']);
+    expect(lines(rowFor(compact, 'Tue, Dec 22'))).toEqual(['Breakfast: Pancakes']);
+    expect(lines(rowFor(compact, 'Wed, Dec 23'))).toEqual(['Snack: Fruit salad']);
+    expect(lines(rowFor(compact, 'Thu, Dec 24'))).toEqual(['Breakfast: Porridge', 'Lunch: Quiche']);
+    // A day that does have a dinner still shows only that, with no slot name.
+    resetHookSlots(h.hooks);
+    const friday = view({ card: { ...mixed, days: mixed.days.slice(4) }, compact: true });
+    expect(lines(rowFor(friday, 'Fri, Dec 25'))).toEqual(['Roast chicken']);
+
+    // A slot the planner has no name for is shown as the card wrote it.
+    resetHookSlots(h.hooks);
+    const weekend = view({ card: offPlan });
+    expect(lines(rowFor(weekend, 'Sat, Dec 26'))).toEqual(['Brunch: Shakshuka']);
+    expect(lines(rowFor(weekend, 'Sun, Dec 27'))).toEqual([]);
+  });
+
+  it.each(TRANSLATED)('%s asks for a breakfast, a lunch, a dinner, a snack and an unnamed meal in five different sentences, and names the four slots apart', (locale) => {
+    const messages = catalogue(locale);
+    const requests = ['aiCards.swapBreakfast', 'aiCards.swapLunch', 'aiCards.swapDinner', 'aiCards.swapSnack', 'aiCards.swapMeal'].map((key) => messages[key]);
+    expect(requests.map((request) => typeof request)).toEqual(['string', 'string', 'string', 'string', 'string']);
+    expect(requests.map((request) => request.includes('{day}'))).toEqual([true, true, true, true, true]);
+    expect(new Set(requests).size).toBe(5);
+
+    const slots = ['mealPlan.breakfast', 'mealPlan.lunch', 'mealPlan.dinner', 'mealPlan.snack'].map((key) => messages[key]);
+    expect(slots.map((slot) => typeof slot === 'string' && slot.trim().length > 0)).toEqual([true, true, true, true]);
+    expect(new Set(slots).size).toBe(4);
+    // Each request names its own slot, in that language's word for it.
+    expect(requests.slice(0, 4).map((request, index) => request.toLowerCase().includes(slots[index].toLowerCase())))
+      .toEqual([true, true, true, true]);
   });
 
   it('says nothing is planned yet when the card has no days, and offers nothing to swap', () => {
