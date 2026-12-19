@@ -60,7 +60,7 @@ function Switch({ checked, disabled, onToggle, labelledBy, describedBy }: {
       disabled={disabled}
       onClick={onToggle}
       className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-border transition disabled:opacity-60',
+        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-border transition disabled:opacity-60 touch-hit-44',
         checked ? 'bg-brand' : 'bg-surface',
       )}
     >

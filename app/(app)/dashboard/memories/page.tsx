@@ -245,7 +245,7 @@ export default async function MemoriesPage({ searchParams }: { searchParams: Pro
           <HeaderButton href="/dashboard/memories/create" icon={Plus} label={tr('dashboardMemories.addMemory')} primary />
           <HeaderButton href="/dashboard/photos" icon={Upload} label={tr('dashboardMemories.uploadPhotos')} />
           <HeaderButton href="/dashboard/photos" icon={FolderPlus} label={tr('dashboardMemories.createAlbum')} />
-          <Link href="/dashboard/photos" aria-label={tr('dashboardMemories.moreOptions')} className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface/40 text-muted hover:bg-elevated">
+          <Link href="/dashboard/photos" aria-label={tr('dashboardMemories.moreOptions')} className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-surface/40 text-muted hover:bg-elevated coarse:min-h-11 coarse:min-w-11">
             <MoreHorizontal className="h-4 w-4" />
           </Link>
         </div>
@@ -275,7 +275,7 @@ export default async function MemoriesPage({ searchParams }: { searchParams: Pro
                 <input name="q" defaultValue={q} placeholder={tr('dashboardMemories.searchMemories')}
                   className="h-10 w-full rounded-xl border border-border bg-surface/40 pl-9 pr-3 text-sm outline-none placeholder:text-muted focus:border-brand lg:w-56" />
               </form>
-              <Link href={`/dashboard/memories?tab=${tab}`} className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-surface/40 px-3 text-sm text-muted hover:bg-elevated">
+              <Link href={`/dashboard/memories?tab=${tab}`} className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-surface/40 px-3 text-sm text-muted hover:bg-elevated coarse:min-h-11">
                 <Filter className="h-4 w-4" /> {tr('dashboardMemories.filter')}
               </Link>
             </div>
