@@ -434,6 +434,19 @@ html:has(.app-topbar) {
   }
 }
 
+/* A chat screen (components/family-os/chat-screen.tsx) on a phone or tablet:
+   the floating orb and quick-capture buttons would cover the composer's Send
+   button, so they step aside, and a focused composer only has to clear the
+   bottom tabs. */
+@media (max-width: 1023.98px) {
+  html[data-chat-screen] .app-fab {
+    display: none;
+  }
+  html[data-chat-screen]:has(.app-topbar) {
+    scroll-padding-bottom: calc(5rem + var(--safe-bottom, 0px));
+  }
+}
+
 body {
   background-color: rgb(var(--bg));
   color: rgb(var(--fg));

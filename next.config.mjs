@@ -53,8 +53,24 @@ const nextConfig = {
   // react-dom client, leaves a React that already has it (Next 16's) alone, and
   // fails the build on a React it does not recognise.
   // tests/react-hydration-replay-fix.test.ts holds the wiring.
-  webpack(config) {
+  //
+  // Production builds run without webpack's persistent (filesystem) cache.
+  // That cache was the single largest thing in the build's memory: the server
+  // compiler held the cache's copy of the module graph next to the live one and
+  // then serialized it into .next/cache/webpack, and Vercel restores that
+  // directory (about 480 MB) from the previous deployment, so each build also
+  // read the last commit's cache in. Measured on main at 8937e13, whole process
+  // tree, Node 24, 4 cores: a cold build peaked at 6,478 MB with the cache and
+  // 3,737 MB without it, and a build with the previous build's cache present at
+  // 5,629 MB. Vercel's standard build machine has 8 GB for everything, and two
+  // production builds were SIGKILLed in the server compiler with the cache on
+  // (call screening, #1245; family chat bots, #1253). Without the cache the
+  // build is also faster from cold (120 s against 146 s); it only gives up the
+  // incremental speed-up of a warm cache. Development keeps webpack's default.
+  // tests/the-production-build-has-no-webpack-cache.test.ts holds this.
+  webpack(config, { dev } = {}) {
     config.module.rules.push({ test: REACT_DOM_CLIENT, use: [{ loader: REACT_HYDRATION_REPLAY_FIX }] });
+    if (!dev) config.cache = false;
     return config;
   },
   images: {
