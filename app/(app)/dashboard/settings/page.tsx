@@ -6,6 +6,7 @@ import { DisplayComfort } from '@/components/app/display-comfort';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { getReferralConfigResult } from '@/lib/referrals/server';
 import type { ReferralConfig } from '@/lib/referrals/core';
+import { readOwnedProfileState } from '@/lib/marketing/profile-state-server';
 import { unstable_rethrow } from 'next/navigation';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
@@ -18,6 +19,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = 'force-dynamic';
 
 export default async function SettingsPage() {
+  // The profile nudge's state, read here so its card is in the first paint
+  // rather than arriving above the page (PERF-001). Read only: null for a user
+  // who owns no contact yet, and the card asks for it from the browser.
+  //
+  // Only the user's id is needed, read as app/(app)/layout.tsx reads it, so
+  // the card does not wait on the family context the guest-pass card reads
+  // below. A read that does not answer is logged, and the card is left to the
+  // browser: it decorates the page and gates nothing.
+  const { data: auth, error: authError } = await (await createServer()).auth.getUser();
+  if (authError && authError.name !== 'AuthSessionMissingError') console.error('[settings] signed-in user read failed', authError);
+  const profileState = auth.user ? readOwnedProfileState(createServiceClient(), auth.user.id) : null;
   // The invite-success referral prompt quotes the program's real amounts. A
   // failed settings read is logged and the prompt falls back to the defaults
   // inside the module (this read decorates a promo; it gates nothing).
@@ -49,7 +61,7 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-4">
       <div className="mx-auto w-full max-w-3xl space-y-4 px-4 pt-4 sm:px-6">
-        <ProfileNudge />
+        <ProfileNudge initial={await profileState} />
         <DisplayComfort />
         {guestPasses}
       </div>
