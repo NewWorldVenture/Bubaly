@@ -138,4 +138,26 @@ describe('the theme switch', () => {
     expect(byName(onDarkOs, DARK, 'button').props['aria-pressed']).toBe(true);
     expect(byName(onDarkOs, LIGHT, 'button').props['aria-pressed']).toBe(false);
   });
+
+  it('a choice made in one switch (the avatar menu) also moves the pressed mark in the other one on screen (the sidebar card)', async () => {
+    // Desktop shows both at once: the sidebar account card and the avatar menu.
+    const both = () => render(h.hooks, createElement('div', null,
+      createElement(ThemeSwitch, { key: 'sidebar' }),
+      createElement(ThemeSwitch, { key: 'menu' })));
+    const pressed = (tree: ReactNode) => buttons(tree).map((button) => button.props['aria-pressed']);
+
+    const tree = both();
+    expect(buttons(tree)).toHaveLength(4);
+    expect(pressed(tree)).toEqual([true, false, true, false]);
+
+    // Light, from the menu's switch.
+    await click(buttons(tree)[3]);
+    expect([...env.rootClasses]).toEqual(['light']);
+    expect(pressed(both())).toEqual([false, true, false, true]);
+
+    // Dark, from the sidebar's switch.
+    await click(buttons(both())[0]);
+    expect([...env.rootClasses]).toEqual(['dark']);
+    expect(pressed(both())).toEqual([true, false, true, false]);
+  });
 });

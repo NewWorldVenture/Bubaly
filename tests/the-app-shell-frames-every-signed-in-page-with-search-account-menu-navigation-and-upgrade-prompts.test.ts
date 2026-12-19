@@ -57,8 +57,13 @@ const env = vi.hoisted(() => {
     activeElement: null,
     body: { style: {} },
   };
+  // ThemeSwitch tells the other switch on screen about a choice through a window event.
+  const windowEvents = new EventTarget();
   const windowStub = {
     matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    addEventListener: (type: string, listener: EventListener) => windowEvents.addEventListener(type, listener),
+    removeEventListener: (type: string, listener: EventListener) => windowEvents.removeEventListener(type, listener),
+    dispatchEvent: (event: Event) => windowEvents.dispatchEvent(event),
     location: { assign },
     sessionStorage: session,
     localStorage: local,
