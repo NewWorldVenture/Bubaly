@@ -27,7 +27,10 @@ export function listAdapters(): SyncProviderAdapter[] {
 
 /** The adapter for a provider, or null if none is registered. */
 export function getAdapter(provider: SyncProviderEnum): SyncProviderAdapter | null {
-  return ADAPTERS[provider] ?? null;
+  // Own keys only. The provider arrives straight from a URL segment, and a plain
+  // lookup would hand back Object.prototype members for `constructor`,
+  // `toString` and the like, which callers then call as adapters.
+  return Object.hasOwn(ADAPTERS, provider) ? ADAPTERS[provider] ?? null : null;
 }
 
 /** Only the adapters whose OAuth client keys are configured server-side. */
