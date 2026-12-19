@@ -6852,3 +6852,17 @@ embedding model; `touch_member_memories` stamps recall. Additive only: nothing
 existing changes. Timestamp-named, like the other family OS migrations, so it
 takes no legacy number another change is waiting for (`0487` stays the card
 hold's). Service: `lib/family-os/memory/`.
+
+### `20261219001000` — a sensitive memory stays sensitive — unapplied
+
+`20261219001000_a_sensitive_memory_stays_sensitive.sql`. **Not applied**; the
+owner applies it in the normal manual release. Needs `20261218184500` first.
+Replaces the body of `member_memory_keeps_its_place()` with the same function
+plus one rule on UPDATE: a client role (`authenticated`/`anon`) that cannot
+manage the family may not turn `is_sensitive` from true to false (42501).
+Before it, the member a sensitive family memory is about (a child, say) could
+clear the flag and every member, guests included, could then read it. Nothing
+else changes; the function stays security invoker with `search_path = public`.
+Probe: `docs/audit/a-child-cannot-unmark-a-sensitive-memory-check.sql` (passes
+on the local harness, and fails with the 20261218184500 body); static test
+`tests/a-sensitive-memory-stays-sensitive.test.ts`.
