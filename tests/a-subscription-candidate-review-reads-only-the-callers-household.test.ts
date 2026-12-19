@@ -41,7 +41,8 @@ const SOURCE_TABLES = ['transactions', 'subscriptions_tracked', 'financial_accou
 function build(userId: string | null, opts: { plan?: string | null; tiers?: Record<string, string>; superAdmin?: boolean; trackedInA?: string[] } = {}) {
   const db = createInMemorySupabase({ userId, rpc: { is_super_admin: () => opts.superAdmin === true } });
   db.seed('families', [
-    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): 'lapsed' is a trial that ended unpaid, the only family a tier gate now refuses.
+    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: opts.plan === 'lapsed' ? '2026-01-01T00:00:00Z' : null, closed_at: null },
     { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('family_members', [
@@ -132,8 +133,8 @@ describe('GET /api/subscriptions/candidates over a two-household database', () =
     expect(touched(db).length).toBeGreaterThan(0);
   });
 
-  it('API-F571E7B557A1 a family below the subscription-tracking tier is refused 403; the feature switched off is 404; a super admin passes', async () => {
-    build(userOf('parent'), { plan: null });
+  it('API-F571E7B557A1 a family whose trial ended unpaid is refused 403; the feature switched off is 404; a super admin passes', async () => {
+    build(userOf('parent'), { plan: 'lapsed' });
     const locked = await GET();
     expect(locked.status).toBe(403);
     expect((await locked.json()).code).toBe('plan_required');
@@ -141,7 +142,7 @@ describe('GET /api/subscriptions/candidates over a two-household database', () =
     const off = await GET();
     expect(off.status).toBe(404);
     expect((await off.json()).code).toBe('feature_off');
-    build(userOf('parent'), { plan: null, superAdmin: true });
+    build(userOf('parent'), { plan: 'lapsed', superAdmin: true });
     expect((await GET()).status).toBe(200);
   });
 

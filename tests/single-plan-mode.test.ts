@@ -29,13 +29,14 @@ const inTrial = { paidLevel: 0, trialEndsAt: '2030-01-01T00:00:00Z', closedAt: n
 afterEach(() => { vi.unstubAllEnvs(); });
 
 describe('one-plan mode switched off (today)', () => {
-  it('keeps the two paid plans, their prices and a Family Basic trial', async () => {
+  it('keeps the two paid plans and their prices on sale; the trial is every feature either way (one plan, Dec 2026)', async () => {
     const { plans, billing, entitlement, single } = await load({});
     expect(single.isSinglePlanMode()).toBe(false);
     expect(plans.planName('plus')).toBe('Family+');
     expect(billing.stripePlanFor(1, 'monthly')).toBe('basic_monthly');
     expect(billing.isPurchasablePlan('basic_annual')).toBe(true);
-    expect(entitlement.computeEntitlement(inTrial).effectiveLevel).toBe(1);
+    // Features are not tiered any more, whatever the billing switch says.
+    expect(entitlement.computeEntitlement(inTrial).effectiveLevel).toBe(2);
     expect(single.checkoutNoRefundText('plus_annual')).toBeNull();
   });
 
@@ -73,10 +74,10 @@ describe('one-plan mode switched on', () => {
     expect(entitlement.computeEntitlement({ ...inTrial, now: new Date('2030-02-01T00:00:00Z') })).toMatchObject({ effectiveLevel: 0, locked: true });
   });
 
-  it('existing Family Basic subscribers keep what they pay for', async () => {
+  it('existing Family Basic subscribers keep their subscription and get every feature', async () => {
     const { plans, entitlement } = await load(ON);
     expect(plans.planLevel('basic')).toBe(1);
-    expect(entitlement.computeEntitlement({ ...inTrial, paidLevel: 1 }).effectiveLevel).toBe(1);
+    expect(entitlement.computeEntitlement({ ...inTrial, paidLevel: 1 })).toMatchObject({ effectiveLevel: 2, allowanceLevel: 1, locked: false });
   });
 
   it('says the yearly plan is non-refundable at checkout, and only for the yearly plan', async () => {

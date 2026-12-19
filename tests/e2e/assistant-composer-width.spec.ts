@@ -370,8 +370,9 @@ test.describe('assistant: the composer and the workspace either side of lg and 2
       ['/dashboard/dental', 'Dental', ['Add Dentist', 'Add visit']],
     ] as const) {
       await page.goto(route);
-      await expect(page.getByRole('button', { name: 'Ask the AI assistant' })).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Quick capture' })).toBeVisible();
+      // Phones ask Bubaly from the raised centre tab (the floating orb and
+      // quick-capture buttons are large-screen only since the Bubaly shell).
+      await expect(page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true })).toBeVisible();
       await expect(page.locator('nav.fixed')).toBeVisible();
       const seen = await tabStops(page, route, heading, named, 60);
       expect(seen.filter((s) => s.hiddenBy).map((s) => `${route}: "${s.name}" under ${s.hiddenBy}`)).toEqual([]);

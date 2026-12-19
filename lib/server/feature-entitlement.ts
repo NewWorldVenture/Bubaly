@@ -105,6 +105,9 @@ export async function resolveFeatureEntitlement(
   if (locked) return { allowed: false, reason: 'locked', code: locked, needLevel: 1, planLevel };
   if (tier === undefined) return { allowed: true, planLevel };
 
+  // One plan: every unlocked family is at the top level (computeEntitlement),
+  // so no admin tier (free/basic/plus) can refuse it. Only Off, above, and a
+  // lock refuse. The comparison stays as a guard should a level ever be lower.
   const needLevel = tierToLevel(tier);
   if (planLevel < needLevel) return { allowed: false, reason: 'plan', needLevel, planLevel };
   return { allowed: true, planLevel };

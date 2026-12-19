@@ -43,6 +43,24 @@ export function googleSyncClientSecret(): string {
 export function isGoogleSyncConfigured(): boolean {
   return !!(googleSyncClientId() && googleSyncClientSecret());
 }
+
+/** An OAuth client other than the default sync client (see below). */
+export type GoogleClientCredentials = { id: string; secret: string };
+
+/**
+ * Optional second Google client, in its own Google Cloud project kept in
+ * Testing, for linked accounts that read Gmail. gmail.readonly is a restricted
+ * scope: opening it to everyone needs a paid yearly security assessment, while
+ * a Testing project is free for up to 100 invited test users (each link lasts
+ * 7 days). A separate project keeps Google sign-in and two-way calendar sync
+ * on the main client unaffected. Unset → Google links are calendar only
+ * (lib/linked-accounts/purposes.ts, allowedPurposes).
+ */
+export function googleLinkEmailClient(): GoogleClientCredentials | null {
+  const id = process.env.GOOGLE_LINK_EMAIL_CLIENT_ID?.trim() || '';
+  const secret = process.env.GOOGLE_LINK_EMAIL_CLIENT_SECRET?.trim() || '';
+  return id && secret ? { id, secret } : null;
+}
 /** Redirect URI must be identical in the auth request and the token exchange. */
 export function googleSyncRedirectUri(origin: string): string {
 // `||`, not `??`: a present-but-BLANK value must not defeat the fallback.
@@ -104,14 +122,14 @@ export function googleCalendarReadAuthUrl(redirectUri: string, state: string): s
   return url.toString();
 }
 
-export async function exchangeCode(code: string, redirectUri: string): Promise<OAuthTokens> {
+export async function exchangeCode(code: string, redirectUri: string, client?: GoogleClientCredentials | null): Promise<OAuthTokens> {
   const res = await fetchWithDeadline(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       code,
-      client_id: googleSyncClientId(),
-      client_secret: googleSyncClientSecret(),
+      client_id: client?.id ?? googleSyncClientId(),
+      client_secret: client?.secret ?? googleSyncClientSecret(),
       redirect_uri: redirectUri,
       grant_type: 'authorization_code',
     }),
@@ -128,13 +146,13 @@ export async function exchangeCode(code: string, redirectUri: string): Promise<O
   };
 }
 
-export async function refreshAccessToken(refreshToken: string): Promise<OAuthTokens> {
+export async function refreshAccessToken(refreshToken: string, client?: GoogleClientCredentials | null): Promise<OAuthTokens> {
   const res = await fetchWithDeadline(TOKEN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      client_id: googleSyncClientId(),
-      client_secret: googleSyncClientSecret(),
+      client_id: client?.id ?? googleSyncClientId(),
+      client_secret: client?.secret ?? googleSyncClientSecret(),
       refresh_token: refreshToken,
       grant_type: 'refresh_token',
     }),

@@ -1,9 +1,9 @@
 // lib/constants/service-categories.ts — the "All Services" taxonomy that powers
 // the mobile Services hub (app/(app)/services). Every catalog route is bucketed
 // into exactly one of the eight mockup categories. Each category page resolves
-// its items through the SAME plan-gating the sidebar uses (resolveItems →
-// featureAccessByTier), so Off features are hidden and above-plan features show
-// locked with an upgrade prompt — never a dead end.
+// its items through the SAME rule the sidebar uses (resolveItems →
+// isHiddenInNav), so Off features are hidden; one plan includes everything,
+// so nothing is shown locked.
 import type { LucideIcon } from 'lucide-react';
 import {
   Heart, DollarSign, GraduationCap, HeartPulse, MessageSquare, Home, ShieldCheck, LayoutGrid,

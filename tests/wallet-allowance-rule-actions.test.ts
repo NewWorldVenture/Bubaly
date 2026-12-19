@@ -222,11 +222,16 @@ describe('saveAllowanceRuleAction (ACTION-2E83328F1CA0)', () => {
     });
   });
 
-  describe('the plan gate: allowances are a Basic feature', () => {
+  // One plan (Dec 2026): every family that may use Bubaly has allowances.
+  // Only a family locked out of Bubaly (a lapsed trial, a closed account) is refused.
+  describe('the plan gate: allowances are part of the one plan', () => {
     it.each([
       ['Plus', [{ family_id: FAMILY, plan: 'plus', status: 'active' }], {}],
       ['a Basic trial subscription', [{ family_id: FAMILY, plan: 'basic_annual', status: 'trialing' }], {}],
       ['the free trial, still running', [], { trial_ends_at: '2026-10-01T00:00:00.000Z' }],
+      ['a grandfathered family with no subscription', [], {}],
+      ['a family whose only Basic row was cancelled (grandfathered, no trial clock)', [{ family_id: FAMILY, plan: 'basic', status: 'canceled' }], {}],
+      ['a family with another family’s Basic subscription (grandfathered, no trial clock)', [{ family_id: 'family-2', plan: 'basic', status: 'active' }], {}],
     ])('allowed on %s', async (_label, subs, family) => {
       db.replace('subscriptions', subs);
       Object.assign(db.table('families')[0], family);
@@ -236,10 +241,9 @@ describe('saveAllowanceRuleAction (ACTION-2E83328F1CA0)', () => {
     });
 
     it.each([
-      ['a free family', [], {}],
       ['a free trial that has ended', [], { trial_ends_at: '2026-09-27T00:00:00.000Z' }],
-      ['a cancelled Basic subscription', [{ family_id: FAMILY, plan: 'basic', status: 'canceled' }], {}],
-      ['another family’s Basic subscription', [{ family_id: 'family-2', plan: 'basic', status: 'active' }], {}],
+      ['a cancelled Basic subscription after the trial ended', [{ family_id: FAMILY, plan: 'basic', status: 'canceled' }], { trial_ends_at: '2026-09-27T00:00:00.000Z' }],
+      ['another family’s Basic subscription after the trial ended', [{ family_id: 'family-2', plan: 'basic', status: 'active' }], { trial_ends_at: '2026-09-27T00:00:00.000Z' }],
       ['a closed family, even with Basic', [{ family_id: FAMILY, plan: 'basic', status: 'active' }], { closed_at: '2026-09-01T00:00:00.000Z' }],
     ])('refused for %s, before the amount or any rule is looked at', async (_label, subs, family) => {
       db.replace('subscriptions', subs);
@@ -254,6 +258,7 @@ describe('saveAllowanceRuleAction (ACTION-2E83328F1CA0)', () => {
 
     it('an edit is gated the same way', async () => {
       db.replace('subscriptions', []);
+      Object.assign(db.table('families')[0], { trial_ends_at: '2026-09-27T00:00:00.000Z' });
       expect(await save({ id: 'rule-1', amountCents: 1_500 })).toEqual({ ok: false, error: t('actions.automatedAllowancesAreABasic') });
       expect(rule('rule-1').amount_cents).toBe(1_000);
     });

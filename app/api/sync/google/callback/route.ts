@@ -2,17 +2,19 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServiceClient } from '@/lib/supabase/server';
 import { exchangeCode, getGoogleUserEmail, googleSyncRedirectUri } from '@/lib/sync/providers/google';
-import { AccountConnectedElsewhereError, connectAccount } from '@/lib/sync/accounts';
+import { AccountAlreadyLinkedError, AccountConnectedElsewhereError, connectAccount } from '@/lib/sync/accounts';
 import { hasEncryptionKey } from '@/lib/sync/crypto';
 import { syncOAuthStateCookie, syncOAuthStatePath, verifySyncOAuthState } from '@/lib/sync/oauth-state';
 import { finishOnboardingCalendarOAuth } from '@/lib/services/onboarding-calendar/oauth';
 import { calendarContinuationCookie } from '@/lib/onboarding/calendar-state';
 import { logSyncAudit } from '@/lib/sync/audit';
+import { finishLinkedAccountOAuth, isLinkedAccountCallback } from '@/lib/linked-accounts/oauth';
 
 // Google redirects here after consent. Exchanges the code for tokens, fetches the
 // account email, and stores everything (tokens AES-256-GCM encrypted) via
 // connectAccount. Fails closed if SYNC_TOKEN_KEY is missing.
 export async function GET(req: NextRequest) {
+  if (isLinkedAccountCallback(req, 'google')) return finishLinkedAccountOAuth(req, 'google');
   if (req.cookies.has(calendarContinuationCookie('google')) || req.nextUrl.searchParams.get('state')?.startsWith('onboarding.')) return finishOnboardingCalendarOAuth(req, 'google');
   const url = new URL(req.url);
   const origin = req.nextUrl.origin;
@@ -62,6 +64,7 @@ export async function GET(req: NextRequest) {
     // Said plainly: a generic failure left the user retrying a connect that
     // can only succeed once the account is disconnected in the other family.
     if (err instanceof AccountConnectedElsewhereError) return redirect('error=connected_elsewhere');
+    if (err instanceof AccountAlreadyLinkedError) return redirect('error=already_linked');
     console.error('Google sync callback error:', err);
     return redirect('error=connect_failed');
   }

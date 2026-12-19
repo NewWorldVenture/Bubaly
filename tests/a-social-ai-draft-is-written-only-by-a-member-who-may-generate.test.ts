@@ -139,14 +139,21 @@ describe('API-E2E956FFD1B3 POST /api/social/ai', () => {
     expect(db.table('social_usage_events').map((row) => row.family_id)).toEqual([HOUSEHOLD_B]);
   });
 
-  it('API-E2E956FFD1B3 a Free household A is refused by the Social Circle plan gate (Family Basic) before the limiter and the model', async () => {
-    signIn(userA('parent'), 'free');
+  // One plan (Dec 2026): a Free household has Social Circle too; a household
+  // whose trial ended unpaid is the one the gate refuses.
+  it('API-E2E956FFD1B3 a household A whose trial ended unpaid is refused by the Social Circle gate before the limiter and the model', async () => {
+    signIn(userA('parent'), 'trial_expired');
 
     const response = await generate();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
+    expect(await response.json()).toMatchObject({ code: 'trial_expired', needLevel: 1 });
     expectNothingWritten();
+  });
+
+  it('API-E2E956FFD1B3 one plan: a Free household A drafts with Social Circle', async () => {
+    signIn(userA('parent'), 'free');
+    expect((await generate()).status).toBe(200);
   });
 
   it('API-E2E956FFD1B3 the twenty-first draft in a minute is refused 429 with no model call', async () => {

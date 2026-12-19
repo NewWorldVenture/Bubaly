@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Plus, CheckSquare, StickyNote, CalendarPlus, ShoppingCart, X, CalendarClock, Sparkles, Settings2, Check } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useApp } from './app-context';
+import { OPEN_QUICK_CAPTURE_EVENT } from '@/components/bubaly-bot/shell-events';
 import { createClient } from '@/lib/supabase/client';
 import { useToast } from '@/components/ui/toast';
 import { Modal } from '@/components/ui/modal';
@@ -67,9 +68,10 @@ export function QuickCapture() {
   const { familyId, userId, selfMember } = useApp();
   const { success, error: toastError } = useToast();
   const [open, setOpen] = useState(false);
-  // On the chat screen the composer and Send sit where this button floats, so
-  // on phones the button stays out of the way there (the C shortcut still works).
-  const onChat = usePathname()?.startsWith('/dashboard/assistant') ?? false;
+  // The floating button is a large-screen shortcut. On phones and tablets the
+  // raised Bubaly tab replaces it (it covered chat composers there): capture
+  // is one tap inside the Ask Bubaly sheet, and /capture is under More. The C
+  // key works everywhere.
   const [type, setType] = useState<CaptureType>('task');
   const [text, setText] = useState('');
   const [saving, setSaving] = useState(false);
@@ -133,6 +135,13 @@ export function QuickCapture() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, begin]);
+
+  // Opened from elsewhere in the frame (the Ask Bubaly sheet's Quick capture).
+  useEffect(() => {
+    const onOpen = () => begin();
+    window.addEventListener(OPEN_QUICK_CAPTURE_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_QUICK_CAPTURE_EVENT, onOpen);
+  }, [begin]);
 
   // Telemetry: a capture "journey" starts when the sheet opens (Experience
   // Scorecard). Completion is recorded on a successful save below.
@@ -232,7 +241,7 @@ export function QuickCapture() {
         onClick={begin}
         aria-label={tr('quickCapture.quickCapture')}
         title={tr('quickCapture.quickCapturePressC')}
-        className={cn('app-fab fixed bottom-[calc(5rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-6 lg:right-6', onChat ? 'hidden lg:grid' : 'grid')}
+        className="app-fab fixed bottom-[calc(5rem+var(--safe-bottom))] right-[calc(1rem+var(--safe-right))] z-40 hidden h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-glow transition hover:brightness-110 active:scale-95 lg:bottom-6 lg:right-6 lg:grid"
       >
         <Plus className="h-7 w-7" />
       </button>
