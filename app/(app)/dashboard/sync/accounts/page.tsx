@@ -12,6 +12,7 @@ import {
 import { getTranslations } from '@/lib/i18n/server';
 import { getFormat } from '@/lib/utils/format-server';
 import type { SyncDirection } from '@/lib/database.types';
+import { readLinkedMarker } from '@/lib/linked-accounts/purposes';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -36,11 +37,14 @@ export default async function SyncAccountsPage() {
     disabled: null,
   } satisfies Record<SyncDirection, string | null>;
 
-  const { data: accounts, error } = await supabase
+  const { data: allAccounts, error } = await supabase
     .from('sync_accounts')
-    .select('provider, sync_status, sync_direction, last_synced_at')
+    .select('provider, sync_status, sync_direction, last_synced_at, metadata')
     .eq('family_id', ctx.active.familyId)
     .eq('user_id', ctx.user.id);
+
+  // Read-only linked accounts have their own page and never sync here.
+  const accounts = (allAccounts ?? []).filter((a) => !readLinkedMarker(a.metadata));
 
   if (error) {
     console.error('[sync-accounts] connected-account read failed', error);
@@ -59,6 +63,14 @@ export default async function SyncAccountsPage() {
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t('dashboardSyncAccounts.connectedAccounts')}</h1>
         <p className="mt-1 text-sm text-muted">{t('dashboardSyncAccounts.linkAProviderToStartSyncing')}</p>
       </div>
+
+      <Card>
+        <p className="font-semibold">{t('linkedAccounts.syncPageCardTitle')}</p>
+        <p className="mt-0.5 text-sm text-muted">{t('linkedAccounts.syncPageCardBody')}</p>
+        <Link href="/dashboard/linked-accounts" className="focus-ring mt-2 inline-flex min-h-11 items-center gap-1 rounded-md text-sm font-medium text-brand-text hover:underline">
+          {t('linkedAccounts.syncPageCardLink')} <ChevronRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
+      </Card>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {PROVIDERS.map((p) => {

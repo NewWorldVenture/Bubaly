@@ -64,6 +64,7 @@ import { FIRST_VALUE_MILESTONE } from '@/lib/analytics/activation';
 import { birthdayCountdown } from '@/lib/moments/birthdays';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { WidgetBoundary } from '@/components/ui/widget-boundary';
+import { LinkAccountsPrompt } from '@/components/linked-accounts/link-accounts-prompt';
 import { instantCalendarBounds } from '@/lib/briefing/calendar-window';
 import { type CalendarDisplayOccurrence, readDisplayCalendarOccurrences } from '@/lib/calendar/display-occurrences';
 import { calendarConsumerKey, projectCalendarDay, projectCalendarWindow } from '@/lib/calendar/consumer-spans';
@@ -638,6 +639,9 @@ async function HomePage({ searchParams }: Partial<HomePageProps> = {}) {
           boundary between them is what stops the fourteenth, meeting an
           unexpected shape, from taking the other thirteen to error.tsx —
           the failure mode the kiosk already fixed for itself. */}
+      {ctx.active.role !== 'guest' && (
+        <WidgetBoundary label="link-accounts"><LinkAccountsPrompt userId={ctx.user.id} familyId={familyId} email={ctx.user.email} /></WidgetBoundary>
+      )}
       {firstThing && <DoOneThingCard thing={firstThing} />}
       <WidgetBoundary label="outcomes"><OutcomesStrip href="/home" snapshot={outcomeSnapshot} /></WidgetBoundary>
 
