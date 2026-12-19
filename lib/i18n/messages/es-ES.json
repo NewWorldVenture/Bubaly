@@ -3121,6 +3121,7 @@
   "billingModule.couldNotChangeThePlan": "No se ha podido cambiar el plan.",
   "billingModule.couldNotUpdateTheSubscription": "No se ha podido actualizar la suscripción.",
   "billingModule.goalRemoved": "Objetivo eliminado",
+  "billingModule.paymentReceivedSwitchingOn": "Pago recibido. Tu plan se activará en un momento.",
   "billingModule.planUpdatedYourNextInvoice": "Plan actualizado. Tu próxima factura será prorrateada.",
   "billingModule.savingsGoalAdded": "Objetivo de ahorro añadido",
   "billingModule.setASavingsGoalTo": "Fija un objetivo de ahorro para seguir tu progreso.",

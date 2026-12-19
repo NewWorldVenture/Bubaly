@@ -3121,6 +3121,7 @@
   "billingModule.couldNotChangeThePlan": "Der Tarif konnte nicht geändert werden.",
   "billingModule.couldNotUpdateTheSubscription": "Das Abonnement konnte nicht aktualisiert werden.",
   "billingModule.goalRemoved": "Ziel entfernt",
+  "billingModule.paymentReceivedSwitchingOn": "Zahlung erhalten. Dein Abo wird gleich freigeschaltet.",
   "billingModule.planUpdatedYourNextInvoice": "Tarif aktualisiert. Ihre nächste Rechnung wird anteilig berechnet.",
   "billingModule.savingsGoalAdded": "Sparziel hinzugefügt",
   "billingModule.setASavingsGoalTo": "Setzen Sie ein Sparziel, um Ihren Fortschritt zu verfolgen.",

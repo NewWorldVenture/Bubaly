@@ -3121,6 +3121,7 @@
   "billingModule.couldNotChangeThePlan": "Impossibile cambiare il piano.",
   "billingModule.couldNotUpdateTheSubscription": "Impossibile aggiornare l’abbonamento.",
   "billingModule.goalRemoved": "Obiettivo rimosso",
+  "billingModule.paymentReceivedSwitchingOn": "Pagamento ricevuto. Il tuo piano si attiva tra un attimo.",
   "billingModule.planUpdatedYourNextInvoice": "Piano aggiornato. La prossima fattura sarà proporzionale.",
   "billingModule.savingsGoalAdded": "Obiettivo di risparmio aggiunto",
   "billingModule.setASavingsGoalTo": "Imposta un obiettivo di risparmio per seguire i tuoi progressi.",

@@ -4,7 +4,7 @@ import { BillingModule } from '@/components/modules/billing-module';
 import { FinancesModule } from '@/components/modules/finances-module';
 import { CloseAccountCard } from '@/components/app/close-account-card';
 import { createServiceClient } from '@/lib/supabase/server';
-import { serviceFeeEnabled, resolveServiceFeeCents, formatServiceFee } from '@/lib/stripe/service-fee';
+import { serviceFeeAddInvoiceItems, resolveServiceFeeCents, formatServiceFee } from '@/lib/stripe/service-fee';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { refuseGuest } from '@/lib/auth/guest-scope';
 import { requireAal2 } from '@/lib/auth/require-aal2';
@@ -95,7 +95,9 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       // Silence is the one answer that could mislead. Audit C1-S9-71.
       console.error('[billing] service fee settings read failed; showing the cautious notice', error);
       serviceFeeNotice = tr('billing.serviceFeeShownAtCheckout');
-    } else if (serviceFeeEnabled(data)) {
+    } else if (serviceFeeAddInvoiceItems(data)) {
+      // The same test checkout uses to add the fee line: a fee switched on with
+      // no Stripe price is never charged, so it is not announced either.
       serviceFeeNotice = tr('billing.serviceFeeAddedAtCheckout', { amount: formatServiceFee(resolveServiceFeeCents(data), locale.code) });
     }
   } catch {

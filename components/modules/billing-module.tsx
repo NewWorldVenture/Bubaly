@@ -680,6 +680,27 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
   const needLevel = checkoutLevel ?? (search.get('need') === '2' ? 2 : wantsUpgrade ? 1 : undefined);
   const [tab, setTab] = useState<Tab>('overview');
   const { subscription, status: subReadStatus, reload: loadSub, isCurrentReady } = useBillingSubscription(familyId, userId);
+  // Back from Stripe Checkout (?success=1). The webhook that records the new
+  // subscription can trail the redirect by a few seconds, so say the payment
+  // went through once, then re-read the plan until the subscription shows up.
+  const paidReturn = search.get('success') === '1';
+  const paidNoticeShown = useRef(false);
+  useEffect(() => {
+    if (!paidReturn || paidNoticeShown.current) return;
+    paidNoticeShown.current = true;
+    success(tr('billingModule.paymentReceivedSwitchingOn'));
+  }, [paidReturn, success, tr]);
+  const paidAndLive = paidReturn && canChangeSubscriptionInPlace(subscription);
+  useEffect(() => {
+    if (!paidReturn || paidAndLive) return;
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      void loadSub();
+      if (tries >= 10) clearInterval(timer);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [paidReturn, paidAndLive, loadSub]);
   const [pending, startTransition] = useTransition();
   /** The purchase to send again once an EU/UK buyer asks to start now (lib/billing/withdrawal-consent.ts). */
   const [consentRetry, setConsentRetry] = useState<(() => void) | null>(null);
