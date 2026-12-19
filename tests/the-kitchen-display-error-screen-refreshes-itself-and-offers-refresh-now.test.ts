@@ -6,12 +6,20 @@
 // network coming back recovers at once. It has ONE control, "Refresh now", for
 // the person who is standing there: clear the failure count and reload.
 //
+// While the browser reports no network it does none of that. A reload then
+// cannot load the display: the service worker answers it with the static
+// offline page (public/sw.js, app/offline/page.tsx), which asks for a manual
+// reload and never refreshes itself, so the kiosk would sit on "You're offline"
+// long after the network returned. The screen says there is no connection,
+// offers no Refresh now, and picks the policy up again when the network is back.
+//
 // The REAL DisplayError, rendered with tests/helpers/module-harness.tsx. Only
 // the browser is replaced: the window (a bare EventTarget with a location),
-// session storage, and the interval clock. The recovery policy
-// (lib/display/recover.ts) and the en-US catalogue are the real ones.
+// navigator.onLine, session storage, and the interval clock. The recovery
+// policy (lib/display/recover.ts) and the catalogues are the real ones.
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getRawMessages } from '@/lib/i18n/messages';
 import { byName, click, nodes, render, text } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
@@ -50,6 +58,8 @@ let storageBlocked: boolean;
 /** What the failure count read at the moment each reload left the page. */
 let countAtReload: (string | undefined)[];
 let kiosk: EventTarget;
+/** What navigator.onLine answers: false is the browser being sure there is no network. */
+let online: boolean;
 
 beforeEach(() => {
   // Only the interval is faked: the harness's click waits on a real timeout.
@@ -62,6 +72,8 @@ beforeEach(() => {
   logged.mockReset().mockImplementation(() => {});
   kiosk = Object.assign(new EventTarget(), { location: { reload } });
   vi.stubGlobal('window', kiosk);
+  online = true;
+  vi.stubGlobal('navigator', { get onLine() { return online; } });
   vi.stubGlobal('sessionStorage', {
     getItem: (key: string) => {
       if (storageBlocked) throw new Error('SecurityError: the operation is insecure');
@@ -102,7 +114,9 @@ function leave(): void {
 }
 
 const seconds = (n: number) => { vi.advanceTimersByTime(n * 1000); };
+const buttons = (tree: ReactNode) => nodes(tree).filter((node) => node.type === 'button');
 const refreshNow = (tree: ReactNode) => byName(tree, 'Refresh now', 'button');
+const NO_CONNECTION = 'No connection. The display will refresh as soon as it is back.';
 
 describe('the Kitchen Display error screen', () => {
   it('CONTROL-F3E414CEDAC8 the Refresh now button is the one control: it clears the failure count, then reloads the page, with no soft reset', async () => {
@@ -240,5 +254,135 @@ describe('the Kitchen Display error screen', () => {
     expect(shown).toContain(`${'x'.repeat(160)} · build 0123456`);
     expect(shown).not.toContain('TAIL');
     expect(shown).not.toContain('digest');
+  });
+});
+
+describe('the Kitchen Display error screen with no network', () => {
+  it('does not reload a stale bundle onto the offline page: it says there is no connection, waits, and reloads when the network returns', () => {
+    online = false;
+    const paint = show(STALE);
+    seconds(15);
+    expect(reload).not.toHaveBeenCalled();
+    const waiting = text(paint());
+    expect(waiting).toContain(NO_CONNECTION);
+    // No countdown to a refresh that is not going to happen.
+    expect(waiting).not.toContain('Refreshing in');
+
+    seconds(45);
+    expect(reload).not.toHaveBeenCalled();
+    expect(reset).not.toHaveBeenCalled();
+
+    online = true;
+    kiosk.dispatchEvent(new Event('online'));
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(countAtReload).toEqual(['0']);
+    expect(reset).not.toHaveBeenCalled();
+  });
+
+  it('does not reload after two failed resets either, and does once the network is back', () => {
+    stored.set(FAILS, '2');
+    online = false;
+    show(TRANSIENT);
+    seconds(60);
+    expect(reload).not.toHaveBeenCalled();
+    expect(reset).not.toHaveBeenCalled();
+    expect(stored.get(FAILS)).toBe('2');
+
+    online = true;
+    kiosk.dispatchEvent(new Event('online'));
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(countAtReload).toEqual(['0']);
+  });
+
+  it('does not spend a soft reset it cannot use: the first one happens when the network returns', () => {
+    online = false;
+    show(TRANSIENT);
+    seconds(30);
+    expect(reset).not.toHaveBeenCalled();
+    expect(stored.has(FAILS)).toBe(false);
+
+    online = true;
+    kiosk.dispatchEvent(new Event('online'));
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(stored.get(FAILS)).toBe('1');
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('picks the countdown up again when the network is back but the browser sent no online event', () => {
+    online = false;
+    const paint = show(TRANSIENT);
+    seconds(20);
+    expect(text(paint())).toContain(NO_CONNECTION);
+    expect(reset).not.toHaveBeenCalled();
+
+    online = true;
+    seconds(1);
+    const counting = text(paint());
+    expect(counting).toMatch(/Refreshing in \d+s/);
+    expect(counting).not.toContain(NO_CONNECTION);
+    expect(buttons(paint())).toHaveLength(1);
+    seconds(15);
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(stored.get(FAILS)).toBe('1');
+  });
+
+  it('CONTROL-F3E414CEDAC8 Refresh now is not offered while there is no network, and is back, and reloads, when there is', async () => {
+    online = false;
+    const paint = show(TRANSIENT);
+    const waiting = paint();
+    expect(buttons(waiting)).toHaveLength(0);
+    expect(text(waiting)).toContain(NO_CONNECTION);
+    expect(text(waiting)).not.toContain('Refresh now');
+
+    online = true;
+    seconds(1);
+    const back = paint();
+    expect(buttons(back)).toHaveLength(1);
+    expect(text(back)).not.toContain(NO_CONNECTION);
+    await click(refreshNow(back));
+    expect(reload).toHaveBeenCalledTimes(1);
+    expect(countAtReload).toEqual(['0']);
+  });
+
+  it('CONTROL-F3E414CEDAC8 a tap on Refresh now in the second before the screen noticed the network went does not reload: the screen says there is no connection', async () => {
+    stored.set(FAILS, '1');
+    const paint = show(TRANSIENT);
+    const tree = paint();
+    expect(text(tree)).toContain('Refreshing in 15s');
+    const refresh = refreshNow(tree);
+
+    online = false;
+    await click(refresh);
+    expect(reload).not.toHaveBeenCalled();
+    // Nothing was reloaded, so the count it would have cleared is kept.
+    expect(stored.get(FAILS)).toBe('1');
+    const waiting = paint();
+    expect(text(waiting)).toContain(NO_CONNECTION);
+    expect(buttons(waiting)).toHaveLength(0);
+  });
+});
+
+describe('the Kitchen Display error screen in the other six languages', () => {
+  const raw = (locale: 'de-DE' | 'es-ES' | 'fr-FR' | 'it-IT' | 'nl-NL' | 'pt-PT', key: string) => getRawMessages(locale)[key];
+
+  it('labels the build id as a version, not as a building site', () => {
+    // "build" had been translated as construction: Aufbau, construcción,
+    // construction, costruzione, opbouw, construção.
+    expect({
+      'de-DE': raw('de-DE', 'display.build'), 'es-ES': raw('es-ES', 'display.build'), 'fr-FR': raw('fr-FR', 'display.build'),
+      'it-IT': raw('it-IT', 'display.build'), 'nl-NL': raw('nl-NL', 'display.build'), 'pt-PT': raw('pt-PT', 'display.build'),
+    }).toEqual({
+      'de-DE': '· Version', 'es-ES': '· versión', 'fr-FR': '· version',
+      'it-IT': '· versione', 'nl-NL': '· versie', 'pt-PT': '· versão',
+    });
+  });
+
+  it('says there is no connection in each of them, in its own words', () => {
+    const key = 'display.noConnectionTheDisplayWill';
+    const said = [raw('de-DE', key), raw('es-ES', key), raw('fr-FR', key), raw('it-IT', key), raw('nl-NL', key), raw('pt-PT', key)];
+    expect(said.map((sentence) => typeof sentence)).toEqual(['string', 'string', 'string', 'string', 'string', 'string']);
+    // Six sentences, none of them the English one and no two the same.
+    expect(new Set([NO_CONNECTION, ...said]).size).toBe(7);
+    expect(getRawMessages('en-US')[key]).toBe(NO_CONNECTION);
   });
 });
