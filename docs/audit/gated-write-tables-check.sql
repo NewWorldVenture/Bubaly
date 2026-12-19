@@ -113,6 +113,8 @@ declare
     'vacation_audit_logs', 'vacation_checklists', 'vacation_destinations',
     'vacation_notifications', 'wallet_buckets', 'wallet_goals', 'wallet_rules',
     'wallet_transactions', 'watchlist_votes',
+    -- 20261218230100: a member's own bot setting in a family chat
+    'family_chat_bot_settings',
     -- helper passes (20261218162646), 2026-12-18: managers only (can_manage_family)
     'helper_pass_questions', 'helper_passes'
   ];
