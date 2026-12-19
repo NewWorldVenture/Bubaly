@@ -3,7 +3,7 @@
 // Gift management — create shareable gift links per child and approve the gifts
 // relatives send. Approving credits the child's wallet (gift_received) via the
 // immutable ledger. 100% Supabase-wired through the wallet server actions.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Gift, Plus, Copy, Check, X, Link2, QrCode as QrIcon } from 'lucide-react';
 import { PageHeader } from '@/components/app/page-header';
@@ -13,6 +13,7 @@ import { Field, Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/ui/states';
 import { QrCode } from '@/components/ui/qr-code';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { formatCents as formatCentsIn } from '@/lib/wallet/ledger';
 import { occasionLabelKey, parseSuggestedAmounts, giftPath, GIFT_OCCASIONS } from '@/lib/wallet/gift';
 import { WalletSubnav } from '@/components/wallet/wallet-subnav';
@@ -33,21 +34,45 @@ export function GiftView({ links, pending, childOptions, canManage }: {
   const t = useTranslations();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [creating, setCreating] = useState(false);
+  // One decision at a time. The ref stops a second tap that lands before the
+  // buttons repaint as disabled; the state is what disables them.
+  const deciding = useRef(false);
+  const [busy, setBusy] = useState(false);
 
   async function approve(g: PendingGift) {
-    const res = await approveGiftAction({ giftPaymentId: g.id });
-    if (!res.ok) return toastError(res.error ?? 'Could not approve');
-    success(g.childName
-      ? t('gift.addedAmountToName', { amount: formatCents(g.amountCents), name: g.childName })
-      : t('gift.addedAmountToTheWallet', { amount: formatCents(g.amountCents) }));
-    router.refresh();
+    if (deciding.current) return;
+    deciding.current = true; setBusy(true);
+    try {
+      const res = await approveGiftAction({ giftPaymentId: g.id });
+      if (!res.ok) return toastError(res.error ?? 'Could not approve');
+      success(g.childName
+        ? t('gift.addedAmountToName', { amount: formatCents(g.amountCents), name: g.childName })
+        : t('gift.addedAmountToTheWallet', { amount: formatCents(g.amountCents) }));
+      router.refresh();
+    } finally {
+      deciding.current = false; setBusy(false);
+    }
   }
   async function dismiss(g: PendingGift) {
-    const res = await dismissGiftAction({ giftPaymentId: g.id });
-    if (!res.ok) return toastError(res.error ?? 'Could not dismiss');
-    success(t('giftView.giftDeclined'));
-    router.refresh();
+    if (deciding.current) return;
+    deciding.current = true;
+    try {
+      // Nothing on this page brings a declined gift back, so ask before declining.
+      const amount = formatCents(g.amountCents);
+      if (!(await askConfirm({
+        title: g.giverName ? t('giftView.declineGiftFrom', { amount, name: g.giverName }) : t('giftView.declineThisGift', { amount }),
+        body: t('giftView.aDeclinedGiftIsNotAdded'), confirmLabel: t('giftView.decline'),
+      }))) return;
+      setBusy(true);
+      const res = await dismissGiftAction({ giftPaymentId: g.id });
+      if (!res.ok) return toastError(res.error ?? 'Could not dismiss');
+      success(t('giftView.giftDeclined'));
+      router.refresh();
+    } finally {
+      deciding.current = false; setBusy(false);
+    }
   }
 
   return (
@@ -70,8 +95,8 @@ export function GiftView({ links, pending, childOptions, canManage }: {
                 </div>
                 {canManage && (
                   <div className="flex items-center gap-1">
-                    <button onClick={() => approve(g)} className="flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:brightness-95"><Check className="h-3.5 w-3.5" />{' '}{t('giftView.approve')}</button>
-                    <button onClick={() => dismiss(g)} className="rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger" aria-label={t('giftView.decline')}><X className="h-3.5 w-3.5" /></button>
+                    <button onClick={() => approve(g)} disabled={busy} className="flex items-center gap-1 rounded-lg bg-brand px-3 py-1.5 text-xs font-semibold text-white hover:brightness-95 disabled:opacity-50"><Check className="h-3.5 w-3.5" />{' '}{t('giftView.approve')}</button>
+                    <button onClick={() => dismiss(g)} disabled={busy} className="rounded-lg p-1.5 text-muted hover:bg-elevated hover:text-danger disabled:opacity-50" aria-label={t('giftView.decline')}><X className="h-3.5 w-3.5" /></button>
                   </div>
                 )}
               </div>
@@ -99,7 +124,7 @@ export function GiftView({ links, pending, childOptions, canManage }: {
 
 function GiftLinkCard({ link }: { link: GiftLinkRow }) {
   const t = useTranslations();
-  const { success } = useToast();
+  const { success, error: toastError } = useToast();
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const url = typeof window !== 'undefined' ? `${window.location.origin}${giftPath(link.token)}` : giftPath(link.token);
@@ -109,7 +134,10 @@ function GiftLinkCard({ link }: { link: GiftLinkRow }) {
       await navigator.clipboard.writeText(url);
       setCopied(true); success(t('giftView.linkCopied'));
       setTimeout(() => setCopied(false), 1500);
-    } catch { /* clipboard unavailable */ }
+    } catch {
+      // No clipboard, or the browser refused: say so rather than do nothing.
+      toastError(t('payHandleManager.couldNotCopy'));
+    }
   }
 
   return (
@@ -160,13 +188,20 @@ function CreateLinkModal({ childOptions, onClose }: { childOptions: ChildOpt[]; 
     if (!childId) return toastError(t('giftView.pickAChild'));
     const form = new FormData(e.currentTarget);
     setLoading(true);
-    const res = await createGiftLinkAction({
-      childWalletId: childId,
-      occasion: String(form.get('occasion') || '') || null,
-      message: String(form.get('message') || '').trim() || null,
-      suggestedCents: parseSuggestedAmounts(String(form.get('suggested') || '')),
-    });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof createGiftLinkAction>>;
+    try {
+      res = await createGiftLinkAction({
+        childWalletId: childId,
+        occasion: String(form.get('occasion') || '') || null,
+        message: String(form.get('message') || '').trim() || null,
+        suggestedCents: parseSuggestedAmounts(String(form.get('suggested') || '')),
+      });
+    } catch {
+      // The request itself failed (network, server crash): say so and let them try again.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not create link');
     success(t('giftView.giftLinkCreated'));
     onClose();

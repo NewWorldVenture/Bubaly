@@ -2,6 +2,8 @@
 // A deterministic daily rotation of evergreen prompts (works with zero AI), plus
 // helpers for the AI-personalized prompt route. Pure + testable.
 
+import { dayKeyIn } from '@/lib/time/zoned';
+
 export const REFLECTION_PROMPTS: string[] = [
   'What was the best part of your day, and why?',
   'What is one thing you are grateful for right now?',
@@ -25,9 +27,14 @@ export function dayOfYear(d: Date): number {
   return Math.floor((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - start) / 86400000);
 }
 
-/** A stable evergreen prompt for the given date (no AI needed). */
-export function promptOfTheDay(date = new Date()): string {
-  return REFLECTION_PROMPTS[dayOfYear(date) % REFLECTION_PROMPTS.length];
+/**
+ * A stable evergreen prompt for the given instant (no AI needed), on the
+ * family's calendar day: a Los Angeles evening is still that day's prompt even
+ * though Greenwich has moved on, and Tokyo turns over at its own midnight.
+ */
+export function promptOfTheDay(date = new Date(), timeZone = 'UTC'): string {
+  const day = new Date(`${dayKeyIn(date, timeZone)}T00:00:00Z`);
+  return REFLECTION_PROMPTS[dayOfYear(day) % REFLECTION_PROMPTS.length];
 }
 
 /** Build the AI prompt that turns recent entries into one fresh, personal question. */

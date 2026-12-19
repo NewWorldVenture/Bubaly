@@ -6,7 +6,7 @@
 // Every method takes the family id first and checks it against the record, so
 // tenant isolation does not depend on each caller remembering a filter.
 
-import type { Approval, AuditEntry, CalendarEvent, Family, Notification, Workflow } from './types';
+import type { Approval, AuditEntry, BotMessage, CalendarEvent, Family, MemberBot, Notification, Workflow } from './types';
 
 export class TenantMismatchError extends Error {
   constructor() {
@@ -31,6 +31,11 @@ export interface FamilyOsStore {
   saveWorkflow(workflow: Workflow): Promise<void>;
   insertNotification(notification: Notification): Promise<void>;
   listNotifications(familyId: string, workflowId?: string): Promise<Notification[]>;
+  /** One hop on the family hub: a member and their bot, or their bot and the Chief of Staff. Never bot to bot. */
+  insertMessage(message: BotMessage): Promise<void>;
+  /** Every member has a bot (owner's diagram). Returns the member's bot, creating a paused-off one at `level` with busy-time sharing off if none exists. */
+  ensureMemberBot(familyId: string, memberId: string, level: MemberBot['permissionLevel']): Promise<MemberBot>;
+  listMessages(familyId: string, filter?: { workflowId?: string; memberId?: string }): Promise<BotMessage[]>;
   audit(entry: AuditEntry): Promise<void>;
   listAudit(familyId: string): Promise<AuditEntry[]>;
 }
@@ -45,6 +50,7 @@ export class InMemoryFamilyOsStore implements FamilyOsStore {
   private approvals = new Map<string, Approval>();
   private workflows = new Map<string, Workflow>();
   private notifications: Notification[] = [];
+  private messages: BotMessage[] = [];
   private auditLog: AuditEntry[] = [];
 
   addFamily(family: Family) {
@@ -115,6 +121,35 @@ export class InMemoryFamilyOsStore implements FamilyOsStore {
 
   async listNotifications(familyId: string, workflowId?: string) {
     return this.notifications.filter((n) => n.familyId === familyId && (!workflowId || n.workflowId === workflowId)).map(clone);
+  }
+
+  async insertMessage(message: BotMessage) {
+    const family = this.families.get(message.familyId);
+    if (!family || !family.members.some((m) => m.id === message.memberId)) throw new TenantMismatchError();
+    if (message.workflowId) this.owned(message.familyId, this.workflows.get(message.workflowId));
+    this.messages.push(clone(message));
+  }
+
+  async ensureMemberBot(familyId: string, memberId: string, level: MemberBot['permissionLevel']) {
+    const family = this.families.get(familyId);
+    const member = family?.members.find((m) => m.id === memberId);
+    if (!family || !member) throw new TenantMismatchError();
+    const existing = family.memberBots.find((b) => b.memberId === memberId);
+    if (existing) return clone(existing);
+    const bot: MemberBot = {
+      id: `bot-${memberId}`, familyId, memberId, displayName: `${member.name}'s Bubaly`, permissionLevel: level, paused: false,
+      email: { kind: 'email', value: null, status: 'not_set_up' }, phone: { kind: 'phone', value: null, status: 'not_set_up' },
+    };
+    family.memberBots.push(bot);
+    return clone(bot);
+  }
+
+  async listMessages(familyId: string, filter: { workflowId?: string; memberId?: string } = {}) {
+    return this.messages
+      .filter((m) => m.familyId === familyId)
+      .filter((m) => !filter.workflowId || m.workflowId === filter.workflowId)
+      .filter((m) => !filter.memberId || m.memberId === filter.memberId)
+      .map(clone);
   }
 
   async audit(entry: AuditEntry) {

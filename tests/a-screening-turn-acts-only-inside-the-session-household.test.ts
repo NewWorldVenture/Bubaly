@@ -94,8 +94,11 @@ function seed(): InMemorySupabase {
     { id: 'b0000000-0000-4000-8000-0000000000f1', family_id: FAMILY_B, member_id: CHILD_B, guardian_phone: '+15555550102', is_active: true, ai_persona_name: 'Guardian' },
   ]);
   store.seed('guardian_communications', [
-    { id: COMM_A, family_id: FAMILY_A, member_id: CHILD_A, status: 'screening', from_number: CALLER },
-    { id: COMM_B, family_id: FAMILY_B, member_id: CHILD_B, status: 'screening', from_number: CALLER },
+    // A relative the family knows: a child's bot puts through only callers the
+    // family knows (lib/guardian/handoff.ts), so the transfer this file pins
+    // is one a child's line may make.
+    { id: COMM_A, family_id: FAMILY_A, member_id: CHILD_A, status: 'screening', from_number: CALLER, trust_level_at_time: 'close_family' },
+    { id: COMM_B, family_id: FAMILY_B, member_id: CHILD_B, status: 'screening', from_number: CALLER, trust_level_at_time: 'close_family' },
   ]);
   store.seed('guardian_screening_sessions', [
     { id: SESSION_A, family_id: FAMILY_A, communication_id: COMM_A, twilio_call_sid: `CA${'9'.repeat(32)}`, caller_number: CALLER, turn: 0, status: 'active', messages: [] },

@@ -91,8 +91,10 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',
   ],
   // The family OS (Bubaly, the Chief of Staff, and each member's bot): a bot's
-  // settings and sharing consent. Its events are in the calendar section.
-  familyOs: ['family_os_member_bots'],
+  // settings and sharing consent, and the messages that passed between the
+  // member, their bot and the Chief of Staff. Its events are in the calendar
+  // section.
+  familyOs: ['family_os_member_bots', 'family_os_messages'],
 };
 
 /** The module names the export file carries as `notIncluded`, in file order. */
