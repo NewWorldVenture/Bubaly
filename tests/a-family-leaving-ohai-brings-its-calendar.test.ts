@@ -131,6 +131,8 @@ describe('the switch page', () => {
   it('offers Paste anything on the page and Keep it in sync on a live-link card', () => {
     expect(page).toContain('<PasteAnything');
     expect(wizard).toContain('<KeepInSync');
-    expect(wizard).toContain('SWITCH_SOURCES.map');
+    // Every named app gets a card; "Another app?" is its own button, backed by OTHER_SOURCE.
+    expect(wizard).toContain('SWITCH_SOURCES.filter((c) => c.key !== OTHER_SOURCE.key).map');
+    expect(wizard).toContain('setSource(OTHER_SOURCE)');
   });
 });
