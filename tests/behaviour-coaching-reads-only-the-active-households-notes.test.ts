@@ -157,14 +157,13 @@ describe('another household\'s ids', () => {
 });
 
 describe('household B\'s plan', () => {
-  it(`${ID} a parent whose active household is on Free is refused 403 with the plan level, reading no note and calling no model`, async () => {
+  // One plan (owner's rule, 2026-12-18): a household with no paid plan gets
+  // coaching like every other; it used to be refused 403 here.
+  it(`${ID} a parent whose active household has no paid plan is coached from that household's notes`, async () => {
     signIn('parent', FAMILY_B);
     const res = await ask({ memberId: CHILD_B });
-    expect(res.status).toBe(403);
-    expect(await res.json()).toMatchObject({ needLevel: 1 });
-    expect(db.log.some((e) => e.table === 'behavior_logs')).toBe(false);
-    expect(db.table('rate_limits')).toEqual([]);
-    expect(h.complete).not.toHaveBeenCalled();
+    expect(res.status).toBe(200);
+    expect(db.log.some((e) => e.table === 'behavior_logs')).toBe(true);
   });
 });
 

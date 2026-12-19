@@ -279,8 +279,11 @@ describe('runDueAllowancesAction (ACTION-14F1D3BFB97A)', () => {
     expect(db.log).toHaveLength(0);
   });
 
-  it('a family without Basic is told so, and nothing is paid or claimed', async () => {
+  // One plan (owner's rule, 2026-12-18): a family with no paid plan gets
+  // allowances; one whose trial ended unpaid (locked) still does not.
+  it('a family whose trial ended unpaid is told so, and nothing is paid or claimed', async () => {
     db.replace('subscriptions', []);
+    Object.assign(db.table('families').find((row) => row.id === FAMILY)!, { trial_ends_at: '2020-01-01T00:00:00.000Z' });
     const before = structuredClone(db.table('allowance_rules'));
 
     expect(await runDueAllowancesAction()).toEqual({ ok: false, error: t('actions.automatedAllowancesAreABasic') });

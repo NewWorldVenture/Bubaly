@@ -37,20 +37,11 @@ const planFeatures = (id: string): string[] => {
 };
 
 describe('the AI allowance is the one the plans advertise', () => {
-  // The number is READ OUT OF THE COPY, not written down twice. Change the
-  // pricing page to "25 AI requests/month" and this fails until the meter
-  // agrees — which is the only way a number in prose and a number in a gate
-  // stay the same number.
-  it('meters Free at exactly the number Free is sold', () => {
-    const line = planFeatures('free').find((f) => /AI requests?\/month/i.test(f));
-    expect(line, 'the Free plan no longer advertises a monthly AI request count').toBeTruthy();
-    const advertised = Number(/(\d+)/.exec(line!)?.[1]);
-    expect(Number.isFinite(advertised)).toBe(true);
-    expect(AI_MONTHLY_ALLOWANCE[0]).toBe(advertised);
-  });
-
-  it('gives Basic and Plus the unlimited AI they are sold', () => {
-    expect(planFeatures('basic').some((f) => /unlimited ai/i.test(f))).toBe(true);
+  // One plan (owner's rule, 2026-12-18): "everyone gets everything", AI
+  // included. Free's old meter of ten a month is gone; every level is unlimited,
+  // and every family that is not locked resolves to the top level anyway.
+  it('meters no level: AI is unlimited for every family', () => {
+    expect(AI_MONTHLY_ALLOWANCE[0]).toBeNull();
     expect(AI_MONTHLY_ALLOWANCE[1]).toBeNull();
     expect(AI_MONTHLY_ALLOWANCE[2]).toBeNull();
   });

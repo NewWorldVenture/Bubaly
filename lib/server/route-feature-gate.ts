@@ -25,7 +25,10 @@ type DB = SupabaseClient<Database>;
  *
  *   404 — every feature it serves is switched off for the whole deployment,
  *         matching the page's `notFound()`.
- *   403 — the family's plan is below it. This is a fact about the family.
+ *   403 — the family is locked (a trial that ended unpaid, or a closed
+ *         account). A plan below the feature's tier used to answer 403 too;
+ *         with one plan every unlocked family is above every tier, so that
+ *         branch no longer fires.
  *   503 — the plan could not be READ. This is a fact about Bubaly, and saying
  *         403 here would tell a paying family to buy what they already own.
  */

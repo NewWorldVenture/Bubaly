@@ -38,6 +38,11 @@
 // refused: past the allowance the proof goes to a parent, as any review the
 // model cannot give does, and no model is asked.
 //
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited for
+// every family, so none of this refuses anyone today. The meter is kept, so a
+// cap set in lib/constants/ai-allowance.ts again would hold on every helper;
+// this file puts a cap of ten back, at every level, to prove that it would.
+//
 // Each asks before the provider is called, and the voice routes take a spoken
 // request's worth of audio. Standalone speech is recorded where the allowance
 // counts it; a transcript, and the spoken answer of a turn already counted,
@@ -93,6 +98,12 @@ vi.mock('@/lib/server/ai-access', async (importOriginal) => ({
   authenticateAI: async () => ({ supabase: h.db, ctx, via: 'cookie' }),
 }));
 vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: async () => 'sk-test' }));
+// A cap of ten at every level: one plan put every unlocked family at the top
+// level, and the real table is unlimited there (see the header).
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: 10, 2: 10 },
+  monthlyAllowanceFor: () => 10,
+}));
 vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...args: unknown[]) => h.upstream(...args) }));
 
 const habits = (await import('@/app/api/ai/habits/route')).POST;

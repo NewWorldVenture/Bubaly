@@ -57,6 +57,13 @@ vi.mock('@/lib/server/plan', async (importOriginal) => ({
   // The same, unlocked family as the whole entitlement the AI gates read.
   resolveFamilyEntitlement: async () => ({ effectiveLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null }),
 }));
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited at every
+// level. The meter is kept for a cap set again, so this file puts the old Free
+// cap of ten back at its mocked level 0 to drive the past-the-allowance answer.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: null, 2: null },
+  monthlyAllowanceFor: (level: number) => (level >= 1 ? null : 10),
+}));
 vi.mock('@/lib/i18n/server', async (importOriginal) => {
   const real = await importOriginal<typeof import('@/lib/i18n/server')>();
   return {

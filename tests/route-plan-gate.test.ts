@@ -74,6 +74,8 @@ function failingSubscriptions(db: ReturnType<typeof createInMemorySupabase<DB>>)
   }) as DB;
 }
 
+let rawDb: ReturnType<typeof createInMemorySupabase<DB>>;
+
 beforeEach(() => {
   limiter.enforce.mockClear();
   state.failSubscriptionsRead = false;
@@ -82,24 +84,35 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   const db = createInMemorySupabase<DB>();
   db.seed('families', [
-    // Grandfathered Free (no trial), so the refusal is the plan tier's. A trial
-    // that ended unpaid is refused as trial_expired instead (locked-family test).
-    { id: FREE, name: 'Free household', trial_ends_at: null, closed_at: null },
+    // One plan (owner's rule, 2026-12-18): a family with no paid plan is
+    // entitled unless it is locked, so FREE is a trial that ended unpaid.
+    { id: FREE, name: 'Free household', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
     { id: PLUS, name: 'Plus household', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
   ]);
   db.seed('subscriptions', [{ family_id: PLUS, plan: 'plus', status: 'active' }]);
+  rawDb = db;
   state.db = failingSubscriptions(db);
 });
 
 describe('an AI endpoint refuses before it spends anything', () => {
-  it('answers 403 for a family below the tier, and never reaches the rate limiter', async () => {
+  it('answers 403 for a locked family, and never reaches the rate limiter', async () => {
     state.familyId = FREE;
 
     const response = await savings();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
+    expect(await response.json()).toMatchObject({ code: 'trial_expired', needLevel: 1 });
     expect(limiter.enforce).not.toHaveBeenCalled();
+  });
+
+  it('lets a grandfathered family with no paid plan through (one plan: everyone gets everything)', async () => {
+    rawDb.table('families').find((row) => row.id === FREE)!.trial_ends_at = null;
+    state.familyId = FREE;
+
+    const response = await savings();
+
+    expect(response.status).not.toBe(403);
+    expect(limiter.enforce).toHaveBeenCalled();
   });
 
   it('lets an entitled family through to the work', async () => {
@@ -111,7 +124,7 @@ describe('an AI endpoint refuses before it spends anything', () => {
     expect(limiter.enforce).toHaveBeenCalled();
   });
 
-  it('lets a super administrator through below the tier, as requireFeature does on the page (C1-S9-98)', async () => {
+  it('lets a super administrator through a refusal, as requireFeature does on the page (C1-S9-98)', async () => {
     // The page let them in to preview; every endpoint behind it answered 403,
     // and the screens showed that as their own result.
     state.familyId = FREE;

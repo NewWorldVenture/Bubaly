@@ -2,6 +2,7 @@
 import { redirect, notFound } from 'next/navigation';
 import { createServer } from './server';
 import { isSuperAdminEmail } from '@/lib/constants/super-admins';
+import { FULL_ACCESS_LEVEL } from '@/lib/constants/plans';
 import { resolveFamilyPlanLevel } from '@/lib/server/plan';
 import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
 import { ensureActiveFamily } from '@/lib/server/ensure-family';
@@ -101,13 +102,15 @@ export async function isSuperAdmin(client?: SupabaseClient<Database>): Promise<b
 
 /**
  * The plan level to gate FEATURE CONTENT by, with super-admins bumped to the max
- * (2 = Family+). Use this anywhere a page/route/action would otherwise gate on the
+ * (FULL_ACCESS_LEVEL). With one plan every unlocked family already resolves to
+ * the max (computeEntitlement); this still lifts a super admin whose own family
+ * is locked. Use this anywhere a page/route/action would otherwise gate on the
  * raw `planLevel(subscription)` so site super-admins get everything 100% unlocked
  * — mirroring `requireFeature` / `requirePlanLevel`, which already bypass for them.
  * Do NOT use in system/cron contexts that process families by their real plan.
  */
 export async function effectivePlanLevel(rawLevel: number): Promise<number> {
-  return (await isSuperAdmin()) ? 2 : rawLevel;
+  return (await isSuperAdmin()) ? FULL_ACCESS_LEVEL : rawLevel;
 }
 
 /**
@@ -220,11 +223,13 @@ export async function requireUserContext(): Promise<UserContext> {
 }
 
 /**
- * Guard for plan-gated pages. Calls requireUserContext, then checks the
- * family subscription plan. If the plan level is below `minLevel`, redirects
- * to /dashboard/billing with an `upgrade=1` query param.
+ * Guard for pages that used to be plan-gated. Calls requireUserContext, then
+ * resolves the family's access level. With one plan every family that is not
+ * locked is at FULL_ACCESS_LEVEL, so this passes them all; the only family it
+ * still sends to /dashboard/billing is one whose trial ended unpaid or whose
+ * account is closed (level 0) — the lock, which is not a plan tier.
  *
- * minLevel: 0 = free (any), 1 = basic+, 2 = plus+
+ * minLevel: 1 or 2, kept so existing callers compile; any level ≤ FULL_ACCESS_LEVEL.
  */
 export async function requirePlanLevel(minLevel: 1 | 2): Promise<UserContext> {
   const ctx = await requireUserContext();
@@ -244,8 +249,10 @@ export async function requirePlanLevel(minLevel: 1 | 2): Promise<UserContext> {
 /**
  * Feature-aware page guard. Resolves the feature's effective tier from the
  * admin's Tier & Features settings (override → code default), then enforces it:
- *   off  → notFound() (super-admins still pass, to preview)
- *   else → redirect to billing when the family's plan is below the tier's level.
+ *   off    → notFound() (super-admins still pass, to preview)
+ *   locked → redirect to billing (a trial that ended unpaid, or a closed account)
+ *   else   → allowed. One plan: every unlocked family is at FULL_ACCESS_LEVEL,
+ *            above every tier, so a basic/plus tier no longer refuses anyone.
  * `key` is the feature's route, e.g. '/dashboard/chores'.
  */
 export async function requireFeature(key: string): Promise<UserContext> {

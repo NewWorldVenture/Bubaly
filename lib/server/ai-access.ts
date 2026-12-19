@@ -9,11 +9,10 @@
 //      `app/api/ai/route.ts` so the two AI edges cannot drift in what they
 //      accept.
 //   2. WHETHER their family may use the concierge. That is the `ai-requests`
-//      catalog entry (tier, overridable by the admin) plus a monthly allowance
-//      seam. The allowance is `null` — unlimited — for every plan until the
-//      plans define numbers, so nothing is blocked today, but the count is
-//      read from `ai_requests` exactly as the future limit will be, which is
-//      what lets §34 usage reporting and this gate agree.
+//      catalog entry's Off switch, the lock (a trial that ended unpaid, or a
+//      closed account), and a monthly allowance seam. One plan: every family
+//      that is not locked is at FULL_ACCESS_LEVEL, above every tier, and the
+//      allowance is `null` — unlimited — at every level.
 import 'server-only';
 import { NextResponse, type NextRequest } from 'next/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -26,6 +25,7 @@ import { ensureActiveFamily } from '@/lib/server/ensure-family';
 import { resolveFamilyEntitlement } from '@/lib/server/plan';
 import { lockedEntitlementCode } from '@/lib/server/entitlement';
 import { AI_MONTHLY_ALLOWANCE } from '@/lib/constants/ai-allowance';
+import { FULL_ACCESS_LEVEL } from '@/lib/constants/plans';
 import { createServer } from '@/lib/supabase/server';
 import { getUserContext, type UserContext } from '@/lib/supabase/auth';
 import { extractBearerToken, getBearerUserContext } from '@/lib/supabase/bearer';
@@ -40,15 +40,13 @@ export const AI_REQUESTS_FEATURE_KEY = 'ai-requests';
 export const AI_ASSISTANT_FEATURE_KEY = 'ai-assistant';
 
 /**
- * Monthly AI requests per plan level (0 Free / 1 Basic / 2 Plus).
- * `null` means unlimited.
+ * Monthly AI requests per access level. `null` means unlimited.
  *
- * The numbers are not a choice made here — they are read off the plans the site
- * sells in `lib/constants/plans.ts`: Free lists **"10 AI requests/month"** and
- * Basic lists **"Unlimited AI assistant & concierge"**. This constant sat at
- * `{0: null, 1: null, 2: null}` with a comment saying numbers would land "when
- * the plans define them" — and the plans had defined them, so Free was sold a
- * meter that did not exist.
+ * One plan (owner's rule, 2026-12-18): every level is unlimited, and every
+ * family that is not locked is at FULL_ACCESS_LEVEL anyway
+ * (`computeEntitlement`). Free's old cap of 10 a month is gone. The meter below
+ * is kept so that a cap set in `lib/constants/ai-allowance.ts` again would be
+ * enforced; what it counts, if one is set:
  *
  * "AI requests" is the whole-product budget the copy names, so the count below
  * is every `ai_requests` row the family filed this month whatever its kind — an
@@ -263,7 +261,7 @@ async function familyPlanLevel(
   superAdmin: boolean,
 ): Promise<{ ok: true; planLevel: number } | AIAccessDenial> {
   try {
-    if (superAdmin) return { ok: true, planLevel: 2 };
+    if (superAdmin) return { ok: true, planLevel: FULL_ACCESS_LEVEL };
     const entitlement = await resolveFamilyEntitlement(db, familyId);
     // A trial that ended unpaid is level 0 like Free, but it is not Free: it
     // gets no allowance at all. The (app) layout's paywall is not in front of

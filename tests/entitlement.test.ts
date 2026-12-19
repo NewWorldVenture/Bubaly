@@ -6,14 +6,14 @@ const future = new Date('2026-07-13T12:00:00Z').toISOString(); // within trial
 const past = new Date('2026-07-01T12:00:00Z').toISOString();   // trial over
 
 describe('computeEntitlement', () => {
-  it('grandfathers existing free families (no trial clock) — never locked, level 0', () => {
+  it('grandfathers existing free families (no trial clock) — never locked, everything (one plan)', () => {
     const e = computeEntitlement({ paidLevel: 0, trialEndsAt: null, closedAt: null, now: NOW });
-    expect(e).toMatchObject({ effectiveLevel: 0, locked: false, inTrial: false });
+    expect(e).toMatchObject({ effectiveLevel: 2, locked: false, inTrial: false });
   });
 
-  it('grants Family Basic (level 1) during an active trial', () => {
+  it('grants everything during an active trial', () => {
     const e = computeEntitlement({ paidLevel: 0, trialEndsAt: future, closedAt: null, now: NOW });
-    expect(e).toMatchObject({ effectiveLevel: 1, locked: false, inTrial: true });
+    expect(e).toMatchObject({ effectiveLevel: 2, locked: false, inTrial: true });
   });
 
   it('LOCKS a new free family once the 5-day trial has expired', () => {
@@ -21,9 +21,9 @@ describe('computeEntitlement', () => {
     expect(e).toMatchObject({ effectiveLevel: 0, locked: true, inTrial: false });
   });
 
-  it('paid Family Basic is unlocked at level 1 regardless of trial', () => {
+  it('paid Family Basic (the old plan) is unlocked with everything regardless of trial', () => {
     const e = computeEntitlement({ paidLevel: 1, trialEndsAt: past, closedAt: null, now: NOW });
-    expect(e).toMatchObject({ effectiveLevel: 1, locked: false });
+    expect(e).toMatchObject({ effectiveLevel: 2, locked: false });
   });
 
   it('paid Family+ is unlocked at level 2', () => {

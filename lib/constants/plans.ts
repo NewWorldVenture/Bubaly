@@ -31,6 +31,10 @@ export const FAMILY_ANNUAL_CENTS  = BASIC_ANNUAL_CENTS;
 
 // ── Plan level helper ────────────────────────────────────────────────────────
 // 0 = free, 1 = basic, 2 = plus
+//
+// This is the level of the PLAN SLUG a subscription row carries, for billing:
+// which price a family pays, what checkout and the billing page show. It no
+// longer decides what a family may use — see FULL_ACCESS_LEVEL below.
 export function planLevel(plan: string | null | undefined): number {
   switch (plan) {
     case 'plus':
@@ -47,20 +51,32 @@ export function planLevel(plan: string | null | undefined): number {
 }
 
 /**
- * Minimum plan level for a family's own @bubaly.com address.
+ * The access level every family that is not locked gets: everything.
  *
- * The gate used to be a bare `requirePlanLevel(2)` on the Contact Center screen
- * and nowhere else, so the SCREEN was Family+ while the pipeline behind it was
- * open to everyone: provisioning ran for every tier at onboarding, and the
- * inbound webhook had no plan check at all. A Free family therefore had a
- * working address that received mail, ran the AI concierge over it, and
- * auto-replied as the family — they simply could not see the inbox.
- *
- * All three now read this constant, so the entitlement is stated once. Moving
- * the feature to another tier is a change to this line, not a hunt through
- * three files.
+ * Owner's rule (2026-12-18): "since there is only 1 price plan, everyone gets
+ * everything now, except for Super Admin things." Every family, paying or not
+ * (a grandfathered family with no trial date, a family on the old Family Basic
+ * plan, a family in its trial), resolves to this level in `computeEntitlement`,
+ * so every feature that is not switched Off, unlimited AI and the family
+ * address are theirs. The one thing that still takes access away is the lock
+ * (a trial that ended unpaid, or a closed account), which is not a plan tier
+ * and is unchanged. Super Admin tools are gated by `isSuperAdmin`, not by level.
  */
-export const FAMILY_EMAIL_MIN_PLAN_LEVEL = 2;
+export const FULL_ACCESS_LEVEL = SINGLE_PLAN.level;
+
+/**
+ * Minimum access level for a family's own @bubaly.com address and the mail it
+ * receives.
+ *
+ * It is FULL_ACCESS_LEVEL, which every family that is not locked has (see
+ * above), so every family gets its address and its inbound mail. A family whose
+ * trial ended unpaid, or whose account is closed, resolves below it — the lock,
+ * not a plan — and its mail is still not filed.
+ *
+ * The Contact Center screen, onboarding provisioning and the inbound webhook
+ * all read this constant, so the entitlement is stated once.
+ */
+export const FAMILY_EMAIL_MIN_PLAN_LEVEL = FULL_ACCESS_LEVEL;
 
 // Short tier labels by plan level (0/1/2) — used in the account widget etc.
 export const TIER_LABEL_BY_LEVEL = ['Free Tier', 'Basic Tier', 'Plus Tier'] as const;

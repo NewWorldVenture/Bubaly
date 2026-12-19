@@ -8,8 +8,10 @@ import { computeEntitlement, PAID_SUBSCRIPTION_STATUSES, subscriptionGrantsPaidL
 export { lockedEntitlementCode } from '@/lib/server/entitlement';
 
 /**
- * The family's effective subscription level (0 Free / 1 Basic / 2 Plus),
- * resolved robustly.
+ * The family's effective access level, resolved robustly. With one plan this is
+ * FULL_ACCESS_LEVEL for every family that is not locked, whatever plan its
+ * subscription row names, and 0 for a family whose trial ended unpaid or whose
+ * account is closed (computeEntitlement).
  *
  * Two failure modes this guards against — both observed as "every account shows
  * Free Tier" even when the subscription row is correct:
@@ -62,8 +64,9 @@ export async function resolveFamilyEntitlement(
   // A past_due row counts only within its grace (PAST_DUE_GRACE_MS).
   const paidLevel = (subs ?? []).filter((s) => subscriptionGrantsPaidLevel(s, now))
     .reduce((max, s) => Math.max(max, planLevel(s.plan)), 0);
-  // During the 5-day free trial a family gets Family Basic (level 1); existing
-  // grandfathered free families (trial_ends_at NULL) stay at their paid level.
+  // One plan: every family that is not locked — paid on any plan, in its trial,
+  // or grandfathered (trial_ends_at NULL) — gets FULL_ACCESS_LEVEL. paidLevel
+  // still matters, only for the lock: a paid family is never trial-locked.
   return computeEntitlement({
     paidLevel,
     trialEndsAt: fam?.trial_ends_at ?? null,

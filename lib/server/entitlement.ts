@@ -3,26 +3,31 @@
 // computeEntitlement is PURE (unit-tested). Precedence:
 //   super-admin           → full access, never locked
 //   closed_at set         → closed (locked; nothing deleted)
-//   paid (basic/plus)     → that level, unlocked
-//   free, trial_ends_at NULL → GRANDFATHERED existing family (unlocked, level 0)
-//   free, within trial    → Family Basic (level 1), inTrial (level 2 in one-plan mode)
-//   free, trial expired   → LOCKED (must buy Family Basic or Family+)
+//   paid (any plan)       → full access, unlocked
+//   free, trial_ends_at NULL → GRANDFATHERED existing family (unlocked, full access)
+//   free, within trial    → full access, inTrial
+//   free, trial expired   → LOCKED (must subscribe)
+//
+// One plan (owner's rule, 2026-12-18): every family that is not locked gets
+// everything, so every unlocked answer is FULL_ACCESS_LEVEL whatever plan slug
+// the family's subscription row carries — 'free', 'basic', 'family', 'plus' or
+// none. The lock (closed, or a trial that ended unpaid) is not a plan tier and
+// is unchanged: a locked family is still level 0 and refused everything.
 //
 // Grandfathering falls out of the data: only families created after migration
 // 0161 carry a trial_ends_at, so existing free families (NULL) are never locked.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { settleAll } from '@/lib/supabase/settle';
 import type { Database } from '@/lib/database.types';
-import { planLevel } from '@/lib/constants/plans';
+import { FULL_ACCESS_LEVEL, planLevel } from '@/lib/constants/plans';
 import { chooseActiveMembership } from '@/lib/auth/active-membership';
 import { intervalOfSlug } from '@/lib/billing/plans';
 import { isAdmin } from '@/lib/constants/roles';
-import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
 
 type DB = SupabaseClient<Database>;
 
 export type Entitlement = {
-  effectiveLevel: 0 | 1 | 2; // features usable right now (trial grants 1 = Basic)
+  effectiveLevel: 0 | 1 | 2; // features usable right now: FULL_ACCESS_LEVEL unless locked or closed (then 0)
   locked: boolean;           // trial expired & unpaid & not grandfathered
   closed: boolean;           // account soft-closed
   inTrial: boolean;
@@ -35,31 +40,33 @@ export function computeEntitlement(input: {
   closedAt: string | null;      // families.closed_at
   isSuperAdmin?: boolean;
   now?: Date;
-  /** Level a trial grants. Defaults to 1 (Family Basic), or the one plan's level in one-plan mode. */
+  /**
+   * Kept for callers that still pass it; ignored. A trial, like every unlocked
+   * family, gets FULL_ACCESS_LEVEL (one plan: everyone gets everything).
+   */
   trialLevel?: 1 | 2;
 }): Entitlement {
   const now = input.now ?? new Date();
   const trialEndsAt = input.trialEndsAt;
 
   if (input.isSuperAdmin) {
-    return { effectiveLevel: 2, locked: false, closed: false, inTrial: false, trialEndsAt };
+    return { effectiveLevel: FULL_ACCESS_LEVEL, locked: false, closed: false, inTrial: false, trialEndsAt };
   }
   if (input.closedAt) {
     return { effectiveLevel: 0, locked: true, closed: true, inTrial: false, trialEndsAt };
   }
+  // A paid subscription on any plan — the old Family Basic included — keeps the
+  // family unlocked after its trial, and gets everything.
   if (input.paidLevel >= 1) {
-    const lvl = (input.paidLevel >= 2 ? 2 : 1) as 1 | 2;
-    return { effectiveLevel: lvl, locked: false, closed: false, inTrial: false, trialEndsAt };
+    return { effectiveLevel: FULL_ACCESS_LEVEL, locked: false, closed: false, inTrial: false, trialEndsAt };
   }
-  // Free tier.
+  // No paid subscription.
   if (trialEndsAt == null) {
-    return { effectiveLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null }; // grandfathered
+    return { effectiveLevel: FULL_ACCESS_LEVEL, locked: false, closed: false, inTrial: false, trialEndsAt: null }; // grandfathered
   }
   const inTrial = now.getTime() < new Date(trialEndsAt).getTime();
   if (inTrial) {
-    // The trial is Family Basic; in one-plan mode it is the one plan.
-    const trialLevel = (input.trialLevel ?? (isSinglePlanMode() ? SINGLE_PLAN.level : 1)) as 1 | 2;
-    return { effectiveLevel: trialLevel, locked: false, closed: false, inTrial: true, trialEndsAt };
+    return { effectiveLevel: FULL_ACCESS_LEVEL, locked: false, closed: false, inTrial: true, trialEndsAt };
   }
   return { effectiveLevel: 0, locked: true, closed: false, inTrial: false, trialEndsAt };
 }
@@ -129,6 +136,9 @@ export function lockedEntitlementCode(entitlement: Pick<Entitlement, 'locked' | 
   return entitlement.locked ? 'trial_expired' : null;
 }
 
+// The answer to a read that could not be made: unlocked, and claiming nothing
+// else. Its level is not read by the (app) layout gate, which is the only
+// caller; every access decision resolves the family through resolveFamilyEntitlement.
 const UNLOCKED_FALLBACK: Entitlement = {
   effectiveLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null,
 };

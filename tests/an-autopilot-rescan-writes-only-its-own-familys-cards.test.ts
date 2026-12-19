@@ -74,7 +74,9 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   db.seed('families', [
     { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
-    { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (owner's rule, 2026-12-18): a family with no paid plan gets
+    // Autopilot unless it is locked, so household B's trial ended unpaid.
+    { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
   ]);
   // A pays for Plus; B is on Free.
   db.seed('subscriptions', [{ family_id: FAMILY_A, plan: 'plus', status: 'active' }]);
@@ -119,11 +121,11 @@ describe('who may run the on-demand scan', () => {
 });
 
 describe('another household', () => {
-  it(`${ID} a parent of the Free household is refused 403; neither household gains a card, reminder or push`, async () => {
+  it(`${ID} a parent of the locked household is refused 403; neither household gains a card, reminder or push`, async () => {
     signIn(FAMILY_B, 'parent');
     const res = await POST();
     expect(res.status).toBe(403);
-    expect(await res.json()).toEqual({ error: FAILED, needLevel: 2 });
+    expect(await res.json()).toEqual({ error: FAILED, needLevel: 1 });
     expect(db.table('autopilot_suggestions')).toEqual([]);
     expect(db.table('reminders')).toEqual([]);
     expect(pushes.notify).not.toHaveBeenCalled();

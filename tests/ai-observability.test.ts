@@ -22,6 +22,13 @@ vi.mock('@/lib/ai/usage', () => ({ recordModelCall: (...a: unknown[]) => recordM
 // plan the row is bookkeeping, on a capped plan it is the meter.
 const resolveFamilyPlanLevel = vi.fn();
 vi.mock('@/lib/server/plan', () => ({ resolveFamilyPlanLevel: (...a: unknown[]) => resolveFamilyPlanLevel(...a) }));
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited at every
+// level. The filing rule is kept for a cap set again, so the capped cases below
+// put the old Free cap back at level 0 to drive it.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: null, 2: null },
+  monthlyAllowanceFor: (level: number) => (level >= 1 ? null : 10),
+}));
 
 const { withAiRequest } = await import('@/lib/ai/observability');
 

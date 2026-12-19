@@ -29,6 +29,13 @@ type DB = SupabaseClient<Database>;
  * and the pipeline serving it cannot now disagree about who is entitled,
  * because they compute it with the same function.
  */
+/*
+ * One plan (owner's rule, 2026-12-18): every family that is not locked resolves
+ * to FULL_ACCESS_LEVEL (computeEntitlement), above every tier, so the answer is
+ * now `allowed` unless the feature is switched Off or the family is locked. The
+ * 'plan' refusal is kept in the type for callers that still branch on it; an
+ * admin's basic/plus tier override no longer refuses anyone.
+ */
 export type FeatureEntitlement =
   | { allowed: true; planLevel: number }
   | { allowed: false; reason: 'off'; needLevel: number; planLevel: number }

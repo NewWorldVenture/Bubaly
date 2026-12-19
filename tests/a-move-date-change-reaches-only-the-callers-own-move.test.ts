@@ -249,12 +249,13 @@ describe('POST /api/moving/recalculate over a two-household database', () => {
     expect(db.table('move_date_recalculations')).toEqual([]);
   });
 
-  it('API-A59CC3A2156D a family below the move planner tier is refused 403 before the RPC; a super admin passes', async () => {
+  // One plan (owner's rule, 2026-12-18): a family with no paid plan gets the
+  // move planner like everyone else.
+  it('API-A59CC3A2156D a family with no paid plan is let through; so is a super admin', async () => {
     build(userOf('parent'), { plan: null });
-    const refused = await post(body('parent'));
-    expect(refused.status).toBe(403);
-    expect((await refused.json()).code).toBe('plan_required');
-    expect(h.rpcCalls).toEqual([]);
+    expect((await post(body('parent'))).status).toBe(200);
+    expect(h.rpcCalls).toEqual([MOVE_A]);
+    h.rpcCalls.length = 0;
     build(userOf('parent'), { plan: null, superAdmin: true });
     expect((await post(body('parent'))).status).toBe(200);
     expect(h.rpcCalls).toEqual([MOVE_A]);

@@ -118,11 +118,19 @@ const { ToastProvider } = await import('@/components/ui/toast');
 
 const stamps = { created_at: '2026-10-01T00:00:00.000Z', updated_at: '2026-10-01T00:00:00.000Z' };
 
-/** The household, signed in as `who`, on `plan` (null: no subscription, the Free tier). */
-function household(who: Who, plan: 'basic' | 'plus' | null = 'basic'): InMemorySupabase {
+/**
+ * The household, signed in as `who`, on `plan`.
+ *
+ * One plan (owner's rule, 2026-12-18): every family that is not locked gets
+ * Social, a family with no subscription included ('grandfathered'). So `null`,
+ * "a family without Social" in the cases below, is now a family with no
+ * subscription whose trial ended unpaid: the one family a feature still
+ * refuses other than by its Off switch.
+ */
+function household(who: Who, plan: 'basic' | 'plus' | 'grandfathered' | null = 'basic'): InMemorySupabase {
   const db = createInMemorySupabase({ userId: USERS[who], maxRows: 1000, rpc: { is_super_admin: () => h.superAdmin } });
-  db.seed('families', [{ id: FAMILY, name: 'Rivera household', trial_ends_at: null, closed_at: null }]);
-  if (plan) db.seed('subscriptions', [{ id: 's-1', family_id: FAMILY, plan, status: 'active', current_period_end: null }]);
+  db.seed('families', [{ id: FAMILY, name: 'Rivera household', trial_ends_at: plan === null ? '2020-01-01T00:00:00.000Z' : null, closed_at: null }]);
+  if (plan === 'basic' || plan === 'plus') db.seed('subscriptions', [{ id: 's-1', family_id: FAMILY, plan, status: 'active', current_period_end: null }]);
   db.seed('family_members', (Object.keys(USERS) as Who[]).map((member, i) => ({
     id: `m-${i}`, family_id: FAMILY, user_id: USERS[member], role: ROLE[member], is_active: true, display_name: member,
   })));
@@ -304,6 +312,13 @@ describe('Social is the family\'s plan, on every page and every action (N2)', ()
     expect(h.featureChecks).toEqual(['/dashboard/social']);
   });
 
+  it('the layout opens for a family with no subscription and no trial clock (one plan)', async () => {
+    const db = household('parent', 'grandfathered');
+    await expect(SocialLayout({ children: createElement('main') })).resolves.toBeTruthy();
+    expect(await connect()).toMatchObject({ ok: true });
+    expect(db.table('social_accounts')).toHaveLength(1);
+  });
+
   it('the layout opens for a Family Basic household', async () => {
     household('parent', 'basic');
     await expect(SocialLayout({ children: createElement('main') })).resolves.toBeTruthy();
@@ -409,7 +424,9 @@ describe('a family that lost Social can still disconnect what it connected (N2-R
     expect(text, 'no page below the layout renders').not.toContain(PAGE_BELOW);
     const links = linksIn(markup);
     expect(links.filter((href) => href.startsWith('/dashboard/social')), 'no section of the console is offered').toEqual([]);
-    expect(links).toContain('/dashboard/billing?upgrade=1&need=1');
+    // No plan brings Social back to a family whose trial ended (one plan: the
+    // lock, not a tier), so no upgrade link is offered here.
+    expect(links.filter((href) => href.startsWith('/dashboard/billing?upgrade=1'))).toEqual([]);
   });
 
   it('switched off, the layout shows the same, without an offer to upgrade', async () => {

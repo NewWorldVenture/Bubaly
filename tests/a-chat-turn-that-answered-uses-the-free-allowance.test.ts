@@ -66,6 +66,14 @@ vi.mock('@/lib/server/rate-limit-db', () => ({ rateLimitDb: async () => ({ ok: t
 // The tool registry and its trust wrapper have their own tests: one tool here.
 vi.mock('@/lib/assistant/tools', () => ({ buildAssistantTools: () => h.tools }));
 vi.mock('@/lib/assistant/trust-wrapper', () => ({ wrapToolsWithTrust: (tools: unknown[]) => tools }));
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited at every
+// level and every unlocked family is at the top one. The meter is kept, so a
+// cap set again would be enforced; this file drives the meter, so it puts a
+// cap of ten back to drive it with.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: 10, 2: 10 },
+  monthlyAllowanceFor: () => 10,
+}));
 
 const { POST } = await import('@/app/api/ai/chat/route');
 
