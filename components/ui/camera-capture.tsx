@@ -111,13 +111,13 @@ export function CameraCapture({
     <div ref={dialogRef} tabIndex={-1} className="fixed inset-0 z-[100] flex flex-col bg-black pt-[var(--safe-top)] pb-[var(--safe-bottom)] pl-[var(--safe-left)] pr-[var(--safe-right)]" role="dialog" aria-modal="true" aria-label={tr('cameraCapture.takeAPhoto')}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-4 py-3 text-white">
-        <button type="button" onClick={handleClose} aria-label={tr('cameraCapture.closeCamera')} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+        <button type="button" onClick={handleClose} aria-label={tr('cameraCapture.closeCamera')} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20 coarse:min-h-11 coarse:min-w-11">
           <X className="h-5 w-5" />
         </button>
         <span className="text-sm font-medium">{count > 0 ? `${count} photo${count === 1 ? '' : 's'} added` : 'Take a photo'}</span>
         <button type="button" onClick={() => setFacing((f) => (f === 'environment' ? 'user' : 'environment'))}
           aria-label={tr('cameraCapture.switchCamera')} disabled={!!error}
-          className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30">
+          className="grid h-10 w-10 place-items-center rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-30 coarse:min-h-11 coarse:min-w-11">
           <SwitchCamera className="h-5 w-5" />
         </button>
       </div>

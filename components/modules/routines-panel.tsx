@@ -415,7 +415,7 @@ function RoutineEditor({ familyId, userId, members, template, initialItems, onCl
           <div className="flex gap-1">
             {WEEKDAY_INITIALS.map((d, w) => (
               <button key={w} type="button" onClick={() => setMask((m) => toggleWeekday(m, w))}
-                className={cn('h-8 w-8 rounded-full text-xs font-semibold transition',
+                className={cn('h-8 w-8 rounded-full text-xs font-semibold transition coarse:min-h-11 coarse:min-w-11',
                   hasWeekday(mask, w) ? 'bg-brand text-brand-fg' : 'bg-elevated text-muted hover:text-fg')}>{d}</button>
             ))}
           </div>

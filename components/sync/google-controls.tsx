@@ -34,14 +34,14 @@ export function GoogleControls() {
         <button
           onClick={syncNow}
           disabled={busy}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg shadow-glow transition hover:brightness-95 disabled:opacity-50"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg shadow-glow transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11"
         >
           <RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} /> {busy ? 'Syncing…' : 'Sync now'}
         </button>
         <form action="/api/sync/google/disconnect" method="post">
           <button
             type="submit"
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated coarse:min-h-11"
           >
             <Unplug className="h-4 w-4" /> {t('googleControls.disconnect')}
           </button>

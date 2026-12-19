@@ -71,7 +71,7 @@ export default async function ReviewsWallPage() {
             <span className="text-sm text-muted">{s.average} from {s.total} review{s.total === 1 ? '' : 's'}</span>
           </div>
         )}
-        <Link href="/reviews/new" className="mt-4 inline-flex h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-brand-fg">{t('reviews.writeAReview')}</Link>
+        <Link href="/reviews/new" className="mt-4 inline-flex h-10 items-center rounded-xl bg-brand px-4 text-sm font-semibold text-brand-fg coarse:min-h-11">{t('reviews.writeAReview')}</Link>
       </div>
 
       {rows.length === 0 ? (

@@ -35,7 +35,7 @@ export function ServiceCategoryView({ categoryId }: { categoryId: string }) {
         <Link
           href="/services"
           aria-label={t('serviceCategory.backToAllServices')}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
