@@ -80,7 +80,9 @@ export function PaymentsView() {
     const s = q.trim().toLowerCase();
     return txns.filter((t) =>
       (filter === 'all' || t.type === filter) &&
-      (!s || t.name.toLowerCase().includes(s) || (t.category?.toLowerCase().includes(s) ?? false)),
+      // The merchant is the name a row shows, so the search finds a row by it too.
+      (!s || t.name.toLowerCase().includes(s) || (t.merchant?.toLowerCase().includes(s) ?? false)
+        || (t.category?.toLowerCase().includes(s) ?? false)),
     );
   }, [txns, q, filter]);
 

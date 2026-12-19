@@ -148,4 +148,14 @@ describe('the payments page', () => {
     tree = again();
     expect(listed(tree)).toEqual(['To savings', 'Bean There', 'Rent', 'Salary', 'Groceries']);
   });
+
+  it('CONTROL-162B92E83533 the search box finds a row by the merchant name it shows', async () => {
+    let tree: ReactNode = await show();
+    // The row reads "Bean There" (its merchant); its stored name is "Coffee".
+    expect(listed(tree)).toContain('Bean There');
+    change(searchBox(tree), 'bean');
+    tree = again();
+    expect(listed(tree)).toEqual(['Bean There']);
+    expect(has(tree, t('payments.noPayments'))).toBe(false);
+  });
 });
