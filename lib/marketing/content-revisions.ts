@@ -29,7 +29,7 @@ export type RevisionDate = `${number}-${number}-${number}`;
  * disagree. These must reflect an actual policy revision, not a deploy.
  */
 export const LEGAL_REVISED = {
-  '/privacy': '2026-12-18',
+  '/privacy': '2026-12-19',
   '/terms': '2026-12-18',
   '/terms/guest-passes': '2026-12-18',
   '/cookies': '2026-06-24',

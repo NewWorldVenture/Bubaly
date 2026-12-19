@@ -74,6 +74,26 @@ const SECTIONS: LegalSection[] = [
     ],
   },
   {
+    // Google's OAuth verification requires the policy to say, on bubaly.com,
+    // what each Google permission is for, how the data is used, shared, kept
+    // and deleted, and that its use follows the Google API Services User Data
+    // Policy's Limited Use rules (the {googlePolicy} link is drawn by LegalPage).
+    id: 'connected-accounts',
+    heading: 'privacy.connectedAccountsHeading',
+    body: [
+      'privacy.connectedAccountsIntro',
+      [
+        'privacy.connectedCalendarRead',
+        'privacy.connectedCalendarSync',
+        'privacy.connectedEmailRead',
+        'privacy.connectedIdentity',
+      ],
+      'privacy.connectedAccountsUse',
+      'privacy.connectedAccountsStorage',
+      'privacy.googleLimitedUse',
+    ],
+  },
+  {
     id: 'sharing',
     heading: 'privacy.howInformationIsShared',
     body: [
