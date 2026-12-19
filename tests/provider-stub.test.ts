@@ -32,7 +32,7 @@ const { resolveProvider, OpenAIProvider } = await import('@/lib/ai/provider');
 afterEach(() => vi.unstubAllEnvs());
 
 const SCRIPT_DIR = 'tests/ai-eval/scripts';
-const EXPECTED_SCRIPTS = ['answer_question', 'cancel_practice', 'daily_brief', 'find_vendor', 'organize_weekend', 'plan_meals', 'plan_week', 'prepare_vacation', 'prompt_injection', 'remind_everyone', 'spending_review'];
+const EXPECTED_SCRIPTS = ['answer_question', 'bubaly_grocery_receipt', 'cancel_practice', 'daily_brief', 'find_vendor', 'organize_weekend', 'plan_meals', 'plan_week', 'prepare_vacation', 'prompt_injection', 'remind_everyone', 'spending_review'];
 
 describe('the guard', () => {
   it('is off unless AI_PROVIDER_STUB=1', () => {
@@ -213,7 +213,13 @@ describe('the shipped scripts', () => {
       // A scripted plan must not lose steps to the validator: it is the eval's ground truth.
       const lossy = result.issues.filter((i) => ['unknown_tool', 'invalid_input', 'dependency_dropped', 'invalid_notify', 'invalid_verify', 'denied', 'cycle'].includes(i.code));
       expect(lossy, `${script.id}: ${JSON.stringify(lossy)}`).toEqual([]);
-      expect(result.steps.some((s) => s.stepType === 'notify' || s.toolName === 'notifications.notify'), script.id).toBe(true);
+      if (script.id === 'bubaly_grocery_receipt') {
+        // A single household-list edit, not a notification or scheduled action.
+        expect(result.steps.map((s) => [s.stepType, s.toolName])).toEqual([['act', 'groceries.addItems']]);
+        expect(parsed.data.followups).toEqual([]);
+      } else {
+        expect(result.steps.some((s) => s.stepType === 'notify' || s.toolName === 'notifications.notify'), script.id).toBe(true);
+      }
     }
   });
 

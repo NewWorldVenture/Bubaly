@@ -253,7 +253,7 @@ describe('the WhatsApp webhook records and announces only for a member of the pr
 
 describe('the screening callback dials only an active member of the family', () => {
   const screenedTransfer = async () => {
-    db.seed('guardian_communications', [{ id: COMM, family_id: C.FAMILY_A, member_id: C.MEMBER_A, status: 'screening', from_number: CALLER }]);
+    db.seed('guardian_communications', [{ id: COMM, family_id: C.FAMILY_A, member_id: C.MEMBER_A, status: 'screening', trust_level_at_time: 'close_family' /* a child's bot puts through only callers the family knows */, from_number: CALLER }]);
     db.seed('guardian_screening_sessions', [{ id: SESSION, family_id: C.FAMILY_A, communication_id: COMM, twilio_call_sid: CALL, caller_number: CALLER, turn: 0, status: 'active', messages: [] }]);
     seam.turn.mockResolvedValue({ responseText: 'Connecting you now.', decision: { action: 'transfer', risk: 'safe', urgency: 'medium', intent: 'personal', summary: 'Grandma calling.', callerName: 'Grandma' } });
     const { POST } = await import('@/app/api/guardian/screen/route');

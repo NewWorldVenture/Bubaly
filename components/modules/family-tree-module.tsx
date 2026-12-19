@@ -9,6 +9,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Textarea, Field, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -46,6 +47,7 @@ export function FamilyTreeModule() {
   const t = useTranslations();
   const { familyId, userId, members, role } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   // A guest views the family tree and does not change it (0464).
   const readOnly = role === 'guest';
   const memberById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
@@ -85,7 +87,8 @@ export function FamilyTreeModule() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!form || !form.name.trim()) return;
+    if (!form) return;
+    if (!form.name.trim()) return toastError(t('actions.nameIsRequired'));
     setSaving(true);
     const row = {
       name: form.name.trim(),
@@ -104,12 +107,16 @@ export function FamilyTreeModule() {
     if (error) return toastError(describeDbError(error));
     success(t('familyTreeModule.addedToFamilyTree'));
     setForm(null);
+    // This table is not streamed, so nothing but a re-read shows the new person.
+    await refresh();
   }
 
   async function update(e: React.FormEvent) {
     e.preventDefault();
     if (!editNode) return;
     const f = form!;
+    // `required` on the input accepts spaces; an edit must not blank the name.
+    if (!f.name.trim()) return toastError(t('actions.nameIsRequired'));
     // Checked against the rows on screen as well as by the picker: a parent
     // chosen before someone else re-linked the branch can still close a loop,
     // and a loop takes everyone in it off the tree.
@@ -133,13 +140,19 @@ export function FamilyTreeModule() {
     if (wroteNoRows(edited)) return toastError(t('errors.thatChangeWasNotSaved'));
     success(t('familyTreeModule.updated'));
     setEditNode(null); setForm(null);
+    await refresh();
   }
 
   async function remove(id: string) {
-    if (!confirm(t('familyTreeModule.removeThisPersonFromThe'))) return;
+    const name = all.find((n) => n.id === id)?.name ?? '';
+    if (!(await askConfirm({ title: t('confirm.removeNamed', { name }), body: t('confirm.cannotBeUndone') }))) return;
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-85.
     const { data: removed2, error } = await createClient().from('family_tree_nodes').delete().eq('id', id).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed2)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('familyTreeModule.removed'));
+    if (error) return toastError(describeDbError(error));
+    if (wroteNoRows(removed2)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('familyTreeModule.removed'));
+    // Not streamed either: re-read so the person leaves the screen (or, when
+    // nothing was removed, so the screen shows what is really there).
+    await refresh();
   }
 
   function startEdit(n: Node) {
@@ -407,17 +420,18 @@ function TreeBranch({
           <span className="text-xs text-muted">{node.children.length}</span>
         )}
 
-        <div className="hidden shrink-0 gap-1 group-hover:flex">
-          <button onClick={() => onView(node)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg" title={t('familyTree.view')}>
+        {/* Faded, not removed: a display:none button cannot be tabbed to, and a touch screen has no hover. */}
+        <div className="flex shrink-0 gap-1 opacity-100 sm:opacity-0 transition-opacity sm:group-hover:opacity-100 group-focus-within:opacity-100 coarse:opacity-100">
+          <button aria-label={t('familyTree.view')} onClick={() => onView(node)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg" title={t('familyTree.view')}>
             <Eye className="h-3.5 w-3.5" />
           </button>
           {onEdit && (
-            <button onClick={() => onEdit(node)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg" title={t('familyTree.edit')}>
+            <button aria-label={t('familyTree.edit')} onClick={() => onEdit(node)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-fg" title={t('familyTree.edit')}>
               <Edit2 className="h-3.5 w-3.5" />
             </button>
           )}
           {onDelete && (
-            <button onClick={() => onDelete(node.id)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-danger" title={t('familyTree.remove')}>
+            <button aria-label={t('familyTree.remove')} onClick={() => onDelete(node.id)} className="rounded-lg p-1 text-muted hover:bg-elevated hover:text-danger" title={t('familyTree.remove')}>
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           )}

@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import {
-  ROOT_CHROME_SCOPE, MARKETING_SCOPE, AUTH_SCOPE, PUBLIC_LINK_SCOPE, SURVEY_SCOPE, scopeMessages,
+  ROOT_CHROME_SCOPE, MARKETING_SCOPE, AUTH_SCOPE, PUBLIC_LINK_SCOPE, SURVEY_SCOPE, HELPER_PASS_SCOPE, scopeMessages,
 } from '@/lib/i18n/scopes';
 import enUS from '@/lib/i18n/messages/en-US.json';
 
@@ -238,6 +238,11 @@ const SURFACES: { name: string; entries: string[]; scope: readonly string[] | 'a
     scope: SURVEY_SCOPE,
   },
   {
+    name: 'the helper pass a parent hands a babysitter or grandparent',
+    entries: entryFiles(['app/h/']),
+    scope: HELPER_PASS_SCOPE,
+  },
+  {
     name: 'the standalone App Lock screen and its unavailable escape',
     entries: entryFiles(['app/app-lock/']),
     scope: 'all',
@@ -264,13 +269,14 @@ function appLockClientScopes(source: string): { component: string; fullScope: bo
 /**
  * Which pages a provider declaring the WHOLE catalogue governs.
  *
- * `app/(app)` and `app/onboarding` mount `ScopedLocaleProvider namespaces="all"`
+ * `app/(app)`, `app/onboarding` and `app/bot-studio` (reached from onboarding)
+ * mount `ScopedLocaleProvider namespaces="all"`
  * deliberately — behind a login, where there is no crawler and no first-visit
  * cost, and where t() is called with a non-literal argument in 96 places, so no
  * static analysis could prove a subset complete. Those pages are outside this
  * file's concern and the control below says so by name rather than by silence.
  */
-const UNSCOPED_BY_DESIGN = /^app\/(\(app\)|onboarding)\//;
+const UNSCOPED_BY_DESIGN = /^app\/(\(app\)|onboarding|bot-studio)\//;
 
 // The control that was missing, and the reason this file passed for so long
 // while three of its four surfaces were half-walked.

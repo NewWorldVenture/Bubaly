@@ -79,6 +79,7 @@ async function fixture(page:Page,initialMode='healthy',seedNames:string[]=[],str
    '@/components/i18n/locale-provider':{useTranslations:()=>tr,usePlural:()=>((key,count)=>tr(key+'.other',{count}))},
    '@/lib/utils/cn':{cn:(...v)=>v.filter(Boolean).join(' ')},
    '@/components/app/app-context':{useApp:()=>({familyId:${JSON.stringify(familyId)},userId:${JSON.stringify(userId)},members:[]})},
+   '@/components/ui/confirm':{useConfirm:()=>async()=>true},
    '@/components/ui/toast':{useToast:()=>({success:value=>window.__toasts.push(['success',value]),error:value=>window.__toasts.push(['error',value])})},
    '@/lib/supabase/client':{createClient:()=>sb},
    '@/lib/hooks/use-realtime-query':{useRealtimeQuery:opts=>{const [state,set]=React.useState({data:[],loading:true,error:null});const refresh=async()=>{const result=await opts.fetcher(sb);set({data:result.data||[],loading:false,error:result.error})};React.useEffect(()=>{void refresh()},opts.deps||[opts.table,opts.familyId]);return {...state,refresh}}},

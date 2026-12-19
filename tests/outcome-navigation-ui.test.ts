@@ -24,6 +24,8 @@ vi.mock('react', async (original) => ({
 }));
 vi.mock('@/app/(app)/dashboard/navigation-actions', () => ({ loadSidebarPrefs: mocks.load, saveSidebarNavAction: mocks.save }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: mocks.success, error: mocks.error }) }));
+// Reset asks before it discards the layout; the member says yes.
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 // NavigationChoices reads the plan context to mark pins the rail locks or hides.
 vi.mock('@/components/app/app-context', () => ({
   useApp: () => ({ role: 'parent', isSuperAdmin: false, planLevel: 2, featureTiers: {} }),
