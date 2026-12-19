@@ -319,6 +319,23 @@ describe('the microphone button', () => {
     expect(mic.props['aria-label']).toBe('Speak your request');
   });
 
+  it('CONTROL-0ABB8686A9BC a recogniser that ends on its own having heard nothing stops showing the mic as live', async () => {
+    browser({ recorder: false, speech: true });
+    await click(theMic(view()));
+    let tree = view();
+    expect(theMic(tree).props['data-mic-status']).toBe('listening');
+
+    // The browser ends recognition after a pause with no final result.
+    recognitions[0].onend?.();
+    tree = view();
+    const mic = theMic(tree);
+    expect(mic.props['data-mic-status']).toBe('idle');
+    expect(mic.props['aria-pressed']).toBe(false);
+    expect(mic.props['aria-label']).toBe('Speak your request');
+    expect(statusText(tree)).toBe('Bubaly didn’t catch that. Try again.');
+    expect(transcripts).toEqual([]);
+  });
+
   it('renders no mic at all in a browser that can capture no audio', () => {
     browser({ recorder: false, speech: false });
     const tree = view();
