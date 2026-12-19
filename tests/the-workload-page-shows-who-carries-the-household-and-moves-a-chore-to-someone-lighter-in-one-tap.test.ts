@@ -236,6 +236,9 @@ describe('the Workload Balance page', () => {
     const tapped = row(tree, 'Deep clean the kitchen');
     expect(spinning(tapped.button)).toBe(true);
     expect(tapped.button.props.disabled).toBe(true);
+    // A spinner alone is a button with no name: it keeps the one it had.
+    expect(tapped.button.props['aria-label']).toBe('Move it');
+    expect(tapped.button.props['aria-busy']).toBe(true);
     const other = row(tree, 'Fold the laundry');
     expect(spinning(other.button)).toBe(false);
     expect(other.button.props.disabled).toBe(true);
@@ -269,5 +272,62 @@ describe('the Workload Balance page', () => {
     expect(text(again.button).trim()).toBe('Move it');
     expect(spinning(again.button)).toBe(false);
     expect(again.button.props.disabled).toBe(false);
+  });
+
+  it('CONTROL-185E422C3D07 a move whose call never answers says so, stops the spinner and leaves the button ready to try again', async () => {
+    let tree = page();
+    await settled();
+    h.offline = true;
+
+    await click(row(tree, 'Deep clean the kitchen').button);
+    await settled();
+
+    expect(h.toasts).toEqual({ success: [], error: ['Could not move that chore. Check your connection and try again.'] });
+    // Not thrown past the handler: in React that replaces the page with the route error screen.
+    expect(h.escaped).toEqual([]);
+    expect(holder('a-kitchen')).toBe('mum');
+    expect(h.routerRefreshes).toBe(0);
+    tree = page(ASSIGNMENTS);
+    const again = row(tree, 'Deep clean the kitchen');
+    expect(spinning(again.button)).toBe(false);
+    expect(text(again.button).trim()).toBe('Move it');
+    expect(again.button.props.disabled).toBe(false);
+
+    // And trying again once the connection is back works.
+    h.offline = false;
+    await click(again.button);
+    await settled();
+    expect(holder('a-kitchen')).toBe('gran');
+    expect(h.toasts.success).toEqual(['“Deep clean the kitchen” moved to Gran.']);
+  });
+
+  it('CONTROL-185E422C3D07 after the refresh a new suggestion for a chore that was already moved once is a fresh Move it button, not a stale Moved badge', async () => {
+    let tree = page();
+    await settled();
+    await click(row(tree, 'Deep clean the kitchen').button);
+    await settled();
+    expect(holder('a-kitchen')).toBe('gran');
+
+    // Gran is now the heaviest, and the engine offers the same job to Dad.
+    tree = page();
+    const next = row(tree, 'Deep clean the kitchen');
+    expect(next.label).toBe('Move “Deep clean the kitchen” → Dad');
+    expect(text(next.button).trim()).toBe('Move it');
+    expect(next.button.props.disabled).toBe(false);
+
+    await click(next.button);
+    await settled();
+    expect(holder('a-kitchen')).toBe('dad');
+    expect(h.toasts.success).toEqual(['“Deep clean the kitchen” moved to Gran.', '“Deep clean the kitchen” moved to Dad.']);
+  });
+
+  it.each(['child', 'teen', 'guest'])('CONTROL-185E422C3D07 a %s, whom the server would refuse, sees the suggested moves without a Move it button', async (role) => {
+    h.role = role;
+    const tree = page();
+    await settled();
+    expect(text(tree)).toContain('Move “Deep clean the kitchen” → Gran');
+    expect(text(tree)).toContain('Move “Fold the laundry” → Dad');
+    expect(nodes(tree).filter((node) => node.type === 'button')).toHaveLength(0);
+    expect(h.toasts).toEqual({ success: [], error: [] });
   });
 });
