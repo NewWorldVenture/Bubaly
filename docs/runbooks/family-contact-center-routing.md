@@ -101,6 +101,34 @@ them.** Outbound sending is a separate concern: Resend sends from this domain
 and relies on its own SPF/DKIM records, which MX changes do not affect. Changing
 MX redirects *incoming* mail for the whole domain.
 
+### Chosen provider: Resend Receiving (2026-12-18)
+
+The owner chose Resend, which already sends Bubaly's mail. Resend accepts mail
+for every address at the domain once `bubaly.com`'s MX points at it, and tells
+the existing webhook `/api/webhooks/resend` with an `email.received` event.
+That event carries metadata only, so the webhook fetches the whole message
+from Resend's Receiving API (`RESEND_API_KEY`, already set) and hands each
+`@bubaly.com` recipient to `/api/contact-center/email` in-process, with
+`CONTACT_CENTER_INBOUND_SECRET`. Code: `lib/contact-center/resend-inbound.ts`.
+
+Steps, in order:
+
+1. In Resend, turn on receiving for `bubaly.com` and note the MX host it shows.
+2. On the existing Resend webhook for `https://www.bubaly.com/api/webhooks/resend`,
+   add the `email.received` event. Its signing secret is already
+   `RESEND_WEBHOOK_SECRET`, so no new key is needed. Only if a new webhook has
+   to be created does its signing secret go into that Vercel variable.
+3. Copy any personal forwards from ImprovMX into the Vercel variable
+   `INBOUND_EMAIL_FORWARDS` as `local=destination` pairs separated by commas
+   (for example `hello=owner@example.com`). Those addresses are forwarded as
+   before and never filed to a family. Personal addresses never go in the repo.
+4. Deploy the code, then replace the two ImprovMX MX records at GoDaddy with
+   Resend's, and drop `include:spf.improvmx.com` from the root SPF record.
+
+Received mail counts against Resend's shared quota (free: 100 a day, 3,000 a
+month). Attachments are not passed through yet: the family route files the
+text and HTML only.
+
 ## 3. Check it end to end
 
 ```bash

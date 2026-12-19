@@ -86,11 +86,22 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
   guardian: ['guardian_communications', 'guardian_contacts', 'guardian_member_profiles', 'guardian_routing_rules'],
   marketplace: ['marketplace_follows', 'marketplace_listings', 'marketplace_offers', 'marketplace_saved_searches', 'marketplace_saves', 'marketplace_stores'],
   wellbeing: ['family_signals', 'family_stress_signals', 'workload_snapshots'],
-  memberBots: ['member_bot_identities', 'member_bot_inbox', 'chief_of_staff_reports'],
+  // A member bot's actions in the family chat and its per-conversation switch
+  // (the notes themselves are chat messages), plus each member bot's own
+  // address, its inbox and the metadata-only reports it sends up.
+  memberBots: [
+    'family_chat_bot_actions', 'family_chat_bot_settings',
+    'member_bot_identities', 'member_bot_inbox', 'chief_of_staff_reports',
+  ],
   ai: [
     'agent_activity', 'ai_feedback', 'autopilot_suggestions', 'daily_insights', 'family_ai_recommendations',
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',
   ],
+  // The family OS (Bubaly, the Chief of Staff, and each member's bot): a bot's
+  // settings and sharing consent, and the messages that passed between the
+  // member, their bot and the Chief of Staff. Its events are in the calendar
+  // section.
+  familyOs: ['family_os_member_bots', 'family_os_messages'],
 };
 
 /** The module names the export file carries as `notIncluded`, in file order. */

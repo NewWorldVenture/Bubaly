@@ -15,7 +15,7 @@ export function WelcomeEmail({ name }: { name: string }) {
           Welcome to Bubaly, {name}!
         </h1>
         <p style={{ color: '#94a0b8', lineHeight: 1.6, marginBottom: 24 }}>
-          Your family&apos;s command center is ready. Start by adding your family members, scheduling events on the calendar, or asking your AI assistant to plan the week.
+          Your family office is ready, and so is Bubaly Bot, your family&apos;s chief of staff. Start by inviting your family, adding events to the calendar, or asking Bubaly Bot to plan the week.
         </p>
 
         <div style={{ background: '#091019', border: '1px solid #23364e', borderRadius: 16, padding: 24, marginBottom: 24 }}>
@@ -23,7 +23,7 @@ export function WelcomeEmail({ name }: { name: string }) {
           {[
             ['1', 'Invite your family', 'Settings → Members → Invite', '/dashboard/settings'],
             ['2', 'Add events to your calendar', 'Keep everyone in sync', '/dashboard/calendar'],
-            ['3', 'Ask the AI assistant', 'Plan meals, chores, and more', '/dashboard/assistant'],
+            ['3', 'Ask Bubaly Bot', 'Plan meals, chores, and more', '/dashboard/assistant'],
           ].map(([step, title, desc, href]) => (
             <div key={step} style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
               <div style={{ width: 32, height: 32, borderRadius: 8, background: '#7c5dff22', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 700, color: '#7c5dff', fontSize: 14 }}>
@@ -54,6 +54,9 @@ export function WelcomeEmail({ name }: { name: string }) {
         </a>
 
         <hr style={{ borderColor: '#23364e', margin: '32px 0' }} />
+        <p style={{ color: '#94a0b8', fontSize: 12 }}>
+          Every new family gets five days of everything free. No card needed.
+        </p>
         <p style={{ color: '#94a0b8', fontSize: 12 }}>
           © {new Date().getUTCFullYear()} Bubaly · Questions? Reply to this email anytime.
         </p>

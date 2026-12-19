@@ -15,13 +15,14 @@ import { AiInsight } from '@/components/ai/ai-insight';
 import { BINDER_CATEGORIES, binderCategoryLabel, maskValue, groupByCategory, type InfoLike } from '@/lib/home/binder';
 import type { Tables } from '@/lib/database.types';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { isManager } from '@/lib/constants/roles';
 
 type Info = Tables<'household_info'>;
 const blank = () => ({ id: '', category: 'wifi', label: '', value: '', note: '', is_sensitive: false });
 
 export function BinderModule() {
   const t = useTranslations();
-  const { familyId, userId } = useApp();
+  const { familyId, userId, role } = useApp();
   const { success, error: toastError } = useToast();
 
   const { data: items, loading, error, refresh } = useRealtimeQuery<Info>({
@@ -51,7 +52,9 @@ export function BinderModule() {
     if (saving) return;
     setSaving(true);
     try {
-      if (!form || !form.label.trim()) return;
+      if (!form) return;
+      // Said out loud: an Add that does nothing reads as a broken button.
+      if (!form.label.trim()) return toastError(t('binderModule.enterALabel'));
       const row = { category: form.category, label: form.label.trim(), value: form.value.trim() || null, note: form.note.trim() || null, is_sensitive: form.is_sensitive };
       const supabase = createClient();
       // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-85.
@@ -61,6 +64,9 @@ export function BinderModule() {
       if (error) return toastError(describeDbError(error));
       if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
       success(form.id ? 'Updated' : 'Saved'); setForm(null);
+      // `household_info` is not in the realtime publication, so nothing else
+      // re-reads the list: without this the entry shows only on reload.
+      await refresh();
     } finally {
       setSaving(false);
     }
@@ -69,6 +75,9 @@ export function BinderModule() {
     if (!confirm(t('binderModule.deleteThisEntry'))) return;
     const { data: removed, error } = await createClient().from('household_info').delete().eq('id', id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('binderModule.deleted'));
+    // Re-read either way (no realtime on this table): a deleted entry leaves the
+    // screen, and one somebody else already removed stops being offered.
+    await refresh();
   }
   function edit(i: Info) {
     setForm({ id: i.id, category: i.category, label: i.label, value: i.value ?? '', note: i.note ?? '', is_sensitive: i.is_sensitive });
@@ -124,7 +133,8 @@ export function BinderModule() {
             <Field label={t('binder.label')}>{(id) => <Input id={id} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} placeholder={t('binder.wiFiPasswordAlarmCode')} />}</Field>
             <Field label={t('binder.value')}>{(id) => <Input id={id} value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />}</Field>
             <Field label={t('binder.note')}>{(id) => <Textarea id={id} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} placeholder={t('binder.whereWhoHow')} />}</Field>
-            <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className="h-4 w-4 accent-[var(--brand)]" /> {t('binder.sensitiveMaskByDefault')}</label>
+            {/* 0408: only a manager may write a sensitive row; anyone else's would be refused. */}
+            {isManager(role) && <label className="flex items-center gap-2 text-sm text-muted"><input type="checkbox" checked={form.is_sensitive} onChange={(e) => setForm({ ...form, is_sensitive: e.target.checked })} className="h-4 w-4 accent-[var(--brand)]" /> {t('binder.sensitiveMaskByDefault')}</label>}
             <div className="flex justify-end gap-2">
               <Button type="button" variant="secondary" onClick={() => setForm(null)}>{t('binder.cancel')}</Button>
               <Button type="submit" loading={saving}>{form.id ? 'Save' : 'Add'}</Button>

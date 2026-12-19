@@ -1684,7 +1684,7 @@ describe('every trigger the app fires is one a workflow can be switched on for',
     };
     expect(resolverProblems(real), 'a resolver the tree has maps a bare path').toEqual([]);
     const planted = (file: string, edit: (text: string) => string) => resolverProblems((f) => (f === file ? edit(real(f) ?? '') : real(f)));
-    const webpack = (line: string) => planted('next.config.mjs', (text) => text.replace('webpack(config) {', `webpack(config) {\n    ${line}`));
+    const webpack = (line: string) => planted('next.config.mjs', (text) => text.replace(/webpack\(config\b[^)]*\) \{/, (head) => `${head}\n    ${line}`));
     for (const line of ['config.resolve.modules.push(import.meta.dirname);', 'config.resolve.roots = [import.meta.dirname];',
       'config.resolve.plugins.push(new TsconfigPaths());', 'Object.assign(config, { resolve: { fallback: { lib: import.meta.dirname } } });']) {
       expect(webpack(line), line).toEqual(["next.config.mjs: webpack's `resolve` or turbopack's resolveAlias can map a bare path to a source"]);

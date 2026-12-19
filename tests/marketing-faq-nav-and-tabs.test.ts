@@ -4,7 +4,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MARKETING_NAV } from '@/lib/constants/navigation';
 import { FaqExplorer, type FaqTopic } from '@/components/marketing/faq-explorer';
-import prices from '@/lib/constants/family-prices.json';
 
 // User requests, in order: (1) add FAQ to the marketing global nav between
 // Pricing and Security → /faq; (2) reorganize the FAQ page into sections;
@@ -99,8 +98,10 @@ describe('the FAQ page holds every topic on one page', () => {
 describe('the answers say what the product does today', () => {
   const answer = (key: string) => en[key] ?? '';
 
-  it('starts every family on the 5-day Family Basic trial, with no card — not a free plan', () => {
-    expect(answer('faq.whatDoesItCostA')).toMatch(/5-day trial of Family Basic/);
+  it('starts every family on the 5-day free trial of the one plan, with no card — not a free plan', () => {
+    expect(answer('faq.whatDoesItCostA')).toMatch(/5-day free trial/);
+    expect(answer('faq.whatDoesItCostA')).toMatch(/One plan/);
+    expect(answer('faq.whatDoesItCostA')).not.toMatch(/Family Basic|Family\+/);
     expect(answer('faq.whatDoesItCostA')).toMatch(/no credit card/i);
     // The answer this replaced promised "a free Starter plan", which new
     // families never get: an expired trial locks (lib/server/entitlement.ts).
@@ -110,8 +111,9 @@ describe('the answers say what the product does today', () => {
     expect(answer('faq.trialEndsA')).toMatch(/locks/);
   });
 
-  it('quotes the annual saving from the price file, not from memory', () => {
-    expect(answer('faq.whatDoesItCostA')).toContain(`${prices.annualSavingsPercent}%`);
+  it('leaves the annual saving to the Pricing page, so it cannot fall behind the price file', () => {
+    expect(answer('faq.whatDoesItCostA')).not.toMatch(/\d+\s?%/);
+    expect(answer('faq.whatDoesItCostA')).toMatch(/Pricing page/);
   });
 
   it('never prints a price, so the answer cannot fall behind the price file or the reader\'s currency', () => {

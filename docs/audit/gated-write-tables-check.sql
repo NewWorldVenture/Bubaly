@@ -59,6 +59,8 @@ declare
   -- them too (its KNOWN_UNFIXED records the call sites that measurement
   -- revealed).
   recorded text[] := array[
+    -- the twin memory migration (20261218184500) (digital twin memory: family / private / guardians scopes)
+    'member_memories',
     -- 0478 (goals) and 0479 (family_reminders, todo_items), 2026-10-10
     'family_reminders', 'goals', 'todo_items',
     -- rls sweep 2026-10-10 (0481)
@@ -110,7 +112,11 @@ declare
     'trust_scores', 'vacation_activity_logs', 'vacation_activity_tickets',
     'vacation_audit_logs', 'vacation_checklists', 'vacation_destinations',
     'vacation_notifications', 'wallet_buckets', 'wallet_goals', 'wallet_rules',
-    'wallet_transactions', 'watchlist_votes'
+    'wallet_transactions', 'watchlist_votes',
+    -- 20261218230100: a member's own bot setting in a family chat
+    'family_chat_bot_settings',
+    -- helper passes (20261218162646), 2026-12-18: managers only (can_manage_family)
+    'helper_pass_questions', 'helper_passes'
   ];
   added   text[];
   removed text[];

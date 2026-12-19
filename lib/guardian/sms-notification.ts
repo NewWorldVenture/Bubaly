@@ -25,16 +25,31 @@ export async function guardianSmsScope(client: Client, familyId: string, signal?
   return scopeForSystem(client, result.data[0]);
 }
 
-/** Guardian only: one family notification, with a durable ID and exact readback. */
+/**
+ * Guardian only: one notification, with a durable ID and exact readback.
+ *
+ * Family-wide (`recipients: 'family'`, the voicemail's and a version 1 text's
+ * notice) unless `userId` is given: then one row addressed to that person
+ * alone, and `recipients` names the one member it is for. `notificationId` is
+ * the row's stable ID (a version 2 text names one per receipt AND recipient);
+ * without it, the receipt's own family-wide ID as before.
+ */
 export async function notifyGuardianSms(scope: ServiceScope, input: NotifyInput, options: {
-  receiptId: string; signal?: AbortSignal; beforeWrite: () => Promise<void>;
+  receiptId: string; signal?: AbortSignal; beforeWrite: () => Promise<void>; userId?: string; notificationId?: string;
 }): Promise<ServiceResult<NotifyResult>> {
   const { signal } = options;
-  if (input.recipients !== 'family' || input.type !== 'system' || input.relatedType !== 'guardian_communications'
-    || !input.relatedId || !UUID.test(input.relatedId) || !input.title.trim()) return unavailable();
-  const expected = { family_id: scope.familyId, user_id: null, type: 'system' as const, title: input.title.trim(),
+  const personal = options.userId !== undefined;
+  if (personal
+    ? !Array.isArray(input.recipients) || input.recipients.length !== 1 || !UUID.test(input.recipients[0])
+      || typeof options.userId !== 'string' || !options.userId || options.userId.length > 64 || /[\x00-\x1f\x7f]/.test(options.userId)
+    : input.recipients !== 'family') return unavailable();
+  if (input.type !== 'system' || input.relatedType !== 'guardian_communications'
+    || !input.relatedId || !UUID.test(input.relatedId) || !input.title.trim()
+    || (options.notificationId !== undefined && !UUID.test(options.notificationId))) return unavailable();
+  const recipient = personal ? options.userId as string : null;
+  const expected = { family_id: scope.familyId, user_id: recipient, type: 'system' as const, title: input.title.trim(),
     body: input.body?.trim() || null, related_type: 'guardian_communications', related_id: input.relatedId };
-  const id = guardianSmsNotificationId(options.receiptId);
+  const id = options.notificationId ?? guardianSmsNotificationId(options.receiptId);
   // The dedupe reads the relation (so a matching notification written before
   // this receipt's deterministic id existed still counts as this one and is not
   // announced twice), but only a row carrying THIS notification's title is a
@@ -45,12 +60,16 @@ export async function notifyGuardianSms(scope: ServiceScope, input: NotifyInput,
   // this notice is one (user_id null), and since 0388 a member's session can
   // file a notification addressed only to themselves, so their rows under this
   // communication (eleven of any title, or one with this title) made the read
-  // refuse on every retry, and the family was never told of the text.
+  // refuse on every retry, and the family was never told of the text. A notice
+  // to one person reads only rows addressed to that person, for the same reason.
   const read = async (): Promise<string | null> => {
-    const result = await smsStep(signal, current => scope.db.from('notifications')
-      .select('id,family_id,user_id,type,title,body,related_type,related_id,send_at', { count: 'exact' })
-      .eq('family_id', scope.familyId).eq('related_type', expected.related_type).eq('related_id', expected.related_id)
-      .is('user_id', null).limit(RELATED_NOTIFICATIONS).retry(false).abortSignal(current));
+    const result = await smsStep(signal, current => {
+      const query = scope.db.from('notifications')
+        .select('id,family_id,user_id,type,title,body,related_type,related_id,send_at', { count: 'exact' })
+        .eq('family_id', scope.familyId).eq('related_type', expected.related_type).eq('related_id', expected.related_id);
+      return (recipient === null ? query.is('user_id', null) : query.eq('user_id', recipient))
+        .limit(RELATED_NOTIFICATIONS).retry(false).abortSignal(current);
+    });
     if (result.error || !Array.isArray(result.data) || result.count !== result.data.length) return unavailable();
     const mine = result.data.filter(candidate => candidate.title === expected.title);
     if (mine.length > 1) return unavailable();
