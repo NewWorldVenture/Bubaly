@@ -22,6 +22,7 @@
 // Tested in tests/resend-inbound-mail-reaches-the-family-route.test.ts.
 
 import { BUBALY_DOMAIN } from './address';
+import { PROVIDER_AUTHENTICATION_FIELD } from './inbound-mail';
 
 /** The part of Resend's received-email object this module reads. */
 export type ResendReceivedEmail = {
@@ -35,6 +36,11 @@ export type ResendReceivedEmail = {
   html?: string | null;
   message_id?: string | null;
   headers?: Record<string, unknown> | null;
+  /**
+   * Resend's own SPF/DKIM/DMARC verdict, computed by its receiving server (not
+   * read from the message's headers): `pass`, `fail`, `gray`,
+   * `processing_failed` or `unknown`. Null on older mail.
+   */
   authentication?: { spf?: string | null; dkim?: string | null; dmarc?: string | null } | null;
 };
 
@@ -112,13 +118,15 @@ export function parseForwards(raw: string | null | undefined): Map<string, strin
   return out;
 }
 
-/** Headers as [name, value] pairs, dropping any Authentication-Results the sender could have written. */
+/** Headers as [name, value] pairs, dropping any authentication header the sender could have written. */
 function headerPairs(headers: Record<string, unknown> | null | undefined): [string, string][] {
   const out: [string, string][] = [];
   for (const [name, value] of Object.entries(headers ?? {})) {
     // Only Resend's own verdict (below) may speak for authentication. A header
-    // of one of these names already in the message was written by whoever sent
-    // it, and the inbound rules (inbound-mail.ts) would believe it.
+    // of one of these names already in the message may have been written by
+    // whoever sent it. The inbound rules (inbound-mail.ts) do not believe such
+    // headers anyway; dropping them here keeps a forged one from ever sitting
+    // where an operator-trusted authserv-id would be read.
     if (/^(authentication-results|arc-authentication-results|received-spf|spf|dkim|x-mailgun-spf|x-mailgun-dkim-check-result)$/i.test(name)) continue;
     if (typeof value === 'string') out.push([name, value]);
     else if (Array.isArray(value)) for (const item of value) if (typeof item === 'string') out.push([name, item]);
@@ -126,16 +134,20 @@ function headerPairs(headers: Record<string, unknown> | null | undefined): [stri
   return out.slice(0, 500);
 }
 
-/** Resend's SPF/DKIM/DMARC verdict as an RFC 8601 header the inbound rules already read. */
-export function authenticationResults(auth: ResendReceivedEmail['authentication']): string | null {
-  if (!auth) return null;
-  const parts = (['spf', 'dkim', 'dmarc'] as const)
-    .map((kind) => {
-      const value = auth[kind];
-      return typeof value === 'string' && /^[a-z]+$/i.test(value) ? `${kind}=${value.toLowerCase()}` : null;
-    })
-    .filter((part): part is string => part !== null);
-  return parts.length ? `resend.com; ${parts.join('; ')}` : null;
+/**
+ * Resend's SPF/DKIM/DMARC verdict, as the structured object the inbound rules
+ * believe (inbound-mail.ts, PROVIDER_AUTHENTICATION_FIELD). Only plain words
+ * are carried; anything else is dropped, and no verdict at all is null, which
+ * the rules read as an unverified sender.
+ */
+export function providerAuthentication(auth: ResendReceivedEmail['authentication']): Record<string, string> | null {
+  if (!auth || typeof auth !== 'object') return null;
+  const out: Record<string, string> = {};
+  for (const kind of ['spf', 'dkim', 'dmarc'] as const) {
+    const value = auth[kind];
+    if (typeof value === 'string' && /^[a-z_]+$/i.test(value)) out[kind] = value.toLowerCase();
+  }
+  return Object.keys(out).length ? { provider: 'resend', ...out } : null;
 }
 
 /** The fields the Contact Center inbound route reads, for one recipient. */
@@ -149,8 +161,8 @@ export function contactCenterFields(email: ResendReceivedEmail, recipient: strin
     'Message-Id': email.message_id ?? (email.id ? `<resend-${email.id}@${BUBALY_DOMAIN}>` : ''),
     headers: headerPairs(email.headers),
   };
-  const results = authenticationResults(email.authentication);
-  if (results) fields['Authentication-Results'] = results;
+  const verdict = providerAuthentication(email.authentication);
+  if (verdict) fields[PROVIDER_AUTHENTICATION_FIELD] = verdict;
   return fields;
 }
 

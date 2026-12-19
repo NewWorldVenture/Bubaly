@@ -24,11 +24,11 @@ describe('the inbound-email secret is compared in constant time (C3-S5-08)', () 
     expect(helper).toContain('timingSafeEqual(');
   });
 
-  it('says so when the secret arrives in a URL, where every log keeps it', () => {
-    // The query-string form is kept on purpose — the provider's webhook is
-    // configured outside this repository — so the warning is the fix that can
-    // be shipped without breaking inbound mail.
-    expect(inbound).toContain('arrived in the query string');
+  it('never reads the secret from a URL, where every log keeps it', () => {
+    // Security checklist item 14: header or Basic credentials only. The
+    // refusal itself is driven in tests/contact-center-inbound-email-auth.test.ts.
+    expect(inbound).not.toMatch(/searchParams\.get\(['"]key['"]\)/);
+    expect(inbound).toContain('const provided = header ?? basic;');
   });
 });
 

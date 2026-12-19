@@ -379,7 +379,10 @@ export type SenderCheck = { ok: true; sender: InboundSender | null } | { ok: fal
  *
  * Nothing else is provable, so nothing else is anyone:
  *   - email: `From` is a header the sender writes. The webhook secret proves
- *     the PROVIDER posted it, not who wrote it, and no SPF/DKIM verdict is read;
+ *     the PROVIDER posted it, not who wrote it. Even the receiving side's
+ *     DMARC pass (inbound-mail.ts `inboundSenderVerified`) proves only the
+ *     From DOMAIN, not that the member is the one writing, so email never
+ *     plans as a member;
  *   - a voicemail: caller ID is whatever the caller's network presents.
  *
  * Two members on one confirmed number prove neither of them. A read that fails
@@ -460,6 +463,13 @@ export async function routeInboundToPlanner(admin: Admin, input: {
   intent: string;
   providerRef?: string | null;
   sender?: string | null;
+  /**
+   * Email only: whether the receiving side proved the sender
+   * (lib/contact-center/inbound-mail.ts `inboundSenderVerified`). Recorded on
+   * the paperwork it files so an unproven From is never matched to a saved
+   * household contact. It does NOT make the sender anyone for planning.
+   */
+  senderVerified?: boolean;
   /** Injectable for tests; production uses the real intake. */
   submit?: typeof submitRequest;
   /** Injectable for tests; production proves the sender with `verifiedInboundSender`. */
@@ -485,7 +495,7 @@ export async function routeInboundToPlanner(admin: Admin, input: {
   // Filed idempotently: the webhook's caller already skips a redelivery, and
   // the filer itself refuses to make the same record twice.
   const paperworkItemId = input.channel === 'email'
-    ? await fileInboundPaperwork(admin, input.familyId, text, input.now, input.providerRef, input.sender)
+    ? await fileInboundPaperwork(admin, input.familyId, text, input.now, input.providerRef, input.sender, input.senderVerified)
     : null;
 
   // The planner gate applies only to PLANNING. A message that is not worth a
@@ -553,6 +563,7 @@ export async function routeInboundToPlanner(admin: Admin, input: {
  */
 export async function fileInboundPaperwork(
   admin: Admin, familyId: string, text: string, now?: Date, providerRef?: string | null, sender?: string | null,
+  senderVerified = false,
 ): Promise<string | null> {
   // Whether this is paperwork at all does not depend on the day; what it is
   // due, and how urgent, does — and that is the FAMILY's day, read off their
@@ -606,7 +617,10 @@ export async function fileInboundPaperwork(
       // `actions` is a jsonb column; the triage result is a plain array of flat
       // records, which is valid JSON but not structurally `Json` to TypeScript.
       actions: triage.actions as unknown as Json,
-      meta: { ...fields.meta, source: 'inbound_email', provider_ref: providerRef ?? null },
+      // `sender` is the From header as written. Only when the receiving side
+      // proved it does enrichment match it to a saved household contact
+      // (lib/services/paperwork/index.ts).
+      meta: { ...fields.meta, source: 'inbound_email', provider_ref: providerRef ?? null, sender_verified: senderVerified === true },
     })
     .select('id')
     .maybeSingle();

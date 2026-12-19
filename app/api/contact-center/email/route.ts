@@ -10,9 +10,15 @@
 // lib/contact-center/inbound-mail.ts for the rules and why (audit N1, N2, N6).
 //
 // Auth: fail-closed. Requires CONTACT_CENTER_INBOUND_SECRET, presented as the
-// x-inbound-secret header, as the password of HTTP Basic credentials, or as
-// ?key= (see `authorized`). Without the secret set it rejects every request, in
-// every build, so the endpoint is never an open relay (SEC-002).
+// x-inbound-secret header or as the password of HTTP Basic credentials (see
+// `authorized`); never in the query string. Without the secret set it rejects
+// every request, in every build, so the endpoint is never an open relay
+// (SEC-002).
+//
+// The secret proves the PROVIDER posted the message, not who wrote it. Who
+// wrote it is only believed when the receiving side proved it
+// (`inboundSenderVerified`): an unproven sender's mail is filed and shown, but
+// is not answered and is not matched to a saved household contact.
 
 import { NextRequest, NextResponse } from 'next/server';
 import { getTranslations } from '@/lib/i18n/server';
@@ -27,7 +33,7 @@ import { parseRecipientLocal, buildBubalyAddress } from '@/lib/contact-center/ad
 import {
   AUTO_REPLY_HEADERS, DAY_MS, EMAIL_CONCIERGE_PER_FAMILY_PER_DAY, EMAIL_CONCIERGE_PER_SENDER_PER_DAY,
   EMAIL_REPLY_PER_FAMILY_PER_DAY, EMAIL_REPLY_PER_SENDER_PER_DAY, MAX_REPLY_SUBJECT,
-  decideAutoReplyRecipient, parseSingleMailbox, withheldConcierge,
+  decideAutoReplyRecipient, inboundSenderVerified, parseSingleMailbox, trustedAuthservIds, withheldConcierge,
 } from '@/lib/contact-center/inbound-mail';
 import { safeContactText, safeSubjectText } from '@/lib/contact-center/text';
 import {
@@ -117,22 +123,16 @@ function authorized(req: NextRequest): boolean {
   if (!secret) return false;
   const header = req.headers.get('x-inbound-secret');
   const basic = basicAuthPassword(req.headers.get('authorization'));
-  const query = new URL(req.url).searchParams.get('key');
-  // The query-string form still works, because the provider's webhook is
-  // configured outside this repository and silently breaking inbound mail is
-  // worse than the leak. It is not silent either way: a secret in a URL is
-  // written to every access log, proxy log, and Referer along the path, so
-  // taking that route says so, once per request, in the operator's own logs.
-  // A provider that cannot set a header can use Basic credentials instead
-  // (above), so no provider needs this form. Removing it is an operator
-  // action — see docs/runbooks/family-contact-center-routing.md. Audit
-  // C3-S5-08 (F-E06).
-  if (!header && !basic && query) {
-    console.warn('[contact-center] inbound secret arrived in the query string; move the provider to the x-inbound-secret header or to Basic credentials in the webhook URL');
-  }
+  // Never from the query string: a secret in a URL is written to every access
+  // log, proxy log and Referer along the path. bubaly.com's mail arrives
+  // through Resend, whose webhook hands off with the header
+  // (app/api/webhooks/resend/route.ts), and a provider that cannot set a
+  // header can use Basic credentials. Audit C3-S5-08 (F-E06); security
+  // checklist item 14.
+  //
   // The first credential presented decides; a wrong one is not rescued by a
   // right one further down the list.
-  const provided = header ?? basic ?? query;
+  const provided = header ?? basic;
   // Constant-time, by HMAC digest (lib/server/secret-equals). Audit C3-S5-08.
   return secretEquals(provided, secret);
 }
@@ -248,6 +248,10 @@ export async function POST(req: NextRequest) {
   // itself falls back to — and the extraction and the auto-reply are withheld
   // (lib/contact-center/inbound-mail.ts; audit N1).
   const senderMailbox = parseSingleMailbox(from);
+  // Whether the receiving side proved who sent this. Only a proven sender is
+  // answered, or matched to a household contact on its paperwork.
+  const senderTrust = { authservIds: trustedAuthservIds(process.env.INBOUND_TRUSTED_AUTHSERV_IDS) };
+  const senderVerified = inboundSenderVerified(fields, from, senderTrust);
   const withinConciergeBudget = await conciergeBudgetAllows(admin, familyId, senderMailbox);
   if (!withinConciergeBudget) {
     console.warn('[contact-center] inbound email over the concierge budget: filed with the deterministic classification; attachments and auto-reply withheld', { familyId });
@@ -267,7 +271,7 @@ export async function POST(req: NextRequest) {
   // same captured row before acknowledging it, including on redelivery.
   try {
     const paperworkText = [subject?.trim(), body.trim()].filter(Boolean).join('\n\n').slice(0, 4_000);
-    if (paperworkText) await fileInboundPaperwork(admin, familyId, paperworkText, undefined, filed.providerRef, from);
+    if (paperworkText) await fileInboundPaperwork(admin, familyId, paperworkText, undefined, filed.providerRef, from, senderVerified);
   } catch (error) {
     console.error('[contact-center] email paperwork needs retry', error);
     return new NextResponse('Paperwork temporarily unavailable', { status: 503 });
@@ -298,7 +302,7 @@ export async function POST(req: NextRequest) {
       const outcome = await routeInboundToPlanner(admin, {
         familyId, channel: 'email', messageId: filed.messageId,
         subject: subject ?? null, body: body || subject || '',
-        intent: result.intent, providerRef: filed.providerRef, sender: from,
+        intent: result.intent, providerRef: filed.providerRef, sender: from, senderVerified,
       });
       if (outcome.reason === 'no_scope' || outcome.reason === 'intake_failed') return new NextResponse('Planner temporarily unavailable', { status: 503 });
     } catch (error) {
@@ -315,7 +319,7 @@ export async function POST(req: NextRequest) {
   const attachmentResult: { ok: boolean; results: EmailAttachmentResult[] } = withinConciergeBudget
     ? await fileEmailAttachments(admin, {
       familyId, inboxMessageId: filed.messageId, providerRef: filed.providerRef,
-      sender: from, subject, files: attachments,
+      sender: from, senderVerified, subject, files: attachments,
     })
     : { ok: true, results: attachments.map((file) => ({ filename: safeContactText(file.name, 255) || 'attachment', status: 'skipped', reason: 'concierge_budget' })) };
   if (!attachmentResult.ok) {
@@ -332,11 +336,12 @@ export async function POST(req: NextRequest) {
   // above either way — only the reply is withheld — for: mail that says it is
   // automatic or list traffic (a responder's answer re-entered here under a
   // fresh Message-Id, so the once-per-message reservation below never stopped
-  // the loop), a sender the provider says failed SPF/DKIM/DMARC, a From that is
+  // the loop), a sender the receiving side did not prove (DMARC pass from the
+  // provider's own verdict; inbound-mail.ts), a From that is
   // not exactly one mailbox, our own domain or sender, and bounce/no-reply/
   // kid-login mailboxes. A message over the concierge budget gets no reply.
   const autoReply = withinConciergeBudget && channel?.ai_concierge_enabled !== false && result.intent !== 'spam'
-    ? decideAutoReplyRecipient(fields, from, FROM_EMAIL)
+    ? decideAutoReplyRecipient(fields, from, FROM_EMAIL, senderTrust)
     : null;
   if (autoReply && !autoReply.ok) console.info('[contact-center] email auto-reply withheld', { familyId, reason: autoReply.reason });
   if (autoReply?.ok) {

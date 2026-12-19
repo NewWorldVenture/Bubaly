@@ -26,6 +26,8 @@ export type EmailAttachmentResult = {
 type Input = {
   familyId: string; inboxMessageId: string | null; providerRef: string;
   sender: string | null; subject: string | null; files: File[];
+  /** Whether the receiving side proved the sender; unproven senders are never matched to a household contact. */
+  senderVerified?: boolean;
 };
 type Options = {
   extract?: typeof extractDocumentText;
@@ -129,7 +131,7 @@ export async function fileEmailAttachments(db: DB, input: Input, options: Option
         urgency: triage.urgency, status: 'needs_action', actions: triage.actions as unknown as Json,
         meta: {
           ...fields.meta, source: 'inbound_email_attachment', provider_ref: input.providerRef,
-          inbox_message_id: input.inboxMessageId, sender: input.sender, subject: input.subject,
+          inbox_message_id: input.inboxMessageId, sender: input.sender, sender_verified: input.senderVerified === true, subject: input.subject,
           filename, media_type: file.type.toLowerCase(), byte_size: bytes.byteLength, attachment_sha256: sha256,
           extraction: { method: extracted.method, truncated: extracted.truncated },
         },
