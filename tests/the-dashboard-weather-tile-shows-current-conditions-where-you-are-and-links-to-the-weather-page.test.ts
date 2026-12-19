@@ -116,6 +116,31 @@ describe('the dashboard weather tile', () => {
     expect(text(tree)).not.toContain('°');
   });
 
+  it('CONTROL-116D7FCCDBAC when the forecast request fails outright, the tile stops loading and shows the "Weather" link', async () => {
+    shareLyon();
+    net.fetchForecast = async (lat, lon, days) => { forecastCalls.push([lat, lon, days]); throw new TypeError('Failed to fetch'); };
+    const before = tile();
+    expect(links(before)).toHaveLength(0);
+    await settle();
+    const tree = tile();
+    expect(forecastCalls).toEqual([[LYON.latitude, LYON.longitude, 1]]);
+    expect(links(tree)).toHaveLength(1);
+    expect(byName(tree, 'Weather', 'a').props.href).toBe('/dashboard/weather');
+    expect(nodes(tree).some((node) => String(node.props.className ?? '').includes('animate-pulse'))).toBe(false);
+  });
+
+  it('CONTROL-19C73EC0DBBF when only the place lookup fails, the tile still shows the temperature as a link to the Weather page', async () => {
+    shareLyon();
+    net.reverseGeocode = async (lat, lon) => { geocodeCalls.push([lat, lon]); throw new TypeError('Failed to fetch'); };
+    tile();
+    await settle();
+    const tree = tile();
+    expect(geocodeCalls).toEqual([[LYON.latitude, LYON.longitude]]);
+    expect(links(tree)).toHaveLength(1);
+    const link = byName(tree, /64°.*Overcast.*H 70° · L 52°/, 'a');
+    expect(link.props.href).toBe('/dashboard/weather');
+  });
+
   it('CONTROL-19C73EC0DBBF with a position, the tile links to the Weather page showing the rounded temperature, place, conditions and today\'s high and low', async () => {
     shareLyon();
     const before = tile();
