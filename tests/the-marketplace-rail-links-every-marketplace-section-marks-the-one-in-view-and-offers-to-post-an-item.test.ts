@@ -122,6 +122,19 @@ describe('the marketplace rail', () => {
     expect(highlighted(store.find((link) => text(link).trim() === 'My Store')!)).toBe(true);
   });
 
+  it('CONTROL-C24F3F77AC31 only one section is marked as the page in view, and it says so to assistive tech', async () => {
+    // My Listings is an anchor on the My Store page; the route cannot see the
+    // hash, so the page is My Store's alone, not both.
+    const store = await rail('/marketplace/store');
+    expect(highlightedNames(store)).toEqual(['My Store']);
+    const current = sectionLinks(store).filter((link) => link.props['aria-current'] === 'page');
+    expect(current.map((link) => text(link).trim())).toEqual(['My Store']);
+    resetHookSlots(h.hooks);
+    const rentals = await rail('/marketplace/browse', 'kind=rent');
+    expect(sectionLinks(rentals).filter((link) => link.props['aria-current'] === 'page').map((link) => text(link).trim())).toEqual(['Rentals']);
+    expect(byName(sectionNav(rentals), 'Browse', 'a').props['aria-current']).toBeUndefined();
+  });
+
   it('CONTROL-00E65114B76D the Post an Item link opens the post modal on the browse page', async () => {
     const tree = await rail('/marketplace/deals');
     const post = byName(tree, 'Post an Item', 'a');

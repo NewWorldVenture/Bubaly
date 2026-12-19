@@ -67,6 +67,9 @@ function NavList() {
 
   const isActive = (it: Item): boolean => {
     const [path] = it.href.split(/[?#]/);
+    // An in-page anchor (My Listings on My Store): the route cannot see the
+    // hash, so the page belongs to the section that owns it, not to both.
+    if (it.href.includes('#')) return false;
     if (it.kind) return path === pathname && activeKind === it.kind;
     if (it.exact) return pathname === path && (path !== `${BASE}/browse` || !activeKind);
     if (EXTERNAL.has(path)) return pathname === path;
@@ -82,6 +85,7 @@ function NavList() {
           <Link
             key={it.label}
             href={it.href}
+            aria-current={active ? 'page' : undefined}
             className={cn(
               'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition',
               active ? 'bg-brand/10 font-medium text-brand-text' : 'text-muted hover:bg-elevated hover:text-fg',
