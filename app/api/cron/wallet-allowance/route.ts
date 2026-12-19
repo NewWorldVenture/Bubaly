@@ -4,7 +4,7 @@ import { createServiceClient } from '@/lib/supabase/server';
 import { creditChildWallet } from '@/lib/wallet/server';
 import { allowanceOccurrenceKey, rollForward } from '@/lib/wallet/allowance';
 import { planLevel } from '@/lib/constants/plans';
-import { walletTierForPlanLevel, walletFeatureEnabled } from '@/lib/wallet/tiers';
+import { computeEntitlement } from '@/lib/server/entitlement';
 import { isMissingRelationError } from '@/lib/supabase/errors';
 import type { Split } from '@/lib/wallet/ledger';
 import { hasCronAuthorization } from '@/lib/server/cron-auth';
@@ -17,8 +17,9 @@ export const maxDuration = 60;
 
 // Allowance automation — runs due `allowance_rules`, crediting each child's
 // wallet (immutable ledger, allocated by split) and advancing next_run_on.
-// Allowances are a Basic+ feature, so families on the Free plan are skipped.
-// Scheduled via Vercel Cron.
+// One plan includes allowances for every family, so only a family that may
+// not use Bubaly at all — a trial that ended unpaid — is skipped (closed
+// families are not read). Scheduled via Vercel Cron.
 export async function GET(req: NextRequest) {
   const t = await getTranslations();
   if (!hasCronAuthorization(req)) {
@@ -47,7 +48,7 @@ export async function GET(req: NextRequest) {
     // paid allowances, whatever its subscription row still says.
     const { rows: rules, error } = await readAll((from, to) => supabase
       .from('allowance_rules')
-      .select('id, family_id, child_wallet_id, amount_cents, cadence, split, next_run_on, last_run_on, created_by, family:families!inner(closed_at, timezone)')
+      .select('id, family_id, child_wallet_id, amount_cents, cadence, split, next_run_on, last_run_on, created_by, family:families!inner(closed_at, timezone, trial_ends_at)')
       .is('family.closed_at', null)
       .eq('is_active', true)
       .lte('next_run_on', latestDay)
@@ -60,7 +61,7 @@ export async function GET(req: NextRequest) {
     }
     if (error) throw error;
 
-    // Resolve each family's plan once to gate the Basic+ feature.
+    // Resolve each family's plan once, to tell a lapsed trial from a paying family.
     const families = Array.from(new Set((rules ?? []).map((r) => r.family_id)));
 
     // Who wrote the rule. 0298 makes allowance_rules manager-only in the
@@ -127,7 +128,7 @@ export async function GET(req: NextRequest) {
     let due = 0;
     for (const rule of rules ?? []) {
       // The family's own day: a rule not yet due there is not this run's.
-      const family = rule.family as { timezone?: string | null } | null;
+      const family = rule.family as { timezone?: string | null; trial_ends_at?: string | null } | null;
       const today = dayKeyInTz(now, family?.timezone || 'UTC');
       if ((rule.next_run_on ?? today) > today) continue;
       due++;
@@ -141,8 +142,15 @@ export async function GET(req: NextRequest) {
         continue;
       }
 
-      const tier = walletTierForPlanLevel(planLevel(planByFamily.get(rule.family_id) ?? null));
-      if (!walletFeatureEnabled(tier, 'allowances')) { skippedFree++; continue; }
+      // `skippedFree` keeps its response name; it now counts rules of families
+      // whose trial ended unpaid, the only ones one plan leaves out.
+      const entitlement = computeEntitlement({
+        paidLevel: planLevel(planByFamily.get(rule.family_id) ?? null),
+        trialEndsAt: family?.trial_ends_at ?? null,
+        closedAt: null,
+        now,
+      });
+      if (entitlement.locked) { skippedFree++; continue; }
 
       const { runs, next } = rollForward(rule.next_run_on ?? today, rule.cadence, today, 1);
       if (runs === 0) continue;

@@ -44,7 +44,7 @@ export function NewTicketButton() {
   return (
     <>
       <button type="button" onClick={() => { setError(null); setOpen(true); }}
-        className="flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-brand-fg hover:brightness-110">
+        className="flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-brand-fg hover:brightness-110 coarse:min-h-11">
         <Plus className="h-4 w-4" /> {t('adminSupportTickets.newTicket')}
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={t('adminSupportTickets.newTicket')}>

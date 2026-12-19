@@ -3,112 +3,31 @@
 // through /api/bot/chat; nothing here is sample text. A reply shows only once
 // the bot has written it, and a send the server could not confirm says so
 // rather than pretending it went through or sending it twice.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bot, RefreshCw, Send, UserRound } from 'lucide-react';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { cn } from '@/lib/utils/cn';
 import { ChatScreen } from '@/components/family-os/chat-screen';
-import {
-  BOT_CHAT_MAX_TEXT, botTurnText, parseChatLines, parseChatTask, type BotChatTask,
-} from '@/lib/bubaly-runtime/personal-chat';
-
-type Line =
-  | { key: string; role: 'member'; text: string; state: 'sent' | 'sending' | 'unconfirmed' }
-  | { key: string; role: 'bot'; text: string; kind: 'reply' | 'question' | 'failed' | 'waiting' | 'slow' };
-
-const POLL_GAP_MS = 2000;
-/** About three minutes of asking before the screen stops and offers a refresh. */
-const MAX_POLLS = 18;
-
-async function post(body: Record<string, string>): Promise<BotChatTask | null> {
-  const response = await fetch('/api/bot/chat', {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
-  });
-  if (!response.ok) return null;
-  const json = await response.json().catch(() => null) as { task?: unknown } | null;
-  return parseChatTask(json?.task);
-}
+import { BOT_CHAT_MAX_TEXT } from '@/lib/bubaly-runtime/personal-chat';
+// Enter sends, except the Enter that only confirms an input-method candidate.
+import { shouldSendOnEnter } from '@/lib/messages/thread-state';
+// The transport (history, send, polling, the unconfirmed state) is shared with
+// the Bubaly Bot conversation so the two screens read a turn the same way.
+import { usePersonalChat } from '@/lib/bubaly-bot/personal-transport';
 
 export function BotChat() {
   const t = useTranslations();
-  const [lines, setLines] = useState<Line[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
+  const { lines, loading, loadFailed, busy, load, send: sendMessage } = usePersonalChat();
   const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
-  const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; }, []);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setLoadFailed(false);
-    try {
-      const response = await fetch('/api/bot/chat', { cache: 'no-store' });
-      const json = response.ok ? await response.json() as { lines?: unknown } : null;
-      const read = parseChatLines(json?.lines);
-      if (!read) throw new Error('unreadable');
-      if (!alive.current) return;
-      setLines(read.map((line) => line.role === 'member'
-        ? { key: line.id, role: 'member', text: line.text, state: 'sent' }
-        : { key: line.id, role: 'bot', text: line.text, kind: 'reply' }));
-    } catch {
-      if (alive.current) setLoadFailed(true);
-    } finally {
-      if (alive.current) setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => { void load(); }, [load]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [lines]);
-
-  function showBotTurn(key: string, task: BotChatTask) {
-    const turn = botTurnText(task);
-    setLines((current) => current.map((line) => line.key === key && line.role === 'bot'
-      ? { ...line, kind: turn.kind, text: turn.text } : line));
-  }
-
-  async function follow(key: string, first: BotChatTask) {
-    let task = first;
-    for (let polls = 0; !task.settled && polls < MAX_POLLS; polls += 1) {
-      await new Promise((resolve) => setTimeout(resolve, POLL_GAP_MS));
-      if (!alive.current) return;
-      const next = await post({ action: 'reply', taskId: task.id }).catch(() => null);
-      if (next) {
-        task = next;
-        showBotTurn(key, task);
-      }
-    }
-    if (!task.settled && alive.current) {
-      setLines((current) => current.map((line) => line.key === key && line.role === 'bot'
-        ? { ...line, kind: 'slow' } : line));
-    }
-  }
 
   async function send() {
     const message = text.trim();
     if (!message || busy) return;
-    const clientNonce = crypto.randomUUID();
-    const memberKey = 'm-' + clientNonce;
-    const botKey = 'b-' + clientNonce;
-    setBusy(true);
     setText('');
-    setLines((current) => [...current, { key: memberKey, role: 'member', text: message, state: 'sending' }]);
-    const task = await post({ action: 'send', text: message, clientNonce }).catch(() => null);
-    if (!alive.current) return;
-    if (!task) {
-      setLines((current) => current.map((line) => line.key === memberKey && line.role === 'member'
-        ? { ...line, state: 'unconfirmed' } : line));
-      setBusy(false);
-      return;
-    }
-    setLines((current) => [
-      ...current.map((line) => line.key === memberKey && line.role === 'member' ? { ...line, state: 'sent' as const } : line),
-      { key: botKey, role: 'bot', text: '', kind: 'waiting' },
-    ]);
-    showBotTurn(botKey, task);
-    setBusy(false);
-    await follow(botKey, task);
+    await sendMessage(message);
   }
 
   return (
@@ -165,7 +84,7 @@ export function BotChat() {
         onSubmit={(event) => { event.preventDefault(); void send(); }}>
         <label htmlFor="bot-chat-input" className="sr-only">{t('botChat.messageLabel')}</label>
         <textarea id="bot-chat-input" value={text} onChange={(event) => setText(event.target.value)}
-          onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send(); } }}
+          onKeyDown={(event) => { if (shouldSendOnEnter({ key: event.key, shiftKey: event.shiftKey, isComposing: event.nativeEvent.isComposing, keyCode: event.keyCode })) { event.preventDefault(); void send(); } }}
           onFocus={(event) => { const form = event.currentTarget.form; window.setTimeout(() => form?.scrollIntoView({ block: 'nearest' }), 300); }}
           rows={1} maxLength={BOT_CHAT_MAX_TEXT} placeholder={t('botChat.placeholder')} enterKeyHint="send" autoComplete="off"
           className="focus-ring max-h-40 min-h-11 flex-1 resize-none rounded-xl border border-border bg-bg px-3 py-2.5 text-base [field-sizing:content] sm:text-sm" />

@@ -8,6 +8,9 @@ import { getFeatureTiersByHref } from '@/lib/server/feature-tiers';
 import { withFamilyOsSwitch } from '@/lib/family-os/switch';
 import { AppProvider } from '@/components/app/app-context';
 import { AppShell } from '@/components/app/app-shell';
+import { AskBubalyProvider } from '@/components/bubaly-bot/ask-bubaly-provider';
+import { resolveBubalyEngine } from '@/lib/bubaly-bot/engine';
+import type { BubalyEngine } from '@/lib/bubaly-bot/types';
 import { RegisterSW } from '@/components/pwa/register-sw';
 import { NativeBootstrap } from '@/components/native/native-bootstrap';
 import { PushRegistrar } from '@/components/native/push-registrar';
@@ -36,7 +39,10 @@ export async function AppFrame({ children }: { children: React.ReactNode }) {
   //                more, so a flaky database cannot unlock paid surfaces.
   //   superAdmin → false. Fails CLOSED. An unreachable check must never be
   //                mistaken for an affirmative one.
-  const [planLevel, superAdmin] = await Promise.all([
+  //   engine     → 'offline'. Which Bubaly answers the Ask Bubaly sheet; a
+  //                failed check says Bubaly is unavailable rather than taking
+  //                the whole frame down with it.
+  const [planLevel, superAdmin, bubalyEngine] = await Promise.all([
     resolveFamilyPlanLevel(supabase, ctx.active.familyId).catch((cause) => {
       console.warn('[app-frame] plan level read failed — assuming free tier', cause);
       return 0 as Awaited<ReturnType<typeof resolveFamilyPlanLevel>>;
@@ -45,6 +51,13 @@ export async function AppFrame({ children }: { children: React.ReactNode }) {
       console.warn('[app-frame] super-admin check failed — denying', cause);
       return false;
     }),
+    // Promise.resolve().then: a synchronous throw lands in the same catch.
+    Promise.resolve()
+      .then(() => resolveBubalyEngine(ctx.active.familyId))
+      .catch((cause): BubalyEngine => {
+        console.warn('[app-frame] Bubaly engine check failed — offline', cause);
+        return 'offline';
+      }),
   ]);
 
   const [{ data: members, error: membersError }, { data: prefs }, { count: unreadMessages }] = await settleAll([
@@ -98,7 +111,10 @@ export async function AppFrame({ children }: { children: React.ReactNode }) {
       initialMembers={members ?? []}
       rosterReadFailed={Boolean(membersError)}
     >
-      <AppShell>{children}</AppShell>
+      {/* Ask Bubaly from any page: Ctrl/Cmd+K, the top bar, the centre tab. */}
+      <AskBubalyProvider engine={bubalyEngine}>
+        <AppShell>{children}</AppShell>
+      </AskBubalyProvider>
       <RegisterSW />
       <NativeBootstrap />
       <PushRegistrar />

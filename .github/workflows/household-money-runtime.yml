@@ -201,7 +201,13 @@ jobs:
             docs/audit/wallet-side-table-write-check.sql \
             docs/audit/wallet-write-rls-check.sql; do
             echo "== $probe"
-            psql -X -v ON_ERROR_STOP=1 -q -f "$probe"
+            # A probe that says SKIP proved nothing; fail it, as run-probes.sh does.
+            out="$(psql -X -v ON_ERROR_STOP=1 -q -f "$probe" 2>&1)" || { printf '%s\n' "$out"; exit 1; }
+            printf '%s\n' "$out"
+            if printf '%s\n' "$out" | grep -qE 'NOTICE:.*\bSKIP(PED)?\b'; then
+              echo "::error::$probe skipped instead of checking"
+              exit 1
+            fi
           done
           out="$(psql -X -v ON_ERROR_STOP=1 -q -f docs/audit/reserved/household-money-is-a-parents-or-adults-check.sql 2>&1)"
           printf '%s\n' "$out"

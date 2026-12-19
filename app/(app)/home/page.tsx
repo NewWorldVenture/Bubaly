@@ -64,10 +64,13 @@ import { FIRST_VALUE_MILESTONE } from '@/lib/analytics/activation';
 import { birthdayCountdown } from '@/lib/moments/birthdays';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { WidgetBoundary } from '@/components/ui/widget-boundary';
+import { LinkAccountsPrompt } from '@/components/linked-accounts/link-accounts-prompt';
 import { instantCalendarBounds } from '@/lib/briefing/calendar-window';
 import { type CalendarDisplayOccurrence, readDisplayCalendarOccurrences } from '@/lib/calendar/display-occurrences';
 import { calendarConsumerKey, projectCalendarDay, projectCalendarWindow } from '@/lib/calendar/consumer-spans';
 import { readOnOpenGroceryLists } from '@/lib/services/groceries';
+import { BubalyHome } from '@/components/bubaly-home/bubaly-home';
+import { loadBubalyHome } from '@/lib/bubaly-home/load';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -168,6 +171,31 @@ const ACTIONS = [
 type Member = { id: string; display_name: string; color: string | null; role: string; birthday: string | null; user_id: string | null };
 
 type HomePageProps = { searchParams: Promise<{ view?: string | string[] }> };
+
+/** `/home?view=classic`: the dashboard below, kept unchanged while the Bubaly Bot home settles in. */
+const CLASSIC_VIEW = 'classic';
+
+/**
+ * /home. Every role lands on the Bubaly Bot home (components/bubaly-home,
+ * data from lib/bubaly-home/load.ts): a conversation first, with what needs
+ * you, today and the family around it. `?view=classic` renders `HomePage`
+ * below exactly as before.
+ *
+ * Next always passes `searchParams`, so a call with no props is a direct
+ * render, which is how this page's own tests drive it (they import the
+ * default export and call it bare). Those tests were written against the
+ * classic page and still describe it, so a bare call answers with it rather
+ * than with a page they never meant to test.
+ */
+function HomeRoute(): Promise<React.JSX.Element>;
+function HomeRoute(props: HomePageProps): Promise<React.JSX.Element>;
+async function HomeRoute(props?: Partial<HomePageProps>): Promise<React.JSX.Element> {
+  if (!props?.searchParams) return HomePage();
+  const { view } = await props.searchParams;
+  if ((Array.isArray(view) ? view[0] : view) === CLASSIC_VIEW) return HomePage({ searchParams: props.searchParams });
+  return <BubalyHome data={await loadBubalyHome()} />;
+}
+
 // Existing direct render tests call this without Next's request props.
 function HomePage(): Promise<React.JSX.Element>;
 function HomePage(props: HomePageProps): Promise<React.JSX.Element>;
@@ -611,6 +639,9 @@ async function HomePage({ searchParams }: Partial<HomePageProps> = {}) {
           boundary between them is what stops the fourteenth, meeting an
           unexpected shape, from taking the other thirteen to error.tsx —
           the failure mode the kiosk already fixed for itself. */}
+      {ctx.active.role !== 'guest' && (
+        <WidgetBoundary label="link-accounts"><LinkAccountsPrompt userId={ctx.user.id} familyId={familyId} email={ctx.user.email} /></WidgetBoundary>
+      )}
       {firstThing && <DoOneThingCard thing={firstThing} />}
       <WidgetBoundary label="outcomes"><OutcomesStrip href="/home" snapshot={outcomeSnapshot} /></WidgetBoundary>
 
@@ -960,4 +991,4 @@ function Row({ label, value, valueClass }: { label: string; value: string; value
   );
 }
 
-export default HomePage;
+export default HomeRoute;

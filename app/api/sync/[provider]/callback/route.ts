@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServiceClient } from '@/lib/supabase/server';
 import { getAdapter } from '@/lib/sync/registry';
-import { AccountConnectedElsewhereError, connectAccount } from '@/lib/sync/accounts';
+import { AccountAlreadyLinkedError, AccountConnectedElsewhereError, connectAccount } from '@/lib/sync/accounts';
 import { hasEncryptionKey } from '@/lib/sync/crypto';
 import { syncOAuthStateCookie, syncOAuthStatePath, verifySyncOAuthState } from '@/lib/sync/oauth-state';
 import type { SyncProviderEnum } from '@/lib/database.types';
 import { finishOnboardingCalendarOAuth } from '@/lib/services/onboarding-calendar/oauth';
 import { calendarContinuationCookie } from '@/lib/onboarding/calendar-state';
 import { logSyncAudit } from '@/lib/sync/audit';
+import { finishLinkedAccountOAuth, isLinkedAccountCallback } from '@/lib/linked-accounts/oauth';
 
 // Provider-generic OAuth callback (R9): exchanges the code via the registry
 // adapter, resolves the account identity, and stores everything (tokens
@@ -17,6 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
   const url = new URL(req.url);
   const origin = req.nextUrl.origin;
   const { provider: raw } = await params;
+  if (raw === 'microsoft' && isLinkedAccountCallback(req, raw)) return finishLinkedAccountOAuth(req, 'microsoft');
   if (raw === 'microsoft' && (req.cookies.has(calendarContinuationCookie(raw)) || req.nextUrl.searchParams.get('state')?.startsWith('onboarding.'))) return finishOnboardingCalendarOAuth(req, 'microsoft');
   const provider = raw as SyncProviderEnum;
   const back = (q: string) => NextResponse.redirect(new URL(`/dashboard/sync/accounts/${raw}?${q}`, origin));
@@ -71,6 +73,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
     // Said plainly: a generic failure left the user retrying a connect that
     // can only succeed once the account is disconnected in the other family.
     if (err instanceof AccountConnectedElsewhereError) return redirect('error=connected_elsewhere');
+    if (err instanceof AccountAlreadyLinkedError) return redirect('error=already_linked');
     console.error(`${provider} sync callback error:`, err);
     return redirect('error=connect_failed');
   }

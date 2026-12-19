@@ -4,6 +4,7 @@ import { createServiceClient } from '@/lib/supabase/server';
 import { getRefreshToken } from '@/lib/sync/accounts';
 import { revokeToken } from '@/lib/sync/providers/google';
 import { logSyncAudit } from '@/lib/sync/audit';
+import { readLinkedMarker } from '@/lib/linked-accounts/purposes';
 
 // Revokes the Google grant and removes the connected account (cascades tokens,
 // connections, and external mappings). Imported calendars/events are kept.
@@ -20,9 +21,9 @@ export async function POST(req: NextRequest) {
   // revoked and nothing was deleted. Of every sentence in this product that is
   // the one that must not be said falsely: the member's next move after reading
   // it is to stop thinking about the grant.
-  const { data: accounts, error: readError } = await admin
+  const { data: allAccounts, error: readError } = await admin
     .from('sync_accounts')
-    .select('id')
+    .select('id, metadata')
     .eq('family_id', ctx.active.familyId)
     .eq('provider', 'google')
     .eq('user_id', ctx.user.id);
@@ -32,6 +33,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(
       new URL('/dashboard/sync/accounts/google?error=disconnect_failed', req.nextUrl.origin), 303);
   }
+
+  // Read-only linked accounts (/dashboard/linked-accounts) are unlinked one by
+  // one on their own page; turning two-way sync off must not take them too.
+  const accounts = (allAccounts ?? []).filter((a) => !readLinkedMarker(a.metadata));
 
   // Revocation is best effort; saying it happened is not. Seeded from the
   // COUNT, not from `true`: with no rows nothing was revoked, and an empty

@@ -215,18 +215,16 @@ describe('saveDashboardLayoutAction: a member saves their own layout, within the
     await expect(saveDashboardLayoutAction({ featureKeys: ['calendar'] })).resolves.toEqual({ ok: true });
   });
 
-  it('ACTION-6DDA408B62AE a feature above the family\'s plan is refused for every role, and nothing is written', async () => {
-    for (const role of ROLES) {
-      signedInAs(role);
-      const before = snapshot();
-      await expect(saveDashboardLayoutAction({ featureKeys: ['command_center'] }), role)
-        .resolves.toEqual({ ok: false, error: 'Command Center requires an upgrade.' });
-      expect(snapshot(), role).toEqual(before);
-    }
+  // One plan (Dec 2026): a Family Basic household has every dashboard feature.
+  it('ACTION-6DDA408B62AE one plan: a Family+ feature is saved for a Family Basic household', async () => {
+    signedInAs('parent');
+    await expect(saveDashboardLayoutAction({ featureKeys: ['command_center'] })).resolves.toEqual({ ok: true });
+    expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER.parent)[0]?.feature_keys).toEqual(['command_center']);
   });
 
-  it('ACTION-6DDA408B62AE a basic feature is refused to a free household, and allowed once a super admin is the caller', async () => {
+  it('ACTION-6DDA408B62AE a basic feature is refused to a household whose trial ended unpaid, and allowed once a super admin is the caller', async () => {
     db.replace('subscriptions', db.table('subscriptions').filter((s) => s.family_id !== FAMILY_A));
+    Object.assign(db.table('families').find((f) => f.id === FAMILY_A)!, { trial_ends_at: '2026-01-01T00:00:00Z' });
     signedInAs('parent');
     await expect(saveDashboardLayoutAction({ featureKeys: ['goals'] }))
       .resolves.toEqual({ ok: false, error: 'Goals requires an upgrade.' });
@@ -318,12 +316,9 @@ describe('saveFamilyDefaultLayoutAction: only a manager sets the family default'
     expect(snapshot()).toEqual(before);
   });
 
-  it('ACTION-189AB85FF7FB a parent may not put a feature above the plan in the family default', async () => {
+  it('ACTION-189AB85FF7FB one plan: a parent of a Family Basic household may put a Family+ feature in the family default', async () => {
     signedInAs('parent');
-    const before = snapshot();
-    await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] }))
-      .resolves.toEqual({ ok: false, error: 'Command Center requires an upgrade.' });
-    expect(snapshot()).toEqual(before);
+    await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] })).resolves.toEqual({ ok: true });
   });
 
   it('ACTION-189AB85FF7FB a signed-out caller is sent to login and nothing is written', async () => {

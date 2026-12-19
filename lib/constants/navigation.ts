@@ -263,22 +263,18 @@ export const ADMIN_NAV: NavItem[] = [
 ];
 
 /**
- * Bottom tab bar on mobile web — 5 tabs: Home | Assistant | Capture | Inbox | Profile.
- * The Capture tab (index 2) is rendered as a raised FAB by the AppShell.
- * CAPTURE_TAB_INDEX marks which tab gets the special treatment.
+ * The plain links of the phone's bottom tab bar (below lg). The AppShell draws
+ * them either side of the raised centre Bubaly button and ends the bar with a
+ * More button that opens the full navigation drawer:
+ *   Home | Calendar | (Bubaly) | Lists | More
+ * See lib/navigation/shell-nav.ts. Capture, Inbox, Services and the classic
+ * assistant, which used to be tabs, are under More (and in the Ask Bubaly sheet).
  */
 export const MOBILE_TABS: NavItem[] = [
   { href: '/home', label: 'Home', icon: Home, minLevel: 0 },
-  { href: '/dashboard/assistant', label: 'Assistant', icon: Sparkles, minLevel: 0 },
-  { href: '/capture', label: 'Capture', icon: Plus, minLevel: 0 },
-  { href: '/dashboard/inbox', label: 'Inbox', icon: Inbox, minLevel: 0 },
-  // Profile moved to the top-bar avatar menu; the 5th tab is now the Services
-  // hub (the full categorized catalog). See app/(app)/services.
-  { href: '/services', label: 'Services', icon: LayoutGrid, minLevel: 0 },
+  { href: '/dashboard/calendar', label: 'Calendar', icon: Calendar, minLevel: 0 },
+  { href: '/dashboard/todos', label: 'Tasks', icon: ListChecks, minLevel: 0 },
 ];
-
-/** Index of the special Capture tab in MOBILE_TABS (rendered as a raised FAB). */
-export const CAPTURE_TAB_INDEX = 2;
 
 /**
  * Curated PRIMARY desktop sidebar for the **Free tier** — a calm, focused set of

@@ -39,7 +39,7 @@ export default async function CalendarPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('dashboardSocialCalendar.contentCalendar')}</h2>
         {canCompose && (
-          <Link href="/dashboard/social/content-studio/new" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg">
+          <Link href="/dashboard/social/content-studio/new" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
             <PenSquare className="h-4 w-4" /> {t('dashboardSocialCalendar.scheduleAPost')}
           </Link>
         )}

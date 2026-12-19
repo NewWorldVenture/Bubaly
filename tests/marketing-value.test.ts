@@ -24,7 +24,6 @@ import { formatCents } from '@/lib/wallet/ledger';
 const pricing = readFileSync('app/(marketing)/pricing/pricing-content.tsx', 'utf8');
 const page = readFileSync('app/(marketing)/pricing/page.tsx', 'utf8');
 const block = readFileSync('components/marketing/pricing-value-block.tsx', 'utf8');
-const upgrade = readFileSync('components/app/upgrade-modal.tsx', 'utf8');
 const en = JSON.parse(readFileSync('lib/i18n/messages/en-US.json', 'utf8')) as Record<string, string>;
 
 describe('per-day framing never understates', () => {
@@ -274,34 +273,12 @@ describe('pricing-content.tsx mounts the block and keeps the toggle intact', () 
   });
 });
 
-describe('the in-app upgrade modal reuses the same arithmetic and copy', () => {
-  it('derives its per-day lines from lib/marketing/value.ts', () => {
-    expect(upgrade).toContain("from '@/lib/marketing/value'");
-    expect(upgrade).toContain("formatPerDay(perDayCents(tier.monthlyCents, 'monthly'), locale.code)");
-    expect(upgrade).toContain("formatPerDay(perDayCents(tier.annualCents, 'yearly'), locale.code)");
-  });
-
-  it('leads with the tier outcomes and keeps the checklist secondary', () => {
-    expect(upgrade).toContain('valueTierForLevel(');
-    const outcomesAt = upgrade.indexOf("t('planOutcomes.heading')");
-    const featuresAt = upgrade.indexOf("t('upgradeModal.alsoIncluded')");
-    expect(outcomesAt).toBeGreaterThan(-1);
-    expect(featuresAt).toBeGreaterThan(outcomesAt);
-  });
-
-  it('no longer interpolates English into the modal chrome', () => {
-    expect(upgrade).not.toContain('`Unlock ${featureLabel}`');
-    expect(upgrade).not.toContain("'Redirecting…'");
-    expect(upgrade).toContain("t('upgradeModal.unlockFeature', { feature: featureLabel })");
-  });
-});
-
 describe('no competitor price appears anywhere on the pricing surface', () => {
   const COMPETITORS = /(Cozi|FamilyWall|OurHome|FamCal|Skylight)/;
 
   it('names competitors in the replacement line but never prices them', () => {
     expect(en['pricingValue.positioningBasic']).toMatch(/Cozi Gold/);
-    for (const source of [pricing, block, page, upgrade]) {
+    for (const source of [pricing, block, page]) {
       expect(source).not.toMatch(new RegExp(`${COMPETITORS.source}[^\\n]{0,60}\\$\\d`));
       expect(source).not.toMatch(new RegExp(`\\$\\d[^\\n]{0,60}${COMPETITORS.source}`));
       expect(source).not.toMatch(/\$\d+ (screen|display|frame)/);

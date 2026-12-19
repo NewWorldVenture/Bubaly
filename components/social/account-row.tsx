@@ -55,7 +55,7 @@ export function AccountRow({
             if (!result.ok) toastError(result.error ?? t('globalError.somethingWentWrong'));
           } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); }
         })}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2 text-xs text-muted hover:text-danger disabled:opacity-60"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-2 text-xs text-muted hover:text-danger disabled:opacity-60 coarse:min-h-11"
       >
         {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Unplug className="h-3.5 w-3.5" />} {t('accountRow.disconnect')}
       </button>}

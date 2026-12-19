@@ -46,17 +46,18 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 30
+    # Only the project ref (and the URL built from it) is job-level. The
+    # account-wide access token and the production keys go only to the steps
+    # whose scripts read them, so the install and the static audits hold
+    # neither, and the remote checks never hold the access token.
     env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       NEXT_PUBLIC_SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
-      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SUPABASE_TELEMETRY_DISABLED: '1'
       DO_NOT_TRACK: '1'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
 
@@ -69,7 +70,7 @@ jobs:
           echo "::error::Automatic migrations are held by supabase/config.toml. Generic production apply is disabled; use only a separately reviewed forward release."
           exit 1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -81,6 +82,10 @@ jobs:
 
       - name: Validate production credentials
         shell: bash
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           set -euo pipefail
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo "Missing SUPABASE_ACCESS_TOKEN repository/environment secret."; exit 1; }
@@ -89,15 +94,11 @@ jobs:
           test -n "$SUPABASE_ANON_KEY" || { echo "Missing SUPABASE_ANON_KEY repository/environment secret."; exit 1; }
           echo "Supabase production credentials are present."
 
-      # Package install scripts never need production credentials, so this
-      # step blanks the job-level secrets rather than hand them to every
-      # dependency's postinstall.
+      # Later steps run with production credentials, so no dependency's
+      # install script runs at all (it could plant code they execute). This
+      # step itself holds no secret.
       - name: Install dependencies
-        run: npm ci
-        env:
-          SUPABASE_ACCESS_TOKEN: ''
-          SUPABASE_SERVICE_ROLE_KEY: ''
-          SUPABASE_ANON_KEY: ''
+        run: npm ci --ignore-scripts
 
       - name: Audit migration ledger
         run: npm run db:audit:migrations
@@ -110,15 +111,19 @@ jobs:
 
       - name: Link production project
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
 
       - name: Verify remote migration ledger
         shell: bash
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: node scripts/audit-production-migration-state.mjs --enforce-history
 
       - name: Retain metadata-only migration audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: production-schema-audit
           path: .next/production-schema-audit.json
@@ -133,38 +138,62 @@ jobs:
 
       - name: Apply ordered migrations
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase db push --yes
 
       - name: Verify household module schema
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: npm run db:audit:schema
 
       - name: Backfill and enforce media provenance
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:backfill:provenance -- --apply
 
       - name: Backfill canonical marketing pages
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:backfill:pages -- --apply
 
       - name: Backfill blog image provenance
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:backfill:image-provenance -- --apply
 
       - name: Reconcile canonical SEO and AEO coverage
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:backfill:coverage -- --apply
 
       - name: Verify platform schema
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:verify:remote
 
       - name: Verify public and private access boundaries
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: npm run marketing:verify:public:remote
 
       - name: Verify media provenance and uniqueness
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:verify:assets:remote
 
       - name: Verify SEO and AEO coverage
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:verify:coverage:remote
 
       - name: Report marketing runtime readiness
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run marketing:verify:runtime:remote

@@ -124,6 +124,10 @@ export function LifeEventsModule({
     return m;
   }, [items]);
   const activePlans = (plans ?? []).filter((p) => p.status !== 'archived');
+  // The server leaves out a transition whose playbook is already running
+  // (detectLifeEvents' activePlanKeys), but it worked that out before this
+  // page started one: the same rule, over the plans as this page now has them.
+  const offered = suggestions.filter((s) => !(plans ?? []).some((p) => p.status === 'active' && p.template_key === s.templateKey));
   // A guest views the household and does not plan in it: launchLifeEventAction
   // refuses one, so Start is not offered (household-roles N4-R1); nor, since
   // the plan status, the checklist tick and the facts' actions refuse one too,
@@ -257,7 +261,7 @@ export function LifeEventsModule({
           Proposals derived on the server from the family's OWN rows — a term
           date, a pet added this week, a project still at the planning stage.
           Each one says why, so it reads as an offer rather than a guess. */}
-      {(suggestionsUnavailable || suggestions.length > 0) && (
+      {(suggestionsUnavailable || offered.length > 0) && (
         <section className="space-y-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             <CalendarClock className="h-4 w-4 text-brand-text" /> {tr('lifeEvents.comingUp')}
@@ -268,7 +272,7 @@ export function LifeEventsModule({
             <ErrorState message={tr('lifeEventsModule.couldNotWorkOutWhatIsComingUp')} onRetry={() => window.location.reload()} />
           ) : (
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {suggestions.map((s) => {
+              {offered.map((s) => {
                 const template = LIFE_EVENT_TEMPLATES.find((t) => t.key === s.templateKey);
                 const Icon = TEMPLATE_ICON[template?.icon ?? ''] ?? Sparkles;
                 return (

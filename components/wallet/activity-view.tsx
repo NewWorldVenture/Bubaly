@@ -81,7 +81,7 @@ export function WalletActivityView({ rows, childOptions }: { rows: Row[]; childO
             type="button"
             onClick={downloadStatement}
             disabled={filtered.length === 0}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm font-medium hover:bg-elevated disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface/60 px-3 text-sm font-medium hover:bg-elevated disabled:opacity-50 coarse:min-h-11"
             aria-label={tr('activity.downloadStatementAsCsv')}
           >
             <Download className="h-4 w-4" /> {tr('activity.statement')}

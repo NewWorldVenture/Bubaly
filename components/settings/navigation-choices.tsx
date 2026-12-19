@@ -16,13 +16,13 @@
 // choice about what this screen offers, not about what it is allowed to destroy.
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, ArrowDown, Plus, X, RotateCcw, Compass, Check, ChevronDown, Lock, EyeOff } from 'lucide-react';
+import { ArrowUp, ArrowDown, Plus, X, RotateCcw, Compass, Check, ChevronDown, EyeOff } from 'lucide-react';
 import {
   NAV_CATALOG, ALL_SERVICES_BY_HREF, ALL_SERVICES_KEYS, DEFAULT_SIDEBAR_NAV_KEYS,
   NAV_CHILD_CATALOG_BY_PARENT, NAV_CHILD_KEYS_BY_PARENT, isNavItemVisibleToRole, type NavItem,
 } from '@/lib/constants/navigation';
 import { isManager } from '@/lib/constants/roles';
-import { featureAccessByTier, type FeatureAccess } from '@/lib/features/tiers';
+import { isHiddenInNav } from '@/lib/features/tiers';
 import { useApp } from '@/components/app/app-context';
 import {
   resolveNavKeys, sanitizeNavKeys, resolveChildKeys, sanitizeChildMap, MAX_SIDEBAR_NAV,
@@ -53,7 +53,7 @@ export function NavigationChoices() {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
   const askConfirm = useConfirm();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
 
   // Seed from the localStorage cache for an instant render, then reconcile with
@@ -115,13 +115,14 @@ export function NavigationChoices() {
   }, []);
 
   // What the rail will do with a pin (free-tier-sidebar.tsx primaryNav: role
-  // first, then this href's admin tier against the family's plan). Shown here,
-  // never applied: a pin the rail locks or hides is still part of the saved
-  // layout this screen edits, so it stays listed — dropping it from the list
-  // would delete it on the next save — and is marked for what the rail does.
-  function railAccess(item: NavItem): FeatureAccess {
+  // first, then whether an admin switched the feature Off; one plan includes
+  // everything, so nothing is locked). Shown here, never applied: a pin the
+  // rail hides is still part of the saved layout this screen edits, so it stays
+  // listed — dropping it from the list would delete it on the next save — and
+  // is marked for what the rail does.
+  function railAccess(item: NavItem): 'visible' | 'hidden' {
     if (!isNavItemVisibleToRole(item, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' })) return 'hidden';
-    return featureAccessByTier(featureTiers[item.href], planLevel, isSuperAdmin);
+    return isHiddenInNav(featureTiers[item.href], isSuperAdmin) ? 'hidden' : 'visible';
   }
 
   const items = useMemo(
@@ -293,9 +294,7 @@ export function NavigationChoices() {
                   <p className="truncate text-sm font-medium">{item.label}</p>
                   {access !== 'visible' && (
                     <p className="flex items-center gap-1 text-xs text-muted">
-                      {access === 'locked'
-                        ? <><Lock className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.notInYourPlanShowsLocked')}</>
-                        : <><EyeOff className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.unavailableNotShownInSidebar')}</>}
+                      <EyeOff className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.unavailableNotShownInSidebar')}
                     </p>
                   )}
                   {hasGroup && (
@@ -308,15 +307,15 @@ export function NavigationChoices() {
                 </div>
                 <div className="flex items-center gap-0.5">
                   <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || locked}
-                    aria-label={t('itemAction.moveUp', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30">
+                    aria-label={t('itemAction.moveUp', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30 coarse:min-h-11 coarse:min-w-11">
                     <ArrowUp className="h-4 w-4" />
                   </button>
                   <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1 || locked}
-                    aria-label={t('itemAction.moveDown', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30">
+                    aria-label={t('itemAction.moveDown', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30 coarse:min-h-11 coarse:min-w-11">
                     <ArrowDown className="h-4 w-4" />
                   </button>
                   <button type="button" onClick={() => remove(item.href)} disabled={items.length <= 1 || locked}
-                    aria-label={t('itemAction.remove', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30">
+                    aria-label={t('itemAction.remove', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30 coarse:min-h-11 coarse:min-w-11">
                     <X className="h-4 w-4" />
                   </button>
                 </div>
@@ -334,11 +333,11 @@ export function NavigationChoices() {
                           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-elevated text-muted"><kid.icon className="h-3.5 w-3.5" /></span>
                           <span className="min-w-0 flex-1 truncate text-sm">{kid.label}</span>
                           <button type="button" onClick={() => moveChild(item.href, ki, -1)} disabled={ki === 0 || locked}
-                            aria-label={t('itemAction.moveUp', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
+                            aria-label={t('itemAction.moveUp', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30 coarse:min-h-11 coarse:min-w-11"><ArrowUp className="h-3.5 w-3.5" /></button>
                           <button type="button" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || locked}
-                            aria-label={t('itemAction.moveDown', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
+                            aria-label={t('itemAction.moveDown', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30 coarse:min-h-11 coarse:min-w-11"><ArrowDown className="h-3.5 w-3.5" /></button>
                           <button type="button" onClick={() => removeChild(item.href, kid.href)} disabled={locked}
-                            aria-label={t('itemAction.remove', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30"><X className="h-3.5 w-3.5" /></button>
+                            aria-label={t('itemAction.remove', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30 coarse:min-h-11 coarse:min-w-11"><X className="h-3.5 w-3.5" /></button>
                         </li>
                       ))}
                     </ul>

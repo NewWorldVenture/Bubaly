@@ -209,7 +209,7 @@ export function MovingWorkspace() {
     return (
       <li className={cn('flex items-center gap-3 rounded-xl border px-3 py-2', t.status === 'done' ? 'border-border/60 bg-surface/30' : overdue ? 'border-rose-500/30 bg-rose-500/5' : 'border-border bg-surface/60')}>
         <button onClick={() => setTaskStatus(t, t.status === 'done' ? 'todo' : 'done')} disabled={readOnly} aria-label={t.status === 'done' ? `Reopen ${t.title}` : `Complete ${t.title}`}
-          className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full border coarse:h-8 coarse:w-8', t.status === 'done' ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border hover:border-brand')}>
+          className={cn('grid h-6 w-6 shrink-0 place-items-center rounded-full border touch-hit-44', t.status === 'done' ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border hover:border-brand')}>
           {t.status === 'done' && <Check className="h-3.5 w-3.5" />}
         </button>
         <span className="text-base" aria-hidden>{meta.emoji}</span>

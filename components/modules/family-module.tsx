@@ -22,6 +22,8 @@ import { PageHeader } from '@/components/app/page-header';
 import { cn } from '@/lib/utils/cn';
 import { MANAGER_ROLES, assignableMemberRoles, canRemoveMember, rolesForAKidLogin, type MemberRole } from '@/lib/constants/roles';
 import type { Tables } from '@/lib/database.types';
+import { planLevel as planLevelOf, planName as planNameOf } from '@/lib/constants/plans';
+import { SINGLE_PLAN } from '@/lib/constants/single-plan';
 import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 import { useFamilyClock, useFormat, type FamilyClock, useFamilyCalendarToday } from '@/components/i18n/use-format';
 import type { Format } from '@/lib/utils/format';
@@ -65,9 +67,6 @@ const fmtRelDayWith = (format: Format, clock: FamilyClock) => (iso: string): str
   if (day === clock.wallKey(clock.addDays(clock.wallToday(), 1))) return 'Tomorrow';
   return format.fmtDate(iso, 'MMM d');
 };
-function planLabel(level: number): string {
-  return level >= 2 ? 'Family+' : level === 1 ? 'Family Basic' : 'Free';
-}
 function shortLocation(address: string | null): string | null {
   if (!address) return null;
   const parts = address.split(',').map((p) => p.trim()).filter(Boolean);
@@ -86,7 +85,7 @@ export function FamilyModule() {
   const fmtDate = (iso: string): string => format.fmtDate(iso, 'MMM d, yyyy');
   const t = useTranslations();
   const plural = usePlural();
-  const { familyId, userId, role, members, refreshMembers, planLevel } = useApp();
+  const { familyId, userId, role, members, refreshMembers } = useApp();
   const { success, error: toastError } = useToast();
   const canManage = MANAGER_ROLES.includes(role);
 
@@ -194,7 +193,9 @@ export function FamilyModule() {
 
   const famName = family?.name ?? 'Your Family';
   const location = shortLocation(family?.address ?? null);
-  const planName = sub?.plan ? prettyPlan(sub.plan) : planLabel(planLevel);
+  // One plan: every family has every feature, so the badge names the plan
+  // (the paid subscription's own name, else the one plan's), never a tier.
+  const planName = sub?.plan && planLevelOf(sub.plan) > 0 ? planNameOf(sub.plan) : SINGLE_PLAN.name;
 
   async function copyCode() {
     if (!family?.family_code) return;
@@ -230,11 +231,9 @@ export function FamilyModule() {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold">{famName}</h2>
-                {planLevel > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-semibold text-brand-text">
-                    <Sparkles className="h-3 w-3" /> {planName}
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-semibold text-brand-text">
+                  <Sparkles className="h-3 w-3" /> {planName}
+                </span>
               </div>
               <p className="mt-0.5 text-sm text-muted">
                 {activeMembers.length} {t('family.member')}{activeMembers.length === 1 ? '' : 's'}{location ? ` · ${location}` : ''}
@@ -272,7 +271,7 @@ export function FamilyModule() {
                   <div key={m.id} className="group relative flex flex-col items-center gap-1.5 rounded-2xl border border-border bg-surface/20 p-4 text-center">
                     {canManage && !isLastManager(m) && (
                       <div className="absolute right-1.5 top-1.5">
-                        <button onClick={() => setMenuId(menuId === m.id ? null : m.id)} aria-label={t('itemAction.manage', { name: m.display_name })} className="grid h-6 w-6 place-items-center rounded-lg text-muted opacity-100 sm:opacity-0 transition hover:bg-elevated sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100">
+                        <button onClick={() => setMenuId(menuId === m.id ? null : m.id)} aria-label={t('itemAction.manage', { name: m.display_name })} className="grid h-6 w-6 place-items-center rounded-lg text-muted opacity-100 sm:opacity-0 transition hover:bg-elevated sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100 coarse:min-h-11 coarse:min-w-11">
                           <MoreHorizontal className="h-4 w-4" />
                         </button>
                         {menuId === m.id && (
@@ -407,7 +406,7 @@ export function FamilyModule() {
                 <p className="truncate text-sm font-semibold">{family?.family_code ?? '—'}</p>
               </div>
               {family?.family_code && (
-                <button onClick={copyCode} aria-label={t('family.copyFamilyCode')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg"><Copy className="h-4 w-4" /></button>
+                <button onClick={copyCode} aria-label={t('family.copyFamilyCode')} className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11"><Copy className="h-4 w-4" /></button>
               )}
             </div>
           </div>
@@ -501,14 +500,6 @@ export function FamilyModule() {
       </Modal>
     </div>
   );
-}
-
-function prettyPlan(plan: string): string {
-  const p = plan.toLowerCase();
-  if (p.includes('plus')) return 'Family+';
-  if (p.includes('basic') || p.includes('family')) return 'Family Basic';
-  if (p === 'free') return 'Free';
-  return plan.charAt(0).toUpperCase() + plan.slice(1);
 }
 
 function InfoRow({ icon: Icon, tint, label, value, sub }: { icon: typeof Users; tint: string; label: string; value: string; sub?: string }) {

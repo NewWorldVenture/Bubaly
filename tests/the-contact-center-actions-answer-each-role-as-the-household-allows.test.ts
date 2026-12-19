@@ -93,14 +93,18 @@ function signedOut() {
   mocks.requireUserContext.mockRejectedValue(new Error('NEXT_REDIRECT /login'));
 }
 
-/** Household A on `plan`; household B always on Family+. */
-function seed(plan: 'plus' | 'basic' = 'plus') {
+/**
+ * Household A on `plan` ('lapsed': its trial ended unpaid, no subscription);
+ * household B always on Family+. One plan (Dec 2026): a Basic household has
+ * the Contact Center too; only a household locked out of Bubaly is refused.
+ */
+function seed(plan: 'plus' | 'basic' | 'lapsed' = 'plus') {
   db.seed('families', [
-    { id: FAMILY_A, trial_ends_at: null, closed_at: null },
+    { id: FAMILY_A, trial_ends_at: plan === 'lapsed' ? '2026-01-01T00:00:00Z' : null, closed_at: null },
     { id: FAMILY_B, trial_ends_at: null, closed_at: null },
   ]);
   db.seed('subscriptions', [
-    { id: 'sub-a', family_id: FAMILY_A, plan, status: 'active', current_period_end: '2099-01-01T00:00:00Z' },
+    ...(plan === 'lapsed' ? [] : [{ id: 'sub-a', family_id: FAMILY_A, plan, status: 'active', current_period_end: '2099-01-01T00:00:00Z' }]),
     { id: 'sub-b', family_id: FAMILY_B, plan: 'plus', status: 'active', current_period_end: '2099-01-01T00:00:00Z' },
   ]);
   db.seed('family_contact_channels', [
@@ -183,8 +187,8 @@ describe('assignEmailAction is a parent\'s, on Family+', () => {
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it('ACTION-94F23566076E a parent on Family Basic is refused and nothing is written', async () => {
-    seed('basic');
+  it('ACTION-94F23566076E a parent whose trial ended unpaid is refused and nothing is written', async () => {
+    seed('lapsed');
     signedInAs(PARENT);
     const before = writable();
     await expect(assignEmailAction('rivera-family')).resolves.toEqual({ ok: false, error: PLAN_REQUIRED });
@@ -240,8 +244,8 @@ describe('provisionNumberAction is a parent\'s, on Family+', () => {
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it('ACTION-FD08ADD85C8A a parent on Family Basic is refused and nothing is written', async () => {
-    seed('basic');
+  it('ACTION-FD08ADD85C8A a parent whose trial ended unpaid is refused and nothing is written', async () => {
+    seed('lapsed');
     signedInAs(PARENT);
     const before = writable();
     await expect(provisionNumberAction('415')).resolves.toEqual({ ok: false, error: PLAN_REQUIRED });
@@ -280,8 +284,8 @@ describe('updateConciergeAction is a parent\'s, on Family+', () => {
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it('ACTION-E698D59FDBA3 a parent on Family Basic is refused and nothing is written', async () => {
-    seed('basic');
+  it('ACTION-E698D59FDBA3 a parent whose trial ended unpaid is refused and nothing is written', async () => {
+    seed('lapsed');
     signedInAs(PARENT);
     const before = writable();
     await expect(updateConciergeAction(input)).resolves.toEqual({ ok: false, error: PLAN_REQUIRED });
@@ -319,8 +323,8 @@ describe('setMessageStatusAction is a manager\'s, on Family+', () => {
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
-  it('ACTION-183CAA85923F a parent on Family Basic is refused and nothing is written', async () => {
-    seed('basic');
+  it('ACTION-183CAA85923F a parent whose trial ended unpaid is refused and nothing is written', async () => {
+    seed('lapsed');
     signedInAs(PARENT);
     const before = writable();
     await expect(setMessageStatusAction(A_MESSAGE, 'read')).resolves.toEqual({ ok: false, error: PLAN_REQUIRED });

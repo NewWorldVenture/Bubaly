@@ -219,7 +219,7 @@ export async function assertAIAccess(
     };
   }
 
-  return meterMonthlyAllowance({ db: opts.db, familyId, planLevel, superAdmin, now: opts.now ?? new Date() });
+  return meterMonthlyAllowance({ db: opts.db, familyId, planLevel, allowanceLevel: plan.allowanceLevel, superAdmin, now: opts.now ?? new Date() });
 }
 
 /**
@@ -250,20 +250,25 @@ export async function assertAIAllowance(
   const superAdmin = isSuperAdminEmail(ctx.user.email);
   const plan = await familyPlanLevel(opts.db, familyId, superAdmin);
   if (!plan.ok) return plan;
-  return meterMonthlyAllowance({ db: opts.db, familyId, planLevel: plan.planLevel, superAdmin, now: opts.now ?? new Date() });
+  return meterMonthlyAllowance({ db: opts.db, familyId, planLevel: plan.planLevel, allowanceLevel: plan.allowanceLevel, superAdmin, now: opts.now ?? new Date() });
 }
 
 /** The one sentence a closed account is refused with, here and by the bearer context's refusal below. */
 const ACCOUNT_CLOSED_MESSAGE = 'This Bubaly account is closed. Reopen it to continue.';
 
-/** The family's plan level, or the refusal for a lapsed trial, a closed account or a plan that cannot be read. */
+/**
+ * The family's plan level and the level its AI quota is metered at, or the
+ * refusal for a lapsed trial, a closed account or a plan that cannot be read.
+ * With one plan every unlocked family is at the top level; `allowanceLevel`
+ * keeps the capped quota for a family that pays nothing (cost protection).
+ */
 async function familyPlanLevel(
   db: DB,
   familyId: string,
   superAdmin: boolean,
-): Promise<{ ok: true; planLevel: number } | AIAccessDenial> {
+): Promise<{ ok: true; planLevel: number; allowanceLevel: number } | AIAccessDenial> {
   try {
-    if (superAdmin) return { ok: true, planLevel: 2 };
+    if (superAdmin) return { ok: true, planLevel: 2, allowanceLevel: 2 };
     const entitlement = await resolveFamilyEntitlement(db, familyId);
     // A trial that ended unpaid is level 0 like Free, but it is not Free: it
     // gets no allowance at all. The (app) layout's paywall is not in front of
@@ -274,22 +279,24 @@ async function familyPlanLevel(
         ok: false, status: 403, code: locked, needLevel: 1,
         error: locked === 'account_closed'
           ? ACCOUNT_CLOSED_MESSAGE
-          : 'Your free trial has ended. Choose Family Basic or Family+ to keep using Bubaly.',
+          : 'Your free trial has ended. Subscribe to Bubaly to keep using it.',
       };
     }
-    return { ok: true, planLevel: entitlement.effectiveLevel };
+    // computeEntitlement always sets allowanceLevel; an Entitlement made without
+    // one (a stand-in) is metered at its plan level, as before one plan.
+    return { ok: true, planLevel: entitlement.effectiveLevel, allowanceLevel: entitlement.allowanceLevel ?? entitlement.effectiveLevel };
   } catch (error) {
     console.error('[ai-access] plan level read failed', error);
     return { ok: false, status: 403, code: 'unavailable', error: 'Bubaly could not confirm your plan right now. Try again in a moment.' };
   }
 }
 
-/** The plan level's monthly allowance against this month's count; a count that cannot be read refuses. */
+/** The quota level's monthly allowance against this month's count; a count that cannot be read refuses. */
 async function meterMonthlyAllowance(
-  opts: { db: DB; familyId: string; planLevel: number; superAdmin: boolean; now: Date },
+  opts: { db: DB; familyId: string; planLevel: number; allowanceLevel: number; superAdmin: boolean; now: Date },
 ): Promise<AIAccess> {
-  const { familyId, planLevel, superAdmin, now } = opts;
-  const level = (planLevel >= 2 ? 2 : planLevel >= 1 ? 1 : 0) as 0 | 1 | 2;
+  const { familyId, planLevel, allowanceLevel, superAdmin, now } = opts;
+  const level = (allowanceLevel >= 2 ? 2 : allowanceLevel >= 1 ? 1 : 0) as 0 | 1 | 2;
   const allowance = superAdmin ? null : AI_MONTHLY_ALLOWANCE[level];
   if (allowance === null) return { ok: true, planLevel, monthlyUsed: null, monthlyAllowance: null };
 
@@ -371,7 +378,7 @@ export async function withinAIAllowance(ctx: UserContext, db: DB): Promise<boole
 export async function assertFamilyAIAllowance(db: DB, familyId: string, now: Date = new Date()): Promise<AIAccess> {
   const plan = await familyPlanLevel(db, familyId, false);
   if (!plan.ok) return plan;
-  return meterMonthlyAllowance({ db, familyId, planLevel: plan.planLevel, superAdmin: false, now });
+  return meterMonthlyAllowance({ db, familyId, planLevel: plan.planLevel, allowanceLevel: plan.allowanceLevel, superAdmin: false, now });
 }
 
 /**

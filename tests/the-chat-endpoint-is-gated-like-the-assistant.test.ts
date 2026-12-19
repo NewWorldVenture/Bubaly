@@ -137,13 +137,12 @@ describe('refused before the model, as /api/ai refuses', () => {
     expect(isAIConfigured).not.toHaveBeenCalled();
   });
 
-  it('a Free family when the admin raised the assistant to Basic, before the rate limiter', async () => {
+  it('not a Free family when the admin raised the assistant to Basic: one plan (Dec 2026), only its monthly quota still counts', async () => {
     state.overrides = { 'ai-assistant': 'basic' };
     const res = await chat();
-    expect(res.status).toBe(403);
-    expect(await res.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
-    expect(rateLimitDb).not.toHaveBeenCalled();
-    expect(isAIConfigured).not.toHaveBeenCalled();
+    expect(res.status).toBe(503);
+    expect(isAIConfigured).toHaveBeenCalledTimes(1);
+    expect(countCalls).toEqual(['count_family_ai_requests_month']);
   });
 
   it('a closed family', async () => {

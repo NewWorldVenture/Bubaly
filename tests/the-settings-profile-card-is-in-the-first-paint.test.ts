@@ -163,10 +163,10 @@ describe('the settings page draws the profile card in its first paint', () => {
     expect(touched.filter((table) => table.startsWith('crm_'))).toEqual([]);
   });
 
-  it('does not ask for the whole user context: two more reads a load, and a family provisioned during a GET', async () => {
+  it('draws the card from the signed-in user alone, even when the family context the guest-pass card reads fails', async () => {
     db.seed('crm_contacts', [{ id: 'c-mom', email: USER.email, owner_id: USER.id }]);
+    mocks.requireUserContext.mockRejectedValue(new Error('family context unavailable'));
     expect(await text()).toContain(CARD);
-    expect(mocks.requireUserContext).not.toHaveBeenCalled();
   });
 
   it.each([

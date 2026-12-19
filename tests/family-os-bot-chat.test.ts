@@ -64,10 +64,15 @@ describe('chat with your own bot: what the screen shows', () => {
   });
 
   it('marks an unconfirmed send instead of sending it twice', () => {
+    // The transport is shared with the Bubaly Bot conversation
+    // (lib/bubaly-bot/personal-transport.ts); the screen only says it.
     const source = read('components/family-os/bot-chat.tsx');
-    expect(source).toContain("state: 'unconfirmed'");
+    const transport = read('lib/bubaly-bot/personal-transport.ts');
+    expect(source).toContain('usePersonalChat()');
+    expect(transport).toContain("state: 'unconfirmed'");
     expect(source).toContain("t('botChat.unconfirmed')");
     expect(source).not.toMatch(/\bdemo\b|fakeReply/i);
+    expect(transport).not.toMatch(/\bdemo\b|fakeReply/i);
   });
 });
 
@@ -103,9 +108,23 @@ describe('chat with your own bot: the signed bridge', () => {
   });
 });
 
-describe('Family OS opens per family', () => {
-  it('turns the nav entry Off for a family that is not switched on, and leaves the rest alone', async () => {
+describe('Family OS opens for every family, with a one-step off', () => {
+  it('is open to every family by default, while the bot stays per family', async () => {
+    const { withFamilyOsSwitch, familyOsOpen, familyBotSwitch, FAMILY_OS_HREF } = await import('@/lib/family-os/switch');
+    vi.stubEnv('FAMILY_OS_ROLLOUT', '');
+    vi.stubEnv('BOT_BRIDGE_SYNTHETIC_FAMILIES', 'fam-on');
+    const tiers = { '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'free' };
+    expect(familyOsOpen('fam-off')).toBe(true);
+    expect(withFamilyOsSwitch(tiers, 'fam-off', 'off')).toEqual(tiers);
+    expect(familyBotSwitch('fam-off')).toBe(false);
+    vi.stubEnv('FAMILY_OS_ROLLOUT', 'all');
+    expect(familyOsOpen('fam-off')).toBe(true);
+    vi.unstubAllEnvs();
+  });
+
+  it('FAMILY_OS_ROLLOUT=listed turns the nav entry Off for an unlisted family, and leaves the rest alone', async () => {
     const { withFamilyOsSwitch, FAMILY_OS_HREF } = await import('@/lib/family-os/switch');
+    vi.stubEnv('FAMILY_OS_ROLLOUT', ' Listed ');
     vi.stubEnv('BOT_BRIDGE_SYNTHETIC_FAMILIES', 'fam-on');
     const tiers = { '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'free' };
     expect(withFamilyOsSwitch(tiers, 'fam-on', 'off')).toEqual(tiers);

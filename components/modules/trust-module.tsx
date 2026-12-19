@@ -345,7 +345,7 @@ function PoliciesTab({ policies, members, canManage }: { policies: Policy[]; mem
                 {canManage && (
                   <div className="flex flex-shrink-0 items-center gap-1">
                     <button onClick={() => toggle(p)} disabled={busy === p.id} title={p.enabled ? tr('trustModule.disable') : tr('trustModule.enable')}
-                      className={cn('relative h-5 w-9 rounded-full transition', p.enabled ? 'bg-brand' : 'bg-elevated')}>
+                      className={cn('relative h-5 w-9 rounded-full transition coarse:min-h-11 coarse:min-w-11', p.enabled ? 'bg-brand' : 'bg-elevated')}>
                       <span className={cn('absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all', p.enabled ? 'left-[18px]' : 'left-0.5')} />
                     </button>
                     <button onClick={() => setEditing(p)} className="rounded p-1 text-muted hover:text-fg" title={tr('trust.edit')}><ChevronRight className="h-4 w-4" /></button>
@@ -581,7 +581,7 @@ function PermissionsTab({ members, grants, canManage }: { members: Member[]; gra
                       <td key={cap} className="px-2 py-2 text-center">
                         <button onClick={() => cycle(domain, cap)} disabled={!canManage || busy === `${domain}__${cap}`}
                           title={explicit ? tr('trust.overrideState', { state: tr(TRUST_STATE_KEYS[explicit] ?? explicit) }) : tr('trust.roleDefaultState', { state: tr(TRUST_STATE_KEYS[def]) })}
-                          className={cn('inline-flex h-7 w-7 items-center justify-center rounded-lg border text-[10px] font-bold transition',
+                          className={cn('inline-flex h-7 w-7 items-center justify-center rounded-lg border text-[10px] font-bold transition coarse:min-h-11 coarse:min-w-11',
                             state === 'allow' && 'border-green-500/40 bg-green-500/15 text-green-400',
                             state === 'deny' && 'border-red-500/40 bg-red-500/15 text-red-400',
                             state === 'default-allow' && 'border-border bg-surface text-green-400',

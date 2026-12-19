@@ -31,6 +31,7 @@ export type RevisionDate = `${number}-${number}-${number}`;
 export const LEGAL_REVISED = {
   '/privacy': '2026-12-18',
   '/terms': '2026-12-18',
+  '/terms/guest-passes': '2026-12-18',
   '/cookies': '2026-06-24',
   '/acceptable-use': '2026-12-18',
 } as const satisfies Record<string, RevisionDate>;

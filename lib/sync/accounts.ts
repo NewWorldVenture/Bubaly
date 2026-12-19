@@ -11,6 +11,7 @@ import type { createServiceClient } from '@/lib/supabase/server';
 import type { SyncProviderEnum } from '@/lib/database.types';
 import { encryptSecret, decryptSecret, encryptNullable } from '@/lib/sync/crypto';
 import { refreshAccessToken, type OAuthTokens } from '@/lib/sync/providers/google';
+import { readLinkedMarker, type LinkedAccountMarker } from '@/lib/linked-accounts/purposes';
 
 type Admin = ReturnType<typeof createServiceClient>;
 
@@ -24,6 +25,12 @@ export type ConnectInput = {
   tokens: OAuthTokens;
   /** Onboarding consent authorizes a private preview; activation happens at Finish. */
   onboardingCalendar?: boolean;
+  /**
+   * A read-only "linked account" (lib/linked-accounts): stored with
+   * sync_direction 'manual' so the two-way engine never touches it, and read
+   * live, only for its owner.
+   */
+  linked?: LinkedAccountMarker;
 };
 
 /**
@@ -41,6 +48,27 @@ export class AccountConnectedElsewhereError extends Error {
 }
 
 /**
+ * The account already runs two-way calendar sync (or the reverse: it is a
+ * read-only linked account and the two-way flow was started). Turning one
+ * into the other would silently stop or start syncing, so the user is told
+ * to manage it where it is (`error=already_synced` / `error=already_linked`).
+ */
+export class AccountAlreadySyncedError extends Error {
+  readonly code = 'already_synced' as const;
+  constructor() {
+    super('This account already syncs with the family calendar');
+    this.name = 'AccountAlreadySyncedError';
+  }
+}
+export class AccountAlreadyLinkedError extends Error {
+  readonly code = 'already_linked' as const;
+  constructor() {
+    super('This account is linked read-only');
+    this.name = 'AccountAlreadyLinkedError';
+  }
+}
+
+/**
  * Upserts the account + its encrypted tokens. Idempotent on (user, provider,
  * external_id). If a re-connect omits a refresh token (Google only returns it on
  * first consent), the previously stored refresh token is preserved.
@@ -52,7 +80,21 @@ export async function connectAccount(admin: Admin, input: ConnectInput): Promise
   if (!input.externalId?.trim()) throw new Error('The provider account could not be identified');
   let onboardingMetadata: Record<string, unknown> | undefined;
   let onboardingExisting: { id: string; updated_at: string } | null = null;
-  if (input.onboardingCalendar) {
+  let linkedMetadata: Record<string, unknown> | undefined;
+  if (input.linked) {
+    if (input.onboardingCalendar) throw new Error('A connection is either onboarding or linked');
+    const existing = await admin.from('sync_accounts').select('id, family_id, metadata')
+      .eq('user_id', input.userId).eq('provider', input.provider).eq('external_id', input.externalId).maybeSingle();
+    if (existing.error) throw new Error('Could not check the existing connection');
+    const metadata = existing.data?.metadata && typeof existing.data.metadata === 'object' && !Array.isArray(existing.data.metadata) ? existing.data.metadata : {};
+    const previous = existing.data ? readLinkedMarker(metadata) : null;
+    if (existing.data) {
+      if (existing.data.family_id !== input.familyId) throw new AccountConnectedElsewhereError();
+      if (!previous) throw new AccountAlreadySyncedError();
+    }
+    // A re-link keeps the person's own personal/work choice.
+    linkedMetadata = { ...metadata, linkedAccount: { ...input.linked, kind: previous?.kind ?? input.linked.kind } };
+  } else if (input.onboardingCalendar) {
     const existing = await admin.from('sync_accounts').select('id, updated_at, family_id, sync_direction, metadata')
       .eq('user_id', input.userId).eq('provider', input.provider).eq('external_id', input.externalId).maybeSingle();
     if (existing.error) throw new Error('Could not check the existing calendar connection');
@@ -68,9 +110,10 @@ export async function connectAccount(admin: Admin, input: ConnectInput): Promise
     // ANOTHER family would silently move it — and its tokens and connection —
     // out of that family while its calendars there still point at it. Refuse,
     // as the onboarding branch above does.
-    const existing = await admin.from('sync_accounts').select('id, family_id')
+    const existing = await admin.from('sync_accounts').select('id, family_id, metadata')
       .eq('user_id', input.userId).eq('provider', input.provider).eq('external_id', input.externalId).maybeSingle();
     if (existing.error) throw new Error('Could not check the existing calendar connection');
+    if (existing.data && existing.data.family_id === input.familyId && readLinkedMarker(existing.data.metadata)) throw new AccountAlreadyLinkedError();
     if (existing.data && existing.data.family_id !== input.familyId) {
       // The disconnect routes only look in the ACTIVE family, so a user who
       // has left (or been removed from) the family holding the account could
@@ -97,6 +140,7 @@ export async function connectAccount(admin: Admin, input: ConnectInput): Promise
         created_by: input.userId,
         updated_by: input.userId,
         ...(onboardingMetadata ? { sync_direction: 'manual' as const, metadata: onboardingMetadata as import('@/lib/database.types').Json } : {}),
+        ...(linkedMetadata ? { sync_direction: 'manual' as const, metadata: linkedMetadata as import('@/lib/database.types').Json } : {}),
       };
   // The dormant marker is part of the first account write. An onboarding
   // reconnect must not overwrite a concurrently activated normal connection.
@@ -134,7 +178,7 @@ export async function connectAccount(admin: Admin, input: ConnectInput): Promise
       scope: input.tokens.scope ?? input.scope ?? null,
       expires_at: new Date(input.tokens.expiresAt).toISOString(),
       sync_status: input.onboardingCalendar ? 'pending' : 'synced',
-      ...(input.onboardingCalendar ? { sync_direction: 'manual' as const } : {}),
+      ...(input.onboardingCalendar || input.linked ? { sync_direction: 'manual' as const } : {}),
     },
     { onConflict: 'account_id' },
   );
@@ -153,7 +197,7 @@ export async function connectAccount(admin: Admin, input: ConnectInput): Promise
       health: 'healthy',
       created_by: input.userId,
       updated_by: input.userId,
-      ...(input.onboardingCalendar ? { sync_direction: 'manual' as const, item_types: ['calendar' as const] } : {}),
+      ...(input.onboardingCalendar || input.linked ? { sync_direction: 'manual' as const, item_types: ['calendar' as const] } : {}),
     },
     { onConflict: 'account_id' },
   ).select('account_id').maybeSingle();
