@@ -57,7 +57,7 @@ export function DisplaySetupCard({
         onClick={onDismiss}
         disabled={dismissing}
         aria-label={t('displaySetupCard.dismiss')}
-        className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+        className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
       >
         {dismissing ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <X className="h-4 w-4" aria-hidden />}
       </button>

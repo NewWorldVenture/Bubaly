@@ -109,7 +109,7 @@ export function AdminWalletClient({ stats, flags, audit }: { stats: Stats; flags
                 </div>
                 <button type="button" role="switch" aria-checked={flag.enabled} aria-label={flag.key}
                   onClick={() => toggle(flag)} disabled={busyKey === flag.key}
-                  className={cn('relative h-6 w-11 flex-shrink-0 rounded-full transition disabled:opacity-50',
+                  className={cn('relative h-6 w-11 flex-shrink-0 rounded-full transition disabled:opacity-50 coarse:min-h-11',
                     flag.enabled ? (isStripe ? 'bg-amber-500' : 'bg-brand') : 'bg-elevated')}>
                   <div className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all', flag.enabled ? 'left-[22px]' : 'left-0.5')} />
                 </button>

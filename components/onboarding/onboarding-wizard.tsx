@@ -293,7 +293,7 @@ export function OnboardingWizard({ initialName = '', initialLastName = '', calen
                 if (step === 'about') update({ aboutAnswered: false });
                 const next = nextStep(step); trackOnboarding(next, 'step', telemetryUser); setStep(next);
               }}
-              className="mt-3 w-full text-center text-sm font-medium text-muted transition hover:text-fg disabled:opacity-50">
+              className="mt-1 min-h-11 w-full text-center text-sm font-medium text-muted transition hover:text-fg disabled:opacity-50">
               {step === 'pin' ? tr('onboardingCopy.skipPin')
                 : step === 'value' ? tr('onboardingCopy.skipCalendar')
                 : tr('onboardingCopy.skipForNow')}
@@ -317,6 +317,7 @@ function ProfilePanel({ draft, update, onEnter }: { draft: OnboardingDraft; upda
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{tr('onboardingCopy.yourName')} <span className="text-brand-text">*</span></span>
           <input value={draft.name} onChange={(e) => update({ name: e.target.value })} autoFocus placeholder={tr('onboardingWizard.jordan')}
+            autoComplete="given-name" autoCapitalize="words" enterKeyHint="next"
             aria-required="true" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />
         </label>
         <label className="block">
@@ -331,7 +332,7 @@ function ProfilePanel({ draft, update, onEnter }: { draft: OnboardingDraft; upda
           <div className="flex flex-wrap gap-2.5">
             {MEMBER_COLORS.map((c) => (
               <button key={c} type="button" aria-label={tr('onboardingCopy.colourLabel', { colour: c })} aria-pressed={draft.color === c} onClick={() => update({ color: c })}
-                className={cn('grid h-9 w-9 place-items-center rounded-full transition', draft.color === c && 'ring-2 ring-white/70')}
+                className={cn('grid h-9 w-9 place-items-center rounded-full transition coarse:min-h-11 coarse:min-w-11', draft.color === c && 'ring-2 ring-white/70')}
                 style={{ backgroundColor: c }}>
                 {draft.color === c && <Check className="h-4 w-4 text-white" />}
               </button>
@@ -355,6 +356,7 @@ function FamilyPanel({ draft, onChange, onEnter }: { draft: OnboardingDraft; onC
       <label className="block">
         <span className="mb-1 block text-sm font-medium">{tr('onboardingWizard.familyName')} <span className="text-brand-text">*</span></span>
         <input value={draft.familyName} onChange={(e) => onChange(e.target.value)} autoFocus placeholder={tr('onboardingCopy.familyPlaceholder')}
+          autoComplete="family-name" autoCapitalize="words" enterKeyHint="next"
           aria-required="true" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); onEnter(); } }} className={inputCls} />
       </label>
       <p className="mt-2 text-xs text-muted">{tr('onboardingWizard.thisIsYourSharedSpaceEveryone')}</p>
@@ -374,12 +376,12 @@ function Stepper({ label, value, onChange, min = 0, max = 20 }: { label: string;
       <span className="text-sm font-medium">{label}</span>
       <div className="flex items-center gap-3">
         <button type="button" aria-label={tr('onboardingCopy.fewer', { label })} onClick={() => onChange(Math.max(min, value - 1))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40" disabled={value <= min}>
+          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40 coarse:min-h-11 coarse:min-w-11" disabled={value <= min}>
           <Minus className="h-4 w-4" />
         </button>
         <span className="w-5 text-center text-sm font-semibold tabular-nums">{value}</span>
         <button type="button" aria-label={tr('onboardingCopy.more', { label })} onClick={() => onChange(Math.min(max, value + 1))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40" disabled={value >= max}>
+          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40 coarse:min-h-11 coarse:min-w-11" disabled={value >= max}>
           <Plus className="h-4 w-4" />
         </button>
       </div>
@@ -543,7 +545,7 @@ function ValuePanel({ draft, update, calendarProviders, calendarAccountId, calen
           </section>
         )}
 
-        <button type="button" onClick={reset} className="w-full text-center text-xs font-medium text-muted underline-offset-2 hover:text-fg hover:underline">
+        <button type="button" onClick={reset} className="min-h-11 w-full text-center text-xs font-medium text-muted underline-offset-2 hover:text-fg hover:underline">
           {tr('onboardingWizard.importADifferentCalendar')}
         </button>
       </div>
@@ -686,7 +688,7 @@ function MembersPanel({ draft, update }: { draft: OnboardingDraft; update: (p: P
                 <p className="text-xs text-muted">{m.kind === 'invite' ? tr('onboardingCopy.invitation') : tr(ROLE_COPY[m.role])}{m.kind === 'invite' ? ` · ${tr(ROLE_COPY[m.role])}` : ''}</p>
               </div>
               <button type="button" aria-label={tr('onboardingWizard.remove')} onClick={() => update({ members: removeMember(draft.members, m.id) })}
-                className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger">
+                className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger coarse:min-h-11 coarse:min-w-11">
                 <X className="h-4 w-4" />
               </button>
             </li>
@@ -696,10 +698,10 @@ function MembersPanel({ draft, update }: { draft: OnboardingDraft; update: (p: P
 
       <div className="rounded-2xl border border-border bg-bg/30 p-3">
         <div className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-border/50 p-1 text-sm">
-          <button type="button" onClick={() => setMode('person')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition', mode === 'person' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>
+          <button type="button" onClick={() => setMode('person')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition coarse:min-h-11', mode === 'person' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>
             <UserPlus className="h-4 w-4" /> {tr('onboardingWizard.addAPerson')}
           </button>
-          <button type="button" onClick={() => setMode('invite')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition', mode === 'invite' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>
+          <button type="button" onClick={() => setMode('invite')} className={cn('flex items-center justify-center gap-1.5 rounded-md py-1.5 font-medium transition coarse:min-h-11', mode === 'invite' ? 'bg-surface text-fg shadow-sm' : 'text-muted')}>
             <Mail className="h-4 w-4" /> {tr('onboardingWizard.inviteByEmail')}
           </button>
         </div>
@@ -707,6 +709,7 @@ function MembersPanel({ draft, update }: { draft: OnboardingDraft; update: (p: P
         {mode === 'person' ? (
           <div className="space-y-2">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr('onboardingWizard.nameEGLeo')} className={inputCls}
+              autoComplete="off" autoCapitalize="words" enterKeyHint="done"
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addPerson(); } }} />
             <div className="flex gap-2">
               <select aria-label={tr('fieldName.role')} value={role} onChange={(e) => setRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>
@@ -718,6 +721,7 @@ function MembersPanel({ draft, update }: { draft: OnboardingDraft; update: (p: P
         ) : (
           <div className="space-y-2">
             <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="name@email.com" className={inputCls}
+              autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="done"
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInvite(); } }} />
             <div className="flex gap-2">
               <select aria-label={tr('fieldName.role')} value={inviteRole} onChange={(e) => setInviteRole(e.target.value as MemberRole)} className={cn(inputCls, 'flex-1')}>
@@ -744,16 +748,16 @@ function PinPanel({ draft, update, firstName }: { draft: OnboardingDraft; update
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{tr('onboardingWizard.createA4DigitPin')}</span>
           <div className="relative">
-            <input value={draft.pin} onChange={(e) => update({ pin: normalizePin(e.target.value) })} inputMode="numeric" type={show ? 'text' : 'password'} placeholder="••••"
+            <input value={draft.pin} onChange={(e) => update({ pin: normalizePin(e.target.value) })} inputMode="numeric" pattern="[0-9]*" autoComplete="off" type={show ? 'text' : 'password'} placeholder="••••"
               className="h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring" />
-            <button type="button" onClick={() => setShow((v) => !v)} aria-label={tr(show ? 'onboardingCopy.hidePin' : 'onboardingCopy.showPin')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg">
+            <button type="button" onClick={() => setShow((v) => !v)} aria-label={tr(show ? 'onboardingCopy.hidePin' : 'onboardingCopy.showPin')} className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-muted hover:text-fg">
               {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           </div>
         </label>
         <label className="block">
           <span className="mb-1 block text-sm font-medium">{tr('onboardingWizard.confirmPin')}</span>
-          <input value={draft.confirmPin} onChange={(e) => update({ confirmPin: normalizePin(e.target.value) })} inputMode="numeric" type={show ? 'text' : 'password'} placeholder="••••"
+          <input value={draft.confirmPin} onChange={(e) => update({ confirmPin: normalizePin(e.target.value) })} inputMode="numeric" pattern="[0-9]*" autoComplete="off" type={show ? 'text' : 'password'} placeholder="••••"
             className="h-12 w-full rounded-xl border border-border bg-bg px-3 text-center text-lg tracking-[0.5em] focus-ring" />
         </label>
 

@@ -246,14 +246,14 @@ export function AutopilotPanel({ className }: { className?: string }) {
                       <>
                         <button
                           type="button" onClick={() => approve(r.id)} disabled={pending}
-                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500/25 disabled:opacity-50"
+                          className="inline-flex h-7 items-center gap-1 rounded-lg bg-emerald-500/15 px-2.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-500/25 disabled:opacity-50 coarse:min-h-11"
                         >
                           {busyId === r.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />} {t('autopilotPanel.doIt')}
                         </button>
                         <button
                           type="button" onClick={() => dismiss(r.id)} disabled={pending}
                           aria-label={t('autopilotPanel.dismiss')} title={t('autopilotPanel.dismiss')}
-                          className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50"
+                          className="grid h-7 w-7 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>

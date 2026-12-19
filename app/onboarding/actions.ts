@@ -664,6 +664,7 @@ export async function finalizeOnboardingAction(input: {
     referredFamilyId: familyId,
     referredEmail: profile.email || auth.user.email || null,
     metadataCode: auth.user.user_metadata?.referral_code,
+    redeemedBy: auth.user.id,
   });
 
   // 4. Save family details / onboarding questionnaire (service-role + logged —

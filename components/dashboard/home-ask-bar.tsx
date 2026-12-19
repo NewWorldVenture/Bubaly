@@ -40,7 +40,7 @@ export function HomeAskBar() {
         type="submit"
         disabled={!q.trim()}
         aria-label="Ask"
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-white transition hover:brightness-110 disabled:opacity-40"
+        className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-white transition hover:brightness-110 disabled:opacity-40 coarse:min-h-11 coarse:min-w-11"
       >
         <ArrowUp className="h-4 w-4" />
       </button>

@@ -314,7 +314,7 @@ export function InboxModule() {
                       <button
                         onClick={e => { e.stopPropagation(); void archive(comm); }}
                         aria-label={tr('inbox.archive')}
-                        className="flex sm:hidden sm:group-hover:flex items-center justify-center h-9 w-9 sm:h-7 sm:w-7 rounded-lg hover:bg-surface text-muted hover:text-fg transition shrink-0">
+                        className="flex sm:hidden sm:group-hover:flex items-center justify-center h-9 w-9 sm:h-7 sm:w-7 rounded-lg hover:bg-surface text-muted hover:text-fg transition shrink-0 coarse:min-h-11 coarse:min-w-11">
                         <Archive className="h-3.5 w-3.5" />
                       </button>
                     </button>
