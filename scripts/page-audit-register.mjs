@@ -30,7 +30,7 @@ export const TABLE_HEADING = '### Every page';
  * a code claim never point two agents at one file.
  */
 export const LANES = [
-  { id: 'PUBLIC', unit: 'A-17', title: 'Public marketing, legal and share pages', test: (f) => f.startsWith('app/(marketing)/') || /^app\/(s|gift|pay|join|reviews|offline)\//.test(f) || f === 'app/page.tsx' },
+  { id: 'PUBLIC', unit: 'A-17', title: 'Public marketing, legal and share pages', test: (f) => f.startsWith('app/(marketing)/') || /^app\/(s|gift|pay|join|reviews|offline|h)\//.test(f) || f === 'app/page.tsx' },
   { id: 'AUTH', unit: 'A-03/A-04', title: 'Sign-in, sign-up, kid login, onboarding', test: (f) => f.startsWith('app/(auth)/') || f.startsWith('app/auth/') || f.startsWith('app/(app)/auth/') || f.startsWith('app/onboarding/') || f.startsWith('app/bot-studio/') || f.startsWith('app/app-lock/') },
   { id: 'ADMIN', unit: 'A-17', title: 'Super-admin console', test: (f) => f.startsWith('app/(app)/admin/') },
   { id: 'MARKETPLACE', unit: 'A-14', title: 'Marketplace', test: (f) => f.startsWith('app/(app)/marketplace/') },
