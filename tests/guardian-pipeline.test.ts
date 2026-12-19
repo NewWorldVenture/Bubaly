@@ -132,3 +132,29 @@ describe('runDecisionPipeline routing precedence', () => {
     await expect(runDecisionPipeline(sb, input())).rejects.toEqual(new GuardianPolicyUnavailableError('rules'));
   });
 });
+
+describe('the member\'s "known contacts reach me directly" choice', () => {
+  const grandma = { data: { id: CONTACT, family_id: FAMILY, phone: input().callerPhone, name: 'Grandma', trust_level: 'immediate_family', spam_score: 0 }, error: null };
+
+  it('rings a known contact through while it is on, or on a profile read before the column existed', async () => {
+    for (const choice of [true, undefined]) {
+      const sb = mockSupabase({ guardian_contacts: grandma, guardian_member_profiles: { data: profile({ known_contacts_reach_directly: choice }), error: null }, guardian_routing_rules: noRows });
+      expect((await runDecisionPipeline(sb, input())).routingMode).toBe('immediate_ring');
+    }
+  });
+
+  it('has the bot answer first, known contacts included, when it is off', async () => {
+    const sb = mockSupabase({ guardian_contacts: grandma, guardian_member_profiles: { data: profile({ known_contacts_reach_directly: false }), error: null }, guardian_routing_rules: noRows });
+    expect((await runDecisionPipeline(sb, input())).routingMode).toBe('ai_handle_first');
+  });
+
+  it('still rings an emergency through when it is off', async () => {
+    const sb = mockSupabase({ guardian_contacts: grandma, guardian_member_profiles: { data: profile({ known_contacts_reach_directly: false }), error: null }, guardian_routing_rules: noRows });
+    expect((await runDecisionPipeline(sb, input({ initialTranscript: 'there has been an accident, call 911' }))).routingMode).toBe('immediate_ring');
+  });
+
+  it('refuses a profile whose choice is not a boolean, rather than guessing', async () => {
+    const sb = mockSupabase({ guardian_contacts: grandma, guardian_member_profiles: { data: { ...profile(), known_contacts_reach_directly: 'no' }, error: null }, guardian_routing_rules: noRows });
+    await expect(runDecisionPipeline(sb, input())).rejects.toBeInstanceOf(GuardianPolicyUnavailableError);
+  });
+});

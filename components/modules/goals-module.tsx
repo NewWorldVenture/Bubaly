@@ -18,7 +18,8 @@ import { Badge } from '@/components/ui/badge';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Textarea } from '@/components/ui/input';
 import { SkeletonList, EmptyState, ErrorState } from '@/components/ui/states';
-import { useFormat } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { isManager } from '@/lib/constants/roles';
 import type { Tables } from '@/lib/database.types';
@@ -27,11 +28,18 @@ import { activateOnKey } from '@/lib/a11y/activate-on-key';
 
 type Goal = Tables<'goals'>;
 
+// A target can be a year or more away, so its day is shown with its year.
+const DATE_WITH_YEAR = 'MMM d, yyyy';
+
 export function GoalsModule() {
   const t = useTranslations();
   const { familyId, userId, role } = useApp();
   // deleteGoal refuses anyone but a parent or adult; do not offer what it refuses.
   const canDelete = isManager(role);
+  // Creating, editing and moving a goal are refused for a guest and a caregiver
+  // (assertGoalWriter in lib/services/goals); they read the goals and no more.
+  const canChange = role !== 'guest' && role !== 'caregiver';
+  const askConfirm = useConfirm();
   const { success, error: toastError } = useToast();
   const { run, isPending } = useAction({ onError: (e) => toastError(describeDbError(e)) });
   const [open, setOpen] = useState(false);
@@ -46,9 +54,10 @@ export function GoalsModule() {
         .order('is_complete').order('target_date', { ascending: true, nullsFirst: false }),
   });
 
-  function remove(id: string) {
-    return run(`delete:${id}`, async () => {
-      const res = await deleteGoalAction(id);
+  async function remove(goal: Goal) {
+    if (!(await askConfirm({ title: t('confirm.deleteNamed', { name: goal.title }), body: t('confirm.cannotBeUndone') }))) return;
+    return run(`delete:${goal.id}`, async () => {
+      const res = await deleteGoalAction(goal.id);
       if (!res.ok) throw new Error(res.error);
       success(t('goalsModule.goalRemoved'));
       void refresh();
@@ -83,18 +92,18 @@ export function GoalsModule() {
       <PageHeader
         title={t('goals.familyGoals')}
         description={t('goalsModule.setGoalsTrackProgressAnd')}
-        action={<div className="flex items-center gap-2"><AiInsight kind="goals" iconOnly /><Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button></div>}
+        action={<div className="flex items-center gap-2"><AiInsight kind="goals" iconOnly />{canChange && <Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button>}</div>}
       />
 
       {data.length === 0 ? (
         <EmptyState icon={Target} title={t('goals.noGoalsYet')} description={t('goalsModule.setAFamilyGoalSave')}
-          action={<Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button>} />
+          action={canChange ? <Button onClick={() => setOpen(true)}><Plus className="h-4 w-4" /> {t('goals.newGoal')}</Button> : undefined} />
       ) : (
         <>
           {active.length > 0 && (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {active.map((g) => (
-                <GoalCard key={g.id} goal={g} pending={pendingFor(g.id)} onEdit={() => setEditing(g)} onDelete={canDelete ? remove : undefined} onProgress={updateProgress} />
+                <GoalCard key={g.id} goal={g} pending={pendingFor(g.id)} onEdit={canChange ? () => setEditing(g) : undefined} onDelete={canDelete ? remove : undefined} onProgress={canChange ? updateProgress : undefined} />
               ))}
             </div>
           )}
@@ -104,7 +113,7 @@ export function GoalsModule() {
               <h2 className="mb-3 text-sm font-semibold text-muted">{t('goals.completed')}</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {completed.map((g) => (
-                  <GoalCard key={g.id} goal={g} pending={pendingFor(g.id)} onEdit={() => setEditing(g)} onDelete={canDelete ? remove : undefined} onProgress={updateProgress} />
+                  <GoalCard key={g.id} goal={g} pending={pendingFor(g.id)} onEdit={canChange ? () => setEditing(g) : undefined} onDelete={canDelete ? remove : undefined} onProgress={canChange ? updateProgress : undefined} />
                 ))}
               </div>
             </div>
@@ -130,18 +139,22 @@ export function GoalsModule() {
 function GoalCard({ goal, pending, onEdit, onDelete, onProgress }: {
   goal: Goal;
   pending: boolean;
-  onEdit: () => void;
-  onDelete?: (id: string) => void;
-  onProgress: (g: Goal, progress: number) => void;
+  onEdit?: () => void;
+  onDelete?: (g: Goal) => void;
+  onProgress?: (g: Goal, progress: number) => void;
 }) {
   const { fmtDate } = useFormat();
   const t = useTranslations();
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="focus-ring min-w-0 flex-1 cursor-pointer" onClick={onEdit}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEdit(); } }}
-          role="button" tabIndex={0}>
+        <div className={cn('min-w-0 flex-1', onEdit && 'focus-ring cursor-pointer')}
+          {...(onEdit ? {
+            onClick: onEdit,
+            onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEdit(); } },
+            role: 'button',
+            tabIndex: 0,
+          } : {})}>
           <div className="flex items-center gap-2">
             {goal.is_complete
               ? <CheckCircle2 className="h-5 w-5 shrink-0 text-success" />
@@ -150,11 +163,11 @@ function GoalCard({ goal, pending, onEdit, onDelete, onProgress }: {
           </div>
           {goal.description && <p className="mt-1 line-clamp-2 text-sm text-muted">{goal.description}</p>}
           {goal.target_date && (
-            <p className="mt-1 text-xs text-muted">Target: {fmtDate(goal.target_date)}</p>
+            <p className="mt-1 text-xs text-muted">Target: {fmtDate(goal.target_date, DATE_WITH_YEAR)}</p>
           )}
         </div>
         {onDelete && (
-          <button onClick={() => onDelete(goal.id)} disabled={pending} className="rounded-lg p-1.5 text-muted transition hover:text-danger disabled:opacity-50" aria-label={t('goals.delete')}>
+          <button onClick={() => onDelete(goal)} disabled={pending} className="rounded-lg p-1.5 text-muted transition hover:text-danger disabled:opacity-50" aria-label={t('goals.delete')}>
             {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
           </button>
         )}
@@ -172,7 +185,7 @@ function GoalCard({ goal, pending, onEdit, onDelete, onProgress }: {
             style={{ width: `${goal.progress}%` }}
           />
         </div>
-        {!goal.is_complete && (
+        {onProgress && !goal.is_complete && (
           <div className="mt-2 flex gap-2">
             {[25, 50, 75, 100].map((v) => (
               <button
@@ -200,6 +213,7 @@ function GoalModal({ goal, familyId, userId, onClose, onSaved, onCommitted }: {
 }) {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
+  const { todayKey } = useFamilyClock();
   const [loading, setLoading] = useState(false);
   const active = useRef(true);
   useEffect(() => {
@@ -219,7 +233,9 @@ function GoalModal({ goal, familyId, userId, onClose, onSaved, onCommitted }: {
     if (!title) return toastError(t('goalsModule.titleIsRequired'));
     if (title.length > 120) return toastError(t('validation.titleTooLong', { max: 120 }));
     const targetDate = String(form.get('target_date') ?? '') || null;
-    if (!goal && targetDate && new Date(targetDate) < new Date(new Date().toDateString())) {
+    // Both are calendar days (YYYY-MM-DD), compared on the family's calendar:
+    // today is a fair target, yesterday is not.
+    if (!goal && targetDate && targetDate < todayKey()) {
       return toastError(t('goalsModule.pickATargetDateIn'));
     }
     setLoading(true);

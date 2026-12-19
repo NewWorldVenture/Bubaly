@@ -1,10 +1,12 @@
 name: Supabase production migrations
 
 on:
+  # apply is held: the refusal step below fails any run with apply true, so
+  # the apply-gated steps cannot run until that step is removed in review.
   workflow_dispatch:
     inputs:
       apply:
-        description: Apply reviewed production migrations and marketing backfills
+        description: Apply is held - true fails the run; production changes ship through a reviewed forward release
         type: boolean
         default: false
   push:
@@ -40,7 +42,7 @@ concurrency:
 
 jobs:
   migrate-and-verify:
-    name: Verify production and optionally apply reviewed migrations
+    name: Verify production (generic apply is held)
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 30
@@ -55,6 +57,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # A held db push can succeed without applying SQL. Refuse the generic
       # apply path before credentials/linking or any later marketing backfill.
@@ -70,7 +74,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         if: success() && github.event_name == 'workflow_dispatch' && inputs.apply == true
         with:
           version: 2.109.1
@@ -85,8 +89,15 @@ jobs:
           test -n "$SUPABASE_ANON_KEY" || { echo "Missing SUPABASE_ANON_KEY repository/environment secret."; exit 1; }
           echo "Supabase production credentials are present."
 
+      # Package install scripts never need production credentials, so this
+      # step blanks the job-level secrets rather than hand them to every
+      # dependency's postinstall.
       - name: Install dependencies
         run: npm ci
+        env:
+          SUPABASE_ACCESS_TOKEN: ''
+          SUPABASE_SERVICE_ROLE_KEY: ''
+          SUPABASE_ANON_KEY: ''
 
       - name: Audit migration ledger
         run: npm run db:audit:migrations

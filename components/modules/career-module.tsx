@@ -374,7 +374,9 @@ function ProfileForm({ familyId, userId, members, profile, defaultMember, onClos
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const memberId = String(f.get('member_id') ?? '');
+    // Editing locks the Who select, and a disabled control is left out of
+    // FormData: the search keeps the member it already belongs to.
+    const memberId = profile ? profile.member_id : String(f.get('member_id') ?? '');
     if (!memberId) return toastError(tr('careerModule.whoseProfileIsThis'));
     setLoading(true);
     const payload = {

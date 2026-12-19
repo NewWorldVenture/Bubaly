@@ -28,6 +28,7 @@ const CLASSIFIED: Record<string, { count: number; how: string }> = {
   'app/(app)/dashboard/playbook/playbook-actions.ts': { count: 1, how: '.select(): counts only inserted rows (fixed C1-S9-70)' },
   'app/(app)/dashboard/independence/actions.ts': { count: 1, how: '.select(): insert-only start; an empty result is a rung already on the ladder, left as it is and answered alreadyOnLadder (never "Added", never audited); the module refreshes to its real state' },
   'app/onboarding/actions.ts': { count: 1, how: '.select() + readback of the existing token on a duplicate' },
+  'lib/admin/service-capacity/store.ts': { count: 1, how: '.select(): claims the first alert for a meter; an empty result means another run claimed it, so nothing is sent' },
   'lib/chores/server.ts': { count: 1, how: '.select(): returns only newly earned badges' },
   'lib/planning/prep-server.ts': { count: 1, how: 'idempotent regeneration; reports plans, not steps' },
   'lib/contact-center/urgent-delivery.ts': { count: 1, how: 'readback: verifies the notification identity' },

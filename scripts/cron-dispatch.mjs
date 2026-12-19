@@ -17,7 +17,7 @@
 // 2026-09-18, run numbers contiguous) it fired 95 times against 3,922
 // requested ticks, with a minimum gap of 104 minutes and a median of 209 — so
 // every route below runs at roughly 2% of the rate it names, plus whatever
-// vercel.json guarantees. For the seventeen routes whose cadence here is
+// vercel.json guarantees. For the eighteen routes whose cadence here is
 // sub-daily, vercel.json guarantees only a single daily firing, and the
 // shortfall runs from 2x to 288x. Measured per route in
 // tests/a-cron-cadence-is-a-promise-nothing-keeps.test.ts.
@@ -40,7 +40,7 @@
 
 import { pathToFileURL } from 'node:url';
 
-/** Route → real cadence (5-field cron, UTC). Keep in sync with the comment block in vercel.json. */
+/** Route → real cadence (5-field cron, UTC). vercel.json's `crons` holds each route's guaranteed daily firing. */
 export const SCHEDULES = {
   '/api/cron/social-publish': '*/5 * * * *',
   '/api/cron/contact-center-urgent': '*/5 * * * *',
@@ -63,6 +63,9 @@ export const SCHEDULES = {
   // an operator gets when they pick "09:00".
   '/api/cron/marketing-social': '*/15 * * * *',
   '/api/cron/marketing-providers': '15 */6 * * *',
+  // Marketing bots write drafts once a day; each bot is claimed with a
+  // compare-and-set, so this and Vercel's identical daily run never both run one.
+  '/api/cron/marketing-bots': '40 5 * * *',
   '/api/cron/checkout-abandoned': '0 */6 * * *',
   '/api/cron/autopilot-scan': '30 6,18 * * *',
   '/api/cron/wallet-allowance': '0 7 * * *',
@@ -80,7 +83,13 @@ export const SCHEDULES = {
   '/api/cron/journey-recovery': '0 9,15,21 * * *',
   '/api/cron/close-auctions': '*/5 * * * *',
   '/api/cron/return-reminders': '0 8 * * *',
+  // A yearly subscriber's notice before their plan renews, aimed at 30 days
+  // ahead (lib/billing/renewal-notice.ts). Daily is all it needs.
+  '/api/cron/renewal-notices': '0 15 * * *',
   '/api/cron/admin-digest': '30 12 * * *',
+  // Daily early warning when an outside service nears its limit (8 AM New York
+  // in winter). Claims each alert before sending, so a mirrored tick is quiet.
+  '/api/cron/service-capacity': '0 13 * * *',
   // AI run continuation: the executor resumes runs parked on a time budget,
   // released by an approval, or abandoned by a dead worker. Five minutes is
   // the shortest the dispatcher ticks, and /api/cron/ai-runs boxes its own

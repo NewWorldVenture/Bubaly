@@ -73,6 +73,8 @@ export function UtilitiesModule() {
     setSaving(true);
     try {
       if (!form) return;
+      // A blank amount is a bill nobody priced, not a $0.00 one.
+      if (!form.amount.trim()) { toastError(t('utilitiesModule.enterTheBillAmount')); return; }
       const cents = Math.round(parseFloat(form.amount || '0') * 100);
       const row = {
         kind: form.kind, provider: form.provider.trim() || null, period_month: form.period_month,
@@ -81,6 +83,8 @@ export function UtilitiesModule() {
       const { error } = await createClient().from('utility_bills').insert({ ...row, family_id: familyId, created_by: userId });
       if (error) return toastError(describeDbError(error));
       success(t('utilitiesModule.billAdded')); setForm(null);
+      // utility_bills is not in the realtime publication: nothing else re-reads the list.
+      await refresh();
     } finally {
       setSaving(false);
     }
@@ -89,7 +93,9 @@ export function UtilitiesModule() {
     if (!confirm(t('utilitiesModule.deleteThisBill'))) return;
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-86.
     const { data: removed, error } = await createClient().from('utility_bills').delete().eq('id', id).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('utilitiesModule.deleted'));
+    if (error) toastError(describeDbError(error));
+    else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
+    else { success(t('utilitiesModule.deleted')); await refresh(); }
   }
   async function analyze() {
     setAnalyzing(true);

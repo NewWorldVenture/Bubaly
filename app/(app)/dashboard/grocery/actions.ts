@@ -39,6 +39,8 @@ import {
 } from '@/lib/services/groceries';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { describeActionError } from '@/lib/supabase/errors';
+import { isManager } from '@/lib/constants/roles';
+import { sendGroceryListToInstacart } from '@/lib/grocery/instacart-send';
 
 const PATH = '/dashboard/grocery';
 
@@ -316,5 +318,43 @@ export async function recordShoppingTripAction(input: {
   } catch (err) {
     console.error('[grocery-action] shopping trip failed', err);
     return { ok: false, error: describeActionError(err, t('actions.couldNotRecordThatShopping')) };
+  }
+}
+
+// ── Instacart: the whole list as one page ───────────────────────────────────
+//
+// The family's open list (or the lines a parent picked) becomes ONE Instacart
+// shopping-list page, where they choose a store, check out and pay themselves.
+// Bubaly places no order and holds no card. Without INSTACART_API_KEY, or when
+// Instacart is down or busy, the answer is a plain Instacart search link and the
+// screen switches its store chip to Instacart, so nothing reads as an error.
+// The gates (role, family, rate limit, cleaning) live in
+// lib/grocery/instacart-send.ts, shared with Bubaly's own tool.
+
+export type SendToInstacartResult =
+  | { ok: true; mode: 'list' | 'search'; url: string; itemCount: number; requestId: string }
+  | { ok: false; error: string };
+
+export async function sendGroceryListToInstacartAction(
+  input: { listId?: string | null; itemIds?: string[] | null } = {},
+): Promise<SendToInstacartResult> {
+  const t = await getTranslations();
+  const ctx = await requireUserContext();
+  // Said here in the reader's language; the service refuses the same roles.
+  if (!isManager(ctx.active.role)) return { ok: false, error: t('actions.onlyAParentOrAdultCanSendToInstacart') };
+  const supabase = await createServer();
+  const scope = scopeFromUserContext(ctx, supabase);
+  try {
+    const listId = typeof input?.listId === 'string' && input.listId ? input.listId : null;
+    const itemIds = Array.isArray(input?.itemIds) ? input.itemIds.filter((id) => typeof id === 'string') : null;
+    const result = await sendGroceryListToInstacart(scope, { listId, itemIds });
+    if (!result.ok) {
+      return { ok: false, error: result.code === 'invalid_input' ? t('shoppingModule.thereIsNothingLeftTo') : result.error };
+    }
+    const { mode, url, itemCount, requestId } = result.data;
+    return { ok: true, mode, url, itemCount, requestId };
+  } catch (err) {
+    console.error('[grocery-action] instacart failed', err);
+    return { ok: false, error: describeActionError(err, t('actions.couldNotMakeTheInstacartLink')) };
   }
 }
