@@ -97,7 +97,9 @@ beforeEach(() => {
   mock.createServiceClient.mockImplementation(() => { mock.events.push('service'); return service; });
   mock.capabilities.mockImplementation(async () => { mock.events.push('capability'); return { connectOnboarding: true }; });
   mock.ensureAccount.mockImplementation(async () => { mock.events.push('ensure'); return { accountId: account.stripe_account_id, rowId: 'mirror-row-synthetic' }; });
-  mock.headers.mockImplementation(async () => { mock.events.push('headers'); return new Headers({ host: 'bubaly.example.invalid' }); });
+  // Links come from the configured origin; the request's Host is not consulted.
+  vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://bubaly.example.invalid');
+  mock.headers.mockImplementation(async () => { mock.events.push('headers'); return new Headers({ host: 'forged.example.invalid' }); });
   mock.link.mockImplementation(async () => { mock.events.push('link'); return onboardingUrl; });
   mock.sync.mockImplementation(async () => { mock.events.push('sync'); });
   mock.revalidate.mockImplementation(() => { mock.events.push('revalidate'); });
@@ -118,6 +120,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => {
+  vi.unstubAllEnvs();
   expect(network.attempts).toEqual({ fetch: 0, http: 0, https: 0, socket: 0, tls: 0 });
   expect(mock.stripeModuleLoads).toBe(0); expect(mock.stripeInitializations).toBe(0);
   for (const stub of [mock.treasury, mock.cardholder, mock.issueCard, mock.freezeCard, mock.controls, mock.trust, mock.roleOf, mock.stripe, mock.publishableKey, mock.audit, mock.forbiddenClient]) expect(stub).not.toHaveBeenCalled();
@@ -136,7 +139,7 @@ describe('Connect action admission, with no real provider or database', () => {
     });
     expect(mock.capabilities).toHaveBeenCalledExactlyOnceWith(service);
     expect(mock.revalidate).toHaveBeenCalledExactlyOnceWith('/wallet/cards');
-    expect(mock.events).toEqual(['translations', 'auth', 'service', 'capability', 'ensure', 'headers', 'link', 'revalidate']);
+    expect(mock.events).toEqual(['translations', 'auth', 'service', 'capability', 'ensure', 'link', 'revalidate']);
     expect(mock.from).not.toHaveBeenCalled(); expect(mock.sync).not.toHaveBeenCalled();
   });
 
@@ -184,18 +187,16 @@ describe('onboarding orchestration', () => {
     expect(mock.link.mock.calls[0][0]).toBe('acct_synthetic_b');
   });
 
-  it.each([
-    [{ 'x-forwarded-host': 'forwarded.example.invalid:444', host: 'ignored.example.invalid', 'x-forwarded-proto': 'https' }, 'https://forwarded.example.invalid:444'],
-    [{ host: 'local.example.invalid:3000', 'x-forwarded-proto': 'http' }, 'http://local.example.invalid:3000'],
-    [{}, 'https://www.bubaly.com'],
-  ])('builds exact callbacks from supplied server headers %j', async (values, base) => {
-    mock.headers.mockResolvedValue(new Headers(values as Record<string, string>));
+  it('builds exact callbacks from the configured origin, whatever the request headers say', async () => {
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://app.example.invalid/');
+    mock.headers.mockResolvedValue(new Headers({ 'x-forwarded-host': 'forwarded.example.invalid:444', host: 'ignored.example.invalid', 'x-forwarded-proto': 'http' }));
     await startConnectOnboardingAction();
+    const base = 'https://app.example.invalid';
     expect(mock.link).toHaveBeenCalledExactlyOnceWith(account.stripe_account_id, { returnUrl: `${base}/wallet/cards?setup=complete`, refreshUrl: `${base}/wallet/cards?setup=refresh` });
   });
 
-  it.each(['ensure', 'headers', 'link'] as const)('sanitizes %s rejection and never signals successful refresh', async step => {
-    const stub = step === 'ensure' ? mock.ensureAccount : step === 'headers' ? mock.headers : mock.link;
+  it.each(['ensure', 'link'] as const)('sanitizes %s rejection and never signals successful refresh', async step => {
+    const stub = step === 'ensure' ? mock.ensureAccount : mock.link;
     stub.mockRejectedValue(new Error(providerDetail));
     expect(await startConnectOnboardingAction()).toEqual({ ok: false, error: 'translated:money.couldNotStartStripeOnboarding' });
     expect(mock.revalidate).not.toHaveBeenCalled();
