@@ -9,14 +9,19 @@
 // with tests/helpers/module-harness.tsx. Only boundaries are replaced:
 //   - the browser: a window with a scroll position, listeners, scrollTo and
 //     matchMedia; a document whose getElementById answers from the tree the
-//     layout rendered; localStorage and navigator for the cookie choice;
+//     layout rendered; the custom properties on <html>, where the cookie
+//     banner publishes its height; localStorage and navigator, where a cookie
+//     choice and a privacy signal live;
 //   - the locale provider (production's `translate` over exactly the strings
 //     the marketing scope ships, with no English to fall back on) and the
 //     request-reading ScopedLocaleProvider;
 //   - the neighbours the layout merely places (header, footer, service worker,
 //     exit offer, cookie banner).
-// The cookie choice is read by the real lib/marketing/visitor.ts and
-// lib/marketing/consent-ui.ts, and written here with the real writer.
+// A cookie choice is written here with the real writer, the one ConsentManager
+// calls (lib/marketing/visitor.ts). The button sits above the banner that is
+// ON SCREEN, wherever that choice stands: it used to re-read the saved choice
+// on each scroll instead, which left it hanging after the banner was answered
+// and slid it under a banner another tab had answered.
 import { readFileSync } from 'node:fs';
 import { createElement, type ReactElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -210,23 +215,24 @@ const tabStops = (tree: ReactNode) => nodes(tree)
 
 /** The custom property the cookie banner publishes its height in, on <html>. */
 const BANNER_SPACE = '--consent-banner-space';
-/** The button's resting place: Tailwind's `bottom-6`. */
+/** The button's resting place, 24px from the bottom edge. */
 const CORNER = '1.5rem';
 
 /**
- * The `bottom` CSS gives the button: its inline `bottom` with the root's custom
- * property filled in (or the fallback it names), and without an inline value
- * the `bottom-N` utility on it (N quarter-rems).
+ * The `bottom` CSS gives the button, as the cascade works it out: an inline
+ * `bottom` wins, a var() of a custom property on <html> filled in with what the
+ * root holds NOW or else with the fallback it names; with no inline value it
+ * is the `bottom-N` utility on the button (N quarter-rems).
  */
 function bottomOf(button: Node): string {
-  const style = button.props.style as { bottom?: string };
-  if (style.bottom === undefined) {
+  const { bottom } = button.props.style as { bottom?: string };
+  if (bottom === undefined) {
     const utility = classes(button).filter((name) => /^bottom-\d+$/.test(name));
     expect(utility, 'one bottom utility').toHaveLength(1);
     return `${Number(utility[0].slice('bottom-'.length)) / 4}rem`;
   }
-  const reference = /^var\((--[a-z-]+), ([^)]+)\)$/.exec(style.bottom);
-  expect(reference, `a var() with a fallback, got "${style.bottom}"`).not.toBeNull();
+  const reference = /^var\((--[a-z-]+), ([^)]+)\)$/.exec(bottom);
+  expect(reference, `a var() with a fallback, got "${bottom}"`).not.toBeNull();
   const [, property, fallback] = reference as RegExpExecArray;
   return page.rootStyle.get(property) ?? fallback;
 }
@@ -394,6 +400,38 @@ describe('the back to top button on a marketing page', () => {
     const button = theButton(scrollTo(1200));
     expectShown(button);
     expect(bottomOf(button)).toBe(CORNER);
+  });
+
+  it('answering the cookie banner drops the button back to the corner at once, without waiting for a scroll', () => {
+    bannerUp('164px');
+    show();
+    const button = theButton(scrollTo(1200));
+    expectShown(button);
+    expect(bottomOf(button)).toBe('164px');
+
+    // The visitor presses a button on the banner: ConsentManager saves the
+    // choice, closes the banner and takes its space back. Nothing scrolls and
+    // nothing here repaints, so what is on screen is the SAME button, placed
+    // by CSS alone.
+    writeLocalConsent(presetRejectNonEssential(), true);
+    page.rootStyle.delete(BANNER_SPACE);
+    expect(bottomOf(button)).toBe(CORNER);
+
+    // And it stays there once the visitor does scroll.
+    expect(bottomOf(theButton(scrollTo(1300)))).toBe(CORNER);
+  });
+
+  it('a cookie choice saved from another tab leaves the button above the banner still showing in this one', () => {
+    bannerUp('164px');
+    show();
+    expect(bottomOf(theButton(scrollTo(1200)))).toBe('164px');
+
+    // Another tab records the choice in the storage both tabs share. This
+    // tab's banner is still on screen, over the corner, until it is answered.
+    writeLocalConsent(presetRejectNonEssential(), true);
+    const button = theButton(scrollTo(1300));
+    expectShown(button);
+    expect(bottomOf(button)).toBe('164px');
   });
 
   it('the button is named in the visitor\'s language from the strings the marketing site ships', () => {
