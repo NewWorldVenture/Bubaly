@@ -9288,7 +9288,7 @@
         "tests/a-signed-out-api-call-is-told-to-sign-in.test.ts:19",
         "tests/a-signed-out-device-detach-passes-middleware.test.ts:32",
         "tests/api-calendar-occurrences.test.ts:58",
-        "tests/e2e/authenticated.spec.ts:200",
+        "tests/e2e/authenticated.spec.ts:203",
         "tests/e2e/contact-center-sms-reservation.spec.ts:40",
         "tests/e2e/dashboard-calendar-authenticated.spec.ts:140",
         "tests/e2e/family-messaging-authenticated.spec.ts:73",
@@ -9402,7 +9402,7 @@
           "kind": "fallback-variable",
           "op": "??",
           "value": "SUPABASE_ANON_KEY",
-          "at": "tests/e2e/authenticated.spec.ts:200"
+          "at": "tests/e2e/authenticated.spec.ts:203"
         },
         {
           "kind": "fallback-literal",
@@ -10083,12 +10083,12 @@
         {
           "kind": "passed-to",
           "value": "requireLocalOrigin",
-          "at": "tests/e2e/form-error-semantics.spec.ts:70"
+          "at": "tests/e2e/form-error-semantics.spec.ts:79"
         },
         {
           "kind": "passed-to",
           "value": "requireLocalOrigin",
-          "at": "tests/e2e/form-error-semantics.spec.ts:493"
+          "at": "tests/e2e/form-error-semantics.spec.ts:502"
         },
         {
           "kind": "passed-to",
@@ -13338,7 +13338,7 @@
         ".github/workflows/supabase-production-migrations.yml:183 (workflow-env-from-secret)",
         "scripts/audit-supabase-schema.mjs:203",
         "scripts/verify-marketing-public-access.mjs:7",
-        "tests/e2e/authenticated.spec.ts:200",
+        "tests/e2e/authenticated.spec.ts:203",
         "tests/e2e/family-messaging-authenticated.spec.ts:73",
         "tests/e2e/family-messaging-authenticated.spec.ts:260"
       ],

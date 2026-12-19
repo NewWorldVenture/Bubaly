@@ -65,7 +65,10 @@ const alertsReading = (page: Page, text: string) => page.getByRole('alert').filt
 /** Opens Quick capture: its floating button from lg; below lg, where there is none, its chip in the Ask Bubaly sheet the raised centre tab opens. */
 async function openQuickCapture(page: Page) {
   const button = page.getByRole('button', { name: 'Quick capture', exact: true });
-  if (!(await button.isVisible())) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
+  // The width decides, not a glance at the page: a glance taken before the
+  // shell has drawn finds no button and then waits for a tab that a large
+  // screen never shows.
+  if ((page.viewportSize()?.width ?? 0) < 1024) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
   await button.click();
 }
 
