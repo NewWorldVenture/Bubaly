@@ -11,7 +11,7 @@ const PROBE = readFileSync(join(ROOT, 'docs/audit/helper-passes-check.sql'), 'ut
 const PENDING = readFileSync(join(ROOT, 'docs/PENDING_PROD_MIGRATIONS.md'), 'utf8');
 /** The newest migration that redefines the event kinds (a child's worry about a helper). */
 const KIND_SQL = readFileSync(
-  join(ROOT, 'supabase/migrations/20261219013000_a_childs_worry_about_a_helper_goes_to_the_parents.sql'), 'utf8',
+  join(ROOT, 'supabase/migrations/20261219023230_a_childs_worry_about_a_helper_goes_to_the_parents.sql'), 'utf8',
 ).replace(/--[^\n]*/g, '');
 
 /** The migration with its comments removed, so prose cannot satisfy an assertion. */

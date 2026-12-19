@@ -1,4 +1,4 @@
--- Bubaly :: 20261219013000 - a child's worry about a helper goes to the parents
+-- Bubaly :: 20261219023230 - a child's worry about a helper goes to the parents
 -- ----------------------------------------------------------------------------
 -- When a child or teen tells their own bot something worrying about the helper
 -- in charge (scared, hurt, "keep a secret", left alone, the wrong code word),

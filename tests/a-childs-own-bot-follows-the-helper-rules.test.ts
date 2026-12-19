@@ -235,7 +235,7 @@ describe("a child's worry about the helper goes to the parents, never the helper
     const runtime = readFileSync('lib/helpers/kid-bot-runtime.ts', 'utf8');
     expect(runtime).toContain("kind: 'child_concern'");
     expect(runtime).not.toContain("kind: 'note'");
-    expect(readFileSync('supabase/migrations/20261219013000_a_childs_worry_about_a_helper_goes_to_the_parents.sql', 'utf8'))
+    expect(readFileSync('supabase/migrations/20261219023230_a_childs_worry_about_a_helper_goes_to_the_parents.sql', 'utf8'))
       .toContain("'child_concern'");
   });
 });
