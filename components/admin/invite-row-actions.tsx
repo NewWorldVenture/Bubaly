@@ -13,8 +13,16 @@ export function InviteRowActions({ inviteId }: { inviteId: string }) {
 
   async function resend() {
     setBusy('resend');
-    const res = await adminResendInviteAction(inviteId);
-    setBusy(null);
+    // A call that never reaches the server (offline, a new deploy) must say so
+    // and must not leave both buttons disabled.
+    let res: Awaited<ReturnType<typeof adminResendInviteAction>>;
+    try {
+      res = await adminResendInviteAction(inviteId);
+    } catch {
+      return toastError(t('actions.couldNotSendTheInvite'));
+    } finally {
+      setBusy(null);
+    }
     if (!res.ok) return toastError(res.error);
     success(t('inviteRowActions.inviteReSent'));
   }
@@ -22,8 +30,14 @@ export function InviteRowActions({ inviteId }: { inviteId: string }) {
   async function revoke() {
     if (!confirm(t('inviteRowActions.revokeThisInviteTheLink'))) return;
     setBusy('revoke');
-    const res = await adminRevokeInviteAction(inviteId);
-    setBusy(null);
+    let res: Awaited<ReturnType<typeof adminRevokeInviteAction>>;
+    try {
+      res = await adminRevokeInviteAction(inviteId);
+    } catch {
+      return toastError(t('actions.couldNotRevokeThatInvite'));
+    } finally {
+      setBusy(null);
+    }
     if (!res.ok) return toastError(res.error);
     success(t('inviteRowActions.inviteRevoked'));
   }

@@ -136,7 +136,31 @@ describe('the invite row actions', () => {
   });
 
   it('CONTROL-1425D26CE693 the Revoke invite button shows the server refusal and frees the row again', async () => {
-    actions.adminRevokeInviteAction.mockResolvedValue({ ok: false, error: 'Could not revoke that invite.' });
+    actions.adminRevokeInviteAction.mockResolvedValue({ ok: false, error: 'The database refused that change.' });
+    await click(byName(row(), 'Revoke invite', 'button'));
+
+    expect(actions.adminRevokeInviteAction).toHaveBeenCalledWith(INVITE);
+    expect(h.toasts.error).toEqual(['The database refused that change.']);
+    expect(h.toasts.success).toEqual([]);
+    const after = row();
+    expect(byName(after, 'Revoke invite', 'button').props.disabled).toBe(false);
+    expect(byName(after, 'Resend invite', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-189FCB2E5F0E the Resend invite button says the invite was not sent and frees the row when the call never reaches the server', async () => {
+    actions.adminResendInviteAction.mockRejectedValue(new TypeError('Failed to fetch'));
+    await click(byName(row(), 'Resend invite', 'button'));
+
+    expect(actions.adminResendInviteAction).toHaveBeenCalledWith(INVITE);
+    expect(h.toasts.error).toEqual(['Could not send the invite email']);
+    expect(h.toasts.success).toEqual([]);
+    const after = row();
+    expect(byName(after, 'Resend invite', 'button').props.disabled).toBe(false);
+    expect(byName(after, 'Revoke invite', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-1425D26CE693 the Revoke invite button says the invite was not revoked and frees the row when the call never reaches the server', async () => {
+    actions.adminRevokeInviteAction.mockRejectedValue(new TypeError('Failed to fetch'));
     await click(byName(row(), 'Revoke invite', 'button'));
 
     expect(actions.adminRevokeInviteAction).toHaveBeenCalledWith(INVITE);
