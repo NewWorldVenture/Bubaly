@@ -5,6 +5,7 @@ import { readUiSource } from './helpers/i18n-source';
 const migration = readFileSync('supabase/migrations/0237_marketing_platform_spine.sql', 'utf8');
 const imageMigration = readFileSync('supabase/migrations/0238_blog_image_provenance.sql', 'utf8');
 const platform = readFileSync('lib/marketing/platform.ts', 'utf8');
+const embedder = readFileSync('lib/marketing/embedder.ts', 'utf8');
 const worker = readUiSource('app/api/cron/marketing/route.ts');
 const providers = readUiSource('app/api/cron/marketing-providers/route.ts');
 const providerSync = readFileSync('lib/marketing/provider-sync.ts', 'utf8');
@@ -66,11 +67,16 @@ describe('marketing platform spine contract', () => {
     expect(migration).toContain('new.parent_id is distinct from old.parent_id');
     expect(platform).toContain("jobType: 'generate_questions'");
     expect(platform).toContain("jobType: 'embed_page'");
-    expect(platform).toContain('text-embedding-3-small');
+    // The embedding job goes through lib/marketing/embedder.ts (no OpenAI since 2026-12-18).
+    expect(platform).toContain("import { marketingEmbedder } from './embedder'");
+    expect(platform).toContain('const embedder = marketingEmbedder();');
+    expect(platform).toContain("throw new Error('Embedding provider is not configured.')");
+    expect(platform).toContain('vector.length !== 1536');
+    expect(embedder).toContain("import 'server-only'");
+    expect(embedder).toContain('export function marketingEmbedder(): Embedder | null');
     expect(platform).toContain('chunkMarketingText');
     expect(platform).toContain('for (let offset = 0; offset < missing.length; offset += 32)');
     expect(platform).toContain("status: 'stale'");
-    expect(platform).toContain('getAIConfig(supabase)');
     expect(platform).toContain(".eq('status', 'running').select('id').maybeSingle()");
     expect(platform).toContain('Could not persist success for marketing job');
     expect(platform).toContain('Could not persist failure for marketing job');

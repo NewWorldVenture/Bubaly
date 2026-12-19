@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const h = vi.hoisted(() => ({
   level: 0, locked: false,
   requests: [] as Record<string, unknown>[],
-  fetch: vi.fn(),
+  read: vi.fn(),
 }));
 vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/lib/supabase/auth', () => {
@@ -35,7 +35,7 @@ vi.mock('@/lib/server/feature-tiers', () => ({
   getResolvedFeatureTiers: async () => ({ 'smart-kitchen': 'basic' }),
 }));
 vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: async () => ({ ok: true }) }));
-vi.mock('@/lib/ai/settings', () => ({ getAIConfig: async () => ({ openaiKey: 'sk-fixture', model: 'gpt-4o' }) }));
+vi.mock('@/lib/ai/photo-reader', () => ({ photoReader: () => h.read }));
 vi.mock('@/lib/ai/runs/store', () => ({
   createRequest: async (_scope: unknown, input: Record<string, unknown>) => { h.requests.push(input); return { ok: true, data: { id: 'req-1' } }; },
   updateRequest: async () => ({ ok: true }),
@@ -51,18 +51,17 @@ const photo = () => new NextRequest('https://app.example.test/api/ai/pantry-chef
 
 beforeEach(() => {
   h.level = 0; h.locked = false; h.requests = [];
-  h.fetch.mockReset().mockImplementation(async () => Response.json({ choices: [{ message: { content: '[{"title":"Soup"}]' } }] }));
-  vi.stubGlobal('fetch', h.fetch);
+  h.read.mockReset().mockImplementation(async () => ({ ok: true, text: '[{"title":"Soup"}]', model: 'fixture-reader' }));
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); });
 
 describe('POST /api/ai/pantry-chef', () => {
   it('refuses a Free family before any model call', async () => {
     const response = await POST(photo());
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
-    expect(h.fetch).not.toHaveBeenCalled();
+    expect(h.read).not.toHaveBeenCalled();
   });
 
   it('refuses a trial-expired family before any model call', async () => {
@@ -70,14 +69,15 @@ describe('POST /api/ai/pantry-chef', () => {
     const response = await POST(photo());
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ code: 'trial_expired' });
-    expect(h.fetch).not.toHaveBeenCalled();
+    expect(h.read).not.toHaveBeenCalled();
   });
 
   it('serves a Basic family and records the call as an AI request', async () => {
     h.level = 1;
     const response = await POST(photo());
     expect(response.status).toBe(200);
-    expect(h.fetch).toHaveBeenCalledTimes(1);
+    expect(h.read).toHaveBeenCalledTimes(1);
+    expect(h.read).toHaveBeenCalledWith({ prompt: expect.any(String), mediaType: 'image/png', data: 'aGVsbG8=', maxTokens: 1500 });
     expect(h.requests).toEqual([expect.objectContaining({ feature: 'kitchen.fridge_chef' })]);
   });
 });

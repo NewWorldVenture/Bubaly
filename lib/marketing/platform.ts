@@ -6,9 +6,7 @@ import { revalidatePath } from 'next/cache';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Json, Tables } from '@/lib/database.types';
 import { isAIConfigured, resolveProvider } from '@/lib/ai/provider';
-import { getAIConfig } from '@/lib/ai/settings';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
-import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
+import { marketingEmbedder } from './embedder';
 import { syncMarketingProviders } from './provider-sync';
 
 export type MarketingPlatformDb = SupabaseClient<Database>;
@@ -474,23 +472,18 @@ async function runQuestions(supabase: MarketingPlatformDb, job: Tables<'marketin
   return { pageId: page.id, questions: rows.length, superseded: true, retired: retired?.length ?? 0 };
 }
 
-async function openAIEmbeddings(textInputs: string[], configuredKey?: string | null): Promise<{ vectors: number[][]; model: string }> {
-  const apiKey = configuredKey ?? process.env.OPENAI_API_KEY ?? '';
-  if (!apiKey) throw new Error('Embedding provider is not configured. Set OPENAI_API_KEY.');
-  const model = process.env.OPENAI_EMBEDDING_MODEL ?? 'text-embedding-3-small';
-  const response = await fetchWithDeadline('https://api.openai.com/v1/embeddings', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ model, input: textInputs.map((input) => input.slice(0, 6_000)) }),
-  }, 60_000);
-  if (!response.ok) throw new Error(`Embedding provider returned ${response.status}.`);
-  const data = await readBoundedResponseJson<{ data?: { index?: number; embedding?: number[] }[] }>(response, 8 * 1024 * 1024);
-  const ordered = [...(data.data ?? [])].sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
-  if (ordered.length !== textInputs.length) throw new Error('Embedding provider returned an incomplete batch.');
-  const vectors = ordered.map((item) => item.embedding);
+// Search embeddings go through lib/marketing/embedder.ts. With no embedder
+// there (Bubaly_Bot has no embedding model) a job fails with this plain reason,
+// as it did when no provider was configured, and the page stays searchable by
+// its text.
+async function embedChunks(textInputs: string[]): Promise<{ vectors: number[][]; model: string }> {
+  const embedder = marketingEmbedder();
+  if (!embedder) throw new Error('Embedding provider is not configured.');
+  const vectors = await embedder.embed(textInputs.map((input) => input.slice(0, 6_000)));
+  if (!Array.isArray(vectors) || vectors.length !== textInputs.length) throw new Error('Embedding provider returned an incomplete batch.');
   if (vectors.some((vector) => !vector?.length)) throw new Error('Embedding provider returned an empty vector.');
-  const validVectors = vectors as number[][];
-  if (validVectors.some((vector) => vector.length !== 1536)) throw new Error('Embedding dimensions do not match the configured 1536-dimension index.');
-  return { vectors: validVectors, model };
+  if (vectors.some((vector) => vector.length !== 1536)) throw new Error('Embedding dimensions do not match the configured 1536-dimension index.');
+  return { vectors, model: embedder.model };
 }
 
 /** A page's title, summary and body, chunked as runEmbedding embeds them. */
@@ -584,12 +577,11 @@ async function runEmbedding(supabase: MarketingPlatformDb, job: Tables<'marketin
     pageId: page.id, chunks: chunks.length, embedded, reused: reusable.size, ...(restored ? { restored } : {}), ...(skipped ? { skipped } : {}),
   });
   if (!missing.length) return { ...result(0), ...await staleWhatThePageMovedPast(supabase, page, madeReady) };
-  const aiConfig = await getAIConfig(supabase);
   let embedded = 0;
   let skipped = 0;
   for (let offset = 0; offset < missing.length; offset += 32) {
     const batch = missing.slice(offset, offset + 32);
-    const { vectors, model } = await openAIEmbeddings(batch.map((row) => row.content), aiConfig.openaiKey);
+    const { vectors, model } = await embedChunks(batch.map((row) => row.content));
     // Admin reach RV62-EMBED-OVERLAP-DUPLICATE-KEY. An overlapping cron run
     // that needed the same chunk can insert it inside this run's model call,
     // and a plain insert then hit 0237's unique key and failed the job (a 502

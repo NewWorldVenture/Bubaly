@@ -23,7 +23,7 @@ const walk = (dir: string): string[] =>
 // The only four exports of `lib/ai/provider` that hand back an AIProvider.
 // Importing anything else from that module — a `ToolSpec` type, `describeAIError`,
 // `isAIConfigured` — does not put a file anywhere near a model.
-const PROVIDER_PRODUCERS = ['resolveProvider', 'getProvider', 'providerFromConfig', 'OpenAIProvider'];
+const PROVIDER_PRODUCERS = ['resolveProvider', 'getProvider', 'providerFromConfig', 'BubalyBotProvider'];
 
 /**
  * Every import statement in `src` that ends at `@/lib/ai/provider`, found by
@@ -310,7 +310,7 @@ describe('§33 the surfaces a family would ask about are observed', () => {
     // A caller naming its own constant records the model it meant to use, which
     // is exactly the wrong answer after a fallback or a config change.
     const provider = readFileSync('lib/ai/provider.ts', 'utf8');
-    expect(provider).toContain('model: this.model');
+    expect(provider).toContain('usage: usageFromOpenAI(data.usage), model: this.activeModel() }');
     expect(readFileSync('app/api/ai/briefing/route.ts', 'utf8')).toContain('completion.model');
   });
 
@@ -361,7 +361,7 @@ describe('what is deliberately NOT adopted', () => {
     // the scanner a judgement call, and a scanner that makes judgement calls is
     // one that can be argued into excluding a real surface.
     const floor = [
-      // The provider factory: builds an OpenAIProvider and hands it back
+      // The provider factory: builds an BubalyBotProvider and hands it back
       // without ever calling one. No request to observe, no scope to observe it
       // with — the caller that asked for the provider is the surface.
       'lib/ai/routing.ts',
@@ -370,13 +370,13 @@ describe('what is deliberately NOT adopted', () => {
       'app/(app)/admin/ai/actions.ts',
     ];
     for (const file of floor) expect([...SILENT], `${file} is part of the floor`).toContain(file);
-    // `new OpenAIProvider(`, not `return new OpenAIProvider(`. The property this
+    // `new BubalyBotProvider(`, not `return new BubalyBotProvider(`. The property this
     // defends is that routing.ts BUILDS a provider and never CALLS one — and the
     // next line is what actually asserts the second half. The `return ` prefix
     // was pinning the expression's exact shape, which BH-01 changed to
-    // `return withCompleteRetry(new OpenAIProvider(…))`: still builds one, still
+    // `return withCompleteRetry(new BubalyBotProvider(…))`: still builds one, still
     // never calls one, so the property survived and only the proxy for it broke.
-    expect(readFileSync('lib/ai/routing.ts', 'utf8')).toContain('new OpenAIProvider(');
+    expect(readFileSync('lib/ai/routing.ts', 'utf8')).toContain('new BubalyBotProvider(');
     expect(readFileSync('lib/ai/routing.ts', 'utf8')).not.toContain('.complete(');
     // The ceiling can never go below this, so a future tranche that claims to
     // have finished §33 has to reckon with these two by name.

@@ -1,13 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { OpenAIProvider, type AIProvider } from '@/lib/ai/provider';
+import { BubalyBotProvider, type AIProvider } from '@/lib/ai/provider';
 import { DEFAULT_TASK_MODELS, resolveProviderForTask } from '@/lib/ai/routing';
 import { extractDocumentText, documentType, MAX_DOCUMENT_BYTES, MAX_DOCUMENT_TEXT_CHARS } from '@/lib/ai/document-text';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 const pdf = { name: 'invoice.pdf', mediaType: 'application/pdf', bytes: new TextEncoder().encode('%PDF-1.7\nDocument') };
-const provider = () => Promise.resolve(new OpenAIProvider(DEFAULT_TASK_MODELS.vision, 'test-key'));
+const provider = () => Promise.resolve(new BubalyBotProvider(DEFAULT_TASK_MODELS.vision, fetchChatTransport));
 const reply = (content: unknown) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
@@ -95,7 +96,7 @@ describe('bounded document transcription', () => {
   it('keeps a missing provider key retryable, without calling out', async () => {
     const fetcher = vi.fn();
     vi.stubGlobal('fetch', fetcher);
-    expect(await extractDocumentText(pdf, async () => new OpenAIProvider(DEFAULT_TASK_MODELS.vision, ''))).toMatchObject({ ok: false, retryable: true });
+    expect(await extractDocumentText(pdf, async () => new BubalyBotProvider(DEFAULT_TASK_MODELS.vision))).toMatchObject({ ok: false, retryable: true });
     expect(fetcher).not.toHaveBeenCalled();
   });
 

@@ -5,9 +5,9 @@ import { fenceUntrustedBlock } from '@/lib/ai/safety/untrusted';
 import { isProviderStubEnabled, scriptedProvider } from '@/lib/ai/provider-stub';
 import { usageFromOpenAI, type TokenUsage } from '@/lib/ai/usage';
 import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { describeActionError } from '@/lib/supabase/errors';
 import { withBackoff } from '@/lib/ai/retry';
+import { BUBALY_BOT_MODEL, bubalyBotChatTransport, isBubalyBotConfigured, type ChatTransport } from '@/lib/ai/bubaly-bot-chat';
 
 export type AITool = {
   name: string;
@@ -175,7 +175,7 @@ export interface AIProvider {
   structuredCompletion(input: AIStructuredInput): Promise<AIStructuredCompletion>;
 }
 
-/** Build a concise Error from a non-OK OpenAI response (parses the JSON error message). */
+/** Build a concise Error from a non-OK engine response (parses the JSON error message). */
 async function openAIError(res: Response): Promise<Error> {
   let body = '';
   try {
@@ -187,7 +187,7 @@ async function openAIError(res: Response): Promise<Error> {
     const j = JSON.parse(body);
     detail = j?.error?.message || j?.error?.code || j?.error?.type || body;
   } catch { /* not JSON */ }
-  const error = new Error(`OpenAI error ${res.status}: ${String(detail).slice(0, 240)}`);
+  const error = new Error(`AI engine error ${res.status}: ${String(detail).slice(0, 240)}`);
   // lib/ai/retry.ts reads `status` first and only falls back to the message, so a
   // status carried on the error survives any future message rewording.
   Object.defineProperty(error, 'status', { value: res.status, enumerable: false });
@@ -206,21 +206,20 @@ export function describeAIError(err: unknown): { code: string; message: string; 
   if (err instanceof Error && err.name === 'AbortError')
     return { code: 'cancelled', message: 'That request was cancelled.', detail };
   if (has(/not configured|missing.*key|no api key/i))
-    return { code: 'unconfigured', message: 'The AI engine isn’t set up yet. Add an OpenAI API key in Admin → AI Engine.', detail };
+    return { code: 'unconfigured', message: 'The AI engine (Bubaly_Bot) isn’t set up yet. Please try again later.', detail };
   if (has(/insufficient_quota|exceeded your current quota|billing|payment required|\b402\b/i))
-    return { code: 'quota', message: 'The AI engine is out of credits. Add billing to the OpenAI account, then try again.', detail };
+    return { code: 'quota', message: 'The AI engine has used up its free model credits for now. Please try again later.', detail };
   if (has(/\b401\b|incorrect api key|invalid api key|invalid_api_key|unauthorized/i))
-    return { code: 'auth', message: 'The AI engine’s API key is invalid. Update it in Admin → AI Engine.', detail };
+    return { code: 'auth', message: 'The AI engine didn’t accept bubaly.com’s sign-in. Please try again later.', detail };
   if (has(/\b429\b|rate.?limit/i))
     return { code: 'rate_limit', message: 'The AI engine is busy right now (rate limit). Wait a few seconds and try again.', detail };
   if (has(/\b404\b|does not exist|model.*not found|unknown model|unsupported model/i))
-    return { code: 'model', message: 'The selected AI model isn’t available. Choose a valid model in Admin → AI Engine.', detail };
+    return { code: 'model', message: 'The AI engine’s model isn’t available right now. Please try again later.', detail };
   if (has(/timeout|etimedout|econnreset|enotfound|fetch failed|network|socket hang up/i))
     return { code: 'network', message: 'Couldn’t reach the AI engine (network issue). Please try again.', detail };
   return { code: 'unknown', message: 'Something went wrong while answering. Please try again.', detail };
 }
 
-const OPENAI_CHAT_URL = 'https://api.openai.com/v1/chat/completions';
 const OPENAI_TIMEOUT_MS = 60_000;
 const OPENAI_MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 
@@ -251,10 +250,30 @@ function withDeadline(signal: AbortSignal | undefined, timeoutMs: number): Abort
   return combine.call(AbortSignal, [signal, AbortSignal.timeout(timeoutMs)]);
 }
 
-// --- OpenAI (ChatGPT) implementation ---
-export class OpenAIProvider implements AIProvider {
-  id = 'openai';
-  constructor(public model = 'gpt-4o', private apiKey = process.env.OPENAI_API_KEY ?? '') {}
+// --- Bubaly_Bot implementation ---
+//
+// Every model call goes to Bubaly_Bot (the owner's decision, 2026-12-18: no
+// OpenAI). The class still speaks the chat-completions message shape inside,
+// and lib/ai/bubaly-bot-chat.ts answers that shape with the bot's engine, so
+// the tool loop, streaming, retries and error handling below are unchanged.
+// Tests hand in their own transport.
+export class BubalyBotProvider implements AIProvider {
+  id = 'bubaly-bot';
+  constructor(
+    public model: string = BUBALY_BOT_MODEL,
+    private readonly transport: ChatTransport = bubalyBotChatTransport,
+  ) {}
+
+  private requireTarget(): void {
+    if (this.transport === bubalyBotChatTransport && !isBubalyBotConfigured()) {
+      throw new Error('AI engine is not configured: the Bubaly_Bot bridge settings are missing');
+    }
+  }
+
+  /** The model that answers, for capability checks and reporting. */
+  private activeModel(): string {
+    return this.model;
+  }
 
   /**
    * o-series Chat Completions reject `max_tokens` and require
@@ -262,7 +281,8 @@ export class OpenAIProvider implements AIProvider {
    * the admin dropdown happily offers (`lib/ai/models.ts` lists `o4-mini`).
    */
   private tokenParam(): 'max_tokens' | 'max_completion_tokens' {
-    return modelCapabilities(this.model)?.maxTokensParam ?? (/^o\d/i.test(this.model) ? 'max_completion_tokens' : 'max_tokens');
+    const model = this.activeModel();
+    return modelCapabilities(model)?.maxTokensParam ?? (/^o\d/i.test(model) ? 'max_completion_tokens' : 'max_tokens');
   }
 
   private chatBody(body: Record<string, unknown>, maxTokens: number): string {
@@ -270,16 +290,12 @@ export class OpenAIProvider implements AIProvider {
   }
 
   private post(body: string, signal?: AbortSignal): Promise<Response> {
-    return fetchWithDeadline(OPENAI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${this.apiKey}` },
-      body,
-      signal: withDeadline(signal, OPENAI_TIMEOUT_MS),
-    }, OPENAI_TIMEOUT_MS);
+    this.requireTarget();
+    return this.transport(body, withDeadline(signal, OPENAI_TIMEOUT_MS) ?? AbortSignal.timeout(OPENAI_TIMEOUT_MS));
   }
 
   async complete({ system, messages, tools, maxTokens = 1024, signal }: AICompleteInput): Promise<AICompletion> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const body: Record<string, unknown> = {
       messages: [
         ...(system ? [{ role: 'system', content: system }] : []),
@@ -301,16 +317,16 @@ export class OpenAIProvider implements AIProvider {
       try { args = JSON.parse(c.function.arguments || '{}'); } catch { /* ignore */ }
       return { name: c.function.name, args };
     });
-    return { text, toolCalls, usage: usageFromOpenAI(data.usage), model: this.model };
+    return { text, toolCalls, usage: usageFromOpenAI(data.usage), model: this.activeModel() };
   }
 
   async structuredCompletion({ system, messages, schemaName, jsonSchema, maxTokens = 1024, signal }: AIStructuredInput): Promise<AIStructuredCompletion> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
-    const caps = modelCapabilities(this.model);
+    this.requireTarget();
+    const caps = modelCapabilities(this.activeModel());
     if (caps && !caps.jsonSchema) {
       // Fail loudly rather than degrade to json_object: silently dropping the
       // schema is how free-text parsing crept back in everywhere else.
-      throw new Error(`OpenAI error 400: model ${this.model} does not support strict json_schema output`);
+      throw new Error(`OpenAI error 400: model ${this.activeModel()} does not support strict json_schema output`);
     }
     const body = this.chatBody({
       messages: [
@@ -329,7 +345,7 @@ export class OpenAIProvider implements AIProvider {
   }
 
   async runTools({ system, messages, tools, maxTokens = 1024, maxRounds = 6, signal, onUsage }: RunToolsInput): Promise<ToolRunResult> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const byName = new Map(tools.map((t) => [t.name, t]));
     // OpenAI's running message log (native function-calling format).
     const convo: Record<string, unknown>[] = [
@@ -416,7 +432,7 @@ export class OpenAIProvider implements AIProvider {
   }
 
   async *runToolsStream({ system, messages, tools, maxTokens = 1024, maxRounds = 6, signal, onUsage }: RunToolsInput): AsyncGenerator<StreamEvent> {
-    if (!this.apiKey) throw new Error('OpenAI API key is not configured');
+    this.requireTarget();
     const byName = new Map(tools.map((t) => [t.name, t]));
     const convo: Record<string, unknown>[] = [
       { role: 'system', content: system },
@@ -526,19 +542,14 @@ export class OpenAIProvider implements AIProvider {
 }
 
 export type AIProviderConfig = {
-  provider: 'anthropic' | 'openai';   // kept for settings back-compat; OpenAI is always used
+  provider: 'anthropic' | 'openai';   // kept for settings back-compat; Bubaly_Bot always answers
   model?: string | null;
-  anthropicKey?: string | null;       // ignored — OpenAI-only deployment
-  openaiKey?: string | null;
+  anthropicKey?: string | null;       // ignored
+  openaiKey?: string | null;          // ignored: bubaly.com no longer calls OpenAI
 };
 
-/** Default OpenAI model used everywhere unless an OpenAI model is configured. */
-export const DEFAULT_OPENAI_MODEL = 'gpt-4o';
-
-/** True when `model` looks like a valid OpenAI model id (gpt-*, o1/o3/o4-*, chatgpt-*). */
-function isOpenAIModel(model: string | null | undefined): model is string {
-  return !!model && /^(gpt-|o\d|chatgpt-)/i.test(model);
-}
+/** The model label recorded for every call; Bubaly_Bot picks its own engine model. */
+export const DEFAULT_OPENAI_MODEL = BUBALY_BOT_MODEL;
 
 /**
  * A provider that retries `complete()` and nothing else (BH-01).
@@ -606,21 +617,16 @@ export function withCompleteRetry(inner: AIProvider): AIProvider {
 }
 
 /**
- * Build a provider from config. OpenAI-only: the `provider` field is ignored and
- * any stored non-OpenAI model is replaced with the default OpenAI model so a
- * previously-saved Claude model can never break a call.
+ * Build a provider from config. Bubaly_Bot answers every call: the stored
+ * provider, model and key are ignored (bubaly.com no longer calls OpenAI).
  */
-export function providerFromConfig(cfg: AIProviderConfig): AIProvider {
-  const model = isOpenAIModel(cfg.model) ? cfg.model : DEFAULT_OPENAI_MODEL;
-  return withCompleteRetry(new OpenAIProvider(model, cfg.openaiKey ?? process.env.OPENAI_API_KEY ?? ''));
+export function providerFromConfig(_cfg: AIProviderConfig): AIProvider {
+  return withCompleteRetry(new BubalyBotProvider());
 }
 
-/** Env-only provider (no DB available). Always OpenAI. */
+/** Env-only provider (no DB available). Always Bubaly_Bot. */
 export function getProvider(): AIProvider {
-  return withCompleteRetry(new OpenAIProvider(
-    isOpenAIModel(process.env.AI_MODEL) ? process.env.AI_MODEL : DEFAULT_OPENAI_MODEL,
-    process.env.OPENAI_API_KEY ?? '',
-  ));
+  return withCompleteRetry(new BubalyBotProvider());
 }
 
 /**
@@ -647,8 +653,8 @@ export async function resolveProvider(): Promise<AIProvider> {
 }
 
 /**
- * Whether OpenAI is configured (env var or an admin-saved key). Use in routes to
- * fast-fail with an honest 503 before doing any work.
+ * Whether the AI engine (Bubaly_Bot) is configured. Use in routes to fast-fail
+ * with an honest 503 before doing any work.
  */
 export async function isAIConfigured(): Promise<boolean> {
   // The scripted provider (tests, CI e2e, local development only — it refuses
@@ -658,13 +664,5 @@ export async function isAIConfigured(): Promise<boolean> {
     const { isProviderStubEnabled } = await import('@/lib/ai/provider-stub');
     if (isProviderStubEnabled()) return true;
   } catch { /* the stub module is optional */ }
-  if (process.env.OPENAI_API_KEY) return true;
-  try {
-    const { getAIConfig } = await import('@/lib/ai/settings');
-    const { createServiceClient } = await import('@/lib/supabase/server');
-    const cfg = await getAIConfig(createServiceClient());
-    return !!cfg.openaiKey;
-  } catch {
-    return false;
-  }
+  return isBubalyBotConfigured();
 }

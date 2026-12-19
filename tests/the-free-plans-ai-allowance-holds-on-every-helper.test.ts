@@ -46,6 +46,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const FAMILY = '00000000-0000-4000-8000-0000000f1801';
 const USER = '00000000-0000-4000-8000-0000000f1811';
@@ -92,8 +93,13 @@ vi.mock('@/lib/server/ai-access', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/server/ai-access')>()),
   authenticateAI: async () => ({ supabase: h.db, ctx, via: 'cookie' }),
 }));
-vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: async () => 'sk-test' }));
-vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...args: unknown[]) => h.upstream(...args) }));
+// The voice seam (lib/ai/voice-engine.ts): a speech model is present here, and
+// h.upstream is its answer. tests/voice-is-off-until-bubaly-bot-speaks.test.ts
+// drives the real seam, which has none.
+vi.mock('@/lib/ai/voice-engine', () => ({
+  speechEngine: () => ({ model: 'test-tts', speak: (...args: unknown[]) => h.upstream(...args) }),
+  transcriber: () => ({ model: 'test-stt', transcribe: (...args: unknown[]) => h.upstream(...args) }),
+}));
 
 const habits = (await import('@/app/api/ai/habits/route')).POST;
 const journal = (await import('@/app/api/ai/journal/route')).POST;
@@ -360,7 +366,7 @@ describe('N18, its siblings 3: the AI review of a child’s chore proof', () => 
   };
 
   beforeEach(() => {
-    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    stubBubalyBotEnv();
     seedChore(db);
   });
 

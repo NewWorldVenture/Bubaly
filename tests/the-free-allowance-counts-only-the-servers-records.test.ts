@@ -70,8 +70,13 @@ vi.mock('@/lib/server/ai-access', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/server/ai-access')>()),
   authenticateAI: async () => ({ supabase: h.db, ctx: ctx(), via: 'cookie' }),
 }));
-vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: async () => 'sk-test' }));
-vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...args: unknown[]) => h.upstream(...args) }));
+// The voice seam (lib/ai/voice-engine.ts): a speech model is present here, and
+// h.upstream is its answer. tests/voice-is-off-until-bubaly-bot-speaks.test.ts
+// drives the real seam, which has none.
+vi.mock('@/lib/ai/voice-engine', () => ({
+  speechEngine: () => ({ model: 'test-tts', speak: (...args: unknown[]) => h.upstream(...args) }),
+  transcriber: () => ({ model: 'test-stt', transcribe: (...args: unknown[]) => h.upstream(...args) }),
+}));
 
 const journal = (await import('@/app/api/ai/journal/route')).POST;
 const speak = (await import('@/app/api/ai/voice/speak/route')).POST;

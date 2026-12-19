@@ -1,6 +1,7 @@
 // Real connectivity probes for the Site Admin "System Overview" page.
 // Every check makes an actual request and times it — nothing here is a
 // hardcoded "Operational" label. A failure is reported as a failure.
+import { isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
 import { getTranslations } from '@/lib/i18n/server';
@@ -79,9 +80,9 @@ export function checkEmail(): HealthCheck {
 }
 
 export function checkAI(): HealthCheck {
-  const configured = Boolean(process.env.OPENAI_API_KEY);
+  const configured = isBubalyBotConfigured();
   return {
     name: 'AI Processing', ok: configured, latencyMs: null,
-    detail: configured ? 'API key configured' : 'OPENAI_API_KEY not configured',
+    detail: configured ? 'Bubaly_Bot bridge configured' : 'Bubaly_Bot bridge not configured (BOT_RUNTIME_ORIGIN, BOT_RUNTIME_KEY_ID, BOT_RUNTIME_PRIVATE_KEY)',
   };
 }

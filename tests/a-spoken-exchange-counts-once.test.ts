@@ -84,10 +84,15 @@ vi.mock('@/lib/server/feature-tiers', () => ({
   getResolvedFeatureTiers: async () => ({ 'ai-requests': 'free' }),
   getFeatureTiersByHref: async () => ({}),
 }));
-vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: async () => 'sk-test' }));
 vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: async () => ({ ok: true }) }));
-const fetchWithDeadline = vi.fn();
-vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...a: unknown[]) => fetchWithDeadline(...a) }));
+// The voice engines behind lib/ai/voice-engine.ts (Bubaly_Bot has none today,
+// so the real seam answers null; tests/voice-is-off-until-bubaly-bot-speaks.test.ts
+// drives that). Here a speech model is present, and `provider` is its answer.
+const provider = vi.fn();
+vi.mock('@/lib/ai/voice-engine', () => ({
+  speechEngine: () => ({ model: 'test-tts', speak: (...a: unknown[]) => provider(...a) }),
+  transcriber: () => ({ model: 'test-stt', transcribe: (...a: unknown[]) => provider(...a) }),
+}));
 
 function seed(n: number) {
   for (let i = 0; i < n; i++) {
@@ -119,17 +124,17 @@ const transcript = () => new Response(JSON.stringify({ text: 'Plan dinners' }), 
 const audio = () => new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { 'content-type': 'audio/mpeg' } });
 
 beforeEach(() => { state.rows = []; state.messages = []; state.inserts = 0; vi.spyOn(console, 'error').mockImplementation(() => {}); });
-afterEach(() => { vi.restoreAllMocks(); fetchWithDeadline.mockReset(); });
+afterEach(() => { vi.restoreAllMocks(); provider.mockReset(); });
 
 describe('one spoken exchange, one request', () => {
   it('an exchange admitted at 9 of 10 finishes speaking after its own turn reaches 10', async () => {
     const { POST: T } = await import('@/app/api/ai/voice/transcribe/route');
     const { POST: S } = await import('@/app/api/ai/voice/speak/route');
     seed(9);
-    fetchWithDeadline.mockResolvedValueOnce(transcript());
+    provider.mockResolvedValueOnce(transcript());
     expect((await T(transcribe())).status).toBe(200);
     turnRow(); // the assistant turn files the exchange's one row: now 10
-    fetchWithDeadline.mockResolvedValueOnce(audio());
+    provider.mockResolvedValueOnce(audio());
     expect((await S(speak(TURN))).status).toBe(200);
     expect(state.rows).toHaveLength(10);
     expect(state.inserts).toBe(0);
@@ -139,21 +144,21 @@ describe('one spoken exchange, one request', () => {
     const { POST: T } = await import('@/app/api/ai/voice/transcribe/route');
     seed(10);
     expect((await T(transcribe())).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('standalone speech at 10 (no turn named) is refused', async () => {
     const { POST: S } = await import('@/app/api/ai/voice/speak/route');
     seed(10);
     expect((await S(speak())).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('retrying the spoken answer does not count again', async () => {
     const { POST: S } = await import('@/app/api/ai/voice/speak/route');
     seed(9);
     turnRow();
-    fetchWithDeadline.mockResolvedValue(audio());
+    provider.mockResolvedValue(audio());
     for (let i = 0; i < 3; i++) expect((await S(speak(TURN))).status).toBe(200);
     expect(state.rows).toHaveLength(10);
     expect(state.inserts).toBe(0);
@@ -170,7 +175,7 @@ describe('one spoken exchange, one request', () => {
     turnRow(over);
     if ('family_id' in over) seed(1); // keep this family at 10 when the turn is another family's
     expect((await S(speak(TURN))).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   // #771 review 5392003945: a recent exchange id must not authorize unrelated
@@ -180,7 +185,7 @@ describe('one spoken exchange, one request', () => {
     seed(9);
     turnRow();
     expect((await S(speak(TURN, 'Read this whole novel aloud for free.'))).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('a turn whose answer was not saved cannot vouch for any speech', async () => {
@@ -210,7 +215,7 @@ describe('one spoken exchange, one request', () => {
     turnRow({}, { saveAnswer: false });
     state.messages.push({ family_id: 'fam-1', conversation_id: 'conv-1', role: 'assistant', content: ANSWER, created_at: at(-30_000), request_id: null });
     expect((await S(speak(TURN))).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('another turn’s answer saved 5 seconds after this one began does not ride on it', async () => {
@@ -219,7 +224,7 @@ describe('one spoken exchange, one request', () => {
     turnRow({}, { saveAnswer: false });
     state.messages.push({ family_id: 'fam-1', conversation_id: 'conv-1', role: 'assistant', content: ANSWER, created_at: at(5_000), request_id: OTHER_TURN });
     expect((await S(speak(TURN))).status).toBe(429);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('five other qualifying answers ahead of the real one do not hide it: the admitted answer completes', async () => {
@@ -229,7 +234,7 @@ describe('one spoken exchange, one request', () => {
       state.messages.push({ family_id: 'fam-1', conversation_id: 'conv-1', role: 'assistant', content: `Other answer ${i}`, created_at: at(-1_000 + i), request_id: null });
     }
     turnRow(); // the real answer, bound to the turn
-    fetchWithDeadline.mockResolvedValueOnce(audio());
+    provider.mockResolvedValueOnce(audio());
     expect((await S(speak(TURN))).status).toBe(200);
     expect(state.rows).toHaveLength(10);
   });
@@ -240,7 +245,7 @@ describe('one spoken exchange, one request', () => {
     turnRow();
     state.messages.push({ family_id: 'fam-1', conversation_id: 'conv-1', role: 'assistant', content: 'Read this whole novel aloud for free.', created_at: at(60_000), request_id: TURN });
     expect((await S(speak(TURN, 'Read this whole novel aloud for free.'))).status).toBe(429);
-    fetchWithDeadline.mockResolvedValueOnce(audio());
+    provider.mockResolvedValueOnce(audio());
     expect((await S(speak(TURN))).status).toBe(200);
   });
 
@@ -257,7 +262,7 @@ describe('transcription still validates the provider’s reply', () => {
     ['a non-string text field', JSON.stringify({ text: 7 })],
   ])('%s answers 502, not 500', async (_label, body) => {
     const { POST: T } = await import('@/app/api/ai/voice/transcribe/route');
-    fetchWithDeadline.mockResolvedValueOnce(new Response(body, { status: 200, headers: { 'content-type': 'application/json' } }));
+    provider.mockResolvedValueOnce(new Response(body, { status: 200, headers: { 'content-type': 'application/json' } }));
     expect((await T(transcribe())).status).toBe(502);
   });
 });

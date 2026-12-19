@@ -48,7 +48,8 @@
 // `anAdminSaves`, which does what 0237's triggers (version bump, regeneration
 // queued) and 0383's (answers retired when a published page is hidden or
 // moved) do on the page rows the action wrote: the round-5 reviewer's probe
-// approach. The embeddings provider is a stubbed fetch. Each raced or archived
+// approach. The embeddings provider is a fake embedder behind
+// lib/marketing/embedder.ts, and fetch is a tripwire. Each raced or archived
 // case fails on 6c2da65e8; the controls pass there and here.
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -61,6 +62,11 @@ const h = vi.hoisted(() => ({
   duringGeneration: null as null | (() => Promise<void>),
   /** Runs once, inside an embedding's model call: after it read the page, before it inserts its chunks. */
   duringEmbedding: null as null | (() => Promise<void>),
+  /** The fake embedder's embed, made fresh for each test. */
+  embed: null as unknown as (texts: string[]) => Promise<number[][]>,
+}));
+vi.mock('@/lib/marketing/embedder', () => ({
+  marketingEmbedder: () => ({ model: 'fixture-embedding-model', embed: (texts: string[]) => h.embed(texts) }),
 }));
 vi.mock('@/lib/supabase/server', () => ({ createServer: async () => h.db, createServiceClient: () => h.db }));
 vi.mock('@supabase/supabase-js', () => ({ createClient: () => h.db }));
@@ -290,22 +296,22 @@ async function theConsoleSaves(page: Row, changes: Record<string, string> = {}) 
   })));
 }
 
-/** OpenAI's embeddings endpoint: one 1536-dimension vector per input. */
-async function theEmbeddingsProvider(url: unknown, init?: RequestInit): Promise<Response> {
-  expect(String(url)).toBe('https://api.openai.com/v1/embeddings');
+/** The embedder behind lib/marketing/embedder.ts: one 1536-dimension vector per input. */
+async function theEmbeddingsProvider(texts: string[]): Promise<number[][]> {
   const during = h.duringEmbedding;
   h.duringEmbedding = null;
   if (during) await during();
-  const { input } = JSON.parse(String(init?.body)) as { input: string[] };
-  return new Response(JSON.stringify({ data: input.map((_, index) => ({ index, embedding: Array.from({ length: 1536 }, () => 0.01) })) }), {
-    status: 200, headers: { 'content-type': 'application/json' },
-  });
+  return texts.map(() => Array.from({ length: 1536 }, () => 0.01));
+}
+/** Nothing here may reach the network: the embedder is the only provider. */
+async function noNetwork(url: unknown): Promise<Response> {
+  throw new Error(`Unexpected fetch to ${String(url)}`);
 }
 
 beforeEach(() => {
   vi.stubEnv('CRON_SECRET', CRON_SECRET);
-  vi.stubEnv('OPENAI_API_KEY', 'sk-fixture');
-  vi.stubGlobal('fetch', vi.fn(theEmbeddingsProvider));
+  h.embed = vi.fn(theEmbeddingsProvider);
+  vi.stubGlobal('fetch', vi.fn(noNetwork));
   db = createInMemorySupabase({
     uniques: {
       marketing_pages: [['path']], marketing_landing_pages: [['slug']], blog_posts: [['slug']],
@@ -391,6 +397,7 @@ describe('RV51-ARCHIVED-PAGE-JOB-DEAD-LETTERS: a job queued before its page was 
     expect(workerFailures()).toEqual([]);
     expect(db.table('marketing_aeo_questions')).toEqual([]);
     expect(db.table('marketing_embeddings')).toEqual([]);
+    expect(h.embed).not.toHaveBeenCalled();
     expect(globalThis.fetch).not.toHaveBeenCalled();
     expect(await visit('autumn')).toBe('not found');
   });
@@ -591,7 +598,8 @@ describe('F5-EMBED-STALE-CHUNKS: only the page as it now stands keeps ready chun
     const [, newerJob] = jobsFor(mirror.id).filter((row) => row.job_type === 'embed_page');
     expect(newerJob).toMatchObject({ status: 'succeeded', error: null, result: { pageId: mirror.id, chunks: 1, embedded: 1, reused: 0 } });
     expect(newerJob.result).not.toHaveProperty('restored');
-    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+    expect(h.embed).toHaveBeenCalledTimes(2);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
     for (const run of runs) expect(run).toEqual(cleanRun);
     expect(workerFailures()).toEqual([]);
   });

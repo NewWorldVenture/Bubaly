@@ -5,15 +5,22 @@ import { NextRequest } from 'next/server';
 // `Authorization: Bearer <supabase jwt>`) got a redirect-shaped 500 instead of
 // a transcript. They now use the SAME resolver /api/ai does. These lock in the
 // three answers that matter: bearer works, anonymous is 401, and a workspace
-// with no transcription key gets an honest 503 — never a fabricated transcript
-// or a silent empty one.
+// with no speech model behind lib/ai/voice-engine.ts gets an honest 503 —
+// never a fabricated transcript or a silent empty one.
 
 const getUserContext = vi.fn();
 const getBearerUserContext = vi.fn();
 const ensureActiveFamily = vi.fn();
-const getOpenAIKey = vi.fn();
 const enforceAIRateLimit = vi.fn();
-const fetchWithDeadline = vi.fn();
+// The voice seam (lib/ai/voice-engine.ts): each factory answers an engine, or
+// null when there is no speech model; `provider` is the engine's answer.
+const provider = vi.fn();
+const speechEngine = vi.fn();
+const transcriber = vi.fn();
+const engines = {
+  speech: { model: 'test-tts', speak: (...a: unknown[]) => provider(...a) },
+  transcriber: { model: 'test-stt', transcribe: (...a: unknown[]) => provider(...a) },
+};
 
 const cookieClient = { from: () => cookieClient, auth: { getUser: async () => ({ data: { user: { id: 'user-1' } } }) } } as Record<string, unknown>;
 const bearerClient = { from: () => bearerClient } as Record<string, unknown>;
@@ -57,9 +64,8 @@ vi.mock('@/lib/ai/observability', () => ({
   withAiRequest: (_s: unknown, _f: unknown, run: (o: { requestId: string; used: () => void; failed: () => void }) => unknown) =>
     run({ requestId: 'request-1', used: () => {}, failed: () => {} }),
 }));
-vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: (...a: unknown[]) => getOpenAIKey(...a) }));
 vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: (...a: unknown[]) => enforceAIRateLimit(...a) }));
-vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...a: unknown[]) => fetchWithDeadline(...a) }));
+vi.mock('@/lib/ai/voice-engine', () => ({ speechEngine: () => speechEngine(), transcriber: () => transcriber() }));
 // F19: each voice call is recorded as its own request. The real
 // `withAiRequest` runs; only its store is faked, so the rows it opens and
 // closes, and the model-usage outcome, are what these tests read.
@@ -108,9 +114,10 @@ function speakRequest(headers: Record<string, string> = {}) {
 beforeEach(() => {
   getUserContext.mockResolvedValue(null);
   getBearerUserContext.mockResolvedValue({ ok: false, reason: 'invalid_token' });
-  getOpenAIKey.mockResolvedValue('sk-test');
+  speechEngine.mockReturnValue(engines.speech);
+  transcriber.mockReturnValue(engines.transcriber);
   enforceAIRateLimit.mockResolvedValue({ ok: true });
-  fetchWithDeadline.mockResolvedValue(new Response(JSON.stringify({ text: 'Plan dinners for the week' }), { status: 200, headers: { 'content-type': 'application/json' } }));
+  provider.mockResolvedValue(new Response(JSON.stringify({ text: 'Plan dinners for the week' }), { status: 200, headers: { 'content-type': 'application/json' } }));
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => { vi.clearAllMocks(); vi.restoreAllMocks(); requestRows.length = 0; modelCalls.length = 0; });
@@ -121,7 +128,7 @@ describe('POST /api/ai/voice/transcribe', () => {
     const res = await POST(transcribeRequest());
     expect(res.status).toBe(401);
     expect((await res.json()).code).toBe('signed_out');
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('accepts a bearer JWT and transcribes under that caller', async () => {
@@ -131,8 +138,11 @@ describe('POST /api/ai/voice/transcribe', () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ text: 'Plan dinners for the week' });
     expect(getBearerUserContext).toHaveBeenCalledWith('token-abc');
-    // The bearer caller's own RLS client is what the key and limiter see.
-    expect(getOpenAIKey).toHaveBeenCalledWith(bearerClient);
+    // The bearer caller's own RLS client is what the limiter sees. (The speech
+    // model behind lib/ai/voice-engine.ts takes no client: there is no
+    // workspace key to read under the caller any more.)
+    expect(transcriber).toHaveBeenCalledOnce();
+    expect(provider).toHaveBeenCalledOnce();
     expect(enforceAIRateLimit).toHaveBeenCalledWith(bearerClient, 'ai-voice-transcribe:user-1', { limit: 10 });
   });
 
@@ -141,7 +151,8 @@ describe('POST /api/ai/voice/transcribe', () => {
     const { POST } = await import('@/app/api/ai/voice/transcribe/route');
     const res = await POST(transcribeRequest());
     expect(res.status).toBe(200);
-    expect(getOpenAIKey).toHaveBeenCalledWith(cookieClient);
+    expect(await res.json()).toEqual({ text: 'Plan dinners for the week' });
+    expect(enforceAIRateLimit).toHaveBeenCalledWith(cookieClient, 'ai-voice-transcribe:user-1', { limit: 10 });
   });
 
   it('401s an invalid bearer token instead of falling back to cookies', async () => {
@@ -150,19 +161,19 @@ describe('POST /api/ai/voice/transcribe', () => {
     const { POST } = await import('@/app/api/ai/voice/transcribe/route');
     const res = await POST(transcribeRequest({ authorization: 'Bearer stale' }));
     expect(res.status).toBe(401);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
-  it('503s with no transcription key, and never invents a transcript', async () => {
+  it('503s with no transcriber, and never invents a transcript', async () => {
     getBearerUserContext.mockResolvedValue({ ok: true, supabase: bearerClient, ctx, user: ctx.user });
-    getOpenAIKey.mockResolvedValue(null);
+    transcriber.mockReturnValue(null);
     const { POST } = await import('@/app/api/ai/voice/transcribe/route');
     const res = await POST(transcribeRequest({ authorization: 'Bearer token-abc' }));
     expect(res.status).toBe(503);
     const body = await res.json();
     expect(body.code).toBe('not_configured');
     expect(body.text).toBeUndefined();
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('a family that is not set up yet gets 403, not a transcript', async () => {
@@ -180,12 +191,12 @@ describe('POST /api/ai/voice/speak', () => {
     const res = await POST(speakRequest());
     expect(res.status).toBe(401);
     expect((await res.json()).code).toBe('signed_out');
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('accepts a bearer JWT and streams the audio back', async () => {
     getBearerUserContext.mockResolvedValue({ ok: true, supabase: bearerClient, ctx, user: ctx.user });
-    fetchWithDeadline.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200 }));
+    provider.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200 }));
     const { POST } = await import('@/app/api/ai/voice/speak/route');
     const res = await POST(speakRequest({ authorization: 'Bearer token-abc' }));
     expect(res.status).toBe(200);
@@ -193,15 +204,15 @@ describe('POST /api/ai/voice/speak', () => {
     expect(enforceAIRateLimit).toHaveBeenCalledWith(bearerClient, 'ai-voice-speak:user-1', { limit: 30 });
   });
 
-  it('503s with no speech key rather than returning a silent clip', async () => {
+  it('503s with no speech engine rather than returning a silent clip', async () => {
     getUserContext.mockResolvedValue(ctx);
-    getOpenAIKey.mockResolvedValue(null);
+    speechEngine.mockReturnValue(null);
     const { POST } = await import('@/app/api/ai/voice/speak/route');
     const res = await POST(speakRequest());
     expect(res.status).toBe(503);
     expect(res.headers.get('Content-Type')).toContain('application/json');
     expect((await res.json()).code).toBe('not_configured');
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 });
 
@@ -225,8 +236,9 @@ describe.each([
     expect(response.status).toBe(status);
     expect((await response.json()).code).toBe(code);
     expect(enforceAIRateLimit).not.toHaveBeenCalled();
-    expect(getOpenAIKey).not.toHaveBeenCalled();
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(speechEngine).not.toHaveBeenCalled();
+    expect(transcriber).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('accepts a matching family UUID', async () => {
@@ -234,7 +246,7 @@ describe.each([
     const { POST } = await route();
     const response = await POST(request({ authorization: 'Bearer tok', 'X-Bubaly-Family-Id': FAMILY.toUpperCase() }));
     expect(response.status).toBe(200);
-    expect(fetchWithDeadline).toHaveBeenCalledOnce();
+    expect(provider).toHaveBeenCalledOnce();
   });
 
   it('also checks cookie clients', async () => {
@@ -242,7 +254,7 @@ describe.each([
     const { POST } = await route();
     const response = await POST(request({ 'X-Bubaly-Family-Id': OTHER_FAMILY }));
     expect(response.status).toBe(409);
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 
   it('uses the bearer-selected language despite the geo header', async () => {
@@ -263,8 +275,9 @@ describe.each([
     const response = await POST(request({ authorization: 'Bearer tok', 'X-Bubaly-Family-Id': FAMILY }));
     expect(response.status).toBe(503);
     expect((await response.json()).code).toBe('unavailable');
-    expect(getOpenAIKey).not.toHaveBeenCalled();
-    expect(fetchWithDeadline).not.toHaveBeenCalled();
+    expect(speechEngine).not.toHaveBeenCalled();
+    expect(transcriber).not.toHaveBeenCalled();
+    expect(provider).not.toHaveBeenCalled();
   });
 });
 
@@ -281,7 +294,7 @@ describe('a spoken exchange counts once: voice files no request of its own (F19)
 
   it('a speech call files no request row', async () => {
     getUserContext.mockResolvedValue(ctx);
-    fetchWithDeadline.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { 'content-type': 'audio/mpeg' } }));
+    provider.mockResolvedValue(new Response(new Uint8Array([1, 2, 3]), { status: 200, headers: { 'content-type': 'audio/mpeg' } }));
     const { POST } = await import('@/app/api/ai/voice/speak/route');
     expect((await POST(speakRequest())).status).toBe(200);
     expect(requestRows).toHaveLength(0);

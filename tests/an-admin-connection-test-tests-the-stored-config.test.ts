@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { createInMemorySupabase, withFaults, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { BUBALY_BOT_TEST_COMPLETE_URL, clearBubalyBotEnv, stubSigningBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 // The admin console's two "Test connection" buttons read the settings they
 // test through getAIConfig and getStripeSettings, which drop their read's
@@ -14,10 +15,12 @@ import { createInMemorySupabase, withFaults, type InMemorySupabase } from './hel
 //    STRIPE_SECRET_KEY set it tested that key and reported connected.
 // Each now says the settings could not be read, and tests nothing. The REAL
 // actions over the in-memory database; the model's HTTP endpoint and the
-// Stripe client are the only stand-ins, and each records the key it was given.
+// Stripe client are the only stand-ins, and each records what it was given.
+// Since 2026-12-18 the AI engine is Bubaly_Bot (no OpenAI): the AI test asks
+// the bot, signed with the bridge key, and never sends a stored OpenAI key.
 const h = vi.hoisted(() => ({
   db: null as unknown,
-  openai: [] as { authorization: string; model: string }[],
+  model: [] as { url: string; authorization: string; signed: boolean }[],
   stripeKeys: [] as string[],
 }));
 vi.mock('@/lib/supabase/server', () => ({ createServiceClient: () => h.db, createServer: async () => h.db }));
@@ -59,17 +62,18 @@ function fail(table: string) {
 beforeEach(() => {
   db = createInMemorySupabase({ maxRows: 1000 });
   h.db = db;
-  h.openai = [];
+  h.model = [];
   h.stripeKeys = [];
   faulted = 0;
   db.seed('app_settings', [{ key: 'ai_provider', value: { provider: 'openai', model: 'gpt-4.1', openaiKey: 'sk-stored' } }]);
   db.seed('stripe_settings', [{ id: 'singleton', enabled: true, secret_key: 'sk_live_stored', webhook_secret: null, publishable_key: null }]);
   for (const name of ['OPENAI_API_KEY', 'AI_MODEL', 'AI_PROVIDER_STUB', 'E2E_PROVIDER_STUB', 'STRIPE_SECRET_KEY']) vi.stubEnv(name, undefined);
-  // The model's HTTP endpoint: answers "OK" and records the key and model it was called with.
-  vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
-    const body = JSON.parse(String(init.body)) as { model: string };
-    h.openai.push({ authorization: new Headers(init.headers).get('authorization') ?? '', model: body.model });
-    return new Response(JSON.stringify({ choices: [{ message: { content: 'OK' } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+  stubSigningBubalyBotEnv();
+  // The model's HTTP endpoint (Bubaly_Bot): answers "OK" and records where it was called and how.
+  vi.stubGlobal('fetch', async (url: unknown, init: RequestInit) => {
+    const headers = new Headers(init.headers);
+    h.model.push({ url: String(url), authorization: headers.get('authorization') ?? '', signed: Boolean(headers.get('x-bubaly-assertion')) });
+    return new Response(JSON.stringify({ text: 'OK', model: 'test/free-model' }), { status: 200, headers: { 'content-type': 'application/json' } });
   });
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -86,7 +90,7 @@ describe('/admin/ai Test connection: a failed settings read is not "no key"', ()
     const result = await testAIConnectionAction();
     expect(faulted).toBe(1);
     expect(result).toEqual({ ok: false, code: 'unavailable', message: SOURCE_MESSAGES['adminAi.couldNotLoadAiEngineSettings'], detail: '' });
-    expect(h.openai).toEqual([]);
+    expect(h.model).toEqual([]);
   });
 
   it('does not test the environment\'s key and model in place of the stored ones', async () => {
@@ -96,27 +100,27 @@ describe('/admin/ai Test connection: a failed settings read is not "no key"', ()
     const result = await testAIConnectionAction();
     expect(faulted).toBe(1);
     expect(result).toMatchObject({ ok: false, code: 'unavailable' });
-    expect(h.openai).toEqual([]);
+    expect(h.model).toEqual([]);
   });
 
-  it('the control: a read that answers tests the stored key and the stored model', async () => {
+  it('the control: a read that answers asks Bubaly_Bot, signed with the bridge key', async () => {
     const result = await testAIConnectionAction();
-    expect(result).toMatchObject({ ok: true, model: 'gpt-4.1', reply: 'OK' });
-    expect(h.openai).toEqual([{ authorization: 'Bearer sk-stored', model: 'gpt-4.1' }]);
+    expect(result).toMatchObject({ ok: true, model: 'bubaly-bot', reply: 'OK' });
+    expect(h.model).toEqual([{ url: BUBALY_BOT_TEST_COMPLETE_URL, authorization: '', signed: true }]);
   });
 
-  it('the control: a stored key wins over the environment\'s', async () => {
+  it('the control: a stored or environment OpenAI key is never sent anywhere', async () => {
     vi.stubEnv('OPENAI_API_KEY', 'sk-env');
     vi.stubEnv('AI_MODEL', 'gpt-4o-mini');
     await testAIConnectionAction();
-    expect(h.openai).toEqual([{ authorization: 'Bearer sk-stored', model: 'gpt-4.1' }]);
+    expect(h.model).toEqual([{ url: BUBALY_BOT_TEST_COMPLETE_URL, authorization: '', signed: true }]);
   });
 
-  it('the control: nothing stored and no environment key, from a read that answered, is "no key configured"', async () => {
-    db.replace('app_settings', []);
+  it('the control: no Bubaly_Bot bridge, from a read that answered, is "not configured"', async () => {
+    clearBubalyBotEnv();
     const result = await testAIConnectionAction();
     expect(result).toMatchObject({ ok: false, code: 'unconfigured' });
-    expect(h.openai).toEqual([]);
+    expect(h.model).toEqual([]);
   });
 });
 

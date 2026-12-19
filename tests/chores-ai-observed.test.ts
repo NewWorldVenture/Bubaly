@@ -29,6 +29,7 @@ vi.mock('@/lib/ai/usage', () => ({ recordModelCall: mocks.recordModelCall }));
 
 import { validateChoreSubmission } from '@/lib/chores/ai';
 import type { ServiceScope } from '@/lib/services/types';
+import { stubBubalyBotEnv, clearBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const scope = {
   db: {} as never, familyId: 'fam-1', userId: 'user-1', memberId: 'mem-1',
@@ -48,13 +49,13 @@ function settledStatuses() { return mocks.updateRequest.mock.calls.map(([, , pat
 
 beforeEach(() => {
   vi.clearAllMocks();
-  process.env.OPENAI_API_KEY = 'test-key-not-a-real-secret';
+  stubBubalyBotEnv();
   mocks.getProvider.mockReturnValue({ model: 'test-model', complete: mocks.complete });
   mocks.createRequest.mockResolvedValue({ ok: true, data: { id: 'req-1' } });
   mocks.updateRequest.mockResolvedValue({ ok: true, data: {} });
   mocks.recordModelCall.mockResolvedValue(undefined);
 });
-afterEach(() => { delete process.env.OPENAI_API_KEY; });
+afterEach(() => { vi.unstubAllEnvs(); });
 
 describe('a chore submission that reaches the model', () => {
   it('records a usable verdict as completed', async () => {
@@ -91,7 +92,7 @@ describe('a chore submission that reaches the model', () => {
 
 describe('the two paths that are not AI failures open no row at all', () => {
   it('opens nothing when no API key is configured', async () => {
-    delete process.env.OPENAI_API_KEY;
+    clearBubalyBotEnv();
     const verdict = await validateChoreSubmission(scope, submission);
     expect(verdict.status).toBe('parent_review_required');
     expect(mocks.createRequest).not.toHaveBeenCalled();

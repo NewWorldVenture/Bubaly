@@ -27,8 +27,9 @@
 // selects.
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OpenAIProvider, type ToolSpec } from '@/lib/ai/provider';
+import { BubalyBotProvider, type ToolSpec } from '@/lib/ai/provider';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 const FAMILY = '00000000-0000-4000-8000-0000000c8801';
 const PARENT_USER = '00000000-0000-4000-8000-0000000c8811';
@@ -104,7 +105,7 @@ beforeEach(() => {
   db = createInMemorySupabase();
   h.db = db;
   h.tools = [tool];
-  h.provider = new OpenAIProvider('gpt-4o', 'synthetic-no-network-key');
+  h.provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
   saved.length = 0;
   fetches.mockReset();
   vi.stubGlobal('fetch', fetches);

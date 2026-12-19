@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { OpenAIProvider, type ToolSpec } from '@/lib/ai/provider';
+import { BubalyBotProvider, type ToolSpec } from '@/lib/ai/provider';
 import {
   createAssistantStream, runAssistantTurn,
   type AssistantTurnInput, type PreparedAssistantTurn,
@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { NextRequest } from 'next/server';
 import * as providerModule from '@/lib/ai/provider';
+import { fetchChatTransport, TEST_CHAT_URL } from './helpers/fetch-chat-transport';
 
 // The provider, engine, persistence and observation lifecycle are real. Only
 // the fixed provider HTTP host and the database are synthetic; no credential,
@@ -81,7 +82,7 @@ function fixture(signal?: AbortSignal) {
   };
   const turn: PreparedAssistantTurn = {
     system: 'Save the requested notes.', messages: [{ role: 'user', content: input.message }],
-    tools: [tool], provider: new OpenAIProvider('gpt-4o', 'synthetic-no-network-key'),
+    tools: [tool], provider: new BubalyBotProvider('gpt-4o', fetchChatTransport),
     intent: { intent: 'plan_meals', confidence: 1, entities: {}, source: 'fast_path' },
     context: {} as PreparedAssistantTurn['context'], cardContext: { members: {}, currency: 'USD' },
     scope: { db: supabase, familyId: input.familyId, userId: input.userId, memberId: 'member-1', role: 'parent', actorKind: 'ai', tz: 'UTC' },
@@ -89,7 +90,7 @@ function fixture(signal?: AbortSignal) {
   ledger.tools = [tool];
   const requests: RequestInit[] = [];
   const fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
-    expect(String(url)).toBe('https://api.openai.com/v1/chat/completions');
+    expect(String(url)).toBe(TEST_CHAT_URL);
     requests.push(init ?? {});
     const body = JSON.parse(String(init?.body));
     return response(body.stream === true, requests.length === 1 ? 2 : 0);
@@ -350,7 +351,7 @@ describe('native fetch cancellation against an owned loopback provider', () => {
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('missing owned loopback address');
     f.fetch.mockImplementation(async (url, init) => {
-      expect(String(url)).toBe('https://api.openai.com/v1/chat/completions');
+      expect(String(url)).toBe(TEST_CHAT_URL);
       return nativeFetch(`http://127.0.0.1:${address.port}/completion`, {
         ...init, headers: { 'Content-Type': 'application/json' },
       });

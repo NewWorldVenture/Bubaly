@@ -5,19 +5,24 @@ import { AI_ASSISTANT_FEATURE_KEY, accessDeniedResponse, assertAIAccess, authent
 import { withAiRequest } from '@/lib/ai/observability';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { isCountedExchange } from '@/lib/ai/voice-exchange';
-import { getOpenAIKey } from '@/lib/ai/settings';
+import { speechEngine } from '@/lib/ai/voice-engine';
 import { prepareSpeechText, normalizeTtsVoice } from '@/lib/ai/voice';
 import { enforceAIRateLimit } from '@/lib/server/ai-rate-limit';
 import { MAX_SMALL_JSON_BYTES, readBoundedRequestJson } from '@/lib/server/bounded-request-body';
 import { readBoundedResponseText } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
+/** How long the speech engine has to answer, body included. */
+const SPEECH_DEADLINE_MS = 60_000;
+
 // Text-to-speech for "AI speaks back". Takes assistant text + an optional voice,
-// returns an MP3 stream from OpenAI's speech endpoint. The key stays server-side.
-// Honest 503 when OpenAI isn't configured — never synthesizes a fake/silent clip.
+// returns an MP3 stream from the speech engine (lib/ai/voice-engine.ts).
+// Honest 503 when there is no speech engine — never synthesizes a fake/silent
+// clip. bubaly.com uses only Bubaly_Bot (since 2026-12-18), which has no speech
+// model yet, so today this answers 503 and the app speaks with the browser's
+// own voice (lib/hooks/use-voice.ts falls back on a 503).
 //
 // Auth is `authenticateAI` — the same cookie-or-bearer resolver /api/ai uses —
 // so the phone can be spoken to as well as the browser, and an anonymous caller
@@ -58,31 +63,25 @@ export async function POST(req: NextRequest) {
       const access = await assertAIAccess(ctx, { db: supabase, featureKey: AI_ASSISTANT_FEATURE_KEY });
       if (!access.ok) return accessDeniedResponse(access, t);
     }
-    const apiKey = await getOpenAIKey(supabase);
-    if (!apiKey) {
+    const engine = speechEngine();
+    if (!engine) {
       return NextResponse.json(
         { error: t('speak.voiceIsnTConfiguredAdd'), code: 'not_configured' },
         { status: 503 },
       );
     }
 
-    const model = process.env.OPENAI_TTS_MODEL || 'gpt-4o-mini-tts';
-    const speak = () => fetchWithDeadline('https://api.openai.com/v1/audio/speech', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model,
-        input: speech,
-        voice: normalizeTtsVoice(voice ?? process.env.OPENAI_TTS_VOICE),
-        response_format: 'mp3',
-      }),
-    }, 60_000);
+    const speak = () => engine.speak({
+      text: speech,
+      voice: normalizeTtsVoice(voice),
+      signal: AbortSignal.timeout(SPEECH_DEADLINE_MS),
+    });
     const res = counted ? await speak() : await withAiRequest(
       scopeFromUserContext(ctx, supabase),
       { feature: 'voice.speak', text: 'Speak an answer aloud' },
       async (obs) => {
         const answer = await speak();
-        obs.used(model);
+        obs.used(engine.model);
         if (!answer.ok || !answer.body) obs.failed(new Error(`The speech provider answered ${answer.status}.`));
         return answer;
       },
@@ -91,7 +90,7 @@ export async function POST(req: NextRequest) {
     if (!res.ok || !res.body) {
       const bounded = await readBoundedResponseText(res, 64 * 1024);
       const detail = bounded.ok ? bounded.text : '[provider error response exceeded 64 KiB]';
-      console.error('OpenAI TTS error', res.status, detail);
+      console.error('Speech engine error', res.status, detail);
       const msg = res.status === 429
         ? 'The AI engine is busy. Please try again in a moment.'
         : 'Could not generate speech. Please try again.';

@@ -36,6 +36,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, withFaults, type InMemorySupabase, type Row } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const h = vi.hoisted(() => ({
   db: null as unknown,
@@ -45,6 +46,10 @@ const h = vi.hoisted(() => ({
 const service = vi.hoisted(() => ({ createServiceClient: vi.fn(() => h.db) }));
 const cache = vi.hoisted(() => ({ revalidatePath: vi.fn() }));
 const ai = vi.hoisted(() => ({ isAIConfigured: vi.fn(async () => false), resolveProvider: vi.fn(async () => { throw new Error('no provider in tests'); }) }));
+// The embedder behind lib/marketing/embedder.ts: one 1536-dimension vector per input.
+const embedder = vi.hoisted(() => ({
+  embed: vi.fn(async (texts: string[]) => texts.map(() => Array.from({ length: 1536 }, () => 0.001))),
+}));
 vi.mock('@/lib/supabase/server', () => ({ createServer: async () => h.db, createServiceClient: service.createServiceClient }));
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn, revalidatePath: cache.revalidatePath, revalidateTag: vi.fn() }));
 vi.mock('@/lib/i18n/server', () => ({
@@ -52,6 +57,7 @@ vi.mock('@/lib/i18n/server', () => ({
   getLocaleContext: async () => ({ locale: { code: 'en-US' } }),
 }));
 vi.mock('@/lib/ai/provider', () => ({ isAIConfigured: ai.isAIConfigured, resolveProvider: ai.resolveProvider }));
+vi.mock('@/lib/marketing/embedder', () => ({ marketingEmbedder: () => ({ model: 'fixture-embedding-model', embed: embedder.embed }) }));
 
 const { GET } = await import('@/app/api/cron/marketing/route');
 
@@ -166,10 +172,9 @@ function seedWorld() {
   ]);
 }
 
-const fetchStub = vi.fn(async (_url: unknown, init?: RequestInit) => {
-  const input = (JSON.parse(String(init?.body)) as { input: string[] }).input;
-  return new Response(JSON.stringify({ data: input.map((_, index) => ({ index, embedding: Array.from({ length: 1536 }, () => 0.001) })) }), { status: 200, headers: { 'content-type': 'application/json' } });
-});
+const embedStub = embedder.embed;
+/** Nothing here may reach the network: the embedder is the only provider. */
+const fetchStub = vi.fn(async (url: unknown): Promise<Response> => { throw new Error(`Unexpected fetch to ${String(url)}`); });
 
 async function call(authorization?: string, query = '') {
   const headers: Record<string, string> = authorization ? { authorization } : {};
@@ -190,7 +195,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(NOW));
   vi.stubEnv('CRON_SECRET', SECRET);
-  vi.stubEnv('OPENAI_API_KEY', 'sk-test-not-real');
+  stubBubalyBotEnv();
   vi.stubGlobal('fetch', fetchStub);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   db = freshDb();
@@ -200,6 +205,7 @@ beforeEach(() => {
   service.createServiceClient.mockClear();
   cache.revalidatePath.mockClear();
   fetchStub.mockClear();
+  embedStub.mockClear();
   ai.isAIConfigured.mockClear();
   seedWorld();
 });
@@ -219,6 +225,7 @@ describe('authorization comes before any read', () => {
     expect(h.claims).toEqual([]);
     expect(db.log).toEqual([]);
     expect(fetchStub).not.toHaveBeenCalled();
+    expect(embedStub).not.toHaveBeenCalled();
     expect(ai.isAIConfigured).not.toHaveBeenCalled();
     expect(snapshot()).toBe(before);
   });
@@ -231,6 +238,7 @@ describe('authorization comes before any read', () => {
     expect(h.claims).toEqual([]);
     expect(db.log).toEqual([]);
     expect(fetchStub).not.toHaveBeenCalled();
+    expect(embedStub).not.toHaveBeenCalled();
     expect(snapshot()).toBe(before);
   });
 
@@ -279,7 +287,7 @@ describe('a run over a populated queue', () => {
 
   it('API-B7C1506769BC JOB-1C0E9374DE2E: the follow-up run publishes each page’s answers and chunks under that page only', async () => {
     await run();
-    fetchStub.mockClear();
+    embedStub.mockClear();
     const second = await run();
     expect(second).toEqual({ status: 200, body: { claimed: 4, succeeded: 4, failed: 0, deadLettered: 0, persistenceFailed: 0, ok: true } });
 
@@ -301,10 +309,11 @@ describe('a run over a populated queue', () => {
     expect(String(chunksOf(PAGE_A)[0].content)).toContain('Alpha planner');
     expect(String(chunksOf(PAGE_B).find((row) => row.status === 'ready')!.content)).toContain('Beta guide');
     // One provider call per page, each carrying only that page's text.
-    const sent = fetchStub.mock.calls.map(([, init]) => (JSON.parse(String(init?.body)) as { input: string[] }).input.join(' '));
+    const sent = embedStub.mock.calls.map(([texts]) => texts.join(' '));
     expect(sent).toHaveLength(2);
     expect(sent.filter((text) => text.includes('Alpha') && !text.includes('Beta'))).toHaveLength(1);
     expect(sent.filter((text) => text.includes('Beta') && !text.includes('Alpha'))).toHaveLength(1);
+    expect(fetchStub).not.toHaveBeenCalled();
   });
 });
 
@@ -314,11 +323,12 @@ describe('idempotence', () => {
     await run();
     const before = snapshot();
     const logged = db.log.length;
-    fetchStub.mockClear();
+    embedStub.mockClear();
     const third = await run();
     expect(third).toEqual({ status: 200, body: { claimed: 0, succeeded: 0, failed: 0, deadLettered: 0, persistenceFailed: 0, ok: true } });
     expect(snapshot()).toBe(before);
     expect(db.log.length).toBe(logged);
+    expect(embedStub).not.toHaveBeenCalled();
     expect(fetchStub).not.toHaveBeenCalled();
   });
 

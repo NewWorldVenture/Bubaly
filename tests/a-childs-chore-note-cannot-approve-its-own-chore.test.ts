@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 // S3 — a chore note the child types went to the AI reviewer as raw text, and
 // the reviewer's verdict alone could approve the chore and release its reward.
@@ -84,7 +85,7 @@ const { UNTRUSTED_CONTENT_RULE, extractFencedBlocks } = await import('@/lib/ai/s
 let db: InMemorySupabase;
 
 beforeEach(() => {
-  vi.stubEnv('OPENAI_API_KEY', 'test-key');
+  stubBubalyBotEnv();
   db = createInMemorySupabase();
   harness.db = db;
   harness.role = 'child';

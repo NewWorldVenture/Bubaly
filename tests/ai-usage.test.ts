@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
 import { addUsage, recordModelCall, usageFromOpenAI } from '@/lib/ai/usage';
-import { OpenAIProvider } from '@/lib/ai/provider';
+import { BubalyBotProvider } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -25,7 +26,7 @@ describe('usageFromOpenAI', () => {
   });
 });
 
-describe('OpenAIProvider captures usage off the response', () => {
+describe('BubalyBotProvider captures usage off the response', () => {
   it('returns the token counts from a completion', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(Promise.resolve({
       ok: true,
@@ -36,7 +37,7 @@ describe('OpenAIProvider captures usage off the response', () => {
       })),
     } as unknown as Response)));
 
-    const completion = await new OpenAIProvider('gpt-4o', 'test-key')
+    const completion = await new BubalyBotProvider('gpt-4o', fetchChatTransport)
       .complete({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [] });
     expect(completion.usage).toEqual({ inputTokens: 42, outputTokens: 7, totalTokens: 49 });
   });
@@ -56,7 +57,7 @@ describe('OpenAIProvider captures usage off the response', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const seen: unknown[] = [];
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     for await (const _event of provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [], onUsage: (u) => seen.push(u) })) {
       // draining the generator is the point; the events themselves are covered elsewhere
     }

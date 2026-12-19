@@ -3,10 +3,8 @@ import { getTranslations } from '@/lib/i18n/server';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { enforceAIRateLimit } from '@/lib/server/ai-rate-limit';
-import { getAIConfig } from '@/lib/ai/settings';
+import { photoReader } from '@/lib/ai/photo-reader';
 import { MAX_FLYER_JSON_BYTES, readBoundedRequestJson } from '@/lib/server/bounded-request-body';
-import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import {
   annotateAllergens, boundedNames, buildPantryChefPrompt, normalizeAllergies, normalizePlanDate, readPantryRecipes,
 } from '@/lib/meals/pantry-chef';
@@ -29,9 +27,9 @@ const FRIDGE_CHEF_FEATURE_KEY = 'smart-kitchen';
 
 // Fridge Chef — snap a photo of the fridge/pantry, get allergy-aware dinner
 // ideas, and push the missing ingredients straight to the shared grocery list.
-// Phase 1 (photo → recipes) uses the configured OpenAI vision model; Phase 2
-// (add to grocery) writes the chosen recipe's "need" items under the caller's
-// RLS session.
+// Phase 1 (photo → recipes) asks the photo reader (lib/ai/photo-reader.ts),
+// which is off until Bubaly_Bot can read images; Phase 2 (add to grocery)
+// writes the chosen recipe's "need" items under the caller's RLS session.
 export const runtime = 'nodejs';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
@@ -183,44 +181,29 @@ export async function POST(req: NextRequest) {
     }
     const allergies = normalizeAllergies(...(profiles ?? []).map((p) => p.allergies as string | null));
 
-
-    const aiConfig = await getAIConfig(service);
-    const apiKey = aiConfig.openaiKey ?? process.env.OPENAI_API_KEY;
-    if (!apiKey) {
+    // Reading a photo needs a model that can see it. Every AI call goes to
+    // Bubaly_Bot (no OpenAI since 2026-12-18) and its engine reads text only,
+    // so there is no photo reader yet and Fridge Chef answers 503 with a
+    // message that says it is off.
+    const reader = photoReader();
+    if (!reader) {
       return NextResponse.json({ error: t('pantryChef.fridgeChefNeedsAnOpenai') }, { status: 503 });
     }
-    const model = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
 
     const prompt = buildPantryChefPrompt(allergies, now, ctx.active.family.timezone || 'UTC');
     return await withAiRequest(scopeFromUserContext(ctx, supabase), { feature: 'kitchen.fridge_chef', text: t('pantryChef.fridgeChefPhoto') }, async (obs) => {
-      const aiRes = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model,
-          max_tokens: 1500,
-          messages: [{
-            role: 'user',
-            content: [
-              { type: 'text', text: prompt },
-              { type: 'image_url', image_url: { url: `data:${mediaType};base64,${data}` } },
-            ],
-          }],
-        }),
-      }, 60_000);
-      if (!aiRes.ok) {
-        const bounded = await readBoundedResponseText(aiRes, 64 * 1024);
-        console.error('[ai/pantry-chef] OpenAI error', aiRes.status, bounded.ok ? bounded.text : '[provider error response exceeded 64 KiB]');
-        obs.failed(new Error(`OpenAI error ${aiRes.status}`));
+      const read = await reader({ prompt, mediaType, data, maxTokens: 1500 });
+      if (!read.ok) {
+        console.error('[ai/pantry-chef] photo reader error', read.status, read.detail);
+        obs.failed(new Error(`Photo reader error ${read.status}`));
         return NextResponse.json({ error: t('pantryChef.couldNotReadThatPhoto') }, { status: 502 });
       }
-      const aiJson = await readBoundedResponseJson<{ choices?: Array<{ message?: { content?: string } }> }>(aiRes, 1024 * 1024);
-      obs.used(model);
+      obs.used(read.model);
       // A reply with no content, prose, a refusal or an array cut off at the
       // token limit is not "no food in the photo". It answered 200 with no
       // recipes, the screen said "No food spotted", and the request was
       // recorded as completed. Only a JSON `[]` from the model is that answer.
-      const parsed = readPantryRecipes(aiJson.choices?.[0]?.message?.content ?? '');
+      const parsed = readPantryRecipes(read.text ?? '');
       if (!parsed) {
         obs.failed(new Error('The Fridge Chef reply did not parse.'));
         return NextResponse.json({ error: t('pantryChef.couldNotReadThatPhoto') }, { status: 502 });

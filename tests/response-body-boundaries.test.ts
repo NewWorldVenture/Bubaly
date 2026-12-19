@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/bounded-response-body';
 
+// The flyer, voice and guardian files left these lists on 2026-12-19: they no
+// longer read a provider response themselves. Every AI answer comes through
+// lib/ai/bubaly-bot-chat.ts, which is listed below.
 const textFiles = [
   'lib/ai/provider.ts',
   'lib/guardian/twilio.ts',
@@ -9,13 +12,11 @@ const textFiles = [
   'lib/marketing/send.ts',
   'lib/sync/providers/google.ts',
   'lib/sync/providers/microsoft.ts',
-  'app/api/ai/flyer/route.ts',
-  'app/api/ai/voice/transcribe/route.ts',
-  'app/api/ai/voice/speak/route.ts',
 ];
 
 const jsonFiles = [
   'lib/ai/provider.ts',
+  'lib/ai/bubaly-bot-chat.ts',
   'lib/weather/open-meteo.ts',
   'lib/trips/routing.ts',
   'app/api/weekend/discover/route.ts',
@@ -24,10 +25,6 @@ const jsonFiles = [
   'lib/sync/providers/google.ts',
   'lib/sync/providers/microsoft.ts',
   'lib/recipes/providers/themealdb.ts',
-  'lib/guardian/scam-ai.ts',
-  'lib/guardian/ai-screen.ts',
-  'app/api/ai/flyer/route.ts',
-  'app/api/ai/voice/transcribe/route.ts',
   'lib/google.ts',
   'app/api/gif/search/route.ts',
 ];

@@ -8,7 +8,8 @@ vi.mock('@/lib/server/plan', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/server/plan')>()),
   resolveFamilyPlanLevel: async () => 1,
 }));
-import { OpenAIProvider, type ToolSpec, type StreamEvent } from '@/lib/ai/provider';
+import { BubalyBotProvider, type ToolSpec, type StreamEvent } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 // Build a fake streaming Response whose body yields the given SSE chunks.
 function sseResponse(chunks: string[]) {
@@ -28,14 +29,14 @@ async function collect(gen: AsyncGenerator<StreamEvent>) {
 
 afterEach(() => vi.restoreAllMocks());
 
-describe('OpenAIProvider.runToolsStream', () => {
+describe('BubalyBotProvider.runToolsStream', () => {
   it('streams content deltas when no tool is called', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(sseResponse([
       'data: {"choices":[{"delta":{"content":"Hello"}}]}\n\n',
       'data: {"choices":[{"delta":{"content":" world"}}]}\n\n',
       'data: [DONE]\n\n',
     ])));
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [] }));
     const text = events.filter((e) => e.type === 'delta').map((e) => (e as { text: string }).text).join('');
     expect(text).toBe('Hello world');
@@ -62,7 +63,7 @@ describe('OpenAIProvider.runToolsStream', () => {
       name: 'add_note', description: 'x', input_schema: { type: 'object' },
       execute: async (args) => { got.push(args); return { ok: true, summary: 'Saved a note.' }; },
     }];
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'note hi' }], tools }));
 
     expect(got).toEqual([{ body: 'hi' }]); // fragments reassembled + parsed
@@ -92,7 +93,7 @@ describe('OpenAIProvider.runToolsStream', () => {
       name: 'add_note', description: 'x', input_schema: { type: 'object' },
       execute: async (args) => { ran.push(String((args as { body: string }).body)); stopped.abort(); return { ok: true, summary: 'Saved a note.' }; },
     }];
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'two notes' }], tools, signal: stopped.signal }));
 
     expect(ran, 'the tool that was already running finished; the next one never started').toEqual(['first']);
@@ -105,7 +106,7 @@ describe('OpenAIProvider.runToolsStream', () => {
     vi.stubGlobal('fetch', fetchMock);
     const stopped = new AbortController();
     stopped.abort();
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [], signal: stopped.signal }));
     expect(events).toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();

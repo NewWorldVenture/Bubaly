@@ -1,11 +1,10 @@
 // lib/guardian/ai-screen.ts — AI Screening conversation with Claude.
 // The AI acts as an executive-assistant receptionist for the family.
 
+import { askBubalyBot, isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import type { MemberProfile } from './pipeline';
 import { withRecordingNotice } from './recording-notice';
 import { SCREENING_INTENTS, type MemberStage, type ScreeningIntent } from './handoff';
-import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 export type ScreeningTurn = {
   role: 'assistant' | 'caller';
@@ -157,30 +156,17 @@ export async function screeningTurn(params: {
   let responseText = '';
 
   try {
-    if (process.env.ANTHROPIC_API_KEY) {
-      const Anthropic = (await import('@anthropic-ai/sdk')).default;
-      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-      const resp = await client.messages.create({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 300,
+    if (isBubalyBotConfigured()) {
+      const transcript = messages
+        .map((m) => `${m.role === 'assistant' ? 'Assistant' : 'Caller'}: ${m.content}`)
+        .join('\n\n');
+      const answer = await askBubalyBot({
+        purpose: 'guardian.screening',
         system,
-        messages: messages as Parameters<typeof client.messages.create>[0]['messages'],
+        prompt: `${transcript}\n\nAssistant:`,
+        maxTokens: 300,
       });
-      responseText = resp.content[0].type === 'text' ? resp.content[0].text : '';
-    } else if (process.env.OPENAI_API_KEY) {
-      const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-        body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          max_tokens: 300,
-          messages: [{ role: 'system', content: system }, ...messages],
-        }),
-      }, 30_000);
-      if (res.ok) {
-        const data = await readBoundedResponseJson<{ choices?: Array<{ message?: { content?: string } }> }>(res, 256 * 1024);
-        responseText = data.choices?.[0]?.message?.content ?? '';
-      }
+      responseText = answer.text;
     }
   } catch {
     responseText = 'I apologize, I\'m having a moment. Let me take a message for you.';
@@ -227,18 +213,14 @@ export async function summarizeScreening(
   if (!transcript) return 'Call received — no conversation recorded.';
 
   try {
-    if (process.env.ANTHROPIC_API_KEY) {
-      const Anthropic = (await import('@anthropic-ai/sdk')).default;
-      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-      const resp = await client.messages.create({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 150,
-        messages: [{
-          role: 'user',
-          content: `Summarize this phone screening in 1-2 sentences for a parent notification. Who called, why, and what action was taken.\n\nCaller: ${callerName ?? 'Unknown'}\nFor: ${memberName}\n\nConversation:\n${transcript.slice(0, 800)}`,
-        }],
+    if (isBubalyBotConfigured()) {
+      const answer = await askBubalyBot({
+        purpose: 'guardian.screening-summary',
+        system: 'You summarize phone screenings for a parent notification.',
+        prompt: `Summarize this phone screening in 1-2 sentences for a parent notification. Who called, why, and what action was taken.\n\nCaller: ${callerName ?? 'Unknown'}\nFor: ${memberName}\n\nConversation:\n${transcript.slice(0, 800)}`,
+        maxTokens: 150,
       });
-      return resp.content[0].type === 'text' ? resp.content[0].text.trim() : '';
+      return answer.text.trim();
     }
   } catch { /* fall through */ }
 

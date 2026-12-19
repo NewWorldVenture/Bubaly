@@ -74,7 +74,7 @@ function instructionFor(input: AiGenerateInput): string {
  */
 export async function generate(scope: ServiceScope, input: AiGenerateInput): Promise<AiGenerateResult> {
   if (!(await isAIConfigured())) {
-    throw new Error('AI is not configured: set OPENAI_API_KEY to enable content generation.');
+    throw new Error('AI is not configured: the Bubaly_Bot bridge is not set up.');
   }
   const system =
     'You are a senior social media strategist and copywriter for a family-focused brand. ' +

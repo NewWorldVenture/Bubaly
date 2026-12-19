@@ -1,4 +1,4 @@
-// lib/guardian/scam-ai.ts — server-only deep scam analysis via Claude / OpenAI.
+// lib/guardian/scam-ai.ts — server-only deep scam analysis via Bubaly_Bot.
 //
 // Kept separate from scam.ts because this module dynamically imports the
 // Anthropic SDK (which pulls in node:fs / node:path). scam.ts stays pure and
@@ -14,10 +14,9 @@
 // against known enums so the model can never emit an arbitrary action/recommendation.
 // The result only INFORMS the pipeline; it never triggers an irreversible action.
 
+import { askBubalyBot, isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import { randomBytes } from 'node:crypto';
 import { detectScamFromText, type ScamDetectionResult, type ScamType } from './scam';
-import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 const VALID_SCAM_TYPES = new Set<ScamType>([
   'robocall', 'warranty_scam', 'irs_scam', 'grandparent_scam', 'tech_support_scam',
@@ -73,8 +72,7 @@ export async function detectScamWithAI(
   signal?.throwIfAborted();
   const patternResult = detectScamFromText(transcript, callerNumber ?? undefined);
 
-  const apiKey = process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY;
-  if (!apiKey) return patternResult;
+  if (!isBubalyBotConfigured()) return patternResult;
 
   // One nonce per call so injected content can't guess/forge the fence markers.
   const nonce = randomBytes(9).toString('base64url');
@@ -90,39 +88,14 @@ export async function detectScamWithAI(
     `bank_scam, social_security_scam, medicare_scam, utility_scam, charity_scam, romance_scam, phishing, spoofed_number, or null.`;
 
   try {
-    let responseText = '';
-
-    if (process.env.ANTHROPIC_API_KEY) {
-      const Anthropic = (await import('@anthropic-ai/sdk')).default;
-      signal?.throwIfAborted();
-      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-      const msg = await client.messages.create({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 256,
-        system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: userContent }],
-      }, { signal });
-      responseText = msg.content[0]?.type === 'text' ? msg.content[0].text : '';
-    } else {
-      const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        signal,
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          max_tokens: 256,
-          response_format: { type: 'json_object' },
-          messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: userContent },
-          ],
-        }),
-      }, 30_000);
-      if (res.ok) {
-        const data = await readBoundedResponseJson<{ choices?: Array<{ message?: { content?: string } }> }>(res, 256 * 1024);
-        responseText = data.choices?.[0]?.message?.content ?? '';
-      }
-    }
+    const answer = await askBubalyBot({
+      purpose: 'guardian.scam-check',
+      system: SYSTEM_PROMPT,
+      prompt: userContent,
+      maxTokens: 256,
+      signal,
+    });
+    const responseText = answer.text;
 
     signal?.throwIfAborted();
     const parsed = JSON.parse(responseText.match(/\{[\s\S]*\}/)?.[0] ?? '{}');
