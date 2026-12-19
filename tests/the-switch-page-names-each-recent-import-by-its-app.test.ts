@@ -19,6 +19,7 @@ vi.mock('@/lib/supabase/server', () => {
   return { createServer: async () => ({ from: () => chain }) };
 });
 vi.mock('@/components/migrate/migrate-wizard', () => ({ MigrateWizard: () => null }));
+vi.mock('@/components/migrate/paste-anything', () => ({ PasteAnything: () => null }));
 
 type Node = ReactElement<Record<string, unknown>>;
 function nodes(node: ReactNode): Node[] {
@@ -30,17 +31,21 @@ const text = (node: ReactNode): string => Array.isArray(node) ? node.map(text).j
 const row = (id: string, source: string) => ({ id, action: 'import', resource: 'migration', metadata: { source, counts: { tasks: 2 } }, created_at: '2026-12-01T10:00:00Z' });
 const names = (tree: ReactNode) => nodes(tree).filter((n) => n.type === 'li').map((li) => text(nodes(li).find((n) => n.type === 'span')));
 
+// The page reads ?from= and ?app=; neither is set here.
+const page = () => ({ searchParams: Promise.resolve({}) });
+
 beforeEach(() => { state.locale = 'en-US'; state.rows = []; });
 
 describe('Switch to Bubaly — recent imports', () => {
-  it('names a known app, and calls an import from another app or an unknown source “An import”', async () => {
+  it('names a known app, calls an import from another app “Another app”, and an unknown source “An import”', async () => {
     state.rows = [row('a', 'cozi'), row('b', 'other'), row('c', 'mystery-app')];
-    expect(names(await MigratePage())).toEqual(['Cozi', 'An import', 'An import']);
+    expect(names(await MigratePage(page()))).toEqual(['Cozi', 'Another app', 'An import']);
   });
 
   it('says it in the reader’s language', async () => {
     state.locale = 'de-DE';
-    state.rows = [row('b', 'other')];
-    expect(names(await MigratePage())).toEqual([translate(getMessages('de-DE'), 'dashboardMigrate.anImport')]);
+    state.rows = [row('b', 'other'), row('c', 'mystery-app')];
+    const de = getMessages('de-DE');
+    expect(names(await MigratePage(page()))).toEqual([translate(de, 'switchFrom.other.name'), translate(de, 'dashboardMigrate.anImport')]);
   });
 });
