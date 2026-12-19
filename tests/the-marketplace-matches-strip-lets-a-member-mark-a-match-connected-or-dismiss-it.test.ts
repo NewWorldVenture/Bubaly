@@ -195,6 +195,36 @@ describe('the marketplace matches strip', () => {
     expect(h.toasts.success).toEqual([]);
   });
 
+  it('CONTROL-5829CBD787D5 a Got it that never reaches the server puts the match back and says the match could not be updated', async () => {
+    const tree = strip();
+    setMatchStatus.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(byName(rowOf(tree, 'Need a ladder'), 'Mark as connected', 'button'));
+    await settle();
+    expect(setMatchStatus).toHaveBeenCalledWith('m-ladder', 'actioned');
+
+    expect(h.boundary).toEqual([]);
+    const after = strip();
+    expect(rows(after)).toHaveLength(2);
+    expect(has(after, 'Need a ladder')).toBe(true);
+    expect(h.toasts.error).toEqual(['Could not update the match.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(byName(rowOf(after, 'Need a ladder'), 'Mark as connected', 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-B16D4CB9E454 a Dismiss that never reaches the server puts the match back and says the match could not be updated', async () => {
+    const tree = strip();
+    setMatchStatus.mockRejectedValueOnce(new Error('An unexpected response was received from the server.'));
+    await click(byName(rowOf(tree, 'Camping tent'), 'Dismiss match', 'button'));
+    await settle();
+    expect(setMatchStatus).toHaveBeenCalledWith('m-tent', 'dismissed');
+
+    expect(h.boundary).toEqual([]);
+    const after = strip();
+    expect(rows(after)).toHaveLength(2);
+    expect(has(after, 'Camping tent')).toBe(true);
+    expect(h.toasts.error).toEqual(['Could not update the match.']);
+  });
+
   it('shows at most six matches while the count still reports all of them', () => {
     const many = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((id) => match(id));
     const tree = strip(many);
