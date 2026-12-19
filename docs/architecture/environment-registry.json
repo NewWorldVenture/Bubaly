@@ -415,14 +415,10 @@
     ]
   },
   "checks": {
-    "missingFromTemplate": [
-      "PREVIEW_OUT"
-    ],
+    "missingFromTemplate": [],
     "duplicateDeclarations": [],
     "declaredButUnread": [],
-    "secretsNotTagged": [
-      "GOOGLE_LINK_EMAIL_CLIENT_SECRET"
-    ]
+    "secretsNotTagged": []
   },
   "variables": [
     {
@@ -440,7 +436,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 529,
+          "line": 530,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" sends /api/cron/admin-digest through the per-recipient delivery engine (one digest per super admin per scheduled slot); any other value keeps the current route (lib/admin/digest-engine-route.ts). Leave it unset until migrations 0471 and 0474 are applied and verified in this environment; see docs/admin-digest-route-integration.md §6 for the gates."
@@ -481,7 +477,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 416,
+          "line": 417,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] AI-citation provider key."
@@ -510,7 +506,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 414,
+          "line": 415,
           "live": true,
           "hasValue": false,
           "purpose": "AI-citation provider endpoint; the sync needs both this and the key."
@@ -863,7 +859,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 631,
+          "line": 637,
           "live": false,
           "hasValue": true,
           "purpose": "Supabase URL. Warns once per process when enabled."
@@ -919,7 +915,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 637,
+          "line": 643,
           "live": false,
           "hasValue": true,
           "purpose": "Directory of scripted AI responses for the stub (defaults to tests/ai-eval/scripts). Never set in a real deployment."
@@ -954,7 +950,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 439,
+          "line": 440,
           "live": true,
           "hasValue": false,
           "purpose": "The Alexa skill's application id, from the Alexa developer console (amzn1.ask.skill.<uuid>). /api/assistant/alexa always verifies Amazon's request signature; this additionally pins the requests to OUR skill. Amazon signs any skill's requests, so without it somebody else's skill could name our endpoint and its signature would be genuine. Leave blank only before the skill exists — the setup docs and the Assistants page both say to set it."
@@ -1028,7 +1024,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 490,
+          "line": 491,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] For each alias, uppercase it and replace hyphens with underscores to derive its server-only Admin API credential variable (ANTHROPIC_ADMIN_API_KEY__<ALIAS>, lib/claude-fleet/config.ts). Never put a key value in the JSON. Example name for SyntheticAccount (leave blank here):"
@@ -1296,7 +1292,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 516,
+          "line": 517,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Worker verifies THIS execution credential's organization; an Admin-key preflight does not verify a different model execution key. Name: ANTHROPIC_API_KEY__<ALIAS> (lib/claude-fleet/runtime-config.ts)."
@@ -1325,7 +1321,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 569,
+          "line": 570,
           "live": true,
           "hasValue": true,
           "purpose": "Match the provisioning profile: \"production\" or \"sandbox\". Unset or blank means production; any other spelling disables iOS push."
@@ -1379,7 +1375,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 560,
+          "line": 561,
           "live": true,
           "hasValue": false,
           "purpose": "APNs key id: exactly 10 characters, A-Z and 0-9."
@@ -1422,7 +1418,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 562,
+          "line": 563,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] The .p8 key contents (PEM)."
@@ -1452,7 +1448,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 558,
+          "line": 559,
           "live": true,
           "hasValue": false,
           "purpose": "Capacitor on iOS registers an APNs device token, which is sent directly to APNs. Use a matching Apple Push Notifications .p8 key, team/key IDs and app bundle ID. Each check below is in apnsConfig() (lib/server/native-push.ts); if any fails, iOS push reports unconfigured. Apple team id: exactly 10 characters, A-Z and 0-9."
@@ -1493,7 +1489,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 566,
+          "line": 567,
           "live": true,
           "hasValue": true,
           "purpose": "Bundle id. The code has NO fallback: it must be set, and must match /^[A-Za-z0-9][A-Za-z0-9.-]{0,254}$/. The value below is the appId in capacitor.config.ts."
@@ -1534,7 +1530,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 664,
+          "line": 670,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: any value appends to the output file."
@@ -1749,7 +1745,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 660,
+          "line": 666,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: target origin (default https://www.bubaly.com)."
@@ -1785,7 +1781,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 643,
+          "line": 649,
           "live": false,
           "hasValue": true,
           "purpose": "Base URL for scripts/audit-live-pages.mjs (default https://www.bubaly.com) and the local crawlers scripts/crawl-login.mjs and scripts/crawl-authenticated-routes.mjs (default http://127.0.0.1:3000)."
@@ -1900,7 +1896,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 412,
+          "line": 413,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Bing Webmaster key for marketing sync."
@@ -1929,7 +1925,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 706,
+          "line": 712,
           "live": true,
           "hasValue": false,
           "purpose": "Allowlist of synthetic family UUIDs the bridge accepts (not secret)."
@@ -1972,7 +1968,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 704,
+          "line": 710,
           "live": true,
           "hasValue": false,
           "purpose": "The key ID that matches BOT_RUNTIME_PRIVATE_KEY (not secret)."
@@ -2001,7 +1997,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 702,
+          "line": 708,
           "live": true,
           "hasValue": false,
           "purpose": "The bot runtime's fixed origin (not secret)."
@@ -2032,7 +2028,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 700,
+          "line": 706,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Ed25519 private key (PEM) that signs requests to the bot runtime. Never NEXT_PUBLIC_."
@@ -2460,7 +2456,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 723,
+          "line": 729,
           "live": false,
           "hasValue": false,
           "purpose": "The 20-letter project ref of the bubaly-bot project."
@@ -2525,7 +2521,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 580,
+          "line": 581,
           "live": false,
           "hasValue": false,
           "purpose": "Written at build time by next.config.mjs from VERCEL_GIT_COMMIT_SHA (empty when that is unset) and served by /api/build-info, which is how a deploy is confirmed to carry a given commit."
@@ -4253,7 +4249,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 574,
+          "line": 575,
           "live": true,
           "hasValue": true,
           "purpose": "Capacitor native shells load this hosted URL at build time (capacitor.config.ts; unset or blank means https://www.bubaly.com). Point at a LAN dev server (e.g. http://192.168.1.20:3000) for on-device development."
@@ -4355,7 +4351,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 670,
+          "line": 676,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: extra Chromium arguments, space-separated."
@@ -4391,7 +4387,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 654,
+          "line": 660,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/crawl-login.mjs, launched with --no-sandbox."
@@ -4519,7 +4515,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 485,
+          "line": 486,
           "live": false,
           "hasValue": false,
           "purpose": "JSON array of non-secret {alias, expectedOrganizationId} objects (1-8 entries). Alias example: SyntheticAccount; expectedOrganizationId must be a UUID."
@@ -4560,7 +4556,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 521,
+          "line": 522,
           "live": true,
           "hasValue": true,
           "purpose": "Each dispatched probe reserves $0.05, retained after cancellation/uncertainty. Reservations bound admissions; reconcile provider and Sandbox bills separately."
@@ -4604,7 +4600,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 508,
+          "line": 509,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] libSQL auth token."
@@ -4642,7 +4638,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 506,
+          "line": 507,
           "live": false,
           "hasValue": true,
           "purpose": "Remote libSQL primary only. Never use a Vercel local SQLite file/replica. Explicit schema setup creates a PAUSED fleet. Runtime routes never run DDL."
@@ -4682,7 +4678,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 500,
+          "line": 501,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Manager secret. Separate secret: never reuse CRON_SECRET."
@@ -4719,7 +4715,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 503,
+          "line": 504,
           "live": false,
           "hasValue": true,
           "purpose": "CLI-only endpoint read by scripts/claude-fleet.mjs; HTTPS, no credentials/query/fragment. The server does not read it."
@@ -4754,7 +4750,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 518,
+          "line": 519,
           "live": true,
           "hasValue": true,
           "purpose": "Defaults: two global slots, one slot per alias; eight is the hard global cap."
@@ -4795,7 +4791,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 498,
+          "line": 499,
           "live": true,
           "hasValue": true,
           "purpose": "Explicit approval for paid probes."
@@ -4831,7 +4827,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 482,
+          "line": 483,
           "live": true,
           "hasValue": true,
           "purpose": "Leave disabled until each alias is bound to an expected Anthropic organization UUID and a separate server-only Admin API credential outside source control. A matching organization does not establish a connected Claude Code worker."
@@ -4866,7 +4862,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 496,
+          "line": 497,
           "live": true,
           "hasValue": true,
           "purpose": "Uses the existing /api/cron/claude-fleet schedule and an authenticated POST manager surface at that path. Enables the worker."
@@ -4909,7 +4905,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 512,
+          "line": 513,
           "live": false,
           "hasValue": true,
           "purpose": "One binding for every account above: exact alias, branch label, full commit SHA and unique reviewed snapshot containing Claude Code + repository. Secrets do not belong in this JSON. Use distinct server API credentials."
@@ -4953,7 +4949,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 452,
+          "line": 453,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Shared secret the inbound-email provider (SendGrid Inbound Parse, Cloudflare Email Routing, Mailgun) must present when it POSTs each message for a family's @bubaly.com address to /api/contact-center/email: in the `x-inbound-secret` header or as the password of Basic credentials. A `?key=` query parameter is refused with 401: it is written into access logs. FAIL-CLOSED IN EVERY BUILD: with this unset the endpoint rejects EVERY inbound message with 401, silently, and nothing in the UI says why (app/api/contact-center/email/route.ts). NODE_ENV does not change this. Generate: openssl rand -hex 32. Setup and MX routing: docs/runbooks/family-contact-center-routing.md"
@@ -5026,7 +5022,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 652,
+          "line": 658,
           "live": false,
           "hasValue": true,
           "purpose": "Session cookie file for scripts/crawl-authenticated-routes.mjs (default cookies.json, git-ignored). It holds a live session cookie: keep it local and delete it after the crawl."
@@ -5068,7 +5064,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 695,
+          "line": 701,
           "live": false,
           "hasValue": false,
           "purpose": "Origin scripts/cron-dispatch.mjs sends the CRON_SECRET bearer to. Unset or blank means https://www.bubaly.com. It must be https (plain http only for localhost) with no credentials, query or path, or the dispatch refuses."
@@ -5111,7 +5107,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 469,
+          "line": 470,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Random secret used to authenticate Vercel's cron pings — generate with: openssl rand -hex 32"
@@ -5356,7 +5352,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 616,
+          "line": 622,
           "live": true,
           "hasValue": true,
           "purpose": "\"1\" lets scripts/seed-personas.mjs seed a non-loopback Supabase; it refuses any remote host otherwise."
@@ -5408,7 +5404,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 609,
+          "line": 615,
           "live": true,
           "hasValue": true,
           "purpose": "\"1\" runs the signed-in e2e specs (tests/e2e/authenticated.spec.ts)."
@@ -5546,7 +5542,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 611,
+          "line": 617,
           "live": true,
           "hasValue": true,
           "purpose": "Account the signed-in e2e specs use."
@@ -5596,7 +5592,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 613,
+          "line": 619,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] Password for that account; also the persona seed's fallback password."
@@ -5911,7 +5907,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 621,
+          "line": 627,
           "live": false,
           "hasValue": true,
           "purpose": "Email domain for seeded personas; defaults to example.test."
@@ -5949,7 +5945,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 619,
+          "line": 625,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Persona password for scripts/seed-personas.mjs; falls back to E2E_AUTH_PASSWORD, and the script stops when neither is set."
@@ -5993,7 +5989,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 634,
+          "line": 640,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" opts a production-mode e2e build into the stub; honoured only with CI set or a localhost NEXT_PUBLIC_SUPABASE_URL, and never when VERCEL_ENV=production."
@@ -6432,7 +6428,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 352,
+          "line": 353,
           "live": false,
           "hasValue": false,
           "purpose": "The admin social pages show a provider as \"configured\" when every name in its credentialEnv list is set (lib/social/capabilities.ts). Only X has a connector (lib/social/providers/x.ts); nothing else reads these values, so setting them changes a badge and connects nothing. Facebook and Instagram app id."
@@ -6464,7 +6460,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 354,
+          "line": 355,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Facebook and Instagram app secret."
@@ -6494,7 +6490,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 709,
+          "line": 715,
           "live": true,
           "hasValue": false,
           "purpose": "Family OS pages (server only). Unset or `all`: every family sees them. `listed`: only the families in BOT_BRIDGE_SYNTHETIC_FAMILIES (the one-step off)."
@@ -6530,7 +6526,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 549,
+          "line": 550,
           "live": true,
           "hasValue": false,
           "purpose": "Service-account client email; must look like an address (one @, no spaces)."
@@ -6573,7 +6569,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 551,
+          "line": 552,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Service-account private key (PEM)."
@@ -6603,7 +6599,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 547,
+          "line": 548,
           "live": true,
           "hasValue": false,
           "purpose": "Android native push uses FCM HTTP v1 with an authorized service account. The legacy FCM_SERVER_KEY endpoint is retired; no code reads that name. Keep all private keys server-only. PEM values may contain literal \\n escapes. Firebase project id; must match /^[a-z][a-z0-9-]{4,62}$/ or Android push reports unconfigured (lib/server/native-push.ts)."
@@ -6708,7 +6704,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 395,
+          "line": 396,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Giphy key; GIF search answers 503 without it."
@@ -6814,7 +6810,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 730,
+          "line": 736,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Fine-grained GitHub token with \"Plan: read\" on the owner's account, for Actions minutes this month."
@@ -6843,7 +6839,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 732,
+          "line": 738,
           "live": false,
           "hasValue": false,
           "purpose": "The GitHub account that token reads."
@@ -6873,7 +6869,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 389,
+          "line": 390,
           "live": false,
           "hasValue": true,
           "purpose": "Repository, \"owner/name\"; checked first. GITHUB_REPO is the fallback."
@@ -6920,7 +6916,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 387,
+          "line": 388,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Fallback token name."
@@ -7067,7 +7063,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 391,
+          "line": 392,
           "live": false,
           "hasValue": true,
           "purpose": "Fallback repository name."
@@ -7307,7 +7303,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 385,
+          "line": 386,
           "live": false,
           "hasValue": false,
           "purpose": "Files each submitted idea as an issue, then reflects the issue's state back onto the idea's status and digests changes to the super admin. Driven by /api/cron/feedback-github-sync, scheduled daily in vercel.json. DARK until both a token and a repo are set (lib/integrations/github.ts): the cron still runs, does nothing, and reports nothing. A repo must be in \"owner/name\" form or it is treated as unconfigured. Use a fine-grained token limited to Issues (read/write) on that one repository. [secret] Token; checked first. GITHUB_FEEDBACK_TOKEN is the fallback."
@@ -7673,10 +7669,10 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 314,
+          "line": 315,
           "live": true,
           "hasValue": false,
-          "purpose": "Linked accounts that read Gmail (lib/linked-accounts). Optional client in a SEPARATE Google Cloud project kept in Testing: free for up to 100 invited test users, each link lasts 7 days. Keeps Google sign-in and two-way sync on the main project. Register the same redirect URI as GOOGLE_SYNC_REDIRECT_URI on it. Unset: Google links are calendar only (Gmail shows as not open yet). See docs/runbooks/linked-accounts-setup.md."
+          "purpose": "[secret] Client secret of that separate Gmail-reading client."
         }
       ],
       "readers": [
@@ -7711,7 +7707,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 410,
+          "line": 411,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Search Console OAuth access token; the sync prefers it over GOOGLE_SEARCH_CONSOLE_KEY. The admin readiness tile does not look at it."
@@ -7742,7 +7738,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 407,
+          "line": 408,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Search Console OAuth ACCESS TOKEN, despite the name: the sync (lib/marketing/provider-sync.ts) accepts it only when it starts with \"ya29.\" and ignores any other value. The admin marketing settings tile reads only this variable and shows \"ready\" for any non-empty value."
@@ -8116,7 +8112,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 476,
+          "line": 477,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Bearer a trusted uptime monitor presents to GET /api/health for the detailed report (the names of unset feature secrets, probe error text, latency). Without it, or without the header, the public body carries only the status, the time and one boolean per check. Generate: openssl rand -hex 32"
@@ -8193,7 +8189,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 458,
+          "line": 459,
           "live": true,
           "hasValue": false,
           "purpose": "Optional. Mail Resend receives for these bubaly.com addresses is forwarded to a personal inbox instead of being filed to a family, so addresses that used to forward through ImprovMX keep working. Comma-separated local=destination pairs, e.g. hello=<email address>. Never forwards into bubaly.com itself."
@@ -8222,7 +8218,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 465,
+          "line": 466,
           "live": true,
           "hasValue": false,
           "purpose": "Optional. Comma-separated authserv-ids (RFC 8601) whose Authentication-Results header proves an inbound email's sender, and only when it is the TOP-MOST such header (the one the receiving server added). Unset trusts none, which is right for Resend: its own structured verdict is used instead. A sender nobody proved is filed but not auto-acknowledged (lib/contact-center/inbound-mail.ts)."
@@ -8257,7 +8253,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 430,
+          "line": 431,
           "live": false,
           "hasValue": true,
           "purpose": "Which Instacart host the key belongs to. Only the two documented hosts are accepted: https://connect.instacart.com (production, the default) and https://connect.dev.instacart.tools (development keys). Anything else is ignored and production is used."
@@ -8296,7 +8292,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 425,
+          "line": 426,
           "live": false,
           "hasValue": false,
           "purpose": "Instacart Developer Platform key for \"create shopping list page\" (docs.instacart.com/developer_platform_api/api/products/create_shopping_list_page). [secret] With it, \"Send to Instacart\" on the grocery list and Bubaly's groceries.sendToInstacart tool make ONE Instacart page with every item still to buy. Unset: the same button opens a plain Instacart search and each item gets its own search link; nothing errors. Bubaly never orders or pays either way."
@@ -8367,7 +8363,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 672,
+          "line": 678,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" keeps the fixture directory scripts/verify-app-lock-rsc.mjs creates."
@@ -8403,7 +8399,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 356,
+          "line": 357,
           "live": false,
           "hasValue": false,
           "purpose": "LinkedIn client id."
@@ -8434,7 +8430,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 358,
+          "line": 359,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] LinkedIn client secret."
@@ -8518,7 +8514,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 320,
+          "line": 321,
           "live": true,
           "hasValue": false,
           "purpose": "Microsoft Graph two-way sync (Outlook Calendar + Microsoft To Do). Register an app at https://entra.microsoft.com → App registrations. Redirect URI (must match EXACTLY): https://www.bubaly.com/api/sync/microsoft/callback Entra application (client) id; the provider is off while it is unset."
@@ -8562,7 +8558,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 322,
+          "line": 323,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Entra client secret."
@@ -8604,7 +8600,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 330,
+          "line": 331,
           "live": true,
           "hasValue": true,
           "purpose": "Optional override; defaults to <origin>/api/sync/microsoft/callback Must be the canonical custom domain, and must match the Entra registration EXACTLY. Never leave this present-but-blank: the code now falls back when it is empty, but a blank value in a hosting dashboard is still a trap worth not setting. Either give it this value or remove the variable entirely."
@@ -8645,7 +8641,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 332,
+          "line": 333,
           "live": true,
           "hasValue": false,
           "purpose": "Scope override; unset or blank uses the adapter's default scopes."
@@ -8680,7 +8676,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 324,
+          "line": 325,
           "live": true,
           "hasValue": true,
           "purpose": "Tenant for the authority URL; defaults to common."
@@ -9049,7 +9045,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 584,
+          "line": 585,
           "live": false,
           "hasValue": false,
           "purpose": "Optional label the display-mode error screen shows when NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA is absent; unset shows \"dev\" (app/(app)/display/error.tsx). Nothing else reads it."
@@ -9500,7 +9496,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 683,
+          "line": 689,
           "live": false,
           "hasValue": false,
           "purpose": "Publishable key the CI diagnostic scripts/probe-supabase-rest.mjs tries; the app reads NEXT_PUBLIC_SUPABASE_ANON_KEY instead."
@@ -10204,7 +10200,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 536,
+          "line": 537,
           "live": true,
           "hasValue": false,
           "purpose": "Web Push (installed PWA) uses VAPID keys. Generate a keypair with: npx web-push generate-vapid-keys The PUBLIC key is shipped to the browser; the PRIVATE key stays server-only. VAPID public key (browser)."
@@ -10329,7 +10325,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 629,
+          "line": 635,
           "live": false,
           "hasValue": true,
           "purpose": "Scripted AI provider (lib/ai/provider-stub.ts). OFF unless exactly \"1\", and never on a Vercel production deployment (VERCEL_ENV=production). Under"
@@ -10544,7 +10540,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 666,
+          "line": 672,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: any value skips the axe scan."
@@ -11044,7 +11040,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 656,
+          "line": 662,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/axe-audit.mjs and scripts/page-audit.mjs."
@@ -11106,7 +11102,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 676,
+          "line": 682,
           "live": false,
           "hasValue": true,
           "purpose": "Admin database for that script (default postgres)."
@@ -11544,7 +11540,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 364,
+          "line": 365,
           "live": false,
           "hasValue": false,
           "purpose": "Pinterest app id."
@@ -11575,7 +11571,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 366,
+          "line": 367,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Pinterest app secret."
@@ -11604,7 +11600,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 658,
+          "line": 664,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/page-audit-crawl.mjs and page-audit-session.mjs."
@@ -11686,7 +11682,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 607,
+          "line": 613,
           "live": true,
           "hasValue": true,
           "purpose": "Port the local e2e runner serves on (scripts/run-e2e.mjs)."
@@ -11736,7 +11732,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 623,
+          "line": 629,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" skips the build step in scripts/run-e2e.mjs."
@@ -11842,7 +11838,15 @@
       "boundFromWorkflowSecret": false,
       "platformSupplied": null,
       "templateRequired": true,
-      "declarations": [],
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 609,
+          "live": false,
+          "hasValue": false,
+          "purpose": "Where scripts/preview/shoot.mjs writes its screenshots; defaults to ../preview-out beside the repository."
+        }
+      ],
       "readers": [
         "scripts/preview/shoot.mjs:32"
       ],
@@ -11900,7 +11904,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 674,
+          "line": 680,
           "live": false,
           "hasValue": true,
           "purpose": "psql binary for scripts/verify-notification-key-migration.mjs (default psql)."
@@ -11937,7 +11941,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 626,
+          "line": 632,
           "live": false,
           "hasValue": true,
           "purpose": "Chromium binary for Playwright (playwright.config.ts and the audit scripts), for sandboxes without Playwright's own browser build."
@@ -12013,7 +12017,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 372,
+          "line": 373,
           "live": false,
           "hasValue": false,
           "purpose": "Reddit client id."
@@ -12044,7 +12048,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 374,
+          "line": 375,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Reddit client secret."
@@ -12413,7 +12417,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 399,
+          "line": 400,
           "live": true,
           "hasValue": false,
           "purpose": "SeatGeek client id; weekend discovery skips SeatGeek without it."
@@ -12672,7 +12676,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 668,
+          "line": 674,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: Playwright storage-state file for a signed-in crawl."
@@ -13280,7 +13284,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 689,
+          "line": 695,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Supabase management token for the migration-state audit and the release scripts (scripts/audit-production-migration-state.mjs, scripts/apply-production-forward-release.mjs); CI passes it from a secret."
@@ -13321,7 +13325,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 680,
+          "line": 686,
           "live": false,
           "hasValue": false,
           "purpose": "Anon key the schema and marketing-access audits accept as a fallback (scripts/audit-supabase-schema.mjs, scripts/verify-marketing-public-access.mjs). The app reads NEXT_PUBLIC_SUPABASE_ANON_KEY instead."
@@ -13426,7 +13430,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 719,
+          "line": 725,
           "live": false,
           "hasValue": false,
           "purpose": "Without these the screen still lists every service with its upgrade link; it just has no live number for that service. Never prefix with NEXT_PUBLIC_. OPENROUTER_API_KEY (declared under AI above) also reads free-model requests used today (free to call). [secret] A Supabase personal access token. Reads the organization's plan and the bot project's database size, and is what the one-click compute Upgrade button uses after the owner confirms the price."
@@ -13455,7 +13459,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 721,
+          "line": 727,
           "live": false,
           "hasValue": false,
           "purpose": "The Supabase organization's slug, from its dashboard URL."
@@ -13485,7 +13489,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 691,
+          "line": 697,
           "live": false,
           "hasValue": false,
           "purpose": "Project ref those scripts target."
@@ -13523,7 +13527,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 685,
+          "line": 691,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Secret key the same diagnostic tries; the app never reads it."
@@ -14218,7 +14222,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 646,
+          "line": 652,
           "live": false,
           "hasValue": false,
           "purpose": "Sign-in for scripts/crawl-login.mjs, which exits when either is unset. Use a local test account, never a real person's."
@@ -14249,7 +14253,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 648,
+          "line": 654,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Password for that local test account."
@@ -14280,7 +14284,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 402,
+          "line": 403,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] TheMealDB key; unset or blank uses the literal \"1\" in lib/recipes/providers/themealdb.ts."
@@ -14316,7 +14320,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 368,
+          "line": 369,
           "live": false,
           "hasValue": false,
           "purpose": "Threads app id."
@@ -14347,7 +14351,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 370,
+          "line": 371,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Threads app secret."
@@ -14378,7 +14382,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 397,
+          "line": 398,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Ticketmaster key; weekend discovery skips Ticketmaster without it."
@@ -14407,7 +14411,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 360,
+          "line": 361,
           "live": false,
           "hasValue": false,
           "purpose": "TikTok client key."
@@ -14438,7 +14442,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 362,
+          "line": 363,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] TikTok client secret."
@@ -14863,7 +14867,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 538,
+          "line": 539,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] VAPID private key."
@@ -14893,7 +14897,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 540,
+          "line": 541,
           "live": true,
           "hasValue": true,
           "purpose": "VAPID subject; unset or blank uses a mailto: support address in lib/server/push.ts."
@@ -14931,7 +14935,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 725,
+          "line": 731,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Vercel token for a read-only count of deployments per day."
@@ -15066,7 +15070,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 727,
+          "line": 733,
           "live": false,
           "hasValue": false,
           "purpose": "The Vercel team those deployments belong to."
@@ -15095,7 +15099,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 662,
+          "line": 668,
           "live": false,
           "hasValue": true,
           "purpose": "scripts/page-audit/crawl.mjs: comma-separated viewports (default phone,desktop)."
@@ -15131,7 +15135,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 342,
+          "line": 343,
           "live": true,
           "hasValue": false,
           "purpose": "OAuth 2.0 with PKCE and a confidential client, so BOTH are required — the token exchange sends them as HTTP Basic. Register the app at https://developer.x.com and add the redirect URI EXACTLY as the app derives it: <NEXT_PUBLIC_APP_URL>/api/social/x/callback. SYNC_TOKEN_KEY above must also be a 32-byte key (64 hex characters or 44 base64): requireXConfiguration() (lib/social/x-oauth.ts) reports \"setup required\" when any of the three is missing. X app client id."
@@ -15177,7 +15181,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 344,
+          "line": 345,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] X app client secret; server-side only."

@@ -48,7 +48,9 @@ test('Ask Bubaly persists and verifies one grocery item and replays the same rec
     }), { times: 1 });
     await page.getByRole('textbox', { name: 'How can I help your family?' }).fill(REQUEST);
     const response = page.waitForResponse((res) => res.url() === requestUrl && res.request().method() === 'POST');
-    await page.getByRole('button', { name: 'Ask Bubaly' }).click();
+    // The hero bar's own button: the shell has others with this name (the
+    // orb, the raised tab, the sheet's title).
+    await page.locator('#main-content').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
     const accepted = await response;
     expect(accepted.status()).toBe(202);
     const first = await accepted.json();
