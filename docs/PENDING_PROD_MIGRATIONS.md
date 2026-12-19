@@ -6831,7 +6831,7 @@ both triggers are in place.
 Applied live on 2026-12-18 at 15:57 UTC (ledger version `20261218155756`, name `linked_families_plan_together`) on the owner's yes. The repo file carries the ledger version so it does not share `20261218190000` with the bots-talk migration. Checked after: all ten tables present, row security on, one read policy each, guard triggers in place, no rows. `20261218160155_family_os_named_helper_is_private` followed at 16:01 UTC on the owner's yes: it moves `family_os_is_named` into the `family_os_private` schema so it is not callable over the API, and the three policies that use it are unchanged.
 
 
-`20261218190000_linked_families_plan_together.sql` (storage for
+`20261218155756_linked_families_plan_together.sql` (storage for
 `lib/family-os/kin`, after `20261218150000`, whose
 `family_os_members_in_family` and `family_os_require_event_in_family` it
 reuses). Adds ten tables so two linked families' Chief of Staff bots can plan
