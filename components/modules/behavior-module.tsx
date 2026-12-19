@@ -83,7 +83,7 @@ function BehaviorLog() {
 
   const [memberFilter, setMemberFilter] = useState('all');
   const [form, setForm] = useState<ReturnType<typeof blank> | null>(null);
-  const [ai, setAi] = useState<{ loading: boolean; insight: string; tips: string[] } | null>(null);
+  const [ai, setAi] = useState<{ loading: boolean; insight: string; tips: string[]; failed?: boolean } | null>(null);
 
   const all = useMemo(
     () => notesInScope(logs ?? [], role, userId, (log) => log.logged_by).filter((log) => log.family_id === familyId),
@@ -136,6 +136,9 @@ function BehaviorLog() {
       if (wroteNoRows(data)) return toastError(tr('errors.thatChangeWasNotSaved'));
       success(form.id ? tr('behaviorModule.noteUpdated') : tr('behaviorModule.noteLogged'));
       setForm(null);
+      // behavior_logs is not realtime-published, so no event re-reads the list:
+      // without this the entry just logged is missing until a reload.
+      await refresh();
     } finally {
       setSaving(false);
     }
@@ -150,7 +153,11 @@ function BehaviorLog() {
     const { data, error } = await createClient().from('behavior_logs').delete().eq('id', id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(data)) toastError(tr('errors.thatChangeWasNotSaved'));
-    else success(tr('behaviorModule.deleted'));
+    else {
+      success(tr('behaviorModule.deleted'));
+      // Not realtime-published: re-read, or the deleted entry stays on screen.
+      await refresh();
+    }
   }
 
   async function getInsight() {
@@ -161,10 +168,17 @@ function BehaviorLog() {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ memberId: memberFilter === 'all' ? undefined : memberFilter }),
       });
-      const d = await res.json();
-      setAi({ loading: false, insight: d.insight ?? '', tips: Array.isArray(d.tips) ? d.tips : [] });
+      const d = await res.json().catch(() => null) as { insight?: unknown; tips?: unknown; error?: unknown } | null;
+      // The route refuses (403, 429, 400) with `{ error }` and no insight; that
+      // reason is what the parent needs to see, not an empty paragraph.
+      if (!res.ok || !d) {
+        const reason = typeof d?.error === 'string' && d.error ? d.error : tr('behaviorModule.couldNotGenerateInsight');
+        setAi({ loading: false, insight: reason, tips: [], failed: true });
+        return;
+      }
+      setAi({ loading: false, insight: typeof d.insight === 'string' ? d.insight : '', tips: Array.isArray(d.tips) ? d.tips : [] });
     } catch {
-      setAi({ loading: false, insight: 'Could not generate an insight right now.', tips: [] });
+      setAi({ loading: false, insight: tr('behaviorModule.couldNotGenerateInsight'), tips: [], failed: true });
     }
   }
 
@@ -201,7 +215,9 @@ function BehaviorLog() {
         </div>
         {ai && !ai.loading && (
           <div className="mt-3 space-y-2 text-sm">
-            <p className="text-fg/90">{ai.insight}</p>
+            {ai.failed
+              ? <p role="alert" className="text-danger">{ai.insight}</p>
+              : <p className="text-fg/90">{ai.insight}</p>}
             {ai.tips.length > 0 && (
               <ul className="list-inside list-disc space-y-1 text-muted">
                 {ai.tips.map((t, i) => <li key={i}>{t}</li>)}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { resolveMarketingMetadata } from '@/lib/marketing/seo';
-import { Smartphone, Bell, WifiOff, RefreshCw, Tablet, ArrowRight } from 'lucide-react';
+import { Smartphone, Bell, Camera, RefreshCw, Tablet, ArrowRight } from 'lucide-react';
 import { Section, SectionHeading, FeatureCard } from '@/components/marketing/sections';
 import { CTASection } from '@/components/marketing/cta';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const POINTS = [
   { icon: Smartphone, title: 'mobile.iosAndAndroid', description: 'mobile.runsInTheBrowserOnEvery' },
   { icon: Bell, title: 'mobile.pushNotifications', description: 'mobile.getNudgedOnYourPhone' },
-  { icon: WifiOff, title: 'mobile.offlineFriendly', description: 'mobile.recentlyViewedScreensKeepWorking' },
+  { icon: Camera, title: 'mobile.snapPhoto', description: 'mobile.snapPhotoBody' },
   { icon: RefreshCw, title: 'mobile.realTimeSync', description: 'mobile.checkOffAGroceryItem' },
 ];
 

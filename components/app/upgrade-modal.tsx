@@ -17,6 +17,14 @@ import { describeDbError } from '@/lib/supabase/errors';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { FamilyDeliveredValue } from '@/components/billing/family-delivered-value';
 import { reportRefusal } from '@/lib/auth/step-up-client';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
+import { annualSavingsPct } from '@/lib/billing/plans';
+import { WithdrawalConsent, WITHDRAWAL_CONSENT_CODE } from '@/components/billing/withdrawal-consent';
+
+// One-plan mode (lib/constants/single-plan.ts): every locked feature offers the one plan.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
+/** Checkout answered that a buyer in the EU/UK must ask to start now first. */
+const CONSENT_NEEDED = 'consent-needed' as const;
 
 /**
  * Stripe checkout — same endpoint the billing module uses.
@@ -25,14 +33,15 @@ import { reportRefusal } from '@/lib/auth/step-up-client';
  * This is module scope, not a component, so a hook here is a rules-of-hooks
  * violation — and it is one that only lint and `next build` report, never tsc.
  */
-async function startCheckout(plan: StripePlan, t: (key: string) => string): Promise<string | null> {
+async function startCheckout(plan: StripePlan, t: (key: string) => string, startNow = false): Promise<string | typeof CONSENT_NEEDED | null> {
   const res = await fetch('/api/billing/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ plan }),
+    body: JSON.stringify(startNow ? { plan, startNow: true } : { plan }),
   });
-  const json = (await res.json()) as { url?: string; error?: string; review?: string; stepUp?: string };
+  const json = (await res.json()) as { url?: string; error?: string; review?: string; stepUp?: string; code?: string };
   if (json.url) return json.url;
+  if (json.code === WITHDRAWAL_CONSENT_CODE) return CONSENT_NEEDED;
   // An aal1 session is asked for the two-step code first; the step-up page
   // brings the family back to where they were.
   if (json.stepUp) { reportRefusal({ error: json.error ?? '', stepUp: json.stepUp }, () => {}); return null; }
@@ -91,18 +100,21 @@ export function UpgradeModal({
   const { role } = useApp();
   const { error: toastError } = useToast();
   const [pending, setPending] = useState<StripePlan | null>(null);
+  const [consentFor, setConsentFor] = useState<StripePlan | null>(null);
   const isAdmin = role === 'parent';
 
-  const tier = TIERS[requiredLevel === 2 ? 2 : 1];
-  const { plan } = tier;
-  const copy = valueTierForLevel(requiredLevel === 2 ? 2 : 1);
+  const level = SINGLE_PLAN_MODE || requiredLevel === 2 ? 2 : 1;
+  const tier = TIERS[level];
+  const plan = SINGLE_PLAN_MODE ? { ...tier.plan, name: SINGLE_PLAN.name } : tier.plan;
+  const copy = valueTierForLevel(level);
   const monthlyPerDay = t('pricingValue.perDay', { amount: formatPerDay(perDayCents(tier.monthlyCents, 'monthly'), locale.code) });
   const annualPerDay = t('pricingValue.perDay', { amount: formatPerDay(perDayCents(tier.annualCents, 'yearly'), locale.code) });
 
-  async function checkout(stripePlan: StripePlan) {
+  async function checkout(stripePlan: StripePlan, startNow = false) {
     setPending(stripePlan);
     try {
-      const url = await startCheckout(stripePlan, t);
+      const url = await startCheckout(stripePlan, t, startNow);
+      if (url === CONSENT_NEEDED) { setPending(null); setConsentFor(stripePlan); return; }
       if (url) window.location.href = url;
     } catch (err) {
       setPending(null);
@@ -153,7 +165,10 @@ export function UpgradeModal({
           </ul>
         </div>
 
-        {isAdmin ? (
+        {isAdmin && consentFor ? (
+          <WithdrawalConsent pending={pending !== null} onBack={() => setConsentFor(null)} onContinue={() => checkout(consentFor, true)} />
+        ) : isAdmin ? (
+          <>
           <div className="grid gap-3 sm:grid-cols-2">
             <button
               onClick={() => checkout(tier.monthlyPlan)}
@@ -174,7 +189,7 @@ export function UpgradeModal({
             >
               <div className="flex items-center justify-between">
                 <p className="text-sm font-semibold">{t('upgradeModal.annual')}</p>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">{t('upgradeModal.save17')}</span>
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">{SINGLE_PLAN_MODE ? t('upgradeModal.savePercent', { percent: annualSavingsPct(2) }) : t('upgradeModal.save17')}</span>
               </div>
               <p className="mt-1 text-2xl font-bold">{dollars(tier.annualPerMoCents)}<span className="text-sm font-normal text-muted">{t('pricingValue.perMonthSuffix')}</span></p>
               <p className="mt-0.5 text-xs font-medium text-fg/80">{t('upgradeModal.billedAnnually', { amount: dollars(tier.annualCents) })}</p>
@@ -184,6 +199,9 @@ export function UpgradeModal({
               </span>
             </button>
           </div>
+          {/* The one plan's yearly price is non-refundable (lib/constants/single-plan.ts). */}
+          {SINGLE_PLAN_MODE && <p className="text-xs text-muted">{t('pricingSinglePlan.annualNoRefund')}</p>}
+          </>
         ) : (
           <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface/40 p-4">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-muted" />

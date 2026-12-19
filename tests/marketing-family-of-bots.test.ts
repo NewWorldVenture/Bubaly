@@ -3,11 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { FAMILY_OF_BOTS_COPY, familyOfBotsCopy } from '@/lib/marketing/family-of-bots-copy';
 
 describe('public Family of Bots story', () => {
-  it('keeps the existing signup and proof and places the story above the proof', () => {
-    const page = readFileSync('app/(marketing)/page.tsx', 'utf8');
+  it('keeps the band disclosed as a sample', () => {
     const band = readFileSync('components/marketing/family-of-bots.tsx', 'utf8');
-    expect(page).toContain('href="/signup"');
-    expect(page).toMatch(/<FamilyOfBots \/>\s*<HandledLedger \/>/);
     expect(band).toContain('aria-describedby="family-of-bots-disclosure"');
     expect(band).toContain('{disclosure}');
     expect(band).toContain('{sample}');

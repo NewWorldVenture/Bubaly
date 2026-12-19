@@ -13,6 +13,7 @@ import { addGroceryItemsAction } from '@/app/(app)/dashboard/grocery/actions';
 import { describeGroceryAdd, groceryAddWasNoOp } from '@/lib/groceries/add-summary';
 import { describeDbError } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { PageHeader } from '@/components/app/page-header';
 import { AiInsight } from '@/components/ai/ai-insight';
 import { Card } from '@/components/ui/card';
@@ -43,6 +44,7 @@ export function PantryModule() {
   const t = useTranslations();
   const { familyId, userId, family } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<PantryItem | null>(null);
 
@@ -66,17 +68,31 @@ export function PantryModule() {
     // The DELTA, not a total computed here. `next` used to come from what this
     // page last rendered, so two people unpacking the shopping and each tapping
     // +1 both read the same number and both wrote the same number.
-    const res = await adjustPantryQuantityAction(item.id, delta);
-    if (!res.ok) return toastError(res.error);
-    void refresh();
+    //
+    // A server action REJECTS when the request cannot be made at all (offline,
+    // a dropped connection). Uncaught, the tap did nothing and said nothing.
+    try {
+      const res = await adjustPantryQuantityAction(item.id, delta);
+      if (!res.ok) return toastError(res.error);
+      void refresh();
+    } catch (err) {
+      toastError(describeDbError(err, t('actions.couldNotUpdateThatItem')));
+    }
   }
 
-  async function removeItem(id: string) {
+  async function removeItem(item: PantryItem) {
+    // One tap used to delete the row — its threshold, staple flag and notes
+    // with it — and the trash can sits beside Edit. Ask first, naming the item.
+    if (!(await askConfirm({ title: t('confirm.removeNamed', { name: item.name }), body: t('confirm.cannotBeUndone') }))) return;
     const supabase = createClient();
-    const res = await removePantryItemAction(id);
-    if (!res.ok) return toastError(res.error);
-    success(t('pantryModule.removed'));
-    void refresh();
+    try {
+      const res = await removePantryItemAction(item.id);
+      if (!res.ok) return toastError(res.error);
+      success(t('pantryModule.removed'));
+      void refresh();
+    } catch (err) {
+      toastError(describeDbError(err, t('actions.couldNotRemoveThatItem')));
+    }
   }
 
   // Add a set of items to the family's grocery list.
@@ -88,16 +104,20 @@ export function PantryModule() {
   // be on the list already.
   async function addToGrocery(rows: PantryItem[]) {
     if (rows.length === 0) return;
-    const result = await addGroceryItemsAction({
-      items: rows.map((r) => ({
-        name: r.name,
-        quantity: r.unit ? `${r.low_threshold ?? 1} ${r.unit}` : null,
-        category: r.category ?? 'Pantry',
-      })),
-    });
-    if (!result.ok) return toastError(result.error);
-    if (groceryAddWasNoOp(result)) return toastError(describeGroceryAdd(result));
-    success(describeGroceryAdd(result));
+    try {
+      const result = await addGroceryItemsAction({
+        items: rows.map((r) => ({
+          name: r.name,
+          quantity: r.unit ? `${r.low_threshold ?? 1} ${r.unit}` : null,
+          category: r.category ?? 'Pantry',
+        })),
+      });
+      if (!result.ok) return toastError(result.error);
+      if (groceryAddWasNoOp(result)) return toastError(describeGroceryAdd(result));
+      success(describeGroceryAdd(result));
+    } catch (err) {
+      toastError(describeDbError(err, t('actions.couldNotAddThoseItems')));
+    }
   }
 
   if (loading) return <SkeletonList />;
@@ -150,7 +170,7 @@ export function PantryModule() {
                     <p className="truncate text-sm font-medium">{item.name}</p>
                     <Badge tone={TONE_CLASS[st.tone] as 'warning'}>{st.label}</Badge>
                   </div>
-                  <button onClick={() => removeItem(item.id)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted hover:bg-elevated hover:text-success" title={t('pantry.usedItUp')}>
+                  <button onClick={() => removeItem(item)} className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted hover:bg-elevated hover:text-success" title={t('pantry.usedItUp')}>
                     <PackageCheck className="h-4 w-4" />
                   </button>
                 </li>
@@ -219,7 +239,7 @@ export function PantryModule() {
                       <button onClick={() => adjustQty(item, 1)} className="rounded-md p-1 text-muted hover:bg-elevated hover:text-fg" aria-label={t('pantry.increase')}><Plus className="h-3.5 w-3.5" /></button>
                     </div>
                     <button onClick={() => { setEditing(item); setOpen(true); }} className="rounded-lg p-1.5 text-muted hover:text-brand-text" aria-label={t('pantry.edit')}><Edit2 className="h-3.5 w-3.5" /></button>
-                    <button onClick={() => removeItem(item.id)} className="rounded-lg p-1.5 text-muted hover:text-danger" aria-label={t('pantry.remove')}><Trash2 className="h-3.5 w-3.5" /></button>
+                    <button onClick={() => removeItem(item)} className="rounded-lg p-1.5 text-muted hover:text-danger" aria-label={t('pantry.remove')}><Trash2 className="h-3.5 w-3.5" /></button>
                   </div>
                 );
               })}

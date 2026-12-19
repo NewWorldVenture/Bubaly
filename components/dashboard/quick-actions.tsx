@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import { Settings2, X, ChevronUp, ChevronDown, Plus, Check, RotateCcw, Search, Lock, Sparkles, Users, Rss } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { FeatureIcon } from '@/components/dashboard/feature-icons';
 import { FEATURE_BY_KEY, MAX_DASH_BUTTONS, type DashFeature, type DashTier } from '@/lib/dashboard/registry';
@@ -39,10 +40,19 @@ export function DashboardQuickActions({ fixed, primaryKeys, available, locked, c
   const router = useRouter();
   const { success, error: toastError } = useToast();
   const [editing, setEditing] = useState(false);
-  const [keys, setKeys] = useState<string[]>(primaryKeys);
+  const confirm = useConfirm();
+  // The edited tiles, tagged with the saved layout they were edited from. Once
+  // the editor is closed, a layout the server sends after a refresh (a reset,
+  // a family lock, another device) wins over a draft made from an older one;
+  // an untagged useState(primaryKeys) kept showing the old tiles until reload.
+  const savedLayout = primaryKeys.join('|');
+  const [draft, setDraft] = useState<{ from: string; keys: string[] }>({ from: savedLayout, keys: primaryKeys });
   const [saving, setSaving] = useState(false);
   const [picker, setPicker] = useState<{ mode: 'add' | 'replace'; index: number } | null>(null);
   const [familyOpen, setFamilyOpen] = useState(false);
+
+  const keys = editing || draft.from === savedLayout ? draft.keys : primaryKeys;
+  const setKeys = (next: string[]) => setDraft({ from: savedLayout, keys: next });
 
   const tiles = useMemo(() => keys.map((k) => FEATURE_BY_KEY[k]).filter(Boolean), [keys]);
 
@@ -67,15 +77,20 @@ export function DashboardQuickActions({ fixed, primaryKeys, available, locked, c
     setSaving(false);
     if (!res.ok) return toastError(res.error ?? 'Could not save layout');
     success(t('quickActions.dashboardSaved'));
+    // Show what was saved until the refresh brings it back as the saved layout.
+    setKeys(keys);
     setEditing(false);
     router.refresh();
   }
   async function reset() {
+    if (!(await confirm({ title: t('quickActions.resetYourDashboardToDefault'), body: t('confirm.cannotBeUndone'), confirmLabel: t('quickActions.reset') }))) return;
     setSaving(true);
     const res = await resetDashboardLayoutAction({});
     setSaving(false);
     if (!res.ok) return toastError(res.error ?? 'Could not reset');
     success(t('quickActions.resetToDefault'));
+    // The draft is not the default: drop it, as Cancel does.
+    setKeys(primaryKeys);
     setEditing(false);
     router.refresh();
   }
@@ -102,7 +117,7 @@ export function DashboardQuickActions({ fixed, primaryKeys, available, locked, c
               </button>
             )}
             {canCustomize ? (
-              <button onClick={() => setEditing(true)} className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text hover:bg-brand/10 transition">
+              <button onClick={() => { setKeys(keys); setEditing(true); }} className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand-text hover:bg-brand/10 transition">
                 <Settings2 className="h-3.5 w-3.5" /> {t('quickActions.customize')}
               </button>
             ) : settings ? (
@@ -215,7 +230,7 @@ function FamilySettingsModal({ settings, onClose }: { settings: DashSettings; on
   }
 
   const Toggle = ({ on, onToggle, label, hint }: { on: boolean; onToggle: () => void; label: string; hint: string }) => (
-    <button type="button" onClick={onToggle} className="flex w-full items-start gap-3 rounded-xl border border-border bg-surface/40 p-3 text-left">
+    <button type="button" role="switch" aria-checked={on} onClick={onToggle} className="flex w-full items-start gap-3 rounded-xl border border-border bg-surface/40 p-3 text-left">
       <span className={cn('mt-0.5 flex h-5 w-9 flex-shrink-0 items-center rounded-full p-0.5 transition', on ? 'bg-brand' : 'bg-border')}>
         <span className={cn('h-4 w-4 rounded-full bg-white transition', on && 'translate-x-4')} />
       </span>

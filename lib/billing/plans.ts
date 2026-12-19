@@ -5,6 +5,9 @@
 import {
   BASIC_MONTHLY_CENTS, BASIC_ANNUAL_CENTS, PLUS_MONTHLY_CENTS, PLUS_ANNUAL_CENTS, planLevel,
 } from '@/lib/constants/plans';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
+
+const PLUS_LABEL = isSinglePlanMode() ? SINGLE_PLAN.name : 'Family+';
 
 export type BillingInterval = 'monthly' | 'annual';
 /** The four purchasable plans (also the Stripe price keys in lib/stripe.ts). */
@@ -29,9 +32,14 @@ export type PlanMeta = {
 export const PLAN_META: Record<StripePlan, PlanMeta> = {
   basic_monthly: { plan: 'basic_monthly', level: 1, interval: 'monthly', monthlyCents: BASIC_MONTHLY_CENTS, totalCents: BASIC_MONTHLY_CENTS, label: 'Family Basic · Monthly' },
   basic_annual:  { plan: 'basic_annual',  level: 1, interval: 'annual',  monthlyCents: Math.round(BASIC_ANNUAL_CENTS / 12), totalCents: BASIC_ANNUAL_CENTS, label: 'Family Basic · Annual' },
-  plus_monthly:  { plan: 'plus_monthly',  level: 2, interval: 'monthly', monthlyCents: PLUS_MONTHLY_CENTS, totalCents: PLUS_MONTHLY_CENTS, label: 'Family+ · Monthly' },
-  plus_annual:   { plan: 'plus_annual',   level: 2, interval: 'annual',  monthlyCents: Math.round(PLUS_ANNUAL_CENTS / 12), totalCents: PLUS_ANNUAL_CENTS, label: 'Family+ · Annual' },
+  plus_monthly:  { plan: 'plus_monthly',  level: 2, interval: 'monthly', monthlyCents: PLUS_MONTHLY_CENTS, totalCents: PLUS_MONTHLY_CENTS, label: `${PLUS_LABEL} · Monthly` },
+  plus_annual:   { plan: 'plus_annual',   level: 2, interval: 'annual',  monthlyCents: Math.round(PLUS_ANNUAL_CENTS / 12), totalCents: PLUS_ANNUAL_CENTS, label: `${PLUS_LABEL} · Annual` },
 };
+
+/** Whether a plan can be bought now. One-plan mode stops selling Family Basic. */
+export function isPurchasablePlan(plan: StripePlan): boolean {
+  return !isSinglePlanMode() || plan === 'plus_monthly' || plan === 'plus_annual';
+}
 
 export function isStripePlan(v: string): v is StripePlan {
   return (STRIPE_PLAN_KEYS as string[]).includes(v);
@@ -39,7 +47,8 @@ export function isStripePlan(v: string): v is StripePlan {
 
 /** The Stripe plan key for a (tier level, interval) pair. */
 export function stripePlanFor(level: 1 | 2, interval: BillingInterval): StripePlan {
-  const tier = level === 2 ? 'plus' : 'basic';
+  // One-plan mode sells only the one plan, whatever level a caller asks for.
+  const tier = level === 2 || isSinglePlanMode() ? 'plus' : 'basic';
   return `${tier}_${interval === 'annual' ? 'annual' : 'monthly'}` as StripePlan;
 }
 
