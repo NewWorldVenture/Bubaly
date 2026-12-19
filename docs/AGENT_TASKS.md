@@ -28,6 +28,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 |---|---|---|---|---|
 | The fix for main's unit tests | Account A | #1267 | Closed 2026-12-18 22:20 UTC: main already has all of it (through #1246 and B's CI work, typecheck cap 8,192 MB), so nothing was left to merge | None |
 | Raise the typecheck heap to 12,288 MB (it ran out at 8,192 MB on every branch with main since about 21:45 UTC). A made this one CI change to unblock merges; Account B may tune it | Account A, 2026-12-18 22:35 UTC | #1296 | Merged 2026-12-18 23:12 UTC (typecheck passed at 12,288 MB) | None |
+| E2E: `guardian-receipt-authority` and `guardian-sms-recovery` still expect a family-wide notification; call screening (#1291) now tells the member, or a child's parents by name | Account A, 2026-12-18 23:40 UTC | #1299 | Merged 2026-12-19 00:15 UTC (shard 1 passed with both specs) | None |
 | Main-only Vercel deploys | Account A | #1248 | Merged 18:46 UTC; branch pushes no longer create Vercel deployments | None |
 | The family email inbox and Resend setup | Account A | #1262 merged | Live. Account A, 2026-12-18 20:23 UTC: changing Vercel `EMAIL_FROM` (Production, Preview) to a bubaly.com sender on the owner's word, then redeploying | Applied: `family_contact_center_0214_0285_0384` (2026-12-18 ~19:58 UTC) |
 | Family chat bots | Account A | #1253 merged then reverted (5365b198); re-land in #1297 | Reverted 22:43 UTC: the production build ran out of memory with it (main is already at the build's memory edge). Re-lands once the build has room. | Applied: `20261218171209`, `20261218171229`, `20261218171233`, `20261218174114`, `20261218174227`, `20261218174349`, `20261218194147`. Pending: `20261218230300_one_kind_rule_for_family_messages` (same meaning, needs a Supabase approval) |
@@ -35,7 +36,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194206` |
 | Linked families | Account A | #1244 | Open | Applied: `20261218155756` |
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
-| Temporary helper passes | Account A | #1256 | Open | Applied: `20261218162646` |
+| Temporary helper passes | Account A | #1256 merged | Live on bubaly.com (2026-12-19 00:53 UTC, build fine) | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
 | Call screening | Account A | #1245 merged 21:04 UTC, reverted 21:07 (production builds ran out of memory); re-landed without the /guardian/demo page as #1291, 21:42 UTC | Live on bubaly.com (deploy READY). Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on`. The production build is close to Vercel's memory limit (local peak about 6.2 GB): a heads-up for whoever owns deploy health | Applied: `20261218162505` |
 | Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |

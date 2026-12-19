@@ -138,7 +138,10 @@ test.describe('Guardian autonomous SMS recovery against disposable PostgreSQL an
       expect(doneReceipts.data![0]).toMatchObject({ resource_id: commId, outputs: { phase: 'completed' } });
       expect(doneEvent.data).toMatchObject({ status: 'processed', error: null });
       expect(doneNotifications.data).toHaveLength(1);
-      expect(doneNotifications.data![0]).toMatchObject({ user_id: null, body: params.Body, related_type: 'guardian_communications', related_id: commId });
+      // Call screening (#1291) tells a child's parents, by name, not the whole
+      // family: the one notification is the co-parent's, and says whose text it is.
+      expect(doneNotifications.data![0]).toMatchObject({ user_id: manager.userId, related_type: 'guardian_communications', related_id: commId });
+      expect(doneNotifications.data![0].body).toMatch(new RegExp(`^For .+: ${params.Body.replaceAll('.', '\\.')}$`));
 
       // Require a clean completed sweep once concurrent fixture cleanup settles.
       // This also exercises PostgreSQL's lower-and-upper cursor expression;
