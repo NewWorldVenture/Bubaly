@@ -88,7 +88,7 @@ afterEach(() => vi.restoreAllMocks());
 describe('removing a member revokes the invites they still hold', () => {
   it('revokes this family\'s pending invites to their account and roster addresses, and no others', async () => {
     const result = await removeFamilyMemberAction({ memberId: 'ex' });
-    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true });
+    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true, botRetired: true });
     expect(invite('second').status).toBe('revoked');
     expect(invite('roster').status).toBe('revoked');
     expect(invite('joined').status).toBe('accepted');
@@ -108,7 +108,7 @@ describe('removing a member revokes the invites they still hold', () => {
   it('keeps the removal and says so when the invites could not be revoked', async () => {
     state.service = withFaults(db, (table, calls) => (table === 'invites' && calls.some((c) => c.method === 'update') ? { message: 'refused' } : null));
     const result = await removeFamilyMemberAction({ memberId: 'ex' });
-    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false });
+    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false, botRetired: true });
     expect(db.table('family_members').find((m) => m.id === 'ex')!.is_active).toBe(false);
     expect(invite('second').status).toBe('pending');
   });

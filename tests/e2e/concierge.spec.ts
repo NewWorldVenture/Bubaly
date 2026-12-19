@@ -111,6 +111,10 @@ test.describe('Ask Bubaly concierge loop', () => {
     await page.getByRole('button', { name: /Skip/ }).click();
     await expect(page.getByRole('heading', { name: /all set, Casey/i })).toBeVisible();
     await page.getByRole('button', { name: 'Start exploring' }).click();
+    // A new member sets up their own bot first; /bot-setup sends them on to
+    // the dashboard. This test is about the dashboard, so it goes straight there.
+    await expect(page).toHaveURL(/\/bot-setup\?next=/);
+    await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/dashboard$/);
 
     // The scripted plan assigns a to-do to "Maya" — the same child the

@@ -57,9 +57,6 @@ const KNOWN_FORKS: Record<string, string> = {
   family_announcements: 'not yet converted',
   family_conversations: 'not yet converted',
   family_messages: 'not yet converted',
-  // Connected-calendar onboarding adds service-owned parent provisioning. The
-  // existing Family and Settings membership editors remain a separate tranche.
-  family_members: 'onboarding service now provisions the owner; family-module.tsx and settings-module.tsx still own their existing membership CRUD',
   family_recipes: 'not yet converted',
   ai_conversations: 'components/modules/assistant-module.tsx still renames and deletes the current user’s chats under owner RLS; the S12 private-result service adds conversation creation for purchase reports, not a conversion of those existing controls',
   home_assets: 'not yet converted',

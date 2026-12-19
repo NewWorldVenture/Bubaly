@@ -145,10 +145,15 @@ function JoinInviteAttempt({ token }: { token: string }) {
     // the browser cannot choose its own landing.
     const landing = await resolveLandingPathAction().catch(() => '/home');
     if (!current()) return;
+    // Joining made their membership, and the database made their own bot
+    // with it. Setting it up is theirs to do first; /bot-setup sends them on
+    // to the landing above once they are done (or skip). `landing` is always
+    // one of our own paths, read on the server.
+    const destination = `/bot-setup?next=${encodeURIComponent(landing)}`;
     redirectTimer.current = setTimeout(() => {
       redirectTimer.current = null;
       if (!current()) return;
-      router.push(landing);
+      router.push(destination);
       router.refresh();
     }, 1400);
   }
@@ -200,7 +205,7 @@ function JoinInviteAttempt({ token }: { token: string }) {
       <div className="glass-card p-8 text-center animate-fade-in">
         <PartyPopper className="mx-auto h-12 w-12 text-success" />
         <h1 className="mt-4 text-xl font-semibold">{t('joinInvite.welcomeToTheFamily')}</h1>
-        <p className="mt-2 text-sm text-muted">{t('joinInvite.takingYouToYourDashboard')}</p>
+        <p className="mt-2 text-sm text-muted">{t('botSetupPrompt.joinedTakingYouToYourBot')}</p>
       </div>
     );
   }

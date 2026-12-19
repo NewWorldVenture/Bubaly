@@ -8,6 +8,7 @@ import { PersonalDashboard } from '@/components/dashboard/personal-dashboard';
 import { AiHomeDashboard } from '@/components/dashboard/ai-home-dashboard';
 
 import { BotFirstHome } from '@/components/dashboard/bot-first-home';
+import { BotSetupPrompt } from '@/components/onboarding/bot-setup-prompt';
 import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
 import { BOT_FIRST_ASSISTANT_ROUTE, BOT_FIRST_HOME_ENABLED, BOT_FIRST_LEGACY_VIEW, shouldShowBotFirstHome } from '@/lib/dashboard/bot-first-home';
 
@@ -16,11 +17,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t('dashboard.home') };
 }
 
-export default async function DashboardPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ view?: string }>;
-}) {
+type DashboardPageProps = { searchParams: Promise<{ view?: string }> };
+
+// The own-bot setup prompt goes above whichever dashboard is chosen below, so
+// a member who skipped /bot-setup is asked again here (and on /home) until
+// their bot is set up. It renders nothing otherwise, and never fails the page.
+export default async function DashboardPage(props: DashboardPageProps) {
+  return (
+    <>
+      <BotSetupPrompt next="/dashboard" />
+      <DashboardHome {...props} />
+    </>
+  );
+}
+
+async function DashboardHome({ searchParams }: DashboardPageProps) {
   const ctx = await requireUserContext();
   const { view: viewParam } = await searchParams;
 
