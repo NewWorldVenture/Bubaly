@@ -91,6 +91,15 @@ describe('the phone text field', () => {
     expect(styleOf(styled).minHeight).toBe(120);
   });
 
+  it('the text input announces its error to screen readers when it appears', () => {
+    const tree = render({ label: 'Password', value: 'hunter22', error: 'Invalid login credentials' });
+    const message = texts(tree).find(t => t.props.children === 'Invalid login credentials')!;
+    expect(message.props.accessibilityRole).toBe('alert');
+    expect(message.props.accessibilityLiveRegion).toBe('polite');
+    // The label is not an alert.
+    expect(texts(tree).find(t => t.props.children === 'Password')!.props.accessibilityRole).toBeUndefined();
+  });
+
   it('the text input shows no error line and the normal border once the error clears', () => {
     const tree = render({ label: 'Password', value: '', error: null });
     expect(texts(tree).map(t => t.props.children)).toEqual(['Password']);
