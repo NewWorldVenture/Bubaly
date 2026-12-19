@@ -115,6 +115,123 @@ export function whoIsLookingAfterMe(facts: readonly KidBotHelperFact[], endsAtLo
   return out;
 }
 
+/**
+ * Whether a child's message is about the code word, and what they heard if
+ * they say. "The code word is pineapple", "is pineapple the code word?" and
+ * "Maya said the code word is pineapple" give the heard word; "what's the code
+ * word?" asks for it and gives none. Such a message never goes to the bot, so
+ * a word the child typed is never kept in its history.
+ */
+export function codeWordInMessage(text: string): { asked: boolean; heard: string | null } {
+  const plain = text.replace(/[“”«»„]/g, '"').replace(/[‘’]/g, "'").trim();
+  if (!CODE_WORD.test(plain)) return { asked: false, heard: null };
+  for (const pattern of HEARD) {
+    const m = plain.match(pattern);
+    const heard = m?.[1] ? cleanHeard(m[1]) : null;
+    if (heard) return { asked: true, heard };
+  }
+  return { asked: true, heard: null };
+}
+
+const WORD = String.raw`(?:family\s+)?(?:code\s?word|secret\s+word|safe\s+word|codewort|palabra\s+clave|mot\s+de\s+code|parola\s+in\s+codice)`;
+const CODE_WORD = new RegExp(String.raw`\b${WORD}\b`, 'i');
+const IS = String.raw`(?:(?:is|was|ist|war|es|era|est|\u00e9tait|\u00e8)(?![\w'])|[=:])`;
+const HEARD: readonly RegExp[] = [
+  // "is pineapple the code word?"
+  new RegExp(String.raw`^(?:is|was)\s+"?([^"?]+?)"?\s+(?:really\s+)?(?:the|our|my)\s+(?:right\s+)?${WORD}\b`, 'i'),
+  // "she said pineapple is the code word"
+  new RegExp(String.raw`\b(?:said|says|told\s+me)\s+"?([^"]+?)"?\s+(?:is|was)\s+(?:the|our)\s+${WORD}\b`, 'i'),
+  // "is the code word pineapple?"
+  new RegExp(String.raw`^(?:is|was)\s+(?:the|our)\s+${WORD}\s+"?([^"?]+?)"?\s*\??$`, 'i'),
+  // "the code word is pineapple", "Maya said the code word was "pineapple""
+  new RegExp(String.raw`${WORD}\s*${IS}\s*"?([^"?!.]+)"?`, 'i'),
+  // "code word: pineapple" or "code word "pineapple""
+  new RegExp(String.raw`${WORD}\s+"([^"]+)"`, 'i'),
+];
+const NOT_A_WORD = /^(?:what|which|it|that|this|wrong|right|correct|secret|a secret|again|\?)$/i;
+
+function cleanHeard(raw: string): string | null {
+  const w = raw.replace(/^["'\s]+|["'\s.!?,]+$/g, '').replace(/\s+/g, ' ').trim();
+  if (!w || w.length > 40 || w.split(' ').length > 4 || NOT_A_WORD.test(w)) return null;
+  return w;
+}
+
+/**
+ * The facts a child's own bot gets about who is looking after them: first
+ * name, kind of helper and the end time written in the family's own time.
+ * Never the code word, the pass id, the token or anything else on the pass.
+ */
+export function kidBotFactsForBot(
+  facts: readonly KidBotHelperFact[],
+  timeZone: string,
+): KidBotMemberContext['helpers'] {
+  return facts.slice(0, 5).map((f) => ({
+    firstName: f.helperFirstName.replace(/[<>\p{Cc}\p{Cf}]/gu, '').slice(0, 40) || '?',
+    kind: f.template,
+    until: endsAtInZone(f.endsAt, timeZone),
+  }));
+}
+
+/** "Sat 9:00 PM" in the family's zone; UTC when the zone cannot be read. */
+export function endsAtInZone(iso: string, timeZone: string): string {
+  const at = new Date(iso);
+  const opts: Intl.DateTimeFormatOptions = { weekday: 'short', hour: 'numeric', minute: '2-digit' };
+  try {
+    return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: timeZone || 'UTC' }).format(at);
+  } catch {
+    return new Intl.DateTimeFormat('en-US', { ...opts, timeZone: 'UTC' }).format(at) + ' UTC';
+  }
+}
+
+/**
+ * What a child's or teen's message carries to their own bot on the bot server
+ * (Bubaly_Bot's kid-bot rules): who they are and who is looking after them.
+ * Never the code word, a pass id, a token, or anything else on a pass.
+ */
+export type KidBotMemberContext = {
+  kind: 'child' | 'teen';
+  helpers: { firstName: string; kind: HelperTemplate; until: string }[];
+  /** The parents were already told about a worry in this message. */
+  parentsTold?: boolean;
+};
+
+/** What happens to one message a child or teen sends their own bot. */
+export type KidTurnPlan =
+  /** Answered here: a code word check, or a request for the word. Never sent to the bot. */
+  | { kind: 'answer'; lines: KidBotLine[]; tellParents: 'wrong_code_word' | 'nobody_in_charge' | null; concern: boolean }
+  /** Sent to the bot with the helper facts; `concern` means the parents are told first. */
+  | { kind: 'bot'; facts: KidBotHelperFact[]; concern: boolean };
+
+/**
+ * Decides, without a model, what happens to a child's message: a code word is
+ * checked here and never reaches the bot; a worry about a helper in charge
+ * goes to the parents (and then to the bot, which is told the parents know);
+ * anything else goes to the bot with who is in charge and until when.
+ */
+export function planKidTurn(
+  passes: readonly HelperPassRow[],
+  childMemberId: string,
+  text: string,
+  now: Date = new Date(),
+): KidTurnPlan {
+  const facts = helpersLookingAfter(passes, childMemberId, now);
+  const concern = facts.length > 0 && childConcernAboutHelper(text);
+  const code = codeWordInMessage(text);
+  if (code.heard) {
+    const result = checkCodeWord(passes, childMemberId, code.heard, now);
+    const lines = codeWordReply(result);
+    const tellParents = result === 'wrong' ? 'wrong_code_word' : result === 'nobody_in_charge' ? 'nobody_in_charge' : null;
+    if (concern && !tellParents) lines.push({ key: 'kidBotHelper.tellingParents' });
+    return { kind: 'answer', lines, tellParents, concern };
+  }
+  if (code.asked) {
+    const lines: KidBotLine[] = [{ key: 'kidBotHelper.cantSayCodeWord' }];
+    if (concern) lines.push({ key: 'kidBotHelper.tellingParents' });
+    return { kind: 'answer', lines, tellParents: null, concern };
+  }
+  return { kind: 'bot', facts, concern };
+}
+
 /** What a child's bot says after checking a code word. */
 export function codeWordReply(result: CodeWordCheck): KidBotLine[] {
   switch (result) {
@@ -137,4 +254,9 @@ export const KID_BOT_HELPER_EN: Readonly<Record<string, string>> = {
   'kidBotHelper.codeWordWrong': "That's not the family code word.",
   'kidBotHelper.noCodeWordSet': "Your parents didn't set a code word this time.",
   'kidBotHelper.tellingParents': "I'm telling your parents right now.",
+  'kidBotHelper.cantCheckNow': "I can't check that right now.",
+  'kidBotHelper.cantSayCodeWord': "I can't tell you the code word. If a grown-up tells you one, tell me what they said and I'll check it.",
+  'kidBotHelper.notifyConcernTitle': '{child} said something worrying about {name}',
+  'kidBotHelper.notifyWrongCodeWordTitle': '{child} was given the wrong code word by {name}',
+  'kidBotHelper.notifyNobodyInChargeTitle': '{child} checked a code word, but no helper is looking after them',
 };

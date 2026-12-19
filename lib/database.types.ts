@@ -2797,8 +2797,8 @@ export interface Database {
         Partial<{ helper_name: string; helper_contact: string | null; covered_member_ids: string[]; sections: string[]; ends_at: string; token_hash: string; code_word: string | null; parent_note: string | null; revoked_at: string | null; revoked_by: string | null; ended_by_helper_at: string | null; last_opened_at: string | null }>
       >;
       helper_pass_events: T<
-        { id: string; pass_id: string; family_id: string; kind: 'opened' | 'asked' | 'forwarded' | 'emergency' | 'note' | 'ended_by_helper' | 'created' | 'extended' | 'revoked' | 'link_rotated'; topic: string | null; detail: string | null; created_at: string },
-        { id?: string; pass_id: string; family_id: string; kind: 'opened' | 'asked' | 'forwarded' | 'emergency' | 'note' | 'ended_by_helper' | 'created' | 'extended' | 'revoked' | 'link_rotated'; topic?: string | null; detail?: string | null; created_at?: string },
+        { id: string; pass_id: string; family_id: string; kind: 'opened' | 'asked' | 'forwarded' | 'emergency' | 'note' | 'ended_by_helper' | 'created' | 'extended' | 'revoked' | 'link_rotated' | 'child_concern'; topic: string | null; detail: string | null; created_at: string },
+        { id?: string; pass_id: string; family_id: string; kind: 'opened' | 'asked' | 'forwarded' | 'emergency' | 'note' | 'ended_by_helper' | 'created' | 'extended' | 'revoked' | 'link_rotated' | 'child_concern'; topic?: string | null; detail?: string | null; created_at?: string },
         Partial<{ topic: string | null; detail: string | null }>
       >;
       helper_pass_questions: T<

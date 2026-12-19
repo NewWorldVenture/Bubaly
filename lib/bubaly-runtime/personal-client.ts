@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, createPrivateKey, randomUUID, sign } from 'node:crypto';
 import type { BotTarget, SaveRequest } from '@/lib/bots/personalization';
 import { validTarget } from '@/lib/bots/personalization';
+import type { KidBotMemberContext } from '@/lib/helpers/kid-bot';
 
 export type PersonalAuthority = Readonly<{ accountId: string; email: string; scopeKey: string }>;
 export type PersonalRuntimeConfig = Readonly<{ origin: string; keyId: string; privateKey: string }>;
@@ -50,8 +51,14 @@ export function createPersonalRuntimeClient(config: PersonalRuntimeConfig, send:
     save: (authority: PersonalAuthority, value: SaveRequest) => request<unknown>('save', authority, value),
     identity: (authority: PersonalAuthority) => request<{ runtimeActorId: string; runtimeSpaceId: string; runtimeBotId: string; agentId: string }>('identity', authority),
     receipt: (authority: PersonalAuthority, value: unknown) => request<{ kind: string; operationKey: string; runtimeTaskId: string; receiptHash: string }>('receipt', authority, value),
-    /** The member's message to their own bot. The bot server picks the bound bot. */
-    chat: (authority: PersonalAuthority, value: { text: string; clientNonce: string }) => request<unknown>('chat', authority, value),
+    /**
+     * The member's message to their own bot. The bot server picks the bound bot.
+     * `member` is sent only for a child or teen (lib/helpers/kid-bot-runtime.ts):
+     * who is looking after them, never a code word. A bot server older than
+     * Bubaly_Bot's kid-bot rules refuses it; the chat route then sends again
+     * without it.
+     */
+    chat: (authority: PersonalAuthority, value: { text: string; clientNonce: string; member?: KidBotMemberContext }) => request<unknown>('chat', authority, value),
     /** More of the bot's reply to an earlier message. */
     reply: (authority: PersonalAuthority, value: { taskId: string }) => request<unknown>('reply', authority, value),
     /** Recent lines between the member and their own bot. */

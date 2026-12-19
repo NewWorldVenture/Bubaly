@@ -9,6 +9,10 @@ const RAW = readFileSync(join(ROOT, MIGRATION_PATH), 'utf8');
 const TYPES = readFileSync(join(ROOT, 'lib/helpers/types.ts'), 'utf8');
 const PROBE = readFileSync(join(ROOT, 'docs/audit/helper-passes-check.sql'), 'utf8');
 const PENDING = readFileSync(join(ROOT, 'docs/PENDING_PROD_MIGRATIONS.md'), 'utf8');
+/** The newest migration that redefines the event kinds (a child's worry about a helper). */
+const KIND_SQL = readFileSync(
+  join(ROOT, 'supabase/migrations/20261219023230_a_childs_worry_about_a_helper_goes_to_the_parents.sql'), 'utf8',
+).replace(/--[^\n]*/g, '');
 
 /** The migration with its comments removed, so prose cannot satisfy an assertion. */
 const SQL = RAW.replace(/--[^\n]*/g, '');
@@ -83,7 +87,11 @@ describe('a helper pass is a parent\'s to make', () => {
     const kinds = quotedList(union![1]);
     const check = /kind\s+text not null\s+check \(kind in \(([^)]*)\)\)/.exec(SQL);
     expect(check).not.toBeNull();
-    expect(quotedList(check![1]).sort()).toEqual([...kinds].sort());
+    // A later migration that re-adds the CHECK is what the database holds now.
+    const later = /add constraint helper_pass_events_kind_check\s+check \(kind in \(([^)]*)\)\)/.exec(KIND_SQL);
+    expect(later).not.toBeNull();
+    expect(quotedList(later![1]).sort()).toEqual([...kinds].sort());
+    expect(quotedList(later![1])).toEqual(expect.arrayContaining(quotedList(check![1])));
   });
 
   it('stores only the hash of a link token, never the token', () => {

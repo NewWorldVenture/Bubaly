@@ -72,6 +72,7 @@ export const EVENT_LABEL_KEYS: Record<string, string> = {
   extended: 'helpers.eventExtended',
   revoked: 'helpers.eventRevoked',
   link_rotated: 'helpers.eventLinkRotated',
+  child_concern: 'helpers.eventChildConcern',
 };
 
 /** The lengths the form offers, in minutes; each template shows those within its ceiling. */
