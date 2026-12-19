@@ -19,6 +19,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { allByName, byName, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { SOURCE_MESSAGES, getRawMessages } from '@/lib/i18n/messages';
+import { translate } from '@/lib/i18n/translate';
+import type { LocaleCode } from '@/lib/i18n/locales';
 import type { RunView } from '@/lib/ai/runs/detail';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
@@ -125,6 +128,9 @@ describe('the run timeline', () => {
     // with its time, inside the same disclosure.
     const log = children[1];
     expect(log.type).toBe('ol');
+    // The log is named as a whole word, not as the summary's "Activity (" prefix.
+    expect(log.props['aria-label']).toBe('Activity');
+    expect(byName(tree, 'Activity', 'ol')).toBe(log);
     const lines = nodes(log).filter((node) => node.type === 'li').map((line) => tidy(text(line)));
     expect(lines).toEqual([
       '3:04 PMThinking · 1.2s · 850 tokens',
@@ -204,6 +210,22 @@ describe('the run timeline', () => {
     expect(text(clean)).toContain('1 of 1 step complete');
     expect(text(clean)).toContain('100%');
     expect(text(clean)).not.toContain('1 of 1 steps completed.');
+  });
+
+  it('the disclosure and its log are named in the reader\'s language, with the count inside the sentence', () => {
+    const tree = screen({ view: view(), showActivity: true });
+    expect(tidy(text(only(tree, 'summary')))).toBe(translate(SOURCE_MESSAGES, 'runTimeline.activityCount', { count: 3 }));
+    const names = (locale: LocaleCode) => {
+      const messages = getRawMessages(locale);
+      return [translate(messages, 'runTimeline.activityCount', { count: 3 }), translate(messages, 'runTimeline.activity')];
+    };
+    expect(names('en-US')).toEqual(['Activity (3)', 'Activity']);
+    expect(names('de-DE')).toEqual(['Aktivität (3)', 'Aktivität']);
+    expect(names('es-ES')).toEqual(['Actividad (3)', 'Actividad']);
+    expect(names('fr-FR')).toEqual(['Activité (3)', 'Activité']);
+    expect(names('it-IT')).toEqual(['Attività (3)', 'Attività']);
+    expect(names('nl-NL')).toEqual(['Activiteit (3)', 'Activiteit']);
+    expect(names('pt-PT')).toEqual(['Atividade (3)', 'Atividade']);
   });
 
   it('a run with no steps says why, by the state it is in, instead of an empty list', () => {
