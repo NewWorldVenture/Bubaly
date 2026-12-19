@@ -23,9 +23,12 @@ export function GuardianNumberForm({
   const [draft, setDraft] = useState(initialPhone ?? '');
   const [saving, setSaving] = useState(false);
 
-  async function save() {
+  // The number to send is passed in, not read from `draft`: "Remove this
+  // number" clears the draft and saves in the same tick, and `draft` in this
+  // closure is still the number being removed, so it was re-assigned.
+  async function save(value: string) {
     setSaving(true);
-    const res = await assignGuardianPhoneAction({ member_id: memberId, phone: draft });
+    const res = await assignGuardianPhoneAction({ member_id: memberId, phone: value });
     setSaving(false);
     if (res.ok) {
       setPhone(res.data?.phone ?? null);
@@ -76,13 +79,14 @@ export function GuardianNumberForm({
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
+                aria-label={t('guardianNumber.yourGuardianNumber')}
                 placeholder="(555) 123-4567"
                 inputMode="tel"
                 className="h-10 w-full rounded-lg border border-border bg-bg pl-9 pr-3 text-sm"
               />
             </div>
             <button
-              onClick={save}
+              onClick={() => save(draft)}
               disabled={saving}
               className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand text-white hover:brightness-95 disabled:opacity-50 transition"
               aria-label={t('guardianNumber.saveGuardianNumber')}
@@ -101,7 +105,7 @@ export function GuardianNumberForm({
           </div>
           {phone && (
             <button
-              onClick={() => { setDraft(''); save(); }}
+              onClick={() => { setDraft(''); save(''); }}
               disabled={saving}
               className="text-xs text-red-400 hover:underline disabled:opacity-50"
             >
