@@ -450,6 +450,9 @@ const EXPRESSION_KEYED = [
   'components/marketing/contact-form.tsx',
   'components/marketing/pricing-value-block.tsx',
   'components/marketing/site-header.tsx',
+  // Its key maps (EXAMPLE_KEYS, REASON_KEYS, KIND_KEYS) name tryBubaly.* keys only,
+  // and tryBubaly is in MARKETING_SCOPE.
+  'components/marketing/try-bubaly.tsx',
 ];
 
 describe('the scoped surfaces still ask for keys no static reading can name', () => {

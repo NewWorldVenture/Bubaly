@@ -21,6 +21,8 @@ describe('the bot bands the homepage still uses', () => {
   it('keeps the sample conversation and the three steps on the homepage', () => {
     expect(page).toContain('<BotChatMockup');
     expect(page).toContain('<BotHowItWorks />');
+    // Right after the three steps, the in-browser preview: a real result before signup.
+    expect(page).toContain('<TryBubalySection />');
   });
 });
 

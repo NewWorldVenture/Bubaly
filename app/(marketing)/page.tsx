@@ -8,6 +8,7 @@ import {
   PrimaryLink,
   WatchDemoLink,
 } from '@/components/marketing/visual-mocks';
+import { TryBubalySection } from '@/components/marketing/try-bubaly';
 import { SiteStructuredData } from '@/components/marketing/structured-data';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
 import { HeroOutcomes } from '@/components/marketing/hero-outcomes';
@@ -109,6 +110,11 @@ export default async function HomePage() {
         </section>
       </Container>
       <BotHowItWorks />
+
+      {/* ── 7b. Try Bubaly now: a real result before signup ── */}
+      <Container className="max-w-[1440px] px-5 pt-16 sm:px-8 sm:pt-20 lg:px-10">
+        <TryBubalySection />
+      </Container>
 
       {/* ── 8. Six tools to explore ── */}
       <HeroOutcomes />

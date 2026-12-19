@@ -44,7 +44,7 @@ describe('marketing header meets the 44px touch-target minimum (M-021)', () => {
     // 44px. The top-bar pills are h-8 and rely on the coarse escape; the links
     // inside the mobile drawer are min-h-11 unconditionally. Either satisfies
     // the 44px minimum.
-    const links = header.match(/<Link[^>]*href="\/(?:login|welcome)"[^>]*>/g) ?? [];
+    const links = header.match(/<Link[^>]*href="\/(?:login|welcome|signup)"[^>]*>/g) ?? [];
     expect(links.length, 'expected the header to still ship auth CTAs').toBeGreaterThanOrEqual(4);
     for (const link of links) {
       expect(link, link).toMatch(/(?:coarse:)?min-h-11/);
