@@ -4,7 +4,10 @@
 // press writes the member's open marketplace_offers row, and the button then
 // reads "Interest sent" / "Claim sent" with nothing left to press. It is
 // disabled and reads "Sending…" while the write is in flight, and a refusal
-// leaves it in place with the server's sentence in a toast.
+// leaves it in place with the server's sentence in a toast. A press that never
+// reaches the server says so too, and the button follows the page: when the
+// page's answer changes (the seller declined, the member reached out from
+// another tab) the button changes with it.
 //
 // Guard: the button has no role check of its own. The page mounts it only for
 // a non-guest member of the listing's own family who is not its owner, on an
@@ -16,9 +19,9 @@
 // The REAL InterestButton and the REAL Button it draws, rendered with
 // tests/helpers/module-harness.tsx, and the REAL makeOfferAction behind it,
 // writing to an InMemorySupabase. Only module boundaries are replaced: the
-// server's database client, its signed-in context, next/cache, the server's
-// translator (the real en-US catalogue), the toast provider and React's hooks
-// (slots).
+// server's database client, its signed-in context, next/cache, the two
+// translators (both a real catalogue, en-US unless a test picks another), the
+// toast provider and React's hooks (slots).
 import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,12 +32,15 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 type Result = { ok: true } | { ok: false; error: string };
 type Actions = typeof import('@/app/(app)/marketplace/actions');
+type LocaleCode = import('@/lib/i18n/locales').LocaleCode;
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const server = vi.hoisted(() => ({
   /** The signed-in member, as requireUserContext reports them. */
   role: 'parent',
   memberId: 'member-1',
+  /** The reader's language, for the button's translator. */
+  locale: 'en-US' as LocaleCode,
   /** The real actions, behind the spy the button calls. */
   real: null as unknown as Actions,
   makeOffer: vi.fn<(listingId: string) => Promise<Result>>(),
@@ -69,7 +75,15 @@ vi.mock('@/components/ui/button', async (original) => {
   return { ...real, Button: function Button(props: Record<string, unknown>) { return draw(props, null); } };
 });
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
+// The real catalogue of the reader's language, with production's lookup: a key
+// the catalogue lacks renders as the key.
+vi.mock('@/components/i18n/locale-provider', async () => {
+  const { getMessages, translate } = await import('@/lib/i18n/messages');
+  return {
+    ...(await import('./helpers/module-harness')).localeProviderModule(h),
+    useTranslations: () => (key: string, params?: Record<string, string | number>) => translate(getMessages(server.locale), key, params),
+  };
+});
 // The server side of the action.
 vi.mock('@/lib/supabase/server', () => ({ createServer: async () => h.db, createServiceClient: () => h.db }));
 vi.mock('@/lib/supabase/auth', () => ({
@@ -124,6 +138,7 @@ beforeEach(() => {
   h.toasts = { success: [], error: [] };
   server.role = 'parent';
   server.memberId = 'member-1';
+  server.locale = 'en-US';
   server.escaped = [];
   server.revalidatePath.mockReset();
   server.makeOffer.mockReset().mockImplementation(server.real.makeOfferAction);
@@ -350,5 +365,139 @@ describe('the interest button on a listing page', () => {
       await expectRefused({ ...fromPage(listingId), alreadySent: false }, sentence);
     }
     expect(db.table('marketplace_offers')).toEqual([]);
+  });
+});
+
+describe('a press that never reaches the server', () => {
+  // A call that never answers (connection dropped, session gone, a new deploy)
+  // rejects. It used to reject out of the transition: no message, and React
+  // handed it to the route's error boundary, which took the listing page.
+  it('CONTROL-2780309CF434 says the interest could not be sent, saves nothing, and leaves the button to press again', async () => {
+    const dropped = new TypeError('Failed to fetch');
+    server.makeOffer.mockRejectedValue(dropped);
+    const props = fromPage(DESK);
+
+    await press(only(screen(props), "I'm interested"));
+    expect(server.makeOffer.mock.calls).toEqual([[DESK]]);
+    expect(server.escaped).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not send the offer.'] });
+    expect(logged).toHaveBeenCalledWith('[marketplace] the interest was not sent', dropped);
+    expect(mine(DESK)).toEqual([]);
+    expect(server.revalidatePath).not.toHaveBeenCalled();
+
+    // Not stuck on Sending…, and not reading sent: the same button, ready.
+    const again = only(screen(props), "I'm interested");
+    expect(again.props.disabled).toBeFalsy();
+
+    // The connection is back: the next press sends it.
+    server.makeOffer.mockImplementation(server.real.makeOfferAction);
+    await press(again);
+    expect(server.makeOffer.mock.calls).toEqual([[DESK], [DESK]]);
+    expect(mine(DESK)).toEqual([expect.objectContaining({ kind: 'interest', amount_cents: 4_000, status: 'open' })]);
+    expect(h.toasts).toEqual({ success: ['Interest sent'], error: ['Could not send the offer.'] });
+    for (const answer of [props, fromPage(DESK)]) expectSent(screen(answer), 'Interest sent');
+  });
+
+  it('CONTROL-2780309CF434 says so in the reader\'s own language', async () => {
+    const sentences: [LocaleCode, string][] = [
+      ['de-DE', 'Das Angebot konnte nicht gesendet werden.'],
+      ['fr-FR', 'Impossible d’envoyer l’offre.'],
+    ];
+    expect(sentences).toHaveLength(2);
+    for (const [locale, sentence] of sentences) {
+      resetHookSlots(h.hooks);
+      h.toasts = { success: [], error: [] };
+      server.locale = locale;
+      server.makeOffer.mockReset().mockRejectedValue(new Error('An unexpected response was received from the server.'));
+      const props = fromPage(STROLLER);
+      await press(only(screen(props), 'Claim it'));
+      expect(server.makeOffer.mock.calls).toEqual([[STROLLER]]);
+      expect(server.escaped).toEqual([]);
+      expect(h.toasts).toEqual({ success: [], error: [sentence] });
+      expect(only(screen(props), 'Claim it').props.disabled).toBeFalsy();
+    }
+    expect(db.table('marketplace_offers')).toEqual([]);
+  });
+});
+
+describe('the interest button follows the page', () => {
+  // The listing page re-renders in place while the button stays mounted: after
+  // the member's own Make an Offer or counter (components/marketplace/
+  // negotiation-panel.tsx calls router.refresh()), and after this button's own
+  // press (makeOfferAction revalidates the page). Each re-render hands the
+  // button the page's answer again. It used to keep the one it mounted with.
+  it('CONTROL-2780309CF434 once the seller declines the interest and the page says so, the I\'m interested button is back and sends a new interest', async () => {
+    db.seed('marketplace_offers', [offer({ id: 'first-interest', member_id: 'member-1' })]);
+    expectSent(screen(fromPage(DESK)), 'Interest sent');
+
+    // marketplace_decline_offer, from the seller's inbox on the same listing.
+    db.table('marketplace_offers').find((o) => o.id === 'first-interest')!.status = 'declined';
+    const declined = fromPage(DESK);
+    expect(declined.alreadySent).toBe(false);
+    const again = only(screen(declined), "I'm interested");
+    expect(again.props.disabled).toBeFalsy();
+
+    await press(again);
+    expect(server.makeOffer.mock.calls).toEqual([[DESK]]);
+    expect(mine(DESK).map((o) => o.status)).toEqual(['declined', 'open']);
+    expect(h.toasts).toEqual({ success: ['Interest sent'], error: [] });
+    for (const props of [declined, fromPage(DESK)]) expectSent(screen(props), 'Interest sent');
+  });
+
+  it('CONTROL-2780309CF434 an interest sent with this button and later declined brings the button back when the page says so', async () => {
+    const before = fromPage(DESK);
+    await press(only(screen(before), "I'm interested"));
+    // Sent: the label holds on the old answer and on the page's new one.
+    const answered = fromPage(DESK);
+    expect(answered.alreadySent).toBe(true);
+    for (const props of [before, answered, answered]) expectSent(screen(props), 'Interest sent');
+
+    mine(DESK)[0].status = 'declined';
+    const declined = fromPage(DESK);
+    expect(declined).toEqual(before);
+    const again = only(screen(declined), "I'm interested");
+    expect(again.props.disabled).toBeFalsy();
+    expect(server.makeOffer).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-2780309CF434 an interest sent from another tab reads Interest sent once the page says so, with nothing left to press', async () => {
+    const before = fromPage(DESK);
+    only(screen(before), "I'm interested");
+
+    db.seed('marketplace_offers', [offer({ id: 'from-the-phone', member_id: 'member-1' })]);
+    const after = fromPage(DESK);
+    expect(after.alreadySent).toBe(true);
+    expectSent(screen(after), 'Interest sent');
+    expect(server.makeOffer).not.toHaveBeenCalled();
+    expect(h.toasts).toEqual({ success: [], error: [] });
+  });
+
+  it('CONTROL-2780309CF434 a press refused because the member already reached out elsewhere gives way to Interest sent when the page re-renders', async () => {
+    const before = fromPage(DESK);
+    db.seed('marketplace_offers', [offer({ id: 'from-the-phone', member_id: 'member-1' })]);
+    await expectRefused(before, 'You already reached out about this');
+
+    expectSent(screen(fromPage(DESK)), 'Interest sent');
+    expect(mine(DESK).map((o) => o.id)).toEqual(['from-the-phone']);
+  });
+
+  it('CONTROL-2780309CF434 a press still in flight keeps reading Sending… when the page re-renders with the same answer', async () => {
+    const saving = gate();
+    server.makeOffer.mockImplementation(async (listingId) => { await saving.promise; return server.real.makeOfferAction(listingId); });
+    const props = fromPage(DESK);
+    await press(only(screen(props), "I'm interested"));
+
+    for (const answer of [props, fromPage(DESK)]) {
+      const during = screen(answer);
+      const busy = byName(during, 'Sending…', 'button');
+      expect(buttons(during)).toEqual([busy]);
+      expect(busy.props.disabled).toBe(true);
+    }
+
+    saving.open();
+    await settle();
+    await settle();
+    for (const answer of [props, fromPage(DESK)]) expectSent(screen(answer), 'Interest sent');
+    expect(mine(DESK)).toHaveLength(1);
   });
 });
