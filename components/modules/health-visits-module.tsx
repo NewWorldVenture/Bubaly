@@ -73,7 +73,9 @@ export function HealthVisitsModule({ defaultKind, title = 'Visits & History', lo
     return sortByVisitDate(list);
   }, [readable, defaultKind, memberFilter]);
 
-  const followUps = useMemo(() => upcomingFollowUps(scoped, 90), [scoped]);
+  // The window is counted from the family's day, the same day the count beside
+  // each follow-up is read from: a phone a day behind must not drop one.
+  const followUps = useMemo(() => upcomingFollowUps(scoped, 90, familyToday), [scoped, familyToday]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -110,6 +112,9 @@ export function HealthVisitsModule({ defaultKind, title = 'Visits & History', lo
         : await supabase.from('health_visits').insert({ ...row, family_id: familyId, created_by: userId }).select('id');
       if (error) return toastError(describeDbError(error));
       if (wroteNoRows(data)) return toastError(t('errors.thatChangeWasNotSaved'));
+      // health_visits is not a realtime table: nothing re-reads this list unless
+      // we do, and "Visit added" over a list without the visit reads as a lie.
+      await refresh();
       success(form.id ? t('healthVisitsModule.visitUpdated') : t('healthVisitsModule.visitAdded'));
       setForm(null);
     } finally {
@@ -126,6 +131,7 @@ export function HealthVisitsModule({ defaultKind, title = 'Visits & History', lo
       .eq('id', id).eq('family_id', familyId).select('id');
     if (error) { toastError(describeDbError(error)); return; }
     if (wroteNoRows(data)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('healthVisitsModule.visitDeleted'));
   }
 

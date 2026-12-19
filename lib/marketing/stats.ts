@@ -128,3 +128,15 @@ export async function getPublicStats(): Promise<PublicStats> {
   ]);
   return { ...accounts, ...handled };
 }
+
+/**
+ * The account counts alone: families, members and tasks completed. Pages that
+ * show only these (the homepage's real-families band) call this, so they never
+ * wait on, or log about, `public_handled_stats()`.
+ */
+export async function getPublicAccountStats(): Promise<AccountStats> {
+  return cachedAccountStats().catch((err): AccountStats => {
+    console.error('[marketing-stats] public_stats read failed (rendering no family counts)', err);
+    return { families: 0, members: 0, tasksCompleted: 0 };
+  });
+}

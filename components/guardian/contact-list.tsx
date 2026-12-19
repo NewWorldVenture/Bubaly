@@ -10,6 +10,8 @@ import {
 } from '@/lib/guardian/trust';
 import { upsertContactAction, deleteContactAction, updateContactTrustAction } from '@/app/(app)/guardian/actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
+import { describeDbError } from '@/lib/supabase/errors';
 import { formatPhone } from '@/lib/guardian/phone';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useDialogBehavior } from '@/lib/a11y/use-dialog-behavior';
@@ -26,12 +28,16 @@ type Contact = {
   total_sms: number;
   last_contact_at: string | null;
   spam_score: number;
+  // The family member this caller is linked to (guardian_contacts.member_id),
+  // if any. The editor shows and sends it, so an edit keeps the link.
+  member_id: string | null;
 };
 
 type Member = { id: string; display_name: string };
 
 export function ContactList({ contacts: initial, members }: { contacts: Contact[]; members: Member[] }) {
   const tr = useTranslations();
+  const askConfirm = useConfirm();
   const { success: toastSuccess, error: toastError } = useToast();
   const [contacts, setContacts] = useState(initial);
   const [search, setSearch] = useState('');
@@ -41,7 +47,12 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
 
   const filtered = contacts.filter((c) => {
     const q = search.toLowerCase();
-    if (q && !c.name?.toLowerCase().includes(q) && !c.phone?.includes(q) && !c.email?.toLowerCase().includes(q)) return false;
+    // The row prints a number as "(555) 123-4567" and stores it as
+    // "+15551234567", so a number typed the way it reads found nothing. A query
+    // with no letters in it is compared digits to digits as well.
+    const qDigits = /[a-z@]/.test(q) ? '' : q.replace(/\D/g, '');
+    const phoneMatches = !!c.phone && (c.phone.includes(q) || (qDigits !== '' && c.phone.replace(/\D/g, '').includes(qDigits)));
+    if (q && !c.name?.toLowerCase().includes(q) && !phoneMatches && !c.email?.toLowerCase().includes(q)) return false;
     if (filterTrust !== 'all' && c.trust_level !== filterTrust) return false;
     return true;
   });
@@ -56,16 +67,26 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
     name: string; phone: string; email: string; notes: string; trust_level: TrustLevel; member_id: string;
   }) {
     setSaving(true);
-    const res = await upsertContactAction({
-      id: editing !== 'new' && editing ? editing.id : undefined,
-      name: form.name,
-      phone: form.phone,
-      email: form.email,
-      notes: form.notes,
-      trust_level: form.trust_level,
-      member_id: form.member_id || undefined,
-    });
-    setSaving(false);
+    // A server action REJECTS when the request never arrives (offline, a
+    // deploy mid-tap). Uncaught, the button stayed on "Saving…" for good and
+    // nothing said why.
+    let res: Awaited<ReturnType<typeof upsertContactAction>>;
+    try {
+      res = await upsertContactAction({
+        id: editing !== 'new' && editing ? editing.id : undefined,
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        notes: form.notes,
+        trust_level: form.trust_level,
+        member_id: form.member_id || undefined,
+      });
+    } catch (err) {
+      toastError(describeDbError(err, tr('guardian.couldNotSaveTheGuardianContact')));
+      return;
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) { toastError(res.error); return; }
     toastSuccess(editing === 'new' ? 'Contact added' : 'Contact updated');
     setEditing(null);
@@ -83,21 +104,37 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
         total_sms: 0,
         last_contact_at: null,
         spam_score: 0,
+        member_id: form.member_id || null,
       }]);
     } else if (editing && editing !== 'new') {
-      setContacts(prev => prev.map(c => c.id === editing.id ? { ...c, ...form } : c));
+      setContacts(prev => prev.map(c => c.id === editing.id ? { ...c, ...form, member_id: form.member_id || null } : c));
     }
   }
 
-  async function handleDelete(id: string) {
-    const res = await deleteContactAction(id);
+  async function handleDelete(id: string, name: string) {
+    // One tap on the bin used to delete the contact, and with it the trust
+    // level that decides whether that caller reaches a child.
+    if (!(await askConfirm({ title: tr('confirm.removeNamed', { name }), body: tr('confirm.cannotBeUndone') }))) return;
+    let res: Awaited<ReturnType<typeof deleteContactAction>>;
+    try {
+      res = await deleteContactAction(id);
+    } catch (err) {
+      toastError(describeDbError(err, tr('guardian.couldNotDeleteTheGuardianContact')));
+      return;
+    }
     if (!res.ok) { toastError(res.error); return; }
     toastSuccess(tr('contactList.contactRemoved'));
     setContacts(prev => prev.filter(c => c.id !== id));
   }
 
   async function handleTrustChange(id: string, trust: TrustLevel) {
-    const res = await updateContactTrustAction(id, trust);
+    let res: Awaited<ReturnType<typeof updateContactTrustAction>>;
+    try {
+      res = await updateContactTrustAction(id, trust);
+    } catch (err) {
+      toastError(describeDbError(err, tr('guardian.couldNotUpdateContactTrust')));
+      return;
+    }
     if (!res.ok) { toastError(res.error); return; }
     setContacts(prev => prev.map(c => c.id === id ? { ...c, trust_level: trust, trust_override: true } : c));
     toastSuccess(tr('contactList.trustUpdated'));
@@ -152,7 +189,7 @@ export function ContactList({ contacts: initial, members }: { contacts: Contact[
                   key={c.id}
                   contact={c}
                   onEdit={() => setEditing(c)}
-                  onDelete={() => handleDelete(c.id)}
+                  onDelete={() => handleDelete(c.id, c.name ?? tr('contactList.unknownContact'))}
                   onTrustChange={(t) => handleTrustChange(c.id, t)}
                 />
               ))}
@@ -288,7 +325,7 @@ function ContactModal({
     email: contact?.email ?? '',
     notes: contact?.notes ?? '',
     trust_level: (contact?.trust_level ?? 'known_contact') as TrustLevel,
-    member_id: '',
+    member_id: contact?.member_id ?? '',
   });
 
   function set(k: keyof typeof form, v: string) { setForm(p => ({ ...p, [k]: v })); }
@@ -328,6 +365,13 @@ function ContactModal({
               ))}
             </div>
           </div>
+          <label className="block">
+            <span className="mb-1 block text-xs font-medium text-muted">{tr('contactList.familyMember')}</span>
+            <select value={form.member_id} onChange={e => set('member_id', e.target.value)} className="h-10 w-full rounded-lg border border-border bg-elevated px-3 text-sm">
+              <option value="">—</option>
+              {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
+            </select>
+          </label>
           <textarea value={form.notes} onChange={e => set('notes', e.target.value)} placeholder={tr('contactList.notesOptional')} className="w-full rounded-lg border border-border bg-elevated px-3 py-2 text-sm min-h-[60px]" />
         </div>
         <div className="flex gap-2 pt-1">

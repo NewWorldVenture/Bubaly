@@ -8,6 +8,8 @@ import { fireAutomationEvent } from '@/lib/marketing/automation-events';
 import { eventSubjectKey, isEventTrigger } from '@/lib/marketing/automation-triggers';
 import { readBoundedRequestText } from '@/lib/server/bounded-request-body';
 import { configuredSecret } from '@/lib/server/configured-secret';
+import { deliverResendInbound, type ResendReceivedEmail } from '@/lib/contact-center/resend-inbound';
+import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 export const runtime = 'nodejs';
 
@@ -47,6 +49,52 @@ function verify(body: string, headers: Headers, nowMs = Date.now()): boolean {
     const b = Buffer.from(expected);
     return a.length === b.length && timingSafeEqual(a, b);
   });
+}
+
+/** Read a received message back from Resend's Receiving API (the webhook carries only metadata). */
+async function fetchReceivedEmail(emailId: string): Promise<ResendReceivedEmail | null> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error('RESEND_API_KEY is not set');
+  const res = await fetchWithDeadline(
+    `https://api.resend.com/emails/receiving/${encodeURIComponent(emailId)}`,
+    { method: 'GET', headers: { authorization: `Bearer ${key}` } },
+    15_000,
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`Received email read failed: ${res.status}`);
+  return (await res.json()) as ResendReceivedEmail;
+}
+
+/**
+ * An `email.received` event: bubaly.com's MX points at Resend, so every
+ * family's address (and every member bot's) arrives here, and is handed to the
+ * Contact Center's own inbound route under its shared secret. See
+ * lib/contact-center/resend-inbound.ts.
+ */
+async function handleReceivedEmail(data: unknown): Promise<void> {
+  const emailId = data && typeof data === 'object' ? (data as { email_id?: unknown }).email_id : undefined;
+  if (typeof emailId !== 'string' || !emailId) return;
+  const secret = process.env.CONTACT_CENTER_INBOUND_SECRET;
+  // Loaded only for received mail, so delivery-status events never pull in the
+  // Contact Center's pipeline.
+  const [{ POST: contactCenterEmail }, { sendEmail }] = await Promise.all([
+    import('@/app/api/contact-center/email/route'),
+    import('@/lib/server/email'),
+  ]);
+  const outcome = await deliverResendInbound(emailId, {
+    fetchEmail: fetchReceivedEmail,
+    handOff: async (fields) => {
+      const res = await contactCenterEmail(new NextRequest('https://www.bubaly.com/api/contact-center/email', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...(secret ? { 'x-inbound-secret': secret } : {}) },
+        body: JSON.stringify(fields),
+      }));
+      return { status: res.status };
+    },
+    forward: async (args) => (await sendEmail(args)).ok,
+    forwards: process.env.INBOUND_EMAIL_FORWARDS,
+  });
+  if (outcome.skipped.length) console.warn('[resend webhook] received email not filed', { emailId, skipped: outcome.skipped.length });
 }
 
 /**
@@ -164,6 +212,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    if (event.type === 'email.received') await handleReceivedEmail(event.data);
+
     const field = FIELD[event.type];
     const tags = event.data?.tags;
     const campaignId = Array.isArray(tags) ? tags.find((t) => t.name === 'campaign')?.value : tags?.campaign;

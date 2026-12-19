@@ -11,6 +11,7 @@ import { useToast } from '@/components/ui/toast';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useConfirm } from '@/components/ui/confirm';
 import { useDialogBehavior } from '@/lib/a11y/use-dialog-behavior';
+import { describeDbError } from '@/lib/supabase/errors';
 
 type Rule = {
   id: string;
@@ -37,6 +38,15 @@ const CONTEXTS = [
   { value: 'do_not_disturb', label: '🔕 Do Not Disturb' },
 ];
 
+const contextLabel = (value: string) => CONTEXTS.find((c) => c.value === value)?.label ?? value;
+
+// The field says 1–999. `parseInt(…) || 100` turned a typed 0 into the default
+// 100 (the bottom of the list, not the top) and let -5 or 5000 through as typed.
+function rulePriority(value: string): number {
+  const typed = parseInt(value, 10);
+  return Number.isFinite(typed) ? Math.min(999, Math.max(1, typed)) : 100;
+}
+
 const ROUTING_MODES: RoutingMode[] = [
   'immediate_ring', 'immediate_ai_summary', 'ai_handle_first',
   'voicemail_first', 'silent_handling', 'blocked',
@@ -52,7 +62,15 @@ export function RulesEditor({ rules: initial }: { rules: Rule[] }) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   async function handleToggle(id: string, isActive: boolean) {
-    const res = await toggleRuleAction(id, !isActive);
+    // A server action REJECTS when the request never arrives (offline, a
+    // deploy mid-tap). Uncaught, the tap did nothing and said nothing.
+    let res: Awaited<ReturnType<typeof toggleRuleAction>>;
+    try {
+      res = await toggleRuleAction(id, !isActive);
+    } catch (err) {
+      toastError(describeDbError(err, t('guardian.couldNotUpdateTheGuardianRouting')));
+      return;
+    }
     if (!res.ok) { toastError(res.error); return; }
     setRules(prev => prev.map(r => r.id === id ? { ...r, is_active: !isActive } : r));
     toastSuccess(!isActive ? 'Rule enabled' : 'Rule disabled');
@@ -60,33 +78,47 @@ export function RulesEditor({ rules: initial }: { rules: Rule[] }) {
 
   async function handleDelete(id: string) {
     if (!(await askConfirm({ title: t('rulesEditor.deleteRuleQ'), body: t('rulesEditor.deleteRuleBody') }))) return;
-    const res = await deleteRuleAction(id);
+    let res: Awaited<ReturnType<typeof deleteRuleAction>>;
+    try {
+      res = await deleteRuleAction(id);
+    } catch (err) {
+      toastError(describeDbError(err, t('guardian.couldNotDeleteTheGuardianRouting')));
+      return;
+    }
     if (!res.ok) { toastError(res.error); return; }
     setRules(prev => prev.filter(r => r.id !== id));
     toastSuccess(t('rulesEditor.ruleDeleted'));
   }
 
   async function handleCreate(form: NewRuleForm) {
-    const res = await createRuleAction({
-      name: form.name,
-      description: form.description,
-      priority: parseInt(form.priority) || 100,
-      condition_trust_levels: form.trust_levels.length > 0 ? form.trust_levels : undefined,
-      condition_time_start: form.time_start || undefined,
-      condition_time_end: form.time_end || undefined,
-      condition_days_of_week: form.days.length > 0 ? form.days : undefined,
-      condition_contexts: form.contexts.length > 0 ? form.contexts : undefined,
-      condition_caller_pattern: form.caller_pattern || undefined,
-      action_routing_mode: form.routing_mode,
-    });
+    const name = form.name.trim();
+    const priority = rulePriority(form.priority);
+    let res: Awaited<ReturnType<typeof createRuleAction>>;
+    try {
+      res = await createRuleAction({
+        name,
+        description: form.description,
+        priority,
+        condition_trust_levels: form.trust_levels.length > 0 ? form.trust_levels : undefined,
+        condition_time_start: form.time_start || undefined,
+        condition_time_end: form.time_end || undefined,
+        condition_days_of_week: form.days.length > 0 ? form.days : undefined,
+        condition_contexts: form.contexts.length > 0 ? form.contexts : undefined,
+        condition_caller_pattern: form.caller_pattern || undefined,
+        action_routing_mode: form.routing_mode,
+      });
+    } catch (err) {
+      toastError(describeDbError(err, t('guardian.couldNotCreateTheGuardianRouting')));
+      return;
+    }
     if (!res.ok) { toastError(res.error); return; }
     toastSuccess(t('rulesEditor.ruleCreated'));
     setCreating(false);
     setRules(prev => [...prev, {
       id: res.data!.id,
-      name: form.name,
+      name,
       description: form.description || null,
-      priority: parseInt(form.priority) || 100,
+      priority,
       is_active: true,
       ai_suggested: false,
       condition_trust_levels: form.trust_levels.length > 0 ? form.trust_levels : null,
@@ -142,10 +174,12 @@ export function RulesEditor({ rules: initial }: { rules: Rule[] }) {
                 </div>
                 <p className="text-xs text-muted mt-0.5">
                   → <span className="text-brand-text">{t(ROUTING_MODE_LABEL_KEYS[rule.action_routing_mode])}</span>
-                  {rule.condition_trust_levels?.length && (
-                    <> · {rule.condition_trust_levels.map(t => TRUST_ICONS[t]).join(' ')}</>
+                  {/* `[].length && …` renders a literal 0, so every list here is asked `> 0`. */}
+                  {(rule.condition_trust_levels?.length ?? 0) > 0 && (
+                    <> · {rule.condition_trust_levels!.map(t => TRUST_ICONS[t]).join(' ')}</>
                   )}
-                  {rule.condition_time_start && (
+                  {/* A window needs both ends: lib/guardian/rules.ts ignores a one-sided one. */}
+                  {rule.condition_time_start && rule.condition_time_end && (
                     <> · {rule.condition_time_start}–{rule.condition_time_end}</>
                   )}
                 </p>
@@ -179,17 +213,17 @@ export function RulesEditor({ rules: initial }: { rules: Rule[] }) {
             {expanded === rule.id && (
               <div className="border-t border-border bg-elevated/40 px-4 py-3 space-y-2 text-xs">
                 {rule.description && <p className="text-muted">{rule.description}</p>}
-                {rule.condition_trust_levels?.length && (
-                  <DetailRow label={t('rulesEditor.trustLevels')} value={rule.condition_trust_levels.map((lvl) => `${TRUST_ICONS[lvl]} ${t(TRUST_LABEL_KEYS[lvl])}`).join(', ')} />
+                {(rule.condition_trust_levels?.length ?? 0) > 0 && (
+                  <DetailRow label={t('rulesEditor.trustLevels')} value={rule.condition_trust_levels!.map((lvl) => `${TRUST_ICONS[lvl]} ${t(TRUST_LABEL_KEYS[lvl])}`).join(', ')} />
                 )}
-                {rule.condition_time_start && (
+                {rule.condition_time_start && rule.condition_time_end && (
                   <DetailRow label={t('rulesEditor.time')} value={`${rule.condition_time_start} – ${rule.condition_time_end}`} />
                 )}
-                {rule.condition_days_of_week?.length && (
-                  <DetailRow label={t('rulesEditor.days')} value={rule.condition_days_of_week.map(d => DAYS[d]).join(', ')} />
+                {(rule.condition_days_of_week?.length ?? 0) > 0 && (
+                  <DetailRow label={t('rulesEditor.days')} value={rule.condition_days_of_week!.map(d => DAYS[d]).join(', ')} />
                 )}
-                {rule.condition_contexts?.length && (
-                  <DetailRow label={t('rulesEditor.context')} value={rule.condition_contexts.join(', ')} />
+                {(rule.condition_contexts?.length ?? 0) > 0 && (
+                  <DetailRow label={t('rulesEditor.context')} value={rule.condition_contexts!.map(contextLabel).join(', ')} />
                 )}
                 {rule.condition_caller_pattern && (
                   <DetailRow label={t('rulesEditor.pattern')} value={rule.condition_caller_pattern} />
@@ -260,6 +294,11 @@ function NewRuleModal({ onSave, onClose }: { onSave: (f: NewRuleForm) => void; o
     routing_mode: 'ai_handle_first',
   });
   const [saving, setSaving] = useState(false);
+  // The matcher applies a time window only when it has BOTH ends
+  // (lib/guardian/rules.ts). A rule saved with one would look time-limited
+  // here and apply at every hour, which for "Blocked" is the wrong way to fail.
+  const halfWindow = Boolean(form.time_start) !== Boolean(form.time_end);
+  const canSave = !saving && form.name.trim() !== '' && !halfWindow;
 
   function toggleTrust(t: TrustLevel) {
     setForm(p => ({
@@ -317,6 +356,9 @@ function NewRuleModal({ onSave, onClose }: { onSave: (f: NewRuleForm) => void; o
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
+            {halfWindow && (
+              <p role="alert" className="col-span-2 text-xs text-danger">{tr('rulesEditor.setBothTimes')}</p>
+            )}
             <div>
               <label htmlFor={startId} className="mb-1 block text-xs font-medium text-muted">{tr('rulesEditor.timeStart')}</label>
               <input id={startId} type="time" value={form.time_start} onChange={e => setForm(p => ({ ...p, time_start: e.target.value }))}
@@ -378,8 +420,8 @@ function NewRuleModal({ onSave, onClose }: { onSave: (f: NewRuleForm) => void; o
         <div className="sticky bottom-0 border-t border-border bg-bg px-5 py-4 flex gap-2">
           <button onClick={onClose} className="flex-1 rounded-xl border border-border py-2.5 text-sm font-medium hover:bg-surface transition">{tr('rulesEditor.cancel')}</button>
           <button
-            onClick={async () => { if (!form.name.trim()) return; setSaving(true); await onSave(form); setSaving(false); }}
-            disabled={saving || !form.name.trim()}
+            onClick={async () => { if (!canSave) return; setSaving(true); try { await onSave(form); } finally { setSaving(false); } }}
+            disabled={!canSave}
             className="flex-1 rounded-xl bg-brand py-2.5 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-50 transition"
           >
             {saving ? 'Creating…' : 'Create Rule'}

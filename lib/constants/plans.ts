@@ -10,6 +10,7 @@
 
 import familyPrices from './family-prices.json';
 import { FEATURE_CATALOG } from './feature-catalog';
+import { isSinglePlanMode, SINGLE_PLAN, singlePlanAnnualCents, singlePlanMonthlyCents } from './single-plan';
 
 export type PlanId = 'free' | 'family' | 'family_annual' | 'basic' | 'basic_annual' | 'plus' | 'plus_annual';
 
@@ -19,8 +20,10 @@ export type PlanId = 'free' | 'family' | 'family_annual' | 'basic' | 'basic_annu
 // The same catalogue records the verified current and previous Stripe prices.
 export const BASIC_MONTHLY_CENTS  = familyPrices.basic.monthlyCents;
 export const BASIC_ANNUAL_CENTS   = familyPrices.basic.annualCents;
-export const PLUS_MONTHLY_CENTS   = familyPrices.plus.monthlyCents;
-export const PLUS_ANNUAL_CENTS    = familyPrices.plus.annualCents;
+// In one-plan mode (lib/constants/single-plan.ts) the `plus` slugs carry the one
+// plan's prices, which come from the environment, not this repository.
+export const PLUS_MONTHLY_CENTS   = isSinglePlanMode() ? singlePlanMonthlyCents()! : familyPrices.plus.monthlyCents;
+export const PLUS_ANNUAL_CENTS    = isSinglePlanMode() ? singlePlanAnnualCents()! : familyPrices.plus.annualCents;
 
 // Legacy alias kept for backward compat
 export const FAMILY_MONTHLY_CENTS = BASIC_MONTHLY_CENTS;
@@ -70,8 +73,8 @@ export const PLAN_NAMES: Record<string, string> = {
   basic_annual: 'Family Basic (Annual)',
   family: 'Family Basic',       // legacy
   family_annual: 'Family Basic (Annual)', // legacy
-  plus: 'Family+',
-  plus_annual: 'Family+ (Annual)',
+  plus: isSinglePlanMode() ? SINGLE_PLAN.name : 'Family+',
+  plus_annual: isSinglePlanMode() ? `${SINGLE_PLAN.name} (Annual)` : 'Family+ (Annual)',
 };
 
 // ── Route → minimum plan level ───────────────────────────────────────────────
