@@ -16,12 +16,17 @@ const h = await vi.hoisted(async () => (await import('./helpers/module-state')).
 const net = vi.hoisted(() => ({
   rpc: null as unknown as Mock,
   refresh: null as unknown as Mock,
+  /** Every question the component asked through useConfirm(), in order. */
+  asked: [] as { title: string; body?: string; confirmLabel?: string; destructive?: boolean }[],
 }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
-vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
+// The harness confirm, recording the question so a test can read what was asked.
+vi.mock('@/components/ui/confirm', () => ({
+  useConfirm: () => async (request: (typeof net.asked)[number]) => { net.asked.push(request); return h.confirmAnswer; },
+}));
 vi.mock('@/components/ui/button', async () => (await import('./helpers/module-harness')).ui);
 vi.mock('@/lib/supabase/client', () => ({ createClient: () => ({ rpc: (...args: unknown[]) => net.rpc(...args) }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => net.refresh() }) }));
@@ -49,6 +54,7 @@ beforeEach(() => {
   h.toasts.success = [];
   h.toasts.error = [];
   h.confirmAnswer = true;
+  net.asked = [];
   net.rpc = vi.fn(async () => ({ data: 'order-1', error: null }));
   net.refresh = vi.fn();
 });
@@ -104,8 +110,11 @@ describe('the offer inbox', () => {
     release({ data: 'order-1', error: null });
     await running;
     await settle();
-    tree = page();
-    expect(byName(row(tree, 'Bea'), 'Accept', 'button').props.disabled).toBe(false);
+    // The hand-off landed once: the RPC declined Bea's offer with it, so no
+    // row is left to tap (the refused case below shows busy clearing).
+    expect(net.rpc).toHaveBeenCalledTimes(1);
+    expect(net.rpc).toHaveBeenCalledWith('marketplace_accept_offer', { p_offer: 'offer-ada' });
+    expect(page()).toBeNull();
   });
 
   it('CONTROL-16C146860E01 a refused Accept says why and leaves the offer on screen', async () => {
@@ -152,6 +161,55 @@ describe('the offer inbox', () => {
     expect(net.refresh).not.toHaveBeenCalled();
     tree = page();
     expect(byName(tree, "Decline Ada's offer", 'button').props.disabled).toBe(false);
+  });
+
+  it('CONTROL-16C146860E01 Accept asks first, naming the buyer and what is lost, and a No sends nothing', async () => {
+    h.confirmAnswer = false;
+    let tree = page();
+    await click(byName(row(tree, 'Bea'), 'Accept', 'button'));
+    expect(net.asked).toEqual([{
+      title: "Accept Bea's offer?",
+      body: 'The item is handed off to Bea and every other offer on it is declined. This can’t be undone.',
+      confirmLabel: 'Accept',
+      destructive: false,
+    }]);
+    expect(net.rpc).not.toHaveBeenCalled();
+    expect(h.toasts.success).toEqual([]);
+    tree = page();
+    expect(byName(row(tree, 'Bea'), 'Accept', 'button').props.disabled).toBe(false);
+    expect(has(tree, 'Ada')).toBe(true);
+
+    h.confirmAnswer = true;
+    await click(byName(row(tree, 'Bea'), 'Accept', 'button'));
+    expect(net.asked).toHaveLength(2);
+    expect(net.rpc).toHaveBeenCalledWith('marketplace_accept_offer', { p_offer: 'offer-bea' });
+  });
+
+  it('CONTROL-65175BA20541 the X asks before declining, naming the offerer, and a No sends nothing', async () => {
+    h.confirmAnswer = false;
+    let tree = page();
+    await click(byName(tree, "Decline Ada's offer", 'button'));
+    expect(net.asked).toEqual([{
+      title: "Decline Ada's offer?",
+      body: 'This can’t be undone.',
+      confirmLabel: 'Decline',
+    }]);
+    expect(net.rpc).not.toHaveBeenCalled();
+    tree = page();
+    expect(byName(tree, "Decline Ada's offer", 'button').props.disabled).toBe(false);
+
+    h.confirmAnswer = true;
+    await click(byName(tree, "Decline Ada's offer", 'button'));
+    expect(net.rpc).toHaveBeenCalledWith('marketplace_decline_offer', { p_offer: 'offer-ada' });
+  });
+
+  it('CONTROL-16C146860E01 after Accept the offers the hand-off declined leave the screen too', async () => {
+    const tree = page();
+    await click(byName(row(tree, 'Ada'), 'Accept', 'button'));
+    expect(net.rpc).toHaveBeenCalledWith('marketplace_accept_offer', { p_offer: 'offer-ada' });
+    // marketplace_accept_offer declines every other open offer, so Bea's row
+    // must not stay behind with a live Accept that can only fail.
+    expect(page()).toBeNull();
   });
 
   it('shows nothing once the last offer is declined', async () => {
