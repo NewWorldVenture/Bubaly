@@ -246,8 +246,9 @@ export async function POST(req: NextRequest) {
   }
   if (needsPlanning) {
     try {
-      // `from` is Twilio's signed sender: the one thing that can prove a
-      // family member wrote this (verifiedInboundSender).
+      // `from` is the number the carrier presented. It can be spoofed, so it
+      // proves no member wrote this (verifiedInboundSender): the text stays in
+      // the inbox until a parent or adult signed in to the app handles it.
       const outcome = await routeInboundToPlanner(admin, {
         familyId, channel: 'sms', messageId: filed.messageId, body,
         intent: result.intent, providerRef: filed.providerRef, sender: from,

@@ -22,9 +22,13 @@ const SMS = '/api/contact-center/sms';
 const SMS_SID = `SM${'2'.repeat(32)}`;
 const VOICEMAIL = `/api/contact-center/voice/transcription?familyId=${FAMILY}`;
 // The texts below come from a parent's own phone: the number their login
-// confirmed with a one-time code, which is what lets an inbound text be planned
-// at all (lib/contact-center/server.ts `verifiedInboundSender`). A voicemail's
-// caller ID proves nothing, so a voicemail is filed and never planned.
+// confirmed with a one-time code. That number is a CLAIM, not proof — sender
+// numbers can be spoofed — so production plans no inbound text at all
+// (lib/contact-center/server.ts `verifiedInboundSender`; pinned in
+// tests/a-text-from-a-members-own-number-cannot-act-as-them.test.ts). The planner
+// handoff's recovery is still the route's job for the day a real proof exists,
+// so `standInProof` below proves this parent's texts through
+// `routeInboundToPlanner`'s `resolveSender` seam. A voicemail is never proved.
 const PARENT = { member: '33333333-3333-4333-8333-333333333333', user: '44444444-4444-4444-8444-444444444444', phone: '+15555550200' };
 let db: ReturnType<typeof createInMemorySupabase>;
 
@@ -86,6 +90,17 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
+/** Stand in a proof of the parent for their SMS, through the planner's injectable sender check. */
+async function standInProof() {
+  const server = await import('@/lib/contact-center/server');
+  const real = server.routeInboundToPlanner;
+  vi.spyOn(server, 'routeInboundToPlanner').mockImplementation((admin, input) => real(admin, {
+    ...input,
+    resolveSender: async (_admin, check) => ({ ok: true, sender: check.channel === 'sms' && check.from === PARENT.phone
+      ? { memberId: PARENT.member, userId: PARENT.user, role: 'parent' } : null }),
+  }));
+}
+
 describe('Contact Center provider callbacks through middleware', () => {
   it.each([SMS, '/api/contact-center/voice', VOICEMAIL])('rejects invalid Twilio signatures for %s before household access', async path => {
     expect((await deliver(path, {}, false)).status).toBe(401);
@@ -114,9 +129,10 @@ describe('Contact Center provider callbacks through middleware', () => {
   });
 });
 
-// The planner handoff exists only for a text from a member's own confirmed
-// phone, so its recovery is driven through the SMS callback.
+// The planner handoff exists only for a sender the code can prove, so its
+// recovery is driven through the SMS callback with a stand-in proof.
 describe('sms callback durable planner handoff', () => {
+  beforeEach(standInProof);
   const path = SMS;
   const status = 200;
   const channel = 'sms';
@@ -287,6 +303,7 @@ describe('voicemail empty acknowledgements', () => {
 });
 
 describe('SMS automatic reply reservation (not provider delivery verification)', () => {
+  beforeEach(standInProof);
   it('retains complete Unicode characters when a signed body reaches the intake cap', async () => {
     const body = `${'a'.repeat(4095)}😀`;
     expect((await deliver(SMS, { Body: body })).status).toBe(200);
