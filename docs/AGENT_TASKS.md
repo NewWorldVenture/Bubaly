@@ -38,7 +38,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
 | Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194206` |
 | Linked families | Account A | #1244 | Open | Applied: `20261218155756` |
-| Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
+| Guest passes | Account A | #1238 | Account A, 2026-12-18 22:20 UTC: merging main in and merging once CI is green. Ships switched off (admin turns it on at /admin/marketing/referrals) | Applied: `20261218194148` (repo file `20261218161000_guest_passes.sql`) |
 | Temporary helper passes | Account A | #1256 merged | Live on bubaly.com (2026-12-19 00:53 UTC, build fine) | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
 | Stripe payment check end to end (checkout, webhook, portal, renewal notice); fixes seeded rows blocking checkout and the post-payment landing page | Account A, 2026-12-19 01:50 UTC | branch fix/stripe-checkout-path | PR open, merging after CI | None |
