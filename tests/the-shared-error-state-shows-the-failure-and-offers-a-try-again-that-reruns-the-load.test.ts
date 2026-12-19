@@ -59,6 +59,20 @@ describe('the shared error state', () => {
     expect(onRetry).toHaveBeenCalledTimes(2);
   });
 
+  it('CONTROL-BC53B4862353 the Try again button is type=button, so inside a form it retries without submitting the form', async () => {
+    const onRetry = vi.fn();
+    const onSubmit = vi.fn();
+    const tree = render(h.hooks, createElement('form', { onSubmit },
+      createElement(ErrorState, { message: 'Could not load the list.', onRetry })));
+    const retry = byName(tree, TRY_AGAIN, 'button');
+    // A <button> with no type is type="submit" in the browser: inside a form,
+    // "Try again" would submit that form as well as re-running the read.
+    expect(retry.props.type).toBe('button');
+    await click(retry);
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
   it('CONTROL-BC53B4862353 without a retry the error shows only its message and offers no Try again', () => {
     const tree = render(h.hooks, createElement(ErrorState, { message: 'Could not load audit logs.' }));
     expect(text(tree)).toBe('Could not load audit logs.');
