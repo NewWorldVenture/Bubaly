@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isKeySafeUrl } from '../scripts/lib/key-safe-url.mjs';
+import { at } from './helpers/source-order';
 
 // The remote verifiers and the CI probe send the service key on every request.
 describe('a service key goes only to a key-safe URL', () => {
@@ -26,8 +27,6 @@ describe('a service key goes only to a key-safe URL', () => {
     'scripts/probe-supabase-rest.mjs',
   ])('%s checks the URL before its first request', (path) => {
     const source = readFileSync(path, 'utf8');
-    const guard = source.indexOf('if (!isKeySafeUrl(url))');
-    expect(guard).toBeGreaterThan(-1);
-    expect(guard).toBeLessThan(source.indexOf('await fetch('));
+    expect(at(source, 'if (!isKeySafeUrl(url))')).toBeLessThan(at(source, 'await fetch('));
   });
 });
