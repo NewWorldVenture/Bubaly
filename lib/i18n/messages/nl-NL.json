@@ -18679,5 +18679,7 @@
   "guardianBotNumber.releaseFirst": "Dit is een echt nummer dat Bubaly heeft gekocht. Geef het vrij bij ‘Echte telefoonnummers voor bots’ voordat je het wijzigt.",
   "screen.aParentTakesCareOfThis": "Dit regelt een ouder. Ik verbind u nu door.",
   "screen.iLlPassYourMessageOn": "Ik geef uw bericht meteen door. Spreek het in na de toon.",
-  "screen.leaveYourMessageRecorded": "Spreek uw bericht in na de toon. Het wordt opgenomen. Druk op een toets als u klaar bent."
+  "screen.leaveYourMessageRecorded": "Spreek uw bericht in na de toon. Het wordt opgenomen. Druk op een toets als u klaar bent.",
+  "familyOs.couldNotFinishNothingWasAdded": "Bubaly kon dat nu niet afronden. Er is niets toegevoegd.",
+  "familyOs.tellBubalyWhatYouNeed": "Vertel Bubaly wat je nodig hebt, in maximaal 2.000 tekens."
 }

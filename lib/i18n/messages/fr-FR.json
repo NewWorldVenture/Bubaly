@@ -18679,5 +18679,7 @@
   "guardianBotNumber.releaseFirst": "C'est un vrai numéro acheté par Bubaly. Libérez-le dans « De vrais numéros de téléphone pour les bots » avant de le modifier.",
   "screen.aParentTakesCareOfThis": "C’est un parent qui s’en occupe. Je vous mets en relation maintenant.",
   "screen.iLlPassYourMessageOn": "Je transmets votre message tout de suite. Laissez-le après le bip, s’il vous plaît.",
-  "screen.leaveYourMessageRecorded": "Laissez votre message après le bip. Il sera enregistré. Appuyez sur une touche quand vous avez terminé."
+  "screen.leaveYourMessageRecorded": "Laissez votre message après le bip. Il sera enregistré. Appuyez sur une touche quand vous avez terminé.",
+  "familyOs.couldNotFinishNothingWasAdded": "Bubaly n’a pas pu terminer cela pour le moment. Rien n’a été ajouté.",
+  "familyOs.tellBubalyWhatYouNeed": "Dites à Bubaly ce dont vous avez besoin, en 2 000 caractères maximum."
 }
