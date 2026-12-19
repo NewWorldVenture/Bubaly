@@ -65,6 +65,14 @@ function shown(tree: Tree): Node {
   return open[0];
 }
 
+const panelsOf = (tree: Tree) => nodes(tree).filter((node) => node.props.role === 'tabpanel');
+/** The one field with this accessible name, wherever in the page it is. */
+function field(tree: Tree, name: string): Node {
+  const found = allByName(tree, name, 'input');
+  expect(found, `a field named ${name}`).toHaveLength(1);
+  return found[0];
+}
+
 let db: InMemorySupabase;
 
 beforeEach(() => {
@@ -159,6 +167,59 @@ describe('the SEO console tabs', () => {
     expect(text(shown(tree))).toBe('INDEXABLE PANEL');
   });
 
+  // Before the fix only the open tab's panel was rendered, so pressing another
+  // tab unmounted the forms being left and with them whatever had been typed.
+  it('leaving a tab keeps what was typed there: every panel stays in the page, in its place, and only the open one is shown', async () => {
+    let tree = page(THREE);
+    expect(panelsOf(tree).map((node) => node.key)).toEqual(['indexable', 'registry', 'keywords']);
+    expect(panelsOf(tree).map((node) => node.props.hidden)).toEqual([false, true, true]);
+    // Each panel holds its own form and field whether it is open or not.
+    expect(panelsOf(tree).map((node) => nodes(node).filter((child) => child.type === 'input').map((child) => child.props.name)))
+      .toEqual([['note'], ['title'], ['keyword']]);
+
+    // The operator opens the registry, where the title field is.
+    await click(tab(tree, 'SEO Page Registry(4)'));
+    tree = page(THREE);
+    expect(panelsOf(tree).map((node) => node.props.hidden)).toEqual([true, false, true]);
+    expect(field(tree, 'REGISTRY PANEL title').props.name).toBe('title');
+    expect(nodes(shown(tree))).toContain(field(tree, 'REGISTRY PANEL title'));
+
+    // A look at the keywords: the registry panel is put away, not removed. It
+    // is the same element under the same key in the same place, which is what
+    // makes React keep its DOM, and an uncontrolled field keeps its text there.
+    await click(tab(tree, 'Tracked keywords(7)'));
+    tree = page(THREE);
+    expect(text(shown(tree))).toBe('KEYWORDS PANEL');
+    expect(panelsOf(tree).map((node) => node.key)).toEqual(['indexable', 'registry', 'keywords']);
+    expect(panelsOf(tree).map((node) => node.props.hidden)).toEqual([true, true, false]);
+    const registry = panelsOf(tree)[1];
+    expect(registry.type).toBe('div');
+    expect(nodes(registry)).toContain(field(tree, 'REGISTRY PANEL title'));
+    expect(nodes(registry).filter((child) => child.type === 'form')).toHaveLength(1);
+
+    // And back: the same panel, shown again.
+    await click(tab(tree, 'SEO Page Registry(4)'));
+    tree = page(THREE);
+    expect(panelsOf(tree).map((node) => node.props.hidden)).toEqual([true, false, true]);
+    expect(shown(tree).key).toBe('registry');
+    expect(nodes(shown(tree))).toContain(field(tree, 'REGISTRY PANEL title'));
+  });
+
+  it('each tab names the panel it controls, and each panel is named by its tab', () => {
+    const tree = page(THREE);
+    const all = tabsOf(tree);
+    const panels = panelsOf(tree);
+    expect(all).toHaveLength(3);
+    expect(panels).toHaveLength(3);
+    const ids = [...all, ...panels].map((node) => node.props.id);
+    expect(ids.map((id) => typeof id === 'string' && id.length > 0)).toEqual([true, true, true, true, true, true]);
+    expect(new Set(ids).size).toBe(6);
+    expect(all.map((node) => node.props['aria-controls'])).toEqual(panels.map((node) => node.props.id));
+    expect(panels.map((node) => node.props['aria-labelledby'])).toEqual(all.map((node) => node.props.id));
+    // The pairing follows the tab, not the position: each panel holds its own tab's content.
+    expect(panels.map((node) => text(node))).toEqual(['INDEXABLE PANEL', 'REGISTRY PANEL', 'KEYWORDS PANEL']);
+  });
+
   it('with no tabs there is an empty tab list and nothing in the panel area', () => {
     const tree = page([]);
     expect(nodes(tree).filter((node) => node.props.role === 'tablist')).toHaveLength(1);
@@ -223,5 +284,26 @@ describe('the SEO console tabs on the real /admin/marketing/seo page', () => {
 
     // Looking around saved nothing.
     for (const action of Object.values(actions)) expect(action).not.toHaveBeenCalled();
+  });
+
+  it('a page audit being edited is still in the page, put away, after a look at the keywords tab', async () => {
+    const seoPage = await SeoPage();
+    let tree = render(h.hooks, seoPage);
+    await click(tab(tree, 'SEO Page Registry(2)'));
+    tree = render(h.hooks, seoPage);
+    // The audit form the operator is typing in: its title field, by its placeholder.
+    const titles = (node: Node) => nodes(node).filter((child) => child.type === 'input' && child.props.name === 'title' && child.props.placeholder === 'SEO title');
+    expect(titles(shown(tree)).map((node) => node.props.defaultValue)).toEqual(['Features', 'Pricing', undefined]);
+
+    await click(tab(tree, 'Tracked keywords(3)'));
+    tree = render(h.hooks, seoPage);
+    expect(text(shown(tree))).toContain('Track a keyword');
+    expect(panelsOf(tree).map((node) => node.props.hidden)).toEqual([true, true, false]);
+    const registry = panelsOf(tree)[1];
+    expect(registry.props['aria-labelledby']).toBe(tab(tree, 'SEO Page Registry(2)').props.id);
+    expect(titles(registry).map((node) => node.props.defaultValue)).toEqual(['Features', 'Pricing', undefined]);
+    expect(forms(registry)).toEqual([actions.saveSeoPage, actions.archiveSeoPage, actions.saveSeoPage, actions.archiveSeoPage, actions.saveSeoPage]);
+    // The hidden registry's fields are not in the panel on screen.
+    expect(titles(shown(tree))).toEqual([]);
   });
 });
