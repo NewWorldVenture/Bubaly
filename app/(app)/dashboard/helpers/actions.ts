@@ -26,6 +26,7 @@ import { HELPER_TEMPLATES, TEMPLATE_SPECS, clampMinutes, resolveSections } from 
 import { passPath, passState } from '@/lib/helpers/pass';
 import { newPassToken } from '@/lib/helpers/token';
 import { recordHelperEvent } from '@/lib/helpers/server';
+import { latestEnd, moveHelperPassEnd, revokeHelperPass } from '@/lib/helpers/manage';
 
 const PAGE = '/dashboard/helpers';
 
@@ -141,21 +142,11 @@ export async function revokeHelperPassAction(passId: string): Promise<HelperActi
   if (!ctx) return { ok: false, error };
   if (!idSchema.safeParse(passId).success) return { ok: false, error: t('helpers.passNotFound') };
   const supabase = await createServer();
-  const familyId = ctx.active.familyId;
-  // The guard stamps revoked_at with now() and the caller, whatever is sent.
-  const { data: rows, error: updateError } = await supabase
-    .from('helper_passes')
-    .update({ revoked_at: new Date().toISOString() })
-    .eq('id', passId)
-    .eq('family_id', familyId)
-    .is('revoked_at', null)
-    .select('id, family_id');
-  if (updateError) return { ok: false, error: describeActionError(updateError, t('helpers.couldNotRevoke')) };
-  if (!rows || rows.length === 0) return { ok: false, error: t('helpers.alreadyRevoked') };
-  await recordHelperEvent(createServiceClient(), rows[0], 'revoked');
-  await logAudit(supabase, { familyId, actorId: ctx.user.id, action: 'helper_pass.revoked', resource: 'helper_passes', resourceId: passId });
-  revalidatePath(PAGE);
-  return { ok: true };
+  // The shared write (lib/helpers/manage.ts), which the access map uses too.
+  const result = await revokeHelperPass(supabase, { familyId: ctx.active.familyId, actorId: ctx.user.id }, passId);
+  if (result.ok) return { ok: true };
+  if (result.reason === 'failed') return { ok: false, error: describeActionError(result.error, t('helpers.couldNotRevoke')) };
+  return { ok: false, error: t('helpers.alreadyRevoked') };
 }
 
 const extendSchema = z.object({ passId: z.string().guid(), minutes: z.union([z.literal(60), z.literal(1440)]) }).strict();
@@ -166,35 +157,20 @@ export async function extendHelperPassAction(input: z.input<typeof extendSchema>
   const parsed = extendSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: t('helpers.passNotFound') };
   const supabase = await createServer();
-  const familyId = ctx.active.familyId;
-  const { data: pass, error: readError } = await readOwnPass(supabase, familyId, parsed.data.passId);
-  if (readError) return { ok: false, error: describeActionError(readError, t('helpers.couldNotExtend')) };
-  if (!pass) return { ok: false, error: t('helpers.passNotFound') };
-  if (pass.revoked_at || pass.ended_by_helper_at) return { ok: false, error: t('helpers.cannotExtendClosed') };
-
-  const now = Date.now();
-  const ceiling = Date.parse(pass.starts_at) + TEMPLATE_SPECS[pass.template].maxMinutes * 60_000;
-  const from = Math.max(Date.parse(pass.ends_at), now);
-  const next = Math.min(from + parsed.data.minutes * 60_000, ceiling);
-  if (next <= Date.parse(pass.ends_at) || next <= now) return { ok: false, error: t('helpers.alreadyAtLongest') };
-
-  const { data: rows, error: updateError } = await supabase
-    .from('helper_passes')
-    .update({ ends_at: new Date(next).toISOString() })
-    .eq('id', pass.id)
-    .eq('family_id', familyId)
-    .eq('ends_at', pass.ends_at)
-    .is('revoked_at', null)
-    .select('id, family_id');
-  if (updateError) return { ok: false, error: describeActionError(updateError, t('helpers.couldNotExtend')) };
-  if (!rows || rows.length === 0) return { ok: false, error: t('helpers.changedMeanwhile') };
-  await recordHelperEvent(createServiceClient(), rows[0], 'extended', { detail: new Date(next).toISOString() });
-  await logAudit(supabase, {
-    familyId, actorId: ctx.user.id, action: 'helper_pass.extended', resource: 'helper_passes', resourceId: pass.id,
-    metadata: { ends_at: new Date(next).toISOString() },
+  // From the later of its end and now, never past the kind's longest. The
+  // shared write (lib/helpers/manage.ts), which the access map uses too.
+  const result = await moveHelperPassEnd(supabase, { familyId: ctx.active.familyId, actorId: ctx.user.id }, parsed.data.passId, (pass, now) => {
+    const next = Math.min(Math.max(Date.parse(pass.ends_at), now) + parsed.data.minutes * 60_000, latestEnd(pass));
+    return next <= Date.parse(pass.ends_at) ? null : next;
   });
-  revalidatePath(PAGE);
-  return { ok: true };
+  if (result.ok) return { ok: true };
+  switch (result.reason) {
+    case 'not_found': return { ok: false, error: t('helpers.passNotFound') };
+    case 'closed': return { ok: false, error: t('helpers.cannotExtendClosed') };
+    case 'out_of_range': return { ok: false, error: t('helpers.alreadyAtLongest') };
+    case 'changed': return { ok: false, error: t('helpers.changedMeanwhile') };
+    default: return { ok: false, error: describeActionError(result.error, t('helpers.couldNotExtend')) };
+  }
 }
 
 /**

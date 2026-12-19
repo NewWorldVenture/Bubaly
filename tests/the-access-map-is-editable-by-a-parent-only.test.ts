@@ -107,7 +107,8 @@ describe('the map', () => {
     // The kinds still to come are not supplied yet, so the map says so instead of drawing a gap.
     expect(map.supplied).toEqual(expect.arrayContaining(['member', 'invite']));
     expect(map.supplied).not.toContain('family_link');
-    expect(map.supplied).not.toContain('helper_grant');
+    // Helper passes are a provider of their own now (lib/access-map/helper-passes.ts).
+    expect(map.supplied).toContain('helper_grant');
   });
 
   it('offers a parent every change on others, but not their own role or removal', async () => {
@@ -175,15 +176,19 @@ describe('providers', () => {
 
   it('a node that is not well formed is dropped, not drawn', async () => {
     plugIn({
-      id: 'helpers', ring: 'temporary', kinds: ['helper_grant'],
+      id: 'test-grants', ring: 'temporary', kinds: ['helper_grant'],
       list: async () => [
         { id: 'h1', ring: 'temporary', kind: 'helper_grant', label: 'Babysitter', status: 'active', expiresAt: future(1), actions: [] },
         { id: 'h2', ring: 'nowhere', kind: 'helper_grant', label: 'Lost', status: 'active', actions: [] } as never,
       ],
     });
     const map = await loadMap();
-    expect(map.node('h1')).toMatchObject({ providerId: 'helpers', ring: 'temporary' });
+    expect(map.node('h1')).toMatchObject({ providerId: 'test-grants', ring: 'temporary' });
     expect(map.node('h2')).toBeUndefined();
+  });
+
+  it('the registered providers are the members, the invites and the helper passes', () => {
+    expect(ACCESS_PROVIDERS.map((p) => p.id)).toEqual(['members', 'invites', 'helpers']);
   });
 
   it('an unknown provider id is refused, and so is an edit its provider does not offer', async () => {
@@ -199,20 +204,20 @@ describe('providers', () => {
     const revoke = vi.fn(async () => ({ ok: true as const }));
     const changeExpiry = vi.fn(async () => ({ ok: false as const, reason: 'no_longer_pending' as const }));
     plugIn({
-      id: 'helpers', ring: 'temporary', kinds: ['helper_grant'], list: async () => [],
+      id: 'test-grants', ring: 'temporary', kinds: ['helper_grant'], list: async () => [],
       isOwner: async (ctx, nodeId) => ctx.viewerMemberId === 'pat' && nodeId === 'pats-sitter',
       revoke, changeExpiry,
     });
 
-    expect(await revokeAccessAction('helpers', 'any-grant')).toEqual({ ok: true });
+    expect(await revokeAccessAction('test-grants', 'any-grant')).toEqual({ ok: true });
     expect(revoke).toHaveBeenLastCalledWith(expect.objectContaining({ familyId: FAMILY, viewerRole: 'parent', viewerUserId: state.viewer.userId }), 'any-grant');
-    expect(await changeAccessExpiryAction('helpers', 'any-grant', future(3))).toEqual({ ok: false, error: 'accessMap.noLongerActive' });
-    expect(await changeAccessExpiryAction('helpers', 'any-grant', '2020-01-01T00:00:00.000Z')).toEqual({ ok: false, error: 'accessMap.pickATimeToCome' });
+    expect(await changeAccessExpiryAction('test-grants', 'any-grant', future(3))).toEqual({ ok: false, error: 'accessMap.noLongerActive' });
+    expect(await changeAccessExpiryAction('test-grants', 'any-grant', '2020-01-01T00:00:00.000Z')).toEqual({ ok: false, error: 'accessMap.pickATimeToCome' });
 
     as('pat', 'adult');
-    expect(await revokeAccessAction('helpers', 'pats-sitter')).toEqual({ ok: true });
+    expect(await revokeAccessAction('test-grants', 'pats-sitter')).toEqual({ ok: true });
     revoke.mockClear();
-    expect(await revokeAccessAction('helpers', 'someone-elses')).toEqual({ ok: false, error: 'errors.thatChangeWasNotSaved' });
+    expect(await revokeAccessAction('test-grants', 'someone-elses')).toEqual({ ok: false, error: 'errors.thatChangeWasNotSaved' });
     expect(revoke).not.toHaveBeenCalled();
   });
 });

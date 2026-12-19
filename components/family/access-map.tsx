@@ -499,7 +499,8 @@ function AccessRow({
   let chip: { label: string; cls: string } | null = null;
   if (node.status === 'paused') chip = { label: t('memberBots.status.paused'), cls: 'bg-amber-500/15 text-amber-400' };
   else if (node.status === 'expired') chip = { label: t('accessMap.statusEnded'), cls: 'bg-elevated text-muted' };
-  else if (node.status === 'pending') chip = { label: t('accessMap.statusWaiting'), cls: 'bg-sky-500/15 text-sky-400' };
+  // A helper pass that has not started is upcoming, not someone waiting to join.
+  else if (node.status === 'pending') chip = { label: node.kind === 'helper_grant' ? t('helpers.stateScheduled') : t('accessMap.statusWaiting'), cls: 'bg-sky-500/15 text-sky-400' };
 
   const disabled = busy || locked;
   const controlCls = 'inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 text-sm font-semibold hover:bg-elevated';
@@ -519,6 +520,12 @@ function AccessRow({
           </p>
           {details.some(Boolean) && (
             <p className="mt-0.5 truncate text-xs text-muted">{details.filter(Boolean).join(' · ')}</p>
+          )}
+          {node.startsAt && new Date(node.startsAt).getTime() > Date.now() && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
+              <CalendarClock className="h-3 w-3" aria-hidden />
+              {t('accessMap.starts', { when: fmtRelative(node.startsAt) })}
+            </p>
           )}
           {node.expiresAt && (
             <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-muted">
