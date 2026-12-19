@@ -176,11 +176,17 @@ describe('family isolation', () => {
     const text = (family: string) => JSON.stringify([
       suggestionsOf(family), db.table('guardian_audit_log').filter((r) => r.family_id === family),
     ]);
-    expect(text(A)).toContain(PHONE.a.slice(-4));
-    expect(text(A)).not.toContain(PHONE.b.slice(-4));
-    expect(text(B)).toContain(PHONE.b.slice(-4));
-    expect(text(B)).not.toContain(PHONE.a.slice(-4));
-    expect(text(B)).not.toContain(PHONE.closed.slice(-4));
+    // A number shows as +15550100002 or as (555) 010-0002. Its last four digits
+    // alone can turn up inside a random row id, so look for either full form.
+    const mentions = (family: string, phone: string) => {
+      const t = text(family);
+      return t.includes(phone) || t.includes(`${phone.slice(-7, -4)}-${phone.slice(-4)}`);
+    };
+    expect(mentions(A, PHONE.a)).toBe(true);
+    expect(mentions(A, PHONE.b)).toBe(false);
+    expect(mentions(B, PHONE.b)).toBe(true);
+    expect(mentions(B, PHONE.a)).toBe(false);
+    expect(mentions(B, PHONE.closed)).toBe(false);
     // Each family's count is its own three calls, not the platform's.
     expect(suggestionsOf(B).filter((s) => s.suggestion_type === 'flag_scam').map((s) => s.evidence)).toEqual([{ phone: PHONE.b, scam_count: 3, total: 3 }]);
   });
