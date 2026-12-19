@@ -586,7 +586,7 @@ describe('the family members card', () => {
   });
 
   it('CONTROL-0016A3255C87 the bin removes that member after a confirm, reloads the list, and is never offered on your own row', async () => {
-    actions.remove.mockResolvedValue({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true });
+    actions.remove.mockResolvedValue({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true, botRetired: true });
     const tree = await familyTab();
     const bins = allByName(tree, t('settings.removeMember'), 'button');
     // Three rows, two bins: Dad's and Kit's, none on Ada's own.
@@ -626,7 +626,7 @@ describe('the family members card', () => {
   it('CONTROL-0016A3255C87 a removal whose follow-up failed warns, and the removed member leaves the list without a reload', async () => {
     actions.remove.mockImplementation(async ({ memberId }: { memberId: string }) => {
       await db.from('family_members').update({ is_active: false }).eq('id', memberId);
-      return { ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false };
+      return { ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false, botRetired: true };
     });
     await click(allByName(await familyTab(), t('settings.removeMember'), 'button')[0]);
     expect(h.toasts).toEqual({ success: [], error: [t('familyModule.removedButInviteStillOpen')] });

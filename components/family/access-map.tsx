@@ -453,7 +453,7 @@ function RingDiagram({ byRing, t, onPick }: {
         return (
           <g key={key} transform={`translate(${x} ${y})`} role="button" tabIndex={0}
             aria-label={t('accessMap.showInList', { name: node.label })}
-            className="group cursor-pointer outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="group cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             onClick={() => onPick(key)}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(key); } }}>
             <title>{node.label}</title>

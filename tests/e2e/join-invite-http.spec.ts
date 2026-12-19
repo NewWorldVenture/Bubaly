@@ -136,9 +136,11 @@ async function acceptAndReadBack(fixture: Fixture, family: 0 | 1) {
     && row.status === 'pending' && row.accepted_by === null),
   'The other household invitation remains unaccepted').toBe(true);
   // The fixture's existing home membership is its active preference. The
-  // unchanged server landing resolver therefore chooses /home after success.
-  await expect.poll(() => fixture.page.url() === `${fixture.app}/home`,
-    { timeout: 30_000, message: 'The accepted invitation reaches the server-selected home route' }).toBe(true);
+  // unchanged server landing resolver therefore chooses /home after success,
+  // and a new member first sets up their own bot, which then sends them on
+  // there (20261218174500 gave them that bot when they joined).
+  await expect.poll(() => fixture.page.url() === `${fixture.app}/bot-setup?next=${encodeURIComponent('/home')}`,
+    { timeout: 30_000, message: 'The accepted invitation reaches bot setup, on its way to the server-selected home route' }).toBe(true);
 }
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off', locale: 'en-US' });
