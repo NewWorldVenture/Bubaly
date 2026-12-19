@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from '@/lib/i18n/server';
+import { BotCatalog, BotCatalogLink } from '@/components/bots/bot-hierarchy';
+import { requireSuperAdminPage } from '@/lib/auth/super-admin-page';
 import { Bot, AlertTriangle } from 'lucide-react';
 import { createServiceClient } from '@/lib/supabase/server';
 import { Card } from '@/components/ui/card';
@@ -54,11 +56,16 @@ function tokensOf(row: AiActivityRow): string {
   return `${(p + c).toLocaleString()}`;
 }
 
-type Params = { searchParams: Promise<{ q?: string; status?: string; feature?: string; family?: string; page?: string }> };
+type Params = { searchParams: Promise<{ q?: string; status?: string; feature?: string; family?: string; page?: string; view?: string | string[] }> };
 
 export default async function AdminAIActivityPage({ searchParams }: Params) {
-  const t = await getTranslations();
   const sp = await searchParams;
+  if (sp.view === 'bots') {
+    await requireSuperAdminPage();
+    const t = await getTranslations();
+    return <BotCatalog backHref="/admin/ai-activity" t={t} />;
+  }
+  const t = await getTranslations();
   const supabase = createServiceClient();
   const since = new Date(Date.now() - SUMMARY_WINDOW_HOURS * 3600_000).toISOString();
 
@@ -95,6 +102,7 @@ export default async function AdminAIActivityPage({ searchParams }: Params) {
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
           <Bot className="h-6 w-6 text-brand-text" />{' '}{t('aiActivity.aiActivity')}</h1>
         <p className="mt-1 text-sm text-muted">{t('aiActivity.everyAiRequestAcrossAll')}</p>
+        <BotCatalogLink href="/admin/ai-activity" t={t} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -232,6 +240,7 @@ async function AIActivityReadError({ message }: { message: string }) {
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
           <Bot className="h-6 w-6 text-brand-text" />{' '}{t('aiActivity.aiActivity')}</h1>
       </div>
+      <BotCatalogLink href="/admin/ai-activity" t={t} />
       {/* An empty table and a broken query look the same to a reader, and one of
           them means "Bubaly is fine". */}
       <ErrorState message={message} />

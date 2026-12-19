@@ -1,8 +1,10 @@
+import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { getUser, isSuperAdmin } from '@/lib/supabase/auth';
 import { settleAll, isCredentialError } from '@/lib/supabase/settle';
 import { createServiceClient, describeConfiguredServiceKey, serviceKeyRemedy } from '@/lib/supabase/server';
 import { AdminShell } from '@/components/admin/admin-shell';
+import { CapacityBanner } from '@/components/admin/service-growth/capacity-banner';
 import { getTranslations } from '@/lib/i18n/server';
 import { superAdminAssurance, SUPER_ADMIN_STEP_UP_PATH } from '@/lib/auth/super-admin-assurance';
 
@@ -78,6 +80,8 @@ export default async function SiteAdminLayout({ children }: { children: React.Re
       dataWarnings={dataWarnings}
       credentialFault={credentialFault}
     >
+      {/* Early warning: a service near its limit. Streams in, never blocks the page. */}
+      <Suspense fallback={null}><CapacityBanner /></Suspense>
       {children}
     </AdminShell>
   );

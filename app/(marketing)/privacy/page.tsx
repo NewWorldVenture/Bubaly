@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return resolveMarketingMetadata('/privacy', {
   title: t('privacy.privacyPolicy'),
   description:
-    "How Bubaly collects, uses, and protects your family's information — including children's data, calendars, and the AI assistant.",
+    "How Bubaly collects, uses, and protects your family's information — including children's data, calendars, and Bubaly Bot.",
   });
 }
 

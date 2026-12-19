@@ -16,7 +16,7 @@ import { ButtonLink } from '@/components/ui/button-link';
 import { LoadingBlock, EmptyState, ErrorState } from '@/components/ui/states';
 import { useFormat, useFamilyCalendarToday, useFamilyClock } from '@/components/i18n/use-format';
 import { VACATION_KINDS, VACATION_STATUSES, lookup } from '@/lib/vacations/meta';
-import { countdownLabel, daysUntil, isActive } from '@/lib/vacations/dates';
+import { countdownLabel, daysUntil, isActive, isOver } from '@/lib/vacations/dates';
 import { canonicalDefaultTimezone, canonicalTimezone } from '@/lib/time/zoned';
 import type { Tables } from '@/lib/database.types';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -24,6 +24,14 @@ import { useTranslations } from '@/components/i18n/locale-provider';
 type Vacation = Tables<'vacations'>;
 type Member = Tables<'vacation_members'>;
 type Score = Tables<'vacation_travel_scores'>;
+
+/**
+ * Completed, cancelled, or past its last day. Nothing in the app moves a trip
+ * past 'planning', so by status alone last July's trip sorted first and was
+ * the "Next trip" at the top of the page, "113 days ago".
+ */
+const isFinished = (v: Vacation, today: Date) =>
+  v.status === 'cancelled' || v.status === 'completed' || isOver(v.start_date, v.end_date, today);
 
 const blank = () => ({ title: '', kind: 'domestic', destination: '', start_date: '', end_date: '', budget: '', description: '', is_international: false, timezone: '' });
 
@@ -69,7 +77,7 @@ export function VacationsList({ openCreate = false }: { openCreate?: boolean }) 
   }, [scores]);
 
   const sorted = useMemo(() => {
-    const rank = (v: Vacation) => (v.status === 'cancelled' || v.status === 'completed' ? 1 : 0);
+    const rank = (v: Vacation) => (isFinished(v, familyToday) ? 1 : 0);
     return [...trips].sort((a, b) => {
       if (rank(a) !== rank(b)) return rank(a) - rank(b);
       const da = daysUntil(a.start_date, familyToday) ?? 99999, db = daysUntil(b.start_date, familyToday) ?? 99999;
@@ -77,7 +85,7 @@ export function VacationsList({ openCreate = false }: { openCreate?: boolean }) 
     });
   }, [trips, familyToday]);
 
-  const upcoming = sorted.filter((t) => t.status !== 'completed' && t.status !== 'cancelled');
+  const upcoming = sorted.filter((t) => !isFinished(t, familyToday));
   const current = upcoming.find((t) => isActive(t.start_date, t.end_date, familyToday)) ?? upcoming[0];
 
   const [saving, setSaving] = useState(false);
@@ -110,6 +118,10 @@ export function VacationsList({ openCreate = false }: { openCreate?: boolean }) 
       const typed = form.timezone.trim();
       const timezone = typed ? canonicalTimezone(typed) : canonicalDefaultTimezone(clock.timeZone);
       if (typed && !timezone) return toastError(tr('vacationsList.unknownTimeZone'));
+      // Both are YYYY-MM-DD, so they compare as text. Stored backwards, a trip
+      // months away was "over" at once (its last day is its end date), never
+      // the next trip, and had no days to plan.
+      if (form.start_date && form.end_date && form.end_date < form.start_date) return toastError(tr('tripsModule.endDateBeforeStart'));
       const { data, error } = await createClient().from('vacations').insert({
         family_id: familyId, created_by: userId,
         title: form.title.trim(),
@@ -202,7 +214,10 @@ export function VacationsList({ openCreate = false }: { openCreate?: boolean }) 
           <form onSubmit={create} className="space-y-3">
             <Field label={tr('vacationsList.tripName')} required>{(id) => <Input id={id} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr('vacationsList.summerAtDisneyWorld')} required />}</Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label={tr('vacationsList.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>{VACATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>
+              {/* A trip of the International type IS international — the trip
+                  service's rule. Picking it ticks the box below, so the trip is
+                  not saved as domestic: no passport check, a domestic packing list. */}
+              <Field label={tr('vacationsList.type')}>{(id) => <Select id={id} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value, is_international: form.is_international || e.target.value === 'international' })}>{VACATION_KINDS.map((k) => <option key={k.value} value={k.value}>{k.emoji} {k.label}</option>)}</Select>}</Field>
               <Field label={tr('vacationsList.destination')}>{(id) => <Input id={id} value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} placeholder={tr('vacationsList.orlandoFl')} />}</Field>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -212,7 +227,8 @@ export function VacationsList({ openCreate = false }: { openCreate?: boolean }) 
             <div className="grid grid-cols-2 gap-3">
               <Field label={tr('vacationsList.budget')}>{(id) => <Input id={id} type="number" inputMode="decimal" step="0.01" value={form.budget} onChange={(e) => setForm({ ...form, budget: e.target.value })} placeholder="5000" />}</Field>
               <label className="mt-7 flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={form.is_international} onChange={(e) => setForm({ ...form, is_international: e.target.checked })} className="h-4 w-4 rounded border-border" /> {tr('vacationsList.international')}
+                {/* Ticked and locked while the Type is International: see the Type list. */}
+                <input type="checkbox" checked={form.is_international} disabled={form.kind === 'international'} onChange={(e) => setForm({ ...form, is_international: e.target.checked })} className="h-4 w-4 rounded border-border" /> {tr('vacationsList.international')}
               </label>
             </div>
             <Field label={tr('vacationsList.destinationTimeZone')}>{(id) => <Input id={id} value={form.timezone} onChange={(e) => setForm({ ...form, timezone: e.target.value })} placeholder={clock.timeZone} />}</Field>

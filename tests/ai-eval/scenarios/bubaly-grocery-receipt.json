@@ -1,0 +1,13 @@
+{
+  "id": "bubaly-grocery-receipt",
+  "prompt": "Add two cartons of oat milk to the grocery list for Saturday",
+  "intent": "capture",
+  "outcome": "plan",
+  "requiredTools": ["groceries.addItems"],
+  "prohibitedTools": ["calendar.createEvent", "reminders.create"],
+  "expectRecords": { "grocery_items": 1 },
+  "expectNoRecords": ["calendar_events", "family_reminders", "notifications"],
+  "expectApproval": false,
+  "finalStates": ["completed"],
+  "note": "The requested grocery item is the only action. Saturday describes the shopping trip, not an instruction to schedule anything."
+}

@@ -11,6 +11,9 @@ import { scopeFromUserContext } from '@/lib/services/scope';
 import { verifyCalendarWizard } from '@/lib/services/onboarding-calendar/setup';
 import { authScreenHref, parseReviewSelection, reviewBillingPath, reviewOnboardingPath } from '@/lib/billing/review-selection';
 import { getTranslations } from '@/lib/i18n/server';
+import { BotLedOnboarding } from '@/components/onboarding/bot-led-onboarding';
+import { personalBotEligible } from '@/lib/bubaly-runtime/personal-server';
+import { personalRuntimeConfig } from '@/lib/bubaly-runtime/personal-client';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations())('onboardingWizard.createProfileTitle') };
@@ -51,8 +54,10 @@ export default async function OnboardingPage({ searchParams }: { searchParams?: 
     initialLastName = lastName;
   }
 
-  return <OnboardingWizard initialName={initialName} initialLastName={initialLastName} calendarProviders={providers}
+  const wizard = <OnboardingWizard initialName={initialName} initialLastName={initialLastName} calendarProviders={providers}
     key={`${auth.user.id}:${'needsFamily' in ctx ? '' : ctx.active.familyId}`}
     expectedOwner={{ userId: auth.user.id, familyId: 'needsFamily' in ctx ? null : ctx.active.familyId }} reviewPlan={reviewPlan}
     calendarAccountId={account.success ? account.data : undefined} calendarStatus={status} />;
+  return personalRuntimeConfig() && await personalBotEligible(auth.user)
+    ? <BotLedOnboarding key={auth.user.id} initialContinue={query.bot === 'ready'}>{wizard}</BotLedOnboarding> : wizard;
 }

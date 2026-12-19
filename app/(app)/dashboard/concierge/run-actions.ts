@@ -20,8 +20,9 @@ import { getTranslations } from '@/lib/i18n/server';
 import { MAX_AI_ANSWER_CHARS, parseAIRequestIntake, runPagePath, type AIRequestResponse } from '@/lib/ai/chat-request';
 import { loadRunDetail, toRunView, type RunView } from '@/lib/ai/runs/detail';
 import {
-  answerClarification, applyRunControl, submitRequest, type RunControlAction, type RunControlResult,
+  answerClarification, applyRunControl, type RunControlAction, type RunControlResult,
 } from '@/lib/ai/runs/intake';
+import { submitBubalyMemberRequest } from '@/lib/ai/concierge/request-boundary';
 import { isAIConfigured } from '@/lib/ai/provider';
 import { isManager } from '@/lib/constants/roles';
 import { assertAIAccess, type AIAccessDenial } from '@/lib/server/ai-access';
@@ -83,13 +84,12 @@ export async function askBubalyAction(input: {
   const supabase = await createServer();
   const limited = await enforceAIRateLimit(supabase, `ai-requests:${ctx.user.id}`, REQUEST_RATE_LIMIT);
   if (!limited.ok) return await rateLimited();
-  const access = await assertAIAccess(ctx, { db: supabase });
-  if (!access.ok) return accessDenied(access);
-  if (!(await isAIConfigured())) {
+  const submission = await submitBubalyMemberRequest(ctx, supabase, parsed.value, startedAt);
+  if (submission.kind === 'denied') return accessDenied(submission.access);
+  if (submission.kind === 'not_configured') {
     return { ok: false, error: t('runActions.theAiEngineIsnT'), code: 'not_configured' };
   }
-
-  const result = await submitRequest(scopeFromUserContext(ctx, supabase), parsed.value, { startedAtMs: startedAt });
+  const { result } = submission;
   if (!result.ok) return { ok: false, error: result.error, code: result.code };
   revalidatePath('/home');
   revalidatePath('/dashboard');

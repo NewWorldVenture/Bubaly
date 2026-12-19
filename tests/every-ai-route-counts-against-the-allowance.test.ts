@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { at } from './helpers/source-order';
 
 // F19. The plans sell Free "10 AI requests/month" and Basic/Plus "Unlimited",
 // and AI_MONTHLY_ALLOWANCE encodes exactly that — but only the routes that
@@ -35,8 +36,34 @@ describe('every AI route that calls a model counts against the monthly allowance
 
   it.each(all.filter((path) => !NO_MODEL[path]))('%s meters before it spends', (path) => {
     const src = readFileSync(path, 'utf8');
-    const meter = Math.min(...['refuseOverAIAllowance(', 'withinAIAllowance(', 'assertFamilyAIAllowance(', 'assertAIAllowance(', 'assertAIAccess(']
-      .map((call) => src.indexOf(call)).filter((i) => i >= 0));
+    const delegated = path === 'app/api/ai/requests/route.ts';
+    const gateCalls = ['refuseOverAIAllowance(', 'withinAIAllowance(', 'assertFamilyAIAllowance(', 'assertAIAllowance(', 'assertAIAccess('];
+    let meter: number;
+    if (delegated) {
+      // This route shares the same fail-closed gate with the Ask server action.
+      // Prove the delegation and the actual gate; do not exempt it from metering.
+      at(src, "import { submitBubalyMemberRequest } from '@/lib/ai/concierge/request-boundary';");
+      const handler = at(src, 'export async function POST(');
+      const call = at(src, 'const submission = await submitBubalyMemberRequest(ctx, supabase, parsed.value, startedAt);');
+      expect(call).toBeGreaterThan(handler);
+      expect(at(src, "if (submission.kind === 'denied') return accessDeniedResponse(submission.access, t);"))
+        .toBeGreaterThan(call);
+
+      const boundary = readFileSync('lib/ai/concierge/request-boundary.ts', 'utf8');
+      at(boundary, "import { assertAIAccess } from '@/lib/server/ai-access';");
+      const entry = at(boundary, 'export async function submitBubalyMemberRequest(');
+      const gate = at(boundary, 'const access = await assertAIAccess(ctx, { db });');
+      const denied = at(boundary, "if (!access.ok) return { kind: 'denied', access } as const;");
+      const configure = at(boundary, 'if (!(await isAIConfigured()))');
+      const submit = at(boundary, 'const result = await submitRequest(');
+      expect(gate).toBeGreaterThan(entry);
+      expect(denied).toBeGreaterThan(gate);
+      expect(configure).toBeGreaterThan(denied);
+      expect(submit).toBeGreaterThan(configure);
+      meter = call;
+    } else {
+      meter = Math.min(...gateCalls.map((call) => src.indexOf(call)).filter((i) => i >= 0));
+    }
     expect(Number.isFinite(meter), 'no allowance check').toBe(true);
     // A model call, not the choice of provider: resolveProvider() spends nothing.
     const body = src.slice(src.indexOf('export async function'));

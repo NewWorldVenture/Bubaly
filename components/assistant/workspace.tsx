@@ -101,11 +101,17 @@ export type AssistantWorkspaceProps = {
    * the big composer rather than on an empty results pane.
    */
   hero?: ReactNode;
+  /**
+   * The saved-chat switcher, shown above the hero on a phone's Chat tab so a
+   * saved conversation can be reopened before anything is sent. A desktop has
+   * it already, in the conversation column beside the hero.
+   */
+  savedChats?: ReactNode;
   counts?: Partial<Record<WorkspacePane, number>>;
   className?: string;
 };
 
-export function AssistantWorkspace({ pane, onPaneChange, conversation, plan, context, hero, counts, className }: AssistantWorkspaceProps) {
+export function AssistantWorkspace({ pane, onPaneChange, conversation, plan, context, hero, savedChats, counts, className }: AssistantWorkspaceProps) {
   const t = useTranslations();
   return (
     <div className={cn('flex min-h-0 flex-1 flex-col', className)}>
@@ -113,7 +119,7 @@ export function AssistantWorkspace({ pane, onPaneChange, conversation, plan, con
       <div className="lg:hidden">
         <SegmentedControl value={pane} onChange={onPaneChange} counts={counts} className="sticky top-0 z-10 mb-4" />
         <section id="assistant-pane-chat" role="tabpanel" aria-labelledby="assistant-tab-chat" hidden={pane !== 'chat'} className="min-h-0">
-          {hero ?? conversation}
+          {hero ? <>{savedChats}{hero}</> : conversation}
         </section>
         <section id="assistant-pane-plan" role="tabpanel" aria-labelledby="assistant-tab-plan" hidden={pane !== 'plan'} className="min-h-0">
           {plan}

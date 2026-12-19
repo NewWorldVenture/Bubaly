@@ -51,7 +51,7 @@ async function fixture(page: Page, setup = false) {
       '@/lib/utils/cn': { cn: (...values) => values.filter(Boolean).join(' ') },
       '@/components/wallet/wallet-subnav': { WalletSubnav: () => null },
       '@/lib/wallet/ledger': { formatCents: value => String(value) },
-      '@/lib/wallet/card-controls': { SPEND_WINDOWS: [], BLOCKABLE_CATEGORIES: [] },
+      '@/lib/wallet/card-controls': { SPEND_WINDOWS: [], BLOCKABLE_CATEGORIES: [], MAX_SPEND_LIMIT_CENTS: 1_000_000 },
       '@/app/(app)/money/actions': Object.fromEntries(['startConnectOnboardingAction', 'issueCardAction', 'setCardFrozenAction', 'updateCardControlsAction'].map(name => [name, args => action(name, args)])),
       '@/components/wallet/card-reveal-modal': { CardRevealModal: () => null },
       '@/components/i18n/locale-provider': { useLocale: () => ({ code: 'en-US' }), useTranslations: () => (key, values) => values?.count ? key + ':' + values.count : key },
