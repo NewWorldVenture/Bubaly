@@ -53,7 +53,8 @@ export type GoogleClientCredentials = { id: string; secret: string };
  * scope: opening it to everyone needs a paid yearly security assessment, while
  * a Testing project is free for up to 100 invited test users (each link lasts
  * 7 days). A separate project keeps Google sign-in and two-way calendar sync
- * on the main client unaffected. Unset → email links use the sync client.
+ * on the main client unaffected. Unset → Google links are calendar only
+ * (lib/linked-accounts/purposes.ts, allowedPurposes).
  */
 export function googleLinkEmailClient(): GoogleClientCredentials | null {
   const id = process.env.GOOGLE_LINK_EMAIL_CLIENT_ID?.trim() || '';

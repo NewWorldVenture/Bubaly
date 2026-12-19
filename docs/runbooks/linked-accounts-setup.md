@@ -190,7 +190,8 @@ What people see:
   the bot's reads for that account report "reconnect" until it is renewed.
 
 To leave the test group later (paid verification), point these two variables at
-the verified client, or remove them so Gmail links use the main sync client.
+the verified client. While they are unset, Google links are calendar only and
+the page says Gmail is not open yet.
 
 ### G7. Env vars in Vercel (Production)
 
