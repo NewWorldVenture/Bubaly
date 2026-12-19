@@ -268,14 +268,16 @@ describe('onboarding Calendar Sync feature enforcement', () => {
     expect(db.table('sync_accounts')[0].sync_direction).toBe('manual');
   });
 
-  it('allows the normal Basic trial and requires Plus only when the feature is configured for it', async () => {
+  // One plan (Dec 2026): the trial is every feature, at whatever tier an admin
+  // sets; only switching the feature Off refuses it.
+  it('allows the trial at every configured tier, and refuses only when the feature is switched Off', async () => {
     db.table('families')[0].trial_ends_at = new Date(Date.now() + 5 * 86_400_000).toISOString();
     db.seed('app_settings', [{ key: 'feature_tiers', value: { 'calendar-sync': 'basic' } }]);
     const { accountId } = await connected();
     db.table('app_settings')[0].value = { 'calendar-sync': 'plus' };
-    expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: false });
-    db.seed('subscriptions', [{ family_id: familyId, plan: 'plus', status: 'active' }]);
     expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: true });
+    db.table('app_settings')[0].value = { 'calendar-sync': 'off' };
+    expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: false });
     expect(db.table('families')).toHaveLength(1);
   });
 });

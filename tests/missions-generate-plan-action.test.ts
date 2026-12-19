@@ -409,10 +409,11 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       expect(ownCount()).toBe(before + 1);
     }
 
-    it('a Free family is refused: Family Missions is part of Family+', async () => {
+    // One plan (Dec 2026): Family Missions is every family's; only Off, a
+    // lock or the monthly AI quota (kept for a family that pays nothing) refuse.
+    it('one plan: a family with no paid subscription is answered at the default tier', async () => {
       free();
-      await refusedAsTheGateSays('plan_required');
-      expect((await generatePlanAction('Plan', [])).error).toContain('Family+');
+      await allowed();
     });
 
     it('a family with the feature turned off is refused, even on Family+', async () => {
@@ -460,10 +461,10 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       await allowed();
     });
 
-    it('a family in its trial is refused at the default tier, as the Family Missions page refuses it', async () => {
+    it('one plan: a family in its trial is answered at the default tier, as the Family Missions page now opens to it', async () => {
       free();
       family().trial_ends_at = new Date(Date.now() + 3 * 86_400_000).toISOString();
-      await refusedAsTheGateSays('plan_required');
+      await allowed();
     });
 
     it('control: a super-administrator is answered on a Free family', async () => {
@@ -472,10 +473,11 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       await allowed();
     });
 
-    it('is asked for Family Missions, not for Ask Bubaly: a Family Basic household is refused', async () => {
+    it('is asked for Family Missions, not for Ask Bubaly: with Family Missions switched off a household is refused', async () => {
       db.table('subscriptions').find((row) => row.family_id === FAMILY)!.plan = 'basic';
+      tier('off');
       expect(await assertAIAccess(ctx(), { db: db as never })).toMatchObject({ ok: true });
-      await refusedAsTheGateSays('plan_required');
+      await refusedAsTheGateSays('feature_off');
     });
 
     it('a blank request is still answered as blank, before the gate reads anything', async () => {

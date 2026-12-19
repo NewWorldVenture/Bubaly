@@ -72,7 +72,6 @@ vi.mock('@/lib/supabase/server', () => ({
 vi.mock('@/components/modules/finances-module', () => ({ FinancesModule: () => null }));
 vi.mock('@/components/app/close-account-card', () => ({ CloseAccountCard: () => null }));
 
-const { UpgradeModal } = await import('@/components/app/upgrade-modal');
 const { TrialPaywallGate } = await import('@/components/app/trial-paywall-gate');
 const { PricingContent } = await import('@/app/(marketing)/pricing/pricing-content');
 const { PlanManager, BillingModule } = await import('@/components/modules/billing-module');
@@ -154,21 +153,6 @@ describe('a German family reads their plan price in their own format', () => {
     expect(money('de-DE', 11988)).not.toBe(money('en-US', 11988));
   });
 
-  it('in the upgrade modal', () => {
-    const html = render('de-DE', createElement(UpgradeModal, { open: true, onClose: () => {}, requiredLevel: 1 }));
-    for (const cents of [1204, 999, 11988]) expect(html).toContain(money('de-DE', cents));
-    // The per-day line, too: ceil(11988 / 365) = 33 cents, ceil(1204 / 30) = 41.
-    expect(html).toContain(money('de-DE', 33));
-    expect(html).toContain(money('de-DE', 41));
-    // "/mo" beside each monthly figure is German's own word for it.
-    const perMonth = sentence('de-DE', 'pricingValue.perMonthSuffix');
-    expect(html).toMatch(priceWithSuffix(money('de-DE', 1204), perMonth));
-    expect(html).toMatch(priceWithSuffix(money('de-DE', 999), perMonth));
-    for (const cents of [1204, 999, 11988, 33, 41]) expect(html).not.toContain(money('en-US', cents));
-    for (const american of ['33¢', '41¢']) expect(html).not.toContain(american);
-    expectNoRawKey(html);
-  });
-
   it('on the trial paywall', () => {
     const html = render('de-DE', createElement(TrialPaywallGate, {}));
     // "{amount}/yr" is German's own sentence around the German amount.
@@ -237,14 +221,6 @@ describe('a German family reads their plan price in their own format', () => {
 // The English sentences are asserted as English, against the real en-US
 // catalogue: red until the catalogue merge for this change lands (see the top).
 describe('the same surfaces still read American money to an en-US reader', () => {
-  it('in the upgrade modal', () => {
-    const html = render('en-US', createElement(UpgradeModal, { open: true, onClose: () => {}, requiredLevel: 1 }));
-    for (const cents of [1204, 999, 11988, 33, 41]) expect(html).toContain(usd(cents));
-    expect(html).toMatch(priceWithSuffix(usd(1204), '/mo'));
-    expect(html).toMatch(priceWithSuffix(usd(999), '/mo'));
-    expectNoRawKey(html);
-  });
-
   it('on the trial paywall', () => {
     const html = render('en-US', createElement(TrialPaywallGate, {}));
     expect(html).toContain(`${usd(11988)}/yr`);

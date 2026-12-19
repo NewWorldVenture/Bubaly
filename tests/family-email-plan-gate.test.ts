@@ -21,12 +21,12 @@ type DB = SupabaseClient<Database>;
 const FAMILY = 'family-1';
 let db: ReturnType<typeof createInMemorySupabase<DB>>;
 
-function seedFamily(plan: string | null) {
+function seedFamily(plan: string | null, family: Record<string, unknown> = {}) {
   db = createInMemorySupabase<DB>({
     uniques: { family_inbox_messages: [['channel', 'provider_ref']] },
     defaults: { family_inbox_messages: { status: 'new', ai_handled: false } },
   });
-  db.seed('families', [{ id: FAMILY, name: 'Test household', timezone: 'UTC' }]);
+  db.seed('families', [{ id: FAMILY, name: 'Test household', timezone: 'UTC', ...family }]);
   db.seed('family_contact_channels', [{ family_id: FAMILY, email_local: 'household', ai_concierge_enabled: false }]);
   if (plan) db.seed('subscriptions', [{ family_id: FAMILY, plan, status: 'active' }]);
   state.db = db;
@@ -118,8 +118,10 @@ describe('family email is gated to Family+ in one place', () => {
   // the actual route and look at what it did.
   // ---------------------------------------------------------------------------
 
-  it('refuses an inbound message for a Free family, and files nothing', async () => {
-    seedFamily(null);
+  // One plan (Dec 2026): every family that may use Bubaly has every feature,
+  // so the line is "may use Bubaly", not a tier.
+  it('refuses an inbound message for a family whose trial ended unpaid, and files nothing', async () => {
+    seedFamily(null, { trial_ends_at: '2026-01-01T00:00:00Z' });
 
     const response = await deliver();
 
@@ -127,13 +129,17 @@ describe('family email is gated to Family+ in one place', () => {
     expect(db.table('family_inbox_messages')).toHaveLength(0);
   });
 
-  it('refuses a Basic family too — the line is Plus, not merely paid', async () => {
-    seedFamily('basic');
+  it.each([
+    ['a grandfathered family with no subscription', null],
+    ['a Basic family', 'basic'],
+  ])('files the message for %s too — one plan', async (_label, plan) => {
+    seedFamily(plan);
 
     const response = await deliver();
+    const body = await response.json();
 
-    expect(await response.json()).toMatchObject({ skipped: 'plan' });
-    expect(db.table('family_inbox_messages')).toHaveLength(0);
+    expect(body.skipped).toBeUndefined();
+    expect(db.table('family_inbox_messages')).toHaveLength(1);
   });
 
   it('files the message for a Family+ household', async () => {

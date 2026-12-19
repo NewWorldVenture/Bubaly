@@ -113,12 +113,14 @@ describe('past_due keeps the paid level while Stripe retries the renewal', () =>
   // ~5 days ago, inside the grace.
   beforeEach(() => family(EXPIRED, [{ plan: 'basic', status: 'past_due', current_period_end: fromNow(25) }]));
 
+  // One plan (Dec 2026): a family that may use Bubaly has every feature
+  // (level 2); the paid level is kept as the AI quota's level.
   it('does not lock the family behind the paywall', async () => {
-    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 1 });
+    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 2, allowanceLevel: 1 });
   });
 
-  it('keeps the paid level on the server-side gates', async () => {
-    expect(await resolveFamilyPlanLevel(fakeDb() as never, 'family-a')).toBe(1);
+  it('keeps every feature on the server-side gates', async () => {
+    expect(await resolveFamilyPlanLevel(fakeDb() as never, 'family-a')).toBe(2);
   });
 
   it('still locks once Stripe gives up (unpaid)', async () => {
@@ -142,9 +144,9 @@ describe('the past_due grace ends 14 days after the renewal that failed', () => 
       .toMatchObject({ allowed: false, reason: 'locked', code: 'trial_expired' });
   });
 
-  it('drops a grandfathered family to Free (not locked) once the grace lapses', async () => {
+  it('drops a grandfathered family to the unpaid AI quota (not locked, every feature) once the grace lapses', async () => {
     family(null, [{ plan: 'plus', status: 'past_due', current_period_end: fromNow(10) }]);
-    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 0 });
+    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 2, allowanceLevel: 0 });
   });
 
   it('does not give an annual plan a year of grace', async () => {

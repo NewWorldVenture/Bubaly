@@ -48,9 +48,10 @@ describe('chat with Bubaly on a phone (M-043)', () => {
     expect(send?.[0]).toContain('coarse:min-w-11');
   });
 
-  it('hides the quick-capture button on the chat screen on phones only', () => {
-    expect(capture).toContain("startsWith('/dashboard/assistant')");
-    expect(capture).toContain("'hidden lg:grid'");
+  // The redesign (#1325) goes further: the floating button is hidden on every
+  // phone screen, chat included, because the raised Bubaly tab replaces it.
+  it('hides the quick-capture button on phones, the chat screen included', () => {
+    expect(capture).toMatch(/className="app-fab [^"]*\bhidden\b[^"]*\blg:grid\b/);
   });
 });
 

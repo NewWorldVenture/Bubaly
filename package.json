@@ -30,6 +30,7 @@
     "lint": "eslint app pages components lib src held --ext .js,.jsx,.ts,.tsx --no-error-on-unmatched-pattern --max-warnings=15",
     "i18n:scan": "node scripts/i18n-scan.mjs --list app components",
     "i18n:gate": "node scripts/i18n-gate.mjs",
+    "preview:shoot": "node scripts/preview/shoot.mjs",
     "typecheck": "tsc --noEmit",
     "verify:oauth": "node scripts/verify-oauth-config.mjs",
     "env:registry": "node scripts/environment-registry.mjs",

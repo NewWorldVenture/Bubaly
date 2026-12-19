@@ -64,10 +64,15 @@ describe('chat with your own bot: what the screen shows', () => {
   });
 
   it('marks an unconfirmed send instead of sending it twice', () => {
+    // The transport is shared with the Bubaly Bot conversation
+    // (lib/bubaly-bot/personal-transport.ts); the screen only says it.
     const source = read('components/family-os/bot-chat.tsx');
-    expect(source).toContain("state: 'unconfirmed'");
+    const transport = read('lib/bubaly-bot/personal-transport.ts');
+    expect(source).toContain('usePersonalChat()');
+    expect(transport).toContain("state: 'unconfirmed'");
     expect(source).toContain("t('botChat.unconfirmed')");
     expect(source).not.toMatch(/\bdemo\b|fakeReply/i);
+    expect(transport).not.toMatch(/\bdemo\b|fakeReply/i);
   });
 });
 

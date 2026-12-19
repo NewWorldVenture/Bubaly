@@ -44,7 +44,9 @@ function seed() {
     { id: A, name: 'Household A', timezone: 'Europe/Berlin', trial_ends_at: null, closed_at: null },
     { id: B, name: 'Household B', timezone: 'America/New_York', trial_ends_at: null, closed_at: null },
     { id: CLOSED, name: 'Closed household', timezone: 'UTC', trial_ends_at: null, closed_at: '2026-10-01T00:00:00.000Z' },
-    { id: FREE, name: 'Free household', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): a grandfathered Free household has Autopilot too, so
+    // the household skipped is one whose trial ended unpaid.
+    { id: FREE, name: 'Lapsed household', timezone: 'UTC', trial_ends_at: '2026-01-01T00:00:00.000Z', closed_at: null },
   ]);
   db.seed('subscriptions', [
     { family_id: A, plan: 'plus', status: 'active' },

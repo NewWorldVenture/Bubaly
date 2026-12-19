@@ -164,7 +164,12 @@ test.describe('authenticated first-value journey', () => {
       await expect(page).toHaveURL(/\/dashboard$/);
     });
 
-    await page.getByRole('button', { name: 'Quick capture' }).click();
+    // Large screens have the floating Quick capture button; a phone opens it
+    // from the Ask Bubaly sheet (the raised centre tab), whose chip has the
+    // same name.
+    const captureButton = page.getByRole('button', { name: 'Quick capture', exact: true });
+    if (!(await captureButton.isVisible())) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
+    await captureButton.click();
     await page.getByLabel('Task').fill('Pack lunches for tomorrow');
     // Exact: the Ask Bubaly chips now include "Help us save money", whose
     // accessible name would otherwise match a substring search for Save.

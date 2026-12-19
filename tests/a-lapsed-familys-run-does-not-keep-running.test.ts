@@ -86,7 +86,7 @@ beforeEach(() => {
     { id: PAID, name: 'Paid', timezone: 'UTC', trial_ends_at: null, closed_at: null },
     // A five-day trial that ended unpaid.
     { id: LAPSED, name: 'Lapsed', timezone: 'UTC', trial_ends_at: new Date(NOW - 86_400_000).toISOString(), closed_at: null },
-    // Free: below Ask Bubaly's Family Basic tier.
+    // Free (grandfathered, no trial clock). One plan (Dec 2026): it has Ask Bubaly too.
     { id: FREE, name: 'Free', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('subscriptions', [{ id: 'sub-paid', family_id: PAID, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z' }]);
@@ -103,9 +103,9 @@ describe('the ai-runs cron', () => {
     const body = await res.json();
 
     expect(res.status).toBe(200);
-    expect(h.executed).toEqual(['run-paid']);
-    expect(body).toMatchObject({ executed: 1, deferredUnentitled: 2 });
-    for (const id of ['run-lapsed', 'run-free']) {
+    expect([...h.executed].sort()).toEqual(['run-free', 'run-paid']);
+    expect(body).toMatchObject({ executed: 2, deferredUnentitled: 1 });
+    for (const id of ['run-lapsed']) {
       // Put back, not cancelled: subscribing again picks the run up.
       expect(row(id)).toMatchObject({ state: 'ready', lease_owner: null, lease_expires_at: null });
       expect(Date.parse(String(row(id).run_after))).toBeGreaterThanOrEqual(NOW + 23 * 60 * 60_000);

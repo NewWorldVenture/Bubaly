@@ -54,8 +54,11 @@ vi.mock('@/lib/ai/provider', () => ({
 const { POST: savings } = await import('@/app/api/ai/savings/route');
 
 type DB = SupabaseClient<Database>;
-const FREE = 'family-free';
+// One plan (Dec 2026): no tier refuses a family that may use Bubaly, so the
+// family the gate refuses is one locked out of Bubaly (its trial ended unpaid).
+const FREE = 'family-lapsed';
 const PLUS = 'family-plus';
+const GRANDFATHERED = 'family-free';
 
 function failingSubscriptions(db: ReturnType<typeof createInMemorySupabase<DB>>): DB {
   const failing = () => {
@@ -82,9 +85,10 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   const db = createInMemorySupabase<DB>();
   db.seed('families', [
-    // Grandfathered Free (no trial), so the refusal is the plan tier's. A trial
-    // that ended unpaid is refused as trial_expired instead (locked-family test).
-    { id: FREE, name: 'Free household', trial_ends_at: null, closed_at: null },
+    // A trial that ended unpaid: refused as trial_expired. A grandfathered
+    // Free household (no trial clock) has every feature under one plan.
+    { id: FREE, name: 'Lapsed household', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
+    { id: GRANDFATHERED, name: 'Free household', trial_ends_at: null, closed_at: null },
     { id: PLUS, name: 'Plus household', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
   ]);
   db.seed('subscriptions', [{ family_id: PLUS, plan: 'plus', status: 'active' }]);
@@ -92,14 +96,23 @@ beforeEach(() => {
 });
 
 describe('an AI endpoint refuses before it spends anything', () => {
-  it('answers 403 for a family below the tier, and never reaches the rate limiter', async () => {
+  it('answers 403 for a family locked out of Bubaly, and never reaches the rate limiter', async () => {
     state.familyId = FREE;
 
     const response = await savings();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
+    expect(await response.json()).toMatchObject({ code: 'trial_expired', needLevel: 1 });
     expect(limiter.enforce).not.toHaveBeenCalled();
+  });
+
+  it('one plan: lets a grandfathered Free family through to the work', async () => {
+    state.familyId = GRANDFATHERED;
+
+    const response = await savings();
+
+    expect(response.status).not.toBe(403);
+    expect(limiter.enforce).toHaveBeenCalled();
   });
 
   it('lets an entitled family through to the work', async () => {

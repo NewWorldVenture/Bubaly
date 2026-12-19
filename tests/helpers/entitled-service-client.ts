@@ -13,15 +13,18 @@ import type { Database } from '@/lib/database.types';
  * correctly answers 503.
  *
  * The plan is SEEDED rather than the gate mocked away, so these tests keep
- * exercising the real entitlement path. Hand it a lower plan to watch a route
- * refuse.
+ * exercising the real entitlement path. One plan (Dec 2026) gives every
+ * family that may use Bubaly every feature, so a lower plan no longer makes a
+ * route refuse: hand it 'lapsed' (a trial that ended unpaid, no subscription)
+ * to watch a route refuse a family locked out of Bubaly.
  */
 export function entitledServiceClient(plan = 'plus'): SupabaseClient<Database> {
+  const lapsed = plan === 'lapsed';
   const resultFor = (table: string) =>
     table === 'subscriptions'
-      ? { data: [{ plan, status: 'active' }], error: null }
+      ? { data: lapsed ? [] : [{ plan, status: 'active' }], error: null }
       : table === 'families'
-        ? { data: { trial_ends_at: null, closed_at: null }, error: null }
+        ? { data: { trial_ends_at: lapsed ? '2026-01-01T00:00:00Z' : null, closed_at: null }, error: null }
         : { data: null, error: null };
 
   const from = (table: string) => {

@@ -84,9 +84,11 @@ export function CardFrame({ icon: Icon, tone = 'brand', title, subtitle, href, h
 /** A dotted list row used by several kinds — one line per thing, with an optional right-aligned detail. */
 export function CardRow({ label, detail, muted = false, done = false, className }: { label: ReactNode; detail?: ReactNode; muted?: boolean; done?: boolean; className?: string }) {
   return (
-    <li className={cn('flex items-baseline justify-between gap-3 py-1 text-sm', className)}>
-      <span className={cn('min-w-0 truncate', muted && 'text-muted', done && 'line-through text-muted')}>{label}</span>
-      {detail !== undefined && detail !== null && <span className="shrink-0 text-xs text-muted">{detail}</span>}
+    // Phones stack the detail under the label, so a name and a time on the
+    // right do not cut the label to a few words; wider screens keep one line.
+    <li className={cn('flex flex-col gap-0.5 py-1 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-3', className)}>
+      <span className={cn('min-w-0 break-words sm:truncate', muted && 'text-muted', done && 'line-through text-muted')}>{label}</span>
+      {detail !== undefined && detail !== null && <span className="text-xs text-muted sm:shrink-0">{detail}</span>}
     </li>
   );
 }

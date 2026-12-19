@@ -5,12 +5,15 @@ import { IntentLink } from '@/components/ui/intent-link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, useTransition, useRef, useCallback } from 'react';
 import { useDismissOnEscape } from '@/lib/hooks/use-dismiss-on-escape';
-import { ChevronDown, Check, Gift, Home, Lock, LogOut, Menu, Plus, Search, Settings as SettingsIcon, ShieldCheck, UserCog, X } from 'lucide-react';
+import { ChevronDown, Check, Ellipsis, Gift, Home, LogOut, Plus, Settings as SettingsIcon, ShieldCheck, Sparkles, UserCog, X } from 'lucide-react';
 import { Logo, LogoMark } from '@/components/brand/logo';
 import { Avatar } from '@/components/ui/avatar';
-import { APP_NAV_GROUPS, MOBILE_TABS, CAPTURE_TAB_INDEX, type NavItem } from '@/lib/constants/navigation';
+import { APP_NAV_GROUPS, type NavItem } from '@/lib/constants/navigation';
+import { SHELL_MOBILE_TABS, shellLabel } from '@/lib/navigation/shell-nav';
+import { useAskBubaly } from '@/components/bubaly-bot/ask-bubaly-provider';
+import { BubalyMark } from '@/components/bubaly-bot/bubaly-mark';
 import { isManager, roleLabel } from '@/lib/constants/roles';
-import { tierLabelForLevel } from '@/lib/constants/plans';
+import { ONE_PLAN_LABEL } from '@/lib/constants/plans';
 import { DASHBOARD_VIEWS, dashboardLabel, dashboardIcon, isDashboardView, type DashboardView } from '@/lib/constants/dashboards';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -24,7 +27,6 @@ import { FreeTierSidebar } from './free-tier-sidebar';
 import { LanguageBar } from '@/components/i18n/language-picker';
 import { NotificationBell } from './notification-bell';
 import { BlogLauncher } from './blog-launcher';
-import { UpgradeModal } from './upgrade-modal';
 import { QuickCapture } from './quick-capture';
 import { OfflineBanner } from './offline-banner';
 import { SignOutButton } from '@/components/auth/sign-out-button';
@@ -35,40 +37,36 @@ import { CommandBar } from './command-bar';
 import { RoleDensity } from './role-density';
 import { setActiveFamilyAction } from '@/app/(app)/actions';
 import { navLabel } from '@/lib/i18n/nav-label';
-import { stageAssistantHandoff } from '@/lib/ai/prefill';
 
-/** Desktop top-bar search. Submitting hands the query to the AI Assistant as an
- *  in-app hand-off (lib/ai/prefill.ts), which the assistant sends on arrival,
- *  so "Ask anything…" is a real entry point, not decoration. */
-function HeaderSearch() {
+/** The top bar's one entry point: "Ask Bubaly or search…". It opens the Ask
+ *  Bubaly sheet (or, on Bubaly's home, focuses the composer already there),
+ *  the same as Ctrl/Cmd+K. The navigation search that used to live here is one
+ *  tap away inside the sheet ("Search pages") and on the "/" key. */
+function AskBubalyBar() {
   const t = useTranslations();
-  const router = useRouter();
-  const [q, setQ] = useState('');
-
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const query = q.trim();
-    if (!query) return;
-    setQ('');
-    router.push(stageAssistantHandoff(query));
-  }
+  const { open, isOpen } = useAskBubaly();
+  // The shortcut hint names the key this keyboard has. Read after mount, so the
+  // server's render (always "Ctrl K") and the first client render agree.
+  const [mac, setMac] = useState(false);
+  useEffect(() => {
+    if (typeof navigator !== 'undefined') setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
+  }, []);
 
   return (
-    <form
-      onSubmit={submit}
-      role="search"
-      className="hidden h-10 w-full max-w-[320px] items-center gap-2 rounded-xl border border-border bg-surface/40 px-3 text-muted focus-within:border-brand md:flex lg:max-w-[360px] xl:h-12 xl:gap-3 xl:px-4"
+    <button
+      type="button"
+      onClick={() => open()}
+      aria-haspopup="dialog"
+      aria-expanded={isOpen}
+      aria-keyshortcuts="Control+K Meta+K"
+      className="hidden h-10 w-full max-w-[380px] items-center gap-2.5 rounded-full border border-border/70 bg-surface/40 pl-1.5 pr-2 text-left text-sm text-muted transition hover:border-brand/40 hover:bg-surface/70 hover:text-fg focus-ring md:flex lg:max-w-[440px] xl:h-11"
     >
-      <Search className="h-4 w-4 shrink-0" />
-      <input
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        enterKeyHint="search"
-        aria-label={t('shell.askAssistant')}
-        className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted"
-        placeholder={t('shell.askPlaceholder')}
-      />
-    </form>
+      <BubalyMark size="sm" still />
+      <span className="min-w-0 flex-1 truncate">{t('bubalyShell.askOrSearch')}</span>
+      <kbd className="hidden shrink-0 rounded-md border border-border/80 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted lg:inline">
+        {mac ? '⌘K' : 'Ctrl K'}
+      </kbd>
+    </button>
   );
 }
 
@@ -83,7 +81,7 @@ async function makeFamilyActive(familyId: string, fallback: string): Promise<voi
 
 function FamilySwitcher() {
   const t = useTranslations();
-  const { family, families, role, planLevel } = useApp();
+  const { family, families, role } = useApp();
   const [open, setOpen] = useState(false);
   useDismissOnEscape(open, () => setOpen(false));
   const [pending, startTransition] = useTransition();
@@ -110,7 +108,7 @@ function FamilySwitcher() {
         <Avatar name={family.name} size={32} className="rounded-lg" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{family.name}</p>
-          <p className="truncate text-xs text-muted">{roleLabel(t, role)} / {tierLabelForLevel(planLevel)}</p>
+          <p className="truncate text-xs text-muted">{roleLabel(t, role)} / {ONE_PLAN_LABEL}</p>
         </div>
         <ChevronDown className="h-4 w-4 text-muted" />
       </button>
@@ -309,17 +307,17 @@ function SidebarDashboardLinks() {
   );
 }
 
-/** Grouped, plan-gated sidebar navigation. */
-function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
+/** Grouped sidebar navigation (no plan locks: one plan includes everything). */
+function SidebarNav() {
   const t = useTranslations();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
   return (
     <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-4 xl:px-4">
       {/* AI Assistant — pinned at the very top */}
       <AiAssistantNavButton />
       {APP_NAV_GROUPS.map((group) => {
-        const resolved = resolveItems(group.items, featureTiers, planLevel, isSuperAdmin, manager, role === 'guest');
+        const resolved = resolveItems(group.items, featureTiers, isSuperAdmin, manager, role === 'guest');
         const isSuggested = group.title === 'Suggested';
         // Drop a group whose every feature is Off (the Suggested group always
         // keeps the two dashboard links, so it never disappears).
@@ -332,14 +330,14 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
             {isSuggested && <SidebarDashboardLinks />}
             {group.layout === 'grid' ? (
               <div className="grid grid-cols-2 gap-1">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="grid" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="grid" />
                 ))}
               </div>
             ) : (
               <div className="space-y-0.5">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="list" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="list" />
                 ))}
               </div>
             )}
@@ -354,24 +352,41 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
  *  Every account — free, paid, and super-admin — gets the SAME curated,
  *  customizable accordion sidebar so the left navigation is identical for
  *  everyone (super-admins still reach /admin via the top-bar account menu). */
-function SidebarBody({ onLocked }: { onLocked: (item: NavItem) => void }) {
-  return <FreeTierSidebar onLocked={onLocked} />;
+function SidebarBody({ moreDefaultOpen }: { moreDefaultOpen?: boolean }) {
+  return <FreeTierSidebar moreDefaultOpen={moreDefaultOpen} />;
 }
+
+/** The tabs drawn left of the raised Bubaly button; the rest go to its right. */
+const LEFT_TABS = new Set(['/home', '/dashboard/calendar']);
+
+/** One bottom tab: icon over a 12px label, at least 44px tall. */
+const TAB_CLASS = 'relative flex min-h-11 flex-1 flex-col items-center justify-end gap-0.5 pb-1 pt-2 text-xs font-medium transition';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
-  const [upgradeFor, setUpgradeFor] = useState<NavItem | null>(null);
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   // On marketplace routes the left rail becomes the Marketplace rail (the design's
   // AI-first marketplace), replacing the global nav BODY — the Bubaly logo + top
   // header stay, so there's ONE rail, not two.
   const onMarketplace = pathname === '/marketplace' || pathname.startsWith('/marketplace/');
-  const mobileTabs = resolveItems(MOBILE_TABS, featureTiers, planLevel, isSuperAdmin, isManager(role), role === 'guest');
-  const upgradeLevel: 1 | 2 = upgradeFor
-    ? (featureTiers[upgradeFor.href] === 'plus' ? 2 : 1)
-    : 1;
+  const askBubaly = useAskBubaly();
+  // Phone tab bar: Home, Calendar | raised Bubaly | Lists, More. A tab whose
+  // feature is Off drops out; the Bubaly button and More are always there.
+  const mobileTabs = resolveItems(SHELL_MOBILE_TABS, featureTiers, isSuperAdmin, isManager(role), role === 'guest');
+  const leftTabs = mobileTabs.filter(({ item }) => LEFT_TABS.has(item.href));
+  const rightTabs = mobileTabs.filter(({ item }) => !LEFT_TABS.has(item.href));
+  function renderTab({ item }: { item: NavItem }) {
+    const active = isActive(pathname, item.href);
+    const tabClass = cn(TAB_CLASS, active ? 'text-brand-text' : 'text-muted');
+    return (
+      <IntentLink key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={tabClass}>
+        <item.icon className={cn('h-6 w-6', active && 'scale-110 motion-reduce:transform-none')} />
+        {shellLabel(t, item)}
+      </IntentLink>
+    );
+  }
 
   // Close the mobile nav drawer whenever the route changes.
   useEffect(() => { setMobileNavOpen(false); }, [pathname]);
@@ -389,12 +404,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <RoleDensity />
     <div className="min-h-dvh bg-bg text-fg lg:flex">
       <SkipLink />
-      {/* Desktop sidebar — global nav, or the Marketplace rail on /marketplace */}
-      <aside className="hidden w-sidebar shrink-0 flex-col border-r border-border/60 bg-surface/30 lg:flex">
+      {/* Desktop sidebar — global nav, or the Marketplace rail on /marketplace.
+          Sticky and one screen tall, so it stays put while a long page
+          scrolls; its nav scrolls inside it. */}
+      <aside className="hidden w-sidebar shrink-0 flex-col border-r border-border/60 bg-surface/30 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:self-start">
         <div className="px-5 py-5 xl:px-7 xl:py-7">
           <Logo href="/home" markVariant="home" />
         </div>
-        {onMarketplace ? <MarketplaceNav /> : <SidebarBody onLocked={setUpgradeFor} />}
+        {onMarketplace ? <MarketplaceNav /> : <SidebarBody />}
       </aside>
 
       {/* Main column */}
@@ -403,21 +420,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Top bar — .app-topbar bakes in safe-area top + horizontal insets so
             it never sits under the Dynamic Island / notch (black-translucent). */}
         <header className="app-topbar sticky top-0 z-30 flex items-center gap-3 border-b border-border/60 bg-bg/85 backdrop-blur-xl sm:gap-5">
-          <button
-            type="button"
-            onClick={() => setMobileNavOpen(true)}
-            aria-label={t('nav.openMenu')}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-fg transition hover:bg-elevated lg:hidden coarse:min-h-11 coarse:min-w-11"
-          >
-            <Menu className="h-6 w-6" />
-          </button>
+          {/* The phone's menu is the More tab in the bottom bar; the top bar
+              keeps only the logo, Ask Bubaly and the account cluster. */}
           <IntentLink href="/home" aria-label={t('nav.home')} className="lg:hidden">
             <LogoMark className="h-8 w-14 sm:h-9 sm:w-16" variant="home" />
           </IntentLink>
-          <div className="flex-1" />
-          <HeaderSearch />
-          {/* Nudge the search bar left of the action cluster for breathing room. */}
-          <div className="hidden md:block md:w-4 lg:w-10" aria-hidden />
+          <div className="flex min-w-0 flex-1 justify-center md:px-4">
+            <AskBubalyBar />
+          </div>
           <BlogLauncher />
           <IntentLink href="/feedback" aria-label={t('shell.shareIdea')} title={t('shell.shareIdea')} className="hidden h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-elevated hover:text-fg md:inline-flex coarse:min-h-11 coarse:min-w-11">
             <Gift className="h-5 w-5" />
@@ -441,10 +451,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <CommandBar />
       <AIOrb />
 
-      {/* Mobile nav drawer — the full sidebar (curated nav + Shortcuts + All
-          Services, or the full catalog for paid/super-admin) on a slide-over, so
-          mobile reaches everything beyond the 5 bottom tabs. Mobile-first parity
-          with desktop. Closes on navigation (route-change effect above). */}
+      {/* Mobile nav drawer, opened by the More tab — the full sidebar (Bubaly,
+          the everyday set, More already open, All Services) on a slide-over, so
+          a phone reaches everything beyond the bottom tabs. Closes on
+          navigation (route-change effect above). */}
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="overlay-scrim absolute inset-0 backdrop-blur-sm animate-fade-in" onClick={() => setMobileNavOpen(false)} aria-hidden />
@@ -470,66 +480,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             {onMarketplace
               ? <MarketplaceNav />
-              : <SidebarBody onLocked={(item) => { setMobileNavOpen(false); setUpgradeFor(item); }} />}
+              : <SidebarBody moreDefaultOpen />}
           </div>
         </div>
       )}
 
-      {/* Mobile bottom tabs — 5-tab AI-first nav. safe-bottom clears the home
-          indicator; safe-x keeps the end tabs off a landscape notch. */}
+      {/* Mobile bottom tabs: Home, Calendar | raised Bubaly | Lists, More.
+          safe-bottom clears the home indicator; safe-x keeps the end tabs off a
+          landscape notch. */}
       <nav className="safe-bottom safe-x fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-bg/90 backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-lg items-end justify-around px-1">
-          {mobileTabs.map(({ item, locked }) => {
-            // By destination, not position: a tab before it that is switched Off
-            // shifts every index, and the next tab along would be drawn (and
-            // announced) as Capture.
-            const isCapture = item.href === MOBILE_TABS[CAPTURE_TAB_INDEX].href;
-            const active = !locked && isActive(pathname, item.href);
-
-            if (isCapture) {
-              // Raised center FAB-style Capture button
-              return (
-                <IntentLink
-                  key={item.href}
-                  href={item.href}
-                  aria-label={t('shell.capture')}
-                  className="relative -mt-5 flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full bg-brand shadow-lg shadow-brand/30 text-white transition hover:scale-105 active:scale-95"
-                >
-                  <item.icon className="h-6 w-6" />
-                </IntentLink>
-              );
-            }
-
-            const tabClass = cn(
-              'relative flex flex-1 flex-col items-center gap-0.5 pb-1 pt-2 text-[11px] font-medium transition',
-              locked ? 'text-muted' : active ? 'text-brand-text' : 'text-muted',
-            );
-            const inner = (
-              <>
-                <item.icon className={cn('h-6 w-6', active && 'scale-110')} />
-                {navLabel(t, item.label)}
-                {locked && <Lock className="absolute right-1/2 top-1.5 h-3 w-3 translate-x-3" />}
-              </>
-            );
-            return locked ? (
-              <button key={item.href} type="button" onClick={() => setUpgradeFor(item)} className={tabClass}>
-                {inner}
-              </button>
-            ) : (
-              <IntentLink key={item.href} href={item.href} className={tabClass}>
-                {inner}
-              </IntentLink>
-            );
-          })}
+          {leftTabs.map(renderTab)}
+          {/* The centre: ask Bubaly from anywhere (on Bubaly's home it focuses
+              the composer there). Replaces the floating orb and capture buttons
+              on phones; capture is one tap inside the sheet. */}
+          <button
+            type="button"
+            onClick={() => askBubaly.open()}
+            aria-label={t('bubalyShell.askBubaly')}
+            aria-haspopup="dialog"
+            aria-expanded={askBubaly.isOpen}
+            className="relative -mt-5 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-brand text-white shadow-lg shadow-brand/30 ring-4 ring-bg transition hover:scale-105 active:scale-95 focus-ring motion-reduce:transform-none"
+          >
+            <Sparkles className="h-6 w-6" />
+          </button>
+          {rightTabs.map(renderTab)}
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={mobileNavOpen}
+            className={cn(TAB_CLASS, mobileNavOpen ? 'text-brand-text' : 'text-muted')}
+          >
+            <Ellipsis className="h-6 w-6" />
+            {t('bubalyShell.nav.more')}
+          </button>
         </div>
       </nav>
-
-      <UpgradeModal
-        open={upgradeFor !== null}
-        onClose={() => setUpgradeFor(null)}
-        featureLabel={upgradeFor ? navLabel(t, upgradeFor.label) : undefined}
-        requiredLevel={upgradeLevel}
-      />
     </div>
     </>
   );

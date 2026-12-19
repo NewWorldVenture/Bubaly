@@ -63,7 +63,9 @@ const lapses = [
     db.replace('subscriptions', []);
     Object.assign(db.table('families')[0], { trial_ends_at: new Date(NOW.getTime() - DAY_MS).toISOString() });
   }],
-  ['on Free', () => { db.replace('subscriptions', []); }],
+  // One plan (Dec 2026): a grandfathered Free family has Ask Bubaly too, so
+  // "on Free" is no longer a way to lose it; an admin's Off switch is.
+  ['whose Ask Bubaly an admin switched Off', () => { db.seed('app_settings', [{ key: 'feature_tiers', value: { 'ai-requests': 'off' } }]); }],
 ] as const;
 
 beforeEach(async () => {

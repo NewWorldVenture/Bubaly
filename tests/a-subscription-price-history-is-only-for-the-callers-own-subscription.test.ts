@@ -43,7 +43,8 @@ const SOURCE_TABLES = ['transactions', 'subscriptions_tracked', 'financial_accou
 function build(userId: string | null, opts: { plan?: string | null; tiers?: Record<string, string>; noteA?: string | null } = {}) {
   const db = createInMemorySupabase({ userId, rpc: { is_super_admin: () => false } });
   db.seed('families', [
-    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): 'lapsed' is a trial that ended unpaid, the only family a tier gate now refuses.
+    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: opts.plan === 'lapsed' ? '2026-01-01T00:00:00Z' : null, closed_at: null },
     { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('family_members', [
@@ -141,8 +142,8 @@ describe('GET /api/subscriptions/price-history over a two-household database', (
     expect(ids.sort()).toEqual(['txn-a-0', 'txn-a-1', 'txn-a-2']);
   });
 
-  it('API-95D8CD8A9A26 a family below the subscription-tracking tier is refused 403 before the subscription is read', async () => {
-    const db = build(userOf('parent'), { plan: null });
+  it('API-95D8CD8A9A26 a family whose trial ended unpaid is refused 403 before the subscription is read', async () => {
+    const db = build(userOf('parent'), { plan: 'lapsed' });
     const response = await get(SUB_A);
     expect(response.status).toBe(403);
     expect((await response.json()).code).toBe('plan_required');
