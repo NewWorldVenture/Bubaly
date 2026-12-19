@@ -151,4 +151,50 @@ describe('the theme toggle', () => {
     expect(classes).toContain('rounded-full');
     expect(classes).toContain('focus-ring');
   });
+
+  it('a browser that blocks site storage still gets a working button: the page renders and a tap changes the theme for this visit', async () => {
+    // Chrome with "block all cookies" throws a SecurityError on touching
+    // localStorage at all; the pre-paint script already survives that.
+    vi.unstubAllGlobals();
+    vi.stubGlobal('window', { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
+    vi.stubGlobal('document', {
+      documentElement: {
+        classList: { add: (c: string) => rootClasses.add(c), remove: (...cs: string[]) => cs.forEach((c) => rootClasses.delete(c)) },
+        style: rootStyle,
+      },
+    });
+    let touched = 0;
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() { touched += 1; throw new DOMException('The operation is insecure.', 'SecurityError'); },
+    });
+    try {
+      let tree = screen();
+      expect(touched).toBeGreaterThan(0);
+      expect(icons(tree)).toEqual([Moon]);
+
+      await click(byName(tree, 'Switch to light mode', 'button'));
+      expect([...rootClasses]).toEqual(['light']);
+      expect(rootStyle.colorScheme).toBe('light');
+      tree = screen();
+      expect(icons(tree)).toEqual([Sun]);
+
+      await click(byName(tree, 'Switch to dark mode', 'button'));
+      expect([...rootClasses]).toEqual(['dark']);
+      expect(byName(screen(), 'Switch to light mode', 'button')).toBeTruthy();
+    } finally {
+      Reflect.deleteProperty(globalThis, 'localStorage');
+    }
+  });
+
+  it('a browser whose storage is full still switches the theme on a tap', async () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => { throw new DOMException('The quota has been exceeded.', 'QuotaExceededError'); },
+    });
+    await click(byName(screen(), 'Switch to light mode', 'button'));
+    expect([...rootClasses]).toEqual(['light']);
+    expect(rootStyle.colorScheme).toBe('light');
+    expect(byName(screen(), 'Switch to dark mode', 'button')).toBeTruthy();
+  });
 });
