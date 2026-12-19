@@ -89,7 +89,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
     <div className="rounded-2xl border border-danger/30 bg-danger/5 px-5 py-6 text-center">
       <p className="text-sm text-danger">{message}</p>
       {onRetry && (
-        <button onClick={onRetry} className="mt-3 text-sm font-medium underline">{t('states.tryAgain')}</button>
+        <button type="button" onClick={onRetry} className="mt-3 text-sm font-medium underline">{t('states.tryAgain')}</button>
       )}
     </div>
   );

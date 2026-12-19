@@ -33,7 +33,8 @@ export function TierFeaturesClient({ resolved }: { resolved: Record<string, Feat
       setBusyKey(null);
       if (!res.ok) {
         setState((s) => ({ ...s, [key]: prev }));
-        error(t('tierFeaturesClient.couldNotUpdateAdminOnly'));
+        // The action names why (step-up, a concurrent edit, a failed save).
+        error(res.error || t('tierFeaturesClient.couldNotUpdateAdminOnly'));
       } else {
         success(t('tierFeatures.savedPricingUpdated'));
       }
@@ -44,7 +45,7 @@ export function TierFeaturesClient({ resolved }: { resolved: Record<string, Feat
     if (!confirm(t('tierFeaturesClient.resetEveryFeatureBackTo'))) return;
     startTransition(async () => {
       const res = await resetFeatureTiersAction();
-      if (res.ok) { window.location.reload(); } else { error(t('tierFeaturesClient.couldNotReset')); }
+      if (res.ok) { window.location.reload(); } else { error(res.error || t('tierFeaturesClient.couldNotReset')); }
     });
   }
 

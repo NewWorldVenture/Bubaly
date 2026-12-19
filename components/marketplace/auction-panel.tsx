@@ -10,6 +10,7 @@ import { Gavel, Clock, ShieldCheck, Zap, Loader2, TrendingUp, Flame } from 'luci
 import { createClient } from '@/lib/supabase/client';
 import { settleAll } from '@/lib/supabase/settle';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import {
   auctionStatus, isLive, timeLeft, minNextBidCents, quickBidLadder, buyNowClosedByBids,
@@ -44,6 +45,7 @@ export function AuctionPanel({
   const unit = useMoneyUnit();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [pending, startTransition] = useTransition();
   const [a, setA] = useState(initial);
   const [bids, setBids] = useState<Bid[]>(initialBids);
@@ -112,12 +114,24 @@ export function AuctionPanel({
     });
   }
 
-  function buyNow() {
-    if (isOwner) return;
+  // Buy-It-Now ends the auction and creates the order at once, so one tap
+  // asks first. After it the panel re-reads the listing: `a` is state seeded
+  // from the page's props, and the realtime channel hears bids only, so
+  // without the re-read the box kept offering the auction it had just ended.
+  async function buyNow() {
+    if (isOwner || a.buyNowCents == null) return;
+    const ok = await askConfirm({
+      title: tr('auctionPanel.buyNowQ', { amount: money(a.buyNowCents) }),
+      body: tr('auctionPanel.buyNowBody'),
+      confirmLabel: tr('auctionPanel.buyNow'),
+      destructive: false,
+    });
+    if (!ok) return;
     startTransition(async () => {
       const res = await buyNowAction(listingId);
       if (!res.ok) { toastError(res.error); return; }
       success(tr('auctionPanel.boughtCheckYourOrdersTo'));
+      refetch.current();
       router.refresh();
     });
   }

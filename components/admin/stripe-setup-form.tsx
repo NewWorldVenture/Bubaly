@@ -40,8 +40,17 @@ export function StripeSetupForm({ initial }: { initial: StripeSetupInitial }) {
   async function testConnection() {
     setTesting(true);
     setTestResult(null);
-    const res = await testStripeConnectionAction();
-    setTesting(false);
+    // A call that never reaches the server (offline, a new deploy) must not
+    // leave the spinner running with nothing said.
+    let res: Awaited<ReturnType<typeof testStripeConnectionAction>>;
+    try {
+      res = await testStripeConnectionAction();
+    } catch {
+      setTestResult({ ok: false, text: t('actions.couldNotConnectToStripe') });
+      return;
+    } finally {
+      setTesting(false);
+    }
     if (!res.ok) { setTestResult({ ok: false, text: res.error }); return; }
     const d = res.data!;
     setTestResult({ ok: true, text: `Connected · ${d.livemode ? 'LIVE' : 'test'} mode · ${d.currencies} settlement currenc${d.currencies === 1 ? 'y' : 'ies'}` });
@@ -49,19 +58,30 @@ export function StripeSetupForm({ initial }: { initial: StripeSetupInitial }) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    const dollars = Number(feeDollars);
+    // A blank fee is not $0: Number('') is 0, and the required field cleared
+    // used to save a zero service fee without a word.
+    const dollars = feeDollars.trim() === '' ? NaN : Number(feeDollars);
     if (!Number.isFinite(dollars) || dollars < 0) { toastError(t('stripeSetupForm.enterAValidServiceFee')); return; }
     setSaving(true);
-    const res = await saveStripeSettingsAction({
-      enabled,
-      publishableKey: publishableKey || null,
-      secretKey: secretKey || null,         // blank = keep existing
-      webhookSecret: webhookSecret || null, // blank = keep existing
-      connectAccountId: connectAccountId || null,
-      serviceFeeCents: Math.round(dollars * 100),
-      serviceFeePriceId: feePriceId || null,
-    });
-    setSaving(false);
+    // A call that never reaches the server must not leave Save stuck on
+    // "Saving…" with nothing said.
+    let res: Awaited<ReturnType<typeof saveStripeSettingsAction>>;
+    try {
+      res = await saveStripeSettingsAction({
+        enabled,
+        publishableKey: publishableKey || null,
+        secretKey: secretKey || null,         // blank = keep existing
+        webhookSecret: webhookSecret || null, // blank = keep existing
+        connectAccountId: connectAccountId || null,
+        serviceFeeCents: Math.round(dollars * 100),
+        serviceFeePriceId: feePriceId || null,
+      });
+    } catch {
+      toastError(t('actions.couldNotSaveStripeSettings'));
+      return;
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(t('stripeSetupForm.stripeSetupSaved'));
     setSecretKey(''); setWebhookSecret('');

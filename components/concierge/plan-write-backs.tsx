@@ -51,7 +51,18 @@ export function PlanWriteBacks({ planId, plan }: { planId: string; plan: PlanFor
   const apply = (kind: WriteBackKind) => {
     setBusy(kind);
     startTransition(async () => {
-      const res = await applyConciergePlanAction(planId, [kind]);
+      // A call that never comes back (offline, a dropped connection, a server
+      // error) used to skip everything below: the button spun for good and the
+      // member was told nothing.
+      let res: Awaited<ReturnType<typeof applyConciergePlanAction>>;
+      try {
+        res = await applyConciergePlanAction(planId, [kind]);
+      } catch (cause) {
+        console.error('[concierge] plan write-back failed', cause);
+        setBusy(null);
+        toastError(t('actions.couldNotFinishApplyingPlan'));
+        return;
+      }
       setBusy(null);
       if (!res.ok) { toastError(res.error); return; }
       if (res.applied.length) {

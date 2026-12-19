@@ -29,8 +29,10 @@ export function AccidentClient({ vehicles, claimsPhone }: { vehicles: Vehicle[];
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ vehicleId: vehicleId || null, vehicleDesc: v ? vehicleLabel(v) : '', situation, injuries, hasInsurance: Boolean(claimsPhone) }),
       });
-      const data = await res.json();
-      if (!res.ok) setError(data.error ?? t('accidentClient.requestFailed'));
+      // A gateway timeout or proxy error answers with an HTML page: the request
+      // reached the server, so it is a failed request, not a network error.
+      const data = (await res.json().catch(() => null)) as { error?: string; text?: string } | null;
+      if (!res.ok || !data) setError(data?.error ?? t('accidentClient.requestFailed'));
       else setText(data.text ?? '');
     } catch { setError(t('accidentClient.networkError')); }
     finally { setBusy(false); }
@@ -53,7 +55,7 @@ export function AccidentClient({ vehicles, claimsPhone }: { vehicles: Vehicle[];
           <Field label={t('accidentClient.vehicle')}><Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}><option value="">—</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{vehicleLabel(v)}</option>)}</Select></Field>
           <label className="mt-7 flex items-center gap-2 text-sm"><input type="checkbox" checked={injuries} onChange={(e) => setInjuries(e.target.checked)} /> {t('accidentClient.someoneMayBeInjured')}</label>
         </div>
-        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>
+        <Field label={t('accidentClient.whatHappened')}><Textarea rows={4} maxLength={1500} value={situation} onChange={(e) => setSituation(e.target.value)} placeholder={t('accidentClient.eGRearEndedAtA')} /></Field>
         <Button onClick={run} loading={busy} disabled={!situation.trim()}><Stethoscope className="h-4 w-4" /> {t('accidentClient.getStepByStepHelp')}</Button>
         {error && <p className="mt-2 text-sm text-danger">{error}</p>}
       </Card>

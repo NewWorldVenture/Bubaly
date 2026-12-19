@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
@@ -36,8 +36,13 @@ export function AiInsight({ kind, params, label, className, variant = 'secondary
   const [loading, setLoading] = useState(false);
   const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
+  // Which request the modal is waiting on: a reply to an older one (the modal
+  // was closed and reopened while it ran) is dropped, not shown.
+  const request = useRef(0);
 
   async function run() {
+    const mine = ++request.current;
+    const current = () => request.current === mine;
     setLoading(true);
     setError('');
     setAnswer('');
@@ -47,17 +52,22 @@ export function AiInsight({ kind, params, label, className, variant = 'secondary
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ kind, params: params ?? {}, question: question.trim() || undefined }),
       });
-      const json = await res.json();
-      if (!res.ok) { setError(json.error || t('aiInsight.aiIsUnavailableRightNow')); return; }
+      // A gateway timeout or platform error page reached the server but is not
+      // JSON: that is the AI being unavailable, not the network failing.
+      const json = (await res.json().catch(() => null)) as { error?: string; text?: string } | null;
+      if (!current()) return;
+      if (!res.ok || !json) { setError(json?.error || t('aiInsight.aiIsUnavailableRightNow')); return; }
       setAnswer(json.text || '');
     } catch {
-      setError(t('aiInsight.networkErrorPleaseTryAgain'));
+      if (current()) setError(t('aiInsight.networkErrorPleaseTryAgain'));
     } finally {
-      setLoading(false);
+      if (current()) setLoading(false);
     }
   }
 
   function openModal() {
+    request.current++;
+    setLoading(false);
     setOpen(true);
     setAnswer('');
     setError('');

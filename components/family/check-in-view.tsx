@@ -76,6 +76,9 @@ export function CheckInView() {
     if (error) return toastError(describeDbError(error));
     success(t('checkInView.checkedIn'));
     setPlace(''); setNote('');
+    // safety_check_ins is not in the realtime publication, so nothing re-reads
+    // the feed on its own: without this the new check-in waits for a reload.
+    void refresh();
   }
 
   async function remove(c: CheckIn) {
@@ -89,6 +92,7 @@ export function CheckInView() {
       .eq('id', c.id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
+    else void refresh();
   }
 
   return (

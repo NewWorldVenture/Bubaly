@@ -29,6 +29,7 @@ export function DocumentLinkCapture({ initialUrl = '', messageId, candidates = [
   }, [owner]);
   const result = own ? selection.result : null;
   const locked = selection.busy || result?.ok || (result && !result.ok && result.saved);
+  const invalidTyped = !messageId && !result && selection.url !== '' && !canonicalDocumentUrl(selection.url);
   function choose(url: string) {
     if (!mounted.current || !own || current.current.owner !== owner || current.current.captureId !== selection.captureId) return;
     controller.current?.abort();
@@ -64,7 +65,9 @@ export function DocumentLinkCapture({ initialUrl = '', messageId, candidates = [
       </select>
       {candidates.length === 0 && <span className="mt-2 block text-muted">{t('documentLink.no_links')}</span>}
     </label> : <label className="block text-sm">{t('documentLink.url')}
-      <input className="mt-2 w-full rounded-xl border border-border bg-surface p-3" type="url" maxLength={2_000} value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)} />
+      <input className="mt-2 w-full rounded-xl border border-border bg-surface p-3" type="url" maxLength={2_000} value={selection.url} disabled={!!locked} onChange={(event) => choose(event.target.value)}
+        aria-invalid={invalidTyped || undefined} aria-describedby={invalidTyped ? 'document-link-url-hint' : undefined} />
+      {invalidTyped && <span id="document-link-url-hint" className="mt-2 block text-muted">{t('documentLink.invalid_url')}</span>}
     </label>}
     {result?.ok ? <div role="status" className="space-y-2">
       <p>{t('documentLink.saved')}</p>

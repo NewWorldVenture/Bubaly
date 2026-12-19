@@ -168,7 +168,10 @@ test.describe('authenticated first-value journey', () => {
     // from the Ask Bubaly sheet (the raised centre tab), whose chip has the
     // same name.
     const captureButton = page.getByRole('button', { name: 'Quick capture', exact: true });
-    if (!(await captureButton.isVisible())) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
+    // The width decides, not a glance at the page: a glance taken before the
+    // shell has drawn finds no button and then waits for a tab that a large
+    // screen never shows.
+    if ((page.viewportSize()?.width ?? 0) < 1024) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
     await captureButton.click();
     await page.getByLabel('Task').fill('Pack lunches for tomorrow');
     // Exact: the Ask Bubaly chips now include "Help us save money", whose

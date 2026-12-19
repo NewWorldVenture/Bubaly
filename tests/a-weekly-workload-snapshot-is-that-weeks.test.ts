@@ -18,6 +18,7 @@ vi.mock('react', async (original) => (await import('./helpers/hook-slots')).with
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
+vi.mock('@/components/app/app-context', () => ({ useApp: () => ({ ...h.app, role: h.role }) }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {}, push: () => {} }) }));
 vi.mock('@/lib/supabase/auth', () => ({
   requireUserContext: async () => ({

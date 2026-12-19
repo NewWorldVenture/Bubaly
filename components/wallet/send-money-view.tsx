@@ -97,7 +97,13 @@ export function SendMoneyView({ wallets, canManage }: { wallets: SendChild[]; ca
       {step === 'from' && (
         <div className="space-y-3 px-4">
           <p className="text-sm font-semibold text-muted">{t('sendMoney.fromWhichWallet')}</p>
-          {wallets.length < 2 ? (
+          {!canManage ? (
+            // sendMoneyAction refuses anyone but a parent or adult; say so here,
+            // not after the whole flow (or as "need at least 2 wallets").
+            <div role="status" className="rounded-2xl border border-border bg-surface/40 p-6 text-center text-sm text-muted">
+              {t('actions.onlyAParentGuardianCan18')}
+            </div>
+          ) : wallets.length < 2 ? (
             <div className="rounded-2xl border border-border bg-surface/40 p-6 text-center text-sm text-muted">
               {t('sendMoney.needAtLeast2ChildWallets')}
             </div>

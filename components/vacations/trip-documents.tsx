@@ -40,6 +40,8 @@ export function TripDocuments({ vacationId }: { vacationId: string }) {
         const k = lookup(DOC_KINDS, d.kind);
         const who = d.member_id ? members.get(d.member_id) : null;
         const warn = expiryWarning(d.expires_on);
+        // Only a web address becomes a link; anything else is shown as typed.
+        const fileHref = safeWebLink(d.file_url);
         return (
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -49,7 +51,9 @@ export function TripDocuments({ vacationId }: { vacationId: string }) {
             <p className="mt-0.5 text-xs text-muted">
               {[k.label, who?.display_name, d.number && `#${d.number}`, d.expires_on && `Expires ${fmtDate(d.expires_on)}`].filter(Boolean).join(' · ')}
             </p>
-            {d.file_url && <a href={safeWebLink(d.file_url) ?? undefined} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-brand-text hover:underline">{t('tripDocuments.openFile')}</a>}
+            {fileHref
+              ? <a href={fileHref} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-brand-text hover:underline">{t('tripDocuments.openFile')}</a>
+              : d.file_url && <p className="mt-1 break-all text-xs text-muted">{d.file_url}</p>}
           </div>
         );
       }}

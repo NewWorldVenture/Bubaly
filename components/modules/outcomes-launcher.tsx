@@ -43,7 +43,6 @@ export type OutcomePlan = { outcome: Outcome; steps: OutcomeStep[]; urgency: num
  * Only `plan` is work under way. See the render below.
  */
 type LaunchState =
-  | { status: 'idle' }
   | { status: 'filing'; outcomeId: OutcomeId }
   | { status: 'filed'; outcomeId: OutcomeId; outcome: AIRequestOutcomeKind; runId: string | null; redirect: string | null; summary: string }
   | { status: 'failed'; outcomeId: OutcomeId; error: string };
@@ -52,8 +51,12 @@ export function OutcomesLauncher({ plans, initialOutcomeId }: { plans: OutcomePl
   const t = useTranslations();
   const [selectedId, setSelectedId] = useState<OutcomeId>(initialOutcomeId && plans.some((plan) => plan.outcome.id === initialOutcomeId) ? initialOutcomeId : plans[0]?.outcome.id ?? 'run_today');
   const selected = plans.find((p) => p.outcome.id === selectedId) ?? plans[0];
-  const [launch, setLaunch] = useState<LaunchState>({ status: 'idle' });
-  const launchForSelected = launch.status !== 'idle' && launch.outcomeId === selectedId ? launch : null;
+  // One launch per outcome: a family can hand two outcomes to Bubaly at once,
+  // and the first to answer must not overwrite the other's in-flight state
+  // (re-enabling its button mid-request) or its result.
+  const [launches, setLaunches] = useState<Partial<Record<OutcomeId, LaunchState>>>({});
+  const launchForSelected = launches[selectedId] ?? null;
+  const setLaunch = (next: LaunchState) => setLaunches((all) => ({ ...all, [next.outcomeId]: next }));
 
   async function launchOutcome(id: OutcomeId) {
     setLaunch({ status: 'filing', outcomeId: id });

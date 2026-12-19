@@ -11,6 +11,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Button } from '@/components/ui/button';
 import { SkeletonList, ErrorState } from '@/components/ui/states';
 import { PageHeader } from '@/components/app/page-header';
@@ -60,6 +61,7 @@ export function PlanningModule({ tz }: { tz: string }) {
   const t = useTranslations();
   const { familyId } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   // The family's own day, resolved once per render. `lib/schedule/zoned.ts` is
   // used rather than the identical arithmetic in `lib/services/scope.ts`
   // because that one imports 'server-only' and this is a client component.
@@ -84,11 +86,23 @@ export function PlanningModule({ tz }: { tz: string }) {
   }, [steps]);
 
   const [generating, setGenerating] = useState(false);
+  // Neither prep table is in the realtime publication (lib/realtime/published-tables.ts),
+  // so no channel re-reads them: every write below re-reads what it changed, or
+  // the page keeps showing the old rows until a reload.
   async function generate() {
     setGenerating(true);
-    const res = await generatePrepPlansAction();
-    setGenerating(false);
+    let res: Awaited<ReturnType<typeof generatePrepPlansAction>>;
+    try {
+      res = await generatePrepPlansAction();
+    } catch {
+      // A dropped request used to leave both buttons on "Looking ahead…" for good.
+      toastError(t('planningModule.couldNotGenerate'));
+      return;
+    } finally {
+      setGenerating(false);
+    }
     if (!res.ok) { toastError(res.error ?? t('planningModule.couldNotGenerate')); return; }
+    await Promise.all([refreshPlans(), refreshSteps()]);
     if (res.plans === 0) { toastError(t('planningModule.nothingOnTheHorizonYet')); return; }
     success(res.plans === 1 ? t('planning.prepPlanReadyOne', { count: res.plans ?? 0 }) : t('planning.prepPlansReadyMany', { count: res.plans ?? 0 }));
   }
@@ -99,12 +113,20 @@ export function PlanningModule({ tz }: { tz: string }) {
     const { data: updated, error } = await sb.from('prep_plan_steps').update({ is_done: !step.is_done }).eq('id', step.id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved'));
+    else await refreshSteps();
   }
-  async function dismiss(planId: string) {
+  // A dismissed plan is never generated again and the page has no undo, so it asks first.
+  async function dismiss(plan: Plan) {
+    if (!(await askConfirm({
+      title: t('planningModule.dismissPlanQ', { name: plan.title }),
+      body: t('planningModule.dismissPlanBody'),
+      confirmLabel: t('planning.dismissPlan'),
+    }))) return;
     const sb = createClient();
-    const { data: updated2, error } = await sb.from('prep_plans').update({ status: 'dismissed' }).eq('id', planId).select('id');
+    const { data: updated2, error } = await sb.from('prep_plans').update({ status: 'dismissed' }).eq('id', plan.id).select('id');
     if (error) { toastError(describeDbError(error)); return; }
     if (wroteNoRows(updated2)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refreshPlans();
     success(t('planningModule.planDismissed'));
   }
 
@@ -149,7 +171,7 @@ export function PlanningModule({ tz }: { tz: string }) {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={cn('rounded-full border px-2 py-0.5 text-[10px]', URGENCY_STYLE[p.urgency] ?? URGENCY_STYLE.later)}>{URGENCY_KEY[p.urgency] ? t(URGENCY_KEY[p.urgency]) : p.urgency}</span>
-                    <button onClick={() => dismiss(p.id)} className="rounded-full p-1 text-muted hover:bg-muted/10" aria-label={t('planning.dismissPlan')}><X className="size-4" /></button>
+                    <button onClick={() => dismiss(p)} className="rounded-full p-1 text-muted hover:bg-muted/10" aria-label={t('planning.dismissPlan')}><X className="size-4" /></button>
                   </div>
                 </div>
                 {planSteps.length > 0 && (

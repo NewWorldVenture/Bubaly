@@ -54,8 +54,11 @@ export function OtpInput({
       if (next.length === length) onComplete?.(next);
       return;
     }
-    const next = setAt(index, d);
-    if (index < length - 1) focus(index + 1);
+    // The code has no gaps, so a digit typed into a box past the first empty
+    // one lands in the first empty box; focus follows the digit, not the click.
+    const at = Math.min(index, digits.length);
+    const next = setAt(at, d);
+    if (at < length - 1) focus(at + 1);
     if (next.length === length) onComplete?.(next);
   }
 

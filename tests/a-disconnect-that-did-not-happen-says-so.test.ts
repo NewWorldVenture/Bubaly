@@ -21,6 +21,7 @@ vi.mock('react', async (original) => (await import('./helpers/hook-slots')).with
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/i18n/use-format', () => ({ useHydrationSafeFormat: () => ({ fmtDateTime: (iso: string) => iso }) }));
+vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
 vi.mock('@/components/ui/badge', async () => (await import('./helpers/module-harness')).ui);
 // The server side of the button: the real action, its session and database.
 vi.mock('next/cache', () => ({ revalidatePath() {} }));

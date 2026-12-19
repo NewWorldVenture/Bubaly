@@ -132,7 +132,9 @@ test.describe('Ask Bubaly concierge loop', () => {
     const ask = page.getByRole('textbox', { name: 'How can I help your family?' });
     await expect(ask).toBeVisible();
     await ask.fill('Plan our week');
-    await page.getByRole('button', { name: 'Ask Bubaly' }).click();
+    // The hero bar's own button: the shell has others with this name (the
+    // orb, the raised tab, the sheet's title).
+    await page.locator('#main-content').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
 
     await expect(page).toHaveURL(RUN_PAGE, { timeout: 30_000 });
     const runUrl = page.url();

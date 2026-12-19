@@ -32,7 +32,8 @@ import { useLocale, usePlural, useTranslations } from '@/components/i18n/locale-
 import { explainTrustDecision, isAcceptedPolicy } from '@/lib/ai/explanation';
 import { TrustSharingSection } from '@/components/modules/trust-sharing-section';
 import type { LocaleCode } from '@/lib/i18n/locales';
-import { useFormat } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
+import { fromLocalInput } from '@/lib/time/local-input';
 import type { Format } from '@/lib/utils/format';
 
 // What a person reads for a grant's effect; the stored values stay identifiers.
@@ -377,6 +378,9 @@ function conditionSummary(c: Record<string, unknown>, tr: (key: string, params?:
   return parts.join(', ') || 'always';
 }
 
+/** The condition keys the policy form has a field for. Every other key is kept as stored. */
+const FORM_CONDITION_KEYS = ['maxAmountCents', 'minConfidence', 'timeStart', 'timeEnd'] as const;
+
 function PolicyModal({ policy, members, onClose, onSaved }: {
   policy: Policy | null; members: Member[]; onClose: () => void; onSaved: () => void;
 }) {
@@ -395,7 +399,15 @@ function PolicyModal({ policy, members, onClose, onSaved }: {
     const minConf = String(form.get('minConfidence') ?? '').trim();
     const timeStart = String(form.get('timeStart') ?? '').trim();
     const timeEnd = String(form.get('timeEnd') ?? '').trim();
-    const conditions: Record<string, unknown> = {};
+    // A window needs both ends. One alone used to be dropped without a word,
+    // and the policy saved as if it applied around the clock.
+    if (Boolean(timeStart) !== Boolean(timeEnd)) return toastError(tr('trustModule.pickBothTimes'));
+    // Start from what the policy already holds: conditions this form has no
+    // field for (`tags` and `source` on an Autopilot-accepted policy) must
+    // survive an edit, or a rule for one tool widens to its whole domain. Only
+    // the four keys the form edits are the form's to replace or clear.
+    const conditions: Record<string, unknown> = { ...c };
+    for (const key of FORM_CONDITION_KEYS) delete conditions[key];
     if (maxAmount) conditions.maxAmountCents = Math.round(parseFloat(maxAmount) * 100);
     if (minConf) conditions.minConfidence = Math.min(1, Math.max(0, parseFloat(minConf) / 100));
     if (timeStart && timeEnd) { conditions.timeStart = timeStart; conditions.timeEnd = timeEnd; }
@@ -669,6 +681,8 @@ function DelegationModal({ members, onClose, onSaved }: { members: Member[]; onC
   const { error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
   const [domains, setDomains] = useState<string[]>([]);
+  // The box is read on the family's wall clock, the one the list shows the expiry on (TIME-003).
+  const clock = useFamilyClock();
 
   function toggleDomain(d: string) {
     setDomains(prev => prev.includes(d) ? prev.filter(x => x !== d) : [...prev, d]);
@@ -685,7 +699,7 @@ function DelegationModal({ members, onClose, onSaved }: { members: Member[]; onC
     if (!fromMemberId || !toMemberId) return toastError(tr('trustModule.pickBothMembers'));
     if (!expiresAt) return toastError(tr('trustModule.pickAnExpiry'));
     setLoading(true);
-    const res = await createDelegationAction({ fromMemberId, toMemberId, domains, reason, expiresAt: new Date(expiresAt).toISOString() });
+    const res = await createDelegationAction({ fromMemberId, toMemberId, domains, reason, expiresAt: fromLocalInput(expiresAt, clock.timeZone) ?? new Date(expiresAt).toISOString() });
     setLoading(false);
     if (!res.ok) return toastError(res.error ?? tr('trustModule.couldNot.create'));
     onSaved();

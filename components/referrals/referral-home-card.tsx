@@ -24,7 +24,16 @@ export function ReferralHomeCard({ give, get }: { give: string; get: string }) {
 
   function dismiss() {
     startTransition(async () => {
-      const res = await dismissReferralHomeCardAction();
+      // A request that fails outright (a dropped connection) would otherwise
+      // escape the transition to the error boundary and replace all of Home.
+      let res: Awaited<ReturnType<typeof dismissReferralHomeCardAction>>;
+      try {
+        res = await dismissReferralHomeCardAction();
+      } catch (err) {
+        console.error('[referrals/home-card] dismiss failed', err);
+        toastError(t('referralActions.couldNotSaveYourPreference'));
+        return;
+      }
       if (res.ok) setHidden(true);
       else toastError(res.reason);
     });

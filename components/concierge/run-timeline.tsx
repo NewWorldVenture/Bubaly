@@ -250,7 +250,7 @@ export function RunTimeline({ view, showActivity, stepSources }: { view: RunView
       {showActivity && activity.length > 0 && (
         <details className="rounded-2xl border border-border bg-surface/40">
           <summary className="flex min-h-11 cursor-pointer select-none items-center gap-2 px-4 text-sm font-medium text-fg focus-ring">
-            <Clock className="h-4 w-4 text-muted" aria-hidden /> {t('runTimeline.activity')}{activity.length})
+            <Clock className="h-4 w-4 text-muted" aria-hidden /> {t('runTimeline.activityCount', { count: activity.length })}
           </summary>
           <ol className="space-y-2 border-t border-border px-4 py-3" aria-label={t('runTimeline.activity')}>
             {activity.map((e) => (

@@ -99,8 +99,18 @@ export function TrialPaywallGate({ trialEndsAt, children }: { trialEndsAt?: stri
   // The close the family already confirmed: a retry after the code does not ask twice.
   async function closeConfirmed() {
     setBusy('close');
-    const res = await closeAccountAction();
-    setBusy(null);
+    // A close that never answers (network drop, failed server action) must not
+    // leave `busy` set: that held Close account disabled and turned every plan's
+    // Choose into a silent no-op, with nothing said, so the paywall was stuck.
+    let res: Awaited<ReturnType<typeof closeAccountAction>>;
+    try {
+      res = await closeAccountAction();
+    } catch {
+      toastError(t('account.couldNotCloseTheAccount'));
+      return;
+    } finally {
+      setBusy(null);
+    }
     if (res.ok) { success(t('trialPaywallGate.yourAccountIsClosedYour')); window.location.reload(); }
     // Closing cancels the billing, so a password-only session of a parent with
     // an authenticator is asked for the code first, as checkout above is.

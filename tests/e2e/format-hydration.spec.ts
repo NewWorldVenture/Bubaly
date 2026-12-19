@@ -9,8 +9,12 @@ import { reactBrowserScripts } from './helpers/react-browser';
 // Actual AccountRow, LocaleProvider, useFormat/createFormat and ToastProvider
 // render on a Node server and hydrate in Chromium. Server actions and native
 // haptics are isolated; the fixture never starts a server or calls a provider.
+// The row now asks before disconnecting, and that dialog imports React DOM for
+// its portal. Each side is handed the real React DOM it already runs (Node's
+// own on the server, the page's on the client) rather than a second bundled
+// copy, which reads process.env and cannot load in a browser.
 const isolated = new Set([
-  'react', 'lucide-react', '@capacitor/core', '@capacitor/haptics',
+  'react', 'react-dom', 'lucide-react', '@capacitor/core', '@capacitor/haptics',
   '@/app/(app)/dashboard/social/actions',
 ]);
 const modules: Record<string, { source: string; imports: Record<string, string> }> = {};
@@ -86,7 +90,7 @@ function serverHtml(locale: string, serverZone: string): string {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'bubaly-format-hydration-'));
   const file = path.join(directory, 'render.cjs');
   const server = `require=require('node:module').createRequire(${JSON.stringify(path.resolve('package.json'))});
-    const React=global.React=require('react');const external={react:React,'lucide-react':require('lucide-react'),
+    const React=global.React=require('react');const external={react:React,'react-dom':require('react-dom'),'lucide-react':require('lucide-react'),
       '@/app/(app)/dashboard/social/actions':{},'@capacitor/core':{},'@capacitor/haptics':{}};
     ${loader(locale)}process.stdout.write(require('react-dom/server').renderToString(tree));`;
   try {
@@ -139,7 +143,7 @@ for (const { locale, serverZone } of contexts) {
         await page.addScriptTag({ content: reactDom });
         await page.addScriptTag({ path: path.join(path.dirname(require.resolve('lucide-react/package.json')), 'dist/umd/lucide-react.min.js') });
         await page.addScriptTag({ content: `const React=window.React;
-          const external={react:React,'lucide-react':window.LucideReact,
+          const external={react:React,'react-dom':window.ReactDOM,'lucide-react':window.LucideReact,
           '@/app/(app)/dashboard/social/actions':{},'@capacitor/core':{},'@capacitor/haptics':{}};
           ${loader(locale)}window.__formatErrors=[];ReactDOM.hydrateRoot(document.getElementById('root'),tree,
           {onRecoverableError:error=>window.__formatErrors.push(error.message)});` });

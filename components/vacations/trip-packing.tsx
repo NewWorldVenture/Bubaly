@@ -7,6 +7,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,7 @@ export function TripPacking({ vacationId }: { vacationId: string }) {
   const tr = useTranslations();
   const { familyId, userId, members } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const owner = useMemo(() => ({ familyId, userId, vacationId }), [familyId, userId, vacationId]);
   const currentOwner = useRef(owner);
   currentOwner.current = owner;
@@ -187,8 +189,9 @@ export function TripPacking({ vacationId }: { vacationId: string }) {
       if (isCurrent()) setSaving(false);
     }
   }
-  async function remove(id: string) {
-    const { data: removed, error } = await createClient().from('vacation_packing_items').delete().eq('id', id).select('id');
+  async function remove(it: PackItem) {
+    if (!(await askConfirm({ title: tr('confirm.deleteNamed', { name: it.name }), body: tr('confirm.cannotBeUndone') }))) return;
+    const { data: removed, error } = await createClient().from('vacation_packing_items').delete().eq('id', it.id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(removed)) toastError(tr('errors.thatChangeWasNotSaved'));
     else refreshConfirmed('items');
@@ -227,7 +230,7 @@ export function TripPacking({ vacationId }: { vacationId: string }) {
                     <input type="checkbox" checked={it.packed} onChange={() => toggle(it)} aria-labelledby={`packing-item-${it.id}`} className="h-4 w-4 rounded border-border" />
                     <span id={`packing-item-${it.id}`} className={it.packed ? 'flex-1 text-muted line-through' : 'flex-1'}>{it.name}{it.quantity > 1 ? ` ×${it.quantity}` : ''}</span>
                     {it.ai_suggested && <Sparkles className="h-3 w-3 text-brand-text/60" />}
-                    <button aria-label={tr('a11y.delete')} onClick={() => remove(it.id)} className="hidden text-muted hover:text-danger group-hover:block"><Trash2 className="h-3.5 w-3.5" /></button>
+                    <button aria-label={tr('a11y.delete')} onClick={() => remove(it)} className="text-muted opacity-100 transition hover:text-danger sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 coarse:opacity-100"><Trash2 className="h-3.5 w-3.5" /></button>
                   </li>
                 ))}
               </ul>

@@ -6,6 +6,7 @@ import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Trash2 } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { deleteSavedSearchAction, markSearchSeenAction } from '@/app/(app)/marketplace/alerts/actions';
 import { useTranslations } from '@/components/i18n/locale-provider';
 
@@ -13,10 +14,17 @@ export function AlertActions({ id, newCount }: { id: string; newCount: number })
   const t = useTranslations();
   const router = useRouter();
   const { error: toastError } = useToast();
+  const confirm = useConfirm();
   const [pending, start] = useTransition();
 
   const run = (fn: () => Promise<{ ok: true } | { ok: false; error: string }>) =>
     start(async () => { const res = await fn(); if (!res.ok) toastError(res.error); else router.refresh(); });
+
+  // Deleting an alert is irreversible, so it asks first.
+  const remove = async () => {
+    if (!(await confirm({ title: t('alertActions.deleteConfirm'), body: t('confirm.cannotBeUndone'), confirmLabel: t('alertActions.deleteAlert') }))) return;
+    run(() => deleteSavedSearchAction(id));
+  };
 
   return (
     <div className="flex items-center gap-1">
@@ -29,7 +37,7 @@ export function AlertActions({ id, newCount }: { id: string; newCount: number })
         </button>
       )}
       <button
-        type="button" disabled={pending} onClick={() => run(() => deleteSavedSearchAction(id))}
+        type="button" disabled={pending} onClick={remove}
         aria-label={t('alertActions.deleteAlert')}
         className="rounded-lg border border-border p-1.5 text-muted transition hover:text-rose-500"
       >

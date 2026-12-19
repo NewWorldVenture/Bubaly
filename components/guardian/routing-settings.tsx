@@ -94,8 +94,16 @@ function RoutingForm({ initial, member }: { initial: RoutingProfile; member: Mem
     // hand is what left three of the six routing rows unsaved: they rendered,
     // they responded, they reported "Settings saved", and the value never left
     // the browser.
-    const res = await upsertMemberProfileAction(routingUpdate(form, member.id));
-    setSaving(false);
+    // A call that never reaches the server (offline, a new deploy) must say so
+    // and must not leave Save stuck on "Saving…".
+    let res: Awaited<ReturnType<typeof upsertMemberProfileAction>>;
+    try {
+      res = await upsertMemberProfileAction(routingUpdate(form, member.id));
+    } catch {
+      return toastError(tr('guardian.couldNotSaveTheGuardianMember'));
+    } finally {
+      setSaving(false);
+    }
     if (res.ok) toastSuccess(tr('routingSettings.settingsSaved'));
     else toastError(res.error);
   }

@@ -80,8 +80,11 @@ export function FridgeChef() {
       });
       const json = await res.json();
       if (!res.ok) { toastError(json.error ?? t('fridgeChef.couldNotUpdateYourGrocery')); return; }
-      setAdded((prev) => new Set(prev).add(index));
       const count = Number.isInteger(json.added) ? json.added as number : recipe.need.length;
+      const skipped = Number.isInteger(json.skipped) ? json.skipped as number : 0;
+      // Only a card whose food is on the list now says so: when the family's
+      // allergies kept every item off, nothing was added.
+      if (count + skipped > 0) setAdded((prev) => new Set(prev).add(index));
       // Nothing added is not "Added 0 items".
       if (count > 0) success(count === 1 ? t('fridgeChef.addedItemToGroceryOne', { count }) : t('fridgeChef.addedItemsToGroceryMany', { count }));
       // What the family's allergies changed on the way to the list, by name —
@@ -141,7 +144,13 @@ export function FridgeChef() {
           accept="image/*"
           capture="environment"
           className="hidden"
-          onChange={(e) => onFile(e.target.files?.[0] ?? null)}
+          onChange={(e) => {
+            const file = e.target.files?.[0] ?? null;
+            // Clear the pick: the browser fires change only for a new value, so
+            // retrying the same photo after a failed scan would do nothing.
+            e.target.value = '';
+            void onFile(file);
+          }}
         />
         <Button className="mt-4 w-full sm:w-auto" onClick={() => fileRef.current?.click()} disabled={scanning}>
           <Camera className="h-4 w-4" /> {scanning ? 'Reading your photo…' : preview ? 'Try another photo' : 'Snap your fridge'}

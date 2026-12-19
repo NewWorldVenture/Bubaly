@@ -104,6 +104,34 @@ export function PhoneInput({
     if (e.key === 'Escape') { e.stopPropagation(); close(); }
   }
 
+  /**
+   * A number typed or pasted with its own "+" dial code picks that country, rather than gaining
+   * the selected country's dial code in front of it (+44 7911… under +1 became +1447911…).
+   * Dial codes are prefix-free, so the country switches as soon as its code is complete; a shared
+   * code (+1) keeps the country already chosen.
+   */
+  function changeNumber(value: string) {
+    const typed = value.trimStart();
+    if (typed.startsWith('+')) {
+      const all = typed.replace(/\D/g, '');
+      const matches = COUNTRY_DIAL_CODES.filter((c) => all.startsWith(c.dialCode.slice(1)));
+      const match = matches.find((c) => c.code === country.code) ?? matches[0];
+      if (match) {
+        setCountry(match);
+        // Keep what followed the dial code as the person wrote it.
+        let rest = typed.slice(1);
+        let left = match.dialCode.length - 1;
+        while (left > 0 && rest) {
+          if (/\d/.test(rest[0])) left -= 1;
+          rest = rest.slice(1);
+        }
+        setLocalNumber(rest.trimStart());
+        return;
+      }
+    }
+    setLocalNumber(value);
+  }
+
   function selectCountry(c: CountryDialCode) {
     setCountry(c);
     close();
@@ -142,7 +170,7 @@ export function PhoneInput({
           type="tel"
           inputMode="tel"
           value={localNumber}
-          onChange={(e) => setLocalNumber(e.target.value)}
+          onChange={(e) => changeNumber(e.target.value)}
           placeholder={country.format}
           className="min-w-0 flex-1 bg-transparent px-3 text-sm text-fg placeholder:text-muted outline-none"
           aria-label={tr('phoneInput.phoneNumber')}

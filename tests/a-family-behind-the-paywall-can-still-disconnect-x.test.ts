@@ -83,7 +83,10 @@ vi.mock('@/lib/i18n/server', async () => {
 });
 vi.mock('@/lib/server/family-time-zone', () => ({ activeFamilyTimeZone: async () => 'UTC' }));
 vi.mock('@/components/i18n/scoped-locale-provider', () => ({ ScopedLocaleProvider: ({ children }: { children: ReactNode }) => children }));
-vi.mock('@/components/ui/confirm', () => ({ ConfirmProvider: ({ children }: { children: ReactNode }) => children }));
+vi.mock('@/components/ui/confirm', async () => ({
+  ...(await import('./helpers/module-harness')).confirmModule(h),
+  ConfirmProvider: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock('@/components/auth/session-keeper', () => ({ SessionKeeper: () => null }));
 // App Lock is decided on the server (the layout, against the REAL private
 // store, lib/security/app-lock-store.ts, over the in-memory database), and

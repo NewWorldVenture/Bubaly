@@ -1,13 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import { RefreshCw, Unplug, CheckCircle2, AlertTriangle } from 'lucide-react';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useConfirm } from '@/components/ui/confirm';
 
 type RunResult = { imported: number; exported: number; skipped: number; conflicts: number; error?: string };
 
 export function GoogleControls() {
   const t = useTranslations();
+  const askConfirm = useConfirm();
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -18,7 +20,14 @@ export function GoogleControls() {
     setResult(null);
     try {
       const res = await fetch('/api/sync/google/sync', { method: 'POST' });
-      const data = (await res.json()) as RunResult & { error?: string };
+      // A reply that arrived but is not JSON (an expired session sent to the
+      // sign-in page, a gateway error page) is a failed sync with a status,
+      // not a network error and not a sync that ran.
+      const data = (await res.json().catch(() => null)) as (RunResult & { error?: string }) | null;
+      if (!data) {
+        setError(t('sync.failedStatus', { status: res.status }));
+        return;
+      }
       if (!res.ok || data.error) setError(data.error ?? t('sync.failedStatus', { status: res.status }));
       setResult(data);
     } catch {
@@ -26,6 +35,19 @@ export function GoogleControls() {
     } finally {
       setBusy(false);
     }
+  }
+
+  // Disconnecting revokes the Google grant and deletes every connected Google
+  // account row: it asks first, then posts the form natively.
+  async function disconnect(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    if (!(await askConfirm({
+      title: t('connections.disconnectQ', { name: 'Google' }),
+      body: t('connections.disconnectBody'),
+      confirmLabel: t('googleControls.disconnect'),
+    }))) return;
+    formElement.submit();
   }
 
   return (
@@ -38,7 +60,7 @@ export function GoogleControls() {
         >
           <RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} /> {busy ? 'Syncing…' : 'Sync now'}
         </button>
-        <form action="/api/sync/google/disconnect" method="post">
+        <form action="/api/sync/google/disconnect" method="post" onSubmit={disconnect}>
           <button
             type="submit"
             className="inline-flex h-10 items-center gap-2 rounded-xl border border-border px-4 text-sm font-medium transition hover:bg-elevated coarse:min-h-11"

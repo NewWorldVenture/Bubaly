@@ -76,15 +76,24 @@ export function CompleteSetupForm({
 
   async function save() {
     setSaving(true);
-    const res = await saveFamilyDetailsAction({
-      familyId,
-      householdAdults: adults,
-      householdChildren: children,
-      childAges: childAges.filter((n) => n >= 1 && n <= 21),
-      goals,
-      referralSource: referral || undefined,
-    });
-    setSaving(false);
+    // A call that never reaches the server (offline, a new deploy) must not
+    // leave Save stuck on its spinner with nothing said.
+    let res: Awaited<ReturnType<typeof saveFamilyDetailsAction>>;
+    try {
+      res = await saveFamilyDetailsAction({
+        familyId,
+        householdAdults: adults,
+        householdChildren: children,
+        childAges: childAges.filter((n) => n >= 1 && n <= 21),
+        goals,
+        referralSource: referral || undefined,
+      });
+    } catch {
+      toastError(t('completeSetupCopy.saveError'));
+      return;
+    } finally {
+      setSaving(false);
+    }
     if (!res.ok) { toastError(res.error ?? t('completeSetupCopy.saveError')); return; }
     success(t('completeSetup.setupSavedYourFamilyProfile'));
     router.push('/dashboard');
@@ -93,8 +102,15 @@ export function CompleteSetupForm({
 
   async function reset() {
     setResetting(true);
-    const res = await resetOnboardingAction();
-    setResetting(false);
+    let res: Awaited<ReturnType<typeof resetOnboardingAction>>;
+    try {
+      res = await resetOnboardingAction();
+    } catch {
+      toastError(t('completeSetupCopy.resetError'));
+      return;
+    } finally {
+      setResetting(false);
+    }
     if (!res.ok) { toastError(res.error ?? t('completeSetupCopy.resetError')); return; }
     success(t('completeSetup.onboardingResetWalkThroughSetup'));
     router.refresh();

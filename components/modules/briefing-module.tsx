@@ -831,7 +831,9 @@ function ScopedBriefingModule({ recap, relationships, preview = false, contextKe
   const [session] = useState(() => createBriefingSession());
   const state = useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot);
   const active = tab === 'kitchen' ? null : state[tab];
-  const loading = active ? !active.attempted || active.loading : false;
+  // A tab not yet attempted is about to be — except in a preview, which never
+  // generates on its own: there it waits for the Generate button.
+  const loading = active ? (!active.attempted && !preview) || active.loading : false;
   const failure = active?.error ?? null;
   const error = failure === BRIEFING_FAILED ? tr('briefing.failedToGenerateBriefing')
     : failure === BRIEFING_UNREADABLE ? tr('briefing.couldNotReadGeneratedBriefing')
@@ -914,7 +916,15 @@ function ScopedBriefingModule({ recap, relationships, preview = false, contextKe
 
   // Kitchen mode renders fullscreen
   if (tab === 'kitchen') {
-    if (kitchenError || eventsStale && !eventsLoading) return <ErrorState message={tr('briefingModule.couldNotLoadKitchenMode')} onRetry={refreshKitchen} />;
+    // The error replaces the display, Exit button included, so it carries its own way back.
+    if (kitchenError || eventsStale && !eventsLoading) return (
+      <div className="space-y-4">
+        <ErrorState message={tr('briefingModule.couldNotLoadKitchenMode')} onRetry={refreshKitchen} />
+        <Button variant="outline" size="sm" onClick={() => setTab('morning')} className="border-border hover:bg-elevated text-fg/80 gap-1.5">
+          <X className="h-4 w-4" aria-hidden /> {tr('briefing.exitKitchenMode')}
+        </Button>
+      </div>
+    );
     if(eventsLoading)return <SkeletonList />;
     return (
       <KitchenMode

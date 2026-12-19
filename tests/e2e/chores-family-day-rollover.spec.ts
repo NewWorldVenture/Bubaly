@@ -58,6 +58,9 @@ async function mount(page: Page, scenario: Scenario) {
   const rows: Record<string, Record<string, unknown>[]> = {
     chore_assignments: [{ id: 'assignment-one', family_id: familyId, chore_id: 'chore-one', member_id: memberId, status: 'approved', due_at: null, submitted_at: scenario.approved, approved_at: scenario.approved, approved_by: memberId, points_awarded: 10, created_at: scenario.approved }],
     chores: [{ id: 'chore-one', family_id: familyId, title: 'Synthetic completed chore', description: null, points: 10, recurrence: 'none', icon: null, category: null, created_at: scenario.approved }], rewards: [],
+    // The store spends from the all-time balance, so the board also reads what
+    // this member has already spent. Nothing is spent in a date-render fixture.
+    reward_redemptions: [],
   };
   const initialRows = structuredClone(rows), requests: { method: string; pathname: string; family: string | null; query: string }[] = [];
   try {
@@ -70,9 +73,11 @@ async function mount(page: Page, scenario: Scenario) {
     const result = structuredClone(rows[table]);
     for (const [key, filter] of parsed.searchParams) {
       if (['select', 'order', 'limit', 'offset'].includes(key)) continue;
+      // The only list filter is the spending read's two spending statuses.
+      if (filter.startsWith('in.')) { expect([table, key, filter]).toEqual(['reward_redemptions', 'status', 'in.(approved,fulfilled)']); continue; }
       expect(filter.startsWith('eq.') || filter.startsWith('gt.')).toBe(true);
     }
-    return result.filter(row => [...parsed.searchParams].every(([key, filter]) => ['select', 'order', 'limit', 'offset'].includes(key) || (filter.startsWith('eq.') ? String(row[key]) === filter.slice(3) : String(row[key]) > filter.slice(3))));
+    return result.filter(row => [...parsed.searchParams].every(([key, filter]) => ['select', 'order', 'limit', 'offset'].includes(key) || (filter.startsWith('eq.') ? String(row[key]) === filter.slice(3) : filter.startsWith('in.') ? filter.slice(4, -1).split(',').includes(String(row[key])) : String(row[key]) > filter.slice(3))));
   });
   await page.goto(origin);
   for (const content of [react, reactDom, sdk, 'window.react=window.React;', icons]) await page.addScriptTag({ content });
@@ -108,15 +113,19 @@ async function mount(page: Page, scenario: Scenario) {
     p.clock = () => ({ instant: new Date().toISOString(), deviceZone: Intl.DateTimeFormat().resolvedOptions().timeZone, familyDay: load(zoned).dayKeyIn(new Date(), zone), deviceDay: load(zoned).dayKeyIn(new Date(), Intl.DateTimeFormat().resolvedOptions().timeZone) });
     D.createRoot(document.getElementById('root')).render(R.createElement(load(entry).ChoresModule));
   }, { sources: modules, entry, zoned, familyId, userId, memberId, origin, messages, zone: scenario.zone });
-  await expect.poll(() => page.evaluate(() => (window as any).__choreDay.consumedReads)).toBe(5);
+  await expect.poll(() => page.evaluate(() => (window as any).__choreDay.consumedReads)).toBe(6);
   // Actual readAllById requires an empty tail page even after a short page.
-  // Verify the five transport envelopes rather than accepting an arbitrary count.
+  // Verify the six transport envelopes rather than accepting an arbitrary count.
   for (const [table, tail] of [['chore_assignments', 'assignment-one'], ['chores', 'chore-one']] as const) {
     const calls = requests.filter(request => request.pathname === '/rest/v1/' + table);
     expect(calls.map(call => new URLSearchParams(call.query).get('id'))).toEqual([null, 'gt.' + tail]);
     expect(calls.every(call => new URLSearchParams(call.query).get('order') === 'id.asc' && new URLSearchParams(call.query).get('limit') === '1000')).toBe(true);
   }
   expect(requests.filter(request => request.pathname === '/rest/v1/rewards')).toHaveLength(1);
+  // One spending read, for this member only, in the two spending statuses,
+  // paged on id; an empty first page needs no tail page.
+  const spending = requests.filter(request => request.pathname === '/rest/v1/reward_redemptions').map(request => new URLSearchParams(request.query));
+  expect(spending.map(query => [query.get('member_id'), query.get('status'), query.get('id'), query.get('order'), query.get('limit')])).toEqual([['eq.' + memberId, 'in.(approved,fulfilled)', null, 'id.asc', '1000']]);
   await drainRender(page);
   await expect(page.getByRole('heading', { name: messages['chores.chores'], exact: true })).toBeVisible();
   if (scenario.period === 'all') await page.getByRole('combobox', { name: messages['chores.pointsPeriod'], exact: true }).selectOption('all');
@@ -136,7 +145,7 @@ for (const scenario of scenarios) test(scenario.name, async ({ page }, info) => 
     const before = await page.evaluate(() => (window as any).__choreDay.clock()); observations.push(before);
     expect(before).toMatchObject({ deviceZone: 'UTC', familyDay: scenario.beforeDay });
     const reads = proof.requests.length;
-    expect(reads).toBe(5);
+    expect(reads).toBe(6);
     const all = page.locator('.tab-bar').getByRole('button').filter({ hasText: messages['choresModule.tab.all'] });
     const completed = page.locator('.tab-bar').getByRole('button').filter({ hasText: messages['choresModule.tab.completed'] });
     await expect(all).toHaveClass(/(?:^|\s)text-fg(?:\s|$)/);
@@ -150,7 +159,7 @@ for (const scenario of scenarios) test(scenario.name, async ({ page }, info) => 
     expect(proof.requests.every(r => r.method === 'GET' && r.family === 'eq.' + familyId)).toBe(true);
     expect(proof.rows).toEqual(proof.initialRows);
     expect(await page.evaluate(() => (window as any).__choreDay.actions)).toEqual([]);
-    expect(await page.evaluate(() => (window as any).__choreDay.consumedReads)).toBe(5);
+    expect(await page.evaluate(() => (window as any).__choreDay.consumedReads)).toBe(6);
     // Sidebar-only immediate desired results after observed public React commit.
     expect((await pointsValue(page).innerText()).trim()).toBe(String(scenario.finalPoints));
     if (scenario.finalStreak) expect((await streakValue(page).innerText()).trim()).toBe('1 day');

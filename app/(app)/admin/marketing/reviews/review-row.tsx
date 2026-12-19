@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useHydrationSafeFormat } from '@/components/i18n/use-format';
 import { SubmitButton } from '@/components/ui/submit-button';
+import { useConfirm } from '@/components/ui/confirm';
 
 type Review = {
   id: string; rating: number; title: string | null; body: string | null;
@@ -18,15 +19,22 @@ type Review = {
 export function ReviewRow({ review }: { review: Review }) {
   const t = useTranslations();
   const { fmtDate } = useHydrationSafeFormat();
+  const confirm = useConfirm();
   const [pending, start] = useTransition();
   const [replyOpen, setReplyOpen] = useState(false);
   const moderate = (status: ReviewStatus) => start(async () => { await moderateReviewAction(review.id, status); });
+  const stars = review.rating === 1 ? t('rating.starsOne') : t('rating.starsMany', { n: review.rating });
+  const remove = async () => {
+    const name = review.title || review.author_name || stars;
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return;
+    start(async () => { await deleteReviewAction(review.id); });
+  };
 
   return (
     <div className="rounded-xl border border-border p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="flex items-center gap-1 text-amber-400" aria-label={review.rating === 1 ? t('rating.starsOne') : t('rating.starsMany', { n: review.rating })}>
+          <div className="flex items-center gap-1 text-amber-400" aria-label={stars}>
             {[1, 2, 3, 4, 5].map((v) => <Star key={v} className={`h-4 w-4 ${v <= review.rating ? 'fill-amber-400' : 'text-border'}`} />)}
           </div>
           {review.title && <p className="mt-1 font-semibold">{review.title}</p>}
@@ -52,7 +60,7 @@ export function ReviewRow({ review }: { review: Review }) {
         {review.status !== 'rejected' && <button onClick={() => moderate('rejected')} disabled={pending} className="inline-flex items-center gap-1 text-muted hover:text-danger"><X className="h-3.5 w-3.5" /> {t('adminMarketingReviewsReviewRow.reject')}</button>}
         <button onClick={() => setReplyOpen((o) => !o)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Reply className="h-3.5 w-3.5" /> {t('adminMarketingReviewsReviewRow.reply')}</button>
         {pending && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted" />}
-        <button aria-label={t('a11y.delete')} onClick={() => start(async () => { await deleteReviewAction(review.id); })} className="ml-auto inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /></button>
+        <button aria-label={t('a11y.delete')} onClick={remove} disabled={pending} className="ml-auto inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /></button>
       </div>
 
       {replyOpen && (

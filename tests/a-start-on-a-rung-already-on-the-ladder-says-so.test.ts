@@ -31,6 +31,8 @@ vi.mock('react', async (original) => (await import('./helpers/hook-slots')).with
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/components/i18n/locale-provider', async () => (await import('./helpers/module-harness')).localeProviderModule(h));
 vi.mock('@/components/app/page-header', async () => (await import('./helpers/module-harness')).ui);
+vi.mock('@/components/app/app-context', async () => (await import('./helpers/module-harness')).appContextModule(h));
+vi.mock('@/components/ui/confirm', async () => (await import('./helpers/module-harness')).confirmModule(h));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: state.refresh, push: () => {} }) }));
 // The module's import of the action; the action itself is driven for real below.
 vi.mock('@/app/(app)/dashboard/independence/actions', () => ({ startMilestoneAction: state.start, achieveMilestoneAction: vi.fn(), skipMilestoneAction: vi.fn() }));
@@ -64,6 +66,8 @@ beforeEach(() => {
   state.start.mockReset();
   resetHookSlots(h.hooks);
   h.toasts = { success: [], error: [] };
+  // A parent taps Start: the module offers it only to a parent.
+  Object.assign(h.app, { role: 'parent' });
 });
 afterEach(() => { vi.restoreAllMocks(); });
 

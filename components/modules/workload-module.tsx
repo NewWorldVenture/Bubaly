@@ -5,6 +5,8 @@ import { Scale, TrendingUp, ArrowRightLeft, Sparkles, Loader2, CheckCircle2 } fr
 import { useRouter } from 'next/navigation';
 import { PageHeader } from '@/components/app/page-header';
 import { useToast } from '@/components/ui/toast';
+import { useApp } from '@/components/app/app-context';
+import { isManager } from '@/lib/constants/roles';
 import { cn } from '@/lib/utils/cn';
 import {
   computeWorkload, shareTrend,
@@ -34,7 +36,15 @@ export function WorkloadModule({
   const { success, error: toastError } = useToast();
   const [pending, startTransition] = useTransition();
   const [applying, setApplying] = useState<string | null>(null);
+  // Keyed by the MOVE (chore and recipient), not the chore: once the page
+  // refreshes, the same chore can be offered to someone else, and that offer
+  // has not happened yet.
   const [applied, setApplied] = useState<Set<string>>(new Set());
+  const moveKey = (s: RebalanceSuggestion) => `${s.assignmentId}:${s.toMemberId}`;
+  // The server refuses a move from anyone but a parent or adult; offering them
+  // the button only earned a refusal.
+  const { role } = useApp();
+  const canMove = isManager(role);
 
   const report = useMemo(() => {
     const choreById = new Map(chores.map(c => [c.id, c]));
@@ -84,10 +94,20 @@ export function WorkloadModule({
   function applySuggestion(s: RebalanceSuggestion) {
     setApplying(s.assignmentId);
     startTransition(async () => {
-      const res = await moveAssignmentAction(s.assignmentId, s.toMemberId);
+      // A call that never answers (connection dropped, session gone) used to
+      // reject out of the transition: no message, and the spinner stayed.
+      let res: Awaited<ReturnType<typeof moveAssignmentAction>>;
+      try {
+        res = await moveAssignmentAction(s.assignmentId, s.toMemberId);
+      } catch (error) {
+        console.error('[workload] move failed', error);
+        setApplying(null);
+        toastError(tr('workload.couldNotMoveChore'));
+        return;
+      }
       setApplying(null);
       if (!res.ok) { toastError(res.error); return; }
-      setApplied(prev => new Set(prev).add(s.assignmentId));
+      setApplied(prev => new Set(prev).add(moveKey(s)));
       success(tr('modules.choreMovedTo', { chore: s.choreTitle, name: s.toName }));
       router.refresh();
     });
@@ -184,7 +204,8 @@ export function WorkloadModule({
           </h2>
           <div className="space-y-2">
             {report.suggestions.map(s => {
-              const done = applied.has(s.assignmentId);
+              const done = applied.has(moveKey(s));
+              const moving = applying === s.assignmentId;
               return (
                 <div key={s.assignmentId} className="flex items-center gap-3 rounded-xl border border-border bg-elevated/50 p-3">
                   <div className="min-w-0 flex-1">
@@ -193,17 +214,19 @@ export function WorkloadModule({
                     </p>
                     <p className="mt-0.5 text-xs text-muted">{s.reason}</p>
                   </div>
-                  <button
+                  {canMove && <button
                     onClick={() => applySuggestion(s)}
                     disabled={pending || done}
+                    aria-busy={moving || undefined}
+                    aria-label={moving ? tr('workload.moveIt') : undefined}
                     className={cn('flex-shrink-0 rounded-lg px-3 py-2 text-xs font-bold transition',
                       done ? 'bg-emerald-500/15 text-emerald-400'
                         : 'bg-brand text-brand-fg hover:brightness-95 disabled:opacity-50')}
                   >
                     {done ? <span className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5" /> {tr('workload.moved')}</span>
-                      : applying === s.assignmentId ? <Loader2 className="h-4 w-4 animate-spin" />
-                      : 'Move it'}
-                  </button>
+                      : moving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      : tr('workload.moveIt')}
+                  </button>}
                 </div>
               );
             })}

@@ -114,7 +114,7 @@ export function AiActionDemo() {
             <button
               key={d.prompt}
               type="button"
-              onClick={() => setActive(i)}
+              onClick={() => { setActive(i); setPaused(true); }}
               aria-pressed={on}
               className={[
                 'group flex items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition',

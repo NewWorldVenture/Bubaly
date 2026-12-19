@@ -98,10 +98,10 @@ export function SubmitProofForm({ assignmentId, proofKind, familyId, memberId }:
       {needsMedia && (
         <label className="block">
           <span className="mb-1 block text-sm font-semibold">{t('kidsSubmitSubmitForm.yourProof')}</span>
-          <div className="flex min-h-28 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border bg-surface/40 p-4 text-muted hover:border-brand">
+          <div className="flex min-h-28 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border bg-surface/40 p-4 text-muted hover:border-brand focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/40">
             <Camera className="h-6 w-6" />
             <span>{t(proofKind === 'video' || proofKind === 'before_after' ? 'kidsSubmitSubmitForm.tapToTakeAPhotoOrVideo' : 'kidsSubmitSubmitForm.tapToTakeAPhoto')}</span>
-            <input type="file" name="media" accept={accept} capture="environment" multiple={proofKind === 'before_after'} onChange={onFiles} className="hidden" />
+            <input type="file" name="media" accept={accept} capture="environment" multiple={proofKind === 'before_after'} onChange={onFiles} className="sr-only" />
           </div>
         </label>
       )}

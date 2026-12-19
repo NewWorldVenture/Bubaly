@@ -40,22 +40,32 @@ export function SubscriptionPriceHistoryReview({ context, subscription, onPrefil
     const scan = ++generation.current;
     const isCurrent = () => !controller.signal.aborted && currentKey.current === key && generation.current === scan;
     setReview({ key, generation: scan, loading: true, result: null, error: null });
+    const fail = (error: string) => { if (isCurrent()) setReview({ key, generation: scan, loading: false, result: null, error }); };
+    const retry = 'Recorded charges could not be reviewed. Try again.';
+    let response: Response;
+    let result: unknown;
     try {
-      const response = await fetch(`/api/subscriptions/price-history?subscriptionId=${encodeURIComponent(subscription.id)}`, {
+      response = await fetch(`/api/subscriptions/price-history?subscriptionId=${encodeURIComponent(subscription.id)}`, {
         credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
       });
       if (!isCurrent()) return;
-      const result: unknown = await response.json();
-      if (!isCurrent()) return;
-      if (!response.ok) {
-        const message = result && typeof result === 'object' && 'error' in result && typeof result.error === 'string' ? result.error : 'Recorded charges could not be reviewed. Try again.';
-        throw new Error(message);
-      }
-      if (!isSubscriptionPriceHistoryResponse(result, context, subscription)) throw new Error('The recorded-charge review did not match the current account, family or subscription. Refresh and try again.');
-      setReview({ key, generation: scan, loading: false, result, error: null });
-    } catch (error) {
-      if (isCurrent()) setReview({ key, generation: scan, loading: false, result: null, error: error instanceof Error ? error.message : 'Recorded charges could not be reviewed. Try again.' });
+      result = await response.json();
+    } catch {
+      // A network failure or a body that is not JSON (a host error page): show
+      // the retry message, never the browser's or parser's exception text.
+      fail(retry);
+      return;
     }
+    if (!isCurrent()) return;
+    if (!response.ok) {
+      fail(result && typeof result === 'object' && 'error' in result && typeof result.error === 'string' ? result.error : retry);
+      return;
+    }
+    if (!isSubscriptionPriceHistoryResponse(result, context, subscription)) {
+      fail('The recorded-charge review did not match the current account, family or subscription. Refresh and try again.');
+      return;
+    }
+    setReview({ key, generation: scan, loading: false, result, error: null });
   }
 
   const history = canReview ? visible.result?.history : null;

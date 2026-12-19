@@ -31,7 +31,8 @@ export function Field({ label, error, style, ...rest }: TextInputProps & { label
           fontSize: font.size.base,
         }, style]}
       />
-      {error ? <AppText variant="caption" color={colors.danger}>{error}</AppText> : null}
+      {/* Announced when it appears: on sign-in this is the only place a failure is said. */}
+      {error ? <AppText variant="caption" color={colors.danger} accessibilityRole="alert" accessibilityLiveRegion="polite">{error}</AppText> : null}
     </View>
   );
 }

@@ -26,9 +26,12 @@ export function DashboardWeather() {
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude, longitude } = pos.coords;
+        // A failed request (offline, timeout) must not leave the placeholder
+        // pulsing forever: no forecast falls back to the plain Weather link,
+        // and no place name only drops the name.
         const [f, g] = await Promise.all([
-          fetchForecast(latitude, longitude, 1),
-          reverseGeocode(latitude, longitude),
+          fetchForecast(latitude, longitude, 1).catch(() => null),
+          reverseGeocode(latitude, longitude).catch(() => null),
         ]);
         if (cancelled) return;
         if (!f) { setState({ status: 'denied' }); return; }

@@ -691,7 +691,7 @@ function Composer({
       )}
       <form
         onSubmit={(event) => { event.preventDefault(); onSend(); }}
-        className={cn('ai-composer flex flex-col gap-2 border focus-within:ring-2 focus-within:ring-brand/30', isHome ? 'rounded-2xl p-3 sm:p-4' : 'rounded-2xl p-2.5')}
+        className={cn('ai-composer flex flex-col gap-2 border focus-within:ring-2 focus-within:ring-brand', isHome ? 'rounded-2xl p-3 sm:p-4' : 'rounded-2xl p-2.5')}
       >
         {contextChip && <div className="flex min-w-0">{contextChip}</div>}
         <div className="flex min-w-0 items-end gap-2">

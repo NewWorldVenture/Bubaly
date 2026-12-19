@@ -118,10 +118,12 @@ export function MicButton({ onTranscript, disabled, size = 'md', className, onEr
   }, [dispatch]);
 
   // Web Speech ends on its own after a pause; whatever it heard is the answer.
+  // Hearing nothing is an answer too ("didn't catch that"): the mic must not
+  // keep showing itself as live once the recogniser has stopped.
   useEffect(() => {
     if (stateRef.current.status !== 'listening') return;
     if (speech.error) { dispatch({ type: 'speech_failed' }); return; }
-    if (!speech.listening && speech.transcript) dispatch({ type: 'speech_result', text: speech.transcript });
+    if (!speech.listening) dispatch({ type: 'speech_result', text: speech.transcript });
   }, [speech.listening, speech.error, speech.transcript, dispatch]);
 
   // Esc gets you out of a live mic, on every surface.

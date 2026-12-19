@@ -52,8 +52,11 @@ export function AccountClosedGate({ canReopen = true, otherFamilies = [], childr
   async function reopen() {
     if (busy || switching) return;
     setBusy(true);
-    const res = await reopenAccountAction();
+    // A reopen that throws (a dropped connection, a server error) is said, and
+    // the button comes back — before, it stayed on "Reopening…" for good.
+    const res = await reopenAccountAction().catch(() => null);
     setBusy(false);
+    if (!res) { toastError(t('account.couldNotReopenTheAccount')); return; }
     // Reopening resumes the billing, so a password-only session of a parent
     // with an authenticator is asked for the code first — in place (see the
     // header), not on /auth/step-up, which this gate would cover.

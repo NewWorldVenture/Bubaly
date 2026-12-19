@@ -79,16 +79,29 @@ export function AnnouncementsModule() {
   }
 
   // Auto-mark unread announcements as read for the current member.
+  // A query builder only runs when awaited: a bare `void builder` never sent
+  // the upsert. Neither table is in the realtime publication, so the read
+  // count is re-read here; `marking` holds what is in flight or already sent,
+  // so a read that comes back without this member's rows cannot loop.
+  const marking = useRef(new Set<string>());
+  const latestRefreshReads = useRef(refreshReads);
+  latestRefreshReads.current = refreshReads;
   useEffect(() => {
     if (!selfMember || !announcements || !reads) return;
     const mine = new Set((reads).filter((r) => r.member_id === selfMember.id).map((r) => r.announcement_id));
-    const unread = announcements.filter((a) => !mine.has(a.id));
+    const keyOf = (id: string) => `${familyId}:${selfMember.id}:${id}`;
+    const unread = announcements.filter((a) => !mine.has(a.id) && !marking.current.has(keyOf(a.id)));
     if (unread.length === 0) return;
+    const keys = unread.map((a) => keyOf(a.id));
+    for (const key of keys) marking.current.add(key);
     const supabase = createClient();
-    void supabase.from('announcement_reads').upsert(
+    void Promise.resolve(supabase.from('announcement_reads').upsert(
       unread.map((a) => ({ announcement_id: a.id, family_id: familyId, member_id: selfMember.id })),
       { onConflict: 'announcement_id,member_id' },
-    );
+    )).then(({ error: err }) => {
+      if (err) { for (const key of keys) marking.current.delete(key); return; }
+      void latestRefreshReads.current();
+    }, () => { for (const key of keys) marking.current.delete(key); });
   }, [announcements, reads, selfMember, familyId]);
 
   async function post(e: React.FormEvent) {
@@ -106,6 +119,8 @@ export function AnnouncementsModule() {
         family_id: familyId, author_id: userId, author_member_id: selfMember?.id ?? null,
         title: title.trim(), body: body.trim() || null, is_pinned: pinned,
       });
+      // family_announcements has no realtime event: the board re-reads what it wrote.
+      if (!err) void refreshAnnouncements();
       if (!ownsDraft()) return;
       if (err) return toastError(describeDbError(err));
       success(t('announcementsModule.announcementPosted'));
@@ -129,6 +144,7 @@ export function AnnouncementsModule() {
     const { data: updated, error: err } = await supabase.from('family_announcements').update({ is_pinned: !a.is_pinned }).eq('id', a.id).eq('family_id', familyId).select('id');
     if (err) toastError(describeDbError(err));
     else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved'));
+    else void refreshAnnouncements();
   }
 
   async function remove(a: Announcement) {
@@ -137,7 +153,7 @@ export function AnnouncementsModule() {
     const { data: removed, error: err } = await supabase.from('family_announcements').delete().eq('id', a.id).eq('family_id', familyId).select('id');
     if (err) toastError(describeDbError(err));
     else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
-    else success(t('announcementsModule.announcementRemoved'));
+    else { success(t('announcementsModule.announcementRemoved')); void refreshAnnouncements(); }
   }
 
   return (

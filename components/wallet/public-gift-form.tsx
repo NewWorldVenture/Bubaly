@@ -60,8 +60,16 @@ export function PublicGiftForm({ token, suggestedCents, childName }: {
     if (!name.trim()) return setError(t('publicGiftForm.pleaseEnterYourName'));
     if (!effectiveCents || effectiveCents <= 0) return setError(t('publicGiftForm.pickOrEnterAnAmount'));
     setLoading(true);
-    const res = await submitGiftPledgeAction({ token, giverName: name, amountCents: effectiveCents, message });
-    setLoading(false);
+    // A call that never reaches the server (offline, a new deploy) must not
+    // leave Send stuck on "Sending…" with nothing said.
+    let res: Awaited<ReturnType<typeof submitGiftPledgeAction>>;
+    try {
+      res = await submitGiftPledgeAction({ token, giverName: name, amountCents: effectiveCents, message });
+    } catch {
+      return setError(t('publicGiftForm.couldNotSendYourGift'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return setError(res.error ?? t('publicGiftForm.couldNotSendYourGift'));
     setDone(true);
   }
@@ -89,7 +97,7 @@ export function PublicGiftForm({ token, suggestedCents, childName }: {
             </button>
           ))}
         </div>
-        <input type="number" min="1" max="1000" step="1" inputMode="decimal" value={custom}
+        <input type="number" min="1" max="1000" step="0.01" inputMode="decimal" value={custom}
           onChange={(e) => { setCustom(e.target.value); setAmount(null); }}
           placeholder={t('publicGift.orEnterACustomAmount')}
           className="mt-2 h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm" />

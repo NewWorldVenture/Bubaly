@@ -14,7 +14,7 @@ import {
 import type { Tables } from '@/lib/database.types';
 import type { InboxRow } from '@/app/(app)/dashboard/contact-center/page';
 import type { SmsReplyStatus } from '@/lib/contact-center/sms-reply-status';
-import { buildBubalyAddress, normalizeEmailLocal, isValidEmailLocal, BUBALY_DOMAIN } from '@/lib/contact-center/address';
+import { buildBubalyAddress, isValidEmailLocal, BUBALY_DOMAIN } from '@/lib/contact-center/address';
 import { formatPhone } from '@/lib/contact-center/phone';
 import { intentMeta } from '@/lib/contact-center/routing';
 import {
@@ -40,6 +40,21 @@ const SMS_REPLY_COPY = {
   undelivered: ['contactSmsReply.undelivered', 'contactSmsReply.undeliveredDetail'],
   failed: ['contactSmsReply.failed', 'contactSmsReply.failedDetail'],
 } as const;
+
+// What the address field keeps while a parent types. `normalizeEmailLocal` is
+// the finished address's rule and trims a trailing '.', '-' or '_' — run on
+// every keystroke, that ate the separator the moment it was typed, so
+// "smith-family" (the field's own example) could only ever be "smithfamily".
+// Here a trailing separator stays until the next letter; the Assign button
+// stays disabled while the name ends on one, and the action normalises again.
+function normalizeTypedEmailLocal(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '')
+    .replace(/([._-])[._-]+/g, '$1')
+    .replace(/^[._-]+/, '')
+    .slice(0, 30);
+}
 
 export function ContactCenterModule({ channel, messages, smsReplyStatuses = {}, suggestedLocal, twilioReady, canManage, canFile = false }: {
   channel: Channel; messages: InboxRow[]; suggestedLocal: string; twilioReady: boolean; canManage: boolean;
@@ -102,7 +117,7 @@ export function ContactCenterModule({ channel, messages, smsReplyStatuses = {}, 
               <div className="flex min-w-0 flex-1 items-center rounded-lg border border-border bg-bg px-2 focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-bg">
                 <input
                   value={local}
-                  onChange={(e) => setLocal(normalizeEmailLocal(e.target.value))}
+                  onChange={(e) => setLocal(normalizeTypedEmailLocal(e.target.value))}
                   placeholder="smith-family"
                   aria-label={t('contactCenter.emailAddressName')}
                   className="h-9 min-w-0 flex-1 bg-transparent text-sm outline-none"

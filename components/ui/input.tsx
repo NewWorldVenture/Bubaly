@@ -21,11 +21,20 @@ export const Textarea = forwardRef<
 ));
 Textarea.displayName = 'Textarea';
 
+// `appearance-none` removes the browser's own dropdown arrow (it cannot be
+// restyled otherwise), so the arrow is drawn here, in the room `pr-10` keeps
+// for it. Without it every dropdown in the app looked like a text box. A mid
+// grey stroke, because a background image cannot follow `currentColor` and
+// this one has to read on both the light and the dark surface.
+const selectArrow =
+  'bg-no-repeat bg-[length:1rem_1rem] bg-[position:right_0.875rem_center] ' +
+  'bg-[url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2016%2016%27%20fill%3D%27none%27%20stroke%3D%27%238b8f98%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%206l4%204%204-4%27%2F%3E%3C%2Fsvg%3E")]';
+
 export const Select = forwardRef<
   HTMLSelectElement,
   React.SelectHTMLAttributes<HTMLSelectElement>
 >(({ className, ...props }, ref) => (
-  <select ref={ref} className={cn(base, 'h-11 appearance-none pr-10', className)} {...props} />
+  <select ref={ref} className={cn(base, 'h-11 appearance-none pr-10', selectArrow, className)} {...props} />
 ));
 Select.displayName = 'Select';
 

@@ -111,6 +111,7 @@ vi.mock('@/components/app/app-context', () => ({
   useApp: () => ({ familyId: 'fam-1', userId: 'u-1', selfMember: { id: 'm-self' } }),
 }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => undefined, error: () => undefined }) }));
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => undefined }) }));
 vi.mock('@/lib/supabase/client', () => ({
   createClient: () => ({ from: (table: string) => h.query(h.tables[table] ?? { data: [], error: null }) }),

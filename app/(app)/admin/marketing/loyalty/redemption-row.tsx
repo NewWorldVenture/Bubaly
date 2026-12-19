@@ -7,6 +7,7 @@ import { fulfillRedemptionAction, cancelRedemptionAction } from './actions';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useHydrationSafeFormat } from '@/components/i18n/use-format';
 import { SubmitButton } from '@/components/ui/submit-button';
+import { useConfirm } from '@/components/ui/confirm';
 
 export type Redemption = {
   id: string; reward_name: string; cost_points: number; status: string; code: string | null;
@@ -21,7 +22,17 @@ export function RedemptionRow({ redemption }: { redemption: Redemption }) {
   const { fmtNumber, fmtDate } = useHydrationSafeFormat();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const confirm = useConfirm();
   const r = redemption;
+  // Cancelling gives the points back and closes the redemption for good: it can
+  // no longer be fulfilled. One stray tap used to do that with no question.
+  const cancel = async () => {
+    const question = t('adminMarketingLoyaltyRedemptionRow.cancelRedemptionQ', {
+      name: r.reward_name, family: r.family_label, points: fmtNumber(r.cost_points),
+    });
+    if (!(await confirm({ title: question, body: t('confirm.cannotBeUndone'), confirmLabel: t('adminMarketingLoyaltyRedemptionRow.cancelAmpRefund') }))) return;
+    start(async () => { await cancelRedemptionAction(r.id); });
+  };
 
   return (
     <div className="rounded-xl border border-border p-3">
@@ -42,7 +53,7 @@ export function RedemptionRow({ redemption }: { redemption: Redemption }) {
       {r.status === 'pending' && (
         <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2 text-xs">
           <button onClick={() => setOpen((o) => !o)} className="inline-flex items-center gap-1 text-success hover:underline"><Check className="h-3.5 w-3.5" /> {t('adminMarketingLoyaltyRedemptionRow.fulfill')}</button>
-          <button onClick={() => start(async () => { await cancelRedemptionAction(r.id); })} disabled={pending} className="inline-flex items-center gap-1 text-muted hover:text-danger"><X className="h-3.5 w-3.5" /> {t('adminMarketingLoyaltyRedemptionRow.cancelAmpRefund')}</button>
+          <button onClick={cancel} disabled={pending} className="inline-flex items-center gap-1 text-muted hover:text-danger"><X className="h-3.5 w-3.5" /> {t('adminMarketingLoyaltyRedemptionRow.cancelAmpRefund')}</button>
           {pending && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted" />}
         </div>
       )}

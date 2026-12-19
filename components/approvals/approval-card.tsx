@@ -370,8 +370,18 @@ export function EditApprovalModal({
     onSubmit(edits);
   };
 
+  // Closing without saving discards what was typed. The dialog stays mounted
+  // while it is closed, so a draft kept here would reappear on the next Edit
+  // and Save & approve would send changes the parent had cancelled. While a
+  // save is in flight the dialog cannot close, and the draft is what is saving.
+  const close = () => {
+    if (busy) return;
+    setDraft({});
+    onClose();
+  };
+
   return (
-    <Modal open={open} onClose={onClose} title={t('approval.editBeforeApproving')} description={title} className="max-w-md">
+    <Modal open={open} onClose={close} title={t('approval.editBeforeApproving')} description={title} className="max-w-md">
       <form onSubmit={submit} className="space-y-3">
         {fields.map((field) => (
           field.type === 'boolean' ? (
@@ -400,7 +410,7 @@ export function EditApprovalModal({
           )
         ))}
         <div className="flex items-center justify-end gap-2 pt-1">
-          <Button type="button" variant="ghost" className={ACTION} onClick={onClose} disabled={busy}>{t('approval.cancel')}</Button>
+          <Button type="button" variant="ghost" className={ACTION} onClick={close} disabled={busy}>{t('approval.cancel')}</Button>
           <Button type="submit" variant="primary" className={ACTION} loading={busy} disabled={busy}>
             {busy ? 'Approving…' : 'Save & approve'}
           </Button>

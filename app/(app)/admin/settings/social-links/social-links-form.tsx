@@ -78,7 +78,9 @@ export function SocialLinksForm({ links, revision }: { links: SocialLinks; revis
     setDraft(res.saved);
     setBaseRevision(res.revision);
     if (res.rejected.length) {
-      toastError(t('socialLinksForm.savedButRejected', { fields: res.rejected.join(', ') }));
+      // The server reports platform keys; name them as the fields above do.
+      const labels = res.rejected.map((k) => SOCIAL_PLATFORMS.find((p) => p.key === k)?.label ?? k);
+      toastError(t('socialLinksForm.savedButRejected', { fields: labels.join(', ') }));
     } else {
       success(t('socialLinksForm.socialLinksUpdated'));
     }

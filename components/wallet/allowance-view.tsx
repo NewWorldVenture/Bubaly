@@ -45,7 +45,13 @@ export function AllowanceView({ rows, enabled, canManage }: { rows: AllowanceRow
 
   async function toggle(row: AllowanceRow) {
     if (!row.ruleId) return;
-    const res = await toggleAllowanceRuleAction({ id: row.ruleId, isActive: !row.isActive });
+    let res: Awaited<ReturnType<typeof toggleAllowanceRuleAction>>;
+    try {
+      res = await toggleAllowanceRuleAction({ id: row.ruleId, isActive: !row.isActive });
+    } catch {
+      // The request never got an answer (offline): say so.
+      return toastError(t('globalError.somethingWentWrong'));
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not update');
     success(row.isActive ? 'Allowance paused' : 'Allowance resumed');
     router.refresh();
@@ -53,9 +59,21 @@ export function AllowanceView({ rows, enabled, canManage }: { rows: AllowanceRow
 
   async function runDue() {
     setRunning(true);
-    const res = await runDueAllowancesAction();
-    setRunning(false);
-    if (!res.ok) return toastError(res.error ?? 'Could not run allowances');
+    let res: Awaited<ReturnType<typeof runDueAllowancesAction>>;
+    try {
+      res = await runDueAllowancesAction();
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setRunning(false);
+    }
+    if (!res.ok) {
+      // A run can pay some allowances before one fails. Those are paid and
+      // their dates moved on, so the page re-reads rather than showing them due.
+      if (res.ranCount) router.refresh();
+      return toastError(res.error ?? 'Could not run allowances');
+    }
     success(res.ranCount ? `Paid ${res.ranCount} allowance${res.ranCount === 1 ? '' : 's'} · ${formatCents(res.paidCents ?? 0)}` : 'Nothing due right now');
     router.refresh();
   }
@@ -115,7 +133,7 @@ export function AllowanceView({ rows, enabled, canManage }: { rows: AllowanceRow
                       {r.isActive ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                     </button>
                   )}
-                  <button onClick={() => setEditing(r)} className={cn('rounded-lg px-2.5 py-1.5 text-xs font-semibold', r.ruleId ? 'text-muted hover:bg-elevated hover:text-fg' : 'bg-brand text-white hover:brightness-95')}>
+                  <button onClick={() => setEditing(r)} aria-label={r.ruleId ? t('allowanceView.editAllowanceFor', { name: r.name }) : undefined} className={cn('rounded-lg px-2.5 py-1.5 text-xs font-semibold', r.ruleId ? 'text-muted hover:bg-elevated hover:text-fg' : 'bg-brand text-white hover:brightness-95')}>
                     {r.ruleId ? <Pencil className="h-3.5 w-3.5" /> : 'Set'}
                   </button>
                 </div>
@@ -144,8 +162,15 @@ function AllowanceModal({ row, onClose }: { row: AllowanceRow; onClose: () => vo
     const dollars = Number(amount);
     if (!Number.isFinite(dollars) || dollars <= 0) return toastError(t('allowanceView.enterAnAmountGreaterThan'));
     setLoading(true);
-    const res = await saveAllowanceRuleAction({ id: row.ruleId ?? undefined, childWalletId: row.childWalletId, amountCents: Math.round(dollars * 100), cadence });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof saveAllowanceRuleAction>>;
+    try {
+      res = await saveAllowanceRuleAction({ id: row.ruleId ?? undefined, childWalletId: row.childWalletId, amountCents: Math.round(dollars * 100), cadence });
+    } catch {
+      // The request never got an answer (offline): say so, and give the button back.
+      return toastError(t('globalError.somethingWentWrong'));
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not save allowance');
     success(t('allowanceView.allowanceSaved'));
     onClose();
@@ -160,7 +185,7 @@ function AllowanceModal({ row, onClose }: { row: AllowanceRow; onClose: () => vo
           <span id={`${a11yId}-f1`} className="mb-1.5 block text-sm font-medium">{t('allowance.howOften')}</span>
           <div role="group" aria-labelledby={`${a11yId}-f1`} className="flex gap-2">
             {(['weekly', 'biweekly', 'monthly'] as const).map((c) => (
-              <button key={c} type="button" onClick={() => setCadence(c)}
+              <button key={c} type="button" onClick={() => setCadence(c)} aria-pressed={cadence === c}
                 className={cn('flex-1 rounded-xl border-2 px-3 py-2 text-sm font-medium capitalize transition',
                   cadence === c ? 'border-brand bg-brand/10 text-brand-text' : 'border-border text-muted hover:border-brand/40')}>
                 {c}

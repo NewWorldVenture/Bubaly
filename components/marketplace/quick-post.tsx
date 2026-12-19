@@ -9,6 +9,7 @@
 // into marketplace_listings. A live stopwatch keeps the 60-second promise
 // honest.
 import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Sparkles, Zap, Loader2, Wand2, X, Timer } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { createClient } from '@/lib/supabase/client';
@@ -43,6 +44,7 @@ export function QuickPost({ className }: { className?: string }) {
   const unit = useMoneyUnit();
   const { familyId, userId, selfMember } = useApp();
   const { success, error: toastError } = useToast();
+  const router = useRouter();
 
   const [input, setInput] = useState('');
   const [draft, setDraft] = useState<QuickDraft | null>(null);
@@ -97,10 +99,15 @@ export function QuickPost({ className }: { className?: string }) {
     setStartedAt((s) => s ?? Date.now());
   };
 
-  const cleanupPhoto = async (path = ownedPhotoPath) => {
+  // A photo whose object is deleted comes off the draft too. A failed Post
+  // keeps the draft up for a retry, and it used to keep the deleted photo's URL
+  // with it: the preview showed a picture that was gone and the retry saved a
+  // listing whose photo_url pointed at nothing.
+  const cleanupPhoto = async (path = ownedPhotoPath, url = photo) => {
     if (!path) return;
     const { error } = await removeMarketplacePhotoPath(createClient(), path);
     if (error) toastError(t('quickPost.theUploadedPhotoCouldNot'));
+    else setPhoto((current) => (current === url ? '' : current));
     setOwnedPhotoPath((current) => (current === path ? null : current));
   };
 
@@ -143,6 +150,9 @@ export function QuickPost({ className }: { className?: string }) {
     const secs = startedAt ? Math.floor((Date.now() - startedAt) / 1000) : null;
     success(secs != null && secs <= 60 ? t('quickPost.postedInSeconds', { s: secs }) : t('quickPost.postedToMarketplace'));
     reset({ cleanup: false });
+    // The marketplace page around this box is server-rendered: without a
+    // refresh the listing just posted is not on it until a reload.
+    router.refresh();
   }
 
   const set = <K extends keyof QuickDraft>(key: K, value: QuickDraft[K]) =>

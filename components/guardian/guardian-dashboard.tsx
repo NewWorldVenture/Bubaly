@@ -13,7 +13,7 @@ import { useToast } from '@/components/ui/toast';
 import type { TrustLevel } from '@/lib/guardian/trust';
 import type { RoutingMode } from '@/lib/guardian/pipeline';
 import { useTranslations } from '@/components/i18n/locale-provider';
-import { useFormat } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
 
 type Communication = {
   id: string;
@@ -349,9 +349,13 @@ function CommRow({ comm }: { comm: Communication }) {
   // The date follows the reader, not the browser: toLocaleDateString() with no
   // argument takes whatever the machine reports (I18N-002).
   const { fmtDate } = useFormat();
+  // "Today" is the family's day, the zone fmtDate prints in (TIME-003). The
+  // device's toDateString() put a call from early in the family's day under a
+  // date, and one from the family's yesterday under a bare time.
+  const { todayKey, dayKeyOf } = useFamilyClock();
   const icon = COMM_ICONS[comm.comm_type] ?? '📱';
   const time = new Date(comm.started_at);
-  const isToday = new Date().toDateString() === time.toDateString();
+  const isToday = todayKey() === dayKeyOf(time);
   const timeStr = isToday ? fmtDate(time, 'hh:mm a') : fmtDate(time, 'P');
 
   return (

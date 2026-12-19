@@ -43,7 +43,15 @@ export function ReferralPanel({ code, link, rewardLabel, enabled, alreadyReferre
     const address = inviteEmail.trim();
     if (!address) return;
     startSending(async () => {
-      const res = await sendReferralEmailAction(address);
+      // A call that never reaches the server (offline, a new deploy) must say
+      // so here, not throw to the route error boundary and lose the address.
+      let res: Awaited<ReturnType<typeof sendReferralEmailAction>>;
+      try {
+        res = await sendReferralEmailAction(address);
+      } catch {
+        toastError(t('referralActions.couldNotSendEmail'));
+        return;
+      }
       if (res.ok) { success(t('referralPanel.inviteEmailSent', { email: res.email })); setInviteEmail(''); }
       else toastError(res.reason);
     });
@@ -71,7 +79,14 @@ export function ReferralPanel({ code, link, rewardLabel, enabled, alreadyReferre
     const raw = entry.trim();
     if (!raw) return;
     startTransition(async () => {
-      const res = await applyReferralCodeAction(raw);
+      // As above: an unreachable server says so and keeps the code.
+      let res: Awaited<ReturnType<typeof applyReferralCodeAction>>;
+      try {
+        res = await applyReferralCodeAction(raw);
+      } catch {
+        toastError(t('referralActions.couldNotApplyCode'));
+        return;
+      }
       if (res.ok) { success(t('referralPanel.referralCodeApplied')); setEntry(''); }
       else toastError(res.reason);
     });

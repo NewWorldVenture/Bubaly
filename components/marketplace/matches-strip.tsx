@@ -24,10 +24,20 @@ export function MarketplaceMatchesStrip({ matches }: { matches: EnrichedMatch[] 
 
   const act = (id: string, status: 'dismissed' | 'actioned') => {
     setHidden((prev) => new Set(prev).add(id));
+    const restore = () => setHidden((prev) => { const next = new Set(prev); next.delete(id); return next; });
     startTransition(async () => {
-      const res = await setMatchStatusAction(id, status);
+      // A call that never reaches the server (offline, a new deploy) must put
+      // the match back and say so, not vanish the row with nothing saved.
+      let res: Awaited<ReturnType<typeof setMatchStatusAction>>;
+      try {
+        res = await setMatchStatusAction(id, status);
+      } catch {
+        restore();
+        toastError(t('marketplace.couldNotUpdateTheMatch'));
+        return;
+      }
       if (!res.ok) {
-        setHidden((prev) => { const next = new Set(prev); next.delete(id); return next; });
+        restore();
         toastError(res.error);
       } else {
         success(status === 'actioned' ? 'Nice — marked as connected.' : 'Match dismissed.');

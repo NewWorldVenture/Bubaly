@@ -165,7 +165,11 @@ test.describe('SEC-006: a stored link is rendered only as a web link', () => {
     await insert('vacation_documents', [...HOSTILE, SAFE].map((file_url, i) => ({ family_id: account!.familyId, vacation_id: trip.id, title: names[i], file_url })));
     await expectInert(page, `/dashboard/vacations/${trip.id}/documents`,
       () => page.locator('div', { hasText: names[3] }).getByText('Open file ↗').locator('xpath=ancestor-or-self::a[1]').last(),
-      () => page.locator('a:not([href^="http"])', { hasText: 'Open file ↗' }));
+      // A file address that is not a web link is shown as its text, not
+      // offered as an "Open file" link: each hostile row's text is what is
+      // clicked, and no Open file link points anywhere but the web.
+      () => page.getByText(/^\s*(javascript|data):/i));
+    await expect(page.locator('a:not([href^="http"])', { hasText: 'Open file ↗' })).toHaveCount(0);
   });
 
   test('a library item’s page link', async ({ page }) => {

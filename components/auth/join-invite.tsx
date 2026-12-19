@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PartyPopper, AlertTriangle, LogIn, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ButtonLink } from '@/components/ui/button-link';
 import { LoadingBlock } from '@/components/ui/states';
 import { createClient } from '@/lib/supabase/client';
 import { resolveLandingPathAction } from '@/app/(auth)/actions';
@@ -184,12 +185,12 @@ function JoinInviteAttempt({ token }: { token: string }) {
           {t('joinInvite.signInOrCreateAnAccount')}
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          <Link href={`/login?redirect=${encodeURIComponent(redirect)}`}>
-            <Button className="w-full">{t('joinInvite.signIn')}</Button>
-          </Link>
-          <Link href={`/signup?redirect=${encodeURIComponent(redirect)}`}>
-            <Button variant="secondary" className="w-full">{t('joinInvite.createAccount')}</Button>
-          </Link>
+          <ButtonLink href={`/login?redirect=${encodeURIComponent(redirect)}`} className="w-full">
+            {t('joinInvite.signIn')}
+          </ButtonLink>
+          <ButtonLink href={`/signup?redirect=${encodeURIComponent(redirect)}`} variant="secondary" className="w-full">
+            {t('joinInvite.createAccount')}
+          </ButtonLink>
         </div>
       </div>
     );
@@ -210,9 +211,9 @@ function JoinInviteAttempt({ token }: { token: string }) {
       <AlertTriangle className="mx-auto h-12 w-12 text-danger" />
       <h1 className="mt-4 text-xl font-semibold">{t('joinInvite.inviteProblem')}</h1>
       <p className="mt-2 text-sm text-muted">{state.message}</p>
-      <Link href="/dashboard" className="mt-6 inline-block">
-        <Button variant="secondary">{t('joinInvite.goToDashboard')}</Button>
-      </Link>
+      <ButtonLink href="/dashboard" variant="secondary" className="mt-6">
+        {t('joinInvite.goToDashboard')}
+      </ButtonLink>
     </div>
   );
 }

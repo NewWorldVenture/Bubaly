@@ -13,14 +13,16 @@ import { unguessableObjectName } from '@/lib/storage/object-name';
 import {
   MARKETPLACE_PHOTOS_BUCKET,
   removeMarketplacePhotoPath,
-  marketplacePhotoPathFromUrl,
 } from '@/lib/storage/marketplace-photos';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+// A link still being typed ("h", "https://ima") is not a photo yet.
+const WHOLE_LINK = /^https?:\/\/[^\s/]+\.[^\s]+$/i;
 
 export function PhotoUpload({
   value, onChange, userId, className, onOwnedPathChange,
@@ -33,10 +35,14 @@ export function PhotoUpload({
 }) {
   const t = useTranslations();
   const { error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   // The storage path of an object WE uploaded (so Remove can delete it). Pasted
-  // URLs have no owned path — Remove just clears the field for those.
+  // URLs have no owned path — Remove just clears the field for those. Neither
+  // has a photo the PARENT already saved: on an edited listing that object is
+  // the live listing's until the edit is saved, so deleting it here left a
+  // cancelled edit pointing at a deleted image.
   const [ownedPath, setOwnedPath] = useState<string | null>(null);
   const [showPaste, setShowPaste] = useState(false);
 
@@ -54,7 +60,7 @@ export function PhotoUpload({
       const { data, error } = await sb.storage.from(MARKETPLACE_PHOTOS_BUCKET).upload(path, file, { upsert: false, cacheControl: '31536000' });
       if (error) { toastError(t('photoUpload.uploadFailedPleaseTryAgain')); return; }
       // Delete a previously-uploaded object we're replacing.
-      const previousPath = ownedPath ?? marketplacePhotoPathFromUrl(value, process.env.NEXT_PUBLIC_SUPABASE_URL);
+      const previousPath = ownedPath;
       if (previousPath && previousPath !== data.path) {
         const { error: removeError } = await removeMarketplacePhotoPath(sb, previousPath);
         if (removeError) toastError(t('photoUpload.thePreviousPhotoCouldNot'));
@@ -63,6 +69,7 @@ export function PhotoUpload({
       setOwnedPath(data.path);
       onOwnedPathChange?.(data.path);
       onChange(pub.publicUrl);
+      setShowPaste(false);
     } catch {
       toastError(t('photoUpload.uploadFailedPleaseTryAgain'));
     } finally {
@@ -71,8 +78,9 @@ export function PhotoUpload({
   }
 
   async function remove() {
-    const path = ownedPath ?? marketplacePhotoPathFromUrl(value, process.env.NEXT_PUBLIC_SUPABASE_URL);
+    const path = ownedPath;
     if (path) {
+      if (!(await askConfirm({ title: t('confirm.removeNamed', { name: t('photoUpload.listingPhoto') }), body: t('confirm.cannotBeUndone') }))) return;
       const { error } = await removeMarketplacePhotoPath(createClient(), path);
       if (error) { toastError(t('photoUpload.thePhotoCouldNotBe')); return; }
     }
@@ -82,10 +90,13 @@ export function PhotoUpload({
   }
 
   const has = value.trim().length > 0;
+  // While the link field is open, the photo shows only once the link is whole,
+  // and the field stays put so the rest of the link can be typed.
+  const showPhoto = has && (!showPaste || WHOLE_LINK.test(value.trim()));
 
   return (
     <div className={cn('space-y-2', className)}>
-      {has ? (
+      {showPhoto ? (
         <div className="relative overflow-hidden rounded-xl border border-border">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={value.trim()} alt={t('photoUpload.listingPhoto')} className="h-44 w-full object-cover" referrerPolicy="no-referrer" />
@@ -120,18 +131,17 @@ export function PhotoUpload({
         onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFile(f); e.currentTarget.value = ''; }}
       />
 
-      {!has && (
-        showPaste ? (
-          <input
-            type="url" autoFocus placeholder={t('photoUpload.orPasteAnImageUrlHttps')}
-            onChange={(e) => onChange(e.target.value)}
-            className="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 focus:ring-2"
-          />
-        ) : (
-          <button type="button" onClick={() => setShowPaste(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-brand-text">
-            <Link2 className="h-3 w-3" /> {t('photoUpload.orPasteALink')}
-          </button>
-        )
+      {showPaste ? (
+        <input
+          type="url" autoFocus placeholder={t('photoUpload.orPasteAnImageUrlHttps')}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-10 w-full rounded-lg border border-border bg-bg px-3 text-sm text-fg outline-none ring-brand/50 focus:ring-2"
+        />
+      ) : !has && (
+        <button type="button" onClick={() => setShowPaste(true)} className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition hover:text-brand-text">
+          <Link2 className="h-3 w-3" /> {t('photoUpload.orPasteALink')}
+        </button>
       )}
     </div>
   );

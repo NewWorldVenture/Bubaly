@@ -35,7 +35,17 @@ export function ReportButton({ listingId }: { listingId: string }) {
 
   function submit() {
     start(async () => {
-      const res = await reportListingAction({ listingId, reason, details });
+      // A server action that THROWS (a dropped connection, an expired session)
+      // used to escape the transition: no toast, and the error went to the
+      // route boundary, taking the picked reason and typed details with it.
+      // Say it and keep the panel as it was.
+      let res: Awaited<ReturnType<typeof reportListingAction>>;
+      try {
+        res = await reportListingAction({ listingId, reason, details });
+      } catch (err) {
+        toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong'));
+        return;
+      }
       if (!res.ok) { toastError(res.error); return; }
       setOpen(false); setDone(true);
       success(t('reportButton.reportSentToOurSafety'));

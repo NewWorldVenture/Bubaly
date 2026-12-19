@@ -9,6 +9,7 @@ import type { SocialPlatform } from '@/lib/social/capabilities';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useHydrationSafeFormat } from '@/components/i18n/use-format';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 
 const STATUS_TONE: Record<string, 'success' | 'neutral' | 'danger' | 'warning'> = {
   connected: 'success', pending: 'warning', requires_setup: 'neutral',
@@ -30,14 +31,19 @@ export function AccountRow({
   const t = useTranslations();
   const { fmtDateTime } = useHydrationSafeFormat();
   const { error: toastError } = useToast();
+  const confirm = useConfirm();
   const [pending, start] = useTransition();
+  // A spent X refresh token is stored as its catalogue KEY
+  // (lib/social/account-tokens.ts), which was printed here as written.
+  const reason = lastError === 'socialX.reconnectRequired' ? t('socialX.reconnectRequired') : lastError;
   return (
     <div className="flex items-center gap-3 rounded-xl border border-border px-3 py-2.5">
       <PlatformDot platform={platform} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{name}</p>
         <p className="truncate text-xs text-muted">
-          {lastSyncedAt ? `Synced ${fmtDateTime(lastSyncedAt)}` : (lastError ?? 'Not yet authorized')}
+          {/* What went wrong comes first: an account that had synced once hid it. */}
+          {reason || (lastSyncedAt ? `Synced ${fmtDateTime(lastSyncedAt)}` : 'Not yet authorized')}
         </p>
       </div>
       <Badge tone={STATUS_TONE[status] ?? 'neutral'}>{status.replace(/_/g, ' ')}</Badge>
@@ -50,6 +56,13 @@ export function AccountRow({
           // not cleared, the account not found) RETURNS { ok: false, error }.
           // Both reach the person who pressed the button: the second used to
           // say nothing, and the family took its tokens for cleared.
+          // Asked first: disconnecting removes the account and deletes the
+          // sign-in Bubaly keeps for it, and it used to happen on one tap.
+          if (!(await confirm({
+            title: t('accountRow.disconnectQ', { name }),
+            body: t('accountRow.disconnectBody'),
+            confirmLabel: t('accountRow.disconnect'),
+          }))) return;
           try {
             const result = await disconnectAccountAction(id);
             if (!result.ok) toastError(result.error ?? t('globalError.somethingWentWrong'));

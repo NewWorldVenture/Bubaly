@@ -19,9 +19,21 @@ export function AIEngineForm({ view }: { view: AIConfigView }) {
 
   async function onSubmit(formData: FormData) {
     setSaving(true);
-    const res = await saveAIConfigAction(formData);
-    setSaving(false);
-    if (res.ok) success(t('aiEngineForm.aiEngineUpdated')); else toastError(res.error ?? 'Could not save');
+    // A save that never reaches the server (offline, a new deploy) must say so
+    // and must not leave Save stuck on "Saving…".
+    let res: Awaited<ReturnType<typeof saveAIConfigAction>>;
+    try {
+      res = await saveAIConfigAction(formData);
+    } catch {
+      toastError(t('actions.couldNotSaveAiSettings'));
+      return;
+    } finally {
+      setSaving(false);
+    }
+    if (!res.ok) { toastError(res.error ?? t('actions.couldNotSaveAiSettings')); return; }
+    // An earlier test result described the settings before this save.
+    setTestResult(null);
+    success(t('aiEngineForm.aiEngineUpdated'));
   }
 
   async function onTest() {

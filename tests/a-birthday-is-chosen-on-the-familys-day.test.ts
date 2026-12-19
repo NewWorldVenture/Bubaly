@@ -60,6 +60,11 @@ vi.mock('react', async (original) => {
     useMemo: memo,
     useCallback: (fn: unknown, deps?: unknown[]) => memo(() => fn, deps),
     useEffect: () => {},
+    useRef: (initial: unknown) => {
+      const index = state.cursor++;
+      if (!(index in state.slots)) state.slots[index] = { current: initial };
+      return state.slots[index];
+    },
   };
 });
 

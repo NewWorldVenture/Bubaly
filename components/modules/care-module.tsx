@@ -78,7 +78,10 @@ export function CareModule() {
   const [saving, setSaving] = useState(false);
 
   const seesEveryNote = readsEveryNote(role);
-  const { data: entries, loading, error } = useRealtimeQuery<CareEntry>({
+  // care_log is not in the realtime publication, so nothing re-reads the list
+  // for us: every write below re-reads it itself, or the screen keeps showing
+  // the log as it was before the write.
+  const { data: entries, loading, error, refresh } = useRealtimeQuery<CareEntry>({
     table: 'care_log', familyId, deps: [familyId, role, userId],
     // Keep the rolling window and row cap, but narrow an author's read before
     // the cap: newer notes by others must not crowd their own history out.
@@ -158,6 +161,7 @@ export function CareModule() {
     if (wroteNoRows(data)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
     success(form.id ? tr('careModule.entryUpdated') : tr('careModule.careLogged'));
     setModalOpen(false);
+    await refresh();
   }
 
   async function quickLog(type: CareLogType) {
@@ -169,6 +173,7 @@ export function CareModule() {
     });
     if (err) { toastError(describeDbError(err)); return; }
     success(tr('careModule.typeLogged', { type: typeLabel(type) }));
+    await refresh();
   }
 
   async function remove(e: CareEntry) {
@@ -184,6 +189,7 @@ export function CareModule() {
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(data)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
     success(tr('careModule.entryDeleted'));
+    await refresh();
   }
 
   // The family's clock; a day KEY is a date, rendered as written (TIME-003).

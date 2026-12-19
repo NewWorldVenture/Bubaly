@@ -37,7 +37,16 @@ export function ReviewForm(p: Props) {
     if (rating < 1) { setError(t('reviewForm.pleaseChooseAStarRating')); return; }
     setError('');
     start(async () => {
-      const r = await submitReviewAction({ rating, title, body, name, email, website });
+      // A call that never reaches the server (offline, a new deploy) throws.
+      // Thrown inside a transition it would reach the error boundary and take
+      // the typed review with it; it is said on the form instead.
+      let r: Awaited<ReturnType<typeof submitReviewAction>>;
+      try {
+        r = await submitReviewAction({ rating, title, body, name, email, website });
+      } catch {
+        setError(t('reviewForm.somethingWentWrong'));
+        return;
+      }
       if (r.ok) setDone(true); else setError(r.error ?? t('reviewForm.somethingWentWrong'));
     });
   }

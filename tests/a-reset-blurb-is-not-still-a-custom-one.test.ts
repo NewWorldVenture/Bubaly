@@ -101,6 +101,9 @@ vi.mock('react', async (original) => ({
 }));
 
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: state.success, error: state.error }) }));
+// Reset now asks first; the admin here always agrees (the ask itself is tested in
+// tests/the-service-catalog-editor-lets-a-super-admin-search-edit-save-and-reset-each-services-description.test.ts).
+vi.mock('@/components/ui/confirm', () => ({ useConfirm: () => async () => true }));
 vi.mock('@/components/i18n/locale-provider', () => ({ useFamilyTimeZone: () => undefined, useTranslations: () => t }));
 
 // Server-action dependencies. Everything else in the action — the super-admin
@@ -390,6 +393,9 @@ describe('a reset blurb is not still a custom one', () => {
   it('the rollback of a refused reset does not overwrite what was typed while it was in flight', async () => {
     state.writeFails = true;
     const pending = click(resetButton(render(), CAL));
+    // Reset asks first; the admin's "yes" lands on the next microtask, and only
+    // then does the box go optimistic.
+    await Promise.resolve();
     // The box shows the optimistic default; the admin types over it before the refusal lands.
     expect(blurb(render(), CAL)).toBe(SERVICE_DESCRIPTIONS[CAL]);
     typeInto(render(), CAL, 'Typed during the round trip');

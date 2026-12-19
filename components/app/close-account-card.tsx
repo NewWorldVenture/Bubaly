@@ -21,8 +21,18 @@ export function CloseAccountCard() {
     if (busy) return;
     if (!window.confirm(t('closeAccountCard.closeYourAccountNothingIs'))) return;
     setBusy(true);
-    const res = await closeAccountAction();
-    setBusy(false);
+    let res: Awaited<ReturnType<typeof closeAccountAction>>;
+    try {
+      res = await closeAccountAction();
+    } catch (error) {
+      // The request itself failed (offline, a deploy mid-flight). Without this
+      // the button stayed disabled on "Closing…" and the parent was told nothing.
+      console.error('[close-account] request failed', error);
+      toastError(t('account.couldNotCloseTheAccount'));
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (res.ok) { success(t('closeAccountCard.yourAccountIsClosedYour')); window.location.reload(); }
     // A refusal for the code carries where the code goes; reportRefusal takes
     // the family there and back (lib/auth/step-up-client.ts).

@@ -8,9 +8,15 @@ import { bellLabel, badgeCount } from '@/lib/tone/partner-phrasing';
 import { DIGEST_NOTIFICATION_TYPES } from '@/lib/notifications/priority';
 import { useApp } from './app-context';
 import { ownChannel } from '@/lib/realtime/own-channel';
+import { isManager } from '@/lib/constants/roles';
 
 export function NotificationBell() {
-  const { familyId, userId } = useApp();
+  const { familyId, userId, role } = useApp();
+  // A legacy family-wide notice (user_id NULL) carries ONE is_read for the
+  // whole family, so only a manager may mark it read (notifications-module.tsx
+  // `readableRows`). Count it only for the people who can clear it: for anyone
+  // else it was a number on every page that nothing they could tap removed.
+  const countsShared = isManager(role);
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -39,7 +45,7 @@ export function NotificationBell() {
         // added after this line still counts, because being unclassified must
         // never mean being silenced.
         .not('type', 'in', `(${DIGEST_NOTIFICATION_TYPES.join(',')})`)
-        .or(`user_id.eq.${userId},user_id.is.null`);
+        .or(countsShared ? `user_id.eq.${userId},user_id.is.null` : `user_id.eq.${userId}`);
       // On a transient read failure, keep the current badge rather than falsely
       // clearing it to 0 (which would tell the user they have no notifications).
       // A realtime change or the next mount will retry.
@@ -55,7 +61,7 @@ export function NotificationBell() {
       )
       .subscribe();
     return () => { active = false; void supabase.removeChannel(channel); };
-  }, [familyId, userId]);
+  }, [familyId, userId, countsShared]);
 
   return (
     <IntentLink

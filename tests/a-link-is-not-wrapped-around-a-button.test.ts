@@ -26,10 +26,8 @@ function sourceFiles(dir: string, out: string[] = []): string[] {
 /** A link (Next's or a plain <a>) whose first child is a button, across line breaks. */
 const WRAPPED = /<(Link|a)\b[^<>]*>\s*<(Button|button)\b/g;
 
-// The one site left, on purpose: an auth surface, outside what this change
-// touches. Listed by name so it is neither forgotten nor allowed to multiply;
-// fixing it makes this entry stale, and the test then asks for it to go.
-const LEFT = ['components/auth/join-invite.tsx'];
+// None left: components/auth/join-invite.tsx, the last site, uses ButtonLink.
+const LEFT: string[] = [];
 
 describe('a link is not wrapped around a button', () => {
   it('no link in the app or its components has a button as its child', () => {

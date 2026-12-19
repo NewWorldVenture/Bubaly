@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client';
 import { settle } from '@/lib/supabase/settle';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { PageHeader } from '@/components/app/page-header';
 import { AiInsight } from '@/components/ai/ai-insight';
 import { Button } from '@/components/ui/button';
@@ -59,6 +60,7 @@ export function WeatherModule() {
   const t = useTranslations();
   const { familyId, userId } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const supabase = useMemo(() => createClient(), []);
 
   const [saved, setSaved] = useState<SavedLocation[]>([]);
@@ -162,7 +164,11 @@ export function WeatherModule() {
     e.preventDefault();
     if (!query.trim()) return;
     setSearching(true);
+    // A geocoder that cannot be reached (offline, timed out) throws. Unhandled,
+    // that was a silent failure: no message, and the panel went on saying
+    // "Search to find a city to add." as if nothing had been tried.
     try { setResults(await geocodeCity(query)); }
+    catch { toastError(t('weatherModule.couldNotSearchForCities')); }
     finally { setSearching(false); }
   }
 
@@ -205,7 +211,8 @@ export function WeatherModule() {
     await loadSaved();
   }
 
-  async function removeCity(id: string) {
+  async function removeCity(id: string, name: string) {
+    if (!(await askConfirm({ title: t('confirm.removeNamed', { name }), body: t('confirm.cannotBeUndone') }))) return;
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-83.
     const { data: removed, error: err } = await supabase.from('weather_locations').delete().eq('id', id).select('id');
     if (err) return toastError(describeDbError(err));
@@ -289,7 +296,7 @@ export function WeatherModule() {
         {active && !active.isGeo && active.id && (
           <div className="flex items-center gap-2">
             {!active.isDefault && <button onClick={() => makeDefault(active.id!)} className="inline-flex items-center gap-1 text-xs text-muted hover:text-amber-400"><Star className="h-3.5 w-3.5" /> {t('weather.setDefault')}</button>}
-            <button onClick={() => removeCity(active.id!)} className="inline-flex items-center gap-1 text-xs text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /> {t('weather.remove')}</button>
+            <button onClick={() => removeCity(active.id!, active.name)} className="inline-flex items-center gap-1 text-xs text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" /> {t('weather.remove')}</button>
           </div>
         )}
       </div>

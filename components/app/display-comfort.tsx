@@ -20,21 +20,36 @@ export function DisplayComfort() {
   const { role } = useApp();
   const roleDefault = roleSurface(role).density;
   const [choice, setChoice] = useState<Choice>('auto');
+  const [notSaved, setNotSaved] = useState(false);
 
   useEffect(() => {
-    try {
-      const v = localStorage.getItem(COMFORT_STORAGE_KEY);
-      if (v === 'comfortable' || v === 'cozy' || v === 'playful') setChoice(v);
-      else setChoice('auto');
-    } catch { /* storage blocked */ }
+    const read = () => {
+      try {
+        const v = localStorage.getItem(COMFORT_STORAGE_KEY);
+        if (v === 'comfortable' || v === 'cozy' || v === 'playful') setChoice(v);
+        else setChoice('auto');
+      } catch { /* storage blocked */ }
+    };
+    read();
+    // <RoleDensity/> rescales this tab when another tab changes the choice;
+    // the tick has to follow it, or the card names a density the app left.
+    window.addEventListener('storage', read);
+    return () => window.removeEventListener('storage', read);
   }, []);
 
   const select = (next: Choice) => {
-    setChoice(next);
+    // The stored value is what <RoleDensity/> applies. If the browser refuses
+    // to store it, nothing changed: say so rather than tick a choice the app
+    // is not using and will not remember.
     try {
       if (next === 'auto') localStorage.removeItem(COMFORT_STORAGE_KEY);
       else localStorage.setItem(COMFORT_STORAGE_KEY, next);
-    } catch { /* storage blocked */ }
+    } catch {
+      setNotSaved(true);
+      return;
+    }
+    setNotSaved(false);
+    setChoice(next);
     window.dispatchEvent(new CustomEvent(COMFORT_CHANGE_EVENT));
   };
 
@@ -85,6 +100,9 @@ export function DisplayComfort() {
           );
         })}
       </div>
+      {notSaved && (
+        <p role="alert" className="mt-3 text-xs text-danger">{t('displayComfort.couldNotSaveChoice')}</p>
+      )}
     </section>
   );
 }
