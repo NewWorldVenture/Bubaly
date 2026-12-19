@@ -1,5 +1,16 @@
 # Final Production Audit
 
+## Bot repo and server (Account C): Bubaly_Bot main green — 2026-12-19T01:55:00.000Z
+
+- Last Updated: 2026-12-19T01:55:00.000Z
+
+Account C's area is the Bubaly_Bot repo and the Oracle bot server (`docs/AGENT_TASKS.md`). No register row covers either, so this section changes no row and no count.
+
+- **Merged into Bubaly_Bot `main`:** #11 (a test mock missing the chat methods broke main's typecheck), #7 (the signed `propose` action the bubaly.com specialist agents call, merged with `main` so the member chat and propose routes both stay), #12 (two stale Postgres journey tests), #13 (unused exports, two ratchet hits, a stale workflow test, and image publishing reading main's head through the API instead of an uncredentialed `git ls-remote`) and #14 (image attestation runs only on a public repository).
+- **Proof.** Bot `main` is green on `40cb79e7` for the first time since #10: lint and typecheck, all four unit shards, all four Postgres journey shards, and the app, updater and computer image publishes. #12's tests were also run locally on Postgres 18: 2 failed before the fix, 14 of 14 passed after.
+- **Server.** `bubaly-bot-micro` was switched from `7904c1cf` to `main` and built on 2026-12-18 at 20:43 UTC. The rebuild at `40cb79e7` and the `/ready` check wait on the owner's Oracle Cloud Shell; they are not yet done or verified.
+- **Not applied:** bot migration `20270126040000` (a search-path hardening the code does not need) waits for a restore point.
+
 ## Register B closures, batch 14: workflow and deploy-script fixes — 2026-12-19T01:45:00.000Z
 
 - Last Updated: 2026-12-19T01:45:00.000Z
