@@ -5,7 +5,6 @@ import { Phone, Check, X } from 'lucide-react';
 import { assignGuardianPhoneAction } from '@/app/(app)/guardian/actions';
 import { formatPhone } from '@/lib/guardian/phone';
 import { useToast } from '@/components/ui/toast';
-import { useConfirm } from '@/components/ui/confirm';
 import { useTranslations } from '@/components/i18n/locale-provider';
 
 export function GuardianNumberForm({
@@ -19,17 +18,14 @@ export function GuardianNumberForm({
 }) {
   const t = useTranslations();
   const { success: toastSuccess, error: toastError } = useToast();
-  const confirm = useConfirm();
   const [phone, setPhone] = useState<string | null>(initialPhone);
   const [editing, setEditing] = useState(!initialPhone);
   const [draft, setDraft] = useState(initialPhone ?? '');
   const [saving, setSaving] = useState(false);
 
-  // The number to send is passed in, not read from `draft` here: a caller that
-  // has just called setDraft would otherwise send this render's stale value.
-  async function save(next: string = draft) {
+  async function save() {
     setSaving(true);
-    const res = await assignGuardianPhoneAction({ member_id: memberId, phone: next });
+    const res = await assignGuardianPhoneAction({ member_id: memberId, phone: draft });
     setSaving(false);
     if (res.ok) {
       setPhone(res.data?.phone ?? null);
@@ -38,18 +34,6 @@ export function GuardianNumberForm({
     } else {
       toastError(res.error);
     }
-  }
-
-  async function remove() {
-    if (!phone) return;
-    const ok = await confirm({
-      title: t('confirm.removeNamed', { name: formatPhone(phone) }),
-      body: t('guardianNumber.removeConfirmBody'),
-      confirmLabel: t('guardianNumber.removeThisNumber'),
-    });
-    if (!ok) return;
-    setDraft('');
-    await save('');
   }
 
   return (
@@ -98,7 +82,7 @@ export function GuardianNumberForm({
               />
             </div>
             <button
-              onClick={() => save()}
+              onClick={save}
               disabled={saving}
               className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand text-white hover:brightness-95 disabled:opacity-50 transition coarse:min-h-11 coarse:min-w-11"
               aria-label={t('guardianNumber.saveGuardianNumber')}
@@ -117,7 +101,7 @@ export function GuardianNumberForm({
           </div>
           {phone && (
             <button
-              onClick={remove}
+              onClick={() => { setDraft(''); save(); }}
               disabled={saving}
               className="text-xs text-red-400 hover:underline disabled:opacity-50"
             >
