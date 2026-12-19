@@ -31,6 +31,8 @@ vi.mock('next/cache', () => ({ revalidatePath: () => {} }));
 vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (key: string) => EN_US[key] ?? key }));
 // The button's toasts are not what this measures; a provider-less stand-in.
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => {}, error: () => {} }) }));
+// The button is offered to the roles the actions accept; it reads the role here.
+vi.mock('@/components/app/app-context', () => ({ useApp: () => ({ role: h.role }) }));
 
 const { installAppAction, uninstallAppAction, toggleAppAction } = await import('@/app/(app)/dashboard/app-store/actions');
 const { InstallButton } = await import('@/components/appstore/install-button');
