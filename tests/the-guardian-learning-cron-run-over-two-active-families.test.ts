@@ -173,9 +173,12 @@ describe('a populated run', () => {
 describe('family isolation', () => {
   it('API-24F0D3A37ABD JOB-7663A237FE3C: nothing derived from household A\'s calls reaches household B, or the other way round', async () => {
     await GET(authorized());
+    // Row ids are random UUIDs from the in-memory database and can hold any
+    // four digits (one CI run drew ...-2636e2500021, which "contains" 0002), so
+    // they are left out: the phone checks look only at what the run derived.
     const text = (family: string) => JSON.stringify([
       suggestionsOf(family), db.table('guardian_audit_log').filter((r) => r.family_id === family),
-    ]);
+    ], (key, value) => (key === 'id' ? undefined : value));
     expect(text(A)).toContain(PHONE.a.slice(-4));
     expect(text(A)).not.toContain(PHONE.b.slice(-4));
     expect(text(B)).toContain(PHONE.b.slice(-4));
