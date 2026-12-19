@@ -14,6 +14,13 @@
 //
 // Driven through the real routes, the real request recorder, the real plan
 // resolver and the real tiers, over the in-memory database.
+//
+// One plan (owner's decision, Dec 2026): every family that may use Bubaly is
+// on the top wallet tier, whose coach and mentor are unlimited, so the daily
+// cap of five no longer binds any family. The controls below now pin that: a
+// sixth call the same day is answered, and no daily meter is read. Cost is
+// still bounded by the monthly AI quota (lib/server/ai-access.ts) for a family
+// that pays nothing; this household pays.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, withFaults, type InMemorySupabase } from './helpers/in-memory-supabase';
 
@@ -92,7 +99,7 @@ beforeEach(() => {
   h.complete.mockReset();
   modelAnswers(true);
   db.seed('families', [{ id: FAMILY, name: 'The Riveras', timezone: 'UTC', trial_ends_at: null, closed_at: null }]);
-  // Family Basic: the wallet's Basic tier, whose coach and mentor are metered at five a day.
+  // A legacy Family Basic subscription: under one plan, every feature (the top wallet tier).
   db.seed('subscriptions', [{ id: 'sub-riveras', family_id: FAMILY, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z' }]);
   db.seed('family_members', [
     { id: 'member-parent', family_id: FAMILY, user_id: PARENT, display_name: 'Dana', role: 'parent', is_active: true },
@@ -133,14 +140,14 @@ describe('the Money Coach’s and the Money Mentor’s daily caps count only the
       expect(h.complete).toHaveBeenCalledTimes(1);
     });
 
-    it('control: a meter that cannot be read refuses, and calls no model', async () => {
+    it('one plan: no daily meter is read, so a meter fault cannot refuse', async () => {
       h.service = withFaults(db, (table, calls) => (table === 'ai_requests' && calls.some((c) => c.method === 'select' && (c.args[1] as { head?: boolean } | undefined)?.head)
         ? { message: 'Synthetic meter failure' } : null));
 
       const res = await helper.call();
 
-      expect(res.status).toBe(503);
-      expect(h.complete).not.toHaveBeenCalled();
+      expect(res.status).toBe(200);
+      expect(h.complete).toHaveBeenCalledTimes(1);
     });
 
     it('control: a call that produced nothing usable is not counted', async () => {
@@ -153,7 +160,7 @@ describe('the Money Coach’s and the Money Mentor’s daily caps count only the
     });
   });
 
-  it('control: five real coachings, the family’s and a child’s, by a parent and a child, use up the shared coach for the day, and the sixth calls no model', async () => {
+  it('one plan: five real coachings, the family’s and a child’s, by a parent and a child, do not use up the shared coach — the sixth and seventh are answered', async () => {
     const calls = [FAMILY_COACH, CHILD_COACH, FAMILY_COACH, CHILD_COACH, FAMILY_COACH];
     for (const [i, helper] of calls.entries()) {
       h.caller = i % 2 ? 'child' : 'parent';
@@ -165,17 +172,15 @@ describe('the Money Coach’s and the Money Mentor’s daily caps count only the
 
     h.caller = 'parent';
     for (const helper of [FAMILY_COACH, CHILD_COACH]) {
-      const res = await helper.call();
-      expect(res.status).toBe(429);
-      expect(await res.json()).toMatchObject({ error: 'wallet.coachDailyLimitReached' });
+      expect((await helper.call()).status).toBe(200);
     }
-    expect(h.complete).toHaveBeenCalledTimes(5);
+    expect(h.complete).toHaveBeenCalledTimes(7);
 
     // The mentor keeps its own counter, as it did.
     expect((await MENTOR.call()).status).toBe(200);
   });
 
-  it('control: five real explainers use up the mentor for the day, and the sixth calls no model; the coach keeps its own counter', async () => {
+  it('one plan: five real explainers do not use up the mentor — the sixth is answered; the coach is answered too', async () => {
     for (let i = 0; i < 5; i++) {
       h.caller = i % 2 ? 'child' : 'parent';
       expect((await MENTOR.call()).status).toBe(200);
@@ -183,10 +188,8 @@ describe('the Money Coach’s and the Money Mentor’s daily caps count only the
     expect(db.table('ai_requests').every((r) => r.kind === 'feature' && r.feature === 'invest.mentor' && r.status === 'completed')).toBe(true);
 
     h.caller = 'parent';
-    const res = await MENTOR.call();
-    expect(res.status).toBe(429);
-    expect(await res.json()).toMatchObject({ error: 'invest.mentorDailyLimitReached' });
-    expect(h.complete).toHaveBeenCalledTimes(5);
+    expect((await MENTOR.call()).status).toBe(200);
+    expect(h.complete).toHaveBeenCalledTimes(6);
 
     expect((await FAMILY_COACH.call()).status).toBe(200);
   });

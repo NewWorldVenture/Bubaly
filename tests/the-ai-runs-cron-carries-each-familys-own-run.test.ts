@@ -147,8 +147,10 @@ beforeEach(() => {
   seedHousehold(AMES);
   seedHousehold(BLAKE);
   seedHousehold(CLOSED, { closed_at: new Date(NOW - 3 * DAY).toISOString() });
-  seedHousehold(FREE);
-  // Ames, Blake and the closed family pay for Family Basic; Free does not.
+  // One plan (Dec 2026): a grandfathered Free family has Ask Bubaly too, so
+  // the unentitled household here is one whose trial ended unpaid.
+  seedHousehold(FREE, { trial_ends_at: new Date(NOW - 3 * DAY).toISOString() });
+  // Ames, Blake and the closed family pay for Family Basic; the lapsed one does not.
   db.seed('subscriptions', [AMES, BLAKE, CLOSED].map((x) => ({
     id: `sub-${x.family}`, family_id: x.family, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z',
   })));

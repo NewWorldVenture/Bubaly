@@ -1,7 +1,7 @@
 'use client';
 
 // Bottom-left account block for the global sidebar (desktop rail + mobile drawer,
-// Free + paid). Shows who's signed in — avatar, name, role/tier, email, an access
+// every family). Shows who's signed in — avatar, name, role/plan, email, an access
 // badge — with a "View Profile" action, then the dark/light theme toggle. Replaces
 // the old "AI Chief of Staff" promo card.
 import Link from 'next/link';
@@ -9,17 +9,17 @@ import { Avatar } from '@/components/ui/avatar';
 import { useApp } from './app-context';
 import { ThemeSwitch } from './theme-switch';
 import { roleLabel } from '@/lib/constants/roles';
-import { tierLabelForLevel } from '@/lib/constants/plans';
+import { ONE_PLAN_LABEL } from '@/lib/constants/plans';
 import { useTranslations } from '@/components/i18n/locale-provider';
 
 export function SidebarAccount() {
   const t = useTranslations();
-  const { userEmail, selfMember, role, planLevel, isSuperAdmin } = useApp();
+  const { userEmail, selfMember, role, isSuperAdmin } = useApp();
 
   const name = selfMember?.display_name ?? userEmail?.split('@')[0] ?? 'You';
   const roleLine = isSuperAdmin
     ? 'Super Administrator'
-    : `${roleLabel(t, role)} · ${tierLabelForLevel(planLevel)}`;
+    : `${roleLabel(t, role)} · ${ONE_PLAN_LABEL}`;
 
   return (
     <div className="space-y-3">
@@ -41,7 +41,7 @@ export function SidebarAccount() {
               : 'mt-2.5 inline-flex items-center rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand-text'
           }
         >
-          {isSuperAdmin ? 'Full Access' : tierLabelForLevel(planLevel)}
+          {isSuperAdmin ? 'Full Access' : ONE_PLAN_LABEL}
         </span>
 
         <Link

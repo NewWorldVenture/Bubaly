@@ -85,7 +85,16 @@ describe('"Can we afford it?" answers to the gates its page applies', () => {
     expect(mocks.load).not.toHaveBeenCalled();
   });
 
-  it.each(['free', 'basic'])('a %s family is refused the Family+ what-if', async (plan) => {
+  // One plan (Dec 2026): a free or Basic family has the what-if too; only a
+  // family whose trial ended unpaid is refused.
+  it.each(['free', 'basic'])('one plan: a %s family is answered the what-if', async (plan) => {
+    mocks.plan = plan;
+    const res = await assessAffordabilityAction(ASK);
+    expect(res).not.toEqual({ ok: false, error: en['familyCfoActions.needsFamilyPlus'] });
+    expect(mocks.load).toHaveBeenCalled();
+  });
+
+  it.each(['lapsed'])('a %s family is refused the what-if', async (plan) => {
     mocks.plan = plan;
     const res = await assessAffordabilityAction(ASK);
     expect(res).toEqual({ ok: false, error: en['familyCfoActions.needsFamilyPlus'] });

@@ -5,7 +5,7 @@ import { IntentLink } from '@/components/ui/intent-link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, useTransition, useRef, useCallback } from 'react';
 import { useDismissOnEscape } from '@/lib/hooks/use-dismiss-on-escape';
-import { ChevronDown, Check, Ellipsis, Gift, Home, Lock, LogOut, Plus, Settings as SettingsIcon, ShieldCheck, Sparkles, UserCog, X } from 'lucide-react';
+import { ChevronDown, Check, Ellipsis, Gift, Home, LogOut, Plus, Settings as SettingsIcon, ShieldCheck, Sparkles, UserCog, X } from 'lucide-react';
 import { Logo, LogoMark } from '@/components/brand/logo';
 import { Avatar } from '@/components/ui/avatar';
 import { APP_NAV_GROUPS, type NavItem } from '@/lib/constants/navigation';
@@ -13,7 +13,7 @@ import { SHELL_MOBILE_TABS, shellLabel } from '@/lib/navigation/shell-nav';
 import { useAskBubaly } from '@/components/bubaly-bot/ask-bubaly-provider';
 import { BubalyMark } from '@/components/bubaly-bot/bubaly-mark';
 import { isManager, roleLabel } from '@/lib/constants/roles';
-import { tierLabelForLevel } from '@/lib/constants/plans';
+import { ONE_PLAN_LABEL } from '@/lib/constants/plans';
 import { DASHBOARD_VIEWS, dashboardLabel, dashboardIcon, isDashboardView, type DashboardView } from '@/lib/constants/dashboards';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
@@ -27,7 +27,6 @@ import { FreeTierSidebar } from './free-tier-sidebar';
 import { LanguageBar } from '@/components/i18n/language-picker';
 import { NotificationBell } from './notification-bell';
 import { BlogLauncher } from './blog-launcher';
-import { UpgradeModal } from './upgrade-modal';
 import { QuickCapture } from './quick-capture';
 import { OfflineBanner } from './offline-banner';
 import { SignOutButton } from '@/components/auth/sign-out-button';
@@ -82,7 +81,7 @@ async function makeFamilyActive(familyId: string, fallback: string): Promise<voi
 
 function FamilySwitcher() {
   const t = useTranslations();
-  const { family, families, role, planLevel } = useApp();
+  const { family, families, role } = useApp();
   const [open, setOpen] = useState(false);
   useDismissOnEscape(open, () => setOpen(false));
   const [pending, startTransition] = useTransition();
@@ -109,7 +108,7 @@ function FamilySwitcher() {
         <Avatar name={family.name} size={32} className="rounded-lg" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold">{family.name}</p>
-          <p className="truncate text-xs text-muted">{roleLabel(t, role)} / {tierLabelForLevel(planLevel)}</p>
+          <p className="truncate text-xs text-muted">{roleLabel(t, role)} / {ONE_PLAN_LABEL}</p>
         </div>
         <ChevronDown className="h-4 w-4 text-muted" />
       </button>
@@ -308,17 +307,17 @@ function SidebarDashboardLinks() {
   );
 }
 
-/** Grouped, plan-gated sidebar navigation. */
-function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
+/** Grouped sidebar navigation (no plan locks: one plan includes everything). */
+function SidebarNav() {
   const t = useTranslations();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
   return (
     <nav className="flex-1 space-y-5 overflow-y-auto px-3 pb-4 xl:px-4">
       {/* AI Assistant — pinned at the very top */}
       <AiAssistantNavButton />
       {APP_NAV_GROUPS.map((group) => {
-        const resolved = resolveItems(group.items, featureTiers, planLevel, isSuperAdmin, manager, role === 'guest');
+        const resolved = resolveItems(group.items, featureTiers, isSuperAdmin, manager, role === 'guest');
         const isSuggested = group.title === 'Suggested';
         // Drop a group whose every feature is Off (the Suggested group always
         // keeps the two dashboard links, so it never disappears).
@@ -331,14 +330,14 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
             {isSuggested && <SidebarDashboardLinks />}
             {group.layout === 'grid' ? (
               <div className="grid grid-cols-2 gap-1">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="grid" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="grid" />
                 ))}
               </div>
             ) : (
               <div className="space-y-0.5">
-                {resolved.map(({ item, locked }) => (
-                  <NavEntry key={item.href} item={item} variant="list" locked={locked} onLocked={onLocked} />
+                {resolved.map(({ item }) => (
+                  <NavEntry key={item.href} item={item} variant="list" />
                 ))}
               </div>
             )}
@@ -353,8 +352,8 @@ function SidebarNav({ onLocked }: { onLocked: (item: NavItem) => void }) {
  *  Every account — free, paid, and super-admin — gets the SAME curated,
  *  customizable accordion sidebar so the left navigation is identical for
  *  everyone (super-admins still reach /admin via the top-bar account menu). */
-function SidebarBody({ onLocked, moreDefaultOpen }: { onLocked: (item: NavItem) => void; moreDefaultOpen?: boolean }) {
-  return <FreeTierSidebar onLocked={onLocked} moreDefaultOpen={moreDefaultOpen} />;
+function SidebarBody({ moreDefaultOpen }: { moreDefaultOpen?: boolean }) {
+  return <FreeTierSidebar moreDefaultOpen={moreDefaultOpen} />;
 }
 
 /** The tabs drawn left of the raised Bubaly button; the rest go to its right. */
@@ -366,8 +365,7 @@ const TAB_CLASS = 'relative flex min-h-11 flex-1 flex-col items-center justify-e
 export function AppShell({ children }: { children: React.ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
-  const [upgradeFor, setUpgradeFor] = useState<NavItem | null>(null);
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   // On marketplace routes the left rail becomes the Marketplace rail (the design's
   // AI-first marketplace), replacing the global nav BODY — the Bubaly logo + top
@@ -376,30 +374,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const askBubaly = useAskBubaly();
   // Phone tab bar: Home, Calendar | raised Bubaly | Lists, More. A tab whose
   // feature is Off drops out; the Bubaly button and More are always there.
-  const mobileTabs = resolveItems(SHELL_MOBILE_TABS, featureTiers, planLevel, isSuperAdmin, isManager(role), role === 'guest');
+  const mobileTabs = resolveItems(SHELL_MOBILE_TABS, featureTiers, isSuperAdmin, isManager(role), role === 'guest');
   const leftTabs = mobileTabs.filter(({ item }) => LEFT_TABS.has(item.href));
   const rightTabs = mobileTabs.filter(({ item }) => !LEFT_TABS.has(item.href));
-  const upgradeLevel: 1 | 2 = upgradeFor
-    ? (featureTiers[upgradeFor.href] === 'plus' ? 2 : 1)
-    : 1;
-
-  function renderTab({ item, locked }: { item: NavItem; locked: boolean }) {
-    const active = !locked && isActive(pathname, item.href);
-    const tabClass = cn(TAB_CLASS, locked ? 'text-muted' : active ? 'text-brand-text' : 'text-muted');
-    const inner = (
-      <>
+  function renderTab({ item }: { item: NavItem }) {
+    const active = isActive(pathname, item.href);
+    const tabClass = cn(TAB_CLASS, active ? 'text-brand-text' : 'text-muted');
+    return (
+      <IntentLink key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={tabClass}>
         <item.icon className={cn('h-6 w-6', active && 'scale-110 motion-reduce:transform-none')} />
         {shellLabel(t, item)}
-        {locked && <Lock className="absolute right-1/2 top-1.5 h-3 w-3 translate-x-3" />}
-      </>
-    );
-    return locked ? (
-      <button key={item.href} type="button" onClick={() => setUpgradeFor(item)} className={tabClass}>
-        {inner}
-      </button>
-    ) : (
-      <IntentLink key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={tabClass}>
-        {inner}
       </IntentLink>
     );
   }
@@ -425,7 +409,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="px-5 py-5 xl:px-7 xl:py-7">
           <Logo href="/home" markVariant="home" />
         </div>
-        {onMarketplace ? <MarketplaceNav /> : <SidebarBody onLocked={setUpgradeFor} />}
+        {onMarketplace ? <MarketplaceNav /> : <SidebarBody />}
       </aside>
 
       {/* Main column */}
@@ -494,7 +478,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
             {onMarketplace
               ? <MarketplaceNav />
-              : <SidebarBody moreDefaultOpen onLocked={(item) => { setMobileNavOpen(false); setUpgradeFor(item); }} />}
+              : <SidebarBody moreDefaultOpen />}
           </div>
         </div>
       )}
@@ -531,13 +515,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </nav>
-
-      <UpgradeModal
-        open={upgradeFor !== null}
-        onClose={() => setUpgradeFor(null)}
-        featureLabel={upgradeFor ? navLabel(t, upgradeFor.label) : undefined}
-        requiredLevel={upgradeLevel}
-      />
     </div>
     </>
   );

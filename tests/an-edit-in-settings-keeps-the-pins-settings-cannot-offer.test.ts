@@ -187,13 +187,16 @@ describe('a settings edit keeps the higher-tier pins that screen cannot offer', 
   const HIDDEN_NOTE = 'Not available to you right now, so it is not shown in your sidebar.';
   const ALL_SERVICES_HINT = 'Other services in your plan can be pinned from All Services in your sidebar.';
 
-  it('marks a pin the rail shows locked, and one it hides, for what the rail does — and still saves both', async () => {
-    // Family Basic, with Family CFO set to the Family+ tier and Autopilot switched off.
+  it('marks a pin the rail hides, never one as locked (one plan), and still saves both', async () => {
+    // A family on a legacy Family Basic level, with Family CFO set to the
+    // Family+ tier and Autopilot switched off. One plan (Dec 2026) gives every
+    // family every tier, so only the Off one is marked.
     mocks.app = { ...mocks.app, planLevel: 1, featureTiers: { [PAID_CFO]: 'plus', [PAID_AUTOPILOT]: 'off' } };
     mount(['/home', PAID_CFO, PAID_AUTOPILOT]);
     const tree = await loaded();
 
-    expect(rowText(tree, PAID_CFO)).toContain(LOCKED_NOTE);
+    expect(rowText(tree, PAID_CFO)).not.toContain(LOCKED_NOTE);
+    expect(rowText(tree, PAID_CFO)).not.toContain(HIDDEN_NOTE);
     expect(rowText(tree, PAID_AUTOPILOT)).toContain(HIDDEN_NOTE);
     expect(rowText(tree, '/home')).not.toContain(LOCKED_NOTE);
     expect(rowText(tree, '/home')).not.toContain(HIDDEN_NOTE);

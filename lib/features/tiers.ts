@@ -118,3 +118,14 @@ export function featureAccessByTier(
   if (tier === 'off') return 'hidden';
   return isFeatureAvailable(tier, planLevel) ? 'visible' : 'locked';
 }
+
+/**
+ * Is a route hidden from the signed-in app's navigation? With one plan
+ * (lib/server/entitlement.ts) no destination is ever locked behind a tier, so
+ * the only thing that hides one is an admin switching its feature Off — and a
+ * Super Admin still sees an Off feature, to preview it. Routes not in the
+ * catalog (`tier === undefined`) are never hidden.
+ */
+export function isHiddenInNav(tier: FeatureTier | undefined, isSuperAdmin = false): boolean {
+  return tier === 'off' && !isSuperAdmin;
+}

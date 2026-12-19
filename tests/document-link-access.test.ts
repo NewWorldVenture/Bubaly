@@ -158,18 +158,20 @@ describe('fresh document link identity', () => {
 });
 
 describe('selected Inbox link feature and entitlement', () => {
-  it('applies the default Basic tier without imposing Contact Center Plus', async () => {
+  // One plan (Dec 2026): no tier refuses a family that may use Bubaly; only
+  // Off (an admin switch) and a lapsed trial or closed account do.
+  it('applies no tier to a grandfathered family, paid or not', async () => {
     const f = fixture(); f.rows.app_settings.data = null;
     expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
     f.rows.subscriptions = { data: [], error: null, count: 0 };
-    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(DENIED);
+    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
   });
 
   it.each(['off', 'plus', 'free'])('honors current %s override on each retry', async (tier) => {
     const f = fixture();
     expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
     f.rows.app_settings.data = { value: { 'communications-hub': tier } };
-    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(tier === 'free' ? { ok: true } : DENIED);
+    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(tier === 'off' ? DENIED : { ok: true });
   });
 
   it('grants a current Basic trial and rejects expired/closed households even with a free override', async () => {
