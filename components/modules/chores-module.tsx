@@ -19,7 +19,7 @@ import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
 import { isManager } from '@/lib/constants/roles';
 import { Avatar } from '@/components/ui/avatar';
-import { useCappedList, ShowMoreChip } from '@/components/family/capped-list';
+import { useCappedList, ShowMoreChip, MEMBER_CHIP_CAP } from '@/components/family/capped-list';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Select, Textarea } from '@/components/ui/input';
 import { SkeletonList, ErrorState, EmptyState } from '@/components/ui/states';
@@ -132,7 +132,8 @@ export function ChoresModule() {
 
   const memberById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
   const selfMemberId = selfMember?.id ?? null;
-  const memberChips = useCappedList(members);
+  // The member the board is filtered by keeps their chip when the row is closed.
+  const memberChips = useCappedList(members, MEMBER_CHIP_CAP, (m) => m.id === childFilter);
 
   // Capture the family day and cutoff on every ordinary render.
   const todayKey = clock.todayKey();

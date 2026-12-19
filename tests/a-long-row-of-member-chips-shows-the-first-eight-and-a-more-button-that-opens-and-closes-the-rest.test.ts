@@ -11,6 +11,11 @@
 //
 // The button reads nothing and writes nothing, so there is no role to refuse
 // it: a child sees the same row a parent does, minus "Add Child".
+//
+// One rule goes past the cap: an item the caller says is in use (the member
+// the board is filtered by) stays on a closed row, and the button counts only
+// what is really hidden. "Show less" used to hide the selected member's chip
+// and leave the board filtered to somebody the page no longer named.
 import { createElement, isValidElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
@@ -223,6 +228,73 @@ describe('the chores board member row', () => {
     expect(byName(tree, 'Show less', 'button').props.type).toBe('button');
   });
 
+  // "Show less" used to cut the row back to the first eight whatever was
+  // selected, so a board filtered to the eleventh member lost that member's
+  // chip: one chore listed, nobody highlighted, "All" not highlighted either,
+  // and nothing on the page saying whose chores these were.
+  it('"Show less" keeps the chip of the member the board is filtered by, and counts only the members it really hides', async () => {
+    let tree: ReactNode = await board();
+    await click(byName(tree, '+3 more', 'button'));
+    tree = again();
+    await click(chipOf(tree, 'Kit'));
+    tree = again();
+    expect(choreTitles(tree)).toEqual(['Water the plants']);
+
+    await click(byName(tree, 'Show less', 'button'));
+    tree = again();
+    // The board is still Kit's alone…
+    expect(choreTitles(tree)).toEqual(['Water the plants']);
+    // …so Kit's chip is still on the row, highlighted, after the first eight.
+    expect(shownPeople(tree)).toEqual(['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Kit']);
+    expect(String(chipOf(tree, 'Kit').props.className)).toContain('border-brand bg-brand/10');
+    expect(String(byName(chipRow(tree), 'All', 'button').props.className)).not.toContain('border-brand bg-brand/10');
+    // Two members are hidden now, Ivy and Jon, and the button says two.
+    expect(toggles(tree).map((button) => text(button))).toEqual(['+2 more']);
+
+    // Opening again puts Kit back in the household's order, after Ivy and Jon.
+    await click(byName(tree, '+2 more', 'button'));
+    tree = again();
+    expect(shownPeople(tree)).toEqual(PEOPLE);
+    expect(toggles(tree).map((button) => text(button))).toEqual(['Show less']);
+    await click(byName(tree, 'Show less', 'button'));
+    tree = again();
+    expect(shownPeople(tree)).toEqual(['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Kit']);
+
+    // Back to everyone: nothing is in use past the cap, so it is the plain first eight and "+3 more".
+    await click(byName(chipRow(tree), 'All', 'button'));
+    tree = again();
+    expect(choreTitles(tree)).toEqual(['Feed the cat', 'Water the plants']);
+    expect(shownPeople(tree)).toEqual(['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal']);
+    expect(toggles(tree).map((button) => text(button))).toEqual(['+3 more']);
+    expectNothingSentAnywhere();
+  });
+
+  it('with nine members and the ninth selected, closing the row hides nobody, so there is no button until the filter moves', async () => {
+    const nine = PEOPLE.slice(0, 9);
+    household(nine);
+    let tree: ReactNode = await board();
+    await click(byName(tree, '+1 more', 'button'));
+    tree = again();
+    await click(chipOf(tree, 'Ivy'));
+    tree = again();
+    // Everyone is on the row and would be closed or open: there is nothing to offer.
+    expect(shownPeople(tree)).toEqual(nine);
+    expect(String(chipOf(tree, 'Ivy').props.className)).toContain('border-brand bg-brand/10');
+    expect(toggles(tree)).toHaveLength(0);
+
+    // Filtering by someone inside the first eight brings the button back.
+    await click(chipOf(tree, 'Bo'));
+    tree = again();
+    expect(choreTitles(tree)).toEqual(['Feed the cat']);
+    expect(shownPeople(tree)).toEqual(nine);
+    expect(toggles(tree).map((button) => text(button))).toEqual(['Show less']);
+    await click(byName(tree, 'Show less', 'button'));
+    tree = again();
+    expect(shownPeople(tree)).toEqual(nine.slice(0, 8));
+    expect(String(chipOf(tree, 'Bo').props.className)).toContain('border-brand bg-brand/10');
+    expect(toggles(tree).map((button) => text(button))).toEqual(['+1 more']);
+  });
+
   it('an opened row stays open on the other tabs that show it, and comes back open after a tab that does not', async () => {
     let tree: ReactNode = await board();
     await click(byName(tree, '+3 more', 'button'));
@@ -287,11 +359,11 @@ describe('the chores board member row', () => {
 
 // ── the helper on its own ────────────────────────────────────────────────────
 
-type RowProps = { items: string[]; cap?: number; className?: string };
+type RowProps = { items: string[]; cap?: number; className?: string; inUse?: string };
 
 /** What a caller writes: the hook at the top, the slice, then the chip. */
-function Row({ items, cap, className }: RowProps) {
-  const list = useCappedList(items, cap);
+function Row({ items, cap, className, inUse }: RowProps) {
+  const list = useCappedList(items, cap, inUse === undefined ? undefined : (item) => item === inUse);
   return createElement('ul', null,
     list.shown.map((item) => createElement('li', { key: item }, item)),
     createElement(ShowMoreChip, { overflow: list.overflow, expanded: list.expanded, onToggle: list.toggle, className }));
@@ -316,6 +388,30 @@ describe('a capped list with its show-more chip', () => {
     tree = row({ items, cap: 2 });
     expect(listed(tree)).toEqual(['one', 'two']);
     expect(buttons(tree).map((button) => text(button))).toEqual(['+3 more']);
+  });
+
+  it('an item the caller says is in use stays on the closed row past the cap, in its own place, and is not counted as hidden', async () => {
+    const items = ['one', 'two', 'three', 'four', 'five'];
+    let tree = row({ items, cap: 2, inUse: 'four' });
+    expect(listed(tree)).toEqual(['one', 'two', 'four']);
+    expect(buttons(tree).map((button) => text(button))).toEqual(['+2 more']);
+
+    await click(byName(tree, '+2 more', 'button'));
+    tree = row({ items, cap: 2, inUse: 'four' });
+    expect(listed(tree)).toEqual(items);
+    expect(buttons(tree).map((button) => text(button))).toEqual(['Show less']);
+
+    // Closed again, and the caller has moved on to an item inside the cap: nothing extra is kept.
+    await click(byName(tree, 'Show less', 'button'));
+    tree = row({ items, cap: 2, inUse: 'one' });
+    expect(listed(tree)).toEqual(['one', 'two']);
+    expect(buttons(tree).map((button) => text(button))).toEqual(['+3 more']);
+  });
+
+  it('when the one item past the cap is the one in use, nothing is hidden and no button is offered', () => {
+    const tree = row({ items: ['one', 'two', 'three'], cap: 2, inUse: 'three' });
+    expect(listed(tree)).toEqual(['one', 'two', 'three']);
+    expect(buttons(tree)).toHaveLength(0);
   });
 
   it('with no cap given it keeps eight of ten and counts the other two', () => {

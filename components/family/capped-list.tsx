@@ -13,13 +13,21 @@ export const MEMBER_CHIP_CAP = 8;
 
 /**
  * Returns the visible slice of `items` plus toggle state. Call at the top of a
- * component (it uses a hook). When `items.length <= cap` nothing is hidden and
- * `overflow` is 0, so callers can render the toggle unconditionally.
+ * component (it uses a hook). When nothing is hidden `overflow` is 0, so
+ * callers can render the toggle unconditionally.
+ *
+ * `keep` names the items that are IN USE — the chip the page is filtered by.
+ * A closed row shows those past the cap too, in their own place. Without it
+ * "Show less" cut the row back to the first `cap` whatever was selected: the
+ * chores board stayed filtered to a member whose chip was gone, with nothing
+ * highlighted and nothing saying whose chores were listed. `overflow` is what
+ * the closed row really hides, so the chip never counts an item that is shown.
  */
-export function useCappedList<T>(items: T[], cap: number = MEMBER_CHIP_CAP) {
+export function useCappedList<T>(items: T[], cap: number = MEMBER_CHIP_CAP, keep?: (item: T) => boolean) {
   const [expanded, setExpanded] = useState(false);
-  const shown = expanded ? items : items.slice(0, cap);
-  const overflow = Math.max(0, items.length - cap);
+  const closed = items.filter((item, index) => index < cap || keep?.(item) === true);
+  const shown = expanded ? items : closed;
+  const overflow = items.length - closed.length;
   return { shown, overflow, expanded, toggle: () => setExpanded((v) => !v) };
 }
 
