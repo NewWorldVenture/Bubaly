@@ -31,7 +31,6 @@ on:
       - 'scripts/verify-marketing-public-access.mjs'
       - 'scripts/verify-marketing-assets-remote.mjs'
       - 'scripts/verify-marketing-coverage-remote.mjs'
-      - 'scripts/lib/key-safe-url.mjs'
       - 'scripts/verify-marketing-runtime-remote.mjs'
 
 permissions:
