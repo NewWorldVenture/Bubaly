@@ -116,7 +116,7 @@ const text = (node: ReactNode): string => (Array.isArray(node) ? node.map(text).
 let seen: ReturnType<typeof useAskBubaly>;
 function Probe() { seen = useAskBubaly(); return createElement('p', null, 'page'); }
 const screen = (engine: 'personal' | 'family' | 'offline' = 'family') =>
-  render(createElement(AskBubalyProvider, { engine }, createElement(Probe)));
+  render(createElement(AskBubalyProvider, { engine, children: createElement(Probe) }));
 
 const sheetRoot = (tree: ReactNode) => nodes(tree).find((n) => n.type === 'div' && cls(n).includes('z-[90]')) ?? null;
 const dialog = (tree: ReactNode) => nodes(tree).find((n) => n.props.role === 'dialog') ?? null;

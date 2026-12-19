@@ -64,7 +64,7 @@ export async function TodayRail({
               : [item.kind === 'reminder' ? t('bubalyHome.today.reminder') : null, who?.name ?? null].filter(Boolean).join(' · ');
             return (
               <li key={item.key} className="relative">
-                <Link href={item.href} className={cn('group flex min-h-11 items-start gap-3 rounded-xl py-1.5 pr-2 transition hover:bg-elevated/60 focus-ring', item.past && 'opacity-60')}>
+                <Link href={item.href} className={cn('group flex min-h-11 items-start gap-3 rounded-xl py-1.5 pr-2 transition hover:bg-elevated/60 focus-ring', item.past && 'text-muted')}>
                   <span className={cn('relative z-10 mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border bg-bg',
                     item.severity === 'urgent' ? 'border-rose-400/60 text-rose-400' : item.severity === 'warn' ? 'border-amber-400/60 text-amber-500' : 'border-border text-brand-text')}>
                     <Icon className="h-3 w-3" aria-hidden />

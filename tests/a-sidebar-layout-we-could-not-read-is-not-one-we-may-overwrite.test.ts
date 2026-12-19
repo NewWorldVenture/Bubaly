@@ -89,7 +89,7 @@ function textOf(node: ReactNode): string {
 }
 function render() {
   mocks.cursor = 0;
-  const tree = FreeTierSidebar({ onLocked: () => undefined });
+  const tree = FreeTierSidebar({});
   mocks.effects.splice(0).forEach((effect) => effect());
   return tree;
 }

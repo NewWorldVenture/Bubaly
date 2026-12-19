@@ -1958,7 +1958,7 @@
   "bubalyHome.suggest.nextAllDayPrompt": "Help me get ready for {title} today.",
   "bubalyHome.suggest.nextLabel": "Get ready for {title}",
   "bubalyHome.suggest.nextPrompt": "Help me get ready for {title} at {time}. What do we need, and when should we leave?",
-  "bubalyHome.suggest.overdueLabel": "Sort out {title}",
+  "bubalyHome.suggest.overdueLabel": "Overdue: {title}",
   "bubalyHome.suggest.overduePrompt": "{title} is overdue. Help me get it done or move it to a better time.",
   "bubalyHome.suggest.todayLabel": "What's on today?",
   "bubalyHome.suggest.todayPrompt": "What's on today for our family?",

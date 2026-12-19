@@ -98,7 +98,7 @@ describe('buildSuggestions', () => {
       overdueTask: { title: 'Pay the water bill' },
     }, t, fmtTime);
     expect(chips.map((c) => c.label)).toEqual([
-      'What needs my OK?', 'Get ready for Soccer practice', 'Sort out Pay the water bill', 'Plan dinner tonight', "What's on today?",
+      'What needs my OK?', 'Get ready for Soccer practice', 'Overdue: Pay the water bill', 'Plan dinner tonight', "What's on today?",
     ]);
     expect(chips[1].prompt).toContain('T(17:30)');
     expect(chips[2].prompt).toContain('Pay the water bill');

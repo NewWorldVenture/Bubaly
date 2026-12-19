@@ -2568,7 +2568,7 @@
   "bubalyHome.suggest.nextAllDayPrompt": "Aiutami a prepararmi per {title} oggi.",
   "bubalyHome.suggest.nextLabel": "Preparati per {title}",
   "bubalyHome.suggest.nextPrompt": "Aiutami a prepararmi per {title} alle {time}. Cosa ci serve, e quando dovremmo partire?",
-  "bubalyHome.suggest.overdueLabel": "Sistema {title}",
+  "bubalyHome.suggest.overdueLabel": "In ritardo: {title}",
   "bubalyHome.suggest.overduePrompt": "{title} è in ritardo. Aiutami a completarlo o a spostarlo in un momento migliore.",
   "bubalyHome.suggest.todayLabel": "Cosa c'è oggi?",
   "bubalyHome.suggest.todayPrompt": "Cosa c'è in programma oggi per la nostra famiglia?",

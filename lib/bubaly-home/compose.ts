@@ -128,7 +128,7 @@ export function buildSuggestions(input: SuggestionInput, t: Translate, fmtTime: 
   }
   if (input.overdueTask?.title.trim()) {
     const title = input.overdueTask.title.trim();
-    add(t('bubalyHome.suggest.overdueLabel', { title: shortLabel(title, 18) }), t('bubalyHome.suggest.overduePrompt', { title }));
+    add(t('bubalyHome.suggest.overdueLabel', { title: shortLabel(title, 22) }), t('bubalyHome.suggest.overduePrompt', { title }));
   }
   // Only before dinner: at night, tonight's dinner is history.
   if (input.dinnerPlanned === false && input.phase !== 'night') add(t('bubalyHome.suggest.dinnerLabel'), t('bubalyHome.suggest.dinnerPrompt'));

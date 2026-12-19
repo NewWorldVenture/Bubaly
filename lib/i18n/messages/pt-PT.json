@@ -2569,7 +2569,7 @@
   "bubalyHome.suggest.nextAllDayPrompt": "Ajuda-me a preparar-me para {title} hoje.",
   "bubalyHome.suggest.nextLabel": "Preparar-se para {title}",
   "bubalyHome.suggest.nextPrompt": "Ajuda-me a preparar-me para {title} às {time}. Do que precisamos, e a que horas devemos sair?",
-  "bubalyHome.suggest.overdueLabel": "Resolver {title}",
+  "bubalyHome.suggest.overdueLabel": "Em atraso: {title}",
   "bubalyHome.suggest.overduePrompt": "{title} está em atraso. Ajuda-me a concluí-lo ou a passá-lo para uma altura melhor.",
   "bubalyHome.suggest.todayLabel": "O que há hoje?",
   "bubalyHome.suggest.todayPrompt": "O que tem a nossa família hoje?",

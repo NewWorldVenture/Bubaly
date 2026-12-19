@@ -53,7 +53,7 @@ export async function AppFrame({ children }: { children: React.ReactNode }) {
     }),
     // Promise.resolve().then: a synchronous throw lands in the same catch.
     Promise.resolve()
-      .then(() => resolveBubalyEngine(ctx.active.familyId, ctx.user))
+      .then(() => resolveBubalyEngine(ctx.active.familyId))
       .catch((cause): BubalyEngine => {
         console.warn('[app-frame] Bubaly engine check failed — offline', cause);
         return 'offline';

@@ -219,16 +219,16 @@ export function MeetYourBotView(props: MeetYourBotViewProps): JSX.Element {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {phase === 'signed_out'
           ? <Link href={SIGN_IN_HREF}
-              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:opacity-90 sm:flex-none">
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:brightness-95 sm:flex-none">
               {t('bubalyBot.meet.signIn')}
             </Link>
           : phase === 'ready_unconfirmed'
           ? <button type="button" onClick={props.onStart}
-              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:opacity-90 sm:flex-none">
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:brightness-95 sm:flex-none">
               {t('bubalyBot.meet.startChatting')}
             </button>
           : !done && <button type="submit" disabled={busy}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:opacity-90 disabled:cursor-wait disabled:opacity-80 sm:flex-none">
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-brand-fg transition hover:brightness-95 disabled:cursor-wait disabled:opacity-80 sm:flex-none">
               {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {phase === 'still_setting_up' || phase === 'unavailable' ? t('bubalyBot.meet.tryAgain') : t('bubalyBot.meet.sayHi')}
             </button>}

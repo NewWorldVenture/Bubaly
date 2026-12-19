@@ -25,6 +25,7 @@
 // sheet is closed (hidden and inert), so closing and reopening the sheet keeps
 // the thread instead of starting over.
 
+import { useHydrated } from '@/components/ui/modal';
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
@@ -174,7 +175,10 @@ function AskBubalySheet({ sheetRef: ref, engine, open, prompt, opening, onClose 
     if (dy > DRAG_CLOSE_PX) onClose();
   };
 
-  if (typeof document === 'undefined') return null;
+  // Mounted only after a member opens it, but gate on hydration anyway, the
+  // same way components/ui/modal does (C1-S9-96).
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
 
   const chip = 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-surface/60 px-3 text-sm font-medium text-muted transition hover:border-brand/40 hover:text-fg focus-ring coarse:min-h-11';
 
