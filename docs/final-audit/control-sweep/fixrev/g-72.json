@@ -1,0 +1,109 @@
+[
+ {
+  "file": "components/marketing/faq-accordion.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-8A8543AB18D9",
+    "file": "components/marketing/faq-accordion.tsx",
+    "control": "see the component",
+    "test": "tests/the-faq-accordion-shows-one-answer-at-a-time-under-the-question-a-reader-pressed.test.ts",
+    "defect": "Maps to the question <button> at components/marketing/faq-accordion.tsx:17 (unchanged since 2026-09-12). The press itself works and is driven by the named it: from the first answer open, a press on the third question, then the second, then the second again (closes, nothing open), then again (reopens), then the first; after each press the test reads every button's aria-expanded and the answer text shown in each question's own card. Other its cover the accessible name (the question text, one native button per question, no other pressable element), the opening state, the chevron turning over on the open question only, and two lists on one page keeping separate state. Marked defect, not covered, because of what the button does to the answer when it closes it and what it fails to say about it: see defects.",
+    "component_defects_recorded": [
+     "A closed answer is not in the page at all, so the FAQPage structured data on 12 marketing routes names answers the page's HTML does not contain.",
+     "The question button says it expands something but not what: aria-expanded with no aria-controls, the answer has no id, role or name, and the questions are not headings (audit C2-B12, still open)."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "Every answer is now in the page markup; a closed one is `hidden` instead of left out, so the FAQPage structured data names nothing the page lacks. What a reader sees and presses is unchanged (one answer open at a time, the first on arrival). Limits kept as they were: a closed answer is still not reached by find-in-page and still needs script to open.",
+     "Each question button now names the answer it opens (aria-controls), the answer is a region named by its question, the ids are per list so the two lists on /security do not collide, and each question sits in an h3 under the section's h2 (audit C2-B12)."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/display/error.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F3E414CEDAC8",
+    "file": "app/(app)/display/error.tsx",
+    "control": "see the component",
+    "test": "tests/the-kitchen-display-error-screen-refreshes-itself-and-offers-refresh-now.test.ts",
+    "defect": "Still at error.tsx:94-99, unchanged since 2026-09-12. With a network it is correct and the named test drives it: it is the screen's only control, is named 'Refresh now', and a click writes display.boundary.fails = 0 and then calls window.location.reload() once, with no soft reset; a second test shows it still reloads when session storage throws. Marked defect because it reloads the same way when the browser reports no network (defect 1): the tap replaces a screen that would have healed itself with the service worker's static offline page.",
+    "component_defects_recorded": [
+     "The boundary reloads the page while the browser reports no network, which leaves an unattended kitchen display on the static 'You're offline' page after the network returns. Both paths do it: the countdown (recover) and the Refresh now button.",
+     "The build label on the diagnostic line is mistranslated in all six translated catalogues: 'build' (the software build id) is rendered as the word for construction.",
+     "Minor, hard-coded English (not fixed): the countdown is a translated prefix plus a number plus a literal 's', and the diagnostic line's 'digest' and 'unknown error' are English in every locale.",
+     "Minor, no production effect (not fixed): the countdown's state updater has a side effect. recover() is called inside setCountdown's updater function, which React may invoke twice under StrictMode in development, so reset() or the reload can fire twice there."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "While the browser reports no network (navigator.onLine === false) the boundary no longer reloads the page, on its countdown or from Refresh now: it stays up, shows a new translated line (display.noConnectionTheDisplayWill, 7 catalogues) in place of the countdown, offers no Refresh now, spends no soft reset, and resumes the reset-then-reload policy on the online event or on the next tick that finds the network back. Six tests in the file failed before the fix. Not covered: an outage the browser cannot see (Wi-Fi up, internet down) still reloads onto the offline page.",
+     "display.build is now the word for a software version in the six translated catalogues (de-DE Version, es-ES versi\u00f3n, fr-FR version, it-IT versione, nl-NL versie, pt-PT vers\u00e3o) instead of the word for construction. One test in the file failed before the fix."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/wallet/admin-wallet-client.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-66F7797A4B5A",
+    "file": "app/(app)/admin/wallet/admin-wallet-client.tsx",
+    "control": "see the component",
+    "test": "tests/the-admin-wallet-overview-shows-platform-wallet-figures-and-switches-feature-flags-on-and-off.test.ts",
+    "defect": "Mapped to the feature-flag switch at lines 110-115 of the current source (button role=switch, aria-checked, aria-label = flag key). Driven through the REAL page, client and adminToggleFeatureFlagAction on an in-memory database: name/role/state/look per flag, off->on and on->off->on (action args, row saved, audit row, revalidatePath, toast, switch after the page re-reads), Stripe flag amber track, disabled while in flight, refusals (no two-step code, not a super-admin), database refusal, flag row gone. Two real defects found on the control (see defects 1 and 2). A toggle is reversible, so no confirmation was added.",
+    "component_defects_recorded": [
+     "A press whose call never answers is lost and locks the whole flag list: no message, the pressed switch stays disabled and every other switch ignores its press until a reload.",
+     "While one flag is saving, the other switches look pressable but their press is silently dropped.",
+     "Hard-coded English beside translated labels (not fixed: English-only).",
+     "The audit activity time is drawn in the runtime's zone on the server and again in the browser's, so a super-admin outside UTC gets a hydration mismatch (not fixed: no change to what is finally shown, and it needs the TIME-003 exemption list changed)."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A press whose call never answers is now caught: a toast says no answer came back (usersToolbar.noAnswer, already in all 7 catalogues), the flags are read again so the switch shows what is saved, and the busy marker is cleared in a finally, so no switch is left dead. Two tests added that rejected with 'Failed to fetch' before the fix.",
+     "While one flag is saving every switch is disabled (disabled={busyKey !== null}), so a press on another flag is no longer dropped without a call, a toast or a disabled state. One test added that failed before the fix."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-D067BF4BCE2C",
+    "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
+    "control": "see the component",
+    "test": "tests/the-seo-console-tabs-switch-between-indexable-pages-the-page-registry-and-tracked-keywords.test.ts",
+    "defect": "Maps to the tab <button> at seo-tabs.tsx:26 (line 24 on 2026-09-12; the component is mounted by app/(app)/admin/marketing/seo/page.tsx:72). The press itself works and the named it drives it on the real SeoTabs: one tablist named 'SEO sections', three type=button role=tab buttons named by label and count, the first open on arrival, and each press (registry, keywords, back to indexable, the open tab again) moves aria-selected, the open look and the one visible panel. Further its cover the count format (1,001 / 0 / none), the open tab surviving a re-render with new counts and panels, the fall back to the first tab when the open one is gone, no tabs at all, and the real SeoPage (10 / 2 / 3 counts, each tab opening its own panel with its own server-action forms). Status is defect because the same press unmounts the panel being left, which throws away anything typed in its forms (see defects).",
+    "component_defects_recorded": [
+     "Leaving a tab throws away what was typed in it. The registry and keyword panels are uncontrolled server-action forms inside <details>; SeoTabs renders only the open tab's panel, so pressing another tab unmounts the one being left. Coming back, the audit title, meta description, score or keyword that was typed but not yet saved is gone and the row is collapsed again, with no warning.",
+     "Minor a11y: a tab does not say which panel it controls and the panel has no name. The tab buttons have no id and no aria-controls, and the tabpanel has no aria-labelledby, unlike the house tab switcher (components/assistant/workspace.tsx).",
+     "Hard-coded English (not fixed, and in the page, not the component): the three tab names are English literals in every locale, while the heading inside each panel is translated, so a German operator reads the tab 'Indexable pages' above the heading 'Indexierbare Seiten'. The catalogue keys already exist.",
+     "Minor a11y (not fixed): the tab list has no arrow-key movement and no roving tabindex, so every tab is its own Tab stop. All three are still reachable and operable from the keyboard; the house tab switcher in components/assistant/workspace.tsx is the same."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "Every tab's panel now stays in the page and only the open one is shown (the others are hidden), so what was typed in a registry or keyword form, and which rows were opened, is still there after a visit to another tab. Limit: all three panels are now in the first HTML rather than only the open one.",
+     "Each tab now names the panel it controls (aria-controls) and each panel is named by its tab (aria-labelledby), with ids from useId so they are unique per tab list."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "app/(app)/admin/marketing/marketing-subnav.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-85E9C52919B2",
+    "file": "app/(app)/admin/marketing/marketing-subnav.tsx",
+    "control": "see the component",
+    "test": "tests/the-admin-marketing-menu-links-every-marketing-console-page-and-marks-the-one-you-are-on.test.ts",
+    "defect": "The Link is now at line 125 at the test commit (one per chip, 44 chips in 8 rows). The real MarketingSubnav is rendered with next/navigation's usePathname, next/link and the locale provider mocked at the module boundary. Every chip is driven: its name, row and order; its href resolving to a real page under the layout that mounts the menu; every console section having a chip; and (it.each over the chips) following it marks that chip and only that chip with aria-current=page and the brand fill; plus pages inside a section, look-alike addresses, an address outside the console and a null pathname. Defect found: on /admin/marketing/social/recurring the Social chip was marked current as well as Recurring. The test commit (cf26e43c8, 55 tests) asserted that page for the Recurring chip alone; the fix commit (4d3a18b00, 58 tests) fixes it and asserts it for all 44 chips. The `it` named here was renamed in the fix commit; the other `it`s for this control all start with CONTROL-85E9C52919B2. The component checks no role itself; app/(app)/admin/layout.tsx gates the console to a stepped-up site admin. Not a Codex area: this is the menu of the admin marketing console, not the CRM page it links to.",
+    "component_defects_recorded": [
+     "On the recurring posts page two chips are marked as the current page: Social and Recurring both carry aria-current=\"page\" and the brand fill.",
+     "The menu's <nav> landmark has no accessible name, on a page that already has another unnamed <nav> (minor accessibility).",
+     "42 of the 44 chip names and 7 of the 8 row headings are hard-coded English, so a site admin in another language reads one translated row above seven English ones (hard-coded English only; known backlog). Not fixed."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "On the recurring posts page only the Recurring chip is marked as the current page; Social no longer carries aria-current and the brand fill as well. The current chip is the longest matching address for every row (this replaces the bots-only special case). Tests that failed before the fix: 'the Recurring chip goes to /admin/marketing/social/recurring and, once followed, is the only chip marked as the current page' and 'the Recurring chip goes to the recurring posts page, where it is marked current and the Social chip above it is not'.",
+     "The menu's <nav> landmark is named 'Marketing' from the existing marketing.marketing string (no new catalogue text). Test that failed before the fix: 'is a navigation landmark named Marketing, from the catalogue'."
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,92 @@
+[
+ {
+  "file": "components/admin/send-campaign-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-BA0CF6BDB68D",
+    "file": "components/admin/send-campaign-button.tsx",
+    "control": "see the component",
+    "test": "tests/the-send-campaign-button-counts-who-an-email-campaign-reaches-asks-first-and-sends-it.test.ts",
+    "defect": "The button (current line 73) is mounted once per draft or failed card of /admin/marketing/email (app/(app)/admin/marketing/email/page.tsx:79). The test renders the REAL button inside the REAL page, with both real route handlers (GET count, POST send), the real lib/marketing/send.ts and customer view over the in-memory database; only the router, window.confirm, the toast, the signed-in user and the provider's HTTP endpoint are stand-ins. 19 passing cases at the test commit (70bc3fa29) drive it: name 'Send', enabled, outside the page's form; GET ?id= for the card's own campaign, the question with the real count (many, one, first 1000 of 1001, finish a capped campaign), POST {id} with its Content-Type, the mail the provider received, the toast, router.refresh() once and the re-read card reading sent with no Send; answering no; disabled + 'Sending\u2026' in flight and a second press sending nothing; the count failing (read fault, offline, deleted campaign, non-admin 403 with the route refusing a direct POST too, signed-out 401); the provider refusing or stopping partway and the second Send reaching only the rest; the send never reaching the server; the disabled prop. Held as defect because of the three real defects below (all fixed in the second commit); the hard-coded English label and the generic accessible name are recorded and not fixed.",
+    "component_defects_recorded": [
+     "A send the server refused, stopped partway or could not record does not re-read the page: router.refresh() runs only after a successful answer, so the card keeps reading 'draft' with Send on it although the campaign is now 'failed' (with N already sent) or 'sending'. lib/marketing/send.ts leaves an unrecorded send as 'sending' precisely so 'the console offers no Send for it', and the console went on offering it. The same holds when the campaign went out and the answer could not be read (a gateway timeout page): the toast said 'Network error. Please try again.' over a card still reading draft.",
+     "The button is neither disabled nor guarded while the recipients are being counted: `busy` is set only after the admin has answered the question, so a double click (or a second press during a slow count, which reads the whole customer view) starts a second count, asks the question a second time and posts a second send. The server refuses the duplicate, so the admin sees 'Could not send campaign.' on top of a campaign that is going out, and the losing request's `finally` re-enables the button while the first send is still in flight.",
+     "With no eligible recipients the button asks 'No eligible recipients were found. Send anyway?' and then ignores the answer: OK and Cancel both send nothing and both toast 'No eligible recipients.' A question whose 'yes' cannot do what it offers.",
+     "Minor, not fixed (pure hard-coded English): the button's label 'Send' / 'Sending\u2026' and the fallback toast 'Send failed.' are literals, so a non-English admin reads English on the one control of the card. The fallback is unreachable through the real route, which always answers a failure with an error sentence.",
+     "Minor a11y, not fixed: every card's button has the same accessible name 'Send' with nothing naming the campaign, so a screen-reader user tabbing the list hears 'Send' once per draft. The confirm dialog names a recipient count but not the campaign either."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "Every answered send now re-reads the page (router.refresh() for a refusal, a send stopped partway, a send the provider took but that could not be recorded, and an answer that could not be read), so the card shows failed with 'N sent before it stopped', or sending with no Send, instead of the stale draft. Not when the request got no answer. Tests (fail before, pass after): 'the Send button shows the provider's refusal, and a second Send then reaches everyone', 'the Send button says how far a send got when the provider stops it partway, and a second Send reaches only the rest', 'the Send button stops being offered when the provider took the mail and the result could not be recorded', 'the Send button re-reads the page when the campaign went out and the answer could not be read, so the card reads sent'.",
+     "One press at a time: the button is guarded by a ref and is disabled and aria-busy from the press until it is over (still reading 'Send' while the recipients are counted, 'Sending\u2026' during the send), so a double click counts once, asks once and sends once, with no 'Could not send campaign.' for a duplicate. Tests (fail before, pass after): 'the Send button is disabled and busy, still reading Send, until the count is back and the admin has answered', 'the Send button pressed twice before the count is back counts once, asks once and sends once'.",
+     "An empty audience is said ('No eligible recipients.') and no longer asked about with a 'Send anyway?' whose answer was ignored. Test (fails before, passes after): 'the Send button says there are no eligible recipients, asks nothing and sends nothing when the audience is empty'. tests/a-campaign-send-preflight-that-failed-is-not-no-recipients.test.ts:136, which pinned the question's text, now expects no question. The catalogue key sendCampaignButton.noRecipientsSendAnyway is left in the 7 catalogues, now unused (no new text was needed, so the catalogues were not touched)."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/modules/handle-it-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-9B1A8176AF88",
+    "file": "components/modules/handle-it-button.tsx",
+    "control": "see the component",
+    "test": "tests/the-let-bubaly-handle-it-button-files-its-sentence-with-bubaly-and-shows-what-came-back.test.ts",
+    "defect": "Maps to the component's only <button> (now line 42-53, same type=button / onClick={run} / disabled={busy}). The real HandleItButton and the real submitAIRequest are rendered; only the router, toast, translations and fetch are replaced. Passing tests drive the press and assert: the accessible name (given label, and the default), type=button, one POST to /api/ai/requests with body {text: request}, the disabled + spinner pending state, a second press while pending filing nothing, the plan toast and router.push to the server's run page, answer / recommendation / empty-summary toasts with no navigation, 429 with Retry-After, a 403 and a 429 without a wait, an unreadable 500, an offline fetch, and two buttons keeping separate state. Status is defect because of the two defects below: a clarifying question (and an answer that names a page) never opens the page it must be handled on, and three strings are hard-coded English.",
+    "component_defects_recorded": [
+     "A clarifying question from Bubaly is shown only as a toast that disappears, and the run page where it has to be answered is never opened; an answer that names a page loses its link the same way.",
+     "Three of the button's strings are hard-coded English: the default label, the pending line and the empty-reply fallback."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A clarifying question from Bubaly now opens the run page where it is answered and says 'Bubaly has a question for you.' (new key handleItButton.bubalyHasAQuestionForYou, translated in all 7 catalogues); an answer that names a page opens that page and still says the answer. Three tests in the file failed before the fix and pass after."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/ai/cards/meal-plan.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-0E9261E5C421",
+    "file": "components/ai/cards/meal-plan.tsx",
+    "control": "see the component",
+    "test": "tests/the-meal-plan-card-lists-each-days-dishes-and-its-swap-button-asks-bubaly-for-a-different-one.test.ts",
+    "defect": "Mapped to the <button type=\"button\"> at lines 55-59 of the current source (since 2026-09-12 the request and the label moved into the catalogue: onAsk(t('aiCards.swapDinner', { day: day.label })) and {t('mealPlan.swap')}). The component is mounted: assistant-module -> ResultPane -> ResultCardView (components/ai/cards/index.tsx:113) -> MealPlanCardView. The named it renders the real MealPlanCardView over a card built by the real cardFromToolResult('meals.getMealPlan', ...), finds exactly one button per day row (5 rows, 5 buttons, each inside the row of the day it names, each type=button, named 'Swap', not disabled), asserts nothing is asked on render, then clicks Tuesday's (a row listing breakfast, lunch and dinner), Friday's and Wednesday's (an unfilled dinner) and asserts onAsk got exactly one string each time naming that day: \"Swap Tue, Dec 22's dinner for something else\", then Fri, Dec 25, then Wed, Dec 23. A second it asserts the button is absent without onAsk and in the compact layout. Five more its cover the day/slot listing, the header count and Meals link, the planned-week footer, the compact four-day layout and the empty plan. Hand mutations (request names the card title or the first day, Swap shown in compact, compact showing every slot, open slots counted as planned) each fail an it. The control is marked defect, not covered, because on a row that holds no dinner it sends the wrong request (first defect below); the passing it only pins the dinner rows, where the behaviour is right.",
+    "component_defects_recorded": [
+     "Swap on a day whose row shows no dinner still asks Bubaly to swap that day's DINNER, a slot the row does not list. Tapping Swap beside a lone lunch (or breakfast, or snack) sends a request to replace a different meal.",
+     "A breakfast, lunch or snack that is the only meal of its day is listed with no slot name, so it reads as that day's dinner on a card whose other single rows are dinners.",
+     "Hard-coded English in the card (not fixed: copy only). 'Meals' link label, 'N meal(s) planned', 'N replaced', 'N new dish(es)', the word 'open' for an unfilled slot, and the slot names, which are the raw enum capitalised ('Breakfast: ').",
+     "Minor a11y (not fixed): every Swap button has the same accessible name, 'Swap', with nothing that says which day or meal it acts on."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "Swap on a meal plan card now asks about a meal its row lists: the dinner when the day has one, otherwise the first meal shown (breakfast, lunch, snack, or 'meal' for a slot the planner has no name for), instead of always asking for the dinner. New request sentences aiCards.swapBreakfast / swapLunch / swapSnack / swapMeal in all 7 real catalogues. Test (failed before, passes after): 'CONTROL-0E9261E5C421 the Swap button on a day with no dinner asks about the meal its row lists, never a dinner the row does not show', plus one it per catalogue that the five sentences are distinct, keep {day} and name their own slot.",
+     "A breakfast, lunch or snack that is the only meal of its day now carries its slot name ('Lunch: Minestrone'), in the full and the compact layout, so it is no longer read as the dinner; a lone dinner still shows no name. The four slot names are translated (mealPlan.breakfast / lunch / dinner / snack, all 7 real catalogues) instead of capitalising the raw enum. Test (failed before, passes after): 'names the slot of a breakfast, lunch or snack even when it is the only meal of its day, so it is not read as the dinner'."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/appstore/install-button.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-212E96896D37",
+    "file": "components/appstore/install-button.tsx",
+    "control": "see the component",
+    "test": "tests/the-app-store-install-button-installs-an-app-for-the-household-and-removes-it-again.test.ts",
+    "defect": "The button now sits at line 38 (toggle at line 26). It is mounted by app/(app)/dashboard/app-store/page.tsx line 131 on every app card. Seven passing cases drive the real button against the real installAppAction/uninstallAppAction and an in-memory database: install (row written for this household only, revalidatePath, toast, label and aria-pressed flip), remove (only this household's row for this app goes), the disabled/aria-busy/spinner state while a write is in flight and a second press being ignored, a refused install and a refused removal (rolled back, the server's sentence toasted), the Unavailable label with nothing to press, and an installed-but-unavailable app keeping its button and leaving Unavailable once removed. Status is defect because the control itself has the defects listed below. Removal acts on one tap with no confirmation and that is NOT recorded as a defect: nothing in the repo writes family_app_installs.config or reads the row beyond this page, so one more tap restores exactly what was removed; the control is an aria-pressed toggle, the class tests/a-destructive-click-asks-first.test.ts deliberately leaves unconfirmed.",
+    "component_defects_recorded": [
+     "The button keeps the installed/not-installed answer it mounted with and ignores what the page hands it afterwards, so two cards for the same app disagree and the stale one cannot be used.",
+     "An install or removal whose server call rejects (connection dropped, session gone) is lost: no message, and the button stays flipped over nothing saved.",
+     "A teen, child, caregiver or guest is offered a live Install/Installed button that the server always refuses.",
+     "The button's label and its success toasts are hard-coded English ('Install', 'Installed', 'Removed'), so a household reading another language gets English on every card.",
+     "Minor a11y, not fixed: every card's button has the same accessible name, with no app in it."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "The card follows the page: it shows a press until the page answers, then whatever the page hands it, so an app removed (or installed) from its other card reads Install (or Installed) here and the press does what the label says; a press that fails falls back to what the page last said.",
+     "An install or removal whose server call rejects is caught: the card goes back, a translated toast says it could not be installed/removed, and nothing rejects out of the transition.",
+     "Only a parent or adult is offered the button (role read from the app context, the same isManager rule the actions use); a teen, child, caregiver or guest sees an Installed label on what the household has and nothing to press.",
+     "The Install/Installed label and the Installed/Removed toasts come from the catalogue (five new installButton.* keys, translated in all seven catalogues)."
+    ]
+   }
+  ]
+ }
+]

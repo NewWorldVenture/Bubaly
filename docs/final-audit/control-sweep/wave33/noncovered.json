@@ -1,0 +1,58 @@
+{
+ "CONTROL-16A13036F8B8": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere",
+  "file": "components/marketing/kitchen-mode-band.tsx",
+  "dead_code": true
+ },
+ "CONTROL-8A8543AB18D9": {
+  "test": "tests/the-faq-accordion-shows-one-answer-at-a-time-under-the-question-a-reader-pressed.test.ts",
+  "status": "defect",
+  "note": "Maps to the question <button> at components/marketing/faq-accordion.tsx:17 (unchanged since 2026-09-12). The press itself works and is driven by the named it: from the first answer open, a press on the third question, then the second, then the second again (closes, nothing open), then again (reopens), then the first; after each press the test reads every button's aria-expanded and the answer text shown in each question's own card. Other its cover the accessible name (the question text, one native button per question, no other pressable element), the opening state, the chevron turning over on the open question only, and two lists on one page keeping separate state. Marked defect, not covered, because of what the button does to the answer when it closes it and what it fails to say about it: see defects.",
+  "file": "components/marketing/faq-accordion.tsx",
+  "dead_code": false
+ },
+ "CONTROL-60CDB8742698": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere. The Link still exists in the source (components/marketing/handled-ledger.tsx:79, href=\"/security#ai-trust\", text handledProof.readTrustCenter), but HandledLedger is imported by nothing in app/, components/ or lib/: the only references outside its own file are tests (marketing-aggregate-render, marketing-claims-contract, marketing-handled-honesty) and audit docs, and tests/marketing-family-office-home.test.ts:42 asserts the homepage source does NOT contain 'HandledLedger'. No user can reach this link.",
+  "file": "components/marketing/handled-ledger.tsx",
+  "dead_code": true
+ },
+ "CONTROL-1234EDFBDDF4": {
+  "test": null,
+  "status": "not_exercisable",
+  "note": "component is not mounted anywhere",
+  "file": "components/marketing/first-brief-band.tsx",
+  "dead_code": true
+ },
+ "CONTROL-F3E414CEDAC8": {
+  "test": "tests/the-kitchen-display-error-screen-refreshes-itself-and-offers-refresh-now.test.ts",
+  "status": "defect",
+  "note": "Still at error.tsx:94-99, unchanged since 2026-09-12. With a network it is correct and the named test drives it: it is the screen's only control, is named 'Refresh now', and a click writes display.boundary.fails = 0 and then calls window.location.reload() once, with no soft reset; a second test shows it still reloads when session storage throws. Marked defect because it reloads the same way when the browser reports no network (defect 1): the tap replaces a screen that would have healed itself with the service worker's static offline page.",
+  "file": "app/(app)/display/error.tsx",
+  "dead_code": false
+ },
+ "CONTROL-66F7797A4B5A": {
+  "test": "tests/the-admin-wallet-overview-shows-platform-wallet-figures-and-switches-feature-flags-on-and-off.test.ts",
+  "status": "defect",
+  "note": "Mapped to the feature-flag switch at lines 110-115 of the current source (button role=switch, aria-checked, aria-label = flag key). Driven through the REAL page, client and adminToggleFeatureFlagAction on an in-memory database: name/role/state/look per flag, off->on and on->off->on (action args, row saved, audit row, revalidatePath, toast, switch after the page re-reads), Stripe flag amber track, disabled while in flight, refusals (no two-step code, not a super-admin), database refusal, flag row gone. Two real defects found on the control (see defects 1 and 2). A toggle is reversible, so no confirmation was added.",
+  "file": "app/(app)/admin/wallet/admin-wallet-client.tsx",
+  "dead_code": false
+ },
+ "CONTROL-D067BF4BCE2C": {
+  "test": "tests/the-seo-console-tabs-switch-between-indexable-pages-the-page-registry-and-tracked-keywords.test.ts",
+  "status": "defect",
+  "note": "Maps to the tab <button> at seo-tabs.tsx:26 (line 24 on 2026-09-12; the component is mounted by app/(app)/admin/marketing/seo/page.tsx:72). The press itself works and the named it drives it on the real SeoTabs: one tablist named 'SEO sections', three type=button role=tab buttons named by label and count, the first open on arrival, and each press (registry, keywords, back to indexable, the open tab again) moves aria-selected, the open look and the one visible panel. Further its cover the count format (1,001 / 0 / none), the open tab surviving a re-render with new counts and panels, the fall back to the first tab when the open one is gone, no tabs at all, and the real SeoPage (10 / 2 / 3 counts, each tab opening its own panel with its own server-action forms). Status is defect because the same press unmounts the panel being left, which throws away anything typed in its forms (see defects).",
+  "file": "app/(app)/admin/marketing/seo/seo-tabs.tsx",
+  "dead_code": false
+ },
+ "CONTROL-85E9C52919B2": {
+  "test": "tests/the-admin-marketing-menu-links-every-marketing-console-page-and-marks-the-one-you-are-on.test.ts",
+  "status": "defect",
+  "note": "The Link is now at line 125 at the test commit (one per chip, 44 chips in 8 rows). The real MarketingSubnav is rendered with next/navigation's usePathname, next/link and the locale provider mocked at the module boundary. Every chip is driven: its name, row and order; its href resolving to a real page under the layout that mounts the menu; every console section having a chip; and (it.each over the chips) following it marks that chip and only that chip with aria-current=page and the brand fill; plus pages inside a section, look-alike addresses, an address outside the console and a null pathname. Defect found: on /admin/marketing/social/recurring the Social chip was marked current as well as Recurring. The test commit (cf26e43c8, 55 tests) asserted that page for the Recurring chip alone; the fix commit (4d3a18b00, 58 tests) fixes it and asserts it for all 44 chips. The `it` named here was renamed in the fix commit; the other `it`s for this control all start with CONTROL-85E9C52919B2. The component checks no role itself; app/(app)/admin/layout.tsx gates the console to a stepped-up site admin. Not a Codex area: this is the menu of the admin marketing console, not the CRM page it links to.",
+  "file": "app/(app)/admin/marketing/marketing-subnav.tsx",
+  "dead_code": false
+ }
+}

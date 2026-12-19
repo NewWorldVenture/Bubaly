@@ -1,0 +1,50 @@
+{
+ "CONTROL-29D6F5187853": {
+  "verdict": "fixed_and_tested",
+  "code": "components/migrate/migrate-wizard.tsx:268 `onClick={() => { setSource(OTHER_SOURCE); setStep('upload'); }}`; :218 `const otherApp = source?.key === OTHER_SOURCE.key;`; :493 `otherApp ? tr('migrateWizard.exportFromAnotherApp') : ...`; :286 `otherApp ? tr('migrateWizard.importedFromAnotherApp') : ...`; :142 and :173 `source: source.key`; lib/migrate/competitors.ts:239-246 `OTHER_SOURCE ... key: 'other' ... stepKeys: keyed('other', 3)`; app/(app)/dashboard/migrate/page.tsx:102 `comp?.key === 'other' ? t('switchFrom.other.name') : comp?.name`",
+  "test_case": "CONTROL-29D6F5187853 Another app? opens a generic upload step, not Cozi’s, and the import is recorded as coming from another app (tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts:208) - `expect((actions.prepareImport.mock.calls[0] as [ImportPayload])[0].source).toBe('other')`, `expect(lastSent().source).toBe('other')`, `expect(COMPETITORS.filter((c) => text(tree).includes(c.name))).toEqual([])`, `expect(text(tree)).toContain('Imported from another app into your family.')`",
+  "reason": "Another app? now sets its own source (key 'other') with generic, translated steps, heading and summary, and 'other' is what prepareImport and commitImport receive; Recent imports names it from the catalogue. Putting the first competitor back would send 'cozi' and show Cozi's name, failing the source, no-competitor-name and summary assertions. Cosmetic only: the new German heading says 'deiner' above a 'Sie' line, a mix the catalogue already had."
+ },
+ "CONTROL-A75FA976D262": {
+  "verdict": "fixed_and_tested",
+  "code": "components/migrate/migrate-wizard.tsx:200-205 `} catch { // No answer arrived ... the submission id is KEPT ... setError(tr('migrateWizard.couldNotReachBubaly')); return; }`; :206 `submissionRef.current = null;` runs only after an answer; :337 `{error && <p ... role=\"alert\">{error}</p>}` on the review step",
+  "test_case": "Import says so in place when the answer never arrived, and the next press is the same save, not a second one (tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts:710) - `expect(alerts(tree)).toEqual(['Could not reach Bubaly. Check your connection and try again.'])` and `expect(second.submissionId).toBe(first.submissionId)`",
+  "reason": "A thrown commitImport is now caught, said in place from the catalogue (all seven base locales have the key), the review and its choices stay, and the submission id is kept so the retry is the same save; the server answers a replay of a landed attempt with 'already sent'. Both halves are asserted: without the catch the alert list is empty, and clearing the id on a throw breaks the same-id assertion."
+ },
+ "CONTROL-CB1ACC9C49E8": {
+  "verdict": "fixed_and_tested",
+  "code": "components/migrate/migrate-wizard.tsx:538-540 `const chosen = Array.from(e.target.files ?? []); e.target.value = ''; return addFiles(chosen);`",
+  "test_case": "a file that was removed can be chosen again: the input is emptied after every pick (tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts:332) - `expect((await pick()).value).toBe('')` before and after Remove, then `expect(text(fileRow(view(), 'family.ics'))).toContain('2 events')`",
+  "reason": "The handler copies the chosen files to an array and then empties the input, so the browser fires change when the same path is picked again; copying first is right because clearing the value empties the live FileList. The test hands the handler an event target holding a path and asserts it comes back empty, which fails if the reset is removed."
+ },
+ "CONTROL-056864238947": {
+  "verdict": "fixed_and_tested",
+  "code": "components/migrate/migrate-wizard.tsx:140-155 `try { res = await prepareImport({...}); } catch { ... setError(tr('migrateWizard.couldNotReachBubaly')); return; }`; :544 `{error && <p ... role=\"alert\">{error}</p>}` on the upload step",
+  "test_case": "Review says so in place when the server could not be reached, and works on the next press (tests/the-switch-to-bubaly-wizard-reads-another-apps-export-and-imports-what-the-family-agrees-to.test.ts:349) - `expect(alerts(tree)).toEqual(['Could not reach Bubaly. Check your connection and try again.'])`, files still listed, second press opens the review with `expect(alerts(tree)).toEqual([])`",
+  "reason": "A thrown prepareImport is caught and said in place in the member's language, the parsed files stay, and the next press asks again. With the catch removed the rejection escapes and no alert renders, so the alert assertion fails."
+ },
+ "CONTROL-54EE0FB83BBA": {
+  "verdict": "not_fixed",
+  "code": "components/modules/announcements-module.tsx:167 `{admin && <Button onClick={() => showComposer(true)}><Plus className=\"h-4 w-4\" /> New</Button>}`",
+  "test_case": null,
+  "reason": "The label is still the literal English 'New', not a catalogue key, so a non-English family reads an English button. The row's test finds the button by /New$/, which pins the English text rather than catching it."
+ },
+ "CONTROL-D0EFA36AB737": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/announcements-module.tsx:144-147 `...update({ is_pinned: !a.is_pinned })...select('id'); if (err) toastError(...); else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved')); else void refreshAnnouncements();`",
+  "test_case": "CONTROL-D0EFA36AB737 the pin button pins an unpinned announcement and unpins a pinned one, and reports a failed or refused change (tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts:164) - `expect(byTitle(rowOf(screen(), 'Picnic Saturday'), t('dialogTitle.unpin'))).toHaveLength(1)` and `expect(byTitle(rowOf(screen(), 'Dentist moved'), t('dialogTitle.pin'))).toHaveLength(1)`",
+  "reason": "A saved pin change now re-reads the board with the component's own pinned-first query, so the icon and order update; errors and refused writes still toast and leave the list alone. The harness's list only changes when the component calls refresh, so without that call Picnic would still offer Pin and the Unpin assertion fails."
+ },
+ "CONTROL-F1747A905880": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/announcements-module.tsx:153-156 `...delete().eq('id', a.id).eq('family_id', familyId).select('id'); ... else { success(t('announcementsModule.announcementRemoved')); void refreshAnnouncements(); }`",
+  "test_case": "CONTROL-F1747A905880 the delete button asks first, keeps the announcement on a decline and removes it on a confirm (tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts:194) - `expect(rowTitles(screen())).toEqual(['Dentist moved'])`",
+  "reason": "After a confirmed delete that removed a row, the board toasts and re-reads, so the announcement leaves the screen; a declined confirm, an error or a refused delete leaves it and says so. The harness screen only changes on refresh, so without the call both titles stay listed and the assertion fails."
+ },
+ "CONTROL-8CAA72E13206": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/announcements-module.tsx:122-123 `// family_announcements has no realtime event: the board re-reads what it wrote.` `if (!err) void refreshAnnouncements();`",
+  "test_case": "CONTROL-8CAA72E13206 submitting the form posts the announcement for the family, toasts, and closes and clears the dialog (tests/the-announcements-board-lets-parents-post-pin-and-remove-family-updates.test.ts:247) - `expect(rowTitles(screen())).toEqual(['School closed Monday'])`",
+  "reason": "A successful insert now re-reads the board before the draft-ownership check, so the post appears even if the dialog was closed meanwhile; a failed post keeps the dialog and draft and toasts. The harness list starts empty and only changes on refresh, so without the call the board shows no row and the assertion fails."
+ }
+}

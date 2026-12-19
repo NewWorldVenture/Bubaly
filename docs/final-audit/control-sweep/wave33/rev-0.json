@@ -1,0 +1,24 @@
+[
+ {
+  "component": "components/marketing/social-proof-band.tsx",
+  "test": "tests/the-social-proof-band-shows-published-quotes-and-links-each-family-story-to-its-own-page.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-C266BB00E829",
+    "it": "CONTROL-C266BB00E829 each published story title is a link to its own story page, and following it opens that story",
+    "note": "Now at components/marketing/social-proof-band.tsx:80 (the Link inside each story's h4). The component is a server component with no handlers, so the link is driven by following its href: the test renders the real band over the real readers and an in-memory database, finds each link by its accessible name (the stored title), asserts its href (/customers/<slug>), that the route file exists, that it is the only content of its card's heading and a plain same-tab underlined focus-ring text link, and then opens the REAL story page with the params Next's App Router hands it for that href and asserts the page's h1 and body are that story's. Two stories land on two different pages. Further CONTROL-C266BB00E829 cases cover: a punctuated slug is linked as one encoded path segment; a slug that is no page address ('.', '..', blank) shows a plain-text title with no link; an unpublished draft and a seeded placeholder get no card and no link and their addresses answer not found; the German band keeps the link named by its stored title. Four mutations of the component (wrong story, no slug guard, unencoded slug, no link) each turn these red. The link itself is correct; see defects 2 and 3 for two faults on its journey that sit outside this component (the story page and the list reader), and defect 1 for the one fault in the component, which is not about this control."
+   }
+  ]
+ },
+ {
+  "component": "components/marketing/back-to-top.tsx",
+  "test": "tests/the-back-to-top-button-appears-after-a-scroll-and-returns-the-visitor-to-the-top-of-the-page.test.ts",
+  "controls": [
+   {
+    "id": "CONTROL-4E76E41F23F7",
+    "it": "CONTROL-4E76E41F23F7 pressing Back to top scrolls the window to the top and puts focus on the main content",
+    "note": "Still at line 53 at the test commit (line 46 after the fix commit). Real BackToTop inside the real marketing layout; the button is located by its accessible name (aria-label 'Back to top', title the same, type=button, icon aria-hidden), clicked, and the test asserts window.scrollTo({top:0, behavior:'smooth'}), tabindex=-1 then focus({preventScroll:true}) on the layout's <main id=main-content>, and that once the page reports the scroll the button is hidden again (tabIndex -1, aria-hidden, pointer-events-none). Other its cover the 400px threshold and tab order, reduced motion ('auto'), a missing matchMedia, a page without <main>, the threshold prop, listener clean-up, placement over the cookie banner, and the name in all 7 catalogues through MARKETING_SCOPE. The control's action is correct; a separate placement defect is recorded under defects."
+   }
+  ]
+ }
+]

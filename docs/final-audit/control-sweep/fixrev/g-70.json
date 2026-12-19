@@ -1,0 +1,90 @@
+[
+ {
+  "file": "components/modules/savings-coach-card.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-DF0428458B64",
+    "file": "components/modules/savings-coach-card.tsx",
+    "control": "see the component",
+    "test": "tests/the-savings-coach-card-asks-for-savings-suggestions-and-shows-the-answer-or-why-there-is-none.test.ts",
+    "defect": "The button itself is driven and asserted (name, type=button, one POST to /api/ai/savings, summary and list shown, busy/disabled while waiting, refusal and failure shown as alerts). Defect: a 200 answer that carries nothing readable leaves the card blank after the press.",
+    "component_defects_recorded": [
+     "A successful (200) savings answer with no readable summary and no suggestions (for example a body that is not JSON) stops the spinner and shows nothing at all: no result and no error."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A 200 savings answer with no readable summary and no suggestions now shows 'Recommendations are temporarily unavailable.' as an alert instead of a blank card."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/admin/ticket-status-control.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-7A611F3F27D7",
+    "file": "components/admin/ticket-status-control.tsx",
+    "control": "see the component",
+    "test": "tests/a-super-admin-moves-a-support-ticket-between-open-pending-resolved-and-closed-from-its-row.test.ts",
+    "defect": "The select (now at line 39) is driven by five passing its: its name, value and four options; a pick calls adminUpdateTicketStatusAction(ticketId, status), toasts and refreshes; all four statuses; disabled while the save is in flight; a refused save reverts and shows the server's error. Held as defect for three faults in the same control: a thrown save is lost, a status changed on the server is never shown, and CSS capitalize re-cases the translated labels.",
+    "component_defects_recorded": [
+     "A save that never reaches the server (connection dropped, new deploy, expired session) is lost: no message, the row keeps showing the status that was NOT saved, and the rejection leaves the transition for the route error boundary.",
+     "The picker ignores the status the server sends after first mount. The row is keyed by ticket id, so after router.refresh() (which this control itself triggers for every row) a ticket another admin moved keeps showing its old status while the stat cards above show the new counts.",
+     "The select carries the CSS class `capitalize`, which re-cases the translated labels: French 'En attente' is shown as 'En Attente', Italian 'In attesa' as 'In Attesa', Dutch 'In behandeling' as 'In Behandeling'. The component's own comment says the class must not be there.",
+     "Minor a11y, not fixed: every row's picker has the same accessible name 'Ticket status', so a screen-reader user tabbing the list cannot tell which ticket a picker belongs to."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A save that throws is caught: the row goes back to the last saved status, a toast says 'Could not update that support ticket.' (existing key actions.couldNotUpdateThatSupport, all catalogues), the picker is free again and nothing reaches the route error page.",
+     "The picker shows the status the server sends on every render; the admin's own pick stands only until the page brings a different status, and a refused second pick falls back to the last saved one.",
+     "Removed the CSS `capitalize` class so translated labels keep their own casing ('En attente', 'In attesa', 'In behandeling')."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/admin/super-admin-toggle.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-F0B5EDC71B35",
+    "file": "components/admin/super-admin-toggle.tsx",
+    "control": "see the component",
+    "test": "tests/the-super-admin-toggle-grants-or-removes-a-users-site-admin-access-after-asking.test.ts",
+    "defect": "The switch (button, current line 49) is driven by a passing it for grant, remove, a declined question, the in-flight disabled state, and a refused grant and removal (10 passing cases). Held as defect because of the two defects below: a request that throws is not caught, and the switch ignores a re-read of the page. window.confirm asks with translated text before every write, so it is not a one-tap destructive control. The ShieldCheck icon in the locked tag is decoration.",
+    "component_defects_recorded": [
+     "A grant or removal whose request never reaches the server (offline, a deploy mid-flight) is not caught: the switch keeps showing the state that was never saved, no toast is shown, and the rejection leaves the transition for the route error boundary.",
+     "The switch never follows the page: it copies isAdmin into state once, so when /admin/users is re-read (a search, a page change, router.refresh() from another row's action) and the row now says otherwise, the switch still shows the old state and offers the wrong action, e.g. a second Grant (and a second 'grant' audit row) for someone another admin already made a super-admin.",
+     "Minor, not fixed (needs the page to pass who is signed in): the header comment says you can't toggle yourself off, but the switch is offered on the acting admin's own row; pressing it asks 'Remove super-admin from <self>?' and the server then refuses with 'You can\u2019t remove your own super-admin access.', which is shown as a toast and the switch goes back on. Nothing wrong is saved.",
+     "Minor, hard-coded English: the fallback toast 'Could not update super-admin access.' is a literal. It is unreachable while the action's refusal always carries an error string."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A grant or removal whose request never reaches the server now puts the switch back, toasts 'Could not update super-admin access.' (actions.couldNotUpdateSuperAdmin, already in all 7 catalogues) and leaves nothing for the error boundary. Tests: 'the switch goes back off and says the access could not be updated when a grant never reaches the server, and can be pressed again' and 'the switch stays on and says the access could not be updated when a removal never reaches the server' (both failed before the fix).",
+     "The switch now follows isAdmin when /admin/users is re-read with a different answer, so it offers the right action. Tests: 'the switch turns on when a re-read of the page says another admin already granted it, and then asks to remove, not to grant again', 'the switch turns off when a re-read of the page says another admin already removed it, and then asks to grant', 'the switch goes back to what the page last said when a change made after a re-read is refused' (all failed before the fix). The literal English fallback toast was replaced by the same catalogue key in passing."
+    ]
+   }
+  ]
+ },
+ {
+  "file": "components/admin/set-plan-control.tsx",
+  "rows": [
+   {
+    "id": "CONTROL-5389AAD75C05",
+    "file": "components/admin/set-plan-control.tsx",
+    "control": "see the component",
+    "test": "tests/a-super-admin-sets-a-familys-plan-from-the-admin-families-table-after-being-asked.test.ts",
+    "defect": "The select is now at line 50 of components/admin/set-plan-control.tsx (its aria-label is t('setPlanControl.planFor') instead of the 2026-09-12 template literal; value/onChange unchanged). It is mounted once per family on the Families tab of app/(app)/admin/users/page.tsx:571. The test renders the REAL SetPlanControl and, behind a spy, the REAL adminSetFamilyPlanAction writing to an in-memory database; only who is signed in, the database, router, toast, window.confirm and React's hooks (slots, with a useTransition that is pending until the action settles) are stand-ins. The named `it` locates the one select by its accessible name 'Plan for The Okafors', picks Family+, and asserts: window.confirm asked 'Set The Okafors to Family+?'; the action called once with {familyId, plan:'plus'}; the family's one subscriptions row is plus/active and the neighbouring family's row is untouched; the audit row (actor, previous_plan basic, via site_admin); both admin paths revalidated; the select then shows Family+ and is enabled; the toast 'The Okafors \u2192 Family+'; router.refresh once. Other passing its on the same control: the accessible name, the five options and the shown plan; each of the other four options saved and shown (it.each) plus basic from Family+; a family with no subscription gets its one active row; answering no sends nothing; re-picking the shown plan asks nothing; the in-flight state (disabled, shows the pick, a second change sends nothing, enabled after); the real action's refusals for a non-super-admin ('Not authorized.') and for a super admin who owes a two-step code, each shown, nothing saved, select back, and the same pick saving once allowed; a failed subscriptions read ('Could not check that just now\u2026', no second row). Mutation-checked against seven breaks of the component (no confirm, no rollback, not disabled, no refresh, no pending guard, no same-plan guard, no optimistic value): each fails at least one case. Status is 'defect' because four real defects were found on this control (see defects); the cases that assert the corrected behaviour were written first and fail on the unfixed component. After the fix commit the file holds 28 passing cases (14 in the test commit c0ce153ca, 14 added with the fix a4a820577, all 14 failing on the pre-fix sources); it passes in TZ=UTC, America/Los_Angeles and Asia/Tokyo.",
+    "component_defects_recorded": [
+     "A plan change whose request itself fails (offline, a deploy mid-flight) is lost: nothing is caught, so the select keeps showing the plan that was never saved, no message is shown, and under React 19 the rejected transition action is thrown to the admin error boundary, replacing the whole Users page.",
+     "A family on a plan the select does not list is shown as Free, and cannot be set to Free. That includes the two legacy slugs 'family' and 'family_annual', which lib/constants/plans.ts treats as Family Basic (planLevel 1, PLAN_NAMES 'Family Basic'), and any other value of the free-text subscriptions.plan column.",
+     "The select does not follow the plan the server reports after a refresh: it keeps whatever it showed first (or the last pick), so when another admin or a Stripe event changes the family's plan and the table refreshes, this control still shows the old plan, and picking the plan it wrongly shows does nothing.",
+     "When the plan update fails in the database, the admin is told 'Could not update the Family Wallet.' The message the action returns for a failed plan update carries wallet wording in all seven catalogues, and the control shows it verbatim.",
+     "Hard-coded English in the control (recorded, not fixed): the five option labels, the success toast and an unreachable fallback error. The labels also drift from the product's plan names: 'free' reads 'Free' here and 'Bubaly Free' in the All tab (planName), and in one-plan mode the plus slugs are still called 'Family+' here while PLAN_NAMES calls them by the single plan's name."
+    ],
+    "fixes_the_wave_says_it_made": [
+     "A plan change whose request itself fails is caught: the select goes back to the plan the family is on, a toast says 'Could not change the plan. Please try again.' (existing key changePlan.couldNotChangeThePlan), nothing reaches the error boundary, and the pick can be made again.",
+     "A family on a plan the list does not carry is no longer shown as Free: the legacy slugs family / family_annual show as Family Basic / Family Basic (Annual), any other value is shown under its own name as a disabled option, and Free (or any of the five) can be picked for it and is saved.",
+     "The select follows the plan the server reports: a pick stands only while the server still reports the plan it was made over, so a refreshed table's plan replaces what the control showed, a saved pick does not come back later, and a refusal goes back to the server's current plan.",
+     "The message for a plan update the database refused names the family plan instead of the Family Wallet, in all seven catalogues (actions.couldNotUpdateTheFamily: en-US, de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT). Catalogue text only; app/(app)/admin/actions.ts is unchanged."
+    ]
+   }
+  ]
+ }
+]

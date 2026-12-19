@@ -1,0 +1,44 @@
+{
+ "CONTROL-D5B399C9B177": {
+  "verdict": "fixed_and_tested",
+  "code": "app/(marketing)/pricing/pricing-content.tsx:553 `aria-pressed={period === 'monthly'}` (with `type=\"button\"` at :551)",
+  "test_case": "the billing toggle tells assistive technology which period is selected, not only by colour",
+  "reason": "The case renders the real PricingContent and reads aria-pressed on the real Monthly button: false on load, true after it is clicked; on the old code the prop is undefined, so both toBe checks fail. These are the only two buttons on the page and the same toggle serves the one-plan mode, so there is no second path."
+ },
+ "CONTROL-7CF42EEE4DDB": {
+  "verdict": "fixed_and_tested",
+  "code": "app/(marketing)/pricing/pricing-content.tsx:561 `aria-pressed={period === 'yearly'}` (with `type=\"button\"` at :559)",
+  "test_case": "the billing toggle tells assistive technology which period is selected, not only by colour",
+  "reason": "The case reads aria-pressed on the real Yearly button in both states (true on load, false once Monthly is chosen), and undefined on the old code fails it. One gap, not enough to hold the row: no case clicks Yearly and then reads aria-pressed (the Yearly click case checks the colour class, prices and links), but the attribute is one expression of the same `period` state that case proves the click sets."
+ },
+ "CONTROL-D667F2FD7B12": {
+  "verdict": "fixed_and_tested",
+  "code": "app/reviews/new/review-form.tsx:44-49 `try { r = await submitReviewAction({ rating, title, body, name, email, website }); } catch { setError(t('reviewForm.somethingWentWrong')); return; }`",
+  "test_case": "Submit review that cannot reach the server says so on the form and lets the reviewer try again",
+  "reason": "The real form is rendered and its real Submit button clicked with only the server action mocked to reject; the modelled useTransition records anything that escapes, so on the old code `boundary.errors` holds the TypeError and no message is shown, failing two assertions. submit() is the only caller of the action and the action never redirects, so the bare catch hides nothing; the control's own case (refusal, fallback, pending, thank-you) is still there."
+ },
+ "CONTROL-C38050D8C8F7": {
+  "verdict": "fixed_and_tested",
+  "code": "app/s/[slug]/survey-form.tsx:39-44 `try { r = await submitResponseAction({ slug: p.slug, score, comment, email }); } catch { setError(t('surveyForm.couldNotSendYourFeedback')); return; }`",
+  "test_case": "CONTROL-C38050D8C8F7 Submit feedback that cannot reach the server says so in the form and keeps the answers",
+  "reason": "The real SurveyForm's Submit button is clicked with the action mocked to reject; on the old code the rejection lands in `x.escaped` and no message is set, so the case fails. The new sentence exists in all seven full catalogues (en-US.json:9610) so the test is not matching a raw key, submit() is the only caller, and the no-rating, pending, refusal and thank-you cases for the button remain."
+ },
+ "CONTROL-6EA4BB6E9550": {
+  "verdict": "fixed_and_tested",
+  "code": "components/admin/admin-notification-bell.tsx:131 `{plural('adminNotificationBell.pendingInvites', pendingInviteCount)}`; `.one`/`.other` forms in all seven full catalogues (de-DE.json:9374-9375), the four empty overlays inherit them",
+  "test_case": "CONTROL-6EA4BB6E9550 the pending invites item says its count in the reader's own language, singular and plural",
+  "reason": "The real bell is rendered against the real catalogues and the real pluralize (the provider mock calls it exactly as the real provider does), and the German, French and Spanish labels are asserted; the old code gives '3 ausstehende Einladungs' and fails. The link's href, count and close-on-click case is unchanged. Not this row: the bell's own Mark all read (markAll, :73-84) still awaits the action with no catch, the shape fixed in the notifications list, and no row in this review tracks it."
+ },
+ "CONTROL-A3109C5D3CCE": {
+  "verdict": "fixed_and_tested",
+  "code": "components/admin/admin-notifications-list.tsx:80-85 `try { result = await markAdminNotesReadAction(ids); } catch { setError(t('notificationsActions.couldNotUpdateNotifications')); return; }`, reached from :141 `onClick={() => markRead()}`",
+  "test_case": "a mark-read that throws is reported in the list, and the next one that succeeds clears it",
+  "reason": "Mark all read runs the same markRead() as the row button, and this case, which clicks the real Mark all read with a rejecting action, fails on the old code because no alert is ever set. Weak spot: by the time it clicks Mark all read the alert is already showing from the row's failure, so that step's assertion alone cannot tell a caught throw from an uncaught one; it holds only because the function is shared (a split handler would surface as an unhandled rejection, not a failed assertion)."
+ },
+ "CONTROL-AF1CD7464757": {
+  "verdict": "fixed_and_tested",
+  "code": "components/admin/admin-notifications-list.tsx:80-85 `try { result = await markAdminNotesReadAction(ids); } catch { setError(t('notificationsActions.couldNotUpdateNotifications')); return; }`, reached from :196 `onClick={() => markRead([n.id])}`",
+  "test_case": "a mark-read that throws is reported in the list, and the next one that succeeds clears it",
+  "reason": "The case clicks row n1's real Mark read with the action mocked to reject and reads the role=alert text ('Could not update notifications.', en-US.json:11519) with all four rows still listed; on the old code the error state stays null and the alert assertion fails. The row's own case (called with [id], only on unread rows, refusal shown) is unchanged."
+ }
+}

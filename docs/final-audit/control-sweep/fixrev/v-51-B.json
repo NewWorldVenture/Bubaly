@@ -1,0 +1,56 @@
+{
+  "CONTROL-E6BA1B93603C": {
+    "verdict": "not_fixed",
+    "code": "components/modules/recipes-module.tsx:430 `<Modal open onClose={() => { setViewing(null); setServingsOverride(null); }} title=\"\">`; :448 `onClick={() => { setEditing(viewing); setViewing(null); }}`; :189 and :223 `setViewing(null);` (remix, deleteRecipe) with no setServingsOverride(null)",
+    "test_case": null,
+    "reason": "Both halves remain: the detail dialog is still titled \"\" (the real Modal names itself from that empty h2, components/ui/modal.tsx:66,80), and Edit, Delete and AI remix still close the dialog without clearing servingsOverride, so the next recipe opens scaled. The only tagged test ('closing the detail dialog closes it and forgets the servings it was scaled to') drives onClose alone and the Modal is the harness stub, so it would not see either defect; the file has no fix commit since the sweep."
+  },
+  "CONTROL-D4083E75C000": {
+    "verdict": "not_fixed",
+    "code": "components/modules/recipes-module.tsx:168 `.update({ is_favorite: !r.is_favorite }).eq('id', r.id)` then :171 `void refresh();`; :444 `aria-pressed={Boolean(viewing.is_favorite)} onClick={() => toggleFavorite(viewing)}`",
+    "test_case": null,
+    "reason": "toggleFavorite still writes the negation of the snapshot it is handed and only re-reads the list; nothing updates `viewing` (only markMade patches it, :212), so in the dialog aria-pressed stays false and a second press writes true again. The tagged test ('the dialog heart is a named toggle that saves the recipe as a favourite') presses once and asserts only the first write."
+  },
+  "CONTROL-59D5A8943D3F": {
+    "verdict": "not_fixed",
+    "code": "components/modules/recipes-module.tsx:277-284 `.from('grocery_lists').insert({ family_id: familyId, name, created_by: userId }).select('id').single(); ... const ok = await addItemsToList(groceryPrompt, created.id); setCreatingList(false); if (ok) setGroceryPrompt(null);`",
+    "test_case": null,
+    "reason": "createListAndAdd still inserts a new list on every submit and keeps nothing of the list it already created, so when the item add fails the prompt stays open and a retry inserts a second list. The two tagged tests cover a successful create-and-add and a refused list insert; none makes the add fail after the list exists."
+  },
+  "CONTROL-D8063A193788": {
+    "verdict": "not_fixed",
+    "code": "components/modules/recipes-module.tsx:806-811 `<button key={f} type=\"button\" onClick={() => toggleFlag(f)} className={cn(..., selectedFlags.includes(f) ? 'border-success/60 bg-success/10 text-success' : 'border-border hover:bg-elevated')}>` (no aria-pressed)",
+    "test_case": null,
+    "reason": "The dietary flag buttons still carry no aria-pressed; the selected state is only the colour classes and the Check icon. The tagged test ('a dietary flag button toggles that flag on the saved recipe') reads the selected state from the className, so it asserts nothing about aria-pressed."
+  },
+  "CONTROL-32B388119576": {
+    "verdict": "fixed_and_tested",
+    "code": "components/modules/relationship-module.tsx:245-251 `const result = await removeRelationshipDateAction(d.id); if (!result.ok) { toastError(result.error); return; } ... setDates((rows) => rows.filter((row) => row.id !== d.id)); success(t('relationshipModule.removed'));` (only call site :495)",
+    "test_case": "a removed date leaves the screen at once, and a refused removal leaves it there (tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts:521)",
+    "reason": "The confirmed removal now drops the date from the hook's list, on the one path that reaches the button. The test clicks the real remove button on the real module; the harness list changes only through refresh/setData (tests/helpers/module-harness.tsx:185-204), the mocked server action touches no rows and nothing is delivered, so `has(screen(), 'Our anniversary')` toBe(false) at :532 fails without the setDates line, and the refused case is asserted to keep the card. The real hook's setData takes the same functional update (lib/hooks/use-realtime-query.ts:124-140); the tagged CONTROL-32B388119576 test still covers decline, refusal and the action call."
+  },
+  "CONTROL-719F631CC6BD": {
+    "verdict": "not_fixed",
+    "code": "components/modules/relationship-module.tsx:298-304 `async function removeGift(g: Gift_) { const { data: removed2, error: err } = await createClient().from('relationship_gift_ideas').delete().eq('id', g.id).select('id'); ... setGifts((rows) => rows.filter((row) => row.id !== g.id)); success(t('relationshipModule.removed'));`",
+    "test_case": "CONTROL-719F631CC6BD the remove button deletes that gift idea, and reports a failed or refused delete (tests/the-relationship-helper-keeps-a-couples-dates-gift-ideas-and-partner-preferences.test.ts:957)",
+    "reason": "The note records two things and only the first is gone: the card now leaves the screen (:303 setGifts), and the tagged test proves it on the real button with no delivered event (`has(screen(), 'Film camera')` toBe(false) at :974 fails without that line, and a failed delete is asserted to keep the card). The half that remains is the delete with no confirm: removeGift still goes straight to .delete() with no askConfirm. That is listed as deliberate in tests/a-destructive-click-asks-first.test.ts:133-140 (STILL_UNCONFIRMED, and :258 requires the scan to keep finding it), so the row can close only if that accepted exception is taken as not part of this row's defect; on the screen-outcome defect alone it would be fixed_and_tested."
+  },
+  "CONTROL-4F6373E2CAF2": {
+    "verdict": "fixed_and_tested",
+    "code": "components/modules/renewals-module.tsx:122-123 `let next = rollForward(r.expires_at, 12); while (next < tk) next = rollForward(next, 12);` and :130 `await refresh();` before the success toast",
+    "test_case": "a renewal marked renewed shows next year's date and leaves Expiring soon at once (tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:658); marking a long-lapsed renewal renewed: moves it on to its next anniversary still ahead, so it is not left under Expired with a toast saying it was renewed (:684)",
+    "reason": "Both recorded defects are gone on the button's only path: the handler re-reads the list after a confirmed write, and a renewal lapsed over a year is rolled until it is no longer behind the family's today. Both tests click the real Mark renewed button on the real module; the harness list changes only when the module calls refresh, with the module's own fetcher, so the headings/date/stat assertions fail without :130, and `expires_at: '2027-08-10'` plus 'Upcoming (1)' fail on the single-year roll (old code stored 2026-08-10). The tagged CONTROL-4F6373E2CAF2 test still covers the write, the active-only offer, the failed and the zero-row cases. Edge noted, not the recorded defect: a roll landing exactly on today stops there (`next < tk`), which the lib counts as expiring today, not expired."
+  },
+  "CONTROL-D644959289C0": {
+    "verdict": "fixed_and_tested",
+    "code": "components/modules/renewals-module.tsx:137-141 `.from('renewals').delete().eq('id', r.id).eq('family_id', familyId).select('id'); if (err) {...} if (wroteNoRows(rows)) {...} await refresh(); success(t('renewalsModule.renewalDeleted'));`",
+    "test_case": "a deleted renewal is gone from the list when the toast says it was deleted (tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:670)",
+    "reason": "The delete handler, the button's only path, now re-reads the list before it reports the delete. The test clicks the real Delete button; the harness list is seeded before the click and changes only through the module's own refresh, so `has(tree, 'Driving licence')` toBe(false) and the one remaining Delete button fail without :140. Confirm is stubbed at the module boundary, and the tagged CONTROL-D644959289C0 test still asserts the question, the decline, the failed and the zero-row delete."
+  },
+  "CONTROL-D5DA17AC1B82": {
+    "verdict": "fixed_and_tested",
+    "code": "components/modules/renewals-module.tsx:105-113 `const { data: rows, error: err } = form.id ? await sb.from('renewals').update(fields)... : await sb.from('renewals').insert({...})...; ... await refresh();` (one re-read after both the insert and the update branch)",
+    "test_case": "an added renewal is in the list, under its urgency, as soon as it is saved (tests/the-renewals-tracker-keeps-what-expires-when-and-reminds-the-family-before-it-lapses.test.ts:632); an edited renewal shows its new name and date as soon as it is saved (:644)",
+    "reason": "The single save handler re-reads the list after a confirmed write, and it serves both the add and the edit form, so the defect is gone on both paths. Each path has its own test submitting the real form: the harness list is seeded when the dialog is opened and changes only through the module's refresh with its own fetcher, so the new row, the renamed row, the bucket headings and the stat tiles all fail without :113. The tagged CONTROL-D5DA17AC1B82 test still asserts the insert/update arguments, toasts and dialog close."
+  }
+}

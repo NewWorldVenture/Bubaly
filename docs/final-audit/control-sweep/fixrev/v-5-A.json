@@ -1,0 +1,44 @@
+{
+  "CONTROL-364086DC4BB5": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/admin-shell.tsx:93 `{navLabel(t, item.label)}` inside the sidebar's `ADMIN_NAV.map` (lines 81-96); lib/i18n/nav-label.ts:18-19 `return t(navLabelKey(label))`. All 27 ADMIN_NAV labels have a navLabel.* entry in en-US and de-DE.",
+    "test_case": "tests/the-admin-shell-speaks-the-admins-language-names-its-account-menu-and-prefetches-on-intent.test.ts > the admin shell > names every destination in the sidebar and the phone tab bar in the admin's language (line 47): `expect(allByName(tree, 'Nutzer & Familien', 'a')).toHaveLength(2)` and `expect(allByName(tree, 'Users & Families', 'a')).toEqual([])`",
+    "reason": "The sidebar now prints the catalogue entry, not the English constant. The row's own listed test still cannot catch a revert (all 27 en-US navLabel entries equal the raw labels, checked), but the German-catalogue render in the other file would: with the sidebar back on item.label only the tab bar copy reads 'Nutzer & Familien' (1, not 2) and 'Users & Families' reappears. I ran that one file: 3 passed."
+  },
+  "CONTROL-AD958FDE6B79": {
+    "verdict": "fix_wrong",
+    "code": "components/admin/admin-shell.tsx:134-143 `<button onClick=... aria-label={t('nav.accountMenu')} aria-expanded={menuOpen}>` around `<Avatar name={adminName} size={32} />` and `<span className=\"hidden text-sm font-medium sm:inline\">{adminName.split(' ')[0]}</span>`",
+    "test_case": "tests/the-admin-shell-speaks-the-admins-language-names-its-account-menu-and-prefetches-on-intent.test.ts > the admin shell > names the account-menu button and reports it closed then open, without claiming an ARIA menu its panel of links is not (line 56): `byName(tree, 'Kontomenü', 'button')`, `aria-expanded` false then true, `aria-haspopup` undefined",
+    "reason": "Both recorded halves are gone and that test would fail without them (the button is named 'Account menu' on a phone and reports its open state; leaving out aria-haspopup is right because the panel is plain links). But the fixed aria-label now replaces the first name the button still shows from sm up, so its accessible name ('Account menu') no longer contains its visible text ('Grace'): WCAG 2.5.3 Label in Name, the rule this codebase itself cites against adding an aria-label over visible text (components/modules/calendar-module.tsx:229-231, tests/photos-a11y-labels.test.ts:49-51). The family shell's button it was copied from shows only an avatar; here the name should include the visible first name (or use visually hidden text instead of aria-label), and the test pins the name to exactly 'Kontomenü'."
+  },
+  "CONTROL-53124FF2FEF7": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/admin-shell.tsx:173-175 `<IntentLink key={item.href} href={item.href} className={cn('tab-item', ...)}>{navLabel(t, item.label)}</IntentLink>` in the phone tab bar's `ADMIN_NAV.map` (lines 170-177)",
+    "test_case": "tests/the-admin-shell-speaks-the-admins-language-names-its-account-menu-and-prefetches-on-intent.test.ts > the admin shell > names every destination in the sidebar and the phone tab bar in the admin's language (line 47): `expect(allByName(tree, 'Nutzer & Familien', 'a')).toHaveLength(2)`, `expect(allByName(tree, 'Systemübersicht', 'a')).toHaveLength(2)` and `expect(allByName(tree, 'Users & Families', 'a')).toEqual([])`",
+    "reason": "The tab bar now prints navLabel(t, item.label). The row's own listed test (en-US, where every entry equals the raw label) would not notice a revert, but the German render counts both copies: with the tab bar back on item.label there is one 'Nutzer & Familien' link instead of two and an English 'Users & Families' link appears. That file passes as it stands (ran it alone: 3 passed)."
+  },
+  "CONTROL-6AF405BB1374": {
+    "verdict": "fix_wrong",
+    "code": "components/admin/document-row-actions.tsx:16-17 `const thrownMessage = (err: unknown) => err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong');` and :26-33 `try { res = await adminGetDocumentUrlAction(documentId, storagePath); } catch (err) { tab.cancel(); return toastError(thrownMessage(err)); } finally { setBusy(null); }`",
+    "test_case": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts > CONTROL-6AF405BB1374 View whose server action throws closes the blank tab, says so, and frees the row (line 133): `expect(tab.close).toHaveBeenCalledTimes(1)`, `expect(h.toasts.error).toEqual(['Failed to fetch'])`, both buttons `disabled` false",
+    "reason": "The stuck row and the orphaned blank tab are fixed and that test would fail without the try/catch/finally. The error shown is wrong, though: it is the raw exception text, so the admin reads the browser's English 'Failed to fetch' / 'Load failed', or in production React's redacted 'An error occurred in the Server Components render...' paragraph for a server-side throw; these actions never throw a translated message, so the translated fallback is all but unreachable, and the test pins 'Failed to fetch' as the expected toast. The codebase already has the means (lib/supabase/errors.ts describeDbError maps 'failed to fetch' to the translated network sentence; lib/actions/refusal.ts refusalForThrown exists so a redacted message is never shown) and the sibling invite-row-actions.tsx:21-22 shows a translated sentence."
+  },
+  "CONTROL-4ECB82ADE868": {
+    "verdict": "fix_wrong",
+    "code": "components/admin/document-row-actions.tsx:42-48 `try { res = await adminDeleteDocumentAction(documentId, storagePath); } catch (err) { return toastError(thrownMessage(err)); } finally { setBusy(null); }` with :16-17 `err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')`",
+    "test_case": "tests/the-admin-content-page-opens-or-deletes-a-familys-document-from-its-row.test.ts > CONTROL-4ECB82ADE868 Delete whose server action throws says so and frees the row (line 190): `expect(h.toasts.error).toEqual(['Failed to fetch'])`, no success toast, no `router.refresh`, both buttons `disabled` false",
+    "reason": "The row is freed and an error is shown, and that test would fail without the try/catch/finally. But what is shown is the raw thrown text, not a sentence in the admin's language: a dropped connection reads 'Failed to fetch' / 'Load failed' in English and a server-side throw reads React's redacted production paragraph, on a permanent delete where the admin needs to know whether to retry; the translated fallback only fires for a throw with no message, and the test pins 'Failed to fetch'. Same remedy as the View button: a translated sentence (as invite-row-actions.tsx does) or describeDbError / refusalForThrown."
+  },
+  "CONTROL-189FCB2E5F0E": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/invite-row-actions.tsx:18-25 `try { res = await adminResendInviteAction(inviteId); } catch { return toastError(t('actions.couldNotSendTheInvite')); } finally { setBusy(null); }`",
+    "test_case": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts > CONTROL-189FCB2E5F0E the Resend invite button says the invite was not sent and frees the row when the call never reaches the server (line 150): `mockRejectedValue(new TypeError('Failed to fetch'))`, then `expect(h.toasts.error).toEqual(['Could not send the invite email'])` and both buttons `disabled` false",
+    "reason": "A rejected call is now caught, reported with a catalogue sentence in the admin's language (not the raw 'Failed to fetch'), and busy is cleared in finally so both buttons work again. Without the try/catch the handler rejects, so the un-caught `click` in that test throws and the toast and disabled assertions fail."
+  },
+  "CONTROL-1425D26CE693": {
+    "verdict": "fixed_and_tested",
+    "code": "components/admin/invite-row-actions.tsx:33-40 `try { res = await adminRevokeInviteAction(inviteId); } catch { return toastError(t('actions.couldNotRevokeThatInvite')); } finally { setBusy(null); }`",
+    "test_case": "tests/an-admin-resends-or-revokes-a-pending-family-invite-from-its-row.test.ts > CONTROL-1425D26CE693 the Revoke invite button says the invite was not revoked and frees the row when the call never reaches the server (line 162): `mockRejectedValue(new TypeError('Failed to fetch'))`, then `expect(h.toasts.error).toEqual(['Could not revoke that invite.'])` and both buttons `disabled` false",
+    "reason": "A rejected revoke is caught, says 'Could not revoke that invite.' from the catalogue, shows no success toast, and finally clears busy so the row is usable. Reverting the try/catch makes the handler reject: the test's `click` throws and the error-toast and disabled assertions fail."
+  }
+}
