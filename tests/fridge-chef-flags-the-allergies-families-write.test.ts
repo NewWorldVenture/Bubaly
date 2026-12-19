@@ -10,7 +10,7 @@
 // that path never ran the allergy swap the meal plan's list gets.
 //
 // The real route, Phase 1 (photo) and Phase 2 (add to grocery), against an
-// in-memory database; the model's reply is the fixture.
+// in-memory database; the photo reader's answer is the fixture.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest } from 'next/server';
@@ -18,7 +18,7 @@ import type { Database } from '@/lib/database.types';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 
 const FAMILY = 'family-one';
-const h = vi.hoisted(() => ({ db: null as unknown, fetch: vi.fn() }));
+const h = vi.hoisted(() => ({ db: null as unknown, read: vi.fn() }));
 vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/lib/supabase/auth', () => ({
   requireUserContext: async () => ({ user: { id: 'user-one' }, active: { familyId: 'family-one', role: 'parent', member: { id: 'member-one' }, family: { timezone: 'UTC', name: 'Fixture' } } }),
@@ -27,7 +27,7 @@ vi.mock('@/lib/supabase/server', () => ({ createServer: async () => h.db, create
 vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: async () => ({ ok: true }) }));
 vi.mock('@/lib/server/route-feature-gate', () => ({ refuseUnlessEntitled: async () => null }));
 vi.mock('@/lib/server/ai-access', () => ({ assertAIAccess: async () => ({ ok: true }), accessDeniedResponse: () => null }));
-vi.mock('@/lib/ai/settings', () => ({ getAIConfig: async () => ({ openaiKey: 'sk-fixture', model: 'gpt-4o' }) }));
+vi.mock('@/lib/ai/photo-reader', () => ({ photoReader: () => h.read }));
 vi.mock('@/lib/ai/observability', () => ({
   withAiRequest: (_s: unknown, _f: unknown, run: (o: { used: () => void; failed: () => void }) => unknown) => run({ used: () => {}, failed: () => {} }),
 }));
@@ -47,17 +47,16 @@ beforeEach(() => {
     grocery_items: { is_checked: false, quantity: null, category: null, source_meal_id: null },
   } });
   h.db = db;
-  h.fetch.mockReset();
-  vi.stubGlobal('fetch', h.fetch);
+  h.read.mockReset();
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); });
 
 const post = (body: unknown) => POST(new NextRequest('https://fixture.invalid/api/ai/pantry-chef', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
 }));
 async function recipeFlag(recipe: Record<string, unknown>) {
-  h.fetch.mockResolvedValue(Response.json({ choices: [{ message: { content: JSON.stringify([{ have: [], need: [], steps: '', ...recipe }]) } }] }));
+  h.read.mockResolvedValue({ ok: true, text: JSON.stringify([{ have: [], need: [], steps: '', ...recipe }]), model: 'fixture-reader' });
   const response = await post({ data: 'aGVsbG8=', mediaType: 'image/png' });
   expect(response.status).toBe(200);
   return ((await response.json()).recipes as { allergenConflict: string | null }[])[0].allergenConflict;

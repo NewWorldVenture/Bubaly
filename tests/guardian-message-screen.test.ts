@@ -6,6 +6,7 @@ import {
 import { classifyInboundMessageWithAI } from '@/lib/guardian/message-classify-ai';
 import { detectScamFromText } from '@/lib/guardian/scam';
 import type { HandoffParent } from '@/lib/guardian/handoff';
+import { bubalyBotAnswer, clearBubalyBotEnv, stubSigningBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 // Fictional people and numbers only.
 const PARENTS: HandoffParent[] = [
@@ -201,16 +202,14 @@ describe('screenInboundEmail', () => {
 describe('classifyInboundMessageWithAI', () => {
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-  it('returns null with no model key, so the message is kept', async () => {
-    vi.stubEnv('ANTHROPIC_API_KEY', '');
-    vi.stubEnv('OPENAI_API_KEY', '');
+  it('returns null with no AI engine, so the message is kept', async () => {
+    clearBubalyBotEnv();
     expect(await classifyInboundMessageWithAI({ channel: 'text', from: '+15555550102', body: 'hi', stage: 'adult' })).toBeNull();
   });
 
   it('returns null for an off-list model answer and the checked answer for a valid one', async () => {
-    vi.stubEnv('ANTHROPIC_API_KEY', '');
-    vi.stubEnv('OPENAI_API_KEY', 'test-key');
-    const reply = (content: string) => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    stubSigningBubalyBotEnv();
+    const reply = (content: string) => bubalyBotAnswer(content);
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(reply('{"action":"transfer","urgency":"low","risk":"safe","intent":"wire_money","needsParent":false}'))
       .mockResolvedValueOnce(reply('{"action":"voicemail","urgency":"medium","risk":"safe","intent":"dental","needsParent":true,"summary":"Cleaning reminder."}'));

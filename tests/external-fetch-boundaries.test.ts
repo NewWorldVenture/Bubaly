@@ -4,10 +4,8 @@ import { fetchWithTimeout } from '@/lib/client-fetch';
 import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 const serverFiles = [
-  'lib/ai/provider.ts',
+  'lib/ai/bubaly-bot-chat.ts',
   'lib/google.ts',
-  'lib/guardian/ai-screen.ts',
-  'lib/guardian/scam-ai.ts',
   'lib/guardian/twilio.ts',
   'lib/grocery/instacart-send.ts',
   'lib/marketing/send.ts',
@@ -16,9 +14,6 @@ const serverFiles = [
   'lib/sync/providers/google.ts',
   'lib/sync/providers/microsoft.ts',
   'lib/vacations/weather-fetch.ts',
-  'app/api/ai/flyer/route.ts',
-  'app/api/ai/voice/speak/route.ts',
-  'app/api/ai/voice/transcribe/route.ts',
   'app/api/gif/search/route.ts',
 ];
 

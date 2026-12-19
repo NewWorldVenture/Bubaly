@@ -4,15 +4,13 @@ import { refuseOverAIAllowance } from '@/lib/server/ai-access';
 import { withAiRequest } from '@/lib/ai/observability';
 import { scopeFromUserContext } from '@/lib/services/scope';
 import { getTranslations } from '@/lib/i18n/server';
-import { createServer, createServiceClient } from '@/lib/supabase/server';
+import { createServer } from '@/lib/supabase/server';
 import { refuseUnlessEntitled } from '@/lib/server/route-feature-gate';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { instantForLocalTime } from '@/lib/time/zoned';
 import { enforceAIRateLimit } from '@/lib/server/ai-rate-limit';
-import { getAIConfig } from '@/lib/ai/settings';
+import { photoReader } from '@/lib/ai/photo-reader';
 import { MAX_FLYER_JSON_BYTES, readBoundedRequestJson } from '@/lib/server/bounded-request-body';
-import { readBoundedResponseJson, readBoundedResponseText } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 import { readReplyArray } from '@/lib/ai/reply-array';
 
 export const runtime = 'nodejs';
@@ -193,11 +191,60 @@ Rules:
     const isImage = IMAGE_TYPES.includes(mediaType);
     if (!isPdf && !isImage) return NextResponse.json({ error: t('flyer.uploadAnImageJpgPng') }, { status: 400 });
 
-    // Reading a photo or a PDF needs a model that can see it. Every AI call
-    // goes to Bubaly_Bot now (no OpenAI since 2026-12-18) and its engine reads
-    // text only, so flyer scanning is switched off and says so plainly.
-    void prompt;
-    return NextResponse.json({ error: t('flyer.flyerScanningNeedsAnOpenai') }, { status: 503 });
+    // F19: the monthly AI allowance the plans sell, checked before the model runs.
+    const overAllowance = await refuseOverAIAllowance(ctx, supabase);
+    if (overAllowance) return overAllowance;
+
+    // Reading a flyer needs a model that can see an image or a PDF. Every AI
+    // call goes to Bubaly_Bot (no OpenAI since 2026-12-18) and its engine reads
+    // text only, so there is no photo reader yet and scanning answers 503 with
+    // a message that says it is off (lib/ai/photo-reader.ts).
+    const reader = photoReader();
+    if (!reader) {
+      return NextResponse.json({ error: t('flyer.flyerScanningNeedsAnOpenai') }, { status: 503 });
+    }
+
+    // Recorded like every other AI route, so the call counts against the allowance (F19).
+    // The reader's verdict, the answer's type and the events are all checked
+    // INSIDE the observed body: a provider 500 or 429, an unreadable body, or a
+    // non-string answer is a failed call, and checking any of them after the
+    // body returned recorded it as completed.
+    let events: ProposedEvent[];
+    try {
+      events = await withAiRequest(
+      scopeFromUserContext(ctx, supabase),
+      { feature: 'flyer.scan', text: 'Scan a flyer' },
+      async (obs) => {
+        const read = await reader({ prompt, mediaType, data, maxTokens: 1500 });
+        obs.used(read.model, null);
+        if (!read.ok) throw new ProviderHttpError(read.status, read.detail);
+        // Typed as text, but a reader's answer comes from outside the app: an
+        // answer of any other type is a malformed reply, not an empty one.
+        const content: unknown = read.text;
+        if (typeof content !== 'string') {
+          throw new ProviderMalformedResponse(200, `answer is ${typeof content}, not text`);
+        }
+        // The events are parsed and shaped here too, while the request is
+        // still open: a nested field of the wrong type (a location object, a
+        // value that throws when formatted) is a malformed answer, and building
+        // the response after the row closed recorded it as completed and then
+        // failed the caller with a 500.
+        let built: ProposedEvent[] | null;
+        try {
+          built = buildEvents(content, tz);
+        } catch (buildErr) {
+          throw new ProviderMalformedResponse(200, `unusable events: ${String(buildErr)}`);
+        }
+        if (!built) throw new ProviderMalformedResponse(200, 'the reply held no event list');
+        return built;
+      },
+      );
+    } catch (err) {
+      if (!(err instanceof ProviderHttpError)) throw err;
+      console.error('Flyer photo reader error', err.status, err.detail);
+      return NextResponse.json({ error: t('flyer.couldNotReadThatFlyer') }, { status: 502 });
+    }
+    return NextResponse.json({ events });
   } catch (err) {
     console.error('Flyer scan error:', err);
     return NextResponse.json({ error: t('flyer.couldNotReadThatFlyer2') }, { status: 500 });

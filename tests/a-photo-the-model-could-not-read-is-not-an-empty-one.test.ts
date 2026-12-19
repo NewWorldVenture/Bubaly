@@ -15,14 +15,14 @@
 // became the same `[]`. Both are now "could not read". A list with some good
 // items still keeps those, and a fenced `[]` is still "nothing there".
 //
-// Both real routes; the model's HTTP reply is the fixture.
+// Both real routes; the photo reader's answer is the fixture.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { NextRequest } from 'next/server';
 import type { Database } from '@/lib/database.types';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 
-const h = vi.hoisted(() => ({ db: null as unknown, fetch: vi.fn(), used: vi.fn(), failed: vi.fn() }));
+const h = vi.hoisted(() => ({ db: null as unknown, read: vi.fn(), used: vi.fn(), failed: vi.fn() }));
 vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/lib/supabase/auth', () => ({
   requireUserContext: async () => ({ user: { id: 'user-one' }, active: { familyId: 'family-one', role: 'parent', member: { id: 'member-one' }, family: { timezone: 'UTC', name: 'Fixture' } } }),
@@ -33,7 +33,7 @@ vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: async () => (
 vi.mock('@/lib/server/route-feature-gate', () => ({ refuseUnlessEntitled: async () => null }));
 // The monthly allowance (F19) is its own suite (every-ai-route-counts-against-the-allowance); this one is about reading the reply.
 vi.mock('@/lib/server/ai-access', () => ({ assertAIAccess: async () => ({ ok: true }), accessDeniedResponse: () => null, refuseOverAIAllowance: async () => null, withinAIAllowance: async () => true }));
-vi.mock('@/lib/ai/settings', () => ({ getAIConfig: async () => ({ openaiKey: 'sk-fixture', model: 'gpt-4o' }) }));
+vi.mock('@/lib/ai/photo-reader', () => ({ photoReader: () => h.read }));
 vi.mock('@/lib/ai/observability', () => ({
   withAiRequest: (_s: unknown, _f: unknown, run: (o: { used: typeof h.used; failed: typeof h.failed }) => unknown) => run({ used: h.used, failed: h.failed }),
 }));
@@ -43,15 +43,15 @@ import { POST as flyer } from '@/app/api/ai/flyer/route';
 
 beforeEach(() => {
   h.db = createInMemorySupabase<SupabaseClient<Database>>();
-  h.fetch.mockReset();
+  h.read.mockReset();
   h.used.mockReset();
   h.failed.mockReset();
-  vi.stubGlobal('fetch', h.fetch);
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); });
 
-const modelSays = (content: string | null) => h.fetch.mockResolvedValue(Response.json({ choices: [{ message: { content } }] }));
+// A reader hands back the model's text as written: no content at all is ''.
+const modelSays = (content: string | null) => h.read.mockResolvedValue({ ok: true, text: content ?? '', model: 'fixture-reader' });
 const photo = () => fridgeChef(new NextRequest('https://fixture.invalid/api/ai/pantry-chef', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ data: 'aGVsbG8=', mediaType: 'image/png' }),
 }));

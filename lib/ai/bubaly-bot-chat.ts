@@ -21,6 +21,8 @@
 // Photos and files cannot be read: the bot's model takes text only.
 
 import { createHash, createPrivateKey, randomUUID, sign } from 'node:crypto';
+import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
+import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
 
 export const BUBALY_BOT_MODEL = 'bubaly-bot';
 const COMPLETE_PATH = '/api/bubaly/model/complete';
@@ -28,8 +30,12 @@ const DEADLINE_MS = 45_000;
 const MAX_SYSTEM_CHARS = 32_000;
 const MAX_PROMPT_CHARS = 64_000;
 const MAX_TOKENS = 4_000;
+const MAX_ANSWER_BYTES = 512 * 1024;
 
 type BotConfig = { origin: URL; keyId: string; privateKey: string };
+
+/** The default sender: a fixed host from Vercel's settings, always with a deadline. */
+const sendWithDeadline: typeof fetch = (input, init) => fetchWithDeadline(input, init, DEADLINE_MS);
 
 /** The bot bridge settings Vercel holds, or null when the bridge is not set up. */
 export function bubalyBotConfig(): BotConfig | null {
@@ -78,7 +84,7 @@ function purposeOf(raw: string): string {
  * (status 503 when the bridge is not set up or the model is unavailable, 429
  * when the bot's rate limit is reached).
  */
-export async function askBubalyBot(q: BubalyBotQuestion, send: typeof fetch = fetch): Promise<{ text: string; model: string }> {
+export async function askBubalyBot(q: BubalyBotQuestion, send: typeof fetch = sendWithDeadline): Promise<{ text: string; model: string }> {
   const config = bubalyBotConfig();
   if (!config) throw new BubalyBotError(503, 'Bubaly_Bot is not configured (bot runtime settings missing)');
   const body = JSON.stringify({
@@ -113,7 +119,7 @@ export async function askBubalyBot(q: BubalyBotQuestion, send: typeof fetch = fe
     throw new BubalyBotError(503, `Couldn’t reach Bubaly_Bot (network): ${error instanceof Error ? error.message : String(error)}`);
   }
   let data: { text?: unknown; model?: unknown; error?: unknown; reason?: unknown } = {};
-  try { data = await res.json(); } catch { /* not JSON */ }
+  try { data = await readBoundedResponseJson<typeof data>(res, MAX_ANSWER_BYTES); } catch { /* not JSON, or too large */ }
   if (!res.ok) {
     const why = [data.error, data.reason].filter((v) => typeof v === 'string').join(': ') || 'no detail';
     if (res.status === 429) throw new BubalyBotError(429, `Bubaly_Bot rate limit reached (429): ${why}`);
@@ -233,7 +239,7 @@ function errorResponse(status: number, message: string): Response {
  * A failure comes back as an error Response, never a throw, so the provider's
  * error handling sees the status; a caller's cancellation still throws.
  */
-export async function bubalyBotChatTransport(body: string, signal?: AbortSignal, send: typeof fetch = fetch): Promise<Response> {
+export async function bubalyBotChatTransport(body: string, signal?: AbortSignal, send: typeof fetch = sendWithDeadline): Promise<Response> {
   let req: ChatRequest;
   try { req = JSON.parse(body) as ChatRequest; } catch { return errorResponse(400, 'Bubaly_Bot error 400: unreadable request'); }
   const offered = new Set((req.tools ?? []).map((t) => t.function?.name).filter((n): n is string => typeof n === 'string'));

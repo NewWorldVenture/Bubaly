@@ -68,7 +68,8 @@ describe('every AI route that calls a model counts against the monthly allowance
     // A model call, not the choice of provider: resolveProvider() spends nothing.
     const body = src.slice(src.indexOf('export async function'));
     const offset = src.indexOf('export async function');
-    const spends = [/withAiRequest\(/, /provider\.(complete|run\w*|stream\w*|chat|generate\w*|embed\w*|transcribe|speak)\(/, /\bopenai\.\w+/, /\banthropic\.\w+/]
+    // The voice routes' engines (lib/ai/voice-engine.ts) spend as a provider does.
+    const spends = [/withAiRequest\(/, /provider\.(complete|run\w*|stream\w*|chat|generate\w*|embed\w*|transcribe|speak)\(/, /\bengine\.(transcribe|speak)\(/, /\bopenai\.\w+/, /\banthropic\.\w+/]
       .map((re) => body.search(re)).filter((i) => i >= 0).map((i) => i + offset);
     const firstSpend = Math.min(...spends);
     if (Number.isFinite(firstSpend)) expect(meter, 'the allowance is checked after the model is called').toBeLessThan(firstSpend);

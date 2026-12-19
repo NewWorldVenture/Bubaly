@@ -26,6 +26,7 @@ import { createHmac } from 'node:crypto';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { BUBALY_BOT_TEST_COMPLETE_URL, bubalyBotAnswer, stubSigningBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const seam = vi.hoisted(() => ({ db: null as unknown, cookieClient: vi.fn(), sms: [] as string[], calls: [] as string[] }));
 vi.mock('@/lib/supabase/server', () => ({ createServiceClient: () => seam.db, createServer: seam.cookieClient }));
@@ -80,7 +81,7 @@ async function deliver(request: NextRequest): Promise<Response> {
 }
 
 const rowsOf = (table: string, familyId: string) => db.table(table).filter((row) => row.family_id === familyId);
-const modelCalls = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url).startsWith('https://api.openai.com/'));
+const modelCalls = () => vi.mocked(fetch).mock.calls.filter(([url]) => String(url) === BUBALY_BOT_TEST_COMPLETE_URL);
 
 function seed(): InMemorySupabase {
   const store = createInMemorySupabase({ uniques: { guardian_callback_events: [['event_id']] } });
@@ -112,11 +113,10 @@ beforeEach(() => {
   vi.stubEnv('NODE_ENV', 'production');
   vi.stubEnv('NEXT_PUBLIC_APP_URL', ORIGIN);
   vi.stubEnv('TWILIO_AUTH_TOKEN', TOKEN);
-  vi.stubEnv('ANTHROPIC_API_KEY', '');
-  vi.stubEnv('OPENAI_API_KEY', 'fake-openai-key-for-tests');
-  modelAnswer = async () => Response.json({ choices: [{ message: { content: `Connecting you now. ${DECISION}` } }] });
+  stubSigningBubalyBotEnv();
+  modelAnswer = async () => bubalyBotAnswer(`Connecting you now. ${DECISION}`);
   vi.stubGlobal('fetch', vi.fn(async (url: unknown) => {
-    if (String(url).startsWith('https://api.openai.com/')) return modelAnswer();
+    if (String(url) === BUBALY_BOT_TEST_COMPLETE_URL) return modelAnswer();
     throw new Error('live transport is prohibited in this test');
   }));
   db = seed();
