@@ -36,7 +36,7 @@ export default async function ContactsPage() {
     // settle's inference has nothing to carry through — the shape is named here
     // instead. The page already re-casts at the consumption site below.
     settle<{ data: unknown[] | null; error: { message: string } | null }>(supabase.from('guardian_contacts')
-      .select('id, name, phone, email, trust_level, trust_override, notes, total_calls, total_sms, last_contact_at, spam_score')
+      .select('id, name, phone, email, trust_level, trust_override, notes, total_calls, total_sms, last_contact_at, spam_score, member_id')
       .eq('family_id', familyId)
       .order('name', { ascending: true })),
 

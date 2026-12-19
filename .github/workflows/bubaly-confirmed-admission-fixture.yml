@@ -42,7 +42,7 @@ jobs:
           node scripts/ci-reserve-supabase-ports.mjs
       - name: Install locked dependencies
         run: npm ci
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
         with:
           version: 2.109.1
       - name: Check unique active migration versions

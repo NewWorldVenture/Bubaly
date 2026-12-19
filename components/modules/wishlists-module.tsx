@@ -122,14 +122,17 @@ export function WishlistsModule() {
     ).eq('id', w.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(updated)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // wishlist_items is not in the realtime publication, so nothing else re-reads the list.
+    void refresh();
     success(mine ? 'Released' : 'You claimed this gift 🎁');
   }
 
   async function togglePurchased(w: Wish) {
     const sb = createClient();
     const { data: updated2, error: err } = await sb.from('wishlist_items').update({ is_purchased: !w.is_purchased }).eq('id', w.id).eq('family_id', familyId).select('id');
-    if (err) toastError(describeDbError(err));
-    else if (wroteNoRows(updated2)) toastError(t('errors.thatChangeWasNotSaved'));
+    if (err) { toastError(describeDbError(err)); return; }
+    if (wroteNoRows(updated2)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    void refresh();
   }
 
   if (loading) return <SkeletonList count={5} />;
@@ -178,6 +181,8 @@ export function WishlistsModule() {
             const cs = claimState(w as WishLike, selfId);
             const badge = CLAIM_BADGE[cs];
             const canClaim = canToggleClaim(w as WishLike, selfId);
+            // Not `cs === 'claimed_by_you'`: a gift I claimed AND bought reads 'purchased', and it is still mine to un-mark or release.
+            const mine = !!selfId && w.claimed_by === selfId;
             return (
               <div key={w.id} className={cn('rounded-2xl border p-4 flex flex-col', w.is_purchased && !isOwnList ? 'border-border bg-surface/30' : 'border-border bg-surface/50')}>
                 <div className="flex items-start justify-between gap-2">
@@ -218,14 +223,14 @@ export function WishlistsModule() {
                     <div className="mt-3 pt-3 border-t border-border flex items-center justify-between gap-2">
                       {badge && <span className={cn('text-[11px] rounded border px-1.5 py-0.5', badge.cls)}>{badge.label}</span>}
                       <div className="flex items-center gap-1.5 ml-auto">
-                        {cs === 'claimed_by_you' && (
+                        {mine && (
                           <button onClick={() => togglePurchased(w)} className={cn('text-xs font-medium inline-flex items-center gap-1', w.is_purchased ? 'text-blue-300' : 'text-muted hover:text-blue-300')}>
                             <ShoppingBag className="h-3.5 w-3.5" />{w.is_purchased ? 'Bought' : 'Mark bought'}
                           </button>
                         )}
                         {canClaim && (
-                          <Button size="sm" variant={cs === 'claimed_by_you' ? 'outline' : 'primary'} onClick={() => toggleClaim(w)} className="gap-1 h-7 text-xs">
-                            {cs === 'claimed_by_you' ? <><Check className="h-3.5 w-3.5" /> {t('wishlists.claimed')}</> : <><HandHeart className="h-3.5 w-3.5" /> {t('wishlists.claimGift')}</>}
+                          <Button size="sm" variant={mine ? 'outline' : 'primary'} onClick={() => toggleClaim(w)} className="gap-1 h-7 text-xs">
+                            {mine ? <><Check className="h-3.5 w-3.5" /> {t('wishlists.claimed')}</> : <><HandHeart className="h-3.5 w-3.5" /> {t('wishlists.claimGift')}</>}
                           </Button>
                         )}
                       </div>
