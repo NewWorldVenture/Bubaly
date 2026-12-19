@@ -23,7 +23,8 @@ const { familyId: FAMILY_ID, createdByUserId: DANIEL_USER_ID } = requireSeedScop
 const CB             = DANIEL_USER_ID;
 
 // ── Resolve live member IDs ────────────────────────────────────────────────
-const { data: mems } = await sb.from('family_members').select('id, display_name, user_id').eq('family_id', FAMILY_ID);
+const { data: mems, error: memberError } = await sb.from('family_members').select('id, display_name, user_id').eq('family_id', FAMILY_ID);
+if (memberError) throw new Error(`Could not load seed members: ${memberError.message}`);
 console.log('Members:', mems?.map(m => `${m.display_name}:${m.id.slice(0,8)}`));
 
 const memByName = new Map(mems?.map(m => [m.display_name, m]) ?? []);
@@ -41,6 +42,11 @@ const LILY    = gm('Lily');
 
 const ALL_MEM  = [DANIEL, SARAH, EMMA, JACKSON, LILY];
 const ALL_MIDS = ALL_MEM.map(m => m.id);
+// todo_lists.created_by and todo_items.created_by reference family_members(id) (0015).
+const DANIEL_MID = DANIEL.id;
+// family_conversations.member_ids holds auth user ids and participant_ids holds
+// family_members ids (0017), so map the roster to both.
+const userIdOf = new Map(ALL_MEM.map(m => [m.id, m.user_id]));
 const ALL_UIDS = ALL_MEM.map(m => m.user_id ?? DANIEL_USER_ID);
 
 // ── Helpers ───────────────────────────────────────────────────────────────
@@ -82,7 +88,9 @@ const convDefs = [
 
 const convRows = convDefs.map(c => ({
   id: uuid(), family_id: FAMILY_ID, name: c.name, kind: c.kind,
-  avatar_emoji: c.emoji, member_ids: c.members,
+  avatar_emoji: c.emoji,
+  participant_ids: c.members,
+  member_ids: c.members.map(id => userIdOf.get(id)).filter(Boolean),
   created_by: CB, last_message_at: daysAgo(rand(0, 14)),
 }));
 const insertedConvs = await ins('family_conversations', convRows);
@@ -242,7 +250,7 @@ const albumDefs = [
 
 const albumRows = albumDefs.map(a => ({
   id: uuid(), family_id: FAMILY_ID, name: a.name, description: a.desc,
-  kind: a.kind, is_shared: true, photo_count: rand(8, 45),
+  kind: a.kind, is_shared: true,
   created_by: CB, created_at: daysAgo(rand(10, 365)),
 }));
 const insertedAlbums = await ins('family_albums', albumRows);

@@ -21,9 +21,13 @@ async function ins(table, rows) {
   return data;
 }
 
-// Wipe prior medical/dental seed for idempotency
-for (const t of ['health_providers', 'insurance_policies', 'medical_profiles']) {
-  const { error } = await sb.from(t).delete().eq('family_id', FAMILY_ID);
+// Wipe this script's own earlier rows for idempotency: only rows written by
+// SEED_CREATED_BY_USER_ID (created_by / updated_by, 0009_medical_dental.sql),
+// never the family's other providers, policies or profiles. A profile someone
+// else wrote for a seeded member makes the insert below fail loudly instead
+// (medical_profiles.member_id is unique).
+for (const [t, authorColumn] of [['health_providers', 'created_by'], ['insurance_policies', 'created_by'], ['medical_profiles', 'updated_by']]) {
+  const { error } = await sb.from(t).delete().eq('family_id', FAMILY_ID).eq(authorColumn, CB);
   if (error && !/does not exist/i.test(error.message)) {
     throw new Error(`Seed cleanup failed for ${t}: ${error.message}`);
   }

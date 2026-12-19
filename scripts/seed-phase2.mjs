@@ -152,7 +152,7 @@ await ins('savings_goals', [
 
 // ─── HEALTH METRICS ──────────────────────────────────────────────────────────
 // type enum: 'steps'|'sleep_hours'|'heart_rate'|'calories'|'active_minutes'|'distance'|'weight'|'water_cups'
-// no created_by column
+// created_by (added by 0430) is optional and left unset here
 console.log('\n── Health Metrics ──');
 const hmRows = [];
 // Daniel
@@ -356,4 +356,4 @@ for (const t of tables) {
   total += n;
   if (n > 0) console.log(`  ${t}: ${n}`);
 }
-console.log(`\n🎉 TOTAL (Hughen family): ${total} rows`);
+console.log(`\n🎉 TOTAL (seed family ${FAMILY_ID}): ${total} rows`);
