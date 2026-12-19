@@ -36,6 +36,7 @@ import { assignableMemberRoles, canRemoveMember, isManager, ROLE_ORDER, type Mem
 import { listFamilyBots } from '@/lib/member-bots/store';
 import { logAudit } from '@/lib/server/audit';
 import { wroteNoRows } from '@/lib/supabase/errors';
+import { helperPassAccessProvider } from './helper-passes';
 import type {
   AccessAction, AccessContext, AccessMutationResult, AccessNode, AccessProvider, AccessRing,
 } from './types';
@@ -192,6 +193,7 @@ export const inviteAccessProvider: AccessProvider = {
 
 /**
  * Every source the access map reads, in the order their nodes are listed.
- * The family-to-family links team and the helper-access team append theirs.
+ * Helper passes (./helper-passes.ts) are in; the family-to-family links team
+ * appends theirs.
  */
-export const ACCESS_PROVIDERS: AccessProvider[] = [memberAccessProvider, inviteAccessProvider];
+export const ACCESS_PROVIDERS: AccessProvider[] = [memberAccessProvider, inviteAccessProvider, helperPassAccessProvider];
