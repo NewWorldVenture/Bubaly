@@ -171,4 +171,51 @@ describe('Settings → Display comfort', () => {
     expect(pressed(tree)).toEqual(['Auto']);
     expect(page.documentElement.dataset.density).toBe('comfortable');
   });
+
+  it('a choice the browser refuses to store is not shown as on, and the member is told nothing changed', async () => {
+    as('parent');
+    const before = settings();
+    expect(nodes(before).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+
+    storage.blocked = true;
+    await click(byName(before, COZY, 'button'));
+
+    // Nothing was kept and the app was not rescaled, so the card must not
+    // tick Cozy: what is on is still what the page is really using.
+    expect(storage.values.has(COMFORT_STORAGE_KEY)).toBe(false);
+    expect(page.documentElement.dataset.density).toBe('comfortable');
+    const refused = settings();
+    expect(pressed(refused)).toEqual(['Auto']);
+    expect(ticks(byName(refused, COZY, 'button'))).toBe(0);
+    const alerts = nodes(refused).filter((node) => node.props.role === 'alert');
+    expect(alerts.map((node) => text(node))).toEqual([
+      "This browser wouldn't save your choice, so nothing changed. Allow site data for Bubaly and try again.",
+    ]);
+
+    // Storage allowed again: the same tap now lands and the message goes.
+    storage.blocked = false;
+    await click(byName(refused, COZY, 'button'));
+    const saved = settings();
+    expect(storage.values.get(COMFORT_STORAGE_KEY)).toBe('cozy');
+    expect(page.documentElement.dataset.density).toBe('cozy');
+    expect(pressed(saved)).toEqual(['Cozy']);
+    expect(nodes(saved).filter((node) => node.props.role === 'alert')).toHaveLength(0);
+  });
+
+  it('a choice made in another tab moves the tick here too, as it moves the density', () => {
+    const before = settings();
+    expect(pressed(before)).toEqual(['Auto']);
+
+    // The other tab wrote; this tab hears the browser's storage event.
+    storage.values.set(COMFORT_STORAGE_KEY, 'playful');
+    window.dispatchEvent(new Event('storage'));
+
+    expect(page.documentElement.dataset.density).toBe('playful');
+    expect(pressed(settings())).toEqual(['Relaxed']);
+
+    storage.values.delete(COMFORT_STORAGE_KEY);
+    window.dispatchEvent(new Event('storage'));
+    expect(page.documentElement.dataset.density).toBe('comfortable');
+    expect(pressed(settings())).toEqual(['Auto']);
+  });
 });

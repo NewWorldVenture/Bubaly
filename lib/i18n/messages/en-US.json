@@ -6091,6 +6091,7 @@
   "displayComfort.displayComfort": "Display comfort",
   "displayComfort.textSizeAmpSpacingAcrossThe": "Text size & spacing across the app. Bubaly tailors this to each member's role.",
   "displayComfort.followYourRole": "Follow your role — {density} for you.",
+  "displayComfort.couldNotSaveChoice": "This browser wouldn't save your choice, so nothing changed. Allow site data for Bubaly and try again.",
   "displayCompare.bubalyOutlet": "A power socket near where the screen will hang",
   "displayCompare.bubalyPlan": "The Bubaly plan the family is already on",
   "displayCompare.bubalySetup": "About ten minutes of setup, following the guide",

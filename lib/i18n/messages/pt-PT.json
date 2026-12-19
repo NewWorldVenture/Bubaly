@@ -5893,6 +5893,7 @@
   "displayComfort.displayComfort": "Conforto do ecrã",
   "displayComfort.textSizeAmpSpacingAcrossThe": "Tamanho do texto e espaçamento em toda a aplicação. O Bubaly adapta isto à função de cada membro.",
   "displayComfort.followYourRole": "De acordo com a sua função — {density} para si.",
+  "displayComfort.couldNotSaveChoice": "Este navegador não guardou a sua escolha, por isso nada mudou. Permita os dados de sites para o Bubaly e tente novamente.",
   "displayCompare.bubalyOutlet": "Uma tomada perto do sítio onde o ecrã vai ficar",
   "displayCompare.bubalyPlan": "O plano Bubaly que a família já tem",
   "displayCompare.bubalySetup": "Cerca de dez minutos de configuração, seguindo o guia",

@@ -5892,6 +5892,7 @@
   "displayComfort.displayComfort": "Comodidad de pantalla",
   "displayComfort.textSizeAmpSpacingAcrossThe": "Tamaño del texto y espaciado en toda la app. Bubaly lo adapta al rol de cada miembro.",
   "displayComfort.followYourRole": "Según tu rol: {density} para ti.",
+  "displayComfort.couldNotSaveChoice": "Este navegador no ha guardado tu elección, así que no ha cambiado nada. Permite los datos del sitio para Bubaly e inténtalo de nuevo.",
   "displayCompare.bubalyOutlet": "Un enchufe cerca de donde irá la pantalla",
   "displayCompare.bubalyPlan": "El plan de Bubaly que la familia ya tiene",
   "displayCompare.bubalySetup": "Unos diez minutos de configuración siguiendo la guía",
