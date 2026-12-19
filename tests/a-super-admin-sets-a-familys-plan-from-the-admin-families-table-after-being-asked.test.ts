@@ -14,6 +14,7 @@
 // is pending until the action settles, as React's is).
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { getMessages } from '@/lib/i18n/messages';
 import { InMemorySupabase } from './helpers/in-memory-supabase';
 import { allByName, byName, change, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
@@ -119,19 +120,25 @@ function choose(select: Node, plan: string): void {
 async function pick(select: Node, plan: string): Promise<void> {
   choose(select, plan);
   await settle();
+  // Every request the control has started, answered or failed.
   await Promise.allSettled(io.setPlan.mock.results.map((result) => result.value as Promise<Result>));
   await settle();
 }
 /** A request the case answers by hand, to look at the screen mid-flight. */
 function held() {
   let answer!: (result: Result) => void;
-  let fail!: (error: unknown) => void;
-  const promise = new Promise<Result>((resolve, reject) => { answer = resolve; fail = reject; });
+  const promise = new Promise<Result>((resolve) => { answer = resolve; });
   io.setPlan.mockImplementation(() => promise);
-  return { answer, fail };
+  return { answer };
 }
 
 const subscriptions = (family: string) => io.db.table('subscriptions').filter((row) => row.family_id === family);
+/** Put this family on another plan in the database, as it is before the page loads. */
+function storedPlan(plan: string): void {
+  const rows = subscriptions(FAMILY);
+  expect(rows).toHaveLength(1);
+  rows[0].plan = plan;
+}
 const snapshot = () => structuredClone(io.db.table('subscriptions'));
 
 beforeEach(() => {
@@ -232,7 +239,7 @@ describe('the plan select on the admin Families table', () => {
   });
 
   it('CONTROL-5389AAD75C05 the basic option moves a Family+ family down to Family Basic', async () => {
-    io.db.table('subscriptions')[0].plan = 'plus';
+    storedPlan('plus');
     const select = planSelect(control({ currentPlan: 'plus' }));
     expect(shown(select)).toBe('Family+');
     await pick(select, 'basic');
@@ -369,5 +376,138 @@ describe('the plan select on the admin Families table', () => {
     const after = planSelect(control());
     expect(shown(after)).toBe('Family Basic');
     expect(after.props.disabled).toBe(false);
+  });
+
+  it('CONTROL-5389AAD75C05 a pick whose request never reaches the server says the plan could not be changed, puts the select back, and can be made again', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    io.setPlan.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    const before = snapshot();
+    await pick(planSelect(control()), 'plus');
+
+    expect(io.setPlan).toHaveBeenCalledWith({ familyId: FAMILY, plan: 'plus' });
+    // Nothing went to the error boundary, which would replace the whole Users page.
+    expect(io.crashed).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not change the plan. Please try again.'] });
+    expect(logged).toHaveBeenCalled();
+    expect(io.db.table('subscriptions')).toEqual(before);
+    expect(io.refresh).not.toHaveBeenCalled();
+    const back = planSelect(control());
+    expect(shown(back)).toBe('Family Basic');
+    expect(back.props.disabled).toBe(false);
+
+    await pick(back, 'plus');
+    expect(io.setPlan).toHaveBeenCalledTimes(2);
+    expect(subscriptions(FAMILY).map((row) => [row.plan, row.status])).toEqual([['plus', 'active']]);
+    expect(shown(planSelect(control()))).toBe('Family+');
+    expect(h.toasts.success).toEqual(['The Okafors → Family+']);
+    expect(io.refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['family', 'Family Basic'],
+    ['family_annual', 'Family Basic (Annual)'],
+  ])('CONTROL-5389AAD75C05 a family still on the older %s plan is shown as %s, not as Free, and can be moved down to Free', async (slug, label) => {
+    storedPlan(slug);
+    const select = planSelect(control({ currentPlan: slug }));
+    expect(shown(select)).toBe(label);
+    expect(options(select).map((option) => option.props.value)).toEqual(['free', 'basic', 'basic_annual', 'plus', 'plus_annual']);
+
+    await pick(select, 'free');
+    expect(io.confirm).toHaveBeenCalledWith('Set The Okafors to Free?');
+    expect(io.setPlan).toHaveBeenCalledWith({ familyId: FAMILY, plan: 'free' });
+    expect(subscriptions(FAMILY).map((row) => [row.plan, row.status])).toEqual([['free', 'active']]);
+    expect(io.db.table('audit_logs')[0]).toMatchObject({ metadata: { plan: 'free', previous_plan: slug } });
+    expect(shown(planSelect(control({ currentPlan: slug })))).toBe('Free');
+    expect(h.toasts).toEqual({ success: ['The Okafors → Free'], error: [] });
+  });
+
+  it('CONTROL-5389AAD75C05 a family on a plan the list does not carry is shown under that plan, never as Free, and can be given one of the five', async () => {
+    // `subscriptions.plan` is free text (0002: "free, family, family_plus").
+    storedPlan('family_plus');
+    const select = planSelect(control({ currentPlan: 'family_plus' }));
+    expect(shown(select)).toBe('family_plus');
+    // Its own plan is shown but cannot be picked: the server would refuse it.
+    expect(options(select).map((option) => [option.props.value, option.props.disabled ?? false])).toEqual([
+      ['family_plus', true], ['free', false], ['basic', false], ['basic_annual', false], ['plus', false], ['plus_annual', false],
+    ]);
+
+    await pick(select, 'free');
+    expect(io.confirm).toHaveBeenCalledWith('Set The Okafors to Free?');
+    expect(io.setPlan).toHaveBeenCalledWith({ familyId: FAMILY, plan: 'free' });
+    expect(subscriptions(FAMILY).map((row) => [row.plan, row.status])).toEqual([['free', 'active']]);
+    expect(io.db.table('audit_logs')[0]).toMatchObject({ metadata: { plan: 'free', previous_plan: 'family_plus' } });
+    expect(shown(planSelect(control({ currentPlan: 'family_plus' })))).toBe('Free');
+    // Once the table comes back with Free, the list is the five plans again.
+    const refreshed = planSelect(control({ currentPlan: 'free' }));
+    expect(shown(refreshed)).toBe('Free');
+    expect(options(refreshed).map((option) => option.props.value)).toEqual(['free', 'basic', 'basic_annual', 'plus', 'plus_annual']);
+  });
+
+  it('CONTROL-5389AAD75C05 the select follows the plan a refreshed table brings, and a pick is then a change from that plan', async () => {
+    expect(shown(planSelect(control({ currentPlan: 'basic' })))).toBe('Family Basic');
+    // Someone else (another admin, a Stripe event) moved the family to Family+,
+    // and a refresh of the table brought the new plan to this same control.
+    storedPlan('plus');
+    const refreshed = planSelect(control({ currentPlan: 'plus' }));
+    expect(shown(refreshed)).toBe('Family+');
+
+    // A refused pick goes back to the plan the server reports now.
+    io.superAdmin = false;
+    await pick(refreshed, 'free');
+    expect(h.toasts.error).toEqual(['Not authorized.']);
+    expect(shown(planSelect(control({ currentPlan: 'plus' })))).toBe('Family+');
+
+    // Family Basic is a real change from Family+: it asks and it is saved.
+    io.superAdmin = true;
+    await pick(planSelect(control({ currentPlan: 'plus' })), 'basic');
+    expect(io.confirm).toHaveBeenLastCalledWith('Set The Okafors to Family Basic?');
+    expect(io.setPlan).toHaveBeenLastCalledWith({ familyId: FAMILY, plan: 'basic' });
+    expect(subscriptions(FAMILY).map((row) => [row.plan, row.status])).toEqual([['basic', 'active']]);
+    // The pick stands until the table comes back, and after.
+    expect(shown(planSelect(control({ currentPlan: 'plus' })))).toBe('Family Basic');
+    expect(shown(planSelect(control({ currentPlan: 'basic' })))).toBe('Family Basic');
+  });
+
+  it('CONTROL-5389AAD75C05 a pick that was saved does not come back over a plan the server reports later', async () => {
+    await pick(planSelect(control({ currentPlan: 'basic' })), 'plus');
+    expect(shown(planSelect(control({ currentPlan: 'basic' })))).toBe('Family+');
+    // The refresh the control asked for arrives with the saved plan…
+    expect(shown(planSelect(control({ currentPlan: 'plus' })))).toBe('Family+');
+    // …and later the family is moved back to Family Basic somewhere else.
+    storedPlan('basic');
+    const later = planSelect(control({ currentPlan: 'basic' }));
+    expect(shown(later)).toBe('Family Basic');
+    expect(later.props.disabled).toBe(false);
+  });
+
+  it('CONTROL-5389AAD75C05 a pick the database refuses to write says the family plan was not updated, saves nothing and puts the select back', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    io.fault = (table, methods) => (table === 'subscriptions' && methods.includes('update') ? { message: 'connection reset by peer', code: '08006' } : null);
+    const before = snapshot();
+    await pick(planSelect(control()), 'plus');
+
+    expect(io.setPlan).toHaveBeenCalledWith({ familyId: FAMILY, plan: 'plus' });
+    expect(h.toasts).toEqual({ success: [], error: ['Could not update the family plan.'] });
+    expect(logged).toHaveBeenCalled();
+    expect(io.db.table('subscriptions')).toEqual(before);
+    expect(io.db.table('audit_logs')).toEqual([]);
+    expect(io.refresh).not.toHaveBeenCalled();
+    const after = planSelect(control());
+    expect(shown(after)).toBe('Family Basic');
+    expect(after.props.disabled).toBe(false);
+  });
+
+  // The action's one message for a plan it could not write. It read "Could not
+  // update the Family Wallet." in every language.
+  it.each([
+    ['en-US', 'Could not update the family plan.'],
+    ['de-DE', 'Der Familientarif konnte nicht aktualisiert werden.'],
+    ['es-ES', 'No se ha podido actualizar el plan familiar.'],
+    ['fr-FR', 'Impossible de mettre à jour la formule familiale.'],
+    ['it-IT', 'Impossibile aggiornare il piano famiglia.'],
+    ['nl-NL', 'Kan het gezinsabonnement niet bijwerken.'],
+    ['pt-PT', 'Não foi possível atualizar o plano familiar.'],
+  ] as const)('the %s message for a plan that could not be updated names the family plan', (locale, sentence) => {
+    expect(getMessages(locale)['actions.couldNotUpdateTheFamily']).toBe(sentence);
   });
 });
