@@ -166,13 +166,13 @@ function PassRow({ pass, now, onLink }: { pass: ManagedPass; now: Date; onLink: 
           <summary className="cursor-pointer text-xs font-semibold text-brand-text">{t('helpers.activity', { count: pass.events.length })}</summary>
           <ul className="mt-2 space-y-1.5 border-l border-border pl-3 text-xs">
             {pass.events.map((e) => (
-              <li key={e.id} className={cn(e.kind === 'emergency' && 'font-semibold text-red-600 dark:text-red-400')}>
+              <li key={e.id} className={cn((e.kind === 'emergency' || e.kind === 'child_concern') && 'font-semibold text-red-600 dark:text-red-400')}>
                 <span className="text-muted">{fmtDateTime(e.at)}</span>{' '}
                 {t(EVENT_LABEL_KEYS[e.kind] ?? 'helpers.eventOther')}
                 {e.topic && (e.kind === 'asked' || e.kind === 'emergency') && TOPIC_LABEL_KEYS[e.topic as HelperTopic] && (
                   <span className="ml-1 rounded bg-surface px-1.5 py-0.5 text-[10px]">{t(TOPIC_LABEL_KEYS[e.topic as HelperTopic])}</span>
                 )}
-                {e.detail && (e.kind === 'asked' || e.kind === 'emergency' || e.kind === 'note' || e.kind === 'forwarded') && (
+                {e.detail && (e.kind === 'asked' || e.kind === 'emergency' || e.kind === 'note' || e.kind === 'forwarded' || e.kind === 'child_concern') && (
                   <span className="block text-muted">“{e.detail}”</span>
                 )}
               </li>

@@ -98,4 +98,6 @@ export type HelperEventKind =
   | 'created'
   | 'extended'
   | 'revoked'
-  | 'link_rotated';
+  | 'link_rotated'
+  /** A child told their own bot something worrying about the helper. Parents only: never on the helper's card. */
+  | 'child_concern';
