@@ -6,7 +6,7 @@
 // not catch, because a wrong column name is still a valid string, and that only
 // surface in production as a page that renders empty.
 //
-// It reports five things:
+// It reports seven things:
 //
 //   1. `.from('t')` naming a table no migration creates.
 //   2. A column read in `.select()` / `.eq()` / `.order()` / … that the table
@@ -36,6 +36,7 @@
 //      migrations themselves: that already has a stronger proof, since CI
 //      replays every migration and a failing ON CONFLICT aborts the replay. SQL
 //      inside FUNCTION BODIES is checked by neither, and is the known gap here.
+//   7. A literal `fetch('/api/...')` that no route under app/api handles.
 //
 // Usage: node scripts/audit-supabase-queries.mjs   (exit 1 on any finding)
 
@@ -280,7 +281,7 @@ export function readSchema(directory = MIGRATIONS_DIR, files = readdirSync(direc
     // reason `scripts/check-conflict-targets.mjs` exists and runs against the
     // real catalog in CI — a parser that cannot see a drop believes an index is
     // still there, which is the direction that MISSES a defect.
-    const dropConstraint = /alter\s+table\s+(?:only\s+)?(?:if\s+exists\s+)?(?:public\.)?"?[a-z0-9_]+"?\s+drop\s+constraint\s+(?:if\s+exists\s+)?"?([a-z0-9_]+)"?/gi;
+    const dropConstraint = /alter\s+table\s+(?:if\s+exists\s+)?(?:only\s+)?(?:public\.)?"?[a-z0-9_]+"?\s+drop\s+constraint\s+(?:if\s+exists\s+)?"?([a-z0-9_]+)"?/gi;
     while ((match = dropConstraint.exec(sql))) indexes.delete(match[1].toLowerCase());
   }
 
