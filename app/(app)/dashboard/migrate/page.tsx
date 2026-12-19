@@ -76,7 +76,7 @@ export default async function MigratePage() {
               const total = Object.values(counts).reduce((a, b) => a + (b as number), 0);
               return (
                 <li key={row.id} className="flex items-center gap-3 py-2.5 text-sm">
-                  <span className="font-medium">{comp?.name ?? meta.source ?? t('dashboardMigrate.anImport')}</span>
+                  <span className="font-medium">{comp?.name || t('dashboardMigrate.anImport')}</span>
                   <span className="text-muted">{t('dashboardMigrate.itemsImported', { count: total })}</span>
                   <span className="ml-auto text-xs text-muted">{fmtRelative(row.created_at)}</span>
                 </li>

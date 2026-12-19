@@ -2,6 +2,7 @@ name: Messaging verification
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -14,6 +15,8 @@ concurrency:
 
 jobs:
   messaging:
+    # Draft PRs skip this job (it queued ~40 Postgres runs per push); marking the PR ready runs it.
+    if: ${{ !github.event.pull_request.draft }}
     name: Messaging privacy, concurrency and browser lifecycle
     runs-on: ubuntu-24.04
     timeout-minutes: 20

@@ -108,13 +108,15 @@ function FaceAvatar({ index, className }: { index: number; className?: string })
 
 export async function PlatformBadges() {
   const t = await getTranslations();
-  // Platform names are product names, not copy — iOS and Android read the same
-  // in every language. "Designed for" is the only translatable word here.
+  // Bubaly runs in the browser (an installable web app); there are no
+  // store-listed native apps, so the line says where it works, not what it
+  // ships as. iPhone and Android are product names and read the same in every
+  // language; the lead-in, tablet and computer are catalogue copy.
   const platforms = [
-    { icon: Apple, label: 'iOS' },
+    { icon: Apple, label: t('visualMocks.deviceIphone') },
     { icon: Bot, label: t('visualMocks.android') },
-    { icon: Monitor, label: 'Web' },
     { icon: Tablet, label: t('visualMocks.tablet') },
+    { icon: Monitor, label: t('visualMocks.computer') },
   ];
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

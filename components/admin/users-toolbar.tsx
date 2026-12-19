@@ -45,9 +45,25 @@ export function UsersToolbar({ families, exportRows }: {
     const familyId = String(fd.get('familyId') ?? '');
     const role = String(fd.get('role') ?? '') as MemberRole;
     setLoading(true);
-    const res = await adminCreateUserAction({ email, familyId: familyId || undefined, role: familyId ? role : undefined });
-    setLoading(false);
-    if (!res.ok) return toastError(res.error);
+    let res: Awaited<ReturnType<typeof adminCreateUserAction>>;
+    try {
+      res = await adminCreateUserAction({ email, familyId: familyId || undefined, role: familyId ? role : undefined });
+    } catch {
+      // No answer is not a refusal: the invite may have gone out. Say so, and
+      // read the list again so an account that was made shows.
+      toastError(t('usersToolbar.noAnswer'));
+      router.refresh();
+      return;
+    } finally {
+      setLoading(false);
+    }
+    if (!res.ok) {
+      toastError(res.error);
+      // A failed answer can still have made the account ("User created, but
+      // joining the family failed"), so the list is read again either way.
+      router.refresh();
+      return;
+    }
     success(t('usersToolbar.inviteSentTheyLlGet'));
     setModal(null);
     router.refresh();
@@ -57,12 +73,21 @@ export function UsersToolbar({ families, exportRows }: {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setLoading(true);
-    const res = await adminCreateFamilyAction({
-      name: String(fd.get('name') ?? ''),
-      timezone: String(fd.get('timezone') ?? 'UTC'),
-      ownerEmail: String(fd.get('ownerEmail') ?? ''),
-    });
-    setLoading(false);
+    let res: Awaited<ReturnType<typeof adminCreateFamilyAction>>;
+    try {
+      res = await adminCreateFamilyAction({
+        name: String(fd.get('name') ?? ''),
+        timezone: String(fd.get('timezone') ?? 'UTC'),
+        ownerEmail: String(fd.get('ownerEmail') ?? ''),
+      });
+    } catch {
+      // As above: the family may have been created before the answer was lost.
+      toastError(t('usersToolbar.noAnswer'));
+      router.refresh();
+      return;
+    } finally {
+      setLoading(false);
+    }
     if (!res.ok) return toastError(res.error);
     success(t('usersToolbar.familyCreated'));
     setModal(null);

@@ -150,6 +150,7 @@ describe('a sanitizer returns what it checked (SEC-014)', () => {
       'components/capture/capture-shell.tsx|routed.url': 'the capture router, from the same constant map',
       'components/concierge/ask-bubaly.tsx|data.redirect': 'as command-bar',
       'components/concierge/ask-bubaly.tsx|top.href': 'routeCommand(query, NAV_ITEMS) — NAV_ITEMS is static',
+      'components/member-bots/bot-editor.tsx|next': "BotEditorScreen's `next` prop; both pages that render it (app/(app)/bot-setup/page.tsx, app/(app)/family/bots/[memberId]/page.tsx) build it with safeInternalRedirect(searchParams.next, …)",
       'components/modules/handle-it-button.tsx|data.redirect': 'as command-bar',
       'components/native/native-bootstrap.tsx|target': 'safeInternalRedirect(parsed.pathname, ...)',
       'lib/auth/require-aal2.ts|decision.to': 'stepUpPath(), which applies isSafeReturnPath',

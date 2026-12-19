@@ -64,11 +64,11 @@ afterEach(() => vi.restoreAllMocks());
 
 describe('removing a member', () => {
   it('writes one audit_logs row: who removed whom, their previous role, and that every follow-up landed', async () => {
-    expect(await removeFamilyMemberAction({ memberId: CARER })).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true });
+    expect(await removeFamilyMemberAction({ memberId: CARER })).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true, botRetired: true });
     expect(audit()).toHaveLength(1);
     expect(audit()[0]).toMatchObject({
       family_id: FAMILY, actor_id: PARENT_USER, action: 'update', resource: 'family_members', resource_id: CARER,
-      metadata: { removed: true, previous_role: 'caregiver', login_revocation: 'none', location_forgotten: true, invites_revoked: true, invites_they_issued_revoked: true },
+      metadata: { removed: true, previous_role: 'caregiver', login_revocation: 'none', location_forgotten: true, invites_revoked: true, invites_they_issued_revoked: true, bot_retired: true },
     });
     expect(errors).toEqual([]);
   });

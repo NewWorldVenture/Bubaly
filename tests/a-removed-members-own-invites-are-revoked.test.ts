@@ -100,7 +100,7 @@ const issuedByRevocationRefused = (table: string, calls: { method: string; args:
 describe('removing a parent who had sent invites', () => {
   it('revokes this family\'s pending invites they issued, and no others', async () => {
     const result = await removeFamilyMemberAction({ memberId: 'ex' });
-    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true });
+    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true, botRetired: true });
     expect(invite('gran-by-ex').status).toBe('revoked');
     expect(invite('neighbour-by-ex').status).toBe('revoked');
     expect(invite('done-by-ex').status).toBe('accepted');
@@ -119,14 +119,14 @@ describe('removing a parent who had sent invites', () => {
   it('a removed member with no account issued nothing, and the answer is still a clean removal', async () => {
     db.seed('family_members', [{ id: 'local', family_id: FAMILY, user_id: null, role: 'child', is_active: true, display_name: 'Leo', email: null }]);
     const result = await removeFamilyMemberAction({ memberId: 'local' });
-    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true });
+    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: true, botRetired: true });
     expect(invite('by-mum').status).toBe('pending');
   });
 
   it('keeps the removal and says so when their invites could not be revoked', async () => {
     state.service = withFaults(db, issuedByRevocationRefused);
     const result = await removeFamilyMemberAction({ memberId: 'ex' });
-    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false });
+    expect(result).toEqual({ ok: true, loginRevocation: 'none', locationForgotten: true, invitesRevoked: false, botRetired: true });
     expect(db.table('family_members').find((m) => m.id === 'ex')!.is_active).toBe(false);
     expect(invite('gran-by-ex').status).toBe('pending');
   });

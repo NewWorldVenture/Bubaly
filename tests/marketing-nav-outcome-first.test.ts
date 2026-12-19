@@ -67,6 +67,7 @@ describe('the app sidebar exports are byte-for-byte what memory.md protects', ()
       "/home | Home | House
       /dashboard/calendar | Calendar | Calendar
       /dashboard/todos | Tasks | SquareCheckBig
+      /dashboard/family-os | Family OS | Bot
       /dashboard/meals | Meals | UtensilsCrossed
         /dashboard/meals | Meal Planner | CalendarRange
         /dashboard/recipes | Recipes | ChefHat
@@ -227,6 +228,7 @@ describe('the app sidebar exports are byte-for-byte what memory.md protects', ()
         /dashboard/migrate | Switch to Bubaly | Import | L0
         /referrals | Refer a Family | Gift | L0
       # Family AI OS (grid)
+        /dashboard/family-os | Family OS | Bot | L0
         /dashboard/family-operations | Operations | Command | L2
         /dashboard/conflicts | AI Conflict Resolution | CalendarClock | L2
         /dashboard/autonomous-family-management | Autonomous AI | Bot | L2
@@ -267,6 +269,7 @@ describe('the app sidebar exports are byte-for-byte what memory.md protects', ()
       "/home
       /dashboard/calendar
       /dashboard/todos
+      /dashboard/family-os
       /dashboard/meals
       /dashboard/chores
       /dashboard/billing
@@ -283,6 +286,7 @@ describe('the app sidebar exports are byte-for-byte what memory.md protects', ()
       "/home
       /dashboard/calendar
       /dashboard/todos
+      /dashboard/family-os
       /dashboard/meals
       /dashboard/chores
       /dashboard/billing

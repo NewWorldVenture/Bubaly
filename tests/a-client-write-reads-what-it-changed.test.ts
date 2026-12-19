@@ -13,7 +13,10 @@ import { at, between, bodyOf } from './helpers/source-order';
  * round trip.
  */
 const FIXED = [
-  'components/modules/family-module.tsx',
+  // Adding a member left the browser for a server action (member bots: the
+  // new member's bot is made with them): the confirmed write, and its read,
+  // are held where it now lives.
+  'app/(app)/family/member-actions.ts',
   'components/modules/health-module.tsx',
   'components/modules/health-visits-module.tsx',
   'components/modules/immunizations-module.tsx',

@@ -145,6 +145,7 @@ describe('a deleted row does not unlock a file (SEC-015)', () => {
       'components/modules/photos-module.tsx': 'the delete goes through removeFamilyMedia and refuses to claim success; the upload rollback reports its own failure to the person',
       'components/memories/create-memory.tsx': 'rollback after a failed insert — reports "the uploaded photo could not be removed" to the person, who has already been told the save failed',
       'app/(app)/admin/marketing/assets/actions.ts': 'the delete confirms by name, then restores deleted_at and fails the action; the upload rollback logs',
+      'lib/member-bots/store.ts': 'best-effort cleanup after the bot row stopped naming the picture (replaced, removed, or its member left) and the upload rollback; the private member-bot-avatars bucket has no member policies and links are signed only for the path a bot row names, so a picture left behind opens for nobody',
     };
     const files: string[] = [];
     const walk = (dir: string) => {

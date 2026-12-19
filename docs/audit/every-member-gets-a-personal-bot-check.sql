@@ -10,6 +10,8 @@
 --   ROLE     a teen who becomes a child keeps only what a child may have;
 --   LEAVE    a removed member's bot is paused, retired and stops sharing
 --            busy time, and a retired bot cannot be switched back on;
+--   LEAVE+ROLE a removal that also changes the role still retires the bot;
+--   RENAME   a member row whose id changes keeps its bot;
 --   RETURN   a member brought back gets the same bot, live again and asked to
 --            set it up again.
 --
@@ -64,6 +66,19 @@ begin
     update public.family_os_member_bots set paused = false where member_id = '00000000-0000-4000-8000-0000000000c0';
     raise exception 'LEAVE: a retired bot was switched back on';
   exception when check_violation then null; end;
+
+  -- LEAVE with a role change in the same statement (how the roster removes
+  -- someone): the bot retires inside the new role's limits, not refused.
+  update public.family_os_member_bots set permission_level = 'preauthorized'
+   where member_id = '00000000-0000-4000-8000-0000000000a0';
+  update public.family_members set is_active = false, role = 'child' where id = '00000000-0000-4000-8000-0000000000a0';
+  select * into b from public.family_os_member_bots where member_id = '00000000-0000-4000-8000-0000000000a0';
+  if b.retired_at is null or b.permission_level <> 'recommend' then raise exception 'LEAVE+ROLE: %', row_to_json(b); end if;
+
+  -- RENAME: a member row whose id is rewritten keeps its bot
+  update public.family_members set id = '00000000-0000-4000-8000-0000000000e9' where id = '00000000-0000-4000-8000-0000000000e0';
+  if not exists (select 1 from public.family_os_member_bots where member_id = '00000000-0000-4000-8000-0000000000e9')
+  then raise exception 'RENAME: the bot did not follow its member'; end if;
 
   -- RETURN
   update public.family_members set is_active = true where id = '00000000-0000-4000-8000-0000000000c0';

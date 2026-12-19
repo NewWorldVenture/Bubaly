@@ -188,7 +188,12 @@ export function NotesModule() {
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {filtered.length === 0 && data.length > 0 ? (
+        // The family HAS notes; the search or the Pinned tab matched none of
+        // them. "No notes yet" with an offer to write the first one was untrue.
+        <EmptyState icon={Search} title={t('notes.noMatchingNotes')}
+          description={t('notes.noMatchingNotesHint')} />
+      ) : filtered.length === 0 ? (
         <EmptyState icon={StickyNote} title={t('notes.noNotesYet')}
           description={t('notesModule.createNotesChecklistsMeetingMinutes')}
           action={<Button onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> {t('notes.newNote')}</Button>} />
@@ -429,8 +434,10 @@ function NoteModal({ note, onClose, onSaved }: {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
       });
-      const json = (await res.json()) as { insights?: NotesInsights; error?: string };
-      if (!res.ok || !json.insights) throw new Error(json.error || 'Could not analyze note');
+      // A gateway's timeout page is not JSON. Left to throw, the parser's own
+      // sentence ("Unexpected token '<' …") was what the family read.
+      const json = (await res.json().catch(() => ({}))) as { insights?: NotesInsights; error?: string };
+      if (!res.ok || !json.insights) throw new Error(json.error || t('notesModule.aiAssistFailed'));
       setInsights(json.insights);
     } catch (err) {
       toastError(describeDbError(err, t('notesModule.aiAssistFailed')));

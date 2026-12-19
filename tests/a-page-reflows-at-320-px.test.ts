@@ -81,9 +81,11 @@ describe('a page reflows at 320 px', () => {
     // 330 on main c95b118; the nine files above held 11 of them. Most fit
     // their content at 320 px, as the sweep showed; this keeps new ones from
     // being added without a base column. 319 to 316 with the three admin grids,
-    // 314 with UI-001's two, and 312 with its second pass's two.
+    // 314 with UI-001's two, and 312 with its second pass's two. The admin Growth
+    // page and the marketing reference showcases brought three more; each now
+    // has a one-column base, so the count stands at 311.
     const count = files.reduce((n, f) => n + unboundedGrids(readFileSync(f, 'utf8')).length, 0);
-    expect(count).toBeLessThanOrEqual(312);
+    expect(count).toBeLessThanOrEqual(311);
     expect(count).toBeGreaterThan(100); // non-vacuity: the scanner finds them
   });
 
