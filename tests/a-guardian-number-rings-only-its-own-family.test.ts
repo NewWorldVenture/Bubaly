@@ -98,10 +98,10 @@ function freshDb(profileMember: 'm-own' | 'm-stranger'): Db {
   return db;
 }
 
-async function inboundCall(): Promise<string> {
+async function inboundCall(extra: Record<string, string> = {}): Promise<string> {
   const { POST } = await import('@/app/api/guardian/inbound/voice/route');
   const body = new URLSearchParams({
-    CallSid: 'CA00000000000000000000000000000071', From: '+15557770000', To: GUARDIAN_NUMBER, CallStatus: 'ringing',
+    CallSid: 'CA00000000000000000000000000000071', From: '+15557770000', To: GUARDIAN_NUMBER, CallStatus: 'ringing', ...extra,
   });
   const response = await POST(new NextRequest('https://app.example.test/api/guardian/inbound/voice', {
     method: 'POST', body, headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -112,7 +112,7 @@ async function inboundCall(): Promise<string> {
 
 async function screenedTurn(): Promise<string> {
   const db = state.db as Db;
-  db.seed('guardian_communications', [{ id: COMM, family_id: FAMILY, member_id: (db.table('guardian_member_profiles')[0] as { member_id: string }).member_id, status: 'screening' }]);
+  db.seed('guardian_communications', [{ id: COMM, family_id: FAMILY, member_id: (db.table('guardian_member_profiles')[0] as { member_id: string }).member_id, status: 'screening', trust_level_at_time: 'close_family' /* a child's bot puts through only callers the family knows */ }]);
   db.seed('guardian_screening_sessions', [{ id: SESSION, family_id: FAMILY, communication_id: COMM, twilio_call_sid: 'CA0071', caller_number: '+15557770000', turn: 0, status: 'active', messages: [] }]);
   const { POST } = await import('@/app/api/guardian/screen/route');
   const body = new URLSearchParams({ CallSid: 'CA00000000000000000000000000000072', SpeechResult: 'Hi, it is Grandma.' });
@@ -144,6 +144,21 @@ describe('the inbound call is put through only to the number\'s own family (phon
     const xml = await inboundCall();
     expect(xml).toContain('<Dial');
     expect(xml).toContain(OWN_PHONE);
+  });
+
+  // A member whose phone forwards to their bot must not be dialled back by it:
+  // the call would forward straight back to the bot, round and round.
+  it('a call the member\'s own phone forwarded here is not dialled back to that phone', async () => {
+    state.db = freshDb('m-own');
+    const forwarded = await inboundCall({ ForwardedFrom: OWN_PHONE });
+    expect(forwarded).not.toContain('<Dial');
+    expect(forwarded).toContain('<Record');
+  });
+
+  it('nor is the bot\'s own ring, forwarded back unanswered', async () => {
+    state.db = freshDb('m-own');
+    const returned = await inboundCall({ From: GUARDIAN_NUMBER });
+    expect(returned).not.toContain('<Dial');
   });
 
   it('a profile naming another family\'s member dials nobody: the call is refused and hung up', async () => {

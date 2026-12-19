@@ -88,11 +88,18 @@ export function SecurityModule() {
     if (saving) return;
     setSaving(true);
     try {
-      if (!form || !form.title.trim()) return;
-      const row = { kind: form.kind, severity: form.severity, title: form.title.trim(), detail: form.detail.trim() || null, occurred_at: fromLocalInput(form.occurred_at, clock.timeZone) ?? new Date(form.occurred_at).toISOString() };
+      if (!form) return;
+      if (!form.title.trim()) return toastError(tr('securityModule.titleRequired'));
+      // An emptied or unreadable When box is said out loud, not thrown.
+      const occurredAt = fromLocalInput(form.occurred_at, clock.timeZone);
+      if (!occurredAt || Number.isNaN(Date.parse(occurredAt))) return toastError(tr('securityModule.whenRequired'));
+      const row = { kind: form.kind, severity: form.severity, title: form.title.trim(), detail: form.detail.trim() || null, occurred_at: new Date(occurredAt).toISOString() };
       const { error } = await createClient().from('home_security_events').insert({ ...row, family_id: familyId, created_by: userId });
       if (error) return toastError(describeDbError(error));
       success(tr('securityModule.logged')); setForm(null);
+      // home_security_events is not in the realtime publication: re-read, or the
+      // event just logged would not show until a reload.
+      await refresh();
     } finally {
       setSaving(false);
     }
@@ -102,11 +109,12 @@ export function SecurityModule() {
     const { data: updated, error } = await createClient().from('home_security_events').update({ resolved: !ev.resolved, resolved_at: !ev.resolved ? new Date().toISOString() : null }).eq('id', ev.id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(updated)) toastError(tr('errors.thatChangeWasNotSaved'));
+    else await refresh();
   }
   async function remove(id: string) {
     if (!confirm(tr('securityModule.deleteThisEvent'))) return;
     const { data: removed, error } = await createClient().from('home_security_events').delete().eq('id', id).select('id');
-    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(tr('errors.thatChangeWasNotSaved')); else success(tr('securityModule.deleted'));
+    if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(tr('errors.thatChangeWasNotSaved')); else { success(tr('securityModule.deleted')); await refresh(); }
   }
 
   if (loading) return <SkeletonList />;
