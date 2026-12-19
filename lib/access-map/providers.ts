@@ -35,6 +35,7 @@ import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { assignableMemberRoles, canRemoveMember, isManager, ROLE_ORDER, type MemberRole } from '@/lib/constants/roles';
 import { listFamilyBots } from '@/lib/member-bots/store';
 import { logAudit } from '@/lib/server/audit';
+import { kinAccessProvider } from './kin-provider';
 import { wroteNoRows } from '@/lib/supabase/errors';
 import type {
   AccessAction, AccessContext, AccessMutationResult, AccessNode, AccessProvider, AccessRing,
@@ -194,4 +195,4 @@ export const inviteAccessProvider: AccessProvider = {
  * Every source the access map reads, in the order their nodes are listed.
  * The family-to-family links team and the helper-access team append theirs.
  */
-export const ACCESS_PROVIDERS: AccessProvider[] = [memberAccessProvider, inviteAccessProvider];
+export const ACCESS_PROVIDERS: AccessProvider[] = [memberAccessProvider, inviteAccessProvider, kinAccessProvider];

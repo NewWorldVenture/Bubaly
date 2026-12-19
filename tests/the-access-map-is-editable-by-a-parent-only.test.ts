@@ -104,9 +104,8 @@ describe('the map', () => {
     expect(map.node(ACCEPTED_INVITE)).toBeUndefined();
     expect(map.node(OTHER_FAMILYS_INVITE)).toBeUndefined();
 
-    // The kinds still to come are not supplied yet, so the map says so instead of drawing a gap.
-    expect(map.supplied).toEqual(expect.arrayContaining(['member', 'invite']));
-    expect(map.supplied).not.toContain('family_link');
+    // Linked families are supplied now; helper grants are still to come, so the map says so instead of drawing a gap.
+    expect(map.supplied).toEqual(expect.arrayContaining(['member', 'invite', 'family_link', 'consent_grant']));
     expect(map.supplied).not.toContain('helper_grant');
   });
 

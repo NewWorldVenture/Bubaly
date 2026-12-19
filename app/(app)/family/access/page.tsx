@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Bot, UsersRound } from 'lucide-react';
+import { Bot, Link2, UsersRound } from 'lucide-react';
 import { getTranslations } from '@/lib/i18n/server';
 import { PageHeader } from '@/components/app/page-header';
 import { AccessMap } from '@/components/family/access-map';
@@ -34,6 +34,9 @@ export default async function FamilyAccessPage() {
             </Link>
             <Link href="/family/bots" className={linkCls}>
               <Bot className="h-4 w-4" aria-hidden /> {t('navLabel.familyBots')}
+            </Link>
+            <Link href="/family/linked" className={linkCls}>
+              <Link2 className="h-4 w-4" aria-hidden /> {t('navLabel.linkedFamilies')}
             </Link>
           </div>
         }

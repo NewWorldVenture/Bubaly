@@ -6826,6 +6826,43 @@ its constraint and trigger list). Checked after: 553 bots for 553 active
 members, none missing, none retired; the bucket is private with no policies;
 both triggers are in place.
 
+### `20261218155756` — linked families plan together — applied 2026-12-18
+
+Applied live on 2026-12-18 at 15:57 UTC (ledger version `20261218155756`, name `linked_families_plan_together`) on the owner's yes. The repo file carries the ledger version so it does not share `20261218190000` with the bots-talk migration. Checked after: all ten tables present, row security on, one read policy each, guard triggers in place, no rows. `20261218160155_family_os_named_helper_is_private` followed at 16:01 UTC on the owner's yes: it moves `family_os_is_named` into the `family_os_private` schema so it is not callable over the API, and the three policies that use it are unchanged.
+
+
+`20261218155756_linked_families_plan_together.sql` (storage for
+`lib/family-os/kin`, after `20261218150000`, whose
+`family_os_members_in_family` and `family_os_require_event_in_family` it
+reuses). Adds ten tables so two linked families' Chief of Staff bots can plan
+a shared event and answer one care question: `family_os_kin_links` (one row
+per link; a hashed one-time code; a manager of each family on it; at most one
+pending-or-active link per pair; an ended link stays ended),
+`family_os_kin_grants` (each side's own scopes and private label),
+`family_os_kin_messages` (only between the two families of an ACTIVE link;
+16 KB payload cap; never edited; kinds include `care.access_request`, the ask
+that precedes a care grant), `family_os_shared_events`,
+`family_os_shared_event_outside_guests` (host managers only: the addresses are
+the host's), `family_os_shared_event_gift_claims` (the claiming family's
+managers only, never the host; the host's event row may not name a gift's
+claimer), `family_os_received_invites` (the guest family's own record, managers
+only), `family_os_care_grants` (made by the subject, or by a parent for a
+child or teen; askers must belong to the asking family),
+`family_os_care_checkins` (read by the subject, the subject family's managers
+and the asker) and `family_os_kin_notices` (what a family's own Chief of Staff
+tells one of its members; addressed only to a member of that family; never
+edited except `read_at`; read by that member alone, not the family's other
+managers). Members only read; every write is the server's, through the
+service role. Additive only: no existing table, policy or function changes.
+Probe: `docs/audit/linked-families-plan-together-check.sql` (passes on the
+local harness, and goes red with a named failure when the message trigger, the
+care-grant trigger or role check, the gift-claim/outside-guest trigger, the
+received-invite, kin-grant or notice trigger, or any of the grant, gift-claim,
+outside-guest, link, received-invite, care-grant, check-in or notice read rules
+is loosened). Nothing links any family or turns anything on: every table starts
+empty, a link needs a manager's yes on both sides through the app, and the
+family OS itself stays behind `family_os_settings.enabled`.
+
 ### `20261218190000` — family OS bots talk only through the Chief of Staff — applied 2026-12-18
 
 Applied live on 2026-12-18 at about 19:42 UTC (ledger name `family_os_bots_talk_only_through_the_chief_of_staff`), on the owner's yes and after the restore point `family_os_restore_20261218`. Row security, the one read policy, the trigger and the write revoke were confirmed afterwards.

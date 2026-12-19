@@ -146,8 +146,11 @@ export async function auditSupabaseSchema({
   timeoutMs = 10_000,
 }) {
   const baseUrl = new URL(url);
-  if (!['https:', 'http:'].includes(baseUrl.protocol) || baseUrl.username || baseUrl.password) {
-    throw new Error('Use an HTTP(S) Supabase API URL without embedded credentials.');
+  // Plain http only to this machine (the isolated CI stack); anywhere else it
+  // would send the service key in cleartext.
+  const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(baseUrl.hostname);
+  if (!(baseUrl.protocol === 'https:' || (baseUrl.protocol === 'http:' && loopback)) || baseUrl.username || baseUrl.password) {
+    throw new Error('Use an HTTPS Supabase API URL (plain HTTP only on localhost) without embedded credentials.');
   }
   const results = new Array(checks.length);
   let cursor = 0;
