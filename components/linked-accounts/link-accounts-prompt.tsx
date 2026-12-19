@@ -8,15 +8,16 @@ import Link from 'next/link';
 import { cookies } from 'next/headers';
 import { CalendarDays } from 'lucide-react';
 import { getTranslations } from '@/lib/i18n/server';
+import { SubmitButton } from '@/components/ui/submit-button';
 import { createServiceClient } from '@/lib/supabase/server';
 import { getAdapter } from '@/lib/sync/registry';
 import { googleLinkEmailClient } from '@/lib/sync/providers/google';
-import { LINK_PROVIDERS, providerOrderFor, type LinkProvider } from '@/lib/linked-accounts/purposes';
+import { LINK_PROVIDERS, LINK_PROVIDER_NAME, providerOrderFor, type LinkProvider } from '@/lib/linked-accounts/purposes';
 import { listLinkedAccounts } from '@/lib/linked-accounts/read';
 import { LINK_PROMPT_DISMISSED_COOKIE } from '@/components/linked-accounts/prompt-cookie';
 import { dismissLinkPromptAction } from '@/components/linked-accounts/actions';
 
-const PROVIDER_NAME: Record<LinkProvider, string> = { google: 'Google', microsoft: 'Microsoft' };
+const PROVIDER_NAME = LINK_PROVIDER_NAME;
 
 export async function LinkAccountsPrompt({ userId, familyId, email }: { userId: string; familyId: string; email: string | null }) {
   const jar = await cookies();
@@ -63,7 +64,7 @@ export async function LinkAccountsPrompt({ userId, familyId, email }: { userId: 
               {t('linkedAccounts.prompt.moreOptions')}
             </Link>
             <form action={dismissLinkPromptAction}>
-              <button type="submit" className="focus-ring inline-flex min-h-11 items-center text-muted">{t('linkedAccounts.prompt.notNow')}</button>
+              <SubmitButton className="focus-ring inline-flex min-h-11 items-center text-muted">{t('linkedAccounts.prompt.notNow')}</SubmitButton>
             </form>
           </div>
           <p className="text-xs text-muted">{t('linkedAccounts.prompt.readOnly')}</p>

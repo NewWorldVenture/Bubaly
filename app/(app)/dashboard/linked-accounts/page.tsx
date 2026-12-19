@@ -10,7 +10,7 @@ import { ErrorState } from '@/components/ui/states';
 import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { getAdapter } from '@/lib/sync/registry';
 import { googleLinkEmailClient } from '@/lib/sync/providers/google';
-import { LINK_PROVIDERS, type LinkProvider } from '@/lib/linked-accounts/purposes';
+import { LINK_PROVIDERS, LINK_PROVIDER_NAME, type LinkProvider } from '@/lib/linked-accounts/purposes';
 import { listLinkedAccounts, readOwnCalendar, readOwnRecentMail, type LinkedAccount } from '@/lib/linked-accounts/read';
 import { setAccountKindAction, unlinkAccountAction } from './actions';
 
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export const dynamic = 'force-dynamic';
 
-const PROVIDER_NAME: Record<LinkProvider, string> = { google: 'Google', microsoft: 'Microsoft' };
+const PROVIDER_NAME = LINK_PROVIDER_NAME;
 
 const NOTICE: Record<string, { tone: 'success' | 'danger' | 'warning'; key: string }> = {
   'linked=google': { tone: 'success', key: 'linkedAccounts.notice.linked' },

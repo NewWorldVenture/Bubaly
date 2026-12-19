@@ -18,6 +18,9 @@ export type AccountKind = 'personal' | 'work';
 export const LINK_PROVIDERS: readonly LinkProvider[] = ['google', 'microsoft'];
 export const LINK_PURPOSES: readonly LinkPurpose[] = ['calendar', 'email'];
 
+/** Brand names, never translated. */
+export const LINK_PROVIDER_NAME: Record<LinkProvider, string> = { google: 'Google', microsoft: 'Microsoft' };
+
 export function isLinkProvider(value: unknown): value is LinkProvider {
   return value === 'google' || value === 'microsoft';
 }
