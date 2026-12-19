@@ -22,6 +22,8 @@ import {
   normalizeCalendarWriteInstant, createEvent, deleteEvent, findConflicts, findFreeSlots, busyEvenings, rescheduleAfter, rsvpToEvent, updateEvent,
 } from '@/lib/services/calendar';
 import { searchCalendarOccurrences, validateCalendarSearchWindow } from '@/lib/services/calendar/search-occurrences';
+import { addEventComment, listEventComments } from '@/lib/services/calendar/comments';
+import { EVENT_COMMENT_MAX_LENGTH } from '@/lib/calendar/event-comments';
 import { scopeNow } from '@/lib/services/scope';
 import { fail, ok, SERVICE_CODES } from '@/lib/services/types';
 import type { EventCategory, RecurrenceFreq } from '@/lib/database.types';
@@ -553,6 +555,82 @@ export const calendarTools: ToolDefinition[] = [
           label: res.data.label,
         },
       };
+    },
+  }),
+  // Comments on an event ("I'll drive"). Reading them is any member's; adding
+  // one speaks for the asking person in front of the whole family, so it is
+  // `medium` like `calendar.rsvp` and `messages.sendFamilyMessage`, and it is in
+  // lib/ai/tools/first-person.ts: nobody but the asker may edit its words on
+  // approval. The author is always the scope's own member (the service never
+  // takes one from the model), and a guest is refused there.
+  defineTool({
+    name: 'calendar.listEventComments',
+    description: 'Read the comments family members left on one calendar event (for example "I\'ll drive" or "bring shin guards"), oldest first.',
+    domain: 'calendar',
+    capability: 'view',
+    risk: 'low',
+    readOnly: true,
+    activityFrom: 'service',
+    input: z.object({
+      event_id: z.string().guid().describe('The event id, from calendar.searchEvents'),
+    }),
+    output: z.object({
+      event_id: z.string(),
+      comments: z.array(z.object({
+        id: z.string(),
+        author: z.string().nullable(),
+        body: z.string(),
+        created_at: z.string(),
+        when: z.string(),
+      })),
+      truncated: z.boolean(),
+    }),
+    summarize: (_input, output) => output.comments.length === 0
+      ? 'No comments on that event yet'
+      : `Read ${plural(output.comments.length, 'comment')} on the event`,
+    execute: async (scope, input) => {
+      const res = await listEventComments(scope, input.event_id);
+      if (!res.ok) return res;
+      const now = scopeNow(scope);
+      return ok({
+        event_id: input.event_id,
+        comments: res.data.comments.map((c) => ({
+          id: c.id,
+          author: c.authorName,
+          body: c.body,
+          created_at: c.createdAt,
+          when: describeWhen(c.createdAt, scope.tz, now),
+        })),
+        truncated: res.data.truncated,
+      });
+    },
+  }),
+  defineTool({
+    name: 'calendar.addEventComment',
+    description: `Leave a short comment on a calendar event, in the asking person's own name, that the whole family sees on the event (for example "I'll drive"). Up to ${EVENT_COMMENT_MAX_LENGTH} characters.`,
+    domain: 'calendar',
+    capability: 'create',
+    risk: 'medium',
+    readOnly: false,
+    activityFrom: 'service',
+    input: z.object({
+      event_id: z.string().guid().describe('The event id, from calendar.searchEvents'),
+      body: z.string().describe(`The comment, in the asking person's words, at most ${EVENT_COMMENT_MAX_LENGTH} characters`),
+    }),
+    output: z.object({
+      id: z.string(),
+      event_id: z.string(),
+      event_title: z.string(),
+      body: z.string(),
+    }),
+    idempotencyFrom: (input) => `calendar.addEventComment:${input.event_id}:${input.body.trim()}`,
+    summarize: (_input, output) => `Commented on "${output.event_title}"`,
+    resource: (output) => ({ table: 'event_comments', id: output.id }),
+    execute: async (scope, input) => {
+      const res = await addEventComment(scope, { eventId: input.event_id, body: input.body });
+      if (!res.ok) return res;
+      const { comment, eventTitle } = res.data;
+      return ok({ id: comment.id, event_id: comment.eventId, event_title: eventTitle, body: comment.body });
     },
   }),
 ];

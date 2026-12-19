@@ -11,6 +11,7 @@ import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { AiInsight } from '@/components/ai/ai-insight';
 import { EventScheduleInsights } from '@/components/calendar/event-detail';
+import { EventComments } from '@/components/calendar/event-comments';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils/cn';
 import type { Tables } from '@/lib/database.types';
@@ -223,6 +224,10 @@ function NativeEventDetailModal({ event, members, selfMemberId, familyId, onClos
             ? <p role="alert" title={rsvpError} className="text-sm text-danger">{t('eventDetailModal.couldNotLoadRsvps')}</p>
             : rsvps.length === 0 && <p className="text-sm text-muted">{t('eventDetailModal.noRsvpsYetBeTheFirst')}</p>}
         </div>
+
+        {/* What the family says about this event ("I'll drive"). A series is one
+            row, so like the RSVPs above, a comment is on every week. */}
+        <EventComments eventId={event.id} askConfirm={askConfirm} />
 
         {/* Edit / delete — any family member (family-scoped RLS governs). Delete
             asks first through the shared confirm; for a recurring event it removes the SERIES. */}
