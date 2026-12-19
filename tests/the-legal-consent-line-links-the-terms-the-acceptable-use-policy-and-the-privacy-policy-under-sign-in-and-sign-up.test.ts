@@ -133,15 +133,14 @@ const HREFS = LINKS.map((link) => link.href);
 const ENGLISH = 'By continuing, you agree to Bubaly’s Terms of Service and Acceptable Use Policy, and acknowledge our Privacy Policy.';
 const ENGLISH_LINKS = [['Terms of Service', '/terms'], ['Acceptable Use Policy', '/acceptable-use'], ['Privacy Policy', '/privacy']];
 
-// The whole sentence a reader sees, links included, in the catalogues that word
-// it themselves. Italian words it itself too, but its sentence has a grammar
-// slip recorded as a defect of this audit step, so its exact wording is not
-// pinned here; everything else about it is checked with the other ten.
+// The whole sentence a reader sees, links included, in the seven catalogues
+// that word it themselves.
 const SENTENCES = {
   'en-US': ENGLISH,
   'de-DE': 'Mit dem Fortfahren stimmen Sie den Nutzungsbedingungen und der Richtlinie zur zulässigen Nutzung von Bubaly zu und bestätigen unsere Datenschutzerklärung.',
   'es-ES': 'Al continuar, aceptas los Términos del servicio y la Política de uso aceptable de Bubaly, y reconoces nuestra Política de privacidad.',
   'fr-FR': "En continuant, vous acceptez les Conditions d'utilisation et la Politique d'utilisation acceptable de Bubaly, et reconnaissez notre Politique de confidentialité.",
+  'it-IT': "Continuando, accetti i Termini di servizio e l'Informativa sull'uso accettabile di Bubaly e prendi atto della nostra Informativa sulla privacy.",
   'nl-NL': 'Door verder te gaan ga je akkoord met de Servicevoorwaarden en het Beleid voor aanvaardbaar gebruik van Bubaly, en erken je ons Privacybeleid.',
   'pt-PT': 'Ao continuar, aceita os Termos de serviço e a Política de utilização aceitável do Bubaly, e reconhece a nossa Política de privacidade.',
 } as const satisfies Partial<Record<LocaleCode, string>>;
@@ -393,16 +392,14 @@ describe('the legal consent line', () => {
       }
     }
 
-    // Six catalogues are pinned word for word (Italian is the seventh that words
-    // it itself: see SENTENCES), and five of the six are not the English.
+    // Seven catalogues word it themselves, pinned word for word, and six of
+    // the seven are not the English: the sentence and each of the three names.
     const pinned = Object.entries(SENTENCES) as [LocaleCode, string][];
-    expect(pinned.map(([code]) => code)).toEqual(['en-US', 'de-DE', 'es-ES', 'fr-FR', 'nl-NL', 'pt-PT']);
+    expect(pinned.map(([code]) => code)).toEqual(['en-US', 'de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT']);
     for (const [code, sentence] of pinned) expect(rendered.get(code), code).toBe(sentence);
-    expect(new Set(pinned.map(([, sentence]) => sentence)).size).toBe(6);
-    // Italian words its own sentence and its own three names too.
-    expect(rendered.get('it-IT')).toMatch(/^Continuando, accetti i Termini di servizio e /);
-    expect(getRawMessages('it-IT')['legalConsent.sentence']).not.toBe(getRawMessages('en-US')['legalConsent.sentence']);
+    expect(new Set(pinned.map(([, sentence]) => sentence)).size).toBe(7);
     for (const code of ['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const) {
+      expect(getRawMessages(code)['legalConsent.sentence'], code).toBeTruthy();
       for (const destination of LINKS) {
         expect(getRawMessages(code)[destination.name], `${code} ${destination.name}`).toBeTruthy();
         expect(getMessages(code)[destination.name], `${code} ${destination.name}`).not.toBe(english[destination.href]);
@@ -427,6 +424,33 @@ describe('the legal consent line', () => {
     expect(namedLinks(french)).toEqual([
       ["Conditions d'utilisation", '/terms'], ["Politique d'utilisation acceptable", '/acceptable-use'], ['Politique de confidentialité', '/privacy'],
     ]);
+  });
+
+  it('CONTROL-6C9F4962D9C3 an Italian visitor reads “l\'Informativa sull\'uso accettabile”: the article in front of the Acceptable Use link is elided, on sign-in and on sign-up', async () => {
+    const italian = SENTENCES['it-IT'];
+    const screens = [LoginPage, SignupPage];
+    expect(screens).toHaveLength(2);
+    for (const page of screens) {
+      resetHookSlots(h.hooks);
+      const tree = await screen(page, 'it-IT');
+      expect(env.namespaces).toBe(AUTH_SCOPE);
+      const line = consentLine(tree, italian);
+      expect(namedLinks(line)).toEqual([
+        ['Termini di servizio', '/terms'], ["Informativa sull'uso accettabile", '/acceptable-use'], ['Informativa sulla privacy', '/privacy'],
+      ]);
+
+      // The link's name opens on a vowel, so the article before it is «l'», flush
+      // against the link, as the catalogue writes it everywhere else
+      // ("Leggi l'informativa sulla privacy"). «la Informativa» is not Italian.
+      const acceptableUse = byName(tree, "Informativa sull'uso accettabile", 'a');
+      expect(linksIn(line)[1]).toBe(acceptableUse);
+      const [before, after] = text(line).split(text(acceptableUse));
+      expect(before).toBe("Continuando, accetti i Termini di servizio e l'");
+      expect(after).toBe(' di Bubaly e prendi atto della nostra Informativa sulla privacy.');
+      expect(text(line)).not.toMatch(/\bla Informativa\b/);
+      // The apostrophe belongs to the sentence, not to the link's name: the page it opens is headed without it.
+      expect(await headingOf(LINKS[1], 'it-IT')).toBe(text(acceptableUse));
+    }
   });
 
   it('CONTROL-6C9F4962D9C3 a translation that puts the links in another order is shown in its own order, and one that leaves a link out still shows the rest of its sentence', () => {

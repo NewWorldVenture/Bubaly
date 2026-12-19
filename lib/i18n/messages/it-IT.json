@@ -9363,7 +9363,7 @@
   "legal.questionsAboutThisPolicy": "Domande su questa informativa? Scrivi a {email} o visita la nostra {contact}.",
   "legalConsent.acceptableUsePolicy": "Informativa sull'uso accettabile",
   "legalConsent.privacyPolicy": "Informativa sulla privacy",
-  "legalConsent.sentence": "Continuando, accetti i {terms} e la {acceptableUse} di Bubaly e prendi atto della nostra {privacy}.",
+  "legalConsent.sentence": "Continuando, accetti i {terms} e l'{acceptableUse} di Bubaly e prendi atto della nostra {privacy}.",
   "legalConsent.termsOfService": "Termini di servizio",
   "licensesClient.addLicense": "Aggiungi patente",
   "licensesClient.cancel": "Annulla",
