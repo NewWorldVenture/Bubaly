@@ -112,20 +112,28 @@ const ADOPTED: [string, string, string][] = [
   ['components/modules/contact-timeline-module.tsx', 'remove', 'confirm.deleteNamed'],
   ['components/twin/activity-projection.tsx', 'remove', 'confirm.deleteNamed'],
   ['components/family/check-in-view.tsx', 'remove', 'checkInView.deleteCheckInQ'],
+  // A logged trip: its driver, time, speed and score, behind a bare bin icon.
+  ['components/family/driving-safety-view.tsx', 'remove', 'drivingSafetyView.deleteThisTrip'],
   ['components/meals/nutrition-view.tsx', 'remove', 'confirm.removeNamed'],
+  // A favorite: its name, rating, link and the family's note on why they love it.
+  ['components/meals/favorites-view.tsx', 'remove', 'confirm.removeNamed'],
   ['components/modules/sleep-module.tsx', 'deleteLog', 'sleep.deleteNightQ'],
   ['components/modules/language-module.tsx', 'deleteSession', 'language.deleteSessionQ'],
   ['components/modules/watchlist-module.tsx', 'deleteSession', 'confirm.removeNamed'],
   ['components/modules/trips-module.tsx', 'removeItem', 'confirm.removeNamed'],
+  // A logged leftover: its name, the meal it came from, where it is and its
+  // eat-by date go with the row, on a button next to "Freeze".
+  ['components/modules/kitchen-dashboard.tsx', 'remove', 'confirm.removeNamed'],
+  // A saved plan, with its notes and the AI's suggestion, behind a bare bin icon.
+  ['components/modules/concierge-module.tsx', 'deletePlan', 'confirm.deleteNamed'],
 ];
 
 // Still unconfirmed, and deliberately so: each deletes a row a person re-enters
-// in one tap — a city, a packing item, a gift idea, a leftover — or is a toggle
+// in one tap — a city, a packing item, a gift idea — or is a toggle
 // the scan reads as a delete because it clears a row to write another (`vote`,
 // `castVote`, `logDose`). Nothing here destroys something a person composed;
 // those fourteen moved to ADOPTED above. Striking one off means it now asks.
 const STILL_UNCONFIRMED = [
-  'components/modules/kitchen-dashboard.tsx::remove',
   'components/modules/medications-module.tsx::logDose',
   'components/modules/relationship-module.tsx::removeGift',
   'components/modules/voting-module.tsx::vote',

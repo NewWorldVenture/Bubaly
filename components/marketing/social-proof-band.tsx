@@ -12,7 +12,7 @@ import { caseStudyPath, isCaseStudySlug } from '@/lib/marketing/case-study';
 import { getTranslations } from '@/lib/i18n/server';
 import { BandHeader, Container } from '@/components/marketing/visual-mocks';
 import { getPublishedCaseStudies, getPublishedTestimonials } from '@/lib/marketing/reputation-server';
-import { getPublicStats } from '@/lib/marketing/stats';
+import { getPublicAccountStats } from '@/lib/marketing/stats';
 import { familiesNote } from '@/lib/marketing/format';
 import { cn } from '@/lib/utils/cn';
 
@@ -31,7 +31,7 @@ export async function SocialProofBand() {
   if (!testimonials.length && !caseStudies.length) return null;
 
   const t = await getTranslations();
-  const { families } = await getPublicStats();
+  const { families } = await getPublicAccountStats();
 
   return (
     <Container className="max-w-[1440px] px-5 pb-4 pt-14 sm:px-8 sm:pt-16 lg:px-10">

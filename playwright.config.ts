@@ -9,6 +9,9 @@ const baseURL = `http://localhost:${PORT}`;
 export default defineConfig({
   testDir: './tests/e2e',
   testMatch: '**/*.spec.ts',
+  // These two need the private native runtime fixture and run only through
+  // playwright.bot-integration.config.ts.
+  testIgnore: ['**/bubaly-runtime-integration.spec.ts', '**/bubaly-runtime-erasure.spec.ts'],
   fullyParallel: true,
   workers: 2,
   forbidOnly: !!process.env.CI,

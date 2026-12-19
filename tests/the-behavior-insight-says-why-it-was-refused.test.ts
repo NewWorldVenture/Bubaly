@@ -80,12 +80,12 @@ describe('the behavior insight card says why it was refused', () => {
     expect(has(screen(), t('insight.behaviorDataUnavailable'))).toBe(true);
   });
 
-  it('a refusal with no reason of its own says the AI is unavailable', async () => {
+  it('a refusal with no reason of its own says no insight could be made', async () => {
     answer.mockReturnValue(reply(500, {}));
 
     await click(byName(screen(), t('behavior.generate')));
 
-    expect(has(screen(), t('aiInsight.aiIsUnavailableRightNow'))).toBe(true);
+    expect(has(screen(), t('behaviorModule.couldNotGenerateInsight'))).toBe(true);
   });
 
   it('a refusal is never shown as the coach\'s insight, even if it carries one', async () => {

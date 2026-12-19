@@ -95,15 +95,22 @@ export function MarketplaceModule({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deciding, setDeciding] = useState(false);
 
-  const { data: listings, loading, error } = useRealtimeQuery<Listing>({
+  const { data: listings, loading, error, refresh: refreshListings } = useRealtimeQuery<Listing>({
     table: 'marketplace_listings', familyId, deps: [familyId],
     // Works whether or not 0452 has reached this database (lib/marketplace/reserve-view.ts).
     fetcher: (sb) => readWithReserveView<Listing[]>(LISTING_COLUMNS, (columns) => sb.from('marketplace_listings').select(columns).eq('family_id', familyId)),
   });
-  const { data: offers, error: offersError } = useRealtimeQuery<Offer>({
+  const { data: offers, error: offersError, refresh: refreshOffers } = useRealtimeQuery<Offer>({
     table: 'marketplace_offers', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('marketplace_offers').select('*').eq('family_id', familyId),
   });
+
+  // Neither table is in the realtime publication (lib/realtime/published-tables.ts),
+  // so no event follows a write here: the board said "Posted", "Removed" or
+  // "Offer declined" and went on showing what it showed before, until a reload.
+  // Every write that landed re-reads both lists before it reports; an offer
+  // moves its listing's status (0154's trigger, the accept RPC), so both.
+  const reread = async () => { await Promise.all([refreshListings(), refreshOffers()]); };
 
   const memberName = (id: string | null) => members.find((m) => m.id === id)?.display_name ?? 'Someone';
 
@@ -175,6 +182,7 @@ export function MarketplaceModule({
       toastError(err ? describeDbError(err) : t('errors.thatChangeWasNotSaved'));
       return;
     }
+    await reread();
     success(form.id ? t('marketplaceModule.listingUpdated') : t('marketplaceModule.postedToTheFamilyMarketplace'));
     setOwnedPhotoPath(null);
     setModalOpen(false);
@@ -196,6 +204,9 @@ export function MarketplaceModule({
       withdraw: async () => sb.rpc('marketplace_set_listing_status', { p_listing: l.id, p_status: 'withdrawn' }),
       removePhoto: async (url) => removeMarketplacePhotoUrl(sb, url),
     });
+    // Whatever became of the row, the board shows it; a failed or refused
+    // delete changed nothing to show.
+    if (outcome.kind !== 'not_saved' && outcome.kind !== 'error') await reread();
     switch (outcome.kind) {
       case 'removed': success(t('marketplaceModule.removed')); return;
       // The listing is gone; its photo is not, and nothing points at it any more.
@@ -211,6 +222,7 @@ export function MarketplaceModule({
     const sb = createClient();
     const { error: err } = await sb.rpc('marketplace_set_listing_status', { p_listing: l.id, p_status: 'withdrawn' });
     if (err) { toastError(describeDbError(err)); return; }
+    await reread();
     success(t('marketplaceModule.listingWithdrawn'));
   }
 
@@ -232,9 +244,10 @@ export function MarketplaceModule({
         amount_cents: kind === 'interest' ? l.price_cents : null,
       });
       if (err) {
-        if (err.code === '23505') { success(t('marketplaceModule.youAlreadyReachedOutAbout')); return; }
+        if (err.code === '23505') { await reread(); success(t('marketplaceModule.youAlreadyReachedOutAbout')); return; }
         toastError(describeDbError(err)); return;
       }
+      await reread();
       success(kind === 'claim' ? 'You claimed this — the owner will confirm' : 'Interest sent to the owner');
     } finally {
       setBusyId(null);
@@ -256,6 +269,7 @@ export function MarketplaceModule({
       const sb = createClient();
       const { error: err } = await sb.rpc('marketplace_accept_offer', { p_offer: offer.id });
       if (err) { toastError(describeDbError(err)); return; }
+      await reread();
       success(t('marketplace.handedOffTo', { name: memberName(offer.member_id) }));
       setOffersFor(null);
     } finally {
@@ -270,6 +284,7 @@ export function MarketplaceModule({
       const sb = createClient();
       const { error: err } = await sb.rpc('marketplace_decline_offer', { p_offer: offer.id });
       if (err) { toastError(describeDbError(err)); return; }
+      await reread();
       success(t('marketplaceModule.offerDeclined'));
     } finally {
       setDeciding(false);

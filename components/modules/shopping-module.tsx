@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState, useId, useRef } from 'react';
 import {
   ShoppingBag, Plus, Trash2, Check, Search, X, ChevronDown, ChevronUp,
-  ShoppingCart, Pencil, Archive, Loader2, Copy, ExternalLink, PackageCheck,
+  ShoppingCart, Pencil, Archive, Loader2, Copy, ExternalLink, PackageCheck, Send,
 } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
@@ -12,12 +12,14 @@ import { useAction } from '@/lib/hooks/use-action';
 import { createClient } from '@/lib/supabase/client';
 import {
   addGroceryItemsAction, clearCheckedGroceriesAction, recordShoppingTripAction,
-  removeGroceryItemAction, setGroceryItemCheckedAction,
+  removeGroceryItemAction, sendGroceryListToInstacartAction, setGroceryItemCheckedAction,
 } from '@/app/(app)/dashboard/grocery/actions';
+import { isManager } from '@/lib/constants/roles';
 import { describeGroceryAdd, groceryAddWasNoOp } from '@/lib/groceries/add-summary';
 import { RETAILERS, buildShoppingText, itemSearchUrl, retailerById } from '@/lib/grocery/retailers';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { PageHeader } from '@/components/app/page-header';
 import { AiInsight } from '@/components/ai/ai-insight';
 import { Button } from '@/components/ui/button';
@@ -29,6 +31,7 @@ import { cn } from '@/lib/utils/cn';
 import type { Tables } from '@/lib/database.types';
 import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 import { groceryCategoryLabel } from '@/lib/i18n/grocery-category';
+import { safeWebLink } from '@/lib/utils/safe-link';
 
 type GroceryList = Tables<'grocery_lists'>;
 type GroceryItem = Tables<'grocery_items'>;
@@ -57,8 +60,9 @@ function presetName(t: Tr, p: (typeof STORE_PRESETS)[number]): string {
 export function ShoppingModule() {
   const t = useTranslations();
   const plural = usePlural();
-  const { familyId, userId } = useApp();
+  const { familyId, userId, role } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const { run, isPending } = useAction({ onError: (e) => toastError(describeDbError(e)) });
 
   const [activeListId, setActiveListId] = useState<string | null>(null);
@@ -70,6 +74,10 @@ export function ShoppingModule() {
   const [editingList, setEditingList] = useState<GroceryList | null>(null);
   const [retailerId, setRetailerId] = useState<string | null>(null);
   const [boughtOpen, setBoughtOpen] = useState(false);
+  // The Instacart page made for exactly these open lines. A changed list (an item
+  // added, ticked or removed) no longer matches `forItems`, so the stale link is
+  // not shown and the button makes a new one.
+  const [instacart, setInstacart] = useState<{ url: string; mode: 'list' | 'search'; count: number; forItems: string } | null>(null);
 
   const { data: lists, loading: listsLoading, error: listsError, refresh: refreshLists } = useRealtimeQuery<GroceryList>({
     table: 'grocery_lists', familyId, deps: [familyId],
@@ -122,6 +130,27 @@ export function ShoppingModule() {
   const checkedCount = checkedItems.length;
   const totalCount = items.length;
   const retailer = retailerId ? retailerById(retailerId) : undefined;
+  const openSignature = useMemo(() => `${activeListId ?? ''}:${openItems.map((i) => i.id).join(',')}`, [activeListId, openItems]);
+  const instacartReady = instacart && instacart.forItems === openSignature ? instacart : null;
+  const canSendToInstacart = isManager(role);
+
+  /**
+   * One Instacart shopping-list page for everything still to buy. The family
+   * opens it, picks a store, checks out and pays on Instacart; Bubaly orders
+   * and pays nothing. When the page cannot be made (no key on this deployment,
+   * Instacart busy) the answer is a plain Instacart search and the store chip
+   * switches to Instacart, so each line gets its own search link — no error.
+   */
+  function sendToInstacart() {
+    return run('instacart', async () => {
+      if (!activeListId) return;
+      const signature = openSignature;
+      const result = await sendGroceryListToInstacartAction({ listId: activeListId });
+      if (!result.ok) { toastError(result.error); return; }
+      if (result.mode === 'search') setRetailerId('instacart');
+      setInstacart({ url: result.url, mode: result.mode, count: result.itemCount, forItems: signature });
+    });
+  }
 
   /**
    * Copy-paste hand-off. Bubaly holds no retailer ordering credentials, so it
@@ -242,7 +271,7 @@ export function ShoppingModule() {
                   <span className="text-lg">{(list as Record<string, unknown>).list_icon as string ?? '🛒'}</span>
                   <div className="flex-1 min-w-0">
                     <p className={cn('truncate text-sm font-medium', isActive && 'text-brand-text font-bold')}>{list.name}</p>
-                    <p className="text-[10px]">{activeListId === list.id ? `${totalCount} items` : ''}</p>
+                    <p className="text-[10px]">{activeListId === list.id ? plural('shoppingModule.itemCount', totalCount) : ''}</p>
                   </div>
                 </button>
                 {isActive && (
@@ -285,12 +314,13 @@ export function ShoppingModule() {
                 )}
                 {checkedCount > 0 && (
                   <Button variant="ghost" size="sm" onClick={clearChecked} disabled={isPending('clear-checked')}>
-                    <Check className="h-3.5 w-3.5 text-success" /> {t('shopping.clear')} {checkedCount} done
+                    <Check className="h-3.5 w-3.5 text-success" /> {plural('shoppingModule.clearDone', checkedCount)}
                   </Button>
                 )}
                 <div className="flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-1.5 focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-bg">
                   <Search className="h-3.5 w-3.5 text-muted" />
-                  <input value={search} inputMode="search" enterKeyHint="search" onChange={(e) => setSearch(e.target.value)} placeholder="Search…"
+                  <input value={search} inputMode="search" enterKeyHint="search" onChange={(e) => setSearch(e.target.value)}
+                    aria-label={t('shoppingModule.searchThisList')} placeholder={t('shoppingModule.searchPlaceholder')}
                     className="w-28 bg-transparent text-sm placeholder:text-muted outline-none" />
                   {search && <button aria-label={t('a11y.clearSearch')} onClick={() => setSearch('')}><X className="h-3.5 w-3.5 text-muted" /></button>}
                 </div>
@@ -339,6 +369,19 @@ export function ShoppingModule() {
                     ))}
                   </div>
                   <div className="ml-auto flex flex-wrap items-center gap-2">
+                    {canSendToInstacart && !instacartReady && (
+                      <Button variant="outline" size="sm" onClick={sendToInstacart} disabled={isPending('instacart')}>
+                        {isPending('instacart') ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
+                        {' '}{t('shoppingModule.sendToInstacart')}
+                      </Button>
+                    )}
+                    {instacartReady && (
+                      <a href={safeWebLink(instacartReady.url) ?? undefined} target="_blank" rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1 rounded-xl border border-brand/60 bg-brand/10 px-2.5 py-1.5 text-xs font-semibold hover:bg-brand/20 transition">
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        {' '}{instacartReady.mode === 'list' ? t('shoppingModule.openYourInstacartList') : t('shoppingModule.searchOnInstacart')}
+                      </a>
+                    )}
                     <Button variant="ghost" size="sm" onClick={copyList} disabled={isPending('copy-list')}>
                       <Copy className="h-3.5 w-3.5" /> {t('shoppingModule.copyList')}
                     </Button>
@@ -350,6 +393,15 @@ export function ShoppingModule() {
                     )}
                   </div>
                 </div>
+                {instacartReady && (
+                  <p className="mt-2 text-[11px] text-muted" role="status">
+                    {instacartReady.mode === 'list'
+                      ? t('shoppingModule.yourInstacartListIsReady', { count: instacartReady.count })
+                      : t('shoppingModule.instacartOpensAsASearch')}
+                    {' '}
+                    {t('shoppingModule.youCheckOutOnInstacart')}
+                  </p>
+                )}
                 <p className="mt-2 text-[11px] text-muted">
                   {retailer
                     ? t('shoppingModule.useTheLinkOnAn', { store: retailer.name })
@@ -361,9 +413,14 @@ export function ShoppingModule() {
             )}
 
             {/* Items by category */}
-            {itemsLoading ? <SkeletonList /> : byCategory.length === 0 ? (
+            {itemsLoading ? <SkeletonList /> : totalCount === 0 ? (
               <EmptyState icon={ShoppingCart} title={t('shopping.listIsEmpty')}
                 description={t('shoppingModule.addItemsBelowToGet')} />
+            ) : byCategory.length === 0 ? (
+              // The list has items; the search just matched none of them. Saying
+              // "List is empty" here contradicted the progress bar beside it.
+              <EmptyState icon={Search} title={t('shoppingModule.noMatchesTitle', { query: search })}
+                description={t('shoppingModule.noMatchesBody')} />
             ) : (
               <div className="space-y-3">
                 {byCategory.map(([cat, catItems]) => {
@@ -374,8 +431,8 @@ export function ShoppingModule() {
                       <button onClick={() => toggleCollapse(cat)}
                         className="flex w-full items-center gap-3 bg-surface/40 px-4 py-2.5 text-left hover:bg-elevated/30 transition">
                         <span className="text-sm font-semibold">{groceryCategoryLabel(t, cat)}</span>
-                        <span className="text-xs text-muted">{catItems.length} item{catItems.length !== 1 ? 's' : ''}</span>
-                        {catChecked > 0 && <Badge tone="success">{catChecked} done</Badge>}
+                        <span className="text-xs text-muted">{plural('shoppingModule.itemCount', catItems.length)}</span>
+                        {catChecked > 0 && <Badge tone="success">{plural('shoppingModule.doneCount', catChecked)}</Badge>}
                         <div className="ml-auto">
                           {isCollapsed ? <ChevronDown className="h-4 w-4 text-muted" /> : <ChevronUp className="h-4 w-4 text-muted" />}
                         </div>
@@ -429,9 +486,9 @@ export function ShoppingModule() {
                 {CATEGORIES.map((c) => <option key={c} value={c}>{groceryCategoryLabel(t, c)}</option>)}
               </select>
               <input value={addingText} onChange={(e) => setAddingText(e.target.value)}
-                placeholder={t('shopping.addItem')}
+                aria-label={t('shoppingModule.itemToAdd')} placeholder={t('shopping.addItem')}
                 className="min-w-0 flex-1 rounded-xl border border-dashed border-border bg-transparent px-4 py-2 text-sm placeholder:text-muted focus:border-brand focus:outline-none transition" />
-              {addingText && <Button type="submit" size="sm" disabled={isPending('add-item')}>Add</Button>}
+              {addingText && <Button type="submit" size="sm" disabled={isPending('add-item')}>{t('a11y.add')}</Button>}
             </form>
           </>
         )}
@@ -459,7 +516,20 @@ export function ShoppingModule() {
           onClose={() => setEditingList(null)}
           onSaved={() => setEditingList(null)}
           onCommitted={() => { void refreshLists(); }}
-          onArchive={() => { archiveList(editingList.id); setEditingList(null); }} />
+          onArchive={async () => {
+            // Archiving takes the whole list off the page and nothing in the
+            // app brings it back, so it asks first. Declining leaves the edit
+            // dialog open, as it was.
+            const list = editingList;
+            const ok = await askConfirm({
+              title: t('shoppingModule.archiveNamed', { name: list.name }),
+              body: t('shoppingModule.archiveBody'),
+              confirmLabel: t('shopping.archive'),
+            });
+            if (!ok) return;
+            void archiveList(list.id);
+            setEditingList(null);
+          }} />
       )}
     </div>
   );
@@ -519,7 +589,7 @@ function NewListModal({ familyId, userId, onClose, onCreated, onCommitted }: {
           <span id={`${a11yId}-f1`} className="mb-2 block text-sm font-medium">{t('shopping.quickStartFromStore')}</span>
           <div role="group" aria-labelledby={`${a11yId}-f1`} className="grid grid-cols-4 gap-2">
             {STORE_PRESETS.map((p) => (
-              <button key={p.name} type="button" onClick={() => selectPreset(p)}
+              <button key={p.name} type="button" onClick={() => selectPreset(p)} aria-pressed={preset.name === p.name}
                 className={cn('flex flex-col items-center gap-1 rounded-xl border p-2 text-xs transition',
                   preset.name === p.name ? 'border-brand/60 bg-brand/10' : 'border-border hover:bg-elevated')}>
                 <span className="text-2xl">{p.icon}</span>
@@ -535,7 +605,7 @@ function NewListModal({ familyId, userId, onClose, onCreated, onCommitted }: {
           {() => (
             <div className="flex flex-wrap gap-2">
               {['🛒', '🏪', '🎯', '📦', '🌿', '🌺', '🏠', '🍕', '💊', '🐾'].map((e) => (
-                <button key={e} type="button" onClick={() => setIcon(e)}
+                <button key={e} type="button" onClick={() => setIcon(e)} aria-pressed={icon === e}
                   className={cn('rounded-xl p-2 text-xl hover:bg-elevated transition', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>
                   {e}
                 </button>
@@ -598,7 +668,7 @@ function EditListModal({ list, onClose, onSaved, onCommitted, onArchive }: {
           {() => (
             <div className="flex flex-wrap gap-2">
               {['🛒', '🏪', '🎯', '📦', '🌿', '🌺', '🏠', '🍕', '💊', '🐾'].map((e) => (
-                <button key={e} type="button" onClick={() => setIcon(e)}
+                <button key={e} type="button" onClick={() => setIcon(e)} aria-pressed={icon === e}
                   className={cn('rounded-xl p-2 text-xl hover:bg-elevated transition', icon === e && 'bg-brand/15 ring-2 ring-brand/40')}>
                   {e}
                 </button>

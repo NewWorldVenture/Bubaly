@@ -93,6 +93,9 @@ export function ScreenTimeModule() {
     setSaving(true);
     try {
       if (!form) return;
+      // An entry for no one is in nobody's total: the select is `required`, and
+      // this holds for the ENTER key and a browser that does not enforce it.
+      if (!form.member_id) return toastError(t('screenTimeModule.pickWhoItIsFor'));
       const supabase = createClient();
       const row = {
         member_id: form.member_id || null,
@@ -108,14 +111,11 @@ export function ScreenTimeModule() {
         : await supabase.from('screen_time_entries').insert({ ...row, family_id: familyId, logged_by: userId }).select('id');
       if (error) return toastError(describeDbError(error));
       if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
-      // screen_time_entries and screen_time_limits are in no realtime
-      // publication: nothing tells this page about its own writes, so each
-      // confirmed one re-reads what it changed. Without it the logged time
-      // never appeared, the child's "today" stayed where it was, and the
-      // natural second try logged the same time twice.
-      void refreshEntries();
       success(form.id ? 'Updated' : 'Logged');
       setForm(null);
+      // Neither table is in the realtime publication, so nothing else puts the
+      // write on the screen: the page re-reads what it just changed.
+      await refreshEntries();
     } finally {
       setSaving(false);
     }
@@ -126,7 +126,10 @@ export function ScreenTimeModule() {
     const { data, error } = await createClient().from('screen_time_entries').delete().eq('id', id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error));
     else if (!data?.length) toastError(t('errors.thatChangeWasNotSaved'));
-    else { void refreshEntries(); success(t('screenTimeModule.deleted')); }
+    else {
+      success(t('screenTimeModule.deleted'));
+      await refreshEntries();
+    }
   }
 
   async function saveLimit(e: React.FormEvent) {
@@ -147,9 +150,9 @@ export function ScreenTimeModule() {
         .from('screen_time_limits')
         .upsert({ family_id: familyId, member_id: limitFor.memberId, daily_minutes: minutes, created_by: userId }, { onConflict: 'family_id,member_id' });
       if (error) return toastError(describeDbError(error));
-      void refreshLimits();
       success(t('screenTimeModule.dailyLimitSaved'));
       setLimitFor(null);
+      await refreshLimits();
     } finally {
       setSavingLimit(false);
     }
@@ -258,7 +261,7 @@ export function ScreenTimeModule() {
           <form onSubmit={save} className="space-y-3">
             <Field label={t('screenTime.child')}>
               {(id) => (
-                <Select id={id} value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>
+                <Select id={id} required value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>
                   <option value="">{t('screenTime.select')}</option>
                   {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
                 </Select>

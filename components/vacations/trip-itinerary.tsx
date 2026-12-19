@@ -7,6 +7,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Textarea, Field, Select } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -32,6 +33,7 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
   const dollars = (cents: number | null | undefined) => dollarsIn(cents, locale.code);
   const { familyId, userId, members } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
 
   const tripQuery = useRealtimeQuery<Trip>({
     table: 'vacations', familyId, deps: [familyId, vacationId],
@@ -77,6 +79,33 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
 
   const [form, setForm] = useState<ReturnType<typeof blankItem> | null>(null);
   const [busy, setBusy] = useState(false);
+  // One day added by hand: a trip with no dates yet, or a day past them. The
+  // date starts on the day after the last one, or the trip's first day.
+  const [newDay, setNewDay] = useState<string | null>(null);
+  const [addingDay, setAddingDay] = useState(false);
+  function openAddDay() {
+    const last = sortedDays[sortedDays.length - 1]?.day_date;
+    setNewDay(last ? new Date(Date.parse(`${last}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10) : trip?.start_date ?? '');
+  }
+
+  async function addDay(e: React.FormEvent) {
+    e.preventDefault();
+    if (addingDay) return;
+    setAddingDay(true);
+    try {
+      if (!newDay) return;
+      if (days.some((d) => d.day_date === newDay)) return toastError(t('tripItinerary.dayAlreadyOnItinerary'));
+      const { data: added, error } = await createClient().from('vacation_itinerary_days')
+        .insert({ family_id: familyId, vacation_id: vacationId, day_date: newDay, created_by: userId }).select('id');
+      if (error) return toastError(describeDbError(error));
+      if (wroteNoRows(added)) return toastError(t('errors.thatChangeWasNotSaved'));
+      success(t('tripItinerary.dayAdded'));
+      setNewDay(null);
+      void daysQuery.refresh();
+    } finally {
+      setAddingDay(false);
+    }
+  }
 
   async function generateDays() {
     if (!trip?.start_date || !trip?.end_date) return toastError(t('tripItinerary.setTripStartAndEnd'));
@@ -129,9 +158,10 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
     }
   }
 
-  async function removeItem(id: string) {
-    if (!confirm(t('tripItinerary.deleteThisItem'))) return;
-    const { data: removed, error } = await createClient().from('vacation_itinerary_items').delete().eq('id', id).select('id');
+  async function removeItem(it: Item) {
+    // The app's own dialog, naming the plan — not the browser's confirm().
+    if (!(await askConfirm({ title: t('confirm.deleteNamed', { name: it.title }), body: t('confirm.cannotBeUndone') }))) return;
+    const { data: removed, error } = await createClient().from('vacation_itinerary_items').delete().eq('id', it.id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
     else void itemsQuery.refresh();
@@ -148,7 +178,8 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><CalendarRange className="h-5 w-5 text-brand-text" /> {t('tripItinerary.dailyItinerary')}</h2>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" onClick={openAddDay}><Plus className="h-4 w-4" /> {t('tripItinerary.addDay')}</Button>
           <Button size="sm" variant="secondary" onClick={generateDays} loading={busy}><Wand2 className="h-4 w-4" /> {t('tripItinerary.buildDaysFromDates')}</Button>
         </div>
       </div>
@@ -185,9 +216,10 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
                           <li key={it.id} className="group rounded-lg bg-surface/60 p-2 text-sm">
                             <div className="flex items-start justify-between gap-1">
                               <span className="flex-1">{lookup(ITEM_KINDS, it.kind).emoji} {it.title}</span>
-                              <span className="hidden shrink-0 gap-0.5 group-hover:flex">
+                              {/* Always shown: hidden-until-hover left a touch screen and a keyboard with no way to edit or delete. */}
+                              <span className="flex shrink-0 gap-0.5">
                                 <button aria-label={t('a11y.edit')} onClick={() => editItem(it)} className="text-muted hover:text-fg"><Pencil className="h-3 w-3" /></button>
-                                <button aria-label={t('a11y.delete')} onClick={() => removeItem(it.id)} className="text-muted hover:text-danger"><Trash2 className="h-3 w-3" /></button>
+                                <button aria-label={t('a11y.delete')} onClick={() => removeItem(it)} className="text-muted hover:text-danger"><Trash2 className="h-3 w-3" /></button>
                               </span>
                             </div>
                             {(it.start_time || it.location || it.cost_cents != null) && (
@@ -204,6 +236,18 @@ export function TripItinerary({ vacationId }: { vacationId: string }) {
             </div>
           ))}
         </div>
+      )}
+
+      {newDay !== null && (
+        <Modal open onClose={() => setNewDay(null)} title={t('tripItinerary.addDay')}>
+          <form onSubmit={addDay} className="space-y-3">
+            <Field label={t('tripItinerary.date')} required>{(id) => <Input id={id} type="date" value={newDay} onChange={(e) => setNewDay(e.target.value)} required />}</Field>
+            <div className="flex justify-end gap-2 pt-1">
+              <Button type="button" variant="ghost" onClick={() => setNewDay(null)}>{t('tripItinerary.cancel')}</Button>
+              <Button type="submit" loading={addingDay} disabled={!newDay}>{t('tripItinerary.addDay')}</Button>
+            </div>
+          </form>
+        </Modal>
       )}
 
       {form && (

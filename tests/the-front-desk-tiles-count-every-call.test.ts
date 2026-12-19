@@ -17,10 +17,12 @@ import { renderTranslated } from './helpers/render-translated';
 import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 
-const io = vi.hoisted(() => ({ db: null as unknown }));
+const io = vi.hoisted(() => ({ db: null as unknown, level: 2, failPlan: false }));
 vi.mock('@/lib/supabase/auth', () => ({
+  effectivePlanLevel: async (level: number) => level,
   requireFeature: async () => ({ user: { id: 'user-1' }, active: { familyId: 'fam-1', role: 'parent', member: { id: 'member-1' }, family: { timezone: 'UTC' } } }),
 }));
+vi.mock('@/lib/server/plan', () => ({ resolveFamilyPlanLevel: async () => { if (io.failPlan) throw new Error('unavailable'); return io.level; } }));
 vi.mock('@/lib/supabase/server', () => ({ createServer: async () => io.db }));
 vi.mock('@/lib/i18n/server', async () => {
   const { SOURCE_MESSAGES: messages, translate: tr } = await import('@/lib/i18n/messages');
@@ -51,6 +53,8 @@ const page = async () => renderTranslated(await FrontDeskPage());
 beforeEach(() => {
   db = createInMemorySupabase<SupabaseClient<Database>>();
   io.db = db;
+  io.level = 2;
+  io.failPlan = false;
   // 120 calls: 60 filed, and the 10 urgent ones are the OLDEST, past the list's 100.
   db.seed('family_inbox_messages', Array.from({ length: 120 }, (_, i) => voice(i, i >= 110 ? { ai_intent: 'urgent' } : {})));
   db.seed('family_contact_channels', [{ family_id: 'fam-1', phone_number: '+15550001111', email_local: 'rivera', provisioning_status: 'active', ai_concierge_enabled: true, forward_to_phone: null }]);
@@ -83,5 +87,46 @@ describe('the Front Desk tiles', () => {
     const html = await page();
     expect(tiles(html)).toEqual(['—', '—', '—']);
     expect(html).toContain(t('frontDesk.theVoiceInboxCouldNotBe'));
+  });
+});
+
+describe('the Front Desk shared contact identity', () => {
+  it('shows the active family’s assigned email next to its number for Family+', async () => {
+    db.replace('family_contact_channels', [
+      { family_id: 'fam-1', phone_number: '+15550001111', email_local: 'rivera', provisioning_status: 'active', ai_concierge_enabled: true },
+      { family_id: 'fam-2', phone_number: '+15550002222', email_local: 'other-household', provisioning_status: 'active', ai_concierge_enabled: true },
+    ]);
+    const html = await page();
+    expect(html).toContain('rivera@bubaly.com');
+    expect(html).toContain('+15550001111');
+    expect(html).not.toContain('other-household');
+    expect(html).not.toContain('+15550002222');
+  });
+
+  it('keeps the voice desk available but does not serialize shared email on Basic', async () => {
+    io.level = 1;
+    const view = await FrontDeskPage();
+    expect(JSON.stringify(view.props)).not.toContain('rivera');
+    expect(renderTranslated(view)).toContain('+15550001111');
+  });
+
+  it('withholds email when the entitlement read fails without blanking calls', async () => {
+    io.failPlan = true;
+    const html = await page();
+    expect(html).not.toContain('rivera');
+    expect(html).toContain('Call 0');
+  });
+
+  it('shows an assigned shared email without implying the phone is provisioned', async () => {
+    db.replace('family_contact_channels', [{ family_id: 'fam-1', phone_number: null, email_local: 'rivera', provisioning_status: 'pending', ai_concierge_enabled: true }]);
+    const html = await page();
+    expect(html).toContain('rivera@bubaly.com');
+    expect(html).toContain(t('frontDesk.noFamilyNumberYet'));
+    expect(html).not.toContain(t('frontDesk.theFamilyNumberIsAnswering'));
+  });
+
+  it('never displays a reserved mailbox as a household contact', async () => {
+    db.replace('family_contact_channels', [{ family_id: 'fam-1', phone_number: null, email_local: 'support', provisioning_status: 'none', ai_concierge_enabled: false }]);
+    expect(await page()).not.toContain('support@bubaly.com');
   });
 });

@@ -1,0 +1,37 @@
+{
+  "id": "bubaly_grocery_receipt",
+  "priority": 5,
+  "match": {
+    "text": [
+      "add two cartons of oat milk to the grocery list for saturday"
+    ]
+  },
+  "structured": {
+    "request_intent": {
+      "intent": "capture",
+      "confidence": 0.98,
+      "entities": []
+    },
+    "family_plan": {
+      "objective": "Add oat milk to the family grocery list.",
+      "reasoning_summary": "Saturday is context for the shopping trip, not a reminder or event.",
+      "risk_level": "low",
+      "steps": [
+        {
+          "key": "add_oat_milk",
+          "step_type": "act",
+          "tool_name": "groceries.addItems",
+          "description": "Add two cartons of oat milk",
+          "input": "{\"items\": [{\"name\": \"Oat milk\", \"quantity\": \"2 cartons\", \"category\": null}]}",
+          "depends_on": [],
+          "condition": null,
+          "approval_required": null,
+          "verify": null
+        }
+      ],
+      "followups": [],
+      "clarification": null,
+      "answer": null
+    }
+  }
+}

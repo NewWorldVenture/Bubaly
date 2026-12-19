@@ -55,6 +55,8 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn() }) }));
 vi.mock('@/components/capture/document-capture', () => ({ DocumentCapture: () => null }));
+// The inbox asks the app context whether its reader is a view-only guest.
+vi.mock('@/components/app/app-context', () => ({ useApp: () => ({ role: 'parent', familyId: 'family-1', userId: 'user-1' }) }));
 // The request's locale, the way a server component or action reads it.
 vi.mock('@/lib/i18n/server', () => ({
   getTranslations: async () => (key: string, params?: Record<string, string | number>) =>

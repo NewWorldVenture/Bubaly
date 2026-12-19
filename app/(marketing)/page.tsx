@@ -1,10 +1,7 @@
-import { Sparkles } from 'lucide-react';
-import Link from 'next/link';
+import { Compass } from 'lucide-react';
 import {
   Container,
   GradientText,
-  HeroPhoneMockup,
-  ManifestoBand,
   PageWrap,
   Pill,
   PlatformBadges,
@@ -13,13 +10,19 @@ import {
 } from '@/components/marketing/visual-mocks';
 import { SiteStructuredData } from '@/components/marketing/structured-data';
 import { MarketingAeoSection } from '@/components/marketing/marketing-aeo-section';
-import { HandledLedger } from '@/components/marketing/handled-ledger';
 import { HeroOutcomes } from '@/components/marketing/hero-outcomes';
-import { FirstBriefBand } from '@/components/marketing/first-brief-band';
 import { DecisionsBand } from '@/components/marketing/decisions-band';
-import { KitchenModeBand } from '@/components/marketing/kitchen-mode-band';
 import { SwitchingBand } from '@/components/marketing/switching-band';
 import { SocialProofBand } from '@/components/marketing/social-proof-band';
+import { BotChatMockup, BotHowItWorks } from '@/components/marketing/bubaly-bot-home';
+import {
+  DayWithBubaly,
+  FamilyOfficeMap,
+  OfficeEverythingGrid,
+  OfficeFinalCta,
+  OfficeOrbit,
+  OfficePromiseStrip,
+} from '@/components/marketing/family-office-home';
 import type { Metadata } from 'next';
 import { resolveMarketingMetadata } from '@/lib/marketing/seo';
 import { getTranslations } from '@/lib/i18n/server';
@@ -27,94 +30,103 @@ import { getTranslations } from '@/lib/i18n/server';
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
   return resolveMarketingMetadata('/', {
-    title: t('root.metaTitleOutcomes'),
-    description: t('root.metaDescriptionOutcomes'),
+    title: t('officeHome.metaTitle'),
+    description: t('officeHome.metaDescription'),
   });
 }
 
-// Section order is the strategy's: outcome-first hero → proof of a handled
-// week → the six outcomes → the first two minutes → what it asks about →
-// Kitchen Mode → switching → real families (hidden until something is
-// published) → manifesto → pricing teaser → answers. The assistant panel,
-// moments band and device showcase still live in visual-mocks.tsx for the
-// pages that use them; the homepage no longer leads with any of them.
+// The homepage sells the family office: Bubaly Bot as the family's chief of
+// staff. Section order: the hero with everything the family juggles around one
+// chief of staff →
+// four promises → how the office is organised (outside world, chief of staff,
+// parents, a bot per member, specialists) → a sample day → everything it runs,
+// each tile marked with what it needs → what it does alone and what always
+// waits for a parent (DecisionsBand, read from the trust engine) → just ask
+// (three steps beside a sample conversation) → the six tools to explore →
+// switching from Cozi and the rest → real families (hidden until something is
+// published, and reading account counts only) → the closing call to action →
+// answers. Nothing on this page reads public_handled_stats().
 export default async function HomePage() {
   const t = await getTranslations();
   return (
     <PageWrap>
       <SiteStructuredData />
-      {/* ── Hero ── */}
-      <Container className="max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 sm:pt-12 lg:px-10 lg:pt-5">
-        <section className="grid items-center gap-12 lg:min-h-[650px] lg:grid-cols-[1.05fr_.95fr] lg:gap-8">
-
-          {/* Left */}
+      {/* ── 1. Hero: everything the family juggles, handled in one place ── */}
+      <Container className="max-w-[1440px] px-5 pb-0 pt-10 sm:px-8 sm:pt-12 lg:px-10 lg:pt-10">
+        <section className="grid grid-cols-1 items-center gap-12 lg:min-h-[640px] lg:grid-cols-2 lg:gap-10">
           <div className="order-1 text-center lg:text-left">
-            <Pill icon={Sparkles}>{t('root.lessManagingLifeMoreLivingIt')}</Pill>
+            <Pill icon={Compass}>{t('officeHome.pill')}</Pill>
 
-            <h1 className="mt-6 text-[clamp(2.6rem,10vw,4.1rem)] font-extrabold leading-[1.03] tracking-[-0.038em] lg:text-[4.25rem]">
-              {t('homeHero.titleLine1')}<br />
-              {t('homeHero.titleLine2')}<br />
-              <GradientText>{t('homeHero.titleAccent')}</GradientText>
+            <h1 className="mt-6 text-[clamp(2.6rem,9vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.04em] lg:text-[4.6rem]">
+              {t('officeHome.titleLine1')}<br />
+              <GradientText>{t('officeHome.titleAccent')}</GradientText>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-[540px] text-[15px] leading-6 text-white/70 sm:text-base sm:leading-7 lg:mx-0">{t('homeHero.body')}</p>
+            <p className="mx-auto mt-6 max-w-[580px] text-base leading-7 text-white/75 sm:text-lg sm:leading-8 lg:mx-0">{t('officeHome.body')}</p>
 
-            <div className="mt-7 flex flex-col items-stretch gap-3 xs:flex-row xs:items-center xs:justify-center lg:justify-start">
-              <PrimaryLink href="/signup">{t('root.startFreeTrial')}</PrimaryLink>
-              <WatchDemoLink href="#handled">{t('homeHero.seeAHandledWeek')}</WatchDemoLink>
+            <div className="mt-8 flex flex-col items-stretch gap-3 xs:flex-row xs:items-center xs:justify-center lg:justify-start">
+              <PrimaryLink href="/signup">{t('officeHome.ctaPrimary')}</PrimaryLink>
+              <WatchDemoLink href="#a-day">{t('officeHome.ctaSecondary')}</WatchDemoLink>
             </div>
-            <p className="mx-auto mt-4 max-w-[540px] text-xs leading-5 text-white/55 lg:mx-0">{t('homeHero.firstBriefPromise')}</p>
+            <p className="mx-auto mt-4 max-w-[540px] text-xs leading-5 text-white/60 lg:mx-0">{t('officeHome.trialNote')}</p>
             <div className="mt-6 flex justify-center lg:justify-start">
               <PlatformBadges />
             </div>
           </div>
 
-          {/* Right — phone mockup */}
-          <div className="order-2 flex justify-center overflow-hidden py-4 lg:justify-end lg:overflow-visible lg:py-0">
-            <HeroPhoneMockup className="w-full max-w-[278px] sm:max-w-[306px] lg:max-w-[320px]" />
+          <div className="order-2 flex justify-center">
+            <OfficeOrbit className="max-w-[520px]" />
           </div>
         </section>
       </Container>
 
-      {/* ── 2. Bubaly Handled — proof band ── */}
-      <HandledLedger />
+      {/* ── 2. Four promises ── */}
+      <OfficePromiseStrip />
 
-      {/* ── 3. Six outcomes ── */}
-      <HeroOutcomes />
+      {/* ── 3. How the family office works ── */}
+      <FamilyOfficeMap />
 
-      {/* ── 4. Your first two minutes ── */}
-      <FirstBriefBand />
+      {/* ── 4. A day with Bubaly ── */}
+      <DayWithBubaly />
 
-      {/* ── 5. Handles the routine, asks about the rest ── */}
+      {/* ── 5. Everything it runs ── */}
+      <OfficeEverythingGrid />
+
+      {/* ── 6. Handles the routine, asks about the rest ── */}
       <DecisionsBand />
 
-      {/* ── 6. Kitchen Mode ── */}
-      <KitchenModeBand />
+      {/* ── 7. Just ask ── */}
+      <Container className="max-w-[1440px] px-5 pt-20 sm:px-8 sm:pt-24 lg:px-10">
+        <section aria-labelledby="just-ask-title" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[.17em] text-violet-300">{t('officeHome.ask.eyebrow')}</p>
+            <h2 id="just-ask-title" className="mt-3 text-balance text-3xl font-extrabold tracking-tight sm:text-5xl">{t('officeHome.ask.title')}</h2>
+            <p className="mt-4 max-w-xl text-pretty text-base leading-7 text-white/75">{t('officeHome.ask.body')}</p>
+          </div>
+          <div className="flex justify-center lg:justify-end">
+            <BotChatMockup className="max-w-[440px]" />
+          </div>
+        </section>
+      </Container>
+      <BotHowItWorks />
 
-      {/* ── 7. Switching ── */}
+      {/* ── 8. Six tools to explore ── */}
+      <HeroOutcomes />
+
+      {/* ── 9. Switching ── */}
       <SwitchingBand />
 
-      {/* ── 8. Real families (renders nothing until something is published) ── */}
+      {/* ── 10. Real families (renders nothing until something is published) ── */}
       <SocialProofBand />
 
-      {/* ── 9. Brand manifesto ── */}
-      <Container className="max-w-[1440px] px-5 pb-3 pt-14 sm:px-8 sm:pt-16 lg:px-10">
-        <ManifestoBand />
-      </Container>
+      {/* ── 11. Closing call to action ── */}
+      <OfficeFinalCta />
 
-      {/* ── 10. Pricing teaser ── */}
-      <Container className="max-w-[1440px] px-5 pb-14 pt-8 text-center sm:px-8 sm:pb-16 lg:px-10">
-        <p className="text-lg font-semibold text-white/80 sm:text-xl">{t('homeHero.pricingTeaser')}</p>
-        <Link href="/pricing" className="focus-ring mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-violet-300 underline-offset-4 transition hover:underline">
-          {t('homeHero.seePricing')} →
-        </Link>
-      </Container>
-
-      {/* ── 11. Answers + structured data ── */}
+      {/* ── 12. Answers + structured data ── */}
       <MarketingAeoSection
         path="/"
         name="Bubaly"
-        description={t('root.metaDescriptionOutcomes')}
+        description={t('officeHome.metaDescription')}
       />
     </PageWrap>
   );

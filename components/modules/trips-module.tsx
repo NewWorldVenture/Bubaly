@@ -99,8 +99,14 @@ export function TripsModule() {
 
   const selected = useMemo(() => (trips ?? []).find((t) => t.id === selectedId) ?? null, [trips, selectedId]);
   const selectedItems = selected ? (itemsByTrip.get(selected.id) ?? []) : [];
+  // A trip that is off, or over, is not something to count down to.
+  const countsDown = (t: Trip) => t.status !== 'completed' && t.status !== 'cancelled';
 
   // ── Trip CRUD ─────────────────────────────────────────────
+  // `trips` and `trip_items` are not in the realtime publication, so no event
+  // ever brings a write back to this screen: each confirmed write re-reads what
+  // it changed. Without that a created trip or item never appeared (and was
+  // created again), a tick snapped back, and a removed row stayed.
   function openNewTrip() { setTripForm(blankTrip); setTripModal(true); }
   function openEditTrip(t: Trip) {
     setTripForm({
@@ -112,6 +118,11 @@ export function TripsModule() {
   async function saveTrip(e: React.FormEvent) {
     e.preventDefault();
     if (!tripForm.name.trim()) { toastError(tr('tripsModule.tripNameIsRequired')); return; }
+    // Both are YYYY-MM-DD, so they compare as written. A trip that ends before
+    // it starts drew a backwards range, had no length, and left Upcoming early.
+    if (tripForm.start_date && tripForm.end_date && tripForm.end_date < tripForm.start_date) {
+      toastError(tr('tripsModule.endDateBeforeStart')); return;
+    }
     setSavingTrip(true);
     const sb = createClient();
     const fields = {
@@ -130,6 +141,7 @@ export function TripsModule() {
     if (wroteNoRows(rows)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
     success(tripForm.id ? 'Trip updated' : 'Trip created');
     setTripModal(false);
+    void refreshTrips();
   }
   async function removeTrip(t: Trip) {
     if (!(await askConfirm({ title: tr('confirm.deleteNamed', { name: t.name }), body: tr('trips.deleteTripBody') }))) return;
@@ -139,6 +151,7 @@ export function TripsModule() {
     if (wroteNoRows(rows)) { toastError(tr('errors.thatChangeWasNotSaved')); return; }
     success(tr('tripsModule.tripDeleted'));
     if (selectedId === t.id) setSelectedId(null);
+    void refreshTrips();
   }
   function toggleTraveler(id: string) {
     setTripForm((f) => ({ ...f, traveler_ids: f.traveler_ids.includes(id) ? f.traveler_ids.filter((x) => x !== id) : [...f.traveler_ids, id] }));
@@ -161,12 +174,15 @@ export function TripsModule() {
     if (err) { toastError(describeDbError(err)); return; }
     success(tr('tripsModule.itemAdded'));
     setItemModal(false);
+    void refreshItems();
   }
   async function toggleItem(it: TripItem) {
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('trip_items').update({ is_done: !it.is_done }).eq('id', it.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) toastError(tr('errors.thatChangeWasNotSaved'));
+    // Without the re-read the box stayed empty and the next tap wrote "done" again.
+    else void refreshItems();
   }
   async function removeItem(it: TripItem) {
     if (!(await askConfirm({ title: tr('confirm.removeNamed', { name: it.label }), body: tr('confirm.cannotBeUndone') }))) return;
@@ -174,6 +190,7 @@ export function TripsModule() {
     const { data: rows, error: err } = await sb.from('trip_items').delete().eq('id', it.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) toastError(tr('errors.thatChangeWasNotSaved'));
+    else void refreshItems();
   }
 
   const fmtRange = (t: Trip) => {
@@ -188,6 +205,55 @@ export function TripsModule() {
   if (loading) return <SkeletonList count={5} />;
   const loadError = error || itemsError;
   if (loadError) return <ErrorState message={typeof loadError === 'string' ? loadError : 'Failed to load trips'} onRetry={() => { refreshTrips(); refreshItems(); }} />;
+
+  // Rendered on BOTH views: the Edit pencil lives on the detail view, and with
+  // the dialog only on the list view it set `tripModal` and showed nothing.
+  const tripDialog = (
+    <Modal open={tripModal} onClose={() => setTripModal(false)} title={tripForm.id ? tr('dialogTitle.editTrip') : tr('dialogTitle.newTrip')}>
+      <form onSubmit={saveTrip} className="space-y-4">
+        <Field label={tr('trips.tripName')} required>
+          {(id) => <Input id={id} value={tripForm.name} onChange={(e) => setTripForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr('trips.eGSummerAtTheLake')} autoFocus />}
+        </Field>
+        <Field label={tr('trips.destination')}>
+          {(id) => <Input id={id} value={tripForm.destination} onChange={(e) => setTripForm((f) => ({ ...f, destination: e.target.value }))} placeholder={tr('trips.lakeTahoeCa')} />}
+        </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label={tr('trips.startDate')}>
+            {(id) => <Input id={id} type="date" value={tripForm.start_date} onChange={(e) => setTripForm((f) => ({ ...f, start_date: e.target.value }))} />}
+          </Field>
+          <Field label={tr('trips.endDate')}>
+            {(id) => <Input id={id} type="date" value={tripForm.end_date} onChange={(e) => setTripForm((f) => ({ ...f, end_date: e.target.value }))} />}
+          </Field>
+        </div>
+        <Field label={tr('trips.status')}>
+          {(id) => (
+            <Select id={id} value={tripForm.status} onChange={(e) => setTripForm((f) => ({ ...f, status: e.target.value as TripStatus }))}>
+              {(Object.keys(TRIP_STATUS_LABELS) as TripStatus[]).map((s) => <option key={s} value={s}>{tr(TRIP_STATUS_KEYS[s])}</option>)}
+            </Select>
+          )}
+        </Field>
+        <div>
+          <span className="block text-sm font-medium text-fg mb-1.5">{tr('trips.travelers')}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {members.map((m) => (
+              <button key={m.id} type="button" onClick={() => toggleTraveler(m.id)}
+                className={cn('inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition',
+                  tripForm.traveler_ids.includes(m.id) ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>
+                <Avatar name={m.display_name} size={16} />{m.display_name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <Field label={tr('trips.notes')}>
+          {(id) => <Textarea id={id} value={tripForm.notes} onChange={(e) => setTripForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('trips.flightsBudgetIdeas')} />}
+        </Field>
+        <div className="flex justify-end gap-2 pt-2">
+          <Button type="button" variant="outline" onClick={() => setTripModal(false)}>{tr('trips.cancel')}</Button>
+          <Button type="submit" disabled={savingTrip}>{savingTrip ? 'Saving…' : tripForm.id ? 'Save changes' : 'Create trip'}</Button>
+        </div>
+      </form>
+    </Modal>
+  );
 
   // ── Trip detail view ──────────────────────────────────────
   if (selected) {
@@ -213,8 +279,8 @@ export function TripsModule() {
               <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fg/80">
                 {selected.destination && <span className="inline-flex items-center gap-1"><MapPin className="h-4 w-4" />{selected.destination}</span>}
                 <span className="inline-flex items-center gap-1"><CalendarRange className="h-4 w-4" />{fmtRange(selected)}{duration ? ` · ${duration} day${duration > 1 ? 's' : ''}` : ''}</span>
-                {until != null && until > 0 && <span className="text-sky-300 font-medium">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</span>}
-                {until != null && until === 0 && <span className="text-emerald-300 font-medium">{tr('trips.startsToday')}</span>}
+                {until != null && until > 0 && countsDown(selected) && <span className="text-sky-300 font-medium">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</span>}
+                {until != null && until === 0 && countsDown(selected) && <span className="text-emerald-300 font-medium">{tr('trips.startsToday')}</span>}
               </div>
               {selected.traveler_ids.length > 0 && (
                 <div className="mt-2 flex items-center gap-1.5">
@@ -318,6 +384,7 @@ export function TripsModule() {
             </div>
           </form>
         </Modal>
+        {tripDialog}
       </div>
     );
   }
@@ -366,7 +433,7 @@ export function TripsModule() {
                   {t.destination && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{t.destination}</span>}
                   <span className="inline-flex items-center gap-1"><CalendarRange className="h-3.5 w-3.5" />{fmtRange(t)}</span>
                 </div>
-                {until != null && until > 0 && t.status !== 'completed' && <div className="mt-2 text-xs font-medium text-sky-300">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</div>}
+                {until != null && until > 0 && countsDown(t) && <div className="mt-2 text-xs font-medium text-sky-300">{until} day{until > 1 ? 's' : ''} {tr('trips.toGo')}</div>}
                 {prog.total > 0 && (
                   <div className="mt-3">
                     <div className="h-1.5 bg-elevated rounded-full overflow-hidden">
@@ -381,51 +448,7 @@ export function TripsModule() {
         </div>
       )}
 
-      {/* Trip modal */}
-      <Modal open={tripModal} onClose={() => setTripModal(false)} title={tripForm.id ? tr('dialogTitle.editTrip') : tr('dialogTitle.newTrip')}>
-        <form onSubmit={saveTrip} className="space-y-4">
-          <Field label={tr('trips.tripName')} required>
-            {(id) => <Input id={id} value={tripForm.name} onChange={(e) => setTripForm((f) => ({ ...f, name: e.target.value }))} placeholder={tr('trips.eGSummerAtTheLake')} autoFocus />}
-          </Field>
-          <Field label={tr('trips.destination')}>
-            {(id) => <Input id={id} value={tripForm.destination} onChange={(e) => setTripForm((f) => ({ ...f, destination: e.target.value }))} placeholder={tr('trips.lakeTahoeCa')} />}
-          </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label={tr('trips.startDate')}>
-              {(id) => <Input id={id} type="date" value={tripForm.start_date} onChange={(e) => setTripForm((f) => ({ ...f, start_date: e.target.value }))} />}
-            </Field>
-            <Field label={tr('trips.endDate')}>
-              {(id) => <Input id={id} type="date" value={tripForm.end_date} onChange={(e) => setTripForm((f) => ({ ...f, end_date: e.target.value }))} />}
-            </Field>
-          </div>
-          <Field label={tr('trips.status')}>
-            {(id) => (
-              <Select id={id} value={tripForm.status} onChange={(e) => setTripForm((f) => ({ ...f, status: e.target.value as TripStatus }))}>
-                {(Object.keys(TRIP_STATUS_LABELS) as TripStatus[]).map((s) => <option key={s} value={s}>{tr(TRIP_STATUS_KEYS[s])}</option>)}
-              </Select>
-            )}
-          </Field>
-          <div>
-            <span className="block text-sm font-medium text-fg mb-1.5">{tr('trips.travelers')}</span>
-            <div className="flex flex-wrap gap-1.5">
-              {members.map((m) => (
-                <button key={m.id} type="button" onClick={() => toggleTraveler(m.id)}
-                  className={cn('inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition',
-                    tripForm.traveler_ids.includes(m.id) ? 'bg-brand text-white border-brand' : 'bg-surface/50 text-muted border-border hover:text-fg')}>
-                  <Avatar name={m.display_name} size={16} />{m.display_name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <Field label={tr('trips.notes')}>
-            {(id) => <Textarea id={id} value={tripForm.notes} onChange={(e) => setTripForm((f) => ({ ...f, notes: e.target.value }))} placeholder={tr('trips.flightsBudgetIdeas')} />}
-          </Field>
-          <div className="flex justify-end gap-2 pt-2">
-            <Button type="button" variant="outline" onClick={() => setTripModal(false)}>{tr('trips.cancel')}</Button>
-            <Button type="submit" disabled={savingTrip}>{savingTrip ? 'Saving…' : tripForm.id ? 'Save changes' : 'Create trip'}</Button>
-          </div>
-        </form>
-      </Modal>
+      {tripDialog}
     </div>
   );
 }
