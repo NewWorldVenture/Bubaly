@@ -168,5 +168,11 @@ jobs:
             docs/audit/plpgsql-bodies-resolve-check.sql \
             docs/audit/rls-sweep-check.sql; do
             echo "== $probe"
-            psql -X -v ON_ERROR_STOP=1 -q -f "$probe"
+            # A probe that says SKIP proved nothing; fail it, as run-probes.sh does.
+            out="$(psql -X -v ON_ERROR_STOP=1 -q -f "$probe" 2>&1)" || { printf '%s\n' "$out"; exit 1; }
+            printf '%s\n' "$out"
+            if printf '%s\n' "$out" | grep -qE 'NOTICE:.*\bSKIP(PED)?\b'; then
+              echo "::error::$probe skipped instead of checking"
+              exit 1
+            fi
           done
