@@ -10,8 +10,11 @@
 // Control uses, so there's one parser, not three. The router's assistant
 // fallback is presented here as a `request`: the concierge files it with the
 // page the person is on as context and lands them on the run page, or shows
-// the answer as a toast. Opens on ⌘K / Ctrl+K (and a "/" press when nothing
-// is focused); Esc/scrim closes; ↑/↓ + Enter navigate.
+// the answer as a toast. Opens on a "/" press when nothing is focused, and from
+// the Ask Bubaly sheet's "Search pages" (OPEN_COMMAND_BAR_EVENT); Esc/scrim
+// closes; ↑/↓ + Enter navigate. ⌘K / Ctrl+K belongs to Ask Bubaly now
+// (components/bubaly-bot/ask-bubaly-provider.tsx): the conversation is the
+// primary way to ask, and this bar is the fast way to jump to a page.
 //
 // RECORDS: the bar used to read as a household search box and match only nav
 // labels — typing "furnace warranty" offered to ask the assistant about it
@@ -40,6 +43,7 @@ import { useLockBodyScroll } from '@/lib/hooks/use-lock-body-scroll';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { useFamilyClock } from '@/components/i18n/use-format';
 import { useDialogBehavior } from '@/lib/a11y/use-dialog-behavior';
+import { OPEN_COMMAND_BAR_EVENT } from '@/components/bubaly-bot/shell-events';
 
 // The router works on English identifiers; what a person reads comes from the
 // catalogue. Nav items are matched on their translated label, so a German
@@ -134,12 +138,11 @@ export function CommandBar() {
   // overlay instead of dragging the underlying page.
   useLockBodyScroll(open);
 
-  // Global open shortcut: ⌘K / Ctrl+K anywhere; "/" only when not already typing.
+  // Global open shortcut: "/" when not already typing. (⌘K / Ctrl+K opens Ask
+  // Bubaly, whose sheet links back here.)
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const k = e.key.toLowerCase();
-      if ((e.metaKey || e.ctrlKey) && k === 'k') { e.preventDefault(); setOpen((v) => !v); return; }
-      if (e.key === '/' && !open) {
+      if (e.key === '/' && !open && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const el = document.activeElement as HTMLElement | null;
         const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
         if (!typing) { e.preventDefault(); setOpen(true); }
@@ -148,6 +151,12 @@ export function CommandBar() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_COMMAND_BAR_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_COMMAND_BAR_EVENT, onOpen);
+  }, []);
 
   useEffect(() => { if (open) { setQuery(''); setActive(0); setRecords([]); setRecordsFailed(false); setTimeout(() => inputRef.current?.focus(), 0); } }, [open]);
   useEffect(() => { setActive(0); }, [query]);

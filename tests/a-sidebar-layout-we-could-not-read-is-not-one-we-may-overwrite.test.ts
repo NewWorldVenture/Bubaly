@@ -69,8 +69,10 @@ vi.mock('@/components/services/service-tooltip', () => ({
 vi.mock('@/components/app/nav-shared', async (original) => ({
   ...await original<typeof import('@/components/app/nav-shared')>(),
   NavEntry: () => null,
-  AiAssistantNavButton: () => null,
+  BubalyNavButton: () => null,
 }));
+// The Bubaly shell opens "More" when the page on screen is inside it.
+vi.mock('next/navigation', () => ({ usePathname: () => '/home' }));
 vi.mock('@/components/app/sidebar-account', () => ({ SidebarAccount: () => null }));
 vi.mock('@/components/ui/modal', () => ({ Modal: () => null }));
 
