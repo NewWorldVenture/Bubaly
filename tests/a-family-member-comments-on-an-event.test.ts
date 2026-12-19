@@ -21,6 +21,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { at } from './helpers/source-order';
 import type { ServiceScope } from '@/lib/services/types';
 import type { UserContext } from '@/lib/supabase/auth';
 
@@ -394,8 +395,7 @@ describe('the event detail screen', () => {
 
   it('asks before removing, and opens no second confirm of its own', () => {
     const remove = ui.slice(ui.indexOf('async function removeComment'), ui.indexOf('return (', ui.indexOf('async function removeComment')));
-    expect(remove.indexOf('askConfirm(')).toBeGreaterThan(-1);
-    expect(remove.indexOf('askConfirm(')).toBeLessThan(remove.indexOf('deleteEventCommentAction('));
+    expect(at(remove, 'askConfirm(')).toBeLessThan(at(remove, 'deleteEventCommentAction('));
     expect(ui).not.toMatch(/useConfirm\(/);
   });
 
