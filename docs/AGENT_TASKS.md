@@ -20,6 +20,8 @@ The owner split the work by area on 2026-12-18 at 20:16 UTC. Stay inside your ar
 | B | CI, tests and Vercel deploy health for bubaly.com | Feature code, any database change |
 | C | The Bubaly_Bot repo and the Oracle bot server | bubaly.com features, the live Bubaly database |
 
+**2026-12-19 00:58 UTC, the owner's words to Account A: "You are now the only Claude account on this project."** Account A now holds all three areas, B's and C's included. Rows below that B or C claimed are Account A's from that time. Ask in Questions before changing anything in these areas.
+
 ## Account A
 
 Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A keeps this section; Account B does not edit it. Details gathered read-only around 20:15 UTC from Account A's threads, the PRs and the live migrations list.
@@ -47,6 +49,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Growth work | Account A | #1233, #1234, #1235, #1258, #1259, #1260, #1263, #1264, #1271, #1272 | Open drafts | None |
 | The security access fix (171 tables) | Account A | See Account A's "Harden Bubaly security and tests" work; #1225 is related | Applied live on 2026-12-18 | Applied |
 | Missing live database updates: all 5 batches applied | Account A, batches 1 to 5 claimed and applied 2026-12-18 20:30 to 22:00 UTC | None (repo files applied as-is) | Batch 1: 0211, 0212, 0299, 0381, 0443, 0449, 0454, 0458, 0464, 0481, 0482. Batch 2: 0213, 0276, 0300, 0429 + enum values (20261218203634). Batch 3: 0260, 0266, 0290, 0292, 0301, 0302, 0303, 0322-0325, 0327-0330, 0332, 0333, 0336, 0338-0340, 0352, 0376, 0380, 0387, 0388, 0391, 0407, 0430, 0432, 0438, 0453 + 0335's anon grant step, and 0426 (live-only families policy "Users can read own families" dropped first, on the owner's yes). Batch 4: 0178, 0268, 0274, 0295, 0304, 0306, 0307, 0308, 0311, 0315, 0316, 0317, 0326, 0341, 0342, 0374, 0410, 0428, 0433, 0439, 0447, 0451, 0452, 0462, 0483. Batch 5: 0239, 0263, 0265, 0269, 0270, 0271, 0273, 0278, 0282, 0283, 0284, 0285 (its subscriptions unique index added 2026-12-19 01:47 UTC as ledger 20261219014600, after the owner said yes to deleting 499 seeded duplicate rows in the Hughen test family; copy in bubaly_restore_subscriptions_20261219), 0291, 0294, 0310, 0313, 0321, 0331, 0343, 0348, 0349, 0360, 0383, 0386, 0389, 0390, 0415, 0419, 0420, 0440, 0441, 0448, 0471, 0474, 0477, 0479, 0480, 0485, 0486 + 20261218220000 (0335 location guards, 0481 library guest triggers). 0450 applied 22:03 UTC on the owner's yes, with the feedback-attachments owner-read rule from 0369 (ledger 20261218220500; restore point bubaly_restore_0450_20261218). 0484 applied 2026-12-19 01:50 UTC on the owner's yes (no duplicate pairs were left on live; restore point bubaly_restore_0484_20261219). Every numbered repo migration is now on live. Storage fix applied 2026-12-19 01:25 UTC on the owner's yes: 0369's avatars and marketplace-photos parts, 0418 + 0475 family-media file types, 0459 (family-media private), documents 25 MB cap from 0007 (ledger 0369, 0418, 0459, 20261219012500; restore point bubaly_restore_storage_20261218; rollback rollback-storage-20261218.sql). | Applied: those files, ledger rows under their own numbers (created_by claude-batchN-20261218). Restore points: schemas bubaly_restore_batch1/2/3/4/5_20261218 and bubaly_restore_0426_20261218 |
+| Main CI runs finish instead of cancelling each other; task-file-only pushes skip CI | Account A, 2026-12-19 01:00 UTC | #1302 merged | Done. Main had no finished CI run from 13:40 UTC Dec 18; the first one, 17d081cc, passed every job at 02:32 UTC Dec 19 (guardian E2E included). | None |
 | Production build memory: cut the Vercel `next build` peak so large merges fit the standard 8 GB machine | Account A, 2026-12-18 23:10 UTC | #1300 merged (17d081c, 2026-12-19 01:04 UTC); #1298 probe closed | Done. Production builds run without webpack's persistent cache. Local peak (whole process tree, `scripts/measure-build-memory.mjs`): 6,478 MB before, about 4,000 to 4,300 MB after, including the dashboard and family chat bots. 17d081c and 05c737c deployed READY. Vercel still picks the 16 GB Enhanced machine under elastic selection; whether to set it back to standard is the owner's call. | None |
 | Bot server (Oracle) and the Bubaly_Bot repo | Handed to Account C, 2026-12-18 20:20 UTC | Bubaly_Bot #6, #8, #9, #10 merged | See "Handover to C" | Bot database only |
 
@@ -74,10 +77,14 @@ Rows from the session whose branches end in `-etzqg7`. Other Account B sessions 
 
 ## Account C
 
-Account C adds its rows here, in the same shape as Account B's table.
+Account C left no rows. Account A read its work from the Bubaly_Bot repo on 2026-12-19 and took it over at 00:58 UTC.
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
+| Bubaly_Bot main checks | Account C, then Account A 2026-12-19 00:58 UTC | Bubaly_Bot #11, #12, #13, #14 merged | Main's `ci` green at 40cb79e7 (01:28 UTC). #14 skips image attestation, which GitHub doesn't offer on a user-owned private repo. | None |
+| Specialist `propose` action | Account C, then Account A | Bubaly_Bot #7 merged 2026-12-18 21:32 UTC | Merged but not deployed: at 02:40 UTC the bot server answered 404 on `/api/bubaly/personal/propose` and `/chat` (read answers 401). Deploy waits on the owner picking his Oracle console session. Don't set `FAMILY_OS_SPECIALISTS_ON_RUNTIME=1` until propose answers 401. | None |
+| Bot database migration `20270126040000_bubaly_personal_space_search_path` (from #10) | Account A | #10 | Not applied. One statement: `enforce_personal_space()` search_path becomes `pg_catalog, pg_temp`. Undo: set it back to `pg_catalog`. | Pending (bot database) |
+| Default branch | Account A | None | Bubaly_Bot's default branch is `accept-m365-dkim`, not `main`, so scheduled workflows (the Oracle retry, key checks) run from that branch. Owner to decide. | None |
 
 ## Owner's audit session (ledger and control sweep)
 
