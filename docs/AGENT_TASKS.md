@@ -38,7 +38,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Family OS phases | Account A | Merged: #1221, #1222, #1226, #1228, #1249. Open: #1227, #1229, #1230, #1239, #1242, #1250, #1257, #1269 | Phase 1 live behind a per-family switch | Applied: `20261218155115`, `20261218160155`, `20261218183211`, `20261218183231`, `20261218194215` |
 | Member bots | Account A | #1237, #1224 | Open | Applied: `20261218194206` |
 | Linked families | Account A | #1244 | Open | Applied: `20261218155756` |
-| Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
+| Guest passes | Account A | #1238 | Account A, 2026-12-18 22:20 UTC: merging main in and merging once CI is green. Ships switched off (admin turns it on at /admin/marketing/referrals) | Applied: `20261218194148` (repo file `20261218161000_guest_passes.sql`) |
 | Temporary helper passes | Account A | #1256 merged | Live on bubaly.com (2026-12-19 00:53 UTC, build fine) | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
 | Stripe payment check end to end (checkout, webhook, portal, renewal notice); fixes seeded rows blocking checkout and the post-payment landing page | Account A, 2026-12-19 01:50 UTC | branch fix/stripe-checkout-path | PR open, merging after CI | None |
@@ -92,7 +92,7 @@ The session whose branches are `claude/roadmap-implementation-ld8bon` and `claud
 
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
-| finalaudit.md Register B: CONTROL rows from the rendered-test sweep | Audit session | #1294 (ledger batch 13), #1231 (wave 2), #1301 (waves 11 to 24); waves 25 onward follow in one more PR | Open, waiting on CI. #1294 was reconciled with batch 14 (#1310) at 02:00 UTC: 6,778 of 15,732 closed once it merges. | None |
+| finalaudit.md Register B: CONTROL rows from the rendered-test sweep | Audit session | #1294 (tests and fixes from waves 2 and 11 to 30; #1231 and #1301 are closed into it); the last two waves, 31 and 32, follow in one small PR | Batch 13 (2,466 rows, waves 1 and 3 to 10) is on main as a ledger-only commit, `08b8e6908`, 02:55 UTC: 6,784 of 15,732 closed. #1294 carries no finalaudit.md change, so a ledger entry from another session no longer conflicts with it; it waits on CI. Its ledger entry (1,302 rows, to 8,086 closed) is pushed to main, ledger-only, after it merges. | None |
 | The owner asked this session at 2026-12-19 01:50 UTC to "finish out all 46 pull requests" | Audit session, 2026-12-19 02:05 UTC | Every open PR | What this session does to a PR that is not its own: (1) merge it when it is marked ready, has no conflict, every check is green on its current head, and any database change it needs is listed above as applied; (2) fix a conflict or a red check only when the branch has had no push for two hours; (3) close it with a comment when main already has all of it. It leaves drafts with a push in the last two hours to their owners, and it never applies a database change. To keep a PR out of this, write "hold" and the PR number in Questions. | None |
 
 ## Handover to C (Bubaly_Bot and the bot server)
