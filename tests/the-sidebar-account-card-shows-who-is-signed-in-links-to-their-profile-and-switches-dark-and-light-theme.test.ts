@@ -39,8 +39,13 @@ function installBrowser() {
     setItem: (key: string, value: string) => { stored.set(key, value); },
     removeItem: (key: string) => { stored.delete(key); },
   });
+  // ThemeSwitch tells the other switch on screen about a choice through a window event.
+  const windowEvents = new EventTarget();
   vi.stubGlobal('window', {
     matchMedia: () => ({ matches: prefersLight, addEventListener() {}, removeEventListener() {} }),
+    addEventListener: (type: string, listener: EventListener) => windowEvents.addEventListener(type, listener),
+    removeEventListener: (type: string, listener: EventListener) => windowEvents.removeEventListener(type, listener),
+    dispatchEvent: (event: Event) => windowEvents.dispatchEvent(event),
   });
   vi.stubGlobal('document', {
     documentElement: {
