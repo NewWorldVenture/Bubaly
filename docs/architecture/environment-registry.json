@@ -95,7 +95,7 @@
     "filesScannedByScope": {
       "app-runtime": {
         "filesScanned": 2524,
-        "filesWithReads": 142
+        "filesWithReads": 141
       },
       "build": {
         "filesScanned": 2,
@@ -114,7 +114,7 @@
         "filesWithReads": 53
       },
       "tests": {
-        "filesScanned": 3446,
+        "filesScanned": 3675,
         "filesWithReads": 154
       }
     },
@@ -2104,7 +2104,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        "tests/e2e/announcements-compose-lifecycle.spec.ts:12"
+        "tests/e2e/announcements-compose-lifecycle.spec.ts:15"
       ],
       "readerCountByScope": {
         "tests": 1
@@ -2114,7 +2114,7 @@
         {
           "kind": "fallback-expression",
           "op": "||",
-          "at": "tests/e2e/announcements-compose-lifecycle.spec.ts:12"
+          "at": "tests/e2e/announcements-compose-lifecycle.spec.ts:15"
         }
       ]
     },
@@ -9021,7 +9021,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 2,
+      "setByTests": 3,
       "facts": [
         {
           "kind": "compared-with",
@@ -9560,8 +9560,6 @@
         "components/admin/feedback-admin.tsx:306",
         "components/auth/recovery-form.tsx:42",
         "components/auth/recovery-form.tsx:175",
-        "components/marketplace/photo-upload.tsx:57",
-        "components/marketplace/photo-upload.tsx:74",
         "lib/admin/service-capacity/providers.ts:54 (listed-for-dynamic-read)",
         "lib/ai/provider-stub.ts:103 (read-via-alias)",
         "lib/auth/browser-session-storage.ts:19",
@@ -9656,7 +9654,7 @@
         "tests/supabase-env-hygiene.test.ts:23 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 48,
+        "app-runtime": 46,
         "build": 1,
         "scripts": 20,
         "ci": 3,
@@ -9698,16 +9696,6 @@
           "kind": "passed-to",
           "value": "createBrowserClient",
           "at": "components/auth/recovery-form.tsx:175"
-        },
-        {
-          "kind": "passed-to",
-          "value": "marketplacePhotoPathFromUrl",
-          "at": "components/marketplace/photo-upload.tsx:57"
-        },
-        {
-          "kind": "passed-to",
-          "value": "marketplacePhotoPathFromUrl",
-          "at": "components/marketplace/photo-upload.tsx:74"
         },
         {
           "kind": "passed-to",
@@ -14808,7 +14796,7 @@
         "tests/a-birthday-is-a-calendar-date.test.ts:14",
         "tests/a-birthday-is-a-date-not-an-instant.test.ts:16",
         "tests/a-birthday-is-a-date-not-an-instant.test.ts:34",
-        "tests/a-birthday-is-chosen-on-the-familys-day.test.ts:104",
+        "tests/a-birthday-is-chosen-on-the-familys-day.test.ts:109",
         "tests/a-birthday-label-reads-the-familys-calendar-date.test.ts:19",
         "tests/a-date-column-is-a-day.test.ts:14",
         "tests/a-date-renders-the-same-on-the-server-and-at-hydration.test.ts:22",
