@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Plus, CheckSquare, StickyNote, CalendarPlus, ShoppingCart, X, CalendarClock, Sparkles, Settings2, Check } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useApp } from './app-context';
 import { OPEN_QUICK_CAPTURE_EVENT } from '@/components/bubaly-bot/shell-events';
 import { createClient } from '@/lib/supabase/client';

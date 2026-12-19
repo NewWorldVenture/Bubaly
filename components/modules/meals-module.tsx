@@ -627,9 +627,9 @@ export function MealsModule() {
               {dinners.length > 1 && (
                 <>
                   <button onClick={() => setDinnerIdx((i) => (Math.min(i, dinners.length - 1) - 1 + dinners.length) % dinners.length)} aria-label={tr('meals.previousDinner')}
-                    className="absolute left-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg"><ChevronLeft className="h-4 w-4" /></button>
+                    className="absolute left-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg coarse:min-h-11 coarse:min-w-11"><ChevronLeft className="h-4 w-4" /></button>
                   <button onClick={() => setDinnerIdx((i) => (Math.min(i, dinners.length - 1) + 1) % dinners.length)} aria-label={tr('meals.nextDinner')}
-                    className="absolute right-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg"><ChevronRight className="h-4 w-4" /></button>
+                    className="absolute right-1 top-[68px] grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full bg-bg/70 text-fg backdrop-blur hover:bg-bg coarse:min-h-11 coarse:min-w-11"><ChevronRight className="h-4 w-4" /></button>
                   <div className="mt-2 flex justify-center gap-1">
                     {dinners.map((_, i) => <span key={i} className={cn('h-1.5 w-1.5 rounded-full', i === selectedDinnerIndex ? 'bg-brand' : 'bg-border')} />)}
                   </div>
@@ -658,7 +658,7 @@ export function MealsModule() {
                 <div key={item.id} className="flex items-center gap-2">
                   {/* A checkbox named by its item, with a 24px target around the 16px box. */}
                   <button type="button" role="checkbox" aria-checked={!!item.is_checked} aria-label={item.name} onClick={() => toggleGrocery(item)}
-                    className="-mx-1 flex h-6 w-6 shrink-0 items-center justify-center">
+                    className="-mx-1 flex h-6 w-6 shrink-0 items-center justify-center coarse:min-h-11 coarse:min-w-11">
                     <span className={cn('flex h-4 w-4 items-center justify-center rounded border', item.is_checked ? 'border-brand bg-brand' : 'border-border')}>
                       {item.is_checked && <Check className="h-2.5 w-2.5 text-white" />}
                     </span>
@@ -714,7 +714,7 @@ function RecipeGrid({ recipes, onToggleFavorite }: { recipes: Recipe[]; onToggle
             <div className="relative">
               <MealImg src={r.photo_url} emoji="🍽️" className="h-28 w-full" />
               <button onClick={() => onToggleFavorite(r)} aria-label={r.is_favorite ? tr('uiText.unfavorite') : tr('uiText.favorite')}
-                className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-bg/70 backdrop-blur transition hover:bg-bg">
+                className="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full bg-bg/70 backdrop-blur transition hover:bg-bg coarse:min-h-11 coarse:min-w-11">
                 <Heart className={cn('h-3.5 w-3.5', r.is_favorite ? 'fill-danger text-danger' : 'text-muted')} />
               </button>
             </div>

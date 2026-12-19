@@ -78,12 +78,12 @@ export function ConnectGrid({ readiness }: { readiness: Record<SocialPlatform, b
                   type="button"
                   onClick={() => connect(p)}
                   disabled={pending && busyPlatform === p}
-                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-brand-fg disabled:opacity-60"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg bg-brand text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11"
                 >
                   {pending && busyPlatform === p ? <Loader2 className="h-4 w-4 animate-spin" /> : ready ? <CheckCircle2 className="h-4 w-4" /> : <Plug className="h-4 w-4" />}
                   {ready ? 'Connect' : 'Add (setup)'}
                 </button>
-                <a href={def.docsUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted" title={t('connectGrid.apiDocs')}>
+                <a href={def.docsUrl} target="_blank" rel="noreferrer" className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted coarse:min-h-11 coarse:min-w-11" title={t('connectGrid.apiDocs')}>
                   <ExternalLink className="h-4 w-4" />
                 </a>
               </div>

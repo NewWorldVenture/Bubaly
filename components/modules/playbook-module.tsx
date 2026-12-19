@@ -179,7 +179,7 @@ export function PlaybookModule() {
                       disabled={busy}
                       aria-label={t('playbook.dismiss')}
                       title={t('playbook.notUseful')}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border text-muted transition hover:bg-elevated disabled:opacity-50"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border text-muted transition hover:bg-elevated disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
                     >
                       <X className="h-4 w-4" />
                     </button>

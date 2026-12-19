@@ -83,7 +83,7 @@ export function InsightHero({ insight }: { insight: { id: string; kind: string; 
         </div>
       </div>
       <button type="button" onClick={dismiss} disabled={pending} aria-label={t('insightHero.dismissInsight')}
-        className={cn('absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg', pending && 'opacity-50')}>
+        className={cn('absolute right-3 top-3 grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg coarse:min-h-11 coarse:min-w-11', pending && 'opacity-50')}>
         <X className="h-4 w-4" />
       </button>
     </div>

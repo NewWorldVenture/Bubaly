@@ -502,13 +502,13 @@ export function MedicationsModule() {
                     <div className="flex items-center gap-1.5">
                       <button onClick={() => logDose(due, 'taken')} disabled={!!busy || !!targetUnavailable}
                         aria-label={t('medications.markTaken')}
-                        className={cn('inline-flex h-8 w-8 items-center justify-center rounded-lg border transition',
+                        className={cn('inline-flex h-8 w-8 items-center justify-center rounded-lg border transition coarse:min-h-11 coarse:min-w-11',
                           due.status === 'taken' ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-border text-muted hover:text-emerald-400 hover:border-emerald-500/50')}>
                         <Check className="h-4 w-4" />
                       </button>
                       <button onClick={() => logDose(due, 'skipped')} disabled={!!busy || !!targetUnavailable}
                         aria-label={t('medications.skipDose')}
-                        className={cn('inline-flex h-8 w-8 items-center justify-center rounded-lg border transition',
+                        className={cn('inline-flex h-8 w-8 items-center justify-center rounded-lg border transition coarse:min-h-11 coarse:min-w-11',
                           due.status === 'skipped' ? 'border-amber-500 bg-amber-500 text-white' : 'border-border text-muted hover:text-amber-400 hover:border-amber-500/50')}>
                         <X className="h-4 w-4" />
                       </button>

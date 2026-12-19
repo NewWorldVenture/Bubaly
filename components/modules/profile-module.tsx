@@ -158,7 +158,7 @@ export function ProfileModule({ member, userEmail, stats, storeListing = null }:
               aria-label={t('profile.darkMode')}
               onClick={toggleTheme}
               className={cn(
-                'relative h-6 w-11 rounded-full transition-colors',
+                'relative h-6 w-11 rounded-full transition-colors coarse:min-h-11',
                 isDark ? 'bg-brand' : 'bg-border',
               )}
             >
