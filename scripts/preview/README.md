@@ -100,8 +100,11 @@ the page, so they work there too).
   `https://preview.local` (no port is opened); files under `public/` are served too.
 - Stand-ins, only inside the bundle: `next/navigation` (router records
   navigations), `next/link` (plain anchor), `next/dynamic` (React.lazy),
-  `next/image` (plain img), `server-only` (empty), `components/app/app-context`
-  (fixture `useApp()`), and `node:crypto`/`path`/`fs`/`stream` for server
+  `next/image` (plain img), `server-only` (empty), `next/headers` (throws, as
+  outside a request: `getTranslations()` falls back to en-US),
+  `components/app/app-context` (fixture `useApp()`), the shell's server actions
+  (`app/(app)/actions.ts`, `app/(app)/dashboard/navigation-actions.ts`: nothing
+  saved, nothing done), and `node:crypto`/`path`/`fs`/`stream` for server
   helpers that client modules import but do not call (`createHash` returns a
   placeholder digest, not a real hash).
 - Providers around every screen: the real `LocaleProvider` with the full en-US
@@ -114,6 +117,10 @@ the page, so they work there too).
 
 ## Limitations
 
+- Async server components that are pure given their props (BubalyHome,
+  TodayRail) render through `harness/server-tree.ts`:
+  `element: () => resolveServerTree(<BubalyHome data={data} />)` awaits every
+  async component in the tree before React sees it (see `screens/bubaly-home.tsx`).
 - Async server components that read cookies, headers, the session or the
   database (most `app/(app)/**/page.tsx` files) cannot render. Render the client
   components they hand data to, with that data as fixtures, or call a server

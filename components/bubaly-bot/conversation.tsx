@@ -269,6 +269,8 @@ function ConversationFrame(props: FrameProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const threadRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  // Home: the composer bar under the thread (sticky above the phone's tabs).
+  const dockRef = useRef<HTMLDivElement>(null);
   const pinned = useRef(true);
   const engaged = useRef(false);
   const [showJump, setShowJump] = useState(false);
@@ -348,7 +350,15 @@ function ConversationFrame(props: FrameProps) {
       // The thread grows with the page (no scroller of its own): bring the
       // newest turn into view only once the member has asked something, so
       // arriving on home never scrolls past the greeting.
-      endRef.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      // The composer bar sticks over the bottom of the page (above the phone's
+      // tabs), so stop the newest turn above it instead of behind it.
+      const end = endRef.current;
+      const dock = dockRef.current;
+      if (end && dock) {
+        const offset = Number.parseFloat(window.getComputedStyle(dock).bottom) || 0;
+        end.style.scrollMarginBottom = `${Math.ceil(dock.offsetHeight + offset)}px`;
+      }
+      end?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     }
   }, [turns, empty]);
 
@@ -392,7 +402,7 @@ function ConversationFrame(props: FrameProps) {
   );
 
   const chips = suggestions.length > 0 ? (
-    <SuggestionChips suggestions={suggestions} disabled={sendBlocked} onPick={submit} slim={!empty} label={t('bubalyBot.suggestions')} />
+    <SuggestionChips suggestions={suggestions} disabled={sendBlocked} onPick={submit} slim={!empty} bleed={isHome && empty} label={t('bubalyBot.suggestions')} />
   ) : null;
 
   const thread = (
@@ -400,7 +410,9 @@ function ConversationFrame(props: FrameProps) {
       <div
         ref={threadRef}
         onScroll={onThreadScroll}
-        className={cn('min-h-0 flex-1 overflow-y-auto overscroll-contain', isHome ? 'px-1 py-4' : 'px-1 py-3')}
+        // Home: the thread grows with the page and never scrolls by itself, so
+        // it does not clip either (a scroller cut the bubbles' glow into a box).
+        className={cn('min-h-0 flex-1', isHome ? 'px-1 py-4' : 'overflow-y-auto overscroll-contain px-1 py-3')}
       >
         <ol
           aria-live="polite"
@@ -476,7 +488,7 @@ function ConversationFrame(props: FrameProps) {
           {toolbar}
           {status}
           {empty ? <SheetEmpty botLabel={botLabel} loading={loading} /> : thread}
-          <div className={cn('flex flex-col gap-2 bg-bg/80 pt-2 backdrop-blur supports-[backdrop-filter]:bg-bg/60',
+          <div ref={isHome ? dockRef : undefined} className={cn('flex flex-col gap-2 bg-bg/80 pt-2 backdrop-blur supports-[backdrop-filter]:bg-bg/60',
             isHome && 'sticky bottom-[calc(4rem+var(--safe-bottom))] z-10 pb-2 lg:bottom-0')}>
             {chips}
             {composer}
@@ -502,17 +514,20 @@ function SheetEmpty({ botLabel, loading }: { botLabel: string; loading: boolean 
 
 /* ───────────────────────── Suggestions ───────────────────────── */
 
-function SuggestionChips({ suggestions, disabled, onPick, slim, label }: {
+function SuggestionChips({ suggestions, disabled, onPick, slim, bleed = false, label }: {
   suggestions: { label: string; prompt: string }[];
   disabled: boolean;
   onPick: (prompt: string) => void;
   slim: boolean;
+  /** Phones, on home: the row scrolls out to the screen's edges, like the status chips above it. */
+  bleed?: boolean;
   label: string;
 }) {
   return (
     <ul
       aria-label={label}
-      className={cn('flex min-w-0 gap-2 overflow-x-auto scrollbar-none', !slim && 'sm:flex-wrap sm:overflow-visible')}
+      className={cn('flex min-w-0 gap-2 overflow-x-auto scrollbar-none', !slim && 'sm:flex-wrap sm:overflow-visible',
+        bleed && '-mx-3 px-3 sm:mx-0 sm:px-0')}
     >
       {suggestions.map((suggestion) => (
         <li key={suggestion.label + suggestion.prompt} className="shrink-0">

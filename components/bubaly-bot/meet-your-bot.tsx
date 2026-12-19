@@ -142,7 +142,7 @@ export function MeetYourBotView(props: MeetYourBotViewProps): JSX.Element {
 
   return <section aria-labelledby={ids + '-title'} aria-busy={busy}
     className={`relative min-w-0 overflow-hidden rounded-3xl border border-border bg-surface p-4 shadow-sm sm:p-5 ${className}`}>
-    <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full opacity-40 blur-3xl"
+    <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full opacity-40 blur-3xl dark:opacity-15"
       style={{ background: PALETTES[look.palette].background }} />
     <div className="relative flex items-start gap-3 sm:gap-4">
       <div role="img" aria-label={t('bubalyBot.meet.preview', { name: shownName, look: symbolLabel[look.symbol], color: paletteLabel[look.palette] })}

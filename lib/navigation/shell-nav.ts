@@ -67,7 +67,7 @@ export const SHELL_FIXED_HREFS: ReadonlySet<string> = new Set([
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
 /** What an entry is called in the reader's language. */
-export function shellLabel(t: Translate, item: ShellNavItem): string {
+export function shellLabel(t: Translate, item: Pick<ShellNavItem, 'label' | 'labelKey'>): string {
   return item.labelKey ? t(item.labelKey) : navLabel(t, item.label);
 }
 

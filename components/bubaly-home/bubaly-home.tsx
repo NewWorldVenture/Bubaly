@@ -78,7 +78,7 @@ export async function BubalyHome({ data }: { data: BubalyHomeData }) {
 
   return (
     <div className="relative pb-[calc(2rem+var(--safe-bottom))] lg:pb-16">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="mx-auto w-full min-w-0 max-w-3xl">
           <BubalyHero
             className="pt-2 sm:pt-6"
