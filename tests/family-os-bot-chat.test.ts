@@ -103,9 +103,23 @@ describe('chat with your own bot: the signed bridge', () => {
   });
 });
 
-describe('Family OS opens per family', () => {
-  it('turns the nav entry Off for a family that is not switched on, and leaves the rest alone', async () => {
+describe('Family OS opens for every family, with a one-step off', () => {
+  it('is open to every family by default, while the bot stays per family', async () => {
+    const { withFamilyOsSwitch, familyOsOpen, familyBotSwitch, FAMILY_OS_HREF } = await import('@/lib/family-os/switch');
+    vi.stubEnv('FAMILY_OS_ROLLOUT', '');
+    vi.stubEnv('BOT_BRIDGE_SYNTHETIC_FAMILIES', 'fam-on');
+    const tiers = { '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'free' };
+    expect(familyOsOpen('fam-off')).toBe(true);
+    expect(withFamilyOsSwitch(tiers, 'fam-off', 'off')).toEqual(tiers);
+    expect(familyBotSwitch('fam-off')).toBe(false);
+    vi.stubEnv('FAMILY_OS_ROLLOUT', 'all');
+    expect(familyOsOpen('fam-off')).toBe(true);
+    vi.unstubAllEnvs();
+  });
+
+  it('FAMILY_OS_ROLLOUT=listed turns the nav entry Off for an unlisted family, and leaves the rest alone', async () => {
     const { withFamilyOsSwitch, FAMILY_OS_HREF } = await import('@/lib/family-os/switch');
+    vi.stubEnv('FAMILY_OS_ROLLOUT', ' Listed ');
     vi.stubEnv('BOT_BRIDGE_SYNTHETIC_FAMILIES', 'fam-on');
     const tiers = { '/dashboard/meals': 'free', [FAMILY_OS_HREF]: 'free' };
     expect(withFamilyOsSwitch(tiers, 'fam-on', 'off')).toEqual(tiers);
