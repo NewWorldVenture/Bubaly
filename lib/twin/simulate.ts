@@ -58,6 +58,12 @@ export interface SimResult {
   /** One-line plain-language answer. */
   headline: string;
   impacts: SimImpact[];
+  /**
+   * True only when the verdict is a conflict because the commitment overlaps
+   * something already on the calendar — the one refusal the calendar can fix.
+   * A blank or invalid input, an unreadable schedule or a budget never set it.
+   */
+  rearrange?: true;
 }
 
 export interface SimContext {
@@ -187,7 +193,8 @@ function simulateCommitment(d: Extract<SimDecision, { kind: 'commitment' }>, ctx
     : verdict === 'tight'
       ? `“${d.title}” fits, but it’ll be a tight squeeze.`
       : `“${d.title}” fits cleanly into ${d.memberName}'s schedule.`;
-  return { verdict, headline, impacts };
+  // Overlaps are the only blockers above, so a conflict here is a clash on the calendar.
+  return verdict === 'conflict' ? { verdict, headline, impacts, rearrange: true } : { verdict, headline, impacts };
 }
 
 function simulateSpend(d: Extract<SimDecision, { kind: 'spend' }>, ctx: SimContext): SimResult {
