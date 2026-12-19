@@ -36,12 +36,12 @@ function Stepper({ label, value, onChange, min = 0, max = 20 }: { label: string;
       <span className="text-sm font-medium">{label}</span>
       <div className="flex items-center gap-3">
         <button type="button" aria-label={t('onboardingCopy.fewer', { label })} onClick={() => onChange(Math.max(min, value - 1))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40" disabled={value <= min}>
+          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40 coarse:min-h-11 coarse:min-w-11" disabled={value <= min}>
           <Minus className="h-4 w-4" />
         </button>
         <span className="w-5 text-center text-sm font-semibold tabular-nums">{value}</span>
         <button type="button" aria-label={t('onboardingCopy.more', { label })} onClick={() => onChange(Math.min(max, value + 1))}
-          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40" disabled={value >= max}>
+          className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted transition hover:bg-elevated disabled:opacity-40 coarse:min-h-11 coarse:min-w-11" disabled={value >= max}>
           <Plus className="h-4 w-4" />
         </button>
       </div>

@@ -182,7 +182,8 @@ describe('the marketing footer', () => {
     expect(reopen).toBe(buttons[0]);
     // A real button, so it does not submit anything and takes keyboard focus.
     expect(reopen.props.type).toBe('button');
-    expect(reopen.props.className).toBe('transition hover:text-fg');
+    // Styled like the links beside it, and a 44px target on a touch screen.
+    expect(String(reopen.props.className).split(' ')).toEqual(expect.arrayContaining(['transition', 'hover:text-fg', 'coarse:min-h-11']));
     expect(allByName(tree, 'Privacy choices')).toHaveLength(1);
 
     expect(heard).toEqual([]);

@@ -113,7 +113,7 @@ export function CommunityModule({
             className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 text-sm outline-none focus:border-brand"
           />
           <button type="submit" disabled={pending || !migrated}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50">
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11">
             <Plus className="h-4 w-4" /> {t('community.create')}
           </button>
         </form>
@@ -129,7 +129,7 @@ export function CommunityModule({
             className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-bg px-3 font-mono text-sm uppercase outline-none focus:border-brand"
           />
           <button type="submit" disabled={pending || !migrated}
-            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-brand/40 px-3.5 text-sm font-bold text-brand-text transition hover:bg-brand/10 disabled:opacity-50">
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-brand/40 px-3.5 text-sm font-bold text-brand-text transition hover:bg-brand/10 disabled:opacity-50 coarse:min-h-11">
             {t('community.join')}
           </button>
         </form>
@@ -143,7 +143,7 @@ export function CommunityModule({
               key={c.id}
               onClick={() => setSelected(c.id)}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition',
+                'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition coarse:min-h-11',
                 selected === c.id ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-muted hover:bg-elevated',
               )}
             >
@@ -166,7 +166,7 @@ export function CommunityModule({
             <button
               type="button"
               onClick={() => void copyCode(circle.join_code)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 font-mono text-xs font-bold transition hover:bg-elevated"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border px-3 font-mono text-xs font-bold transition hover:bg-elevated coarse:min-h-11"
               title={t('community.copyTheInviteCode')}
             >
               <Copy className="h-3.5 w-3.5" /> {formatJoinCode(circle.join_code)}
@@ -183,7 +183,7 @@ export function CommunityModule({
                   }
                 }}
                 disabled={pending}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-muted transition hover:text-rose-400 disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold text-muted transition hover:text-rose-400 disabled:opacity-50 coarse:min-h-11"
               >
                 <LogOut className="h-3.5 w-3.5" /> {myRole === 'owner' ? 'Dissolve' : 'Leave'}
               </button>
@@ -210,7 +210,7 @@ export function CommunityModule({
               type="button"
               disabled={pending || !shareId}
               onClick={() => run(() => shareListingAction(shareId, circle.id), 'Shared with the circle', () => setShareId(''))}
-              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11"
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />} {t('community.share')}
             </button>
@@ -260,7 +260,7 @@ export function CommunityModule({
                         }}
                         disabled={pending}
                         title={t('communityModule.stopSharing')}
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50"
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-muted transition hover:text-rose-400 disabled:opacity-50 coarse:min-h-11 coarse:min-w-11"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>

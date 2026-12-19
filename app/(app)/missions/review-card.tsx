@@ -125,7 +125,7 @@ export function ReviewCard({ item }: { item: ReviewItem }) {
             // override straight into points_awarded / cash_awarded_cents.
             <input type="number" min={0} step={1} inputMode="numeric" name={isCash ? 'cash_cents' : 'points'} placeholder={isCash ? t('uiText.cents') : t('uiText.points')} className={inputCls + ' mr-2'} />
           )}
-          <button disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg bg-success px-3 text-sm font-medium text-success-fg disabled:opacity-60">
+          <button disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg bg-success px-3 text-sm font-medium text-success-fg disabled:opacity-60 coarse:min-h-11">
             {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} {t('missionsReviewCard.approve')}
           </button>
         </form>
@@ -133,10 +133,10 @@ export function ReviewCard({ item }: { item: ReviewItem }) {
 
         <form action={(fd) => review(rejectSubmissionAction, fd)} className="ml-auto flex items-center gap-2">
           <input type="hidden" name="submission_id" value={item.submissionId} />
-          <button name="redo" value="1" disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg">
+          <button name="redo" value="1" disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-fg coarse:min-h-11">
             <RotateCcw className="h-4 w-4" /> {t('missionsReviewCard.askToRedo')}
           </button>
-          <button name="redo" value="0" disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-danger">
+          <button name="redo" value="0" disabled={pending} className="inline-flex h-9 items-center gap-1 rounded-lg border border-border px-3 text-sm font-medium text-muted hover:text-danger coarse:min-h-11">
             <X className="h-4 w-4" /> {t('missionsReviewCard.reject')}
           </button>
         </form>

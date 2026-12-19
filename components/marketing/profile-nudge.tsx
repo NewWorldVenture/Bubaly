@@ -129,7 +129,7 @@ function Question({
               aria-pressed={q.kind === 'multi' ? active : undefined}
               onClick={() => (q.kind === 'multi' ? toggleMulti(o.value) : onChoose(o.value))}
               className={cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition disabled:opacity-60',
+                'inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition disabled:opacity-60 coarse:min-h-11',
                 active ? 'border-brand bg-brand/15 text-brand-text' : 'border-border text-fg hover:bg-elevated',
               )}
             >
@@ -145,7 +145,7 @@ function Question({
           <button
             disabled={pending || multi.length === 0}
             onClick={() => onChoose(multi)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-xs font-bold text-brand-fg transition hover:brightness-95 disabled:opacity-50 coarse:min-h-11"
           >
             {t('profileNudge.save')} <ArrowRight className="h-3.5 w-3.5" />
           </button>
@@ -153,7 +153,7 @@ function Question({
         <button
           disabled={pending}
           onClick={onSkip}
-          className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:text-fg disabled:opacity-60"
+          className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold text-muted transition hover:text-fg disabled:opacity-60 coarse:min-h-11"
         >
           {t('profileNudge.skip')}
         </button>

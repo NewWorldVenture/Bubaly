@@ -62,7 +62,7 @@ export function PlanGenerator({ members }: { members: { id: string; name: string
           placeholder={t('missionsNewPlanGenerator.createAWeeklyChorePlanFor')}
           className="h-10 flex-1 rounded-xl border border-border bg-surface/60 px-3 text-sm focus-ring"
         />
-        <button onClick={generate} disabled={pending || !prompt.trim()} className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-60">
+        <button onClick={generate} disabled={pending || !prompt.trim()} className="inline-flex h-10 items-center justify-center gap-1 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11">
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />} {t('missionsNewPlanGenerator.generate')}
         </button>
       </div>
@@ -82,7 +82,7 @@ export function PlanGenerator({ members }: { members: { id: string; name: string
                 <p className="mt-0.5 text-xs text-muted">{item.description}</p>
                 <p className="mt-0.5 text-[11px] text-muted">{item.recurrence} · {item.est_minutes} min · proof: {item.proof_required}{item.assignee_age != null ? ` · age ~${item.assignee_age}` : ''}</p>
               </div>
-              <button onClick={() => add(item, idx)} disabled={pending || added.has(idx)} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium text-muted hover:text-fg disabled:opacity-60">
+              <button onClick={() => add(item, idx)} disabled={pending || added.has(idx)} className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium text-muted hover:text-fg disabled:opacity-60 coarse:min-h-11">
                 {added.has(idx) ? 'Added ✓' : <><Plus className="h-3.5 w-3.5" /> Add</>}
               </button>
             </div>
