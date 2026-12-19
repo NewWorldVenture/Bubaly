@@ -101,6 +101,24 @@ describe('the trip documents tab', () => {
     expect(text(second)).not.toContain(t('tripDocuments.expiring'));
   });
 
+  it('shows a stored file link that is not a web address as plain text, not as a dead Open file link', () => {
+    db.seed(TABLE, [
+      doc({ id: 'doc-ticket', title: 'Ferry ticket', kind: 'ticket', file_url: 'drive.example.com/ferry.pdf' }),
+      doc({ id: 'doc-insurance', title: 'Insurance card', kind: 'insurance', file_url: 'javascript:alert(1)' }),
+    ]);
+
+    const tree = draw();
+    const [ticket, insurance] = items(tree);
+    expect(text(ticket)).toContain('Ferry ticket');
+    expect(text(insurance)).toContain('Insurance card');
+    // No anchor at all: an <a> without an href is a link that opens nothing.
+    expect(openFileLinks(tree)).toHaveLength(0);
+    expect(nodes(tree).filter((n) => n.type === 'a')).toHaveLength(0);
+    // What the family typed is still on screen, inert.
+    expect(text(ticket)).toContain('drive.example.com/ferry.pdf');
+    expect(text(insurance)).toContain('javascript:alert(1)');
+  });
+
   it('shows the empty state and no Open file link when the trip has no documents', () => {
     const tree = draw();
     expect(has(tree, t('tripDocuments.noDocumentsYet'))).toBe(true);
