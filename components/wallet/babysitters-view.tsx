@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
 import { Field, Input, Textarea } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Avatar } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils/cn';
 import { formatCents as formatCentsIn } from '@/lib/wallet/ledger';
@@ -44,6 +45,7 @@ export function BabysittersView({ sitters, payments, canManage, seesPayouts = tr
   const tr = useTranslations();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [editing, setEditing] = useState<BabysitterRow | null>(null);
   const [adding, setAdding] = useState(false);
   const [paying, setPaying] = useState<BabysitterRow | null>(null);
@@ -52,6 +54,10 @@ export function BabysittersView({ sitters, payments, canManage, seesPayouts = tr
   const totalPaid = useMemo(() => payments.filter((p) => p.status === 'completed').reduce((sum, p) => sum + p.amountCents, 0), [payments]);
 
   async function archive(s: BabysitterRow) {
+    // Nothing on this page brings a removed sitter back, so ask before removing.
+    if (!(await askConfirm({
+      title: t('confirm.removeNamed', { name: s.name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('babysittersView.remove'),
+    }))) return;
     const res = await archiveBabysitterAction({ id: s.id });
     if (!res.ok) return toastError(res.error ?? 'Could not remove');
     success(t('babysittersView.babysitterRemoved'));

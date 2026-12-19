@@ -150,11 +150,11 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
   const k = (name: string) => t(`medicalRecordsModule.${kind}.${name}`);
 
   // ── Data ──────────────────────────────────────────────────
-  const { data: rawProviders, loading: pLoading, error: pError, refresh: refreshProviders } = useRealtimeQuery<Provider>({
+  const { data: rawProviders, loading: pLoading, error: pError, refresh: refreshProviders, setData: setProviders } = useRealtimeQuery<Provider>({
     table: 'health_providers', familyId, deps: [familyId, kind],
     fetcher: (sb) => sb.from('health_providers').select('*').eq('family_id', familyId).eq('kind', kind).order('is_primary', { ascending: false }).order('name'),
   });
-  const { data: rawPolicies, loading: polLoading, error: polError, refresh: refreshPolicies } = useRealtimeQuery<Policy>({
+  const { data: rawPolicies, loading: polLoading, error: polError, refresh: refreshPolicies, setData: setPolicies } = useRealtimeQuery<Policy>({
     table: 'insurance_policies', familyId, deps: [familyId, kind],
     fetcher: (sb) => sb.from('insurance_policies').select('*').eq('family_id', familyId).eq('kind', kind).order('is_primary', { ascending: false }),
   });
@@ -212,6 +212,11 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
   const checkInMember = checkInMemberId ? memberById.get(checkInMemberId) ?? null : null;
 
   // ── CRUD ──────────────────────────────────────────────────
+  // health_providers, insurance_policies and medical_profiles are not in the
+  // realtime publication (lib/realtime/published-tables.ts), so no channel ever
+  // re-reads them: each confirmed write below re-reads its own list, or drops
+  // the deleted row from the screen, or the page shows the old state until a
+  // reload.
   async function saveProvider() {
     if (!providerForm?.name) return;
     setSaving(true);
@@ -237,6 +242,7 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
     setSaving(false);
     if (err) { toastError(k('couldNotSave')); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    void refreshProviders();
     success(k('saved'));
     setProviderForm(null);
   }
@@ -250,6 +256,7 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
     const { data: rows, error: err } = await sb.from('health_providers').delete().eq('id', p.id).eq('family_id', familyId).select('id');
     if (err) { toastError(t('medicalRecordsModule.couldNotDelete')); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    setProviders((list) => list.filter((row) => row.id !== p.id));
     success(t('medicalRecordsModule.deleted'));
   }
 
@@ -332,6 +339,7 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
     setSaving(false);
     if (err) { void settle(writeWasRefused(err) ? 'refused' : 'unanswered'); toastError(t('medicalRecordsModule.couldNotSaveInsurance')); return; }
     if (wroteNoRows(rows)) { void settle('refused'); toastError(t('errors.thatChangeWasNotSaved')); return; }
+    void refreshPolicies();
     await settle('saved');
     success(t('medicalRecordsModule.insuranceSaved'));
     // Close this form only if it is still the one on screen.
@@ -344,6 +352,8 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
     const { data: rows, error: err } = await sb.from('insurance_policies').delete().eq('id', p.id).eq('family_id', familyId).select('id');
     if (err) { toastError(t('medicalRecordsModule.couldNotDelete')); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // The row is confirmed gone, whatever becomes of its photos below.
+    setPolicies((list) => list.filter((row) => row.id !== p.id));
     // "The card photos go with it", as the confirmation promises — after the
     // row, which is confirmed gone. No documents row points at these objects,
     // so nothing restricts them (0303): left behind, every member could still
@@ -389,6 +399,7 @@ export function MedicalRecordsModule({ kind }: { kind: RecordKind }) {
     setSaving(false);
     if (err) { toastError(t('medicalRecordsModule.couldNotSaveProfile')); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    void refreshProfiles();
     success(t('medicalRecordsModule.profileSaved'));
     setProfileForm(null);
     setProfileBaseline(null);

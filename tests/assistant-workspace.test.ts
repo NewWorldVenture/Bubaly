@@ -158,11 +158,27 @@ describe('workspace layout', () => {
     expect(isWorkspacePane('settings')).toBe(false);
   });
 
-  it('puts the hero in the centre and on the Chat tab before a conversation exists', () => {
-    const html = render(React.createElement(AssistantWorkspace, { pane: 'chat', onPaneChange: () => undefined, ...panes, hero: React.createElement('p', null, 'HERO') }));
+  it('puts the hero in the centre and on the Chat tab before a conversation exists, with the saved chats above it on a phone', () => {
+    const html = render(React.createElement(AssistantWorkspace, { pane: 'chat', onPaneChange: () => undefined, ...panes, hero: React.createElement('p', null, 'HERO'), savedChats: React.createElement('p', null, 'SAVED') }));
     expect(html.match(/HERO/g)).toHaveLength(2);
     expect(html).toContain('CONVERSATION');
     expect(html).toContain('PLAN');
+    // The phone's Chat tab: the saved-chat switcher, then the welcome hero
+    // (before, the hero alone, and saved chats were out of reach until a
+    // first message was sent). The desktop keeps its conversation column.
+    expect(html.match(/SAVED/g)).toHaveLength(1);
+    expect(at(html, 'id="assistant-pane-chat"')).toBeLessThan(at(html, 'SAVED'));
+    expect(at(html, 'SAVED')).toBeLessThan(at(html, 'HERO'));
+    expect(at(html, 'HERO')).toBeLessThan(at(html, 'id="assistant-pane-plan"'));
+    // The conversation is only the desktop column's, after the phone's panes.
+    expect(html.match(/CONVERSATION/g)).toHaveLength(1);
+    expect(at(html, 'id="assistant-pane-context"')).toBeLessThan(at(html, 'CONVERSATION'));
+  });
+
+  it('shows the conversation, not the saved-chat switcher on its own, once a conversation exists', () => {
+    const html = render(React.createElement(AssistantWorkspace, { pane: 'chat', onPaneChange: () => undefined, ...panes, savedChats: React.createElement('p', null, 'SAVED') }));
+    expect(html).not.toContain('SAVED');
+    expect(html.match(/CONVERSATION/g)).toHaveLength(2);
   });
 
   it('gives every tab a 44px touch target', () => {

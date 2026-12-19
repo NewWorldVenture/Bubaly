@@ -26,9 +26,9 @@ import { instantCalendarBounds } from '@/lib/briefing/calendar-window';
 import type { TrustRole } from '@/lib/trust/engine';
 import { TenantMismatchError, type FamilyOsStore } from './store';
 import {
-  PERMISSION_LEVELS,
-  type Approval, type AuditEntry, type CalendarEvent, type CommIdentity, type Family, type FamilyMember,
-  type MemberBot, type Notification, type PermissionLevel, type ProposedSlot, type Workflow, type WorkflowStep,
+  MESSAGE_EDGES, PERMISSION_LEVELS,
+  type Approval, type AuditEntry, type BotMessage, type CalendarEvent, type CommIdentity, type Family, type FamilyMember,
+  type MemberBot, type MessageEdge, type Notification, type PermissionLevel, type ProposedSlot, type Workflow, type WorkflowStep,
 } from './types';
 
 // The family_os_* tables are newer than lib/database.types.ts, so this module
@@ -112,6 +112,16 @@ export function busyFromAvailability(rows: CalendarAvailabilityOccurrence[], fro
     }));
 }
 
+function botFromRow(b: Row, familyId: string): MemberBot {
+  return {
+    id: str(b.id), familyId, memberId: str(b.member_id), displayName: str(b.display_name),
+    permissionLevel: (PERMISSION_LEVELS as readonly string[]).includes(str(b.permission_level))
+      ? (str(b.permission_level) as PermissionLevel) : 'observe',
+    paused: b.paused === true,
+    email: noIdentity('email'), phone: noIdentity('phone'),
+  };
+}
+
 export class SupabaseFamilyOsStore implements FamilyOsStore {
   readonly provider = 'bubaly' as const;
   private readonly readCalendar: CalendarReader;
@@ -125,6 +135,29 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     if (!row) return null;
     if (str(row.family_id) !== familyId) throw new TenantMismatchError();
     return row;
+  }
+
+  /** Every member has a bot. Creates the member's with sharing off when none exists; a second caller gets the same row. */
+  async ensureMemberBot(familyId: string, memberId: string, level: MemberBot['permissionLevel']): Promise<MemberBot> {
+    const select = 'id, family_id, member_id, display_name, permission_level, paused, share_free_busy';
+    const read = async () => (must(
+      await this.db.from('family_os_member_bots').select(select).eq('family_id', familyId).eq('member_id', memberId).maybeSingle(),
+      'read the member bot',
+    ) as Row | null);
+    const existing = await read();
+    if (existing) return botFromRow(existing, familyId);
+    const member = must(
+      await this.db.from('family_members').select('id, display_name').eq('id', memberId).eq('family_id', familyId).eq('is_active', true).maybeSingle(),
+      'read the member',
+    ) as Row | null;
+    if (!member) throw new TenantMismatchError();
+    must(await this.db.from('family_os_member_bots').upsert({
+      family_id: familyId, member_id: memberId, display_name: `${str(member.display_name) || 'Someone'}'s Bubaly`.slice(0, 80),
+      permission_level: level, paused: false, share_free_busy: false,
+    }, { onConflict: 'member_id', ignoreDuplicates: true }).select('id'), 'set up the member bot');
+    const created = await read();
+    if (!created) throw new FamilyOsStoreError('The member bot was not saved.');
+    return botFromRow(created, familyId);
   }
 
   /** The family, or null when it does not exist or its family OS switch is off. */
@@ -153,13 +186,7 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     const memberIds = new Set(familyMembers.map((m) => m.id));
     const memberBots: MemberBot[] = botRows
       .filter((b) => str(b.family_id) === familyId && memberIds.has(str(b.member_id)))
-      .map((b) => ({
-        id: str(b.id), familyId, memberId: str(b.member_id), displayName: str(b.display_name),
-        permissionLevel: (PERMISSION_LEVELS as readonly string[]).includes(str(b.permission_level))
-          ? (str(b.permission_level) as PermissionLevel) : 'observe',
-        paused: b.paused === true,
-        email: noIdentity('email'), phone: noIdentity('phone'),
-      }));
+      .map((b) => botFromRow(b, familyId));
 
     return {
       id: familyId, name: str(familyRow.name), slug: familySlug(str(familyRow.name)), timezone,
@@ -324,7 +351,7 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     ) as Row | null);
     if (!row) return null;
     return {
-      id: str(row.id), familyId, kind: 'schedule_family_event', requestText: str(row.request_text),
+      id: str(row.id), familyId, kind: str(row.kind) === 'specialist_request' ? 'specialist_request' : 'schedule_family_event', requestText: str(row.request_text),
       requestedBy: str(row.requested_by_member_id), state: str(row.state) as Workflow['state'], steps: stepsFrom(row.steps),
       ...(row.approval_id ? { approvalId: str(row.approval_id) } : {}),
       ...(row.event_id ? { eventId: str(row.event_id) } : {}),
@@ -356,6 +383,25 @@ export class SupabaseFamilyOsStore implements FamilyOsStore {
     return rows.filter((r) => str(r.family_id) === familyId).map((r) => ({
       id: str(r.id), familyId, workflowId: str(r.workflow_id), toMemberId: str(r.to_member_id), channel: 'in_app',
       body: str(r.body), delivery: str(r.delivery) === 'demo_recorded' ? 'demo_recorded' : 'recorded',
+    }));
+  }
+
+  async insertMessage(message: BotMessage): Promise<void> {
+    if (!MESSAGE_EDGES.includes(message.edge)) throw new FamilyOsStoreError('That is not a family hub message.');
+    must(await this.db.from('family_os_messages').insert({
+      id: message.id, family_id: message.familyId, member_id: message.memberId, edge: message.edge,
+      workflow_id: message.workflowId, body: message.body.slice(0, 4000), created_at: message.at,
+    }), 'record the message');
+  }
+
+  async listMessages(familyId: string, filter: { workflowId?: string; memberId?: string } = {}): Promise<BotMessage[]> {
+    let query = this.db.from('family_os_messages').select('*').eq('family_id', familyId);
+    if (filter.workflowId) query = query.eq('workflow_id', filter.workflowId);
+    if (filter.memberId) query = query.eq('member_id', filter.memberId);
+    const rows = (must(await query.order('created_at').order('id'), 'read the messages') as Row[] | null) ?? [];
+    return rows.filter((r) => str(r.family_id) === familyId && MESSAGE_EDGES.includes(str(r.edge) as MessageEdge)).map((r) => ({
+      id: str(r.id), familyId, memberId: str(r.member_id), edge: str(r.edge) as MessageEdge,
+      workflowId: r.workflow_id ? str(r.workflow_id) : null, body: str(r.body), at: str(r.created_at),
     }));
   }
 
