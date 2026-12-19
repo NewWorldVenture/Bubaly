@@ -16,6 +16,7 @@ import { validateTwilioSignature } from '@/lib/guardian/twilio';
 import { twilioSignedUrlCandidates } from '@/lib/server/twilio-ingress';
 import { readBoundedRequestFormData } from '@/lib/server/bounded-request-body';
 import { resolveFamilyByNumberResult, getOrCreateChannelResult, routeInboundToPlanner } from '@/lib/contact-center/server';
+import { routeMemberBotMessage } from '@/lib/contact-center/member-bots';
 import { captureInboundWithUrgency, attemptUrgentDelivery } from '@/lib/contact-center/urgent-delivery';
 import { runConcierge } from '@/lib/contact-center/concierge';
 import { autoReplyText, classifyIntent, summarizeInbound } from '@/lib/contact-center/routing';
@@ -103,6 +104,12 @@ export async function POST(req: NextRequest) {
       ]);
     }
   } catch { return new NextResponse('Intake temporarily unavailable', { status: 503 }); }
+  // A member bot's own number goes to that member's private inbox, never the family's.
+  if (to && !ingress && !legacyReply && !legacyUrgent) {
+    const member = await routeMemberBotMessage(admin, { channel: 'sms', to, from, body, providerRef: sid });
+    if (member.kind === 'error') return new NextResponse('Routing temporarily unavailable', { status: 503 });
+    if (member.kind !== 'none') return xml('');
+  }
   const routed = to ? await resolveFamilyByNumberResult(admin, to) : { familyId: null, error: null };
   if (routed.error) {
     console.error('[contact-center] SMS routing read failed', routed.error);
