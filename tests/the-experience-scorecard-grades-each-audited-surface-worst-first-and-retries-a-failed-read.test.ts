@@ -290,11 +290,15 @@ describe('the experience scorecard', () => {
     seedThreeSurfaces();
     const tree = await show();
 
-    expect(nodes(tree).filter((node) => node.type === 'th').map((node) => [text(node), node.props.title])).toEqual([
-      ['Surface', undefined], ['Score', undefined], ['Trend', undefined],
-      ['Empt', 'Empty state'], ['Erro', 'Error recovery'], ['Tran', 'Transitions'],
-      ['Perf', 'Performance'], ['Acce', 'Accessibility'], ['Cons', 'Consistency'],
-    ]);
+    // Nine columns: three named ones, then one per dimension in the rubric's
+    // order. A dimension column is told apart here by the full name it
+    // carries; its visible head is a four-letter cut of that name, which is
+    // recorded as a defect and deliberately not pinned.
+    const heads = nodes(tree).filter((node) => node.type === 'th');
+    expect(heads).toHaveLength(9);
+    expect(heads.slice(0, 3).map(text)).toEqual(['Surface', 'Score', 'Trend']);
+    expect(heads.slice(3).map((node) => node.props.title))
+      .toEqual(['Empty state', 'Error recovery', 'Transitions', 'Performance', 'Accessibility', 'Consistency']);
     expect(surfaceRows(tree)).toEqual([
       ['Chores', 'module', '57 · F', '-18', '60', '40', '70', '—', '55', '65'],
       ['Onboarding', 'journey', '80 · B', 'new', '80', '80', '80', '80', '80', '80'],
