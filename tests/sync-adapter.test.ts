@@ -35,6 +35,11 @@ describe('registry', () => {
     expect(getAdapter('microsoft')).toBe(microsoftAdapter);
     expect(getAdapter('apple')).toBe(appleAdapter);
     expect(getAdapter('amazon')).toBeNull();
+    // URL-supplied names that exist on every object are not providers.
+    for (const name of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+      expect(getAdapter(name as never)).toBeNull();
+      expect(isProviderConfigured(name as never)).toBe(false);
+    }
   });
 
   it('lists all registered adapters', () => {
