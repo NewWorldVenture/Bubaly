@@ -10,12 +10,10 @@
 // yet (MeetYourBot sets it up). Remembered per browser once met or dismissed,
 // and the bot's name is kept for the session so the bot server is asked once.
 import { useCallback, useEffect, useState } from 'react';
-import { X } from 'lucide-react';
 import { BubalyConversation } from '@/components/bubaly-bot/conversation';
 import { MeetYourBot } from '@/components/bubaly-bot/meet-your-bot';
 import { DEFAULT_PERSONALIZATION } from '@/lib/bots/personalization';
 import type { BubalyEngine } from '@/lib/bubaly-bot/types';
-import { useTranslations } from '@/components/i18n/locale-provider';
 import { HOME_COMPOSER_ATTR } from './ask';
 
 const MET_KEY = 'bubaly.home.metBot.v1';
@@ -46,7 +44,6 @@ export function HeroConversation({
   memberName: string | null;
   suggestions: { label: string; prompt: string }[];
 }) {
-  const t = useTranslations();
   const [botName, setBotName] = useState<string | null>(null);
   const [meet, setMeet] = useState<MeetState>(engine === 'personal' ? 'checking' : 'hidden');
 
@@ -91,26 +88,12 @@ export function HeroConversation({
     setMeet('hidden');
   }, []);
 
-  const dismiss = useCallback(() => {
-    writeStorage('local', MET_KEY, '1');
-    setMeet('hidden');
-  }, []);
-
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      {meet === 'show' && (
-        <div className="relative animate-fade-in rounded-3xl border border-brand/25 bg-surface/60 p-4 shadow-glow sm:p-5">
-          <button
-            type="button"
-            onClick={dismiss}
-            className="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-full text-muted transition hover:bg-elevated hover:text-fg focus-ring coarse:min-h-11 coarse:min-w-11"
-            aria-label={t('bubalyHome.meet.notNow')}
-          >
-            <X className="h-4 w-4" aria-hidden />
-          </button>
-          <MeetYourBot memberName={memberName} onReady={onReady} />
-        </div>
-      )}
+      {/* The meeting card is a card of its own with its own "Later", so it is
+          not wrapped in a second card with a second close button. "Later"
+          is remembered by MeetYourBot, which then draws nothing. */}
+      {meet === 'show' && <MeetYourBot memberName={memberName} onReady={onReady} className="animate-fade-in" />}
       <div {...{ [HOME_COMPOSER_ATTR]: '' }} className="min-w-0">
         <BubalyConversation
           engine={engine}

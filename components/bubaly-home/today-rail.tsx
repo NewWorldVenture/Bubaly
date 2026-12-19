@@ -72,10 +72,11 @@ export async function TodayRail({
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
                       <span className="shrink-0 text-xs font-semibold tabular-nums text-brand-text">{item.timeLabel}</span>
-                      <span className="min-w-0 truncate text-sm font-semibold">{item.title}</span>
+                      {/* Two lines before an ellipsis: a narrow rail would cut most titles after a word. */}
+                      <span className="line-clamp-2 min-w-0 break-words text-sm font-semibold">{item.title}</span>
                     </span>
                     {sub && (
-                      <span className={cn('block truncate text-xs',
+                      <span className={cn('line-clamp-2 block break-words text-xs',
                         item.severity === 'urgent' ? 'font-semibold text-rose-400' : item.severity === 'warn' ? 'font-semibold text-amber-500' : 'text-muted')}>
                         {sub}
                       </span>
@@ -101,8 +102,12 @@ export async function TodayRail({
                 <li key={item.key}>
                   <Link href={item.href} className="flex min-h-11 items-center gap-3 rounded-xl py-1 pr-2 transition hover:bg-elevated/60 focus-ring">
                     <span className={cn('h-4 w-4 shrink-0 rounded-full border-2', item.overdue ? 'border-rose-400/70' : 'border-emerald-400/60')} aria-hidden />
-                    <span className="min-w-0 flex-1 truncate text-sm">{item.title}</span>
-                    <span className={cn('shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold', item.overdue ? 'bg-rose-500/15 text-rose-400' : 'bg-amber-500/15 text-amber-500')}>{item.reason}</span>
+                    {/* The title gets the row's width and the due badge sits under it,
+                        so a narrow rail does not cut the title to a few letters. */}
+                    <span className="min-w-0 flex-1">
+                      <span className="line-clamp-2 block break-words text-sm">{item.title}</span>
+                      <span className={cn('mt-0.5 inline-block rounded-md px-1.5 py-0.5 text-xs font-semibold', item.overdue ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400')}>{item.reason}</span>
+                    </span>
                     {who && <Avatar name={who.name} color={who.color} size={22} className="shrink-0" />}
                   </Link>
                 </li>

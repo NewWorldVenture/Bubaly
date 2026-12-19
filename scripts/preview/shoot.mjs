@@ -69,13 +69,17 @@ function screensPlugin(files) {
 function mocksPlugin() {
   const mocks = new Map([
     [join(repo, 'components/app/app-context.tsx'), join(here, 'harness/shims/app-context.tsx')],
+    // Server actions the signed-in shell calls on mount or on a click.
+    [join(repo, 'app/(app)/actions.ts'), join(here, 'harness/shims/app-actions.ts')],
+    [join(repo, 'app/(app)/dashboard/navigation-actions.ts'), join(here, 'harness/shims/navigation-actions.ts')],
   ]);
+  const mockedNames = ['app-context', 'actions'];
   return {
     name: 'preview-mocks',
     enforce: 'pre',
     async resolveId(source, importer, options) {
       if (!importer || [...mocks.values()].includes(importer)) return null;
-      if (!source.includes('app-context')) return null;
+      if (!mockedNames.some((name) => source.includes(name))) return null;
       const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
       return resolved && mocks.has(resolved.id) ? mocks.get(resolved.id) : null;
     },
@@ -127,6 +131,7 @@ async function bundle(outDir, files) {
         { find: /^next\/dynamic$/, replacement: shim('next-dynamic.tsx') },
         { find: /^next\/image$/, replacement: shim('next-image.tsx') },
         { find: /^server-only$/, replacement: shim('empty.ts') },
+        { find: /^next\/headers$/, replacement: shim('next-headers.ts') },
         // Server helpers that client modules import but never call here.
         { find: /^(node:)?crypto$/, replacement: shim('node/crypto.ts') },
         { find: /^(node:)?path$/, replacement: shim('node/path.ts') },

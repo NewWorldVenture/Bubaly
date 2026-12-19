@@ -25,8 +25,11 @@ export type BubalyHeroProps = {
 export function BubalyHero({ greeting, statusLine, engine, engineLabel, memberName, suggestions, chips, className }: BubalyHeroProps) {
   return (
     <section aria-labelledby="bubaly-home-greeting" className={cn('relative isolate min-w-0', className)}>
-      {/* Soft light behind the orb; decorative, and still under reduced motion. */}
-      <div aria-hidden className="ai-hero-glow pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[26rem] opacity-90" />
+      {/* Soft light behind the orb; decorative, and still under reduced motion.
+          It reaches into the page's side padding (0.75rem at least, so nothing
+          scrolls sideways) and fades out before its own edges, so a narrow
+          column never shows the box's straight sides. */}
+      <div aria-hidden className="ai-hero-glow pointer-events-none absolute -inset-x-3 -top-24 -z-10 h-[26rem] opacity-90 [mask-image:radial-gradient(farthest-side_at_50%_0%,#000_45%,transparent)]" />
       <div className="flex flex-col items-center text-center">
         <div className="ai-orb h-16 w-16 sm:h-20 sm:w-20" aria-hidden>
           <Sparkles className="h-7 w-7 text-brand-text sm:h-8 sm:w-8" />

@@ -420,8 +420,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <RoleDensity />
     <div className="min-h-dvh bg-bg text-fg lg:flex">
       <SkipLink />
-      {/* Desktop sidebar — global nav, or the Marketplace rail on /marketplace */}
-      <aside className="hidden w-sidebar shrink-0 flex-col border-r border-border/60 bg-surface/30 lg:flex">
+      {/* Desktop sidebar — global nav, or the Marketplace rail on /marketplace.
+          Sticky and one screen tall, so it stays put while a long page
+          scrolls; its nav scrolls inside it. */}
+      <aside className="hidden w-sidebar shrink-0 flex-col border-r border-border/60 bg-surface/30 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:self-start">
         <div className="px-5 py-5 xl:px-7 xl:py-7">
           <Logo href="/home" markVariant="home" />
         </div>

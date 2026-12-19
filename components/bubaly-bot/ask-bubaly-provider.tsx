@@ -254,7 +254,9 @@ function AskBubalySheet({ sheetRef: ref, engine, open, prompt, opening, onClose 
           </IntentLink>
         </div>
 
-        <div className="flex min-h-0 flex-1 flex-col border-t border-border/60">
+        {/* Side and bottom padding to match the header: the thread and the
+            composer would otherwise run into the sheet's edges. */}
+        <div className="flex min-h-0 flex-1 flex-col border-t border-border/60 px-4 pb-3 lg:px-5 lg:pb-5">
           <BubalyConversation
             engine={engine}
             variant="sheet"
