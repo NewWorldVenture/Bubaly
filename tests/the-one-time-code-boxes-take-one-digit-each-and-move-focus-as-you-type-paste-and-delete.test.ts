@@ -112,6 +112,18 @@ describe('the one-time-code boxes', () => {
     expect(f.state.focused).toBe(3);
   });
 
+  it('CONTROL-8B4C0C14B72F a digit typed into a box past the first empty one lands in the first empty box and focus moves to the box after it', () => {
+    const f = field('12');
+    f.type(5, '7');
+    expect(f.state.value).toBe('127');
+    expect(f.shown()).toBe('1|2|7|||');
+    // Focus follows the digit to box 4, not to box 6 past two empty boxes.
+    expect(f.state.focused).toBe(3);
+    f.type(4, '0');
+    expect(f.shown()).toBe('1|2|7|0||');
+    expect(f.state.focused).toBe(4);
+  });
+
   it('CONTROL-8B4C0C14B72F the sixth digit completes the code once and keeps focus on the last box', () => {
     const f = field('80531');
     f.type(6, '2');
