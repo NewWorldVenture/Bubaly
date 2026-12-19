@@ -226,4 +226,31 @@ describe('the notification bell', () => {
     expect(h.calls).toHaveLength(2);
     expect(badge(render(h.hooks, createElement(NotificationBell)))).toBe('');
   });
+
+  it.each(['teen', 'child', 'caregiver', 'guest'])('CONTROL-1123DB6C29D2 a %s is not badged for a shared family notice only a manager can mark read', async (role) => {
+    // Mark-read and Mark all read touch a family-wide row (user_id NULL) only
+    // for a manager (notifications-module.tsx `readableRows`). Counting it for
+    // anyone else is a badge they can never clear.
+    Object.assign(h.app, { role });
+    db.seed('notifications', [notice({ user_id: null }), notice({ user_id: null, type: 'medication' })]);
+    const shared = await shown();
+    expect(badge(shared)).toBe('');
+    expect(bell(shared).props['aria-label']).toBe('Notifications — all caught up');
+
+    // Their own notices still count.
+    db.seed('notifications', [notice()]);
+    h.channels[0].fire();
+    await settle();
+    const own = render(h.hooks, createElement(NotificationBell));
+    expect(badge(own)).toBe('1');
+    expect(bell(own).props['aria-label']).toBe('Notifications — 1 update waiting');
+  });
+
+  it.each(['parent', 'adult'])('CONTROL-1123DB6C29D2 a manager (%s) is still badged for a shared family notice, which is theirs to clear', async (role) => {
+    Object.assign(h.app, { role });
+    db.seed('notifications', [notice({ user_id: null }), notice()]);
+    const tree = await shown();
+    expect(badge(tree)).toBe('2');
+    expect(bell(tree).props['aria-label']).toBe('Notifications — 2 updates waiting');
+  });
 });
