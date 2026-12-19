@@ -9,6 +9,7 @@ import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createChiefOfStaff, type DecideResult, type RequestResult } from './chief-of-staff';
 import { defaultFamilyBotEngine, type BotEngine } from './engine';
+import { familyBotEngineFor } from './runtime-family-server';
 import { createSpecialistDesk, type DeskCaller } from './specialist-desk-runner';
 import { runSpecialistForFamily } from './specialists/server';
 import { SupabaseFamilyOsStore } from './supabase-store';
@@ -50,7 +51,10 @@ export async function askChiefOfStaff(
 ): Promise<FamilyOsAnswer<RequestResult>> {
   const gate = await familyOsGate(db, caller.familyId);
   if (!gate.on) return { ok: false, reason: gate.reason };
-  const cos = await chiefOfStaff(db, engine, session ? { ...session, familyId: caller.familyId, memberId: caller.memberId } : undefined);
+  // With no engine given, the signed-in caller's own account decides whether
+  // Bubaly_Bot's runtime reads the request (./runtime-family-server).
+  const reader = engine ?? (session ? await familyBotEngineFor(session.userId) : undefined);
+  const cos = await chiefOfStaff(db, reader, session ? { ...session, familyId: caller.familyId, memberId: caller.memberId } : undefined);
   return { ok: true, result: await cos.handleRequest({ familyId: caller.familyId, requestedBy: caller.memberId, text }) };
 }
 

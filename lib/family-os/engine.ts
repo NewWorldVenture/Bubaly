@@ -11,10 +11,10 @@
 //   - MockBotEngine: deterministic, offline, used by tests and the demo and
 //     whenever the runtime is not configured. It understands a small set of
 //     scheduling phrasings and says so in its `kind`.
-//   - The runtime engine (roadmap phase 2) sends the same request over the
-//     signed bubaly.com → Bubaly_Bot bridge (lib/bubaly-runtime) and returns
-//     the runtime's structured answer. It is not built yet, so
-//     `defaultFamilyBotEngine` always returns the mock today.
+//   - The runtime engine (./runtime-family-engine) sends the same request over
+//     the signed bubaly.com → Bubaly_Bot bridge (lib/bubaly-runtime, action
+//     `propose`). ./runtime-family-server picks it per signed-in caller;
+//     `defaultFamilyBotEngine` is the offline engine used everywhere else.
 
 import { addDaysToDayKey, dayKeyInTz } from '@/lib/services/scope';
 
@@ -112,7 +112,7 @@ export class MockBotEngine implements BotEngine {
   }
 }
 
-/** Today there is only the mock. The runtime engine replaces it once the bridge carries interpret requests (roadmap phase 2). */
+/** The offline engine. The runtime engine is chosen per caller in ./runtime-family-server. */
 export function defaultFamilyBotEngine(): BotEngine {
   return new MockBotEngine();
 }
