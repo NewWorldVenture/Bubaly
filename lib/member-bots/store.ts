@@ -8,6 +8,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { MemberRole } from '@/lib/constants/roles';
 import { ROLE_ORDER } from '@/lib/constants/roles';
+import { settleAll } from '@/lib/supabase/settle';
 import {
   BOT_AVATARS, BOT_COLORS, BOT_FOCUS_AREAS, BOT_SHAPES, BOT_TONES, ROLE_LEVEL_DEFAULT, defaultBotName, isPermissionLevel,
   type BotAvatar, type BotColor, type BotFocusArea, type BotShape, type BotTone,
@@ -80,7 +81,9 @@ function toMember(row: Row): FamilyMemberSummary | null {
  * no member is ever listed without one.
  */
 export async function listFamilyBots(db: Db, familyId: string): Promise<Array<{ member: FamilyMemberSummary; bot: MemberBotRecord }>> {
-  const [members, bots] = await Promise.all([
+  // Settled, so a read that never completed is answered as the error below
+  // rather than rejecting the pair.
+  const [members, bots] = await settleAll([
     db.from('family_members').select('id, family_id, display_name, role, user_id, color, is_active')
       .eq('family_id', familyId).eq('is_active', true).order('created_at'),
     db.from('family_os_member_bots').select(BOT_COLUMNS).eq('family_id', familyId),
@@ -178,9 +181,11 @@ export async function retireMemberBot(db: Db, familyId: string, memberId: string
 }
 
 /**
- * Delete a stored bot picture. Best effort: a picture left behind is only
- * readable by the family it belongs to, so a failed delete never blocks the
- * step that asked for it. Paths that are not this member's are never touched.
+ * Delete a stored bot picture. Best effort, and always after the bot row has
+ * stopped naming it: the bucket is private with no member policies, and a link
+ * is only ever signed for the path a bot row names, so a picture left behind
+ * opens for nobody. A failed delete never blocks the step that asked for it.
+ * Paths that are not this member's are never touched.
  */
 export async function removeBotImage(db: Db, familyId: string, memberId: string, path: unknown): Promise<void> {
   if (!isBotImagePath(path, familyId, memberId)) return;

@@ -151,6 +151,7 @@ source allocations are not evidence that production applied any migration.
 | 0527 proposed, held | `0527_a_post_on_the_idea_board_is_the_callers_own.sql` | `a_feedback_comment_is_the_callers_own()` and `a_feedback_idea_starts_as_the_callers_own()`, BEFORE INSERT on `feedback_comments` and `feedback_ideas`: a signed-in caller posts no team reply, a new idea starts under review with no note, pin, counts or tracker link, `author_name` is the caller's own, and an author files no more than five ideas a minute or twenty a day on the database's clock. CALHUB-O1 and CALHUB-O5; requested on #771 (comment 6421813855), not yet confirmed. |
 | 0528 proposed, held | `0528_a_budget_drift_signal_is_a_parents_or_adults.sql` | A RESTRICTIVE SELECT and `a_budget_drift_signal_is_written_by_a_parent_or_adult()` (BEFORE INSERT, UPDATE and DELETE) on `family_signals`: a budget-drift signal is read and written only by a parent or adult. OPSD-O05; requested on #771 (comment 6422105432), not yet confirmed. |
 | 0529 proposed, held | `0529_the_households_day_is_written_by_a_parent_or_adult.sql` | `a_household_day_is_written_by_a_parent_or_adult()`, BEFORE INSERT, UPDATE and DELETE on `family_operating_index`, `reasoning_snapshots` and `workload_snapshots`: only a parent or adult writes the household's day. OPSD-O06 and COORD-O01; requested on #771 (comment 6422372306), not yet confirmed. |
+| 20261218162646 applied | `20261218162646_helper_passes.sql` | 2026-12-18, helper passes (babysitter, grandparent, tutor, house sitter). **Applied to production 2026-12-18** on the owner's yes as version `20261218162646` (`helper_passes`), the same version as this file (renamed from 20261218160000, which the guardian contacts migration also used); the security advisor shows nothing on these tables. Three new tables, nothing existing changed: `helper_passes` (read, created and edited by `can_manage_family`; no client delete, a parent revokes), `helper_pass_events` (server-written log; managers read) and `helper_pass_questions` (server-filed; managers read and answer). RLS on all three, anon revoked. Guard triggers for client callers raise 42501: the author and the server-only marks are pinned on insert; family, kind, start, author, token hash, `last_opened_at` and `ended_by_helper_at` are frozen; a revoke is one-way and stamped now() and the caller's; a revoked pass is frozen; the window stays within the kind's ceiling (24 hours, 14 days, 4 hours, 30 days, as `TEMPLATE_SPECS.maxMinutes`); covered members are active members of the same family; a question's answer alone is written, stamped with the caller. Ships with the `/h/<token>` server routes and the helper screens (`lib/helpers/`), which read and write these tables with the service role; apply this before those routes go live. Probe `helper-passes-check.sql`; static test `tests/a-helper-pass-is-a-parents-to-make.test.ts`. |
 
 Held files remain in `supabase/reserved/`; normal migration replay and
 `supabase db push` do not load them. Reserved gaps must be fulfilled by their
@@ -6776,7 +6777,9 @@ behavior. Neither is production compatibility evidence.
 prerequisites, then test a31st-day bill through February and back to March31
 using synthetic data in the designated acceptance environment.
 
-### `20261218150000` — the family OS runs behind a family switch — unapplied
+### `20261218150000` — the family OS runs behind a family switch — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger `20261218155115`). Its member trigger body, `family_os_keep_members_in_family()`, was re-applied in the jsonb form this file now carries on 2026-12-18 at about 18:32 UTC (ledger name `family_os_keep_members_in_family_reads_jsonb`); it checks the same columns on the same five tables. The pre-change definitions are saved in `family_os_restore_20261218`.
 
 `20261218150000_family_os_runs_behind_a_family_switch.sql` (roadmap phase 1 of
 `docs/architecture/family-os-bubaly-bot.md`). Adds seven tables for Bubaly, the
@@ -6798,7 +6801,7 @@ local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
 
-### `20261218174500` — every member gets a personal bot — unapplied
+### `20261218174500` — every member gets a personal bot — applied 2026-12-18 (live version `20261218202258`)
 
 `20261218174500_every_member_gets_a_personal_bot.sql`, on top of
 `20261218150000`. Adds to `family_os_member_bots` what the member sets up
@@ -6811,11 +6814,22 @@ retires it (paused, no busy-time sharing, real addresses in
 `member_bot_identities` released when that table exists) when they leave,
 brings it back when they return, and clamps it when their role changes. A
 backfill gives every active member a bot and retires the bots of inactive
-ones. Additive only: columns, constraints, functions and triggers. Probe:
+ones. It also adds `shape`, `color` and `image_path`, makes the
+`member_id` foreign key cascade on update, and creates the private
+`member-bot-avatars` bucket (WebP, 512 KB, no storage policies). Probe:
 `docs/audit/every-member-gets-a-personal-bot-check.sql` (passes on the local
 harness with 20261218150000 applied first).
 
-### `20261218190000` — linked families plan together — unapplied
+Applied live on 2026-12-18 on the owner's yes, after a restore point
+(schema `restore_member_bots_20261218`: the bot table, which held 0 rows, and
+its constraint and trigger list). Checked after: 553 bots for 553 active
+members, none missing, none retired; the bucket is private with no policies;
+both triggers are in place.
+
+### `20261218155756` — linked families plan together — applied 2026-12-18
+
+Applied live on 2026-12-18 at 15:57 UTC (ledger version `20261218155756`, name `linked_families_plan_together`) on the owner's yes. The repo file carries the ledger version so it does not share `20261218190000` with the bots-talk migration. Checked after: all ten tables present, row security on, one read policy each, guard triggers in place, no rows. `20261218160155_family_os_named_helper_is_private` followed at 16:01 UTC on the owner's yes: it moves `family_os_is_named` into the `family_os_private` schema so it is not callable over the API, and the three policies that use it are unchanged.
+
 
 `20261218190000_linked_families_plan_together.sql` (storage for
 `lib/family-os/kin`, after `20261218150000`, whose
@@ -6848,3 +6862,55 @@ outside-guest, link, received-invite, care-grant, check-in or notice read rules
 is loosened). Nothing links any family or turns anything on: every table starts
 empty, a link needs a manager's yes on both sides through the app, and the
 family OS itself stays behind `family_os_settings.enabled`.
+
+### `20261218190000` — family OS bots talk only through the Chief of Staff — applied 2026-12-18
+
+Applied live on 2026-12-18 at about 19:42 UTC (ledger name `family_os_bots_talk_only_through_the_chief_of_staff`), on the owner's yes and after the restore point `family_os_restore_20261218`. Row security, the one read policy, the trigger and the write revoke were confirmed afterwards.
+
+`20261218190000_family_os_bots_talk_only_through_the_chief_of_staff.sql`
+(roadmap phase 2 of `docs/architecture/family-os-bubaly-bot.md`, §2a). Needs
+`20261218150000` first. Adds `family_os_messages`, the family hub's message
+path: each row names one member (whose bot it is) and one of four edges,
+`member_to_bot`, `bot_to_member`, `bot_to_chief` or `chief_to_bot`, so a
+bot-to-bot message cannot be stored. A trigger refuses a row naming another
+family's member or workflow and refuses any change after a message is sent.
+Members only read: their own talk with their bot is theirs alone; what passes
+between their bot and the Chief of Staff is also read by the family's
+managers. Every write is the server's, through the service role. Additive only.
+Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql`
+(passes on the local harness, and fails when the trigger, the edge check or
+the write revoke is removed; a negative control widens the read rule).
+
+### `20261218200000` — family OS Chief of Staff hands requests to specialists — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger name `family_os_chief_of_staff_hands_requests_to_specialists`), with the restore point `family_os_restore_20261218` saved first. Both checks were confirmed afterwards.
+
+`20261218200000_family_os_chief_of_staff_hands_requests_to_specialists.sql`
+(roadmap phase 3 of `docs/architecture/family-os-bubaly-bot.md`). Needs
+`20261218150000` first. Widens two checks on `family_os_workflows`: the kind
+may also be `specialist_request` (a request that is not a family event, handed
+to the specialist agents), and the state may also be `answered`. The existing
+kinds and states stay valid, so rows already saved are untouched. Additive only.
+Probe: `docs/audit/family-os-chief-of-staff-hands-requests-to-specialists-check.sql`
+(passes on the local harness, and fails when the kind check is widened to an
+unknown kind).
+
+### `20261218184500` — a digital twin remembers only what its person may see — unapplied
+
+`20261218184500_a_twin_remembers_only_what_its_person_may_see.sql` (spec
+section 9, digital twin memory). **Not applied**; the owner applies it in the
+normal manual release. New table `member_memories`: family, private and
+guardians scopes, the spec's ten memory categories, consent state (an agent's
+memory always starts as a proposal), confidence, source, expiry, corrections by
+`supersedes_id`, an `agent_ids` allow-list, and `extensions.vector(384)`
+embeddings with an HNSW cosine index (needs pgvector, which production already
+has in the `extensions` schema). RLS through `may_read_member_memory`,
+`may_change_member_memory` and `may_add_member_memory`: a parent does not read
+another adult's or a teen's private memory, and a child's personal memory is
+the guardians' too. A trigger keeps family, owner, source and author in place
+and refuses an agent row born confirmed. `match_member_memories` is security
+invoker (RLS decides what it returns) and ranks within one family and one
+embedding model; `touch_member_memories` stamps recall. Additive only: nothing
+existing changes. Timestamp-named, like the other family OS migrations, so it
+takes no legacy number another change is waiting for (`0487` stays the card
+hold's). Service: `lib/family-os/memory/`.

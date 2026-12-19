@@ -7,12 +7,14 @@ import { getTranslations } from '@/lib/i18n/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { runDecisionPipeline } from '@/lib/guardian/pipeline';
 import { buildInitialGreeting, buildVoicemailPrompt } from '@/lib/guardian/ai-screen';
+import { withRecordingNotice } from '@/lib/guardian/recording-notice';
 import {
   wrapTwiml, twimlSay, twimlGather, twimlRecord, twimlDial, twimlHangup,
   lookupCallerName,
 } from '@/lib/guardian/twilio';
 import { twilioRefusal, verifyTwilioRequest } from '@/lib/server/twilio-ingress';
 import { formatPhone } from '@/lib/guardian/phone';
+import { callCameFromMemberPhone } from '@/lib/guardian/handoff';
 import { detectScamFromText } from '@/lib/guardian/scam';
 import { claimGuardianCallback, isValidGuardianEventId, markGuardianCallbackProcessed, releaseGuardianCallback } from '@/lib/guardian/callbacks';
 import { readBoundedRequestFormData } from '@/lib/server/bounded-request-body';
@@ -41,6 +43,8 @@ export async function POST(req: NextRequest) {
   const callSid = params.CallSid ?? '';
   const from = params.From ?? null;
   const to = params.To ?? null;
+  // Set by Twilio on a forwarded call when the carrier passes it on.
+  const forwardedFrom = params.ForwardedFrom ?? null;
   const callStatus = params.CallStatus ?? '';
 
   if (!callSid || callStatus === 'completed') {
@@ -100,7 +104,7 @@ export async function POST(req: NextRequest) {
     return finish(wrapTwiml(
       twimlRecord({
         action: `${BASE_URL}/api/guardian/status/voicemail`,
-        text: 'Hello! Please leave a message and we’ll get back to you.',
+        text: withRecordingNotice('Hello! Please leave a message and we’ll get back to you.'),
         maxLength: 120,
       }),
     ));
@@ -228,6 +232,19 @@ export async function POST(req: NextRequest) {
     const memberPhone = (member as { phone?: string } | null)?.phone;
 
     await updateCommStatus(supabase, commId, 'handled');
+
+    // The member's own phone sent this call here (it forwards to the bot, or
+    // it forwarded the bot's own ring back unanswered). Dialling it again
+    // would loop the caller between the two, so take a message instead.
+    if (memberPhone && callCameFromMemberPhone({ from, to, forwardedFrom, memberPhone })) {
+      return finish(wrapTwiml(
+        twimlRecord({
+          action: `${BASE_URL}/api/guardian/status/voicemail?commId=${commId ?? ''}`,
+          text: buildVoicemailPrompt(profile, memberName),
+          maxLength: 120,
+        }),
+      ));
+    }
 
     if (memberPhone) {
       const callerDisplay = decision.contactName ?? formatPhone(from);

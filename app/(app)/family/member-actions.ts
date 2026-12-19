@@ -88,8 +88,9 @@ export async function removeFamilyMemberAction(input: { memberId: string }): Pro
   const giftClaims = await releaseRemovedMembersGiftClaims(service, familyId, target.id);
   // Their personal bot stops with them: paused, retired, no longer sharing
   // busy time, and (through the database trigger that fired on the removal)
-  // every address and number it had is released. Nothing of the bot is
-  // deleted, so a member brought back gets it back. The removal stands if
+  // every address and number it had is released. The bot's own picture is
+  // deleted; the rest of the bot is kept, so a member brought back gets it
+  // back. The removal stands if
   // this fails; the failure is logged and returned.
   const botRetired = await retireMemberBot(service, familyId, target.id);
   if (!botRetired) console.error('[family] removed member bot was not retired', { familyId, memberId: target.id });
@@ -264,6 +265,7 @@ export async function addFamilyMemberAction(input: {
     color: MEMBER_COLORS[Math.floor(Math.random() * MEMBER_COLORS.length)],
   }).select('id');
   if (error) return { ok: false, error: describeActionError(error, t('errors.thatChangeWasNotSaved')) };
+  if (wroteNoRows(rows)) return notSaved;
   const memberId = rows?.[0]?.id;
   if (!memberId) return notSaved;
 

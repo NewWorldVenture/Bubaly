@@ -249,7 +249,12 @@ export function TripCrudSection<T extends Row>({
                       if (f.type === 'textarea') return <Textarea id={id} value={val} onChange={(e) => set(e.target.value)} rows={2} placeholder={f.placeholder} />;
                       if (f.type === 'select') return (
                         <Select id={id} value={val} onChange={(e) => set(e.target.value)}>
-                          {!f.required && <option value="">—</option>}
+                          {/* A required list starts on a prompt it cannot return to: with
+                              no option for '' the browser shows the first one while the
+                              form holds '', and the save then calls the field blank. */}
+                          {f.required
+                            ? <option value="" disabled>{t('shared.select')}</option>
+                            : <option value="">—</option>}
                           {f.options?.map((o) => <option key={o.value} value={o.value}>{tripLabel(t, o.label)}</option>)}
                         </Select>
                       );

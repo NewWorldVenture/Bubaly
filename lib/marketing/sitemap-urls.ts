@@ -40,6 +40,7 @@ export const DISALLOWED_PREFIXES = [
   '/admin',
   '/api',
   '/auth',
+  '/bot-setup',
   '/capture',
   '/dashboard',
   '/display',

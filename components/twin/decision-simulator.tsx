@@ -8,6 +8,8 @@ import { simulateDecisionAction, type SimFormInput } from '@/app/(app)/dashboard
 import type { SimResult, Verdict } from '@/lib/twin/simulate';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useFamilyClock } from '@/components/i18n/use-format';
+import { datetimeLocalToInstant } from '@/lib/time/datetime-local';
 
 type Member = { id: string; display_name: string };
 
@@ -28,6 +30,7 @@ const SEV_ICON = {
 export function DecisionSimulator({ members, budgetCategories }: { members: Member[]; budgetCategories: string[] }) {
   const t = useTranslations();
   const [tab, setTab] = useState<'commitment' | 'spend'>('commitment');
+  const clock = useFamilyClock();
   const [result, setResult] = useState<SimResult | null>(null);
   const [pending, start] = useTransition();
 
@@ -48,7 +51,10 @@ export function DecisionSimulator({ members, budgetCategories }: { members: Memb
     let input: SimFormInput;
     if (tab === 'commitment') {
       const member = members.find((m) => m.id === memberId);
-      const startsAt = day ? new Date(`${day}T${time}:00`).toISOString() : '';
+      // The day and time are a reading of the FAMILY's clock, which is the one
+      // the server simulates on — not the device's. A blank or impossible
+      // reading is no start at all, and the server asks for one.
+      const startsAt = datetimeLocalToInstant(`${day}T${time}`, clock.timeZone) ?? '';
       input = { kind: 'commitment', memberId, memberName: member?.display_name ?? 'They', title, startsAt, durationMin, weeks };
     } else {
       input = { kind: 'spend', category, amountDollars: parseFloat(amount) || 0, label };
@@ -161,7 +167,10 @@ export function DecisionSimulator({ members, budgetCategories }: { members: Memb
               ))}
             </ul>
           )}
-          {result.verdict === 'conflict' && (
+          {/* Only a clash with the calendar is marked `rearrange`: a blank field, an
+              unreadable schedule, a spend over budget or a run that never reached
+              the server is a "conflict" too, and the calendar is no help with any. */}
+          {result.verdict === 'conflict' && result.rearrange && (
             <a href="/dashboard/calendar" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-text hover:underline">
               {t('decisionSimulator.openTheCalendarToRearrange')} <ArrowRight className="h-3 w-3" />
             </a>

@@ -86,18 +86,22 @@ export const EXPORT_NOT_INCLUDED_TABLES: Readonly<Record<string, readonly string
   guardian: ['guardian_communications', 'guardian_contacts', 'guardian_member_profiles', 'guardian_routing_rules'],
   marketplace: ['marketplace_follows', 'marketplace_listings', 'marketplace_offers', 'marketplace_saved_searches', 'marketplace_saves', 'marketplace_stores'],
   wellbeing: ['family_signals', 'family_stress_signals', 'workload_snapshots'],
+  // A member bot's actions in the family chat and its per-conversation switch;
+  // the notes themselves are chat messages.
+  memberBots: ['family_chat_bot_actions', 'family_chat_bot_settings'],
   ai: [
     'agent_activity', 'ai_feedback', 'autopilot_suggestions', 'daily_insights', 'family_ai_recommendations',
     'family_digital_twin_profiles', 'family_knowledge_nodes', 'twin_simulations', 'voice_commands',
   ],
   // The family OS (Bubaly, the Chief of Staff, and each member's bot): a bot's
-  // settings and sharing consent. Its events are in the calendar section.
-  // The linked-family records (20261218190000: care grants and check-ins,
-  // notices) belong to this module too, but key their person by
-  // subject_member_id / asker_member_id / to_member_id rather than member_id,
-  // so the inventory test (which reads only `member_id` columns) does not
-  // accept them here; `familyOs` in notIncluded already covers them.
-  familyOs: ['family_os_member_bots'],
+  // settings and sharing consent, and the messages that passed between the
+  // member, their bot and the Chief of Staff. Its events are in the calendar
+  // section. The linked-family records (care grants and check-ins, notices)
+  // belong here too, but key their person by subject_member_id /
+  // asker_member_id / to_member_id rather than member_id, so the inventory
+  // test (which reads only `member_id` columns) does not accept them here;
+  // `familyOs` in notIncluded already covers them.
+  familyOs: ['family_os_member_bots', 'family_os_messages'],
 };
 
 /** The module names the export file carries as `notIncluded`, in file order. */

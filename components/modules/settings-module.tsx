@@ -151,11 +151,13 @@ export function SettingsModule({ referralConfig }: { referralConfig?: ReferralCo
     const previous = dashboardView;
     setDashboardView(view);
     setSavingDashboard(true);
-    const res = await setDefaultDashboardAction(view);
+    // A rejected action (the network dropped) is answered like a refusal. Left
+    // uncaught it kept the unsaved choice ticked and both buttons disabled.
+    const res = await setDefaultDashboardAction(view).catch(() => null);
     setSavingDashboard(false);
-    if (!res.ok) {
+    if (!res?.ok) {
       setDashboardView(previous);
-      return toastError(res.error ?? 'Could not update dashboard');
+      return toastError(res ? res.error ?? 'Could not update dashboard' : t('errors.thatChangeWasNotSaved'));
     }
     success(t('settingsModule.defaultDashboardUpdated'));
   }
@@ -166,10 +168,16 @@ export function SettingsModule({ referralConfig }: { referralConfig?: ReferralCo
     // user's saved values, so a submit here would wipe phone/avatar (see load effect).
     if (!profileLoaded) return;
     setSavingProfile(true);
-    const res = await updateMyProfileAction(profileForm);
+    // Caught for the same reason as the dashboard choice above: a rejected
+    // action left Save spinning for good, with nothing said.
+    const res = await updateMyProfileAction(profileForm).catch(() => null);
     setSavingProfile(false);
+    if (!res) return toastError(t('errors.thatChangeWasNotSaved'));
     if (!res.ok) return toastError(res.error ?? 'Could not update profile');
     success(t('settingsModule.profileUpdated'));
+    // The save also renames this user's member row (saveUserProfile), and the
+    // roster is state nothing else refreshes, so the Family tab kept the old name.
+    void refreshMembers();
   }
 
   async function saveFamilyName(e: React.FormEvent<HTMLFormElement>) {
@@ -184,6 +192,11 @@ export function SettingsModule({ referralConfig }: { referralConfig?: ReferralCo
     if (error) return toastError(describeDbError(error));
     if (wroteNoRows(rows)) return toastError(t('errors.thatChangeWasNotSaved'));
     success(t('settingsModule.familyNameUpdated'));
+    // `family` comes from the server layout and nothing here refreshes it, so
+    // the box fell back to the old name on returning to this tab and the
+    // sidebar kept it. Reloaded as the member saves below are; the URL hash
+    // keeps this tab open.
+    window.location.reload();
   }
 
   async function removeMember(memberId: string) {

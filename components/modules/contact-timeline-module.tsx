@@ -151,10 +151,17 @@ export function ContactTimelineModule({
       {/* Composer */}
       {composerOpen && (
         <form
-          action={(fd) => startTransition(async () => {
-            try { await logInteractionAction(fd); setComposerOpen(false); }
-            catch (err) { setActionError(err instanceof Error && err.message ? err.message : tr('globalError.somethingWentWrong')); }
-          })}
+          action={(fd) => {
+            // `required` lets a title of spaces through, and the action returns
+            // without saving one: closing the composer then looked like a save.
+            if (!String(fd.get('title') ?? '').trim()) { setActionError(tr('actions.aTitleIsRequired')); return; }
+            // An earlier attempt's reason must not outlive the attempt that works.
+            setActionError(null);
+            startTransition(async () => {
+              try { await logInteractionAction(fd); setComposerOpen(false); }
+              catch (err) { setActionError(err instanceof Error && err.message ? err.message : tr('globalError.somethingWentWrong')); }
+            });
+          }}
           className="mt-4 rounded-2xl border border-brand/30 bg-brand/[0.05] p-4"
         >
           <input type="hidden" name="contact_id" value={contact.id} />
@@ -255,9 +262,17 @@ function ReconnectDrafter({ contactId, name }: { contactId: string; name: string
   const draft = (t: Tone) => {
     setError(null);
     startTransition(async () => {
-      const res = await draftReconnectMessageAction(contactId, t);
-      if (res.ok) { setMessage(res.message); setOpen(true); }
-      else { setError(res.error); setOpen(true); }
+      // The action answers a refusal as `{ ok: false }`, but the request itself
+      // can fail (offline, a dropped connection). Uncaught, that throw left the
+      // transition and replaced the whole page with the route's error screen.
+      try {
+        const res = await draftReconnectMessageAction(contactId, t);
+        if (res.ok) { setMessage(res.message); setOpen(true); }
+        else { setError(res.error); setOpen(true); }
+      } catch {
+        setError(tr('actions.couldNotDraftAMessage'));
+        setOpen(true);
+      }
     });
   };
 

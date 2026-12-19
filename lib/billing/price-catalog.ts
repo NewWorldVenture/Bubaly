@@ -1,5 +1,6 @@
 import type Stripe from 'stripe';
 import FAMILY_PRICES from '@/lib/constants/family-prices.json';
+import { PLUS_ANNUAL_CENTS, PLUS_MONTHLY_CENTS } from '@/lib/constants/plans';
 
 export type CanonicalStripePlan = 'basic_monthly' | 'basic_annual' | 'plus_monthly' | 'plus_annual';
 export type StripePlanKey = CanonicalStripePlan | 'family_monthly' | 'family_annual';
@@ -8,8 +9,10 @@ export type PaidPlanSlug = 'basic' | 'basic_annual' | 'plus' | 'plus_annual';
 const PLAN_PRICES = {
   basic_monthly: { amount: FAMILY_PRICES.basic.monthlyCents, interval: 'month', slug: 'basic' },
   basic_annual: { amount: FAMILY_PRICES.basic.annualCents, interval: 'year', slug: 'basic_annual' },
-  plus_monthly: { amount: FAMILY_PRICES.plus.monthlyCents, interval: 'month', slug: 'plus' },
-  plus_annual: { amount: FAMILY_PRICES.plus.annualCents, interval: 'year', slug: 'plus_annual' },
+  // PLUS_* follow the one-plan switch (lib/constants/single-plan.ts), so checkout
+  // only accepts a Stripe price that charges the amount the page shows.
+  plus_monthly: { amount: PLUS_MONTHLY_CENTS, interval: 'month', slug: 'plus' },
+  plus_annual: { amount: PLUS_ANNUAL_CENTS, interval: 'year', slug: 'plus_annual' },
 } as const;
 
 /** Validate untrusted request values before using a plan as an object key. */
