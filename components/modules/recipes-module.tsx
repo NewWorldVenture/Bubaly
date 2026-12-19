@@ -5,7 +5,7 @@ import { labelledGroup } from '@/lib/ui/a11y';
 import {
   ChefHat, Plus, Star, StarOff, Trash2, Edit2, Clock, Users,
   Search, Filter, Sparkles, ShoppingCart, Heart, ExternalLink, Vote,
-  BookOpen, Flame, X, Check, ChevronDown, ChevronUp,
+  BookOpen, Flame, X, Check, ChevronDown, ChevronUp, Link2,
 } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils/cn';
 import type { Tables } from '@/lib/database.types';
 import { useTranslations } from '@/components/i18n/locale-provider';
 import { safeWebLink } from '@/lib/utils/safe-link';
+import { RecipeLinkImport } from '@/components/modules/recipe-link-import';
 
 type Recipe = Tables<'family_recipes'>;
 
@@ -104,6 +105,7 @@ export function RecipesModule() {
   const [filterCategory, setFilterCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [addOpen, setAddOpen] = useState(false);
+  const [linkOpen, setLinkOpen] = useState(false);
   const [viewing, setViewing] = useState<Recipe | null>(null);
   const [editing, setEditing] = useState<Recipe | null>(null);
   const [servingsOverride, setServingsOverride] = useState<number | null>(null);
@@ -297,7 +299,7 @@ export function RecipesModule() {
         title={tr('recipes.familyRecipes')}
         description={tr('recipesModule.yourFamilySCookbookOrganized')}
         action={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-3 py-2 focus-within:ring-2 focus-within:ring-brand focus-within:ring-offset-2 focus-within:ring-offset-bg">
               <Search className="h-4 w-4 text-muted" />
               <input value={search} inputMode="search" enterKeyHint="search" onChange={(e) => setSearch(e.target.value)}
@@ -309,6 +311,7 @@ export function RecipesModule() {
             <a href="/dashboard/recipes/vote" className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated"><Vote className="h-4 w-4" /> {tr('recipes.vote')}</a>
             <a href="/dashboard/recipes/discover" className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm font-semibold hover:bg-elevated"><Search className="h-4 w-4" /> {tr('recipes.discover')}</a>
             <AiInsight kind="recipes" iconOnly />
+            <Button variant="outline" onClick={() => setLinkOpen(true)}><Link2 className="h-4 w-4" /> {tr('recipesModule.importFromLink')}</Button>
             <Button onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> {tr('recipes.addRecipe')}</Button>
           </div>
         }
@@ -573,6 +576,15 @@ export function RecipesModule() {
           userId={userId}
           onClose={() => { setAddOpen(false); setEditing(null); }}
           onSaved={() => { setAddOpen(false); setEditing(null); void refresh(); }}
+        />
+      )}
+
+      {/* Import from a link — preview first, then save (and optionally add to groceries) */}
+      {linkOpen && (
+        <RecipeLinkImport
+          onClose={() => setLinkOpen(false)}
+          onSaved={() => { void refresh(); }}
+          onAddToGroceries={(saved) => addToGrocery(saved)}
         />
       )}
 
