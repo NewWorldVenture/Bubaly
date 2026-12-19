@@ -175,7 +175,7 @@ export function HelperPassCreateForm({ kids, onCreated, onCancel }: {
           <legend className="mb-1.5 text-sm font-medium">{t('helpers.whichChildren')}</legend>
           <div className="flex flex-wrap gap-2">
             {kids.map((k) => (
-              <label key={k.id} className={cn('flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm',
+              <label key={k.id} className={cn('flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm',
                 picked.has(k.id) ? 'border-brand/50 bg-brand/10' : 'border-border bg-surface/40')}>
                 <input type="checkbox" checked={picked.has(k.id)} onChange={(e) => toggleKid(k.id, e.target.checked)} />
                 {k.name}
@@ -194,7 +194,7 @@ export function HelperPassCreateForm({ kids, onCreated, onCancel }: {
             const dropped = CHILD_SECTIONS.has(s) && childCount === 0;
             const checked = locked || (!dropped && sections.has(s));
             return (
-              <label key={s} className={cn('flex items-center gap-2 rounded-xl border border-border bg-surface/40 px-3 py-2 text-sm',
+              <label key={s} className={cn('flex min-h-[44px] items-center gap-2 rounded-xl border border-border bg-surface/40 px-3 py-2 text-sm',
                 dropped && 'cursor-not-allowed text-muted')}>
                 <input
                   type="checkbox"

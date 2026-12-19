@@ -162,8 +162,8 @@ function PassRow({ pass, now, onLink }: { pass: ManagedPass; now: Date; onLink: 
       )}
 
       {(pass.events.length > 0 || pass.questions.length > waiting.length) && (
-        <details className="mt-3">
-          <summary className="cursor-pointer text-xs font-semibold text-brand-text">{t('helpers.activity', { count: pass.events.length })}</summary>
+        <details className="mt-1">
+          <summary className="cursor-pointer py-3.5 text-xs font-semibold text-brand-text">{t('helpers.activity', { count: pass.events.length })}</summary>
           <ul className="mt-2 space-y-1.5 border-l border-border pl-3 text-xs">
             {pass.events.map((e) => (
               <li key={e.id} className={cn(e.kind === 'emergency' && 'font-semibold text-red-600 dark:text-red-400')}>
@@ -238,7 +238,7 @@ function AnswerBox({ question }: { question: ManagedPassQuestion }) {
           onChange={(e) => setAnswer(e.target.value.slice(0, 1000))}
           maxLength={1000}
           placeholder={t('helpers.yourAnswer')}
-          className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm focus:border-brand focus:outline-none"
+          className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm focus:border-brand focus:outline-none [@media(pointer:coarse)]:min-h-[44px]"
         />
         <Button type="submit" size="sm" loading={pending} disabled={!answer.trim()}>{t('helpers.sendAnswer')}</Button>
       </div>

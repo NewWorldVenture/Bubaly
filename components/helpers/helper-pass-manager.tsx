@@ -42,7 +42,7 @@ export function HelperPassManager({ kids, passes, nowIso }: { kids: { id: string
   const [creating, setCreating] = useState(passes.length === 0);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 [overflow-wrap:anywhere]">
       <section className="rounded-2xl border border-border bg-surface/30 p-4 text-sm sm:p-5">
         <p className="flex items-start gap-2 text-muted">
           <KeyRound className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-text" aria-hidden />

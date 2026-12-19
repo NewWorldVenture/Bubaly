@@ -129,7 +129,7 @@ export function HelperCardView({ token, card, initialQuestions, initialNotes }: 
   const kidsWithAllergies = card.children.filter((c) => (c.allergies?.length ?? 0) > 0);
 
   return (
-    <main className="mx-auto w-full max-w-xl space-y-4 px-3 pb-16 pt-4 sm:px-4">
+    <main className="mx-auto w-full max-w-xl space-y-4 px-3 pb-16 pt-4 [overflow-wrap:anywhere] sm:px-4">
       <header className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t('helpers.helperPass')}</p>
         <h1 className="text-xl font-bold leading-tight">
@@ -165,10 +165,10 @@ export function HelperCardView({ token, card, initialQuestions, initialNotes }: 
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{t('helpers.parents')}</p>
             <ul className="space-y-1.5">
               {e.parents.map((p, i) => (
-                <li key={`${p.name}-${i}`} className="flex items-center justify-between gap-2 text-sm">
+                <li key={`${p.name}-${i}`} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span className="min-w-0 truncate font-medium">{p.name}</span>
                   {p.phone
-                    ? <a href={telHref(p.phone)} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-brand-text"><Phone className="h-3.5 w-3.5" aria-hidden /> {p.phone}</a>
+                    ? <a href={telHref(p.phone)} className="inline-flex min-h-[44px] flex-shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-brand-text"><Phone className="h-3.5 w-3.5" aria-hidden /> {p.phone}</a>
                     : <span className="text-xs text-muted">{t('helpers.noPhoneOnFile')}</span>}
                 </li>
               ))}
@@ -180,13 +180,13 @@ export function HelperCardView({ token, card, initialQuestions, initialNotes }: 
             <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">{t('helpers.emergencyContacts')}</p>
             <ul className="space-y-1.5">
               {e.contacts.map((c, i) => (
-                <li key={`${c.name}-${i}`} className="flex items-center justify-between gap-2 text-sm">
+                <li key={`${c.name}-${i}`} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                   <span className="min-w-0">
                     <span className="font-medium">{c.name}</span>
                     {c.relationship && <span className="text-muted"> · {c.relationship}</span>}
                     {c.canPickup && <span className="ml-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">{t('helpers.canPickUp')}</span>}
                   </span>
-                  {c.phone && <a href={telHref(c.phone)} className="inline-flex flex-shrink-0 items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-brand-text"><Phone className="h-3.5 w-3.5" aria-hidden /> {c.phone}</a>}
+                  {c.phone && <a href={telHref(c.phone)} className="inline-flex min-h-[44px] flex-shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-surface px-3 py-1.5 font-semibold text-brand-text"><Phone className="h-3.5 w-3.5" aria-hidden /> {c.phone}</a>}
                 </li>
               ))}
             </ul>
@@ -530,7 +530,7 @@ function ShiftLog({ t, post, notes, fmtTime, onSaved }: {
           onChange={(e) => setText(e.target.value.slice(0, 500))}
           maxLength={500}
           placeholder={t('helpers.shiftLogPlaceholder')}
-          className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-base focus:border-brand focus:outline-none"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-surface px-3 py-2 text-base focus:border-brand focus:outline-none"
         />
         <Button type="submit" loading={saving} disabled={!text.trim()}>{t('helpers.addNote')}</Button>
       </form>
@@ -567,7 +567,7 @@ function EndShift({ t, post, onEnded }: { t: T; post: Post; onEnded: () => void 
         <div className="space-y-3">
           <p className="text-sm font-semibold">{t('helpers.endConfirmTitle')}</p>
           <p className="text-xs text-muted">{t('helpers.endConfirmBody')}</p>
-          <div className="flex justify-center gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Button type="button" variant="ghost" onClick={() => setConfirming(false)} disabled={ending}>{t('helpers.keepItOpen')}</Button>
             <Button type="button" variant="danger" onClick={end} disabled={ending}>
               {ending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null} {t('helpers.yesEndIt')}
