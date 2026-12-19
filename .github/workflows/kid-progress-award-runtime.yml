@@ -48,10 +48,12 @@ concurrency:
 
 jobs:
   kid-progress-award:
+    # Draft PRs skip this job (it queued ~40 Postgres runs per push); marking the PR ready runs it.
     if: >-
       github.repository == 'NewWorldVenture/Bubaly' &&
       ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
+       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) &&
+      !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # No service container, for the reason invite-rejoin-role-runtime.yml gives:

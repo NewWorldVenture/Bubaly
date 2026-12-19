@@ -22,6 +22,10 @@ type Immunization = Tables<'immunizations'>;
 
 const blank = () => ({ id: '', member_id: '', vaccine: '', dose_label: '', date_given: '', next_due_date: '', provider_name: '', lot_number: '', notes: '' });
 
+// A vaccination record is kept for years: a date without its year (the default
+// pattern is "Sun, Jun 1") does not say which June.
+const DATE_WITH_YEAR = 'MMM d, yyyy';
+
 const STATUS_STYLE: Record<string, string> = {
   overdue: 'text-rose-300 bg-rose-500/15',
   due_soon: 'text-amber-300 bg-amber-500/15',
@@ -74,7 +78,9 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
     if (memberFilter !== 'all') list = list.filter((s) => s.member_id === memberFilter);
     return sortByDateGiven(list);
   }, [readable, memberFilter]);
-  const due = useMemo(() => dueImmunizations(scoped, 90), [scoped]);
+  // The FAMILY's day decides which doses are within 90 days, as it decides the
+  // day count shown beside each: left to the device's clock, the two disagreed.
+  const due = useMemo(() => dueImmunizations(scoped, 90, familyToday), [scoped, familyToday]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -88,7 +94,9 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
     if (saving) return;
     setSaving(true);
     try {
-      if (!form?.vaccine.trim()) return;
+      if (!form) return;
+      // `required` lets a name of only spaces through; say so, rather than do nothing.
+      if (!form.vaccine.trim()) return toastError(t('medicationsModule.nameIsRequired'));
       const supabase = createClient();
       const row = {
         member_id: form.member_id || null,
@@ -116,6 +124,9 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
       if (wroteNoRows(data)) return toastError(t('errors.thatChangeWasNotSaved'));
       success(form.id ? t('immunizationsModule.recordUpdated') : t('immunizationsModule.immunizationAdded'));
       setForm(null);
+      // immunizations is not published to realtime: without this the list kept
+      // the old record, or missed the new one, until the page was reloaded.
+      void refresh();
     } finally {
       setSaving(false);
     }
@@ -134,6 +145,8 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
     if (error) { toastError(describeDbError(error)); return; }
     if (wroteNoRows(data)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
     success(t('immunizationsModule.deleted'));
+    // Not published to realtime either way: the deleted record stayed listed.
+    void refresh();
   }
 
   function edit(s: Immunization) {
@@ -165,7 +178,7 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
           <ul className="space-y-1 text-sm">
             {due.slice(0, 4).map((s) => {
               const d = daysUntilDue(s, familyToday)!;
-              return <li key={s.id} className="flex items-center gap-2"><span className="font-medium">{s.vaccine}</span><span className="text-xs text-muted">{d < 0 ? `${-d}d overdue` : d === 0 ? 'today' : `in ${d}d`} · {fmtDate(s.next_due_date!)}</span></li>;
+              return <li key={s.id} className="flex items-center gap-2"><span className="font-medium">{s.vaccine}</span><span className="text-xs text-muted">{d < 0 ? `${-d}d overdue` : d === 0 ? 'today' : `in ${d}d`} · {fmtDate(s.next_due_date!, DATE_WITH_YEAR)}</span></li>;
             })}
           </ul>
         </div>
@@ -197,7 +210,7 @@ export function ImmunizationsModule({ title = 'Immunizations' }: { title?: strin
                       {status !== 'none' && <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${STATUS_STYLE[status]}`}>{status === 'overdue' ? 'Overdue' : status === 'due_soon' ? 'Due soon' : 'Upcoming dose'}</span>}
                     </div>
                     <p className="mt-0.5 text-xs text-muted">
-                      {s.date_given ? `Given ${fmtDate(s.date_given)}` : 'Date not set'}{s.next_due_date ? ` · Next ${fmtDate(s.next_due_date)}` : ''}{who ? ` · ${who.display_name}` : ''}{s.provider_name ? ` · ${s.provider_name}` : ''}
+                      {s.date_given ? `Given ${fmtDate(s.date_given, DATE_WITH_YEAR)}` : 'Date not set'}{s.next_due_date ? ` · Next ${fmtDate(s.next_due_date, DATE_WITH_YEAR)}` : ''}{who ? ` · ${who.display_name}` : ''}{s.provider_name ? ` · ${s.provider_name}` : ''}
                     </p>
                     {(s.lot_number || s.notes) && <p className="mt-1 text-sm text-muted">{[s.lot_number ? `Lot ${s.lot_number}` : '', s.notes].filter(Boolean).join(' · ')}</p>}
                   </div>

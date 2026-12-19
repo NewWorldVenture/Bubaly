@@ -55,7 +55,9 @@ export function TaxVaultModule() {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!form || !form.name.trim()) return;
+    if (!form) return;
+    // Said out loud: a Save that does nothing reads as a broken button.
+    if (!form.name.trim()) return toastError(t('actions.enterAName'));
     // Checked BEFORE anything is uploaded. `amount_cents` and `tax_year` are
     // int4 (0077): a value past either answers 22003, and the W-2 uploaded
     // ahead of the row was left in the bucket with nothing pointing at it.
@@ -107,6 +109,9 @@ export function TaxVaultModule() {
       if (wroteNoRows(saved)) { await discardUpload(); return toastError(t('errors.thatChangeWasNotSaved')); }
       success(t('taxVaultModule.documentSaved'));
       setForm(null);
+      // `tax_documents` is not in the realtime publication, so nothing else
+      // re-reads the list: without this the new document shows only on reload.
+      await refresh();
     } finally {
       setSaving(false);
     }
@@ -133,6 +138,9 @@ export function TaxVaultModule() {
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-86.
     const { data: removed, error } = await supabase.from('tax_documents').delete().eq('id', d.id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error)); else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved')); else success(t('taxVaultModule.deleted'));
+    // Re-read either way (no realtime on this table): a deleted document leaves
+    // the screen, and one somebody else already removed stops being offered.
+    await refresh();
   }
 
   if (loading) return <SkeletonList />;
@@ -167,7 +175,7 @@ export function TaxVaultModule() {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{d.name}</p>
                       <p className="text-xs text-muted">
-                        {taxCategoryLabel(d.category)}{d.amount_cents != null ? ` · ${usd(d.amount_cents)}` : ''}{m ? ` · ${m.display_name}` : ''} · {fmtDate(d.created_at)}
+                        {taxCategoryLabel(d.category)}{d.amount_cents != null ? ` · ${usd(d.amount_cents)}` : ''}{m ? ` · ${m.display_name}` : ''} · {fmtDate(d.created_at, 'MMM d, yyyy')}
                       </p>
                     </div>
                     {d.storage_path && <button onClick={() => download(d.storage_path!)} className="text-muted hover:text-brand-text" aria-label={t('taxVault.download')}><Download className="h-4 w-4" /></button>}

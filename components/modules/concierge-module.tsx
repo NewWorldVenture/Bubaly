@@ -11,6 +11,7 @@ import { useRealtimeQuery } from '@/lib/hooks/use-realtime-query';
 import { createClient } from '@/lib/supabase/client';
 import { describeDbError, wroteNoRows } from '@/lib/supabase/errors';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Select, Textarea } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -67,6 +68,7 @@ export function ConciergeModule() {
   const fmtCents = (cents: number | null) => centsIn(locale.code, cents);
   const { familyId, userId } = useApp();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [activeKind, setActiveKind] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -74,6 +76,8 @@ export function ConciergeModule() {
   const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
   const [showAddPlan, setShowAddPlan] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  // A second tap on Save Plan while the first is still saving filed the plan twice.
+  const savingPlan = useRef(false);
 
   const { data: plans, loading: plansLoading, error: plansError, refresh: refreshPlans } = useRealtimeQuery<Plan>({
     table: 'concierge_plans', familyId, deps: [familyId],
@@ -99,6 +103,12 @@ export function ConciergeModule() {
     setMessages(nextMessages);
     setInput('');
     setSending(true);
+    // A turn the concierge never answered is taken back out of the chat and put
+    // back in the box, so sending it again adds it once, not a second copy.
+    const unsend = () => {
+      setMessages(prev => (prev[prev.length - 1] === userMsg ? prev.slice(0, -1) : prev));
+      setInput(current => current || userMsg.content);
+    };
 
     try {
       const res = await fetch('/api/ai/assist', {
@@ -110,37 +120,53 @@ export function ConciergeModule() {
           messages: nextMessages.map(m => ({ role: m.role, content: m.content })),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? 'AI error');
+      // The route says why it refused (too many requests, AI not set up) in the
+      // reader's language; that reason used to be thrown away for a generic line.
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const reason = typeof data?.error === 'string' ? data.error.trim() : '';
+        toastError(reason || tr('conciergeModule.couldNotReachTheConcierge'));
+        unsend();
+        return;
+      }
+      if (!data) throw new Error('AI error');
       const assistantMsg: ChatMessage = { role: 'assistant', content: data.message ?? 'I couldn\'t generate a response.' };
       setMessages(prev => [...prev, assistantMsg]);
     } catch {
       toastError(tr('conciergeModule.couldNotReachTheConcierge'));
+      unsend();
     } finally {
       setSending(false);
     }
   }
 
   async function savePlanFromChat() {
-    if (!activeKind || messages.length < 2) return;
-    const lastAi = [...messages].reverse().find(m => m.role === 'assistant');
-    const supabase = createClient();
-    const { error } = await supabase.from('concierge_plans').insert({
-      family_id: familyId, created_by: userId,
-      title: KIND_CONFIG[activeKind] ? t(KIND_CONFIG[activeKind].labelKey) : t('conciergeModule.newPlan'),
-      kind: activeKind,
-      description: messages.find(m => m.role === 'user')?.content?.slice(0, 200),
-      ai_suggestion: lastAi?.content?.slice(0, 500),
-      status: 'planning',
-    });
-    if (error) { toastError(describeDbError(error)); return; }
-    success(tr('conciergeModule.planSaved'));
-    void refreshPlans();
-    setActiveKind(null);
-    setMessages([]);
+    if (!activeKind || messages.length < 2 || savingPlan.current) return;
+    savingPlan.current = true;
+    try {
+      const lastAi = [...messages].reverse().find(m => m.role === 'assistant');
+      const supabase = createClient();
+      const { error } = await supabase.from('concierge_plans').insert({
+        family_id: familyId, created_by: userId,
+        title: KIND_CONFIG[activeKind] ? t(KIND_CONFIG[activeKind].labelKey) : t('conciergeModule.newPlan'),
+        kind: activeKind,
+        description: messages.find(m => m.role === 'user')?.content?.slice(0, 200),
+        ai_suggestion: lastAi?.content?.slice(0, 500),
+        status: 'planning',
+      });
+      if (error) { toastError(describeDbError(error)); return; }
+      success(tr('conciergeModule.planSaved'));
+      void refreshPlans();
+      setActiveKind(null);
+      setMessages([]);
+    } finally {
+      savingPlan.current = false;
+    }
   }
 
   async function deletePlan(plan: Plan) {
+    // One tap on the bin used to delete the plan, its notes and its AI suggestion outright.
+    if (!(await askConfirm({ title: t('confirm.deleteNamed', { name: plan.title }), body: t('confirm.cannotBeUndone') }))) return;
     const supabase = createClient();
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-86.
     const { data: removed, error } = await supabase.from('concierge_plans').delete().eq('id', plan.id).select('id');
@@ -156,7 +182,8 @@ export function ConciergeModule() {
   return plansLoading ? <SkeletonList /> : plansError ? <ErrorState message={tr('conciergeModule.couldNotLoadConciergePlans')} onRetry={refreshPlans} /> : (
     <div className="module-with-sidebar">
       {/* ── Main column ── */}
-      <div className="module-main">
+      {/* Below lg the sidebar is hidden, so an open plan takes this column's place there. */}
+      <div className={cn('module-main', selectedPlan && 'hidden lg:flex')}>
         <div className="module-page">
           {activeKind ? (
             /* ── Chat view ── */
@@ -301,7 +328,7 @@ export function ConciergeModule() {
                             <div className="mt-0.5 flex items-center gap-2">
                               <span className={cn('rounded-md px-1.5 py-0.5 text-[10px] font-semibold capitalize', STATUS_STYLES[plan.status])}>{plan.status}</span>
                               {plan.planned_for && <span className="text-[11px] text-muted">{fmtDate(plan.planned_for)}</span>}
-                              {plan.budget_cents && <span className="text-[11px] text-muted">{fmtCents(plan.budget_cents)}</span>}
+                              {plan.budget_cents ? <span className="text-[11px] text-muted">{fmtCents(plan.budget_cents)}</span> : null}
                             </div>
                           </div>
                           <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted" />
@@ -352,7 +379,7 @@ export function ConciergeModule() {
       </div>
 
       {/* ── Sidebar ── */}
-      <div className="module-sidebar hidden lg:flex lg:flex-col gap-4">
+      <div className={cn('module-sidebar gap-4', selectedPlan ? 'flex flex-col' : 'hidden lg:flex lg:flex-col')}>
         {selectedPlan ? (
           <PlanDetail plan={selectedPlan} familyId={familyId} userId={userId} onClose={() => setSelectedPlan(null)} onDelete={deletePlan} onRefresh={refreshPlans} />
         ) : (
@@ -424,7 +451,12 @@ function PlanDetail({ plan, onClose, onDelete, onRefresh }: {
   const fmtDate = (d: string | null) => (d ? fmt(d, 'MMM d, yyyy') : null);
   const fmtCents = (cents: number | null) => centsIn(locale.code, cents);
   const { success, error: toastError } = useToast();
-  const [editStatus, setEditStatus] = useState(plan.status);
+  // The picked status belongs to the plan it was picked for, as that plan then
+  // read. This card stays mounted when another plan is opened beside it, and it
+  // used to go on showing (and reporting as "previous") the first plan's status.
+  const [picked, setPicked] = useState({ id: plan.id, from: plan.status, status: plan.status });
+  const editStatus = picked.id === plan.id && picked.from === plan.status ? picked.status : plan.status;
+  const setEditStatus = (status: string) => setPicked({ id: plan.id, from: plan.status, status });
   const cfg = KIND_CONFIG[plan.kind] ?? KIND_CONFIG.general;
 
   async function updateStatus(status: string) {
@@ -491,12 +523,12 @@ function PlanDetail({ plan, onClose, onDelete, onRefresh }: {
             <span>{plan.location}</span>
           </div>
         )}
-        {plan.budget_cents && (
+        {plan.budget_cents ? (
           <div className="flex items-center gap-2 text-xs">
             <DollarSign className="h-3.5 w-3.5 text-muted" />
             <span>{fmtCents(plan.budget_cents)}</span>
           </div>
-        )}
+        ) : null}
 
         {plan.description && (
           <div>

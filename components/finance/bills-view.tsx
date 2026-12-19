@@ -128,8 +128,11 @@ export function BillsView({ mode }: { mode: BillsMode }) {
     const { data: rows, error } = await createClient().from('bills').update({ autopay: !b.autopay }).eq('id', b.id).eq('family_id', familyId).select('id');
     if (!canWrite()) return;
     if (error) { toastError(describeDbError(error)); return; }
-    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); void refresh(); return; }
     success(b.autopay ? 'Auto Pay off' : 'Auto Pay on');
+    // `bills` is not streamed (lib/realtime/published-tables.ts): without this
+    // re-read the row keeps its old Auto Pay state until the page is reloaded.
+    void refresh();
   }
   async function remove(id: string) {
     if (!canWrite()) return;
@@ -138,8 +141,9 @@ export function BillsView({ mode }: { mode: BillsMode }) {
     const { data: rows, error } = await createClient().from('bills').delete().eq('id', id).eq('family_id', familyId).select('id');
     if (!canWrite()) return;
     if (error) { toastError(describeDbError(error)); return; }
-    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); void refresh(); return; }
     success(t('billsView.deleted'));
+    void refresh();
   }
 
   const Row = ({ b }: { b: Bill }) => {
@@ -219,7 +223,7 @@ export function BillsView({ mode }: { mode: BillsMode }) {
         <div className="space-y-2">{visible.map((b) => <Row key={b.id} b={b} />)}</div>
       )}
 
-      {canManage && form?.owner === paymentOwner && <BillModal key={`${familyId}:${userId}:${form.ticket}`} familyId={familyId} userId={userId} defaultAutopay={mode === 'autopay'} isCurrent={() => canWrite() && currentForm.current === form} onClose={() => { if (currentForm.current === form) { currentForm.current = null; setForm(null); } }} />}
+      {canManage && form?.owner === paymentOwner && <BillModal key={`${familyId}:${userId}:${form.ticket}`} familyId={familyId} userId={userId} defaultAutopay={mode === 'autopay'} isCurrent={() => canWrite() && currentForm.current === form} onClose={() => { if (currentForm.current === form) { currentForm.current = null; setForm(null); } }} onDone={() => { if (canWrite() && currentForm.current === form) void refresh(); }} />}
       {canManage && paymentBill && bills.some(b => b.id === paymentBill.id && b.family_id === familyId) && <BillPaymentModal key={`${familyId}:${userId}:${paymentBill.id}:${paymentSelection!.ticket}`} bill={paymentBill} familyId={familyId} isCurrent={() => canWrite() && currentPayment.current === paymentSelection} onClose={() => { if (currentPayment.current === paymentSelection) { currentPayment.current = null; setPaymentSelection(null); } }} onDone={() => { if (canWrite() && currentPayment.current === paymentSelection) void refresh(); }} />}
       {scheduleBill && isManager(role) && bills.some(b => b.id === scheduleBill.id && b.family_id === familyId) && <BillScheduleModal key={`${familyId}:${userId}:${scheduleBill.id}:${scheduleSelection!.ticket}`} bill={scheduleBill} isCurrent={() => currentSchedule.current === scheduleSelection && currentBillOwner.current === scheduleSelection!.owner} onClose={() => {
         if (currentSchedule.current !== scheduleSelection) return;
@@ -229,7 +233,7 @@ export function BillsView({ mode }: { mode: BillsMode }) {
   );
 }
 
-function BillModal({ familyId, userId, defaultAutopay, onClose, isCurrent }: { familyId: string; userId: string; defaultAutopay: boolean; onClose: () => void; isCurrent: () => boolean }) {
+function BillModal({ familyId, userId, defaultAutopay, onClose, onDone, isCurrent }: { familyId: string; userId: string; defaultAutopay: boolean; onClose: () => void; onDone: () => void; isCurrent: () => boolean }) {
   const t = useTranslations();
   const locale = useLocale();
   const askConfirm = useConfirm();
@@ -265,6 +269,8 @@ function BillModal({ familyId, userId, defaultAutopay, onClose, isCurrent }: { f
       if (isDueDayNotKept(error)) return;
       if (error) return toastError(isMissingBillDueDay(error) ? t('bills.scheduleUnavailable') : describeDbError(error));
       success(t('billsView.billAdded'));
+      // The new bill reaches the list only by this re-read; then the dialog closes.
+      onDone();
       onClose();
     } catch {
       if (alive.current && isCurrent()) toastError(t('errors.thatChangeWasNotSaved'));

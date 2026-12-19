@@ -8,6 +8,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { MapPin, CalendarCheck, ShieldCheck, Loader2, Check, KeyRound, Clock } from 'lucide-react';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { cn } from '@/lib/utils/cn';
 import {
   SAFE_SPOTS, suggestedMeetTimes, meetSummary, statusLabel, isSafePublicSpot,
@@ -32,6 +33,7 @@ export function HandoffPanel({ orderId, viewerRole, handoff, loan = false }: {
   const tr = useTranslations();
   const router = useRouter();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const [pending, start] = useTransition();
   const [editing, setEditing] = useState(false);
 
@@ -53,7 +55,12 @@ export function HandoffPanel({ orderId, viewerRole, handoff, loan = false }: {
       success(tr('handoffPanel.confirmedAddedToYourCalendar')); router.refresh();
     });
   }
-  function cancel() {
+  // Cancelling voids a confirmed pickup's hand-off code for both sides, so it asks first.
+  async function cancel() {
+    if (!(await askConfirm({
+      title: tr('handoff.cancelThisPickup'), body: tr('handoff.cancelPickupBody'),
+      confirmLabel: tr('handoff.cancelPickup'), cancelLabel: tr('handoff.keepPickup'),
+    }))) return;
     start(async () => {
       const res = await cancelHandoffAction(orderId);
       if (!res.ok) { toastError(res.error); return; }

@@ -12,6 +12,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Modal } from '@/components/ui/modal';
+import { useConfirm } from '@/components/ui/confirm';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/home/field';
 import { EmptyState } from '@/components/ui/states';
@@ -28,18 +29,31 @@ export function LicensesClient({ licenses, members }: { licenses: License[]; mem
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<License | null>(null);
   const [pending, start] = useTransition();
-  const { message: actionError, run } = useActionError();
+  const { message: actionError, run, clear } = useActionError();
+  const confirm = useConfirm();
+  // The dialog covers the page, so a complaint about a save is shown inside it
+  // and one about a delete on the page: one message, in the place being looked
+  // at. Opening or leaving the dialog starts clean, so neither is shown for the
+  // other's action.
+  const openDialog = (license: License | null) => { clear(); setEditing(license); setOpen(true); };
+  const closeDialog = () => { clear(); setOpen(false); };
+  // A delete blanks the licence's number and notes and nothing restores it
+  // (SCRUBBED_ON_DELETE in the auto actions): ask first, naming the holder.
+  const remove = async (l: License) => {
+    if (!(await confirm({ title: t('confirm.deleteNamed', { name: l.holder_name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('licensesClient.delete') }))) return;
+    start(async () => { await run(() => deleteLicenseAction(l.id)); });
+  };
 
   return (
     <div className="space-y-4">
-      <ActionError message={actionError} />
+      {!open && <ActionError message={actionError} />}
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('licensesClient.driverAposSLicenses')}</h2>
-        <Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('licensesClient.addLicense')}</Button>
+        <Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('licensesClient.addLicense')}</Button>
       </div>
 
       {licenses.length === 0 ? (
-        <EmptyState icon={IdCard} title={t('licensesClient.noLicensesYet')} description={t('licensesClient.storeEachDriverSLicense')} action={<Button onClick={() => { setEditing(null); setOpen(true); }}><Plus className="h-4 w-4" /> {t('licensesClient.addLicense')}</Button>} />
+        <EmptyState icon={IdCard} title={t('licensesClient.noLicensesYet')} description={t('licensesClient.storeEachDriverSLicense')} action={<Button onClick={() => openDialog(null)}><Plus className="h-4 w-4" /> {t('licensesClient.addLicense')}</Button>} />
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {licenses.map((l) => {
@@ -55,11 +69,11 @@ export function LicensesClient({ licenses, members }: { licenses: License[]; mem
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
                   {l.license_number && <Badge tone="brand">#{l.license_number}</Badge>}
-                  {l.expires_on && <Badge tone="neutral">Exp {fmtDate(l.expires_on)}</Badge>}
+                  {l.expires_on && <Badge tone="neutral">Exp {fmtDate(l.expires_on, 'MMM d, yyyy')}</Badge>}
                 </div>
                 <div className="mt-3 flex items-center gap-3 border-t border-border/50 pt-2 text-xs">
-                  <button onClick={() => { setEditing(l); setOpen(true); }} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('licensesClient.edit')}</button>
-                  <button onClick={() => start(async () => { await run(() => deleteLicenseAction(l.id)); })} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('licensesClient.delete')}</button>
+                  <button onClick={() => openDialog(l)} className="inline-flex items-center gap-1 text-muted hover:text-fg"><Pencil className="h-3.5 w-3.5" />{' '}{t('licensesClient.edit')}</button>
+                  <button onClick={() => remove(l)} className="inline-flex items-center gap-1 text-muted hover:text-danger"><Trash2 className="h-3.5 w-3.5" />{' '}{t('licensesClient.delete')}</button>
                 </div>
               </Card>
             );
@@ -67,7 +81,7 @@ export function LicensesClient({ licenses, members }: { licenses: License[]; mem
         </div>
       )}
 
-      <Modal open={open} onClose={() => setOpen(false)} title={editing ? t('dialogTitle.editLicense') : t('dialogTitle.addLicense')}>
+      <Modal open={open} onClose={closeDialog} title={editing ? t('dialogTitle.editLicense') : t('dialogTitle.addLicense')}>
         <form action={(fd) => start(async () => { if (await run(() => saveLicenseAction(fd))) setOpen(false); })} className="space-y-3">
           {editing && <input type="hidden" name="id" value={editing.id} />}
           <div className="grid grid-cols-2 gap-3">
@@ -88,7 +102,8 @@ export function LicensesClient({ licenses, members }: { licenses: License[]; mem
             <Field label={t('licensesClient.restrictions')}><Input name="restrictions" defaultValue={editing?.restrictions ?? ''} placeholder={t('licensesClient.correctiveLenses')} /></Field>
           </div>
           <Field label={t('licensesClient.notes')}><Textarea name="notes" rows={2} defaultValue={editing?.notes ?? ''} /></Field>
-          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setOpen(false)}>{t('licensesClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>
+          <ActionError message={actionError} />
+          <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={closeDialog}>{t('licensesClient.cancel')}</Button><Button type="submit" loading={pending}>{editing ? 'Save' : 'Add'}</Button></div>
         </form>
       </Modal>
     </div>

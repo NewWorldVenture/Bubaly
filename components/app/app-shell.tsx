@@ -72,6 +72,15 @@ function HeaderSearch() {
   );
 }
 
+/** Switch the active family, or throw the reason it did not switch. The action
+ *  answers a refusal ({ ok: false }: not signed in, not a member, the preference
+ *  would not save) rather than throwing it, and a caller that only watched for
+ *  a throw reloaded at /home on the same family and said nothing. */
+async function makeFamilyActive(familyId: string, fallback: string): Promise<void> {
+  const result = await setActiveFamilyAction(familyId);
+  if (!result.ok) throw new Error(result.error || fallback);
+}
+
 function FamilySwitcher() {
   const t = useTranslations();
   const { family, families, role, planLevel } = useApp();
@@ -87,7 +96,7 @@ function FamilySwitcher() {
     // no message. Switching household is the one action where "nothing
     // happened" is indistinguishable from "it worked and this is the new one".
     startTransition(async () => {
-      if (await run(() => setActiveFamilyAction(familyId))) window.location.assign('/home');
+      if (await run(() => makeFamilyActive(familyId, t('globalError.somethingWentWrong')))) window.location.assign('/home');
     });
   }
 
@@ -152,7 +161,10 @@ function UserMenu() {
     setOpen(false);
     if (familyId === family.id) return;
     startSwitch(async () => {
-      if (await runSwitch(() => setActiveFamilyAction(familyId))) window.location.assign('/home');
+      const switched = await runSwitch(() => makeFamilyActive(familyId, t('globalError.somethingWentWrong')));
+      if (switched) window.location.assign('/home');
+      // The message is drawn inside this menu, which the click just closed.
+      else setOpen(true);
     });
   }
 
@@ -467,8 +479,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           indicator; safe-x keeps the end tabs off a landscape notch. */}
       <nav className="safe-bottom safe-x fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-bg/90 backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-lg items-end justify-around px-1">
-          {mobileTabs.map(({ item, locked }, idx) => {
-            const isCapture = idx === CAPTURE_TAB_INDEX;
+          {mobileTabs.map(({ item, locked }) => {
+            // By destination, not position: a tab before it that is switched Off
+            // shifts every index, and the next tab along would be drawn (and
+            // announced) as Capture.
+            const isCapture = item.href === MOBILE_TABS[CAPTURE_TAB_INDEX].href;
             const active = !locked && isActive(pathname, item.href);
 
             if (isCapture) {

@@ -156,6 +156,7 @@ source allocations are not evidence that production applied any migration.
 | 0532 proposed, held | `0532_one_emergency_at_a_time_per_household.sql` | `one_emergency_at_a_time()`, BEFORE INSERT and UPDATE on `emergency_sessions`: a write that would open a second live session in a household is refused (23505), and a household's activations queue on one advisory lock. OPSD-O03; requested on #771 (comment 6561084910), not yet confirmed. |
 | 0533 proposed, held | `0533_invites_are_read_by_their_managers.sql` | `invites_select` becomes `can_manage_family(family_id)` or the invitee's own email (the register's owner action): only a household's managers, and the person invited, read an invite and its token. COVER-O1 and DB-TBL-194's read matrix; requested on #771 (comment 6561178776), not yet confirmed. |
 | 0534 proposed, held | `0534_telemetry_is_dated_by_the_server_and_written_by_its_signed_in_writer.sql` | `telemetry_row_is_stamped_by_the_server()` stamps `id` and `created_at` on `onboarding_events`, `activation_events` and `journey_events` for any role that does not bypass RLS; anon loses its writes to the first two; their insert policies name the signed-in writer (TEL-O1); `onboarding_events_per_account_limit()` caps an account at 200 rows a day (TEL-O8). TEL-O1, TEL-O10 and TEL-O8's limit as one file; requested on #771 (comment 6561275883), not yet confirmed. |
+| 20261218162646 applied | `20261218162646_helper_passes.sql` | 2026-12-18, helper passes (babysitter, grandparent, tutor, house sitter). **Applied to production 2026-12-18** on the owner's yes as version `20261218162646` (`helper_passes`), the same version as this file (renamed from 20261218160000, which the guardian contacts migration also used); the security advisor shows nothing on these tables. Three new tables, nothing existing changed: `helper_passes` (read, created and edited by `can_manage_family`; no client delete, a parent revokes), `helper_pass_events` (server-written log; managers read) and `helper_pass_questions` (server-filed; managers read and answer). RLS on all three, anon revoked. Guard triggers for client callers raise 42501: the author and the server-only marks are pinned on insert; family, kind, start, author, token hash, `last_opened_at` and `ended_by_helper_at` are frozen; a revoke is one-way and stamped now() and the caller's; a revoked pass is frozen; the window stays within the kind's ceiling (24 hours, 14 days, 4 hours, 30 days, as `TEMPLATE_SPECS.maxMinutes`); covered members are active members of the same family; a question's answer alone is written, stamped with the caller. Ships with the `/h/<token>` server routes and the helper screens (`lib/helpers/`), which read and write these tables with the service role; apply this before those routes go live. Probe `helper-passes-check.sql`; static test `tests/a-helper-pass-is-a-parents-to-make.test.ts`. |
 
 Held files remain in `supabase/reserved/`; normal migration replay and
 `supabase db push` do not load them. Reserved gaps must be fulfilled by their
@@ -7077,7 +7078,9 @@ behavior. Neither is production compatibility evidence.
 prerequisites, then test a31st-day bill through February and back to March31
 using synthetic data in the designated acceptance environment.
 
-### `20261218150000` — the family OS runs behind a family switch — unapplied
+### `20261218150000` — the family OS runs behind a family switch — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger `20261218155115`). Its member trigger body, `family_os_keep_members_in_family()`, was re-applied in the jsonb form this file now carries on 2026-12-18 at about 18:32 UTC (ledger name `family_os_keep_members_in_family_reads_jsonb`); it checks the same columns on the same five tables. The pre-change definitions are saved in `family_os_restore_20261218`.
 
 `20261218150000_family_os_runs_behind_a_family_switch.sql` (roadmap phase 1 of
 `docs/architecture/family-os-bubaly-bot.md`). Adds seven tables for Bubaly, the
@@ -7098,6 +7101,38 @@ legacy number another change is waiting for. Probe:
 local harness, and fails when the member-family trigger, the write revoke or
 the audit read rule is removed). Nothing turns the family OS on until a
 `family_os_settings` row is written with `enabled = true` for a family.
+
+### `20261218190000` — family OS bots talk only through the Chief of Staff — applied 2026-12-18
+
+Applied live on 2026-12-18 at about 19:42 UTC (ledger name `family_os_bots_talk_only_through_the_chief_of_staff`), on the owner's yes and after the restore point `family_os_restore_20261218`. Row security, the one read policy, the trigger and the write revoke were confirmed afterwards.
+
+`20261218190000_family_os_bots_talk_only_through_the_chief_of_staff.sql`
+(roadmap phase 2 of `docs/architecture/family-os-bubaly-bot.md`, §2a). Needs
+`20261218150000` first. Adds `family_os_messages`, the family hub's message
+path: each row names one member (whose bot it is) and one of four edges,
+`member_to_bot`, `bot_to_member`, `bot_to_chief` or `chief_to_bot`, so a
+bot-to-bot message cannot be stored. A trigger refuses a row naming another
+family's member or workflow and refuses any change after a message is sent.
+Members only read: their own talk with their bot is theirs alone; what passes
+between their bot and the Chief of Staff is also read by the family's
+managers. Every write is the server's, through the service role. Additive only.
+Probe: `docs/audit/family-os-bots-talk-only-through-the-chief-of-staff-check.sql`
+(passes on the local harness, and fails when the trigger, the edge check or
+the write revoke is removed; a negative control widens the read rule).
+
+### `20261218200000` — family OS Chief of Staff hands requests to specialists — applied 2026-12-18
+
+Applied live on 2026-12-18 (ledger name `family_os_chief_of_staff_hands_requests_to_specialists`), with the restore point `family_os_restore_20261218` saved first. Both checks were confirmed afterwards.
+
+`20261218200000_family_os_chief_of_staff_hands_requests_to_specialists.sql`
+(roadmap phase 3 of `docs/architecture/family-os-bubaly-bot.md`). Needs
+`20261218150000` first. Widens two checks on `family_os_workflows`: the kind
+may also be `specialist_request` (a request that is not a family event, handed
+to the specialist agents), and the state may also be `answered`. The existing
+kinds and states stay valid, so rows already saved are untouched. Additive only.
+Probe: `docs/audit/family-os-chief-of-staff-hands-requests-to-specialists-check.sql`
+(passes on the local harness, and fails when the kind check is widened to an
+unknown kind).
 
 ### `20261218184500` — a digital twin remembers only what its person may see — unapplied
 

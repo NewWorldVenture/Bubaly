@@ -197,7 +197,7 @@ describe('a journal prompt is honest about being generic (C1-S9-37)', () => {
     // pre-existing evergreen return further down — the empty-slice hazard's
     // sibling: a slice that is too LONG rather than too short.
     expect(journal).toMatch(
-      /if \(recentError\) \{[\s\S]{0,300}?return NextResponse\.json\(\{ prompt: promptOfTheDay\(\), source: 'evergreen' \}\);\s*\}/,
+      /if \(recentError\) \{[\s\S]{0,300}?return NextResponse\.json\(\{ prompt: promptOfTheDay\(new Date\(\), familyZone\), source: 'evergreen' \}\);\s*\}/,
     );
     expect(at(journal, 'if (recentError)')).toBeLessThan(at(journal, 'const snippets'));
   });

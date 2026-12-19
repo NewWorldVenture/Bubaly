@@ -11,7 +11,12 @@ import {
   sendSms,
 } from '@/lib/guardian/twilio';
 import { twilioRefusal, verifyTwilioRequest } from '@/lib/server/twilio-ingress';
-import { formatPhone } from '@/lib/guardian/phone';
+import { formatPhone, toE164 } from '@/lib/guardian/phone';
+import {
+  callCameFromMemberPhone, chiefOfStaffNote, decideHandoff, isKnownContact, memberStage, type Handoff,
+} from '@/lib/guardian/handoff';
+import type { TrustLevel } from '@/lib/guardian/trust';
+import type { MemberRole } from '@/lib/constants/roles';
 import { detectScamFromText } from '@/lib/guardian/scam';
 import type { MemberProfile } from '@/lib/guardian/pipeline';
 import { isNextScreeningTurn } from '@/lib/guardian/screening-turn';
@@ -136,15 +141,17 @@ export async function POST(req: NextRequest) {
   // dropped, and the AI screened without the member's settings, and a transfer
   // with no phone to dial went to voicemail. The communication names the member.
   let calledMemberId: string | null = null;
+  let callerTrust: TrustLevel | null = null;
   if (sess.communication_id) {
     const { data: comm, error: commError } = await supabase.from('guardian_communications')
-      .select('member_id').eq('id', sess.communication_id).eq('family_id', sess.family_id).maybeSingle();
+      .select('member_id, trust_level_at_time').eq('id', sess.communication_id).eq('family_id', sess.family_id).maybeSingle();
     if (commError) {
       console.error('[guardian/screen] communication read failed; letting Twilio fall back', { sessionId, error: commError.message });
       await releaseGuardianCallback(supabase, 'screening_gather', callbackId);
       return new NextResponse('', { status: 503 });
     }
     calledMemberId = (comm as { member_id?: string | null } | null)?.member_id ?? null;
+    callerTrust = (comm as { trust_level_at_time?: TrustLevel | null } | null)?.trust_level_at_time ?? null;
   }
   const profiles = supabase.from('guardian_member_profiles').select('*').eq('family_id', sess.family_id).eq('is_active', true);
   const { data: profileRows, error: profileError } = await (calledMemberId ? profiles.eq('member_id', calledMemberId) : profiles).limit(2);
@@ -161,7 +168,7 @@ export async function POST(req: NextRequest) {
     // family's member must not dial them (see inbound/voice), and a removed
     // member keeps a phone on file that must not be dialled either — the
     // removal does not deactivate their Guardian profile.
-    ? await supabase.from('family_members').select('display_name, phone').eq('id', (memberProfile as { member_id: string }).member_id).eq('family_id', sess.family_id).eq('is_active', true).maybeSingle()
+    ? await supabase.from('family_members').select('id, display_name, phone, role').eq('id', (memberProfile as { member_id: string }).member_id).eq('family_id', sess.family_id).eq('is_active', true).maybeSingle()
     : { data: null };
   const memberName = (memberData as { display_name?: string } | null)?.display_name ?? 'the family member';
 
@@ -178,6 +185,7 @@ export async function POST(req: NextRequest) {
     conversationHistory: history,
     callerInput: speechResult,
     turn,
+    stage: memberStage(((memberData as { role?: MemberRole | null } | null)?.role ?? 'adult') as MemberRole),
   });
 
   // Append this exchange to conversation history
@@ -221,47 +229,93 @@ export async function POST(req: NextRequest) {
       ));
     }
 
-    if (action === 'transfer') {
-      const memberPhone = (memberData as { phone?: string } | null)?.phone;
-      await endScreening(supabase, sess.id, sess.communication_id, 'transfer', {
-        ai_risk: decision?.risk ?? 'safe',
-        ai_urgency: decision?.urgency ?? 'medium',
-        ai_intent: decision?.intent ?? 'personal',
-        resolution_summary: decision?.summary ?? 'Call transferred.',
+    // Who a "put them through" decision reaches. The screening AI says what the
+    // caller wants; the handoff decides who that goes to: the member, a parent
+    // through the Chief of Staff for a teen's or child's parent matter, or a
+    // message when ringing the member would loop back to the bot. Anything
+    // that is not a call to put through falls to the message below.
+    let messageUrgency: ScreeningDecision['urgency'] | null = null;
+    if (action === 'transfer' && decision) {
+      const member = memberData as { id?: string; phone?: string | null; role?: MemberRole | null } | null;
+      const memberPhone = member?.phone ?? null;
+      const stage = memberStage((member?.role ?? 'adult') as MemberRole);
+      const parents = stage === 'adult' || !member?.id ? [] : await loadParents(supabase, sess.family_id, member.id);
+      const profileRow = memberProfile as { known_contacts_reach_directly?: boolean; teen_unknown_callers_may_connect?: boolean } | null;
+      const handoff: Handoff = decideHandoff({
+        channel: 'call',
+        stage,
+        knownContact: callerTrust ? isKnownContact(callerTrust) : false,
+        knownReachDirectly: profileRow?.known_contacts_reach_directly !== false,
+        teenUnknownMayConnect: profileRow?.teen_unknown_callers_may_connect === true,
+        forwardedFromMember: callCameFromMemberPhone({
+          from: params.From ?? null, to: params.To ?? null, forwardedFrom: params.ForwardedFrom ?? null, memberPhone,
+        }),
+        memberHasPhone: Boolean(memberPhone),
+        verdict: decision,
+        parents: parents.map(p => ({ memberId: p.id, hasPhone: Boolean(p.phone) })),
       });
+      const callerName = decision.callerName ?? formatPhone(sess.caller_number);
 
-      // Notify parent via push notification
-      if (sess.communication_id) {
-        await notifyFamily(supabase, sess.family_id, memberProfile as { member_id: string } | null, {
-          commId: sess.communication_id,
-          callerName: decision?.callerName ?? formatPhone(sess.caller_number),
-          summary: decision?.summary ?? 'Incoming call transferred.',
-          urgency: decision?.urgency ?? 'medium',
-          callerNumber: sess.caller_number,
+      if (handoff.kind === 'end') {
+        await endScreening(supabase, sess.id, sess.communication_id, 'hang_up', {
+          ai_risk: decision.risk,
+          ai_urgency: decision.urgency,
+          ai_intent: decision.intent,
+          resolution_summary: decision.summary || 'Call ended by AI.',
         });
+        return finish(wrapTwiml(twimlSay(tr('screen.thankYouGoodbye')), twimlHangup()));
       }
 
-      if (memberPhone) {
+      // The member, now: an ordinary transfer, or an emergency the AI heard,
+      // which the notification below also escalates to the managers.
+      const ringMember = (handoff.kind === 'connect_member' && handoff.route === 'phone')
+        || (handoff.kind === 'emergency' && Boolean(memberPhone) && !callCameFromMemberPhone({
+          from: params.From ?? null, to: params.To ?? null, forwardedFrom: params.ForwardedFrom ?? null, memberPhone,
+        }));
+      const parent = handoff.kind === 'connect_parent' && handoff.route === 'phone'
+        ? parents.find(p => p.id === handoff.parentId) ?? null
+        : null;
+
+      if ((ringMember && memberPhone) || parent?.phone) {
+        const note = parent
+          ? chiefOfStaffNote({ channel: 'call', from: callerName, memberName, summary: decision.summary, urgency: decision.urgency })
+          : decision.summary || 'Call transferred.';
+        await endScreening(supabase, sess.id, sess.communication_id, 'transfer', {
+          ai_risk: decision.risk,
+          ai_urgency: decision.urgency,
+          ai_intent: decision.intent,
+          resolution_summary: note,
+        });
+        if (sess.communication_id) {
+          await notifyFamily(supabase, sess.family_id, memberProfile as { member_id: string } | null, {
+            commId: sess.communication_id,
+            callerName,
+            summary: note,
+            urgency: decision.urgency,
+            callerNumber: sess.caller_number,
+          });
+        }
         return finish(wrapTwiml(
-          twimlSay(responseText || tr('screen.connectingYouNowOneMoment')),
-          twimlDial(memberPhone),
+          twimlSay(parent
+            ? tr('screen.aParentTakesCareOfThis')
+            : (responseText || tr('screen.connectingYouNowOneMoment'))),
+          // The bot's own number as caller ID, so a forwarded-back ring is
+          // recognised as the bot's and not put through again.
+          twimlDial((parent?.phone ?? memberPhone) as string, toE164(params.To ?? null) ?? undefined),
         ));
       }
 
-      return finish(wrapTwiml(
-        twimlSay('I’ll let them know you called. Please leave a message after the tone.'),
-        twimlRecord({
-          action: `${BASE_URL}/api/guardian/status/voicemail?commId=${sess.communication_id ?? ''}`,
-          text: '',
-          maxLength: 120,
-        }),
-      ));
+      // Everything else is a message. An emergency, or a caller who wanted the
+      // member now when their phone would only forward back, is flagged high.
+      messageUrgency = handoff.kind === 'emergency' ? 'emergency'
+        : handoff.kind === 'take_message' && handoff.urgent ? 'high'
+        : decision.urgency;
     }
 
     // voicemail / notify
     await endScreening(supabase, sess.id, sess.communication_id, 'voicemail', {
       ai_risk: decision?.risk ?? 'safe',
-      ai_urgency: decision?.urgency ?? 'low',
+      ai_urgency: messageUrgency ?? decision?.urgency ?? 'low',
       ai_intent: decision?.intent ?? 'other',
       resolution_summary: decision?.summary ?? 'Sent to voicemail.',
     });
@@ -280,16 +334,20 @@ export async function POST(req: NextRequest) {
         commId: sess.communication_id,
         callerName: decision?.callerName ?? formatPhone(sess.caller_number),
         summary,
-        urgency: decision?.urgency ?? 'low',
+        urgency: messageUrgency ?? decision?.urgency ?? 'low',
         callerNumber: sess.caller_number,
       });
     }
 
     return finish(wrapTwiml(
-      twimlSay(responseText || tr('screen.thankYouILlPass')),
+      // A caller the bot meant to put through but is taking a message from
+      // instead must not hear the model's "connecting you now".
+      twimlSay(action === 'transfer'
+        ? tr('screen.iLlPassYourMessageOn')
+        : (responseText || tr('screen.thankYouILlPass'))),
       twimlRecord({
         action: `${BASE_URL}/api/guardian/status/voicemail?commId=${sess.communication_id ?? ''}`,
-        text: 'Please leave your message after the tone. Press any key when done.',
+        text: tr('screen.leaveYourMessageRecorded'),
         maxLength: 120,
       }),
     ));
@@ -356,6 +414,27 @@ async function endScreening(
       console.error('[guardian/screen] communication handled-stamp failed', { commId, error: handledError?.message ?? 'no rows updated' });
     }
   }
+}
+
+/**
+ * The family's active parents other than the member, for the Chief of Staff to
+ * hand a teen's or child's parent matter to. A failed read is no parent to
+ * reach: the caller then leaves a message, which a parent still sees.
+ */
+async function loadParents(
+  supabase: ReturnType<typeof createServiceClient>,
+  familyId: string,
+  memberId: string,
+): Promise<Array<{ id: string; phone: string | null }>> {
+  const { data, error } = await supabase.from('family_members')
+    .select('id, phone').eq('family_id', familyId).eq('role', 'parent').eq('is_active', true).neq('id', memberId).limit(6);
+  if (error || !Array.isArray(data)) {
+    console.error('[guardian/screen] parent read failed; the caller leaves a message instead', { familyId, error: error?.message });
+    return [];
+  }
+  return (data as Array<{ id?: unknown; phone?: unknown }>)
+    .filter((row): row is { id: string; phone: unknown } => typeof row.id === 'string')
+    .map(row => ({ id: row.id, phone: toE164(typeof row.phone === 'string' ? row.phone : null) }));
 }
 
 async function notifyFamily(

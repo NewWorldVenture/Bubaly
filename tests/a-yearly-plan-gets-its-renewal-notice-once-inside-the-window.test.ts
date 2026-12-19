@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { at } from './helpers/source-order';
 import {
   RENEWAL_NOTICE_LATEST_DAYS,
   RENEWAL_NOTICE_LEAD_DAYS,
@@ -72,7 +73,7 @@ describe('a yearly renewal notice', () => {
     const src = readFileSync('app/api/cron/renewal-notices/route.ts', 'utf8');
     expect(src).toContain(".from('subscriptions')");
     expect(src).toContain('if (!isSinglePlanMode())');
-    expect(src.indexOf('subscriptions.update(sub.id')).toBeLessThan(src.indexOf('await sendEmail('));
+    expect(at(src, 'subscriptions.update(sub.id')).toBeLessThan(at(src, 'await sendEmail('));
     expect(src).toContain('idempotencyKey: renewalNoticeIdempotencyKey(');
     expect(src, 'never lists the Stripe account’s subscriptions').not.toContain('subscriptions.list(');
   });

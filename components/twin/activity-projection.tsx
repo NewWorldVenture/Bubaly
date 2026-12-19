@@ -20,6 +20,8 @@ import {
 } from '@/app/(app)/dashboard/family-digital-twin/actions';
 import type { ProjectionResult, ProjectionDimension } from '@/lib/twin/simulate';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useFamilyClock } from '@/components/i18n/use-format';
+import { datetimeLocalToInstant } from '@/lib/time/datetime-local';
 
 const DIM_ICON: Record<ProjectionDimension['key'], React.ComponentType<{ className?: string }>> = {
   schedule: CalendarClock, travel: Car, cost: DollarSign, family_time: Clock,
@@ -54,6 +56,7 @@ export function ActivityProjection({
   canSave: boolean;
 }) {
   const t = useTranslations();
+  const clock = useFamilyClock();
   const askConfirm = useConfirm();
   const router = useRouter();
   const { success, error: toastError } = useToast();
@@ -73,11 +76,21 @@ export function ActivityProjection({
   function currentInput(): ActivityProjectionInput {
     return {
       memberId, memberName: members.find((m) => m.id === memberId)?.display_name ?? 'They',
-      activityName, startsAt: startsAt ? new Date(startsAt).toISOString() : '',
+      // The `datetime-local` reading is on the FAMILY's clock, the one the server
+      // judges a school night and dinner on, not the device's. A date that does
+      // not exist is sent blank, which the server refuses.
+      activityName, startsAt: datetimeLocalToInstant(startsAt, clock.timeZone) ?? '',
       durationMin, sessionsPerWeek, weeks,
       travelMinEach: travelMinEach || undefined,
       costDollars: costDollars || undefined, costCategory: costCategory || undefined,
     };
+  }
+
+  // A result answers the form as it was projected. Once a field changes it is
+  // withdrawn, and Save with it: Save sends the form, so it must be the form
+  // whose projection is on screen.
+  function edit<T>(set: (value: T) => void) {
+    return (value: T) => { set(value); setResult(null); };
   }
 
   function project() {
@@ -116,30 +129,30 @@ export function ActivityProjection({
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <select value={memberId} onChange={(e) => setMemberId(e.target.value)} className={inputCls} aria-label={t('activityProjection.member')}>
+        <select value={memberId} onChange={(e) => edit(setMemberId)(e.target.value)} className={inputCls} aria-label={t('activityProjection.member')}>
           {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
         </select>
-        <input value={activityName} onChange={(e) => setActivityName(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />
+        <input value={activityName} onChange={(e) => edit(setActivityName)(e.target.value)} placeholder={t('activityProjection.travelSoccer')} className={inputCls} aria-label={t('activityProjection.activity')} />
         <label className="text-xs text-muted">{t('activityProjection.firstSession')}
-          <input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />
+          <input type="datetime-local" value={startsAt} onChange={(e) => edit(setStartsAt)(e.target.value)} className={inputCls} aria-label={t('activityProjection.firstSession')} />
         </label>
         <label className="text-xs text-muted">{t('activityProjection.minutesSession')}
-          <input type="number" min={15} step={15} value={durationMin} onChange={(e) => setDurationMin(+e.target.value)} className={inputCls} />
+          <input type="number" min={15} step={15} value={durationMin} onChange={(e) => edit(setDurationMin)(+e.target.value)} className={inputCls} />
         </label>
         <label className="text-xs text-muted">{t('activityProjection.sessionsWeek')}
-          <input type="number" min={1} max={7} value={sessionsPerWeek} onChange={(e) => setSessionsPerWeek(+e.target.value)} className={inputCls} />
+          <input type="number" min={1} max={7} value={sessionsPerWeek} onChange={(e) => edit(setSessionsPerWeek)(+e.target.value)} className={inputCls} />
         </label>
         <label className="text-xs text-muted">{t('activityProjection.weeks')}
-          <input type="number" min={1} max={52} value={weeks} onChange={(e) => setWeeks(+e.target.value)} className={inputCls} />
+          <input type="number" min={1} max={52} value={weeks} onChange={(e) => edit(setWeeks)(+e.target.value)} className={inputCls} />
         </label>
         <label className="text-xs text-muted">{t('activityProjection.travelEachWayMin')}
-          <input type="number" min={0} step={5} value={travelMinEach} onChange={(e) => setTravelMinEach(+e.target.value)} className={inputCls} />
+          <input type="number" min={0} step={5} value={travelMinEach} onChange={(e) => edit(setTravelMinEach)(+e.target.value)} className={inputCls} />
         </label>
         <label className="text-xs text-muted">{t('activityProjection.cost')}
-          <input type="number" min={0} value={costDollars} onChange={(e) => setCostDollars(+e.target.value)} className={inputCls} />
+          <input type="number" min={0} value={costDollars} onChange={(e) => edit(setCostDollars)(+e.target.value)} className={inputCls} />
         </label>
         {budgetCategories.length > 0 && (
-          <select value={costCategory} onChange={(e) => setCostCategory(e.target.value)} className={inputCls} aria-label={t('activityProjection.budgetCategory')}>
+          <select value={costCategory} onChange={(e) => edit(setCostCategory)(e.target.value)} className={inputCls} aria-label={t('activityProjection.budgetCategory')}>
             <option value="">{t('activityProjection.noBudgetCheck')}</option>
             {budgetCategories.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>

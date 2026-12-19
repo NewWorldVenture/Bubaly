@@ -234,6 +234,37 @@ export function csvToItems(table: CsvTable, nameCols: string[], extraCols: strin
   return out;
 }
 
+const NOTE_TITLE_COLUMNS = ['title', 'subject', 'name', 'heading'];
+const NOTE_BODY_COLUMNS = ['note', 'notes', 'body', 'text', 'content', 'details', 'description'];
+const NOTE_TITLE_MAX = 80;
+
+/** A short name for a note that came without one: its first non-blank line, cut to fit. */
+function noteTitleFrom(body: string): string {
+  const line = body.split(/\r?\n/).map((l) => l.trim()).find(Boolean) ?? '';
+  return line.length > NOTE_TITLE_MAX ? `${line.slice(0, NOTE_TITLE_MAX - 1).trimEnd()}…` : line;
+}
+
+/**
+ * Map a CSV table to notes. The title comes from a title column when the file
+ * has one; otherwise (or when a row's title cell is empty) from the first line
+ * of the note's text. The text is kept whole as `extra`.
+ */
+export function csvToNotes(table: CsvTable): ImportedItem[] {
+  if (table.rows.length === 0) return [];
+  const titleIdx = matchColumn(table.headers, NOTE_TITLE_COLUMNS);
+  let bodyIdx = matchColumn(table.headers, NOTE_BODY_COLUMNS);
+  if (bodyIdx === titleIdx) bodyIdx = -1;
+  if (titleIdx === -1 && bodyIdx === -1) bodyIdx = 0; // fall back to first column
+  const out: ImportedItem[] = [];
+  for (const row of table.rows) {
+    const body = bodyIdx !== -1 ? (row[bodyIdx] ?? '').trim() : '';
+    const name = (titleIdx !== -1 ? (row[titleIdx] ?? '').trim() : '') || noteTitleFrom(body);
+    if (!name) continue;
+    out.push({ name, extra: body || null });
+  }
+  return out;
+}
+
 // ── Contacts (vCard + CSV) ─────────────────────────────────
 
 /**
