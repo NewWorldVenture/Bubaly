@@ -195,4 +195,45 @@ describe('the language picker', () => {
     expect(boundary.refresh).toHaveBeenCalledTimes(1);
     expect(listbox(screen())).toHaveLength(0);
   });
+
+  const SAVE_FAILED = 'We could not change the language. Please try again.';
+  const alerts = (tree: ReactNode) => nodes(tree).filter((node) => node.props.role === 'alert');
+
+  it('CONTROL-D2E3A2DF3EEF a refused save tells the visitor it did not take, outside the list, until they try again', async () => {
+    boundary.setLocale.mockImplementation(async () => ({ ok: false }));
+    let tree: ReactNode = await openList();
+    expect(alerts(tree)).toHaveLength(0);
+    await click(option(tree, 'nl-NL'));
+    tree = screen();
+    expect(alerts(tree)).toHaveLength(1);
+    expect(text(alerts(tree)[0])).toBe(SAVE_FAILED);
+    // A listbox may only hold options: the message sits beside it.
+    expect(nodes(listbox(tree)[0]).some((node) => node.props.role === 'alert')).toBe(false);
+
+    boundary.setLocale.mockImplementation(() => new Promise<{ ok: boolean }>(() => {}));
+    await click(option(tree, 'pt-PT'));
+    tree = screen();
+    expect(alerts(tree)).toHaveLength(0);
+  });
+
+  it('CONTROL-D2E3A2DF3EEF a save that throws is reported on screen, not lost, and the list stays usable', async () => {
+    boundary.setLocale.mockImplementation(async () => { throw new Error('network down'); });
+    let tree: ReactNode = await openList();
+    await click(option(tree, 'it-IT'));
+    tree = screen();
+    expect(boundary.setLocale).toHaveBeenCalledWith('it-IT');
+    expect(boundary.refresh).not.toHaveBeenCalled();
+    expect(alerts(tree).map((node) => text(node))).toEqual([SAVE_FAILED]);
+    expect(listbox(tree)).toHaveLength(1);
+    expect(options(tree).every((each) => each.props['aria-disabled'] === undefined)).toBe(true);
+
+    // Closing and reopening the list starts clean.
+    await click(trigger(tree));
+    tree = screen();
+    expect(alerts(tree)).toHaveLength(0);
+    await click(trigger(tree));
+    tree = screen();
+    expect(listbox(tree)).toHaveLength(1);
+    expect(alerts(tree)).toHaveLength(0);
+  });
 });

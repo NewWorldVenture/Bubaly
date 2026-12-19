@@ -9022,6 +9022,7 @@
   "language.reviewedThisSitting": "in dieser Runde wiederholt ·",
   "language.reviewsAsPractice": "Wiederholungen als Übung",
   "language.saveCard": "Karte speichern",
+  "language.saveFailed": "Die Sprache konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
   "language.saveGoal": "Ziel speichern",
   "language.score0100": "Punktzahl (0–100)",
   "language.showAnswer": "Antwort anzeigen",

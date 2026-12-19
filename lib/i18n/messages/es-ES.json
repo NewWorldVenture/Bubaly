@@ -9022,6 +9022,7 @@
   "language.reviewedThisSitting": "repasadas en esta sesión ·",
   "language.reviewsAsPractice": "repasos como práctica",
   "language.saveCard": "Guardar tarjeta",
+  "language.saveFailed": "No hemos podido cambiar el idioma. Inténtalo de nuevo.",
   "language.saveGoal": "Guardar objetivo",
   "language.score0100": "Puntuación (0–100)",
   "language.showAnswer": "Mostrar respuesta",

@@ -9207,6 +9207,7 @@
   "language.reviewedThisSitting": "reviewed this sitting ·",
   "language.reviewsAsPractice": "reviews as practice",
   "language.saveCard": "Save card",
+  "language.saveFailed": "We could not change the language. Please try again.",
   "language.saveGoal": "Save goal",
   "language.score0100": "Score (0–100)",
   "language.showAnswer": "Show answer",

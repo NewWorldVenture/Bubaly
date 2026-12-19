@@ -38,6 +38,9 @@ function LanguageControl({ className }: ControlProps) {
 
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<LocaleCode | null>(null);
+  // A save that did not take, said out loud rather than leaving the list open
+  // with nothing to explain why the page is still in the old language.
+  const [failed, setFailed] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -79,6 +82,8 @@ function LanguageControl({ className }: ControlProps) {
   // listbox keys. It opens on the current language, which also brings it into
   // view — with eleven entries in a scrolling list it is often below the fold.
   useEffect(() => {
+    // Opening or closing the list starts clean.
+    setFailed(false);
     if (!open) return;
     setFocusIndex(selectedIndex);
     const selected = optionRefs.current[selectedIndex];
@@ -118,9 +123,12 @@ function LanguageControl({ className }: ControlProps) {
         return;
       }
       setPending(code);
+      setFailed(false);
       try {
         const result = await setLocale(code);
-        if (result.ok) {
+        if (!result.ok) {
+          setFailed(true);
+        } else {
           // Return focus to the trigger only while the picker still holds the
           // interaction: the list is open and focus is in it (or on nothing).
           // Someone who closed it and moved on to another field keeps their
@@ -131,6 +139,9 @@ function LanguageControl({ className }: ControlProps) {
           // actually repaints the page in the new language.
           router.refresh();
         }
+      } catch {
+        // A network or server failure: the choice did not take.
+        setFailed(true);
       } finally {
         setPending(null);
       }
@@ -213,6 +224,14 @@ function LanguageControl({ className }: ControlProps) {
           {active.nativeRegion} <span className="text-muted">·</span> {active.nativeLanguage}
         </span>
       </button>
+
+      {/* In normal flow under the trigger, like the control itself, so it can
+          cover nothing; never inside the listbox, which may hold only options. */}
+      {open && failed && (
+        <p role="alert" className="mt-2 max-w-[17rem] rounded-xl border border-danger/30 bg-danger/10 px-3 py-2 text-xs text-danger">
+          {t('language.saveFailed')}
+        </p>
+      )}
     </div>
   );
 }
