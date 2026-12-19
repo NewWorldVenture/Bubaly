@@ -14,6 +14,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const resolveFamilyPlanLevel = vi.fn();
 const getResolvedFeatureTiers = vi.fn();
 
+// One plan (owner's rule, 2026-12-18): the real table is unlimited at every
+// level (tests/one-plan-everyone-gets-everything.test.ts pins that). The meter
+// is kept so a cap set there again is enforced, and this file drives the meter,
+// so it puts back the old Free cap of ten at level 0 to drive it with.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: null, 2: null },
+  monthlyAllowanceFor: (level: number) => (level >= 1 ? null : 10),
+}));
+
 vi.mock('@/lib/server/plan', () => ({ resolveFamilyPlanLevel: (...a: unknown[]) => resolveFamilyPlanLevel(...a),
   resolveFamilyEntitlement: async (...a: unknown[]) => ({ effectiveLevel: await (resolveFamilyPlanLevel(...a)), locked: false, closed: false, inTrial: false, trialEndsAt: null }),
 }));

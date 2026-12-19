@@ -369,7 +369,7 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
     });
   });
 
-  describe('the plan gate: Family Missions, asked before a request row or a model call', () => {
+  describe('the gate: Family Missions, asked before a request row or a model call', () => {
     const ctx = (email = 'parent@example.test') => ({
       user: { id: 'user-self', email },
       memberships: [],
@@ -409,10 +409,10 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       expect(ownCount()).toBe(before + 1);
     }
 
-    it('a Free family is refused: Family Missions is part of Family+', async () => {
+    // One plan (owner's rule, 2026-12-18): every family gets everything.
+    it('a family with no paid plan (grandfathered, no trial) is answered', async () => {
       free();
-      await refusedAsTheGateSays('plan_required');
-      expect((await generatePlanAction('Plan', [])).error).toContain('Family+');
+      await allowed();
     });
 
     it('a family with the feature turned off is refused, even on Family+', async () => {
@@ -420,19 +420,12 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       await refusedAsTheGateSays('feature_off');
     });
 
-    it('a Free family past its monthly allowance is refused when an admin opens the feature to Free', async () => {
+    it('a family with no paid plan is not metered: past what used to be the Free ten, it is answered', async () => {
       free();
       tier('free');
       usedThisMonth(10);
-      await refusedAsTheGateSays('allowance_exceeded');
-    });
-
-    it('control: one under the allowance is answered, and that request is the tenth', async () => {
-      free();
-      tier('free');
-      usedThisMonth(9);
       await allowed();
-      expect(ownCount()).toBe(10);
+      expect(ownCount()).toBe(11);
     });
 
     it('a plan that cannot be confirmed is refused, not guessed', async () => {
@@ -460,10 +453,16 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       await allowed();
     });
 
-    it('a family in its trial is refused at the default tier, as the Family Missions page refuses it', async () => {
+    it('a family in its trial is answered at the default tier', async () => {
       free();
       family().trial_ends_at = new Date(Date.now() + 3 * 86_400_000).toISOString();
-      await refusedAsTheGateSays('plan_required');
+      await allowed();
+    });
+
+    it('a family whose trial ended unpaid is refused: the lock is unchanged', async () => {
+      free();
+      family().trial_ends_at = new Date(Date.now() - 3 * 86_400_000).toISOString();
+      await refusedAsTheGateSays('trial_expired');
     });
 
     it('control: a super-administrator is answered on a Free family', async () => {
@@ -472,10 +471,10 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       await allowed();
     });
 
-    it('is asked for Family Missions, not for Ask Bubaly: a Family Basic household is refused', async () => {
+    it('a household still on the old Family Basic plan is answered', async () => {
       db.table('subscriptions').find((row) => row.family_id === FAMILY)!.plan = 'basic';
-      expect(await assertAIAccess(ctx(), { db: db as never })).toMatchObject({ ok: true });
-      await refusedAsTheGateSays('plan_required');
+      expect(await assertAIAccess(ctx(), { db: db as never, featureKey: 'family-missions' })).toMatchObject({ ok: true });
+      await allowed();
     });
 
     it('a blank request is still answered as blank, before the gate reads anything', async () => {

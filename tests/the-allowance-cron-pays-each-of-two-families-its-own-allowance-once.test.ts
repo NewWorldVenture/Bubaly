@@ -158,9 +158,9 @@ describe('a populated run pays the two open households, each its own, and skips 
     const { status, body } = await run();
     expect(status).toBe(200);
     // Due: A and B's payable rules, and the removed-author rules of A, B and the locked
-    // family (authorship is checked before the plan), and the locked family's own rule.
+    // family (authorship is checked before the lock), and the locked family's own rule.
     // The closed family's and the paused rules are not read; next week's rules are not due.
-    expect(body).toEqual({ ok: true, due: 6, paid: 2, skippedFree: 1, skippedUnauthored: 3, failed: 0 });
+    expect(body).toEqual({ ok: true, due: 6, paid: 2, skippedLocked: 1, skippedUnauthored: 3, failed: 0 });
   });
 
   it('API-DCEC08074039 JOB-4065F88A93D9: credits A and B their own amounts, split into their own buckets', async () => {
@@ -238,7 +238,7 @@ describe('idempotence: the same period is never credited twice', () => {
     const after = structuredClone(db.table('wallet_transactions'));
     const { status, body } = await run();
     expect(status).toBe(200);
-    expect(body).toEqual({ ok: true, due: 4, paid: 0, skippedFree: 1, skippedUnauthored: 3, failed: 0 });
+    expect(body).toEqual({ ok: true, due: 4, paid: 0, skippedLocked: 1, skippedUnauthored: 3, failed: 0 });
     expect(db.table('wallet_transactions')).toEqual(after);
     expect(balances(A)).toEqual({ spend: 600, save: 600, give: 150, invest: 150 });
     expect(balances(B)).toEqual({ spend: 1_000, save: 1_000, give: 0, invest: 0 });
@@ -282,7 +282,7 @@ describe('a failure is reported as one', () => {
     ));
     const first = await run();
     expect(first.status).toBe(502);
-    expect(first.body).toEqual({ ok: false, due: 6, paid: 1, skippedFree: 1, skippedUnauthored: 3, failed: 1 });
+    expect(first.body).toEqual({ ok: false, due: 6, paid: 1, skippedLocked: 1, skippedUnauthored: 3, failed: 1 });
     expect(ledger(A.id)).toEqual([]);
     expect(balances(B)).toEqual({ spend: 1_000, save: 1_000, give: 0, invest: 0 });
     expect(rule(A.rule)).toMatchObject({ next_run_on: TODAY, last_run_on: '2026-10-13' });
@@ -296,7 +296,7 @@ describe('a failure is reported as one', () => {
     expect(balances(B)).toEqual({ spend: 1_000, save: 1_000, give: 0, invest: 0 });
   });
 
-  it('API-DCEC08074039 JOB-4065F88A93D9: a plan read that fails is a 500 that pays nobody, not a run of "free" families', async () => {
+  it('API-DCEC08074039 JOB-4065F88A93D9: a subscription read that fails is a 500 that pays nobody, not a run of unpaid families', async () => {
     harness.db = withFaults(db, (table) => (table === 'subscriptions' ? { message: 'Fixture read refused' } : null));
     const { status, body } = await run();
     expect(status).toBe(500);

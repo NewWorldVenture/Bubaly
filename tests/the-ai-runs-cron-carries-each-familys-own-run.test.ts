@@ -1,8 +1,12 @@
 // GET /api/cron/ai-runs, request-level (audit Register B).
 //
-// The continuation worker over two open, paid households plus the runs it must
-// leave alone: a closed family's, a family on Free, and runs that are not due
-// (already completed, or not due until tomorrow). Everything below the route is
+// The continuation worker over two open households — one paying for Family
+// Basic, one on Free — plus the runs it must leave alone: a closed family's, a
+// family whose trial ended unpaid, and runs that are not due (already
+// completed, or not due until tomorrow). One plan (owner's rule, 2026-12-18):
+// "everyone gets everything", so the family on Free is not locked and its run
+// executes like the paying family's; only the lock (closed, or a trial that
+// ended unpaid) sets a run aside. Everything below the route is
 // real — `hasCronAuthorization` with a stubbed secret, `claimRuns`, the
 // entitlement read, `runGraph` → executor → `executeTool` → the tasks service —
 // over the in-memory database, with `claim_ai_runs` emulated predicate for
@@ -55,7 +59,7 @@ const household = (n: string, title: string): Household => ({
 const AMES = household('a', 'Ames: pack the soccer kit');
 const BLAKE = household('b', 'Blake: book the piano lesson');
 const CLOSED = household('c', 'Closed: water the plants');
-const FREE = household('d', 'Free: buy the birthday card');
+const LAPSED = household('d', 'Lapsed: buy the birthday card');
 // Not due: one finished yesterday, one parked until tomorrow.
 const DONE_RUN = '00000000-0000-4000-8000-0000000ba007';
 const LATER_RUN = '00000000-0000-4000-8000-0000000ba008';
@@ -147,9 +151,12 @@ beforeEach(() => {
   seedHousehold(AMES);
   seedHousehold(BLAKE);
   seedHousehold(CLOSED, { closed_at: new Date(NOW - 3 * DAY).toISOString() });
-  seedHousehold(FREE);
-  // Ames, Blake and the closed family pay for Family Basic; Free does not.
-  db.seed('subscriptions', [AMES, BLAKE, CLOSED].map((x) => ({
+  // A five-day trial that ended unpaid: locked.
+  seedHousehold(LAPSED, { trial_ends_at: new Date(NOW - DAY).toISOString() });
+  // Ames and the closed family pay for Family Basic. Blake is on Free
+  // (grandfathered, no trial clock): one plan, so it has everything. The
+  // lapsed family never paid.
+  db.seed('subscriptions', [AMES, CLOSED].map((x) => ({
     id: `sub-${x.family}`, family_id: x.family, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z',
   })));
   const ames = db.table('family_automation_runs').find((r) => r.id === AMES.run) as Row;
@@ -182,7 +189,7 @@ describe('GET /api/cron/ai-runs', () => {
     expect(snapshot()).toBe(before);
   });
 
-  it('API-9BCA8F281320 JOB-65B62EEA3CA1: with the right secret, runs the two paid households’ due runs and defers the closed and Free families’', async () => {
+  it('API-9BCA8F281320 JOB-65B62EEA3CA1: with the right secret, runs the two open households’ due runs (one on Free) and defers the closed and lapsed families’', async () => {
     const res = await get(`Bearer ${SECRET}`);
     const body = await res.json();
 
@@ -193,15 +200,17 @@ describe('GET /api/cron/ai-runs', () => {
     expect(body.results.map((r: { runId: string }) => r.runId).sort()).toEqual([AMES.run, BLAKE.run].sort());
     expect(body.results.every((r: { status: string }) => r.status === 'completed')).toBe(true);
 
-    // The two paid households' plans ran to the end, each writing its own to-do.
+    // The two open households' plans ran to the end — Blake's on Free too — each writing its own to-do.
     expect(run(AMES.run)).toMatchObject({ state: 'completed', lease_owner: null });
     expect(run(BLAKE.run)).toMatchObject({ state: 'completed', lease_owner: null });
+    // Blake has no subscription at all: Free is not a lock.
+    expect(db.table('subscriptions').filter((x) => x.family_id === BLAKE.family)).toEqual([]);
     expect(todos().sort((a, b) => a.title.localeCompare(b.title))).toEqual([
       { family_id: AMES.family, title: AMES.title },
       { family_id: BLAKE.family, title: BLAKE.title },
     ]);
-    // The closed and the Free family's runs are put back a day out, attempt unspent, not cancelled.
-    for (const x of [CLOSED, FREE]) {
+    // The closed and the lapsed family's runs are put back a day out, attempt unspent, not cancelled.
+    for (const x of [CLOSED, LAPSED]) {
       expect(run(x.run)).toMatchObject({ state: 'ready', lease_owner: null, lease_expires_at: null, attempt: 0 });
       expect(Date.parse(String(run(x.run).run_after))).toBe(NOW + DAY);
     }
@@ -223,7 +232,7 @@ describe('GET /api/cron/ai-runs', () => {
       expect(db.table('todo_lists').filter((l) => l.family_id === x.family)).toHaveLength(1);
     }
     // Nothing at all was written for the families the tick set aside.
-    for (const x of [CLOSED, FREE]) {
+    for (const x of [CLOSED, LAPSED]) {
       expect(db.table('todo_items').filter((t) => t.family_id === x.family)).toEqual([]);
       expect(db.table('ai_tool_calls').filter((c) => c.family_id === x.family)).toEqual([]);
       expect(db.table('ai_plan_steps').find((s) => s.family_id === x.family)).toMatchObject({ status: 'queued' });
@@ -255,7 +264,7 @@ describe('GET /api/cron/ai-runs', () => {
     expect(res.status).toBe(502);
     expect(body).toMatchObject({ ok: false, claimed: 4, executed: 0, returnedToQueue: 4, deferredClosed: 0, deferredUnentitled: 0 });
     expect(db.table('todo_items')).toEqual([]);
-    for (const x of [AMES, BLAKE, CLOSED, FREE]) {
+    for (const x of [AMES, BLAKE, CLOSED, LAPSED]) {
       // Back in the queue now — not a day out, and with the claim's attempt returned.
       expect(run(x.run)).toMatchObject({ state: 'ready', lease_owner: null, attempt: 0 });
       expect(Date.parse(String(run(x.run).run_after))).toBe(NOW);

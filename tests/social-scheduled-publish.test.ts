@@ -94,8 +94,9 @@ beforeEach(() => {
     ai_tool_calls: { error: null, locked_at: null, finished_at: null },
   } });
   state.db.seed('family_members', [{ id: state.memberId, family_id: state.familyId, user_id: state.userId, role: 'parent', is_active: true }]);
-  // A family on Family Basic, which Social needs (lib/constants/feature-catalog):
-  // the actions and the drain both ask, through the real plan resolver.
+  // A paying family (on the old Family Basic slug). One plan (owner's rule,
+  // 2026-12-18): every family that is not locked has Social; the actions and
+  // the drain both ask, through the real plan resolver.
   state.db.seed('families', [{ id: state.familyId, trial_ends_at: null, closed_at: null }]);
   state.db.seed('subscriptions', [{ id: randomUUID(), family_id: state.familyId, plan: 'basic', status: 'active', current_period_end: null }]);
   state.service = createClient<Database>('https://synthetic-storage.invalid', 'synthetic-service-key', {
@@ -381,14 +382,36 @@ describe('scheduled X publishing through the installed SDK and private authority
     expect(SCHEDULE_TOOL).toBe('social.scheduled_publish');
   });
   // household-roles N2: the drain published for every family with a queued
-  // post, so a family that dropped below Social's tier (or every family, once
-  // Social was switched off) still had its scheduled posts sent.
+  // post, so a family that lost Social (or every family, once Social was
+  // switched off) still had its scheduled posts sent.
+  //
+  // One plan (owner's rule, 2026-12-18): "everyone gets everything", so a
+  // family loses Social only to the lock — its subscription ended after its
+  // trial had run out (or the account closed, below) — or the admin's Off
+  // switch. Ending the subscription of a family with no trial clock leaves it
+  // on Free, which still has Social.
   //
   // N2-R2: such a post was then left queued, and went out on the first tick
   // after the family was entitled again, however late, with nobody asked. It
   // is now held when it comes due, with the reason, like revoked authority.
+  /** The subscription ends after the five-day trial ran out: the family is locked. */
+  const lapse = () => {
+    state.db.table('subscriptions')[0].status = 'canceled';
+    state.db.table('families')[0].trial_ends_at = new Date(NOW.getTime() - 86_400_000).toISOString();
+  };
+  /** It subscribes again: a paid subscription unlocks it, trial clock or not. */
+  const payAgain = () => { state.db.table('subscriptions')[0].status = 'active'; };
+  it('a family on Free still has Social: its post that comes due is sent on time (one plan)', async () => {
+    await schedule();
+    // No trial clock (grandfathered): ending the subscription leaves it on Free, not locked.
+    state.db.table('subscriptions')[0].status = 'canceled';
+    state.requestAuth = false;
+    expect(await due()).toMatchObject({ attempted: 1, published: 1, failed: 0 });
+    expect(provider).toHaveBeenCalledOnce();
+    expect(receipt().outputs.phase).toBe('completed');
+  });
   it.each([
-    ['dropped to Free', () => { state.db.table('subscriptions')[0].status = 'canceled'; }],
+    ['locked: its subscription ended after its trial ran out', lapse],
     ['Social switched off', () => { state.db.seed('app_settings', [{ key: 'feature_tiers', value: { 'social-circle': 'off' } }]); }],
   ] as const)('holds a family\'s post that comes due once it is %s, unsent and with the reason', async (_case, lose) => {
     await schedule();
@@ -403,18 +426,18 @@ describe('scheduled X publishing through the installed SDK and private authority
   });
   it('a post not yet due is left queued while the family is without Social, and sent on time once it has Social again (control)', async () => {
     await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    lapse();
     state.requestAuth = false;
     expect(await runScheduledPublishDrain()).toMatchObject({ attempted: 0, failed: 0 });
     expect(receipt().outputs).toMatchObject({ phase: 'queued', errorKey: null });
-    state.db.table('subscriptions')[0].status = 'active';
+    payAgain();
     expect(await due()).toMatchObject({ attempted: 1, published: 1 }); expect(provider).toHaveBeenCalledOnce();
   });
   it('a family that may use Social again is not sent a post that came due without it; whoever may publish sends it by hand', async () => {
     const postId = await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    lapse();
     expect(await due()).toMatchObject({ attempted: 0 }); expect(provider).not.toHaveBeenCalled();
-    state.db.table('subscriptions')[0].status = 'active';
+    payAgain();
     // Later the same day (within the synthetic X token's life).
     vi.setSystemTime(new Date(Date.parse(DUE) + 6 * 3_600_000));
     expect(await runScheduledPublishDrain()).toMatchObject({ attempted: 0, published: 0 }); expect(provider).not.toHaveBeenCalled();
@@ -427,9 +450,9 @@ describe('scheduled X publishing through the installed SDK and private authority
   // drain failure, so the route answered 503 and the dispatcher marked the run
   // failed every time a post came due after a downgrade.
   const cron = () => GET(new NextRequest('https://app.invalid/api/cron/social-publish', { headers: { authorization: 'Bearer synthetic-cron' } }));
-  it('a post held because the family dropped to Free leaves the cron green and is reported as held', async () => {
+  it('a post held because the family is locked (trial ran out, subscription ended) leaves the cron green and is reported as held', async () => {
     await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    lapse();
     vi.setSystemTime(new Date(DUE));
     const response = await cron();
     expect(response.status).toBe(200);

@@ -52,6 +52,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Main CI runs finish instead of cancelling each other; task-file-only pushes skip CI | Account A, 2026-12-19 01:00 UTC | #1302 merged | Done. Main had no finished CI run from 13:40 UTC Dec 18; the first one, 17d081cc, passed every job at 02:32 UTC Dec 19 (guardian E2E included). | None |
 | Production build memory: cut the Vercel `next build` peak so large merges fit the standard 8 GB machine | Account A, 2026-12-18 23:10 UTC | #1300 merged (17d081c, 2026-12-19 01:04 UTC); #1298 probe closed | Done. Production builds run without webpack's persistent cache. Local peak (whole process tree, `scripts/measure-build-memory.mjs`): 6,478 MB before, about 4,000 to 4,300 MB after, including the dashboard and family chat bots. 17d081c and 05c737c deployed READY. Vercel still picks the 16 GB Enhanced machine under elastic selection; whether to set it back to standard is the owner's call. | None |
 | Bot server (Oracle) and the Bubaly_Bot repo | Handed to Account C, 2026-12-18 20:20 UTC | Bubaly_Bot #6, #8, #9, #10 merged | See "Handover to C" | Bot database only |
+| One plan: every family gets every feature (plan checks removed) | Account A, 2026-12-19 01:30 UTC | this branch, PR to follow | In progress | None |
 
 ## Account B
 

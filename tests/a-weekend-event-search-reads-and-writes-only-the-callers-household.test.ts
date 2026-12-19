@@ -161,13 +161,21 @@ describe('API-C282DCE0790A POST /api/weekend/discover', () => {
     expect(db.table('weekend_events').filter((row) => row.family_id === HOUSEHOLD_A)).toEqual([]);
   });
 
-  it('API-C282DCE0790A a Free household A is refused by the Weekend Planner gate (Family Basic) before any provider', async () => {
+  // One plan (owner's rule, 2026-12-18): a household with no paid plan gets the
+  // Weekend Planner; only the lock still refuses.
+  it('API-C282DCE0790A a household A with no paid plan searches like any other', async () => {
     signIn(userA('parent'), 'free');
+
+    expect((await search()).status).toBe(200);
+  });
+
+  it('API-C282DCE0790A a household A whose trial ended unpaid is refused by the gate before any provider', async () => {
+    signIn(userA('parent'), 'trial_expired');
 
     const response = await search();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
+    expect(await response.json()).toMatchObject({ code: 'trial_expired', needLevel: 1 });
     expectNothingReachedOrWritten();
     expect(db.table('rate_limits')).toEqual([]);
   });

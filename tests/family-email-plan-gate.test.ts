@@ -4,7 +4,7 @@ import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
-import { FAMILY_EMAIL_MIN_PLAN_LEVEL, planLevel } from '@/lib/constants/plans';
+import { FAMILY_EMAIL_MIN_PLAN_LEVEL, FULL_ACCESS_LEVEL, planLevel } from '@/lib/constants/plans';
 import { POST } from '@/app/api/contact-center/email/route';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 
@@ -21,12 +21,12 @@ type DB = SupabaseClient<Database>;
 const FAMILY = 'family-1';
 let db: ReturnType<typeof createInMemorySupabase<DB>>;
 
-function seedFamily(plan: string | null) {
+function seedFamily(plan: string | null, family: Record<string, unknown> = {}) {
   db = createInMemorySupabase<DB>({
     uniques: { family_inbox_messages: [['channel', 'provider_ref']] },
     defaults: { family_inbox_messages: { status: 'new', ai_handled: false } },
   });
-  db.seed('families', [{ id: FAMILY, name: 'Test household', timezone: 'UTC' }]);
+  db.seed('families', [{ id: FAMILY, name: 'Test household', timezone: 'UTC', ...family }]);
   db.seed('family_contact_channels', [{ family_id: FAMILY, email_local: 'household', ai_concierge_enabled: false }]);
   if (plan) db.seed('subscriptions', [{ family_id: FAMILY, plan, status: 'active' }]);
   state.db = db;
@@ -52,16 +52,15 @@ beforeEach(() => {
 });
 
 /**
- * The family @bubaly.com address is Family+.
+ * The family @bubaly.com address is every family's.
  *
- * It was Family+ on the SCREEN only. Traced on 2026-09-13, the gate existed at
- * `requirePlanLevel(2)` in the Contact Center page and nowhere else: onboarding
- * provisioned an address for every tier, and the inbound webhook had no plan
- * check at all. A Free family therefore had a working address that received
- * mail, ran the AI concierge over it and auto-replied AS the family — the only
- * thing they could not do was open the inbox.
+ * It used to be Family+ (and, before 2026-09-13, Family+ on the SCREEN only:
+ * onboarding provisioned every tier and the inbound webhook had no check). One
+ * plan (owner's rule, 2026-12-18) gives every family everything, so the line is
+ * FULL_ACCESS_LEVEL, which every family that is not locked resolves to. A family
+ * whose trial ended unpaid is still below it: the lock, not a plan.
  *
- * These pin the three places that must now agree, and the constant they agree
+ * These pin the three places that must agree, and the constant they agree
  * through.
  */
 const read = (rel: string) => fs.readFileSync(path.join(process.cwd(), rel), 'utf8');
@@ -70,70 +69,63 @@ const PAGE = 'app/(app)/dashboard/contact-center/page.tsx';
 const ONBOARDING = 'app/onboarding/actions.ts';
 const WEBHOOK = 'app/api/contact-center/email/route.ts';
 
-describe('family email is gated to Family+ in one place', () => {
-  it('sets the entitlement at the Plus level', () => {
-    expect(FAMILY_EMAIL_MIN_PLAN_LEVEL).toBe(2);
-    // Stated against the plan map rather than the bare number, so renaming or
-    // renumbering a tier fails here instead of silently moving the feature.
+describe('family email is every family\'s, stated in one place', () => {
+  it('sets the entitlement at the full access level every unlocked family has', () => {
+    expect(FAMILY_EMAIL_MIN_PLAN_LEVEL).toBe(FULL_ACCESS_LEVEL);
+    // The billing slug no longer decides it: an unlocked family on any plan
+    // resolves to FULL_ACCESS_LEVEL (tests/entitlement.test.ts).
     expect(planLevel('plus')).toBe(FAMILY_EMAIL_MIN_PLAN_LEVEL);
-    expect(planLevel('plus_annual')).toBe(FAMILY_EMAIL_MIN_PLAN_LEVEL);
-    expect(planLevel('basic')).toBeLessThan(FAMILY_EMAIL_MIN_PLAN_LEVEL);
-    expect(planLevel(null)).toBeLessThan(FAMILY_EMAIL_MIN_PLAN_LEVEL);
   });
 
   it('gates all three surfaces through the shared constant, not a literal', () => {
     for (const file of [PAGE, ONBOARDING, WEBHOOK]) {
       expect(read(file)).toContain('FAMILY_EMAIL_MIN_PLAN_LEVEL');
     }
-    // The screen's bare requirePlanLevel(2) is what let the other two drift.
     expect(read(PAGE)).not.toMatch(/requirePlanLevel\(\s*2\s*\)/);
   });
 
-  it('gates provisioning, so a family below the line never gets an address', () => {
+  it('provisions through the same check, so a locked family gets no new address', () => {
     const source = read(ONBOARDING);
     expect(source).toContain('resolveFamilyPlanLevel');
     expect(source).toMatch(/planLevelForFamily\s*>=\s*FAMILY_EMAIL_MIN_PLAN_LEVEL/);
   });
 
-  it('gates the inbound webhook', () => {
+  it('checks the inbound webhook', () => {
     const source = read(WEBHOOK);
     expect(source).toMatch(/familyPlanLevel\s*<\s*FAMILY_EMAIL_MIN_PLAN_LEVEL/);
     expect(source).toContain("skipped: 'plan'");
   });
 
   it('answers 503 — never 200 — when the plan itself cannot be read', () => {
-    // This is the case that matters most. resolveFamilyPlanLevel throws on a
-    // failed subscription read, and an unreadable plan is NOT an unentitled
-    // family. A 200 would tell the provider the message was handled, so there
-    // would be no retry and no copy of it anywhere: a teacher's email would be
-    // gone because a database read blipped.
+    // resolveFamilyPlanLevel throws on a failed subscription read, and an
+    // unreadable plan is NOT an unentitled family. A 200 would tell the
+    // provider the message was handled, so there would be no retry and no copy
+    // of it anywhere.
     const source = read(WEBHOOK);
     const guard = /catch \(error\) \{\s*console\.error\('\[contact-center\] email plan read failed', error\);\s*return new NextResponse\('Contact Center temporarily unavailable', \{ status: 503 \}\);/;
     expect(source).toMatch(guard);
   });
 
   // ---------------------------------------------------------------------------
-  // The cases above read SOURCE. That is how the sitemap defect (F4) shipped
-  // under a green test, so the gate gets exercised for real as well: these drive
-  // the actual route and look at what it did.
+  // The cases above read SOURCE. These drive the actual route.
   // ---------------------------------------------------------------------------
 
-  it('refuses an inbound message for a Free family, and files nothing', async () => {
+  it('files an inbound message for a family with no subscription (grandfathered)', async () => {
     seedFamily(null);
 
     const response = await deliver();
 
-    expect(await response.json()).toMatchObject({ skipped: 'plan' });
-    expect(db.table('family_inbox_messages')).toHaveLength(0);
+    expect((await response.json()).skipped).toBeUndefined();
+    expect(db.table('family_inbox_messages')).toHaveLength(1);
   });
 
-  it('refuses a Basic family too — the line is Plus, not merely paid', async () => {
+  it('files it for a family still on the old Family Basic plan', async () => {
     seedFamily('basic');
 
     const response = await deliver();
 
-    expect(await response.json()).toMatchObject({ skipped: 'plan' });
-    expect(db.table('family_inbox_messages')).toHaveLength(0);
+    expect((await response.json()).skipped).toBeUndefined();
+    expect(db.table('family_inbox_messages')).toHaveLength(1);
   });
 
   it('files the message for a Family+ household', async () => {
@@ -144,6 +136,15 @@ describe('family email is gated to Family+ in one place', () => {
 
     expect(body.skipped).toBeUndefined();
     expect(db.table('family_inbox_messages')).toHaveLength(1);
+  });
+
+  it('still refuses a family whose trial ended unpaid — the lock is unchanged', async () => {
+    seedFamily(null, { trial_ends_at: '2020-01-01T00:00:00.000Z' });
+
+    const response = await deliver();
+
+    expect(await response.json()).toMatchObject({ skipped: 'plan' });
+    expect(db.table('family_inbox_messages')).toHaveLength(0);
   });
 
   it('keeps provisioning unable to fail onboarding', () => {

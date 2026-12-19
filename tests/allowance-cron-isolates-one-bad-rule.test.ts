@@ -39,10 +39,6 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (k: string) => k }));
 vi.mock('@/lib/server/cron-auth', () => ({ hasCronAuthorization: () => true }));
-vi.mock('@/lib/wallet/tiers', () => ({
-  walletTierForPlanLevel: () => 'paid',
-  walletFeatureEnabled: () => true,
-}));
 vi.mock('@/lib/supabase/read-all', () => ({
   readAll: async () => ({ rows: state.rules, error: null }),
 }));

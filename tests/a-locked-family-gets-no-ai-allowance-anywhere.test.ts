@@ -57,11 +57,14 @@ describe('the allowance answers a locked entitlement the way assertAIAccess does
     expect(state.rpcCalls).toBe(0);
   });
 
-  it('control: an unlocked Free family under its allowance is allowed', async () => {
-    state.used = 3;
+  // One plan (owner's rule, 2026-12-18): AI is unlimited at every level, so an
+  // unlocked family is allowed without a count whatever its level.
+  it('control: an unlocked family at any level is allowed, unlimited, without a count', async () => {
+    state.used = 30;
     const { assertAIAllowance, assertFamilyAIAllowance } = await import('@/lib/server/ai-access');
-    expect(await assertAIAllowance(ctx, { db })).toMatchObject({ ok: true, monthlyUsed: 3 });
-    expect(await assertFamilyAIAllowance(db, 'fam-1')).toMatchObject({ ok: true, monthlyUsed: 3 });
+    expect(await assertAIAllowance(ctx, { db })).toMatchObject({ ok: true, monthlyAllowance: null });
+    expect(await assertFamilyAIAllowance(db, 'fam-1')).toMatchObject({ ok: true, monthlyAllowance: null });
+    expect(state.rpcCalls).toBe(0);
   });
 
   it('control: a paying family is unlimited and costs no count', async () => {

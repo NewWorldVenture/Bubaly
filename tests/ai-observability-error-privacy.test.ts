@@ -26,6 +26,14 @@ vi.mock('@/lib/ai/runs/store', () => ({
 }));
 vi.mock('@/lib/ai/usage', () => ({ recordModelCall: async (value: Record<string, unknown>) => { fake.usage.push(value); } }));
 vi.mock('@/lib/server/plan', () => ({ resolveFamilyPlanLevel: async (...args: unknown[]) => { fake.plans.push(args); return fake.level; } }));
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited at every
+// level (tests/one-plan-everyone-gets-everything.test.ts pins that). The meter
+// is kept so a cap set there again is enforced, and the allowance check below
+// drives it, so this file puts back the old Free cap of ten at level 0.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: null, 2: null },
+  monthlyAllowanceFor: (level: number) => (level >= 1 ? null : 10),
+}));
 vi.mock('@supabase/supabase-js', () => { fake.forbidden.push('SDK'); throw Error('Forbidden SDK implementation'); });
 vi.mock('@supabase/ssr', () => { fake.forbidden.push('SSR'); throw Error('Forbidden SSR implementation'); });
 vi.mock('@supabase/auth-js', () => { fake.forbidden.push('Auth SDK'); throw Error('Forbidden Auth implementation'); });
@@ -176,6 +184,9 @@ describe('family-readable AI request errors contain categories, never private di
     fake.open = 'duplicate';
     await expect(withAiRequest(scope, { ...spec, clientRequestId: 'synthetic-key' }, async () => { bodyCalls++; })).rejects.toBeInstanceOf(AiRequestDuplicate);
     expect(bodyCalls).toBe(1);
+    // The real table, which the mock above stands in for, is unlimited at every level.
+    const real = await vi.importActual<typeof import('@/lib/constants/ai-allowance')>('@/lib/constants/ai-allowance');
+    expect([0, 1, 2].map(real.monthlyAllowanceFor)).toEqual([null, null, null]);
   });
   it('keeps the original body failure even when literal close bookkeeping is refused', async () => {
     fake.closeRefused = true; const error = httpError(504); await thrown(error); safeClose(safeHttp(504));

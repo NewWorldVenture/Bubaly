@@ -72,6 +72,14 @@ vi.mock('@/lib/server/ai-access', async (importOriginal) => ({
 }));
 vi.mock('@/lib/ai/settings', () => ({ getOpenAIKey: async () => 'sk-test' }));
 vi.mock('@/lib/server/fetch-with-deadline', () => ({ fetchWithDeadline: (...args: unknown[]) => h.upstream(...args) }));
+// One plan (owner's rule, 2026-12-18): the real allowance is unlimited at every
+// level and every unlocked family is at the top one. The meter is kept, so a
+// cap set again would be enforced; this file drives the meter, so it puts a
+// cap of ten back to drive it with.
+vi.mock('@/lib/constants/ai-allowance', () => ({
+  AI_MONTHLY_ALLOWANCE: { 0: 10, 1: 10, 2: 10 },
+  monthlyAllowanceFor: () => 10,
+}));
 
 const journal = (await import('@/app/api/ai/journal/route')).POST;
 const speak = (await import('@/app/api/ai/voice/speak/route')).POST;

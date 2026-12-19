@@ -76,8 +76,10 @@ describe('every AI route that calls a model counts against the monthly allowance
 });
 
 describe('the allowance itself', () => {
-  it('is what the plans sell', async () => {
+  // One plan (owner's rule, 2026-12-18): unlimited for everyone. The routes
+  // above still check the allowance first, so a cap set again is enforced.
+  it('is unlimited at every level', async () => {
     const { AI_MONTHLY_ALLOWANCE } = await import('@/lib/server/ai-access');
-    expect(AI_MONTHLY_ALLOWANCE).toEqual({ 0: 10, 1: null, 2: null });
+    expect(AI_MONTHLY_ALLOWANCE).toEqual({ 0: null, 1: null, 2: null });
   });
 });

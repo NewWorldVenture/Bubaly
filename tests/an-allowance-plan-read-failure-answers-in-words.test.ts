@@ -110,8 +110,10 @@ describe('an allowance action answers when the plan cannot be read', () => {
       expect(db.table('allowance_rules').find((row) => row.child_wallet_id === 'wallet-b')).toMatchObject({ amount_cents: 800, is_active: true });
     });
 
-    it('a free family is still told allowances are a Basic feature, not that something failed', async () => {
+    // One plan (owner's rule, 2026-12-18): only a locked family is refused now.
+    it('a family whose trial ended unpaid is told allowances are not available, not that something failed', async () => {
       db.replace('subscriptions', []);
+      Object.assign(db.table('families')[0], { trial_ends_at: '2020-01-01T00:00:00.000Z' });
       expect(await settle(saveAllowanceRuleAction({ childWalletId: 'wallet-b', amountCents: 800, cadence: 'weekly' })))
         .toEqual({ ok: false, error: translate(SOURCE_MESSAGES, 'actions.automatedAllowancesAreABasic') });
       expect(await settle(runDueAllowancesAction()))

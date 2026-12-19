@@ -73,7 +73,13 @@ export const AI_COACH_DAILY_LIMIT: Record<WalletTier, number> = {
  */
 export const AI_COACH_REQUEST_FEATURES = ['wallet.coach', 'wallet.coach.child'] as const;
 
-/** Map the app's billing plan level (0/1/2) to a wallet tier. */
+/**
+ * Map the family's ACCESS level (resolveFamilyPlanLevel, not the billing slug)
+ * to a wallet tier. One plan: every family that is not locked is at
+ * FULL_ACCESS_LEVEL, so every such family gets the 'plus' wallet — allowances,
+ * the unlimited coach, cards included and no Bubaly service fee. Only a locked
+ * family (level 0) maps lower.
+ */
 export function walletTierForPlanLevel(level: number): WalletTier {
   return level >= 2 ? 'plus' : level === 1 ? 'basic' : 'free';
 }

@@ -24,6 +24,10 @@ import { createInMemorySupabase } from './helpers/in-memory-supabase';
  * This is the same shape as the family @bubaly.com address (see
  * `FAMILY_EMAIL_MIN_PLAN_LEVEL`): a gate stated on a screen and absent from the
  * pipeline behind it. The fix is the same too — one resolver, used by both.
+ *
+ * One plan (owner's rule, 2026-12-18): every family that is not locked now gets
+ * Autopilot, a family with no paid plan included. What still separates the two
+ * households below is the lock: FREE's trial ended unpaid.
  */
 
 type DB = SupabaseClient<Database>;
@@ -109,6 +113,8 @@ function withFailingSubscriptions(db: ReturnType<typeof createInMemorySupabase<D
   }) as DB;
 }
 
+let rawDb: ReturnType<typeof createInMemorySupabase<DB>>;
+
 beforeEach(() => {
   scan.run.mockClear();
   state.failSubscriptionsRead = false;
@@ -123,12 +129,13 @@ beforeEach(() => {
   // for. (An active trial grants Basic, which is still short of Plus, but
   // leaving it out keeps the assertion about one variable.)
   db.seed('families', [
-    // Grandfathered Free (no trial), so the refusal is the plan tier's. A trial
-    // that ended unpaid is refused as trial_expired instead (locked-family test).
-    { id: FREE, name: 'Free household', timezone: 'Europe/Berlin', trial_ends_at: null, closed_at: null },
+    // No paid plan and a trial that ended unpaid: locked. (A grandfathered
+    // family with no plan and no trial is entitled; see the on-demand case.)
+    { id: FREE, name: 'Free household', timezone: 'Europe/Berlin', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
     { id: PLUS, name: 'Plus household', timezone: 'Asia/Tokyo', trial_ends_at: '2020-01-01T00:00:00.000Z', closed_at: null },
   ]);
   db.seed('subscriptions', [{ family_id: PLUS, plan: 'plus', status: 'active' }]);
+  rawDb = db;
   state.db = withFailingSubscriptions(db);
 });
 
@@ -140,7 +147,7 @@ const scannedFamilies = () => scan.run.mock.calls.map((call) => (call as unknown
 const scannedZones = () => scan.run.mock.calls.map((call) => (call as unknown[])[3]);
 
 describe('the Autopilot cron runs only for entitled families', () => {
-  it('scans a Family+ household and skips a Free one', async () => {
+  it('scans a Family+ household and skips a locked one', async () => {
     const response = await cron(cronRequest() as never);
     const body = await response.json();
 
@@ -275,14 +282,24 @@ describe('the Autopilot cron runs only for entitled families', () => {
 });
 
 describe('the on-demand Autopilot scan runs only for entitled families', () => {
-  it('refuses a Free family with 403 and runs nothing', async () => {
+  it('refuses a family whose trial ended unpaid with 403 and runs nothing', async () => {
     state.activeFamilyId = FREE;
 
     const response = await onDemand();
 
     expect(response.status).toBe(403);
-    expect(await response.json()).toMatchObject({ needLevel: 2 });
+    expect(await response.json()).toMatchObject({ needLevel: 1 });
     expect(scan.run).not.toHaveBeenCalled();
+  });
+
+  it('runs for a grandfathered family with no paid plan (one plan: everyone gets everything)', async () => {
+    rawDb.table('families').find((row) => row.id === FREE)!.trial_ends_at = null;
+    state.activeFamilyId = FREE;
+
+    const response = await onDemand();
+
+    expect(response.status).toBe(200);
+    expect(scannedFamilies()).toEqual([FREE]);
   });
 
   it('runs for a Family+ household', async () => {

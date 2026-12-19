@@ -141,12 +141,11 @@ describe('GET /api/subscriptions/price-history over a two-household database', (
     expect(ids.sort()).toEqual(['txn-a-0', 'txn-a-1', 'txn-a-2']);
   });
 
-  it('API-95D8CD8A9A26 a family below the subscription-tracking tier is refused 403 before the subscription is read', async () => {
-    const db = build(userOf('parent'), { plan: null });
+  // One plan (owner's rule, 2026-12-18): a family with no paid plan is let through.
+  it('API-95D8CD8A9A26 a family with no paid plan is answered its own subscription\'s history', async () => {
+    build(userOf('parent'), { plan: null });
     const response = await get(SUB_A);
-    expect(response.status).toBe(403);
-    expect((await response.json()).code).toBe('plan_required');
-    expect(touched(db)).toEqual([]);
+    expect(response.status).toBe(200);
   });
 
   it('API-95D8CD8A9A26 a failed subscription read is 503, not "not found", with no internal text', async () => {

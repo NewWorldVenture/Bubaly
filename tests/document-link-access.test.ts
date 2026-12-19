@@ -158,18 +158,23 @@ describe('fresh document link identity', () => {
 });
 
 describe('selected Inbox link feature and entitlement', () => {
-  it('applies the default Basic tier without imposing Contact Center Plus', async () => {
+  it('applies the default tier to every unlocked family, with or without a subscription, and refuses a locked one', async () => {
+    // One plan: every family that is not locked gets every feature, so a
+    // grandfathered family with no subscription (no trial clock) is admitted
+    // like a paying one; only the lock (a trial that ended unpaid) refuses.
     const f = fixture(); f.rows.app_settings.data = null;
     expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
     f.rows.subscriptions = { data: [], error: null, count: 0 };
+    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
+    f.rows.families.data = { id: FAMILY, trial_ends_at: '2000-01-01T00:00:00Z', closed_at: null };
     expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(DENIED);
   });
 
-  it.each(['off', 'plus', 'free'])('honors current %s override on each retry', async (tier) => {
+  it.each(['off', 'plus', 'free'])('honors current %s override on each retry: only Off refuses a Basic family', async (tier) => {
     const f = fixture();
     expect(await authorizeDocumentLink(context(), f.db, true)).toEqual({ ok: true });
     f.rows.app_settings.data = { value: { 'communications-hub': tier } };
-    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(tier === 'free' ? { ok: true } : DENIED);
+    expect(await authorizeDocumentLink(context(), f.db, true)).toEqual(tier === 'off' ? DENIED : { ok: true });
   });
 
   it('grants a current Basic trial and rejects expired/closed households even with a free override', async () => {

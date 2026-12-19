@@ -1,13 +1,17 @@
 // M1 — "Can we afford it?" answers to the gates its page applies.
 //
-// /dashboard/family-cfo refuses a guest and a Free or Basic family
-// (requireFeature), anyone who is not a parent or adult (readsHouseholdMoney),
+// /dashboard/family-cfo refuses a guest and a locked family (requireFeature), anyone who is not a parent or adult (readsHouseholdMoney),
 // and a password-only session of a parent with an authenticator (requireAal2).
 // Its form's server action did none of that: its id ships in the form's client
 // bundle, so a child, a teen, a caregiver, a guest, a Basic family or an aal1
 // session could POST any amount and date and read back the household's
 // projected lowest balance, before and after, and the headroom — the figures
 // the page withholds.
+//
+// One plan (owner's rule, 2026-12-18): every family that is not locked gets
+// every feature, so a family on an old Free or Basic plan row now gets the
+// what-if; what the plan gate still refuses is a locked family (a trial that
+// ended unpaid, or a closed account).
 //
 // The action is driven for real, with the real plan resolver and step-up
 // verdict; the forecast loader is the one seam, and whether it is reached at
@@ -19,6 +23,8 @@ import type { BuildTimelineInput } from '@/lib/finance/timeline';
 const mocks = vi.hoisted(() => ({
   role: 'parent' as string,
   plan: 'plus',
+  // The family row's lock fields; null for both is an unlocked (grandfathered) family.
+  family: { trial_ends_at: null, closed_at: null } as { trial_ends_at: string | null; closed_at: string | null },
   aal: { data: { currentLevel: 'aal2', nextLevel: 'aal2' }, error: null } as unknown,
   load: vi.fn(),
 }));
@@ -41,7 +47,18 @@ vi.mock('@/lib/supabase/auth', () => ({
   }),
 }));
 vi.mock('@/lib/supabase/server', async () => {
-  const { entitledServiceClient: client } = await import('./helpers/entitled-service-client');
+  const { entitledServiceClient } = await import('./helpers/entitled-service-client');
+  // The entitled stub, except that the family's row is mocks.family, so a
+  // locked family can be driven through the real lock.
+  const client = (plan: string) => {
+    const base = entitledServiceClient(plan);
+    const chain: Record<string, unknown> = {};
+    for (const method of ['select', 'eq', 'in', 'is', 'not', 'gte', 'lte', 'neq', 'order', 'limit', 'abortSignal', 'maybeSingle', 'single']) {
+      chain[method] = () => chain;
+    }
+    chain.then = (resolve: (value: unknown) => unknown) => Promise.resolve({ data: mocks.family, error: null }).then(resolve);
+    return { from: (table: string) => (table === 'families' ? chain : base.from(table)) } as unknown as typeof base;
+  };
   return {
     createServer: async () => ({
       auth: { getSession: async () => ({ data: { session: { access_token: 'synthetic-assurance-token' } }, error: null }), mfa: { getAuthenticatorAssuranceLevel: async () => mocks.aal } },
@@ -65,6 +82,7 @@ const HOUSEHOLD: BuildTimelineInput = { bills: [], goals: [], events: [], starti
 beforeEach(() => {
   mocks.role = 'parent';
   mocks.plan = 'plus';
+  mocks.family = { trial_ends_at: null, closed_at: null };
   mocks.aal = { data: { currentLevel: 'aal2', nextLevel: 'aal2' }, error: null };
   mocks.load.mockReset().mockResolvedValue(HOUSEHOLD);
   // Silences the expected-failure logging; nothing asserts on it.
@@ -85,10 +103,22 @@ describe('"Can we afford it?" answers to the gates its page applies', () => {
     expect(mocks.load).not.toHaveBeenCalled();
   });
 
-  it.each(['free', 'basic'])('a %s family is refused the Family+ what-if', async (plan) => {
+  it.each(['free', 'basic'])('one plan: a parent of a family on an old %s plan row gets the answer', async (plan) => {
     mocks.plan = plan;
     const res = await assessAffordabilityAction(ASK);
-    expect(res).toEqual({ ok: false, error: en['familyCfoActions.needsFamilyPlus'] });
+    expect(res.ok).toBe(true);
+    expect(mocks.load).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['whose trial ended unpaid', { trial_ends_at: '2026-01-01T00:00:00Z', closed_at: null }],
+    ['whose account is closed', { trial_ends_at: null, closed_at: '2026-01-01T00:00:00Z' }],
+  ])('a parent of a family %s is refused, and the forecast is never read', async (_label, family) => {
+    mocks.plan = 'free';
+    mocks.family = family;
+    const res = await assessAffordabilityAction(ASK);
+    expect(res.ok).toBe(false);
+    expect(res).not.toHaveProperty('stepUp');
     expect(mocks.load).not.toHaveBeenCalled();
   });
 

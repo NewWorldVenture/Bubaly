@@ -118,7 +118,7 @@ function expectKeyedByOccurrence(rows: Row[]) {
 describe('the nightly cron (RV1-N10-uuid)', () => {
   it('credits the child: the ledger accepts the row, the run is ok, the schedule is advanced', async () => {
     const res = await runAllowanceCron(cronRequest());
-    expect(await res.json()).toEqual({ ok: true, due: 1, paid: 1, skippedFree: 0, skippedUnauthored: 0, failed: 0 });
+    expect(await res.json()).toEqual({ ok: true, due: 1, paid: 1, skippedLocked: 0, skippedUnauthored: 0, failed: 0 });
     expect(res.status).toBe(200);
     expect(credited()).toBe(1_500);
     expectKeyedByOccurrence(ledger());

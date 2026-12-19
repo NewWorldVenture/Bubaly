@@ -17,10 +17,16 @@
 //
 // N8 — and a routine is Ask Bubaly's work. Planning every occurrence made the
 // routine cron one more door to it, and it asked only whether the family had
-// switched Bubaly off: a Free family, or one whose trial ended unpaid, had its
-// routine classified and planned (two billed model calls) and then run. The
-// cron now skips such an occurrence before planning — stamped `skipped`, the
-// routine moved on to its next one, as a paused Bubaly's is.
+// switched Bubaly off: a family whose trial ended unpaid had its routine
+// classified and planned (two billed model calls) and then run. The cron now
+// skips such an occurrence before planning — stamped `skipped`, the routine
+// moved on to its next one, as a paused Bubaly's is.
+//
+// One plan (owner's rule, 2026-12-18): "everyone gets everything", so a family
+// on Free (grandfathered, no trial clock) has Ask Bubaly, and its routine is
+// planned and run like a paying family's. Only the lock (a trial that ended
+// unpaid; a closed family's routines are not even read) or the admin's Off
+// switch holds it.
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
@@ -146,9 +152,30 @@ describe('a due routine', () => {
   });
 });
 
+describe('a due routine of a family on Free', () => {
+  // One plan: Free is not a lock, so the family has Ask Bubaly and the routine
+  // is planned, handed on and run, as for the family on Family Basic above.
+  it('is planned, handed on, and actually runs', async () => {
+    db.replace('subscriptions', []);
+
+    const res = await tick(request());
+    const body = await res.json();
+    await Promise.all(h.after);
+
+    expect(res.status).toBe(200);
+    expect(body).toMatchObject({ filed: 1, skipped: 0, problems: 0 });
+    expect(h.modelCalls).toBeGreaterThan(0);
+    expect(requests()).toHaveLength(1);
+    expect(occurrence()).toMatchObject({ status: 'filed', request_id: requests()[0].id });
+    const live = runs().filter((r) => r.state !== 'cancelled');
+    expect(live).toHaveLength(1);
+    expect(live[0]).toMatchObject({ request_id: requests()[0].id, state: 'completed' });
+    expect(db.table('todo_items').map((t) => t.title)).toEqual(['Pack the picnic']);
+  });
+});
+
 describe('a due routine of a family without Ask Bubaly', () => {
   const lapses = [
-    ['on Free', () => { db.replace('subscriptions', []); }],
     ['whose trial ended unpaid', () => {
       db.replace('subscriptions', []);
       Object.assign(db.table('families')[0], { trial_ends_at: new Date(NOW.getTime() - 86_400_000).toISOString() });

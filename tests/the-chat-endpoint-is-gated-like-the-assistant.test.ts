@@ -14,7 +14,8 @@
 // route is still deployed and costs a model call per request.
 //
 // The gates here are the real ones, with the plan seeded through the service
-// client `lib/server/plan.ts` reads with.
+// client `lib/server/plan.ts` reads with. One plan (2026-12-18): the plan no
+// longer refuses anyone; the Off switch and the lock still do.
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import { resolveFeatureTiers, tiersByHref } from '@/lib/features/tiers';
@@ -118,30 +119,12 @@ beforeEach(() => {
 afterEach(() => { vi.clearAllMocks(); vi.restoreAllMocks(); });
 
 describe('refused before the model, as /api/ai refuses', () => {
-  it('a Free family that has used its ten turns this month', async () => {
-    state.used = 10;
-    const res = await chat();
-    expect(res.status).toBe(429);
-    expect((await res.json()).code).toBe('allowance_exceeded');
-    expect(isAIConfigured).not.toHaveBeenCalled();
-    expect(resolveProvider).not.toHaveBeenCalled();
-  });
-
   // A family without the feature is refused before the rate limiter, as on
   // /api/ai, so it does not write a durable rate-limit row per attempt.
   it('the assistant switched Off for the deployment, before the rate limiter', async () => {
     state.overrides = { 'ai-assistant': 'off' };
     const res = await chat();
     expect(res.status).toBe(404);
-    expect(rateLimitDb).not.toHaveBeenCalled();
-    expect(isAIConfigured).not.toHaveBeenCalled();
-  });
-
-  it('a Free family when the admin raised the assistant to Basic, before the rate limiter', async () => {
-    state.overrides = { 'ai-assistant': 'basic' };
-    const res = await chat();
-    expect(res.status).toBe(403);
-    expect(await res.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
     expect(rateLimitDb).not.toHaveBeenCalled();
     expect(isAIConfigured).not.toHaveBeenCalled();
   });
@@ -164,12 +147,22 @@ describe('refused before the model, as /api/ai refuses', () => {
 });
 
 describe('let through when /api/ai would let them through', () => {
-  it('a Free family under its ten turns, counted once', async () => {
-    state.used = 9;
+  // One plan (owner's rule, 2026-12-18): a family with no subscription gets
+  // everything, AI unlimited, so it is not metered — past what used to be its
+  // ten turns too, and whatever tier the admin set the assistant to.
+  it('a family with no subscription, past what used to be the Free ten, without a count', async () => {
+    state.used = 10;
     const res = await chat();
     expect(res.status).toBe(503);
     expect(isAIConfigured).toHaveBeenCalledTimes(1);
-    expect(countCalls).toEqual(['count_family_ai_requests_month']);
+    expect(countCalls).toEqual([]);
+  });
+
+  it('a family with no subscription when the admin raised the assistant to Family+', async () => {
+    state.overrides = { 'ai-assistant': 'plus' };
+    const res = await chat();
+    expect(res.status).toBe(503);
+    expect(isAIConfigured).toHaveBeenCalledTimes(1);
   });
 
   it('a paying family, without a count', async () => {

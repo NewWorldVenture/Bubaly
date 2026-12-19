@@ -94,10 +94,10 @@ describe('a trial that ended unpaid is refused by the server, not only the overl
     expect(access).toMatchObject({ ok: false, code: 'account_closed' });
   });
 
-  it('still serves a grandfathered free family its free features and allowance', async () => {
+  it('still serves a grandfathered free family everything, AI unlimited (one plan)', async () => {
     family(null, [{ plan: 'free', status: 'trialing' }]);
     expect(await resolveFeatureEntitlement(fakeDb() as never, 'family-a', '/dashboard/assistant')).toMatchObject({ allowed: true });
-    expect(await assertAIAccess(ctx, { db: fakeDb() as never, featureKey: AI_ASSISTANT_FEATURE_KEY })).toMatchObject({ ok: true, monthlyAllowance: 10 });
+    expect(await assertAIAccess(ctx, { db: fakeDb() as never, featureKey: AI_ASSISTANT_FEATURE_KEY })).toMatchObject({ ok: true, monthlyAllowance: null });
   });
 
   it('still answers 503 (not a lock) when the plan cannot be read', async () => {
@@ -114,11 +114,11 @@ describe('past_due keeps the paid level while Stripe retries the renewal', () =>
   beforeEach(() => family(EXPIRED, [{ plan: 'basic', status: 'past_due', current_period_end: fromNow(25) }]));
 
   it('does not lock the family behind the paywall', async () => {
-    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 1 });
+    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 2 });
   });
 
-  it('keeps the paid level on the server-side gates', async () => {
-    expect(await resolveFamilyPlanLevel(fakeDb() as never, 'family-a')).toBe(1);
+  it('keeps full access on the server-side gates', async () => {
+    expect(await resolveFamilyPlanLevel(fakeDb() as never, 'family-a')).toBe(2);
   });
 
   it('still locks once Stripe gives up (unpaid)', async () => {
@@ -142,9 +142,9 @@ describe('the past_due grace ends 14 days after the renewal that failed', () => 
       .toMatchObject({ allowed: false, reason: 'locked', code: 'trial_expired' });
   });
 
-  it('drops a grandfathered family to Free (not locked) once the grace lapses', async () => {
+  it('leaves a grandfathered family unlocked with everything once the grace lapses (one plan)', async () => {
     family(null, [{ plan: 'plus', status: 'past_due', current_period_end: fromNow(10) }]);
-    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 0 });
+    expect(await resolveEntitlement(fakeDb() as never, 'user-a')).toMatchObject({ locked: false, effectiveLevel: 2 });
   });
 
   it('does not give an annual plan a year of grace', async () => {

@@ -201,7 +201,6 @@ describe('reviewed confirmation service', () => {
     ['active family changed', (h) => { h.state.responses.user_preferences.data = { active_family_id: OTHER }; }],
     ['missing active preference', (h) => { h.state.responses.user_preferences.data = null; }],
     ['feature switched off', (h) => { h.state.responses.app_settings.data = { value: { trips: 'off' } }; }],
-    ['plan downgraded', (h) => { h.state.responses.subscriptions.data = []; }],
     ['family closed', (h) => { h.state.responses.families.data = { id: FAMILY, trial_ends_at: null, closed_at: '2026-09-06T12:00:00Z' }; }],
     ['expired free trial', (h) => {
       h.state.responses.subscriptions.data = [];
@@ -217,6 +216,26 @@ describe('reviewed confirmation service', () => {
     expect(await applyConfirmationImport(h.scope, { ...h.input, expected: h.preview, requestId: REQUEST }))
       .toMatchObject({ ok: false, code: 'denied' });
     expect(h.rpc).not.toHaveBeenCalled();
+    expect(h.mutation).not.toHaveBeenCalled();
+  });
+
+  // One plan (owner's rule, 2026-12-18): every family that is not locked gets
+  // everything, so a plan downgrade alone no longer refuses; the Off switch,
+  // a closed family and a trial that ended unpaid (above) still do.
+  const downgradedContexts: [string, (h: ReturnType<typeof harness>) => void][] = [
+    ['the plan is downgraded to none on a family with no trial clock', (h) => { h.state.responses.subscriptions.data = []; }],
+    ['the feature is moved to the Plus tier on a Basic plan', (h) => { h.state.responses.app_settings.data = { value: { trips: 'plus' } }; }],
+  ];
+  it.each(downgradedContexts)('still applies after %s, as the family is not locked', async (_name, change) => {
+    const h = harness();
+    expect((await previewConfirmationImport(h.scope, h.input)).ok).toBe(true);
+    h.rpc.mockClear();
+    change(h);
+    const receipt = saved(h.preview);
+    h.state.rpcReply.data = receipt;
+    expect(await applyConfirmationImport(h.scope, { ...h.input, expected: h.preview, requestId: REQUEST }))
+      .toEqual({ ok: true, data: receipt });
+    expect(h.rpc).toHaveBeenCalledOnce();
     expect(h.mutation).not.toHaveBeenCalled();
   });
 

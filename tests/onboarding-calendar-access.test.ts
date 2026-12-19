@@ -88,28 +88,32 @@ describe('Calendar Sync configuration before a family exists', () => {
 });
 
 describe('Calendar Sync requires the current family entitlement', () => {
-  it('permits a grandfathered family only at the configured Free tier', async () => {
+  // One plan (owner's rule, 2026-12-18): every family that is not locked gets
+  // everything, so a basic or plus tier no longer refuses anyone; Off still does.
+  it('permits a grandfathered family at every tier that is not Off', async () => {
     const h = fixture();
     await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
     h.tier('basic');
-    await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
+    await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
+    h.tier('plus');
+    await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
   });
 
-  it('grants the family trial Basic access and observes the exact expiry boundary', async () => {
+  it('grants a family in its trial everything and observes the exact expiry boundary', async () => {
     const h = fixture(); h.tier('basic'); h.family({ trial_ends_at: '2026-09-09T08:00:01-04:00' });
     await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
     h.tier('plus');
-    await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
+    await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
     h.tier('free'); h.family({ trial_ends_at: '2026-09-09T08:00:00-04:00' });
     await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
   });
 
-  it.each(['family', 'family_annual', 'basic', 'basic_annual'])('recognizes the existing Basic plan %s, including an expired family trial', async (plan) => {
+  it.each(['family', 'family_annual', 'basic', 'basic_annual'])('recognizes the existing Basic plan %s, including an expired family trial, with everything', async (plan) => {
     const h = fixture(); h.family({ trial_ends_at: '2026-01-01T00:00:00Z' });
     h.subscriptions([{ family_id: FAMILY, plan, status: 'active' }]); h.tier('basic');
     await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
     h.tier('plus');
-    await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
+    await expect(assertOnboardingCalendarAccess(h.scope)).resolves.toBeUndefined();
   });
 
   it.each(['plus', 'plus_annual'])('recognizes %s and a complete mixed subscription set', async (plan) => {
@@ -136,7 +140,8 @@ describe('Calendar Sync requires the current family entitlement', () => {
     const h = fixture(); h.scope = { ...h.scope, role: 'system', actorKind: 'system', userId: null, memberId: null };
     h.tier('off');
     await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
-    h.tier('plus');
+    // The lock applies to it too (one plan: a tier no longer refuses).
+    h.tier('plus'); h.family({ trial_ends_at: '2026-01-01T00:00:00Z' });
     await expect(assertOnboardingCalendarAccess(h.scope)).rejects.toThrow();
   });
 

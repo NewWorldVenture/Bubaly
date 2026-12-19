@@ -132,11 +132,11 @@ describe('GET /api/subscriptions/candidates over a two-household database', () =
     expect(touched(db).length).toBeGreaterThan(0);
   });
 
-  it('API-F571E7B557A1 a family below the subscription-tracking tier is refused 403; the feature switched off is 404; a super admin passes', async () => {
+  // One plan (owner's rule, 2026-12-18): a family with no paid plan is let
+  // through; the Off switch still answers 404.
+  it('API-F571E7B557A1 a family with no paid plan is let through; the feature switched off is 404; a super admin passes', async () => {
     build(userOf('parent'), { plan: null });
-    const locked = await GET();
-    expect(locked.status).toBe(403);
-    expect((await locked.json()).code).toBe('plan_required');
+    expect((await GET()).status).toBe(200);
     build(userOf('parent'), { tiers: { 'subscription-tracking': 'off' } });
     const off = await GET();
     expect(off.status).toBe(404);

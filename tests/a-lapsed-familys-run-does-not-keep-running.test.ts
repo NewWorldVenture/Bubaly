@@ -3,12 +3,17 @@
 //
 // The ai-runs cron claimed due runs and skipped only CLOSED families, so a run
 // parked on an approval, a follow-up or a time budget kept writing to the
-// household and calling the planner after the trial ended unpaid, the plan
-// dropped below the feature's tier, or an admin switched Ask Bubaly Off — the
+// household and calling the planner after the trial ended unpaid, the account
+// closed, or an admin switched Ask Bubaly Off — the
 // very thing the answer, resume and re-run controls refuse to start. And the
 // run page's Edit action restarted execution with no access check at all: the
 // page checked when it rendered, so a page left open past the lapse could
 // still kick the run.
+//
+// One plan (owner's rule, 2026-12-18): "everyone gets everything", so a
+// family on Free (grandfathered, no trial clock) has Ask Bubaly and its runs
+// execute; only the lock (a trial that ended unpaid, a closed account) or the
+// admin's Off switch stops them.
 //
 // Driven through the real cron route (with `claim_ai_runs` emulated over the
 // in-memory table, and the executor recorded rather than run) and through the
@@ -86,7 +91,8 @@ beforeEach(() => {
     { id: PAID, name: 'Paid', timezone: 'UTC', trial_ends_at: null, closed_at: null },
     // A five-day trial that ended unpaid.
     { id: LAPSED, name: 'Lapsed', timezone: 'UTC', trial_ends_at: new Date(NOW - 86_400_000).toISOString(), closed_at: null },
-    // Free: below Ask Bubaly's Family Basic tier.
+    // Free (grandfathered, no trial clock): one plan, so it has everything,
+    // Ask Bubaly included.
     { id: FREE, name: 'Free', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('subscriptions', [{ id: 'sub-paid', family_id: PAID, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z' }]);
@@ -98,18 +104,18 @@ const request = () => new NextRequest('https://bubaly.test/api/cron/ai-runs', { 
 const row = (id: string) => db.table('family_automation_runs').find((r) => r.id === id) as Row;
 
 describe('the ai-runs cron', () => {
-  it('executes only the runs of families that still have Ask Bubaly, and puts the rest back a day out', async () => {
+  it('executes the runs of families that still have Ask Bubaly (Free included), and puts the lapsed family\'s back a day out', async () => {
     const res = await tick(request());
     const body = await res.json();
 
     expect(res.status).toBe(200);
-    expect(h.executed).toEqual(['run-paid']);
-    expect(body).toMatchObject({ executed: 1, deferredUnentitled: 2 });
-    for (const id of ['run-lapsed', 'run-free']) {
-      // Put back, not cancelled: subscribing again picks the run up.
-      expect(row(id)).toMatchObject({ state: 'ready', lease_owner: null, lease_expires_at: null });
-      expect(Date.parse(String(row(id).run_after))).toBeGreaterThanOrEqual(NOW + 23 * 60 * 60_000);
-    }
+    // One plan: the Free family is not locked, so its run executes like the paid one's.
+    expect(h.executed).toEqual(['run-paid', 'run-free']);
+    expect(body).toMatchObject({ executed: 2, deferredUnentitled: 1 });
+    expect(row('run-free').state).not.toBe('ready');
+    // Put back, not cancelled: subscribing again picks the run up.
+    expect(row('run-lapsed')).toMatchObject({ state: 'ready', lease_owner: null, lease_expires_at: null });
+    expect(Date.parse(String(row('run-lapsed').run_after))).toBeGreaterThanOrEqual(NOW + 23 * 60 * 60_000);
   });
 
   it('executes nothing when an admin has switched Ask Bubaly off', async () => {

@@ -234,14 +234,14 @@ describe('POST /api/vacations/confirmation-import over a two-household database'
     expect(bRows(db)).toBe(before);
   });
 
-  it('API-FCD111ED9432 a family below the trip tier is refused 403 before the import', async () => {
+  // One plan (owner's rule, 2026-12-18): a family with no paid plan gets trips
+  // like every other. Both gates (the route's and the service's own) let it in.
+  it('API-FCD111ED9432 a family with no paid plan previews the import like any other', async () => {
     const db = build(userOf('parent'), { plan: null });
     const before = writes(db);
     const response = await post(body('parent'));
-    expect(response.status).toBe(403);
-    // The route's feature gate (refuseUnlessEntitled), ahead of the service's own plan check.
-    expect(await response.json()).toMatchObject({ code: 'plan_required', needLevel: 1 });
-    expect(h.rpcCalls).toEqual([]);
+    expect(response.status).toBe(200);
+    expect((await response.json()).preview).toMatchObject({ familyId: FAMILY_A, vacationId: TRIP_A });
     expect(writes(db)).toBe(before);
   });
 
