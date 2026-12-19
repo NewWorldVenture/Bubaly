@@ -95,4 +95,22 @@ describe('the Auto sub-menu', () => {
     expect(links).toHaveLength(8);
     expect(links.every((link) => String(link.props.className).includes('focus-ring'))).toBe(true);
   });
+
+  // The landmark's name is what a screen reader announces for the whole menu.
+  // "Auto" is the car here: six catalogues had it as "automatic sections".
+  it.each([
+    ['de-DE', 'Fahrzeugbereiche'],
+    ['es-ES', 'Secciones de vehículos'],
+    ['fr-FR', 'Sections des véhicules'],
+    ['it-IT', 'Sezioni dei veicoli'],
+    ['nl-NL', 'Voertuigsecties'],
+    ['pt-PT', 'Secções de veículos'],
+  ])('the menu is announced as the vehicle sections in %s, not as "automatic sections"', (code, name) => {
+    const catalogue = JSON.parse(readFileSync(`lib/i18n/messages/${code}.json`, 'utf8')) as Record<string, string>;
+    const label = catalogue['autoSubnav.autoSections'];
+    expect(label).not.toMatch(/automat|automát/i);
+    expect(label).toBe(name);
+    // The component still names the landmark from this key.
+    expect(readFileSync('components/auto/auto-subnav.tsx', 'utf8')).toContain("aria-label={t('autoSubnav.autoSections')}");
+  });
 });

@@ -2756,7 +2756,7 @@
   "auto.fileAClaim": "Claim indienen",
   "auto.noRenewalDatesOnFile": "Nog geen verlengingsdata bekend. Voeg vervaldatums toe voor je rijbewijs, kenteken, keuring en verzekering om hier herinneringen te krijgen.",
   "auto.roadside": "Pechhulp",
-  "autoSubnav.autoSections": "Automatische secties",
+  "autoSubnav.autoSections": "Voertuigsecties",
   "automaticCapture.counts": "Van {automatic} van de {total} ondersteunde records is automatische vastlegging geverifieerd.",
   "automaticCapture.methodology": "Gebaseerd op agenda-afspraken, taken, rekeningen en gezinsherinneringen die je kunt bekijken en die in de afgelopen zeven dagen zijn aangemaakt. Geverifieerde aanmaak door AI (inclusief goedgekeurde verzoeken) en gekoppelde agenda-feeds tellen als automatisch. Bronberichten en papierwerk zijn uitgesloten om hetzelfde werk niet dubbel te tellen.",
   "automaticCapture.minimumShare": "Minstens {percent}%",

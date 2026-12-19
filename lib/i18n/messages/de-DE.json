@@ -2756,7 +2756,7 @@
   "auto.fileAClaim": "Schaden melden",
   "auto.noRenewalDatesOnFile": "Noch keine Verlängerungstermine hinterlegt. Trage Ablaufdaten für Führerschein, Zulassung, Prüfung und Versicherung ein, um hier Erinnerungen zu erhalten.",
   "auto.roadside": "Pannenhilfe",
-  "autoSubnav.autoSections": "Automatische Abschnitte",
+  "autoSubnav.autoSections": "Fahrzeugbereiche",
   "automaticCapture.counts": "Bei {automatic} von {total} unterstützten Einträgen ist die automatische Erfassung nachgewiesen.",
   "automaticCapture.methodology": "Berücksichtigt werden Kalendertermine, Aufgaben, Rechnungen und Familienerinnerungen, auf die du zugreifen kannst und die in den letzten sieben Tagen erstellt wurden. Nachgewiesene KI-Erstellung (einschließlich genehmigter Anfragen) und verknüpfte Kalenderfeeds zählen als automatisch. Ursprüngliche Nachrichten und Unterlagen sind ausgeschlossen, damit dieselbe Arbeit nicht doppelt zählt.",
   "automaticCapture.minimumShare": "Mindestens {percent}%",

@@ -2756,7 +2756,7 @@
   "auto.fileAClaim": "Apri una richiesta di risarcimento",
   "auto.noRenewalDatesOnFile": "Ancora nessuna data di rinnovo. Aggiungi le scadenze di patente, libretto, revisione e assicurazione per ricevere qui i promemoria.",
   "auto.roadside": "Soccorso stradale",
-  "autoSubnav.autoSections": "Sezioni automatiche",
+  "autoSubnav.autoSections": "Sezioni dei veicoli",
   "automaticCapture.counts": "{automatic} su {total} voci supportate hanno un’acquisizione automatica verificata.",
   "automaticCapture.methodology": "Sono inclusi eventi del calendario, attività, fatture e promemoria familiari accessibili, creati negli ultimi sette giorni. La creazione verificata tramite IA (incluse le richieste approvate) e i calendari collegati contano come automatici. Messaggi e documenti di origine sono esclusi per evitare di contare due volte lo stesso lavoro.",
   "automaticCapture.minimumShare": "Almeno il {percent}%",

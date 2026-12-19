@@ -2757,7 +2757,7 @@
   "auto.fileAClaim": "Participar um sinistro",
   "auto.noRenewalDatesOnFile": "Ainda sem datas de renovação. Adiciona as validades da carta, do registo, da inspeção e do seguro para receberes lembretes aqui.",
   "auto.roadside": "Assistência em viagem",
-  "autoSubnav.autoSections": "Secções automáticas",
+  "autoSubnav.autoSections": "Secções de veículos",
   "automaticCapture.counts": "{automatic} de {total} registos suportados têm captura automática verificada.",
   "automaticCapture.methodology": "Inclui eventos do calendário, tarefas, faturas e lembretes familiares a que tem acesso, criados nos últimos sete dias. A criação verificada por IA (incluindo pedidos aprovados) e os calendários associados contam como automáticos. As mensagens e os documentos de origem são excluídos para evitar contar o mesmo trabalho duas vezes.",
   "automaticCapture.minimumShare": "Pelo menos {percent}%",

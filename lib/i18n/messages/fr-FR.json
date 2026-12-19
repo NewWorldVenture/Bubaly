@@ -2756,7 +2756,7 @@
   "auto.fileAClaim": "Déclarer un sinistre",
   "auto.noRenewalDatesOnFile": "Aucune date de renouvellement enregistrée. Ajoutez les dates d'expiration de votre permis, carte grise, contrôle technique et assurance pour recevoir des rappels ici.",
   "auto.roadside": "Assistance routière",
-  "autoSubnav.autoSections": "Sections automatiques",
+  "autoSubnav.autoSections": "Sections des véhicules",
   "automaticCapture.counts": "La saisie automatique est vérifiée pour {automatic} des {total} enregistrements pris en charge.",
   "automaticCapture.methodology": "Sont pris en compte les événements du calendrier, tâches, factures et rappels familiaux accessibles, créés au cours des sept derniers jours. La création vérifiée par IA (y compris les demandes approuvées) et les calendriers liés comptent comme automatiques. Les messages et documents sources sont exclus pour éviter de compter deux fois le même travail.",
   "automaticCapture.minimumShare": "Au moins {percent}%",

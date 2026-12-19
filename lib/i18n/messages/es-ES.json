@@ -2756,7 +2756,7 @@
   "auto.fileAClaim": "Presentar una reclamación",
   "auto.noRenewalDatesOnFile": "Aún no hay fechas de renovación. Añade las fechas de caducidad del carné, la matrícula, la inspección y el seguro para recibir recordatorios aquí.",
   "auto.roadside": "Asistencia en carretera",
-  "autoSubnav.autoSections": "Secciones automáticas",
+  "autoSubnav.autoSections": "Secciones de vehículos",
   "automaticCapture.counts": "{automatic} de {total} registros compatibles tienen una captura automática verificada.",
   "automaticCapture.methodology": "Incluye eventos del calendario, tareas, facturas y recordatorios familiares a los que tienes acceso, creados en los últimos siete días. La creación verificada por IA (incluidas las solicitudes aprobadas) y los calendarios enlazados cuentan como automáticos. Se excluyen los mensajes y documentos de origen para no contar el mismo trabajo dos veces.",
   "automaticCapture.minimumShare": "Al menos un {percent}%",
