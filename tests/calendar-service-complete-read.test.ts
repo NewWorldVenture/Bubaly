@@ -14,6 +14,10 @@ vi.mock('@/lib/services/school',()=>({listClassRoster:async()=>({ok:true,data:[]
 vi.mock('@/lib/services/sports',()=>({listPracticesBetween:async()=>({ok:true,data:[]}),listTeams:async()=>({ok:true,data:[]})}));
 vi.mock('@/lib/services/tasks',()=>({searchTodos:async()=>({ok:true,data:[]})}));
 vi.mock('@/lib/services/trips',()=>({listTrips:async()=>({ok:true,data:[]})}));
+// This file reads the calendar section through the real SDK. The other export
+// areas (lib/privacy/export-areas.ts) read tables this fixture does not serve,
+// and are covered by their own tests, so they are left out here.
+vi.mock('@/lib/privacy/export-areas',async(importOriginal)=>({...(await importOriginal<typeof import('@/lib/privacy/export-areas')>()),EXPORT_AREAS:[]}));
 const capability=vi.hoisted(()=>({enabled:false}));
 vi.mock('@/lib/calendar/source-capability',()=>({get CALENDAR_SOURCE_ARCHIVE_ENABLED(){return capability.enabled;}}));
 beforeEach(()=>{capability.enabled=false;});

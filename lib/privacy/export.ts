@@ -30,11 +30,21 @@ import { listPracticesBetween, listTeams } from '@/lib/services/sports';
 import { searchTodos } from '@/lib/services/tasks';
 import { listTrips } from '@/lib/services/trips';
 import { fail, SERVICE_CODES, type ServiceResult, type ServiceScope } from '@/lib/services/types';
+import { getMessages, translate } from '@/lib/i18n/messages';
 import { EXPORT_NOT_INCLUDED } from './export-coverage';
+import { EXPORT_AREAS } from './export-areas';
+import { newRowBudget, readArea, type RowBudget } from './export-area-reader';
+import { buildExportReadme, type ExportReadme, type ExportTranslate } from './export-readme';
 
-export const EXPORT_FORMAT_VERSION = 1;
+/**
+ * 2: the file carries every area of lib/privacy/export-areas.ts after the
+ * twelve core sections, and a `readme` that says what is in it, for whom, and
+ * what is left out on purpose and why.
+ */
+export const EXPORT_FORMAT_VERSION = 2;
 
-export type ExportSectionKey =
+/** The twelve sections built through the domain services. */
+export type CoreSectionKey =
   | 'family'
   | 'members'
   | 'calendar'
@@ -47,6 +57,9 @@ export type ExportSectionKey =
   | 'sports'
   | 'routines'
   | 'finances';
+
+/** A core section, or an area key from EXPORT_AREAS. */
+export type ExportSectionKey = CoreSectionKey | (string & {});
 
 export type ExportSectionSpec = {
   key: ExportSectionKey;
@@ -65,7 +78,7 @@ export type ExportSectionSpec = {
  * applies the role rule, or it becomes the one place a child reads the
  * finances.
  */
-export const EXPORT_SECTIONS: readonly ExportSectionSpec[] = [
+export const EXPORT_CORE_SECTIONS: readonly ExportSectionSpec[] = [
   { key: 'family', managerOnly: false, limit: null },
   { key: 'members', managerOnly: false, limit: null },
   { key: 'calendar', managerOnly: false, limit: 200 },
@@ -78,6 +91,19 @@ export const EXPORT_SECTIONS: readonly ExportSectionSpec[] = [
   { key: 'sports', managerOnly: false, limit: 500 },
   { key: 'routines', managerOnly: false, limit: null },
   { key: 'finances', managerOnly: true, limit: 5000 },
+];
+
+const CORE_KEYS: ReadonlySet<string> = new Set(EXPORT_CORE_SECTIONS.map((s) => s.key));
+const AREAS = new Map(EXPORT_AREAS.map((a) => [a.key, a] as const));
+
+/**
+ * Every section in file order: the core twelve, then every area. An area whose
+ * rule is `manager` is withheld from other roles as a whole; the rest are read
+ * for everybody and decide row by row (lib/privacy/export-area-reader.ts).
+ */
+export const EXPORT_SECTIONS: readonly ExportSectionSpec[] = [
+  ...EXPORT_CORE_SECTIONS,
+  ...EXPORT_AREAS.map((area) => ({ key: area.key, managerOnly: area.access === 'manager', limit: null })),
 ];
 
 /** Which sections a role receives. Pure, so the boundary is testable on its own. */
@@ -119,15 +145,17 @@ export type FamilyExport = {
   format: 'bubaly-family-export';
   version: number;
   exportedAt: string;
+  /** Plain-language notes for whoever opens the file: what is in it, for whom, and what is left out and why. */
+  readme: ExportReadme;
   family: { id: string; name: string; timezone: string };
   exportedBy: { userId: string | null; memberId: string | null; role: string };
   /** Sections the caller's role does not receive, named so the file says what it omits. */
   withheld: ExportSectionKey[];
   /**
-   * The modules the export does not read at all, for any role (health, journal,
-   * locations, credentials, wallet, ...): lib/privacy/export-coverage.ts. The
-   * file is presented as a copy of the family's data and recommended before a
-   * deletion request, so what it leaves out is written in it.
+   * What the export leaves out on purpose, for every role, by group (secrets,
+   * the card processor's records, rows shared with another family, copies of
+   * connected apps, computed scores, system records):
+   * lib/privacy/export-areas.ts EXPORT_LEFT_OUT. The README says why.
    */
   notIncluded: string[];
   sections: ExportSection[];
@@ -193,8 +221,14 @@ async function rowsAtCap(scope: ServiceScope, what: string, cap: number, count: 
  * refusal (`denied`) or a database error surfaces as a failure of that
  * section rather than an empty array.
  */
-async function readSection(scope: ServiceScope, key: ExportSectionKey): Promise<SectionRead> {
-  switch (key) {
+async function readSection(scope: ServiceScope, key: ExportSectionKey, budget: RowBudget): Promise<SectionRead> {
+  if (!CORE_KEYS.has(key)) {
+    const area = AREAS.get(key);
+    if (!area) return fail(`Unknown export section ${key}.`, { code: SERVICE_CODES.db });
+    const r = await readArea(scope, area, budget);
+    return r.ok ? { ok: true, data: { data: r.data.data, count: r.data.count, capped: r.data.truncated } } : r;
+  }
+  switch (key as CoreSectionKey) {
     case 'family': {
       const r = await getPreferences(scope);
       return r.ok ? { ok: true, data: { data: r.data, count: 1 } } : r;
@@ -301,12 +335,32 @@ async function readSection(scope: ServiceScope, key: ExportSectionKey): Promise<
  * Assemble the export for `scope`. Sections are read in parallel; the
  * result is all-or-nothing (see the file header for why).
  */
-export async function buildFamilyExport(scope: ServiceScope): Promise<ExportBuild> {
+const englishT: ExportTranslate = (key) => translate(getMessages('en-US'), key);
+
+/** How many sections are read at once: the core twelve and the areas share it. */
+const SECTION_CONCURRENCY = 6;
+
+async function readAll(scope: ServiceScope, keys: ExportSectionKey[]): Promise<{ key: ExportSectionKey; read: SectionRead }[]> {
+  const budget = newRowBudget();
+  const out: { key: ExportSectionKey; read: SectionRead }[] = new Array(keys.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < keys.length) {
+      const i = next;
+      next += 1;
+      out[i] = { key: keys[i], read: await readSection(scope, keys[i], budget) };
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(SECTION_CONCURRENCY, keys.length) }, worker));
+  return out;
+}
+
+export async function buildFamilyExport(scope: ServiceScope, opts: { t?: ExportTranslate } = {}): Promise<ExportBuild> {
   const keys = sectionsForRole(scope.role);
   const withheld = EXPORT_SECTIONS.map((s) => s.key).filter((k) => !keys.includes(k));
   const specs = new Map(EXPORT_SECTIONS.map((s) => [s.key, s] as const));
 
-  const reads = await Promise.all(keys.map(async (key) => ({ key, read: await readSection(scope, key) })));
+  const reads = await readAll(scope, keys);
 
   const failed: ExportFailure[] = [];
   const sections: ExportSection[] = [];
@@ -336,6 +390,7 @@ export async function buildFamilyExport(scope: ServiceScope): Promise<ExportBuil
       format: 'bubaly-family-export',
       version: EXPORT_FORMAT_VERSION,
       exportedAt: scopeNow(scope).toISOString(),
+      readme: buildExportReadme({ role: scope.role, sections, withheld, t: opts.t ?? englishT }),
       family: { id: scope.familyId, name: family?.familyName ?? '', timezone: family?.timezone ?? scope.tz },
       exportedBy: { userId: scope.userId, memberId: scope.memberId, role: scope.role },
       withheld,
