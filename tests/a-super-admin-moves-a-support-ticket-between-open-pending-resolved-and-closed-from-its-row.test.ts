@@ -12,10 +12,19 @@
 // (slots). useTransition is modelled the way React 19 runs an async action:
 // pending from the pick until the action settles, and a rejection leaves the
 // transition for the error boundary (`escaped` here).
+//
+// Three faults this file was written against, each with a case that failed
+// before its fix: a save that threw was lost (no message, the unsaved status
+// left on screen); the picker never showed a status the server sent after the
+// first render; and CSS `capitalize` re-cased the translated labels.
 import { createElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { change, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
+import { translate } from '@/lib/i18n/translate';
+import frFR from '@/lib/i18n/messages/fr-FR.json';
+import itIT from '@/lib/i18n/messages/it-IT.json';
+import nlNL from '@/lib/i18n/messages/nl-NL.json';
 
 type Status = 'open' | 'pending' | 'resolved' | 'closed';
 type Answer = { ok: true } | { ok: false; error: string };
@@ -186,5 +195,87 @@ describe('the status picker on a support ticket', () => {
     expect(actions.adminUpdateTicketStatusAction.mock.calls).toEqual([[TICKET, 'closed'], [TICKET, 'resolved']]);
     expect(picker(row('pending')).props.value).toBe('resolved');
     expect(h.toasts.success).toEqual(['Marked Resolved']);
+  });
+
+  it('CONTROL-7A611F3F27D7 a save that never reaches the server puts the old status back, says so and frees the picker', async () => {
+    const dropped = new TypeError('Failed to fetch');
+    actions.adminUpdateTicketStatusAction.mockReset().mockRejectedValue(dropped);
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let select = picker(row('open'));
+
+    change(select, 'resolved');
+    await settle();
+
+    select = picker(row('open'));
+    expect(actions.adminUpdateTicketStatusAction.mock.calls).toEqual([[TICKET, 'resolved']]);
+    // Nothing was saved, so the row must not say "Resolved".
+    expect(select.props.value).toBe('open');
+    expect(select.props.disabled).toBe(false);
+    expect(h.toasts.error).toEqual(['Could not update that support ticket.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(router.refresh).not.toHaveBeenCalled();
+    // The failure is handled in the row, not thrown at the route error page,
+    // and the cause is kept for whoever reads the console.
+    expect(escaped).toEqual([]);
+    expect(logged).toHaveBeenCalledWith('[admin/support] ticket status update failed', dropped);
+    logged.mockRestore();
+
+    // Back online, the same pick goes through.
+    actions.adminUpdateTicketStatusAction.mockReset().mockResolvedValue({ ok: true });
+    change(select, 'resolved');
+    await settle();
+    expect(actions.adminUpdateTicketStatusAction.mock.calls).toEqual([[TICKET, 'resolved']]);
+    expect(picker(row('open')).props.value).toBe('resolved');
+    expect(h.toasts.success).toEqual(['Marked Resolved']);
+  });
+
+  it('CONTROL-7A611F3F27D7 a status the server sends after a refresh replaces the one on screen, and an old pick does not come back', async () => {
+    // Another admin resolved the ticket; the refreshed page says so.
+    expect(picker(row('open')).props.value).toBe('open');
+    expect(picker(row('resolved')).props.value).toBe('resolved');
+
+    // This admin moves it to pending; the page comes back holding pending.
+    change(picker(row('resolved')), 'pending');
+    await settle();
+    expect(actions.adminUpdateTicketStatusAction.mock.calls).toEqual([[TICKET, 'pending']]);
+    expect(picker(row('resolved')).props.value).toBe('pending');
+    expect(picker(row('pending')).props.value).toBe('pending');
+
+    // Someone closes it, then someone sets it back to resolved: the row
+    // follows the server each time, and the earlier "pending over resolved"
+    // pick is not replayed.
+    expect(picker(row('closed')).props.value).toBe('closed');
+    expect(picker(row('resolved')).props.value).toBe('resolved');
+    expect(actions.adminUpdateTicketStatusAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('CONTROL-7A611F3F27D7 a refused second pick goes back to the status the first pick saved, not to the one the page loaded with', async () => {
+    // Saved as pending; the refreshed page has not arrived yet (still 'open').
+    change(picker(row('open')), 'pending');
+    await settle();
+    expect(picker(row('open')).props.value).toBe('pending');
+
+    actions.adminUpdateTicketStatusAction.mockResolvedValueOnce({ ok: false, error: 'Could not update that support ticket.' });
+    change(picker(row('open')), 'closed');
+    await settle();
+
+    expect(actions.adminUpdateTicketStatusAction.mock.calls).toEqual([[TICKET, 'pending'], [TICKET, 'closed']]);
+    expect(h.toasts.error).toEqual(['Could not update that support ticket.']);
+    expect(picker(row('open')).props.value).toBe('pending');
+  });
+
+  it('CONTROL-7A611F3F27D7 the status labels are shown as each language writes them, not re-capitalised by CSS', () => {
+    // These are the labels `text-transform: capitalize` would spoil
+    // ("En Attente", "In Attesa", "In Behandeling").
+    expect(translate(frFR, 'ticketStatusControl.statusPending')).toBe('En attente');
+    expect(translate(itIT, 'ticketStatusControl.statusPending')).toBe('In attesa');
+    expect(translate(nlNL, 'ticketStatusControl.statusPending')).toBe('In behandeling');
+
+    const select = picker(row('pending'));
+    const classes = String(select.props.className).split(/\s+/);
+    expect(classes).toContain('text-xs');
+    expect(classes).not.toContain('capitalize');
+    expect(classes).not.toContain('uppercase');
+    for (const option of options(select)) expect(option.props.className).toBeUndefined();
   });
 });
