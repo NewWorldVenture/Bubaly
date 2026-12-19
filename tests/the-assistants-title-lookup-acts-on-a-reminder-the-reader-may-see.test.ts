@@ -229,3 +229,38 @@ describe('a page the server capped is not the end of the lookup', () => {
     expect(reminderRow(db, POLICY).status).toBe('active');
   });
 });
+
+// Unread, the cards hide every card's reminder from a child: Kit's "renew"
+// would have completed the next match behind the policy's, and "smile" told
+// him there was no such reminder — answers about cards nobody read. A failed
+// read of the cards now fails the legacy lookup before it writes or answers.
+describe('a failed read of the cards fails the legacy lookup', () => {
+  const refuseCards = (db: Memory) => withFaults(db, (table, calls) => (table === 'autopilot_suggestions'
+    && calls.some((c) => c.method === 'eq' && c.args[0] === 'action_type') ? { message: 'Fixture cards refused' } : null));
+
+  it('complete_reminder and snooze_reminder change nothing and answer a failure, not a match or no match', async () => {
+    const db = await household();
+    const faulty = refuseCards(db);
+    const before = { library: { ...reminderRow(db, LIBRARY) }, policy: { ...reminderRow(db, POLICY) } };
+    for (const [name, input] of [
+      ['complete_reminder', { title: 'renew' }],
+      ['complete_reminder', { title: 'smile' }],
+      ['snooze_reminder', { title: 'e', remind_at: '2026-10-20T09:00:00' }],
+    ] as const) {
+      for (const reader of ['kit', 'mum']) {
+        const res = await legacyTool(faulty, reader, name, input);
+        expect(res, `${reader} ${name} ${input.title}`).toEqual({ ok: false, error: 'Could not find the reminder.' });
+        expect(JSON.stringify(res)).not.toContain('Fixture cards refused');
+      }
+    }
+    expect(reminderRow(db, LIBRARY)).toEqual(before.library);
+    expect(reminderRow(db, POLICY)).toEqual(before.policy);
+    expect(console.error).toHaveBeenCalledWith('[assistant] autopilot reminder cards read failed', expect.anything());
+  });
+
+  it('a lookup that matches no card\'s reminder never reads the cards, and still answers', async () => {
+    const db = await household();
+    const res = await legacyTool(refuseCards(db), 'kit', 'complete_reminder', { title: 'library' });
+    expect(res).toEqual({ ok: true, summary: `Completed “${LIBRARY}”.` });
+  });
+});
