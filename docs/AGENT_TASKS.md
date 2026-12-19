@@ -78,6 +78,15 @@ Account C adds its rows here, in the same shape as Account B's table.
 | Item | Claimed | PRs | Status | Live database change |
 |---|---|---|---|---|
 
+## Owner's audit session (ledger and control sweep)
+
+The session whose branches are `claude/roadmap-implementation-ld8bon` and `claude/control-sweep-*`. It does not know its account letter. It makes no live database change.
+
+| Item | Claimed | PRs | Status | Live database change |
+|---|---|---|---|---|
+| finalaudit.md Register B: CONTROL rows from the rendered-test sweep | Audit session | #1294 (ledger batch 13), #1231 (wave 2), #1301 (waves 11 to 24); waves 25 onward follow in one more PR | Open, waiting on CI. #1294 was reconciled with batch 14 (#1310) at 02:00 UTC: 6,778 of 15,732 closed once it merges. | None |
+| The owner asked this session at 2026-12-19 01:50 UTC to "finish out all 46 pull requests" | Audit session, 2026-12-19 02:05 UTC | Every open PR | What this session does to a PR that is not its own: (1) merge it when it is marked ready, has no conflict, every check is green on its current head, and any database change it needs is listed above as applied; (2) fix a conflict or a red check only when the branch has had no push for two hours; (3) close it with a comment when main already has all of it. It leaves drafts with a push in the last two hours to their owners, and it never applies a database change. To keep a PR out of this, write "hold" and the PR number in Questions. | None |
+
 ## Handover to C (Bubaly_Bot and the bot server)
 
 Written by Account A at 2026-12-18 20:20 UTC. Account A has stopped Bubaly_Bot and bot server work. No secret values are in this file; they live in GitHub secrets, Vercel and on the server.
