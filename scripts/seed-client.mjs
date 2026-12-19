@@ -43,9 +43,34 @@ export function requireSeedScope() {
  * Seed scripts intentionally require an explicit service-role key so a
  * developer cannot accidentally run them against a guessed or stale project.
  */
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+
+/**
+ * The service-role key goes only to https, or to plain http on this machine.
+ * SEED_ENVIRONMENT=local is a promise about the target, so it must point at
+ * this machine; otherwise the label alone would let a production URL through.
+ */
+export function assertSeedUrl(rawUrl, environment = process.env.SEED_ENVIRONMENT) {
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw new Error('The seed Supabase URL is not a valid URL.');
+  }
+  const loopback = LOOPBACK_HOSTS.has(parsed.hostname);
+  if (parsed.protocol !== 'https:' && !(parsed.protocol === 'http:' && loopback)) {
+    throw new Error('Seed scripts send the service-role key only to https or to a loopback http URL.');
+  }
+  if (environment?.trim().toLowerCase() === 'local' && !loopback) {
+    throw new Error(`SEED_ENVIRONMENT=local but the Supabase host ${parsed.hostname} is not this machine.`);
+  }
+  return parsed;
+}
+
 export function createSeedClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || process.env.SUPABASE_URL?.trim();
   if (!url) throw new Error('NEXT_PUBLIC_SUPABASE_URL or SUPABASE_URL is required for seed scripts.');
+  assertSeedUrl(url);
 
   return createClient(url, requireEnv('SUPABASE_SERVICE_ROLE_KEY'), {
     auth: { autoRefreshToken: false, persistSession: false },

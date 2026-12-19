@@ -72,6 +72,9 @@ export async function seedPersonas({ admin, familyName = 'The Riveras', familyId
   if (membershipError) throw membershipError;
 
   let familyId = existing?.[0]?.family_id ?? null;
+  if (familyId && wantedFamilyId && familyId !== wantedFamilyId) {
+    throw new Error(`Persona owner ${ownerEmail} already belongs to family ${familyId}, not the confirmed SEED_FAMILY_ID ${wantedFamilyId}.`);
+  }
   if (!familyId) {
     // The id comes from SEED_FAMILY_ID when the operator named one, so the
     // household this script touches is the household they confirmed twice.
@@ -88,13 +91,21 @@ export async function seedPersonas({ admin, familyName = 'The Riveras', familyId
     let userId = null;
     if (persona.login) {
       const email = personaEmail(persona.key);
-      const user = await findUser(admin, email) ?? (await admin.auth.admin.createUser({
-        email, password, email_confirm: true, user_metadata: { full_name: persona.name },
-      })).data?.user;
-      userId = user?.id ?? null;
+      let user = await findUser(admin, email);
+      if (!user) {
+        // A failed signup must stop the run: carrying on would turn a login
+        // persona into a managed profile with no way to sign in.
+        const { data, error } = await admin.auth.admin.createUser({
+          email, password, email_confirm: true, user_metadata: { full_name: persona.name },
+        });
+        if (error) throw error;
+        user = data.user;
+      }
+      userId = user.id;
     }
-    const { data: match } = await admin
+    const { data: match, error: matchError } = await admin
       .from('family_members').select('id').eq('family_id', familyId).eq('display_name', persona.name).limit(1);
+    if (matchError) throw matchError;
     if (match?.[0]?.id) { created.push({ ...persona, memberId: match[0].id, userId }); continue; }
 
     const { data: member, error } = await admin.from('family_members').insert({
