@@ -38,6 +38,7 @@ Claimed areas, as the owner listed them on 2026-12-18 at 20:02 UTC. Account A ke
 | Guest passes | Account A | #1238 | Open | Applied: `20261218194148` |
 | Temporary helper passes | Account A | #1256 merged | Live on bubaly.com (2026-12-19 00:53 UTC, build fine) | Applied: `20261218162646` |
 | Marketing bots | Account A | #1243, #1270 merged | Live, drafts only | None |
+| Every AI feature on Bubaly_Bot, no OpenAI (owner's decision 2026-12-19 01:15 UTC) | Account A, 2026-12-19 02:30 UTC | #1284; Bubaly_Bot #15 | Unit suite, typecheck and lint pass locally. Needs Bubaly_Bot #15 deployed on the Oracle bot server before #1284 merges. Photo reading, voice and search embeddings are off behind seams. | None |
 | Call screening | Account A | #1245 merged 21:04 UTC, reverted 21:07 (production builds ran out of memory); re-landed without the /guardian/demo page as #1291, 21:42 UTC | Live on bubaly.com (deploy READY). Real Twilio numbers stay off until the owner adds Twilio keys and sets `GUARDIAN_BOT_NUMBER_PURCHASES=on`. The production build is close to Vercel's memory limit (local peak about 6.2 GB): a heads-up for whoever owns deploy health | Applied: `20261218162505` |
 | Services & Growth admin page | Account A | #1265 merged | Live | Applied: `20261218174844` |
 | Mobile fixes | Account A | #1273 | Open | None |
