@@ -130,6 +130,7 @@ export const SERVICE_DESCRIPTIONS: Record<string, string> = {
   '/referrals': 'Invite another family and earn rewards when they join.',
 
   // ── Family AI OS ───────────────────────────────────────────────────────────
+  '/dashboard/family-os': 'Your whole family at a glance: today, each member, every Bubaly bot, the calendar and messages, with controls to pause any bot.',
   '/dashboard/family-operations': 'The operations console for the household — everything running, all at once, at a glance.',
   '/dashboard/conflicts': 'The AI spots schedule clashes before they happen and proposes fixes everyone can live with.',
   '/dashboard/autonomous-family-management': 'Hands-off management for the routine — the AI runs the recurring stuff so you don’t have to.',
