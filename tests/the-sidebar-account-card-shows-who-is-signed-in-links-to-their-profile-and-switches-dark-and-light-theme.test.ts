@@ -85,9 +85,9 @@ afterEach(() => { vi.unstubAllGlobals(); });
 describe('the sidebar account card', () => {
   it('CONTROL-A4B5DE1098C8 the View Profile link is one named link to the profile page under the signed-in member', () => {
     const tree = card();
-    // Reachable: the card for the signed-in member, their role and tier.
+    // Reachable: the card for the signed-in member, their role and plan.
     expect(text(tree)).toContain('Ada Lovelace');
-    expect(text(tree)).toContain('Parent / Admin · Plus Tier');
+    expect(text(tree)).toContain('Parent / Admin · All features');
     expect(text(tree)).toContain('ada@example.test');
 
     const links = nodes(tree).filter((node) => node.type === 'a');
