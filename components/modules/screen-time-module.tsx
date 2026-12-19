@@ -88,6 +88,9 @@ export function ScreenTimeModule() {
     setSaving(true);
     try {
       if (!form) return;
+      // An entry for no one is in nobody's total: the select is `required`, and
+      // this holds for the ENTER key and a browser that does not enforce it.
+      if (!form.member_id) return toastError(t('screenTimeModule.pickWhoItIsFor'));
       const supabase = createClient();
       const row = {
         member_id: form.member_id || null,
@@ -105,6 +108,9 @@ export function ScreenTimeModule() {
       if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
       success(form.id ? 'Updated' : 'Logged');
       setForm(null);
+      // Neither table is in the realtime publication, so nothing else puts the
+      // write on the screen: the page re-reads what it just changed.
+      await refreshEntries();
     } finally {
       setSaving(false);
     }
@@ -115,7 +121,10 @@ export function ScreenTimeModule() {
     const { data, error } = await createClient().from('screen_time_entries').delete().eq('id', id).eq('family_id', familyId).select('id');
     if (error) toastError(describeDbError(error));
     else if (!data?.length) toastError(t('errors.thatChangeWasNotSaved'));
-    else success(t('screenTimeModule.deleted'));
+    else {
+      success(t('screenTimeModule.deleted'));
+      await refreshEntries();
+    }
   }
 
   async function saveLimit(e: React.FormEvent) {
@@ -138,6 +147,7 @@ export function ScreenTimeModule() {
       if (error) return toastError(describeDbError(error));
       success(t('screenTimeModule.dailyLimitSaved'));
       setLimitFor(null);
+      await refreshLimits();
     } finally {
       setSavingLimit(false);
     }
@@ -246,7 +256,7 @@ export function ScreenTimeModule() {
           <form onSubmit={save} className="space-y-3">
             <Field label={t('screenTime.child')}>
               {(id) => (
-                <Select id={id} value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>
+                <Select id={id} required value={form.member_id} onChange={(ev) => setForm({ ...form, member_id: ev.target.value })}>
                   <option value="">{t('screenTime.select')}</option>
                   {members.map((m) => <option key={m.id} value={m.id}>{m.display_name}</option>)}
                 </Select>

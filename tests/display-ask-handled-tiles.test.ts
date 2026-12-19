@@ -112,9 +112,16 @@ describe('the ask tile files a request — it does not act', () => {
 
   it('inherits the shared intake, so trust gating is unchanged', () => {
     // AskBubaly is the only submit path, and it posts to /api/ai/requests via
-    // submitAIRequest. The display adds no second route and no direct write.
+    // submitAIRequest, through the retry wrapper that keeps one request
+    // identity across an uncertain send. The display adds no second route and
+    // no direct write.
     const ask = readFileSync('components/concierge/ask-bubaly.tsx', 'utf8');
-    expect(ask).toContain('submitAIRequest(');
+    expect(ask).toContain("from '@/lib/ai/chat-request'");
+    expect(ask).toContain('createRequestAttempt()');
+    expect(ask).toMatch(/requestAttempt\.current!?\.send\(/);
+    const attempt = readFileSync('lib/ai/request-attempt.ts', 'utf8');
+    expect(attempt).toContain('submit: typeof submitAIRequest = submitAIRequest');
+    expect(attempt).not.toMatch(/fetch\(|supabase|\.insert\(|\.upsert\(/);
     expect(source).not.toMatch(/fetch\(|supabase|\.insert\(|\.upsert\(/);
   });
 

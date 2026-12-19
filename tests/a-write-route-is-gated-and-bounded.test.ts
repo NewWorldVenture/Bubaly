@@ -100,9 +100,9 @@ const writeRoutes = routeFiles(API)
  * tables what they would see is one family's calendar, documents or health
  * records. Both belong here.
  *
- * Four GETs read a table with no identity gate, and all four are public BY
+ * Five GETs read a table with no identity gate, and all five are public BY
  * DESIGN — so this list is the point of the rule rather than an exception to it:
- * each is named with the capability that stands in for a session, and a fifth
+ * each is named with the capability that stands in for a session, and a sixth
  * appearing fails until someone writes down which it is.
  */
 const PUBLIC_READS: { path: string; why: string }[] = [
@@ -131,6 +131,14 @@ const PUBLIC_READS: { path: string; why: string }[] = [
       + 'records that NOTHING ISSUES A TOKEN yet, so every request is a 404 today, and '
       + 'tests/a-capability-nothing-can-issue.test.ts goes red the moment a writer '
       + 'appears.',
+  },
+  {
+    path: 'app/api/helper-pass/[token]/route.ts',
+    why: 'The helper pass card a parent hands a babysitter, grandparent, tutor or house '
+      + 'sitter, who has no login. The unguessable, time-limited token is the capability: '
+      + 'only its SHA-256 hash is stored, its shape is checked before any read, the pass '
+      + 'window and the family standing are judged on every request (lib/helpers/server.ts), '
+      + 'and it is rate-limited per address and per pass.',
   },
 ];
 

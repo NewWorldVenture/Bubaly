@@ -94,8 +94,8 @@
   "coverage": {
     "filesScannedByScope": {
       "app-runtime": {
-        "filesScanned": 2302,
-        "filesWithReads": 125
+        "filesScanned": 2455,
+        "filesWithReads": 138
       },
       "build": {
         "filesScanned": 2,
@@ -106,30 +106,35 @@
         "filesWithReads": 1
       },
       "scripts": {
-        "filesScanned": 89,
-        "filesWithReads": 38
+        "filesScanned": 93,
+        "filesWithReads": 39
       },
       "ci": {
-        "filesScanned": 56,
-        "filesWithReads": 46
+        "filesScanned": 58,
+        "filesWithReads": 47
       },
       "tests": {
-        "filesScanned": 3026,
-        "filesWithReads": 147
+        "filesScanned": 3398,
+        "filesWithReads": 153
       }
     },
-    "variables": 322,
+    "variables": 355,
     "byTier": {
-      "app": 125,
+      "app": 152,
       "build": 2,
-      "ci-only": 40,
+      "ci-only": 41,
       "ci-scripts": 17,
       "mobile": 3,
-      "operator-scripts": 36,
+      "operator-scripts": 37,
       "set-but-never-read": 1,
-      "tests-only": 98
+      "tests-only": 102
     },
     "dynamicReadSites": [
+      {
+        "path": "app/(app)/admin/growth/page.tsx",
+        "line": 84,
+        "key": "name"
+      },
       {
         "path": "app/api/cron/claude-fleet/route.ts",
         "line": 61,
@@ -148,6 +153,11 @@
         "pattern": "^[A-Z0-9_]+_SYNC_REDIRECT_URI$"
       },
       {
+        "path": "lib/admin/service-capacity/providers.ts",
+        "line": 30,
+        "key": "name"
+      },
+      {
         "path": "lib/ai/routing.ts",
         "line": 80,
         "key": "taskEnvVar(task)"
@@ -157,6 +167,11 @@
         "line": 84,
         "key": "`ANTHROPIC_API_KEY__${normalizedAlias}`",
         "pattern": "^ANTHROPIC_API_KEY__[A-Z0-9_]+$"
+      },
+      {
+        "path": "lib/guardian/bot-number.ts",
+        "line": 79,
+        "key": "BOT_NUMBER_PURCHASE_SWITCH"
       },
       {
         "path": "lib/health/status.ts",
@@ -234,6 +249,11 @@
         "key": "key"
       },
       {
+        "path": "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts",
+        "line": 19,
+        "key": "key"
+      },
+      {
         "path": "tests/google-calendar-connect-without-credentials.test.ts",
         "line": 18,
         "key": "key"
@@ -290,7 +310,7 @@
       },
       {
         "path": "tests/provider-stub.test.ts",
-        "line": 265,
+        "line": 271,
         "key": "k"
       },
       {
@@ -367,6 +387,16 @@
         "path": "tests/super-admin-recipients-read.test.ts",
         "line": 57,
         "key": "k"
+      },
+      {
+        "path": "tests/the-admin-digest-cron-run-over-two-families.test.ts",
+        "line": 80,
+        "key": "k"
+      },
+      {
+        "path": "tests/the-admin-digest-cron-run-over-two-families.test.ts",
+        "line": 114,
+        "key": "k"
       }
     ],
     "derivedNameTemplates": [
@@ -395,7 +425,8 @@
       "name": "ADMIN_DIGEST_DELIVERY_ENGINE",
       "tier": "app",
       "scopes": [
-        "app-runtime"
+        "app-runtime",
+        "tests"
       ],
       "secret": false,
       "secretBasis": [],
@@ -405,19 +436,22 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 447,
+          "line": 506,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" sends /api/cron/admin-digest through the per-recipient delivery engine (one digest per super admin per scheduled slot); any other value keeps the current route (lib/admin/digest-engine-route.ts). Leave it unset until migrations 0471 and 0474 are applied and verified in this environment; see docs/admin-digest-route-integration.md §6 for the gates."
         }
       ],
       "readers": [
-        "lib/admin/digest-engine-route.ts:20"
+        "lib/admin/digest-engine-route.ts:20",
+        "tests/the-admin-digest-cron-run-over-two-families.test.ts:80 (listed-for-dynamic-read)",
+        "tests/the-admin-digest-cron-run-over-two-families.test.ts:113 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 1
+        "app-runtime": 1,
+        "tests": 2
       },
-      "setByTests": 4,
+      "setByTests": 5,
       "facts": [
         {
           "kind": "compared-with",
@@ -443,7 +477,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 361,
+          "line": 400,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] AI-citation provider key."
@@ -455,7 +489,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 0,
+      "setByTests": 1,
       "facts": []
     },
     {
@@ -472,7 +506,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 359,
+          "line": 398,
           "live": true,
           "hasValue": false,
           "purpose": "AI-citation provider endpoint; the sync needs both this and the key."
@@ -484,7 +518,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 0,
+      "setByTests": 1,
       "facts": []
     },
     {
@@ -565,7 +599,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 126,
+          "line": 140,
           "live": true,
           "hasValue": true,
           "purpose": "Optional model override (defaults to gpt-4o). Must be an OpenAI model."
@@ -620,7 +654,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 130,
+          "line": 144,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -649,7 +683,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 131,
+          "line": 145,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -678,7 +712,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 132,
+          "line": 146,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -707,7 +741,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 133,
+          "line": 147,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -736,7 +770,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 134,
+          "line": 148,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -765,7 +799,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 135,
+          "line": 149,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -794,7 +828,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 136,
+          "line": 150,
           "live": false,
           "hasValue": false,
           "purpose": "Per-task model overrides, named AI_MODEL_<TASK> (taskEnvVar in lib/ai/routing.ts). Each is tried before the admin setting and the task's default model; a model that lacks what the task needs is skipped."
@@ -825,32 +859,39 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 549,
+          "line": 608,
           "live": false,
           "hasValue": true,
           "purpose": "Supabase URL. Warns once per process when enabled."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:578 (workflow-env)",
         ".github/workflows/ci.yml:612 (workflow-env)",
+        ".github/workflows/ci.yml:646 (workflow-env)",
         "lib/ai/provider-stub.ts:101 (read-via-alias)",
+        "tests/e2e/bubaly-grocery-receipt.spec.ts:8",
         "tests/e2e/concierge.spec.ts:17",
-        "tests/provider-stub.test.ts:262",
-        "tests/provider-stub.test.ts:264 (listed-for-dynamic-read)"
+        "tests/provider-stub.test.ts:268",
+        "tests/provider-stub.test.ts:270 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
         "app-runtime": 1,
         "ci": 2,
-        "tests": 3
+        "tests": 4
       },
-      "setByTests": 8,
+      "setByTests": 11,
       "facts": [
         {
           "kind": "compared-with",
           "op": "!==",
           "value": "1",
           "at": "lib/ai/provider-stub.ts:101"
+        },
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "1",
+          "at": "tests/e2e/bubaly-grocery-receipt.spec.ts:8"
         },
         {
           "kind": "compared-with",
@@ -874,7 +915,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 555,
+          "line": 614,
           "live": false,
           "hasValue": true,
           "purpose": "Directory of scripted AI responses for the stub (defaults to tests/ai-eval/scripts). Never set in a real deployment."
@@ -909,7 +950,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 370,
+          "line": 423,
           "live": true,
           "hasValue": false,
           "purpose": "The Alexa skill's application id, from the Alexa developer console (amzn1.ask.skill.<uuid>). /api/assistant/alexa always verifies Amazon's request signature; this additionally pins the requests to OUR skill. Amazon signs any skill's requests, so without it somebody else's skill could name our endpoint and its signature would be genuine. Leave blank only before the skill exists — the setup docs and the Assistants page both say to set it."
@@ -921,7 +962,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 0,
+      "setByTests": 1,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -945,7 +986,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 198,
+          "line": 237,
           "live": true,
           "hasValue": false,
           "purpose": "Leave this UNSET everywhere except a local machine. Every Twilio-facing webhook (Guardian inbound SMS/voice/WhatsApp, screening, voicemail status, escalation TwiML, and the Contact Center's voice and SMS callbacks) is on the middleware PUBLIC allowlist: the caller is Twilio, not a signed-in person, so the request signature is the only thing standing between those endpoints and anyone at all. lib/server/twilio-ingress.ts therefore verifies on every request, in every environment, and refuses with 503 when TWILIO_AUTH_TOKEN is absent and it cannot verify at all. Unsigned fixtures require NODE_ENV=test and this flag set to 1, with TWILIO_AUTH_TOKEN unset. A configured token always requires a valid signature. Production, development and unset modes refuse unverifiable callbacks even if this fixture flag is copied into their environment."
@@ -957,7 +998,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 6,
+      "setByTests": 8,
       "facts": [
         {
           "kind": "compared-with",
@@ -983,7 +1024,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 408,
+          "line": 467,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] For each alias, uppercase it and replace hyphens with underscores to derive its server-only Admin API credential variable (ANTHROPIC_ADMIN_API_KEY__<ALIAS>, lib/claude-fleet/config.ts). Never put a key value in the JSON. Example name for SyntheticAccount (leave blank here):"
@@ -1016,28 +1057,32 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 124,
+          "line": 138,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Anthropic key. When set, Guardian screening (lib/guardian/ai-screen.ts) and scam analysis (lib/guardian/scam-ai.ts) call Anthropic FIRST and use OpenAI only when it is unset. Nothing else calls it."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:567 (workflow-env)",
-        ".github/workflows/ci.yml:590 (workflow-env)",
-        ".github/workflows/ci.yml:609 (workflow-env)",
-        "app/(app)/guardian/settings/page.tsx:103",
+        ".github/workflows/ci.yml:601 (workflow-env)",
+        ".github/workflows/ci.yml:624 (workflow-env)",
+        ".github/workflows/ci.yml:643 (workflow-env)",
+        "app/(app)/guardian/settings/page.tsx:154",
         "lib/ai/settings.ts:38",
         "lib/ai/settings.ts:103",
         "lib/ai/settings.ts:105",
-        "lib/guardian/ai-screen.ts:149",
-        "lib/guardian/ai-screen.ts:151",
-        "lib/guardian/ai-screen.ts:219",
-        "lib/guardian/ai-screen.ts:221",
+        "lib/guardian/ai-screen.ts:160",
+        "lib/guardian/ai-screen.ts:162",
+        "lib/guardian/ai-screen.ts:230",
+        "lib/guardian/ai-screen.ts:232",
+        "lib/guardian/message-classify-ai.ts:51",
+        "lib/guardian/message-classify-ai.ts:73",
+        "lib/guardian/message-classify-ai.ts:76",
         "lib/guardian/scam-ai.ts:76",
         "lib/guardian/scam-ai.ts:95",
         "lib/guardian/scam-ai.ts:98",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:81",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:7 (listed-for-dynamic-read)",
         "tests/e2e/contact-center-sms-delivery.spec.ts:39",
         "tests/e2e/contact-center-sms-ingress.spec.ts:36",
         "tests/e2e/contact-center-sms-reservation.spec.ts:37",
@@ -1052,17 +1097,17 @@
         "tests/messages-authenticated-rpc-race.test.ts:36 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 11,
+        "app-runtime": 14,
         "ci": 3,
-        "tests": 13
+        "tests": 14
       },
-      "setByTests": 2,
+      "setByTests": 5,
       "facts": [
         {
           "kind": "fallback-variable",
           "op": "||",
           "value": "OPENAI_API_KEY",
-          "at": "app/(app)/guardian/settings/page.tsx:103"
+          "at": "app/(app)/guardian/settings/page.tsx:154"
         },
         {
           "kind": "fallback-expression",
@@ -1078,6 +1123,12 @@
           "kind": "passed-to",
           "value": "Boolean",
           "at": "lib/ai/settings.ts:105"
+        },
+        {
+          "kind": "fallback-variable",
+          "op": "||",
+          "value": "OPENAI_API_KEY",
+          "at": "lib/guardian/message-classify-ai.ts:51"
         },
         {
           "kind": "fallback-variable",
@@ -1241,7 +1292,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 434,
+          "line": 493,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Worker verifies THIS execution credential's organization; an Admin-key preflight does not verify a different model execution key. Name: ANTHROPIC_API_KEY__<ALIAS> (lib/claude-fleet/runtime-config.ts)."
@@ -1270,7 +1321,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 487,
+          "line": 546,
           "live": true,
           "hasValue": true,
           "purpose": "Match the provisioning profile: \"production\" or \"sandbox\". Unset or blank means production; any other spelling disables iOS push."
@@ -1324,7 +1375,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 478,
+          "line": 537,
           "live": true,
           "hasValue": false,
           "purpose": "APNs key id: exactly 10 characters, A-Z and 0-9."
@@ -1367,7 +1418,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 480,
+          "line": 539,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] The .p8 key contents (PEM)."
@@ -1397,7 +1448,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 476,
+          "line": 535,
           "live": true,
           "hasValue": false,
           "purpose": "Capacitor on iOS registers an APNs device token, which is sent directly to APNs. Use a matching Apple Push Notifications .p8 key, team/key IDs and app bundle ID. Each check below is in apnsConfig() (lib/server/native-push.ts); if any fails, iOS push reports unconfigured. Apple team id: exactly 10 characters, A-Z and 0-9."
@@ -1438,7 +1489,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 484,
+          "line": 543,
           "live": true,
           "hasValue": true,
           "purpose": "Bundle id. The code has NO fallback: it must be set, and must match /^[A-Za-z0-9][A-Za-z0-9.-]{0,254}$/. The value below is the appId in capacitor.config.ts."
@@ -1479,7 +1530,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 582,
+          "line": 641,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: any value appends to the output file."
@@ -1509,7 +1560,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 240,
+          "line": 279,
           "live": false,
           "hasValue": false,
           "purpose": "Optional CalDAV host override; defaults to https://caldav.icloud.com. Set only to point at a test server."
@@ -1553,7 +1604,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 237,
+          "line": 276,
           "live": true,
           "hasValue": false,
           "purpose": "Apple / iCloud calendar sync (CalDAV). OFF unless exactly \"true\" (lib/sync/providers/apple.ts): with it unset the Apple provider is simply absent and no network call fires. Calendar-only: reminders (VTODO) are not synced. Credentials are an Apple ID plus an app-specific password entered per account, not a global secret."
@@ -1694,7 +1745,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 578,
+          "line": 637,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: target origin (default https://www.bubaly.com)."
@@ -1730,7 +1781,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 561,
+          "line": 620,
           "live": false,
           "hasValue": true,
           "purpose": "Base URL for scripts/audit-live-pages.mjs (default https://www.bubaly.com) and the local crawlers scripts/crawl-login.mjs and scripts/crawl-authenticated-routes.mjs (default http://127.0.0.1:3000)."
@@ -1800,7 +1851,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/recurring-bill-postgrest-runtime.yml:56 (workflow-env)"
+        ".github/workflows/recurring-bill-postgrest-runtime.yml:58 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -1821,7 +1872,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/recurring-bill-postgrest-runtime.yml:57 (workflow-env)"
+        ".github/workflows/recurring-bill-postgrest-runtime.yml:59 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -1845,7 +1896,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 357,
+          "line": 396,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Bing Webmaster key for marketing sync."
@@ -1853,6 +1904,138 @@
       ],
       "readers": [
         "lib/marketing/provider-sync.ts:100"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 1,
+      "facts": []
+    },
+    {
+      "name": "BOT_BRIDGE_SYNTHETIC_FAMILIES",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 683,
+          "live": true,
+          "hasValue": false,
+          "purpose": "Allowlist of synthetic family UUIDs the bridge accepts (not secret)."
+        }
+      ],
+      "readers": [
+        "lib/bubaly-runtime/dispatch-client.ts:23",
+        "lib/family-os/switch.ts:12"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 2
+      },
+      "setByTests": 7,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/bubaly-runtime/dispatch-client.ts:23"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/family-os/switch.ts:12"
+        }
+      ]
+    },
+    {
+      "name": "BOT_RUNTIME_KEY_ID",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 681,
+          "live": true,
+          "hasValue": false,
+          "purpose": "The key ID that matches BOT_RUNTIME_PRIVATE_KEY (not secret)."
+        }
+      ],
+      "readers": [
+        "lib/bubaly-runtime/personal-client.ts:11"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "BOT_RUNTIME_ORIGIN",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 679,
+          "live": true,
+          "hasValue": false,
+          "purpose": "The bot runtime's fixed origin (not secret)."
+        }
+      ],
+      "readers": [
+        "lib/bubaly-runtime/personal-client.ts:10"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "BOT_RUNTIME_PRIVATE_KEY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 677,
+          "live": true,
+          "hasValue": false,
+          "purpose": "[secret] Ed25519 private key (PEM) that signs requests to the bot runtime. Never NEXT_PUBLIC_."
+        }
+      ],
+      "readers": [
+        "lib/bubaly-runtime/personal-client.ts:12"
       ],
       "readerCountByScope": {
         "app-runtime": 1
@@ -1873,7 +2056,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:493 (workflow-env)"
+        ".github/workflows/ci.yml:527 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -1934,6 +2117,29 @@
           "at": "tests/e2e/announcements-compose-lifecycle.spec.ts:12"
         }
       ]
+    },
+    {
+      "name": "BUBALY_APP_SHA",
+      "tier": "tests-only",
+      "scopes": [
+        "tests"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        "tests/e2e/bubaly-runtime-erasure.spec.ts:54",
+        "tests/e2e/bubaly-runtime-integration.spec.ts:11",
+        "tests/e2e/bubaly-runtime-integration.spec.ts:118"
+      ],
+      "readerCountByScope": {
+        "tests": 4
+      },
+      "setByTests": 0,
+      "facts": []
     },
     {
       "name": "BUBALY_BILL_GATE_MARKER",
@@ -2044,7 +2250,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/recurring-bill-postgrest-runtime.yml:143 (workflow-env)",
+        ".github/workflows/recurring-bill-postgrest-runtime.yml:145 (workflow-env)",
         "tests/recurring-bill-postgrest.test.ts:17"
       ],
       "readerCountByScope": {
@@ -2087,7 +2293,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/recurring-bill-postgrest-runtime.yml:144 (workflow-env)",
+        ".github/workflows/recurring-bill-postgrest-runtime.yml:146 (workflow-env)",
         "tests/recurring-bill-postgrest.test.ts:198"
       ],
       "readerCountByScope": {
@@ -2157,7 +2363,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/recurring-bill-postgrest-runtime.yml:145 (workflow-env)",
+        ".github/workflows/recurring-bill-postgrest-runtime.yml:147 (workflow-env)",
         "tests/recurring-bill-postgrest.test.ts:194"
       ],
       "readerCountByScope": {
@@ -2222,16 +2428,63 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:472 (workflow-env)",
-        ".github/workflows/ci.yml:487 (workflow-env)",
-        ".github/workflows/ci.yml:595 (workflow-env)",
-        ".github/workflows/ci.yml:651 (workflow-env)"
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:73 (workflow-env)",
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:114 (workflow-env)",
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:133 (workflow-env)",
+        ".github/workflows/ci.yml:506 (workflow-env)",
+        ".github/workflows/ci.yml:521 (workflow-env)",
+        ".github/workflows/ci.yml:629 (workflow-env)",
+        ".github/workflows/ci.yml:685 (workflow-env)"
       ],
       "readerCountByScope": {
-        "ci": 4
+        "ci": 7
       },
       "setByTests": 0,
       "facts": []
+    },
+    {
+      "name": "BUBALY_BOT_SUPABASE_REF",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 697,
+          "live": false,
+          "hasValue": false,
+          "purpose": "The 20-letter project ref of the bubaly-bot project."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/collect.ts:62",
+        "lib/admin/service-capacity/collect.ts:84",
+        "lib/admin/service-capacity/providers.ts:87 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 3
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/admin/service-capacity/collect.ts:62"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/admin/service-capacity/collect.ts:84"
+        }
+      ]
     },
     {
       "name": "BUBALY_BRIEFING_DISPLAY_DIR",
@@ -2268,7 +2521,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 498,
+          "line": 557,
           "live": false,
           "hasValue": false,
           "purpose": "Written at build time by next.config.mjs from VERCEL_GIT_COMMIT_SHA (empty when that is unset) and served by /api/build-info, which is how a deploy is confirmed to carry a given commit."
@@ -2280,7 +2533,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 3,
+      "setByTests": 4,
       "facts": [
         {
           "kind": "passed-to",
@@ -2725,11 +2978,12 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:290 (workflow-env)",
-        ".github/workflows/ci.yml:482 (workflow-env)"
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:78 (workflow-env)",
+        ".github/workflows/ci.yml:322 (workflow-env)",
+        ".github/workflows/ci.yml:516 (workflow-env)"
       ],
       "readerCountByScope": {
-        "ci": 2
+        "ci": 3
       },
       "setByTests": 0,
       "facts": []
@@ -2748,7 +3002,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:297 (workflow-env)",
+        ".github/workflows/ci.yml:329 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:10 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
@@ -2826,7 +3080,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:298 (workflow-env)",
+        ".github/workflows/ci.yml:330 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:20 (read-via-alias)",
         "scripts/verify-notification-key-migration.mjs:238"
       ],
@@ -3000,6 +3254,27 @@
       ]
     },
     {
+      "name": "BUBALY_INTEGRATION_FIXTURE",
+      "tier": "tests-only",
+      "scopes": [
+        "tests"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        "tests/e2e/helpers/bubaly-runtime-fixture.ts:8"
+      ],
+      "readerCountByScope": {
+        "tests": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "BUBALY_INVENTORY_UI_SOURCE_ROOT",
       "tier": "tests-only",
       "scopes": [
@@ -3100,7 +3375,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:587 (workflow-env)",
+        ".github/workflows/ci.yml:621 (workflow-env)",
         "tests/messages-authenticated-rpc-race.test.ts:15"
       ],
       "readerCountByScope": {
@@ -3389,6 +3664,27 @@
       ]
     },
     {
+      "name": "BUBALY_PERSONAL_ADMISSION_E2E",
+      "tier": "ci-only",
+      "scopes": [
+        "ci"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:118 (workflow-env)"
+      ],
+      "readerCountByScope": {
+        "ci": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "BUBALY_PORT_REHEARSAL_HEAD",
       "tier": "ci-only",
       "scopes": [
@@ -3401,7 +3697,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/supabase-port-rehearsal.yml:44 (workflow-env)"
+        ".github/workflows/supabase-port-rehearsal.yml:46 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -3576,6 +3872,27 @@
           "at": "tests/e2e/routine-modal-completion.spec.ts:14"
         }
       ]
+    },
+    {
+      "name": "BUBALY_RUNTIME_SHA",
+      "tier": "tests-only",
+      "scopes": [
+        "tests"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        "tests/e2e/bubaly-runtime-integration.spec.ts:118"
+      ],
+      "readerCountByScope": {
+        "tests": 1
+      },
+      "setByTests": 0,
+      "facts": []
     },
     {
       "name": "BUBALY_SCHOOL_UI_SOURCE_ROOT",
@@ -3932,7 +4249,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 492,
+          "line": 551,
           "live": true,
           "hasValue": true,
           "purpose": "Capacitor native shells load this hosted URL at build time (capacitor.config.ts; unset or blank means https://www.bubaly.com). Point at a LAN dev server (e.g. http://192.168.1.20:3000) for on-device development."
@@ -3982,8 +4299,8 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:561 (workflow-env)",
-        ".github/workflows/ci.yml:606 (workflow-env)",
+        ".github/workflows/ci.yml:595 (workflow-env)",
+        ".github/workflows/ci.yml:640 (workflow-env)",
         "app/(app)/dashboard/family-access/page.tsx:60",
         "app/(app)/family/child-login-actions.ts:25",
         "app/(auth)/actions.ts:93",
@@ -3995,7 +4312,7 @@
         "ci": 2,
         "tests": 1
       },
-      "setByTests": 12,
+      "setByTests": 15,
       "facts": [
         {
           "kind": "passed-to",
@@ -4034,7 +4351,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 588,
+          "line": 647,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: extra Chromium arguments, space-separated."
@@ -4070,7 +4387,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 572,
+          "line": 631,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/crawl-login.mjs, launched with --no-sandbox."
@@ -4106,13 +4423,14 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:218 (workflow-env)",
-        ".github/workflows/ci.yml:408 (workflow-env)",
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:51 (workflow-env)",
+        ".github/workflows/ci.yml:248 (workflow-env)",
+        ".github/workflows/ci.yml:442 (workflow-env)",
         "lib/ai/provider-stub.ts:89 (read-via-alias)",
-        "playwright.config.ts:14",
-        "playwright.config.ts:15",
-        "playwright.config.ts:16",
         "playwright.config.ts:17",
+        "playwright.config.ts:18",
+        "playwright.config.ts:19",
+        "playwright.config.ts:20",
         "tests/e2e/recurring-bill-authenticated.spec.ts:49",
         "tests/fixtures/recurring-bill-roundtrip.mjs:28",
         "tests/messages-authenticated-rpc-race.test.ts:26 (read-via-alias)",
@@ -4120,7 +4438,7 @@
       ],
       "readerCountByScope": {
         "app-runtime": 2,
-        "ci": 2,
+        "ci": 3,
         "tests": 8
       },
       "setByTests": 0,
@@ -4174,8 +4492,8 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:38 (workflow-env)",
-        ".github/workflows/ci.yml:669 (workflow-env)"
+        ".github/workflows/ci.yml:50 (workflow-env)",
+        ".github/workflows/ci.yml:706 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 2
@@ -4197,7 +4515,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 403,
+          "line": 462,
           "live": false,
           "hasValue": false,
           "purpose": "JSON array of non-secret {alias, expectedOrganizationId} objects (1-8 entries). Alias example: SyntheticAccount; expectedOrganizationId must be a UUID."
@@ -4238,7 +4556,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 439,
+          "line": 498,
           "live": true,
           "hasValue": true,
           "purpose": "Each dispatched probe reserves $0.05, retained after cancellation/uncertainty. Reservations bound admissions; reconcile provider and Sandbox bills separately."
@@ -4282,7 +4600,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 426,
+          "line": 485,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] libSQL auth token."
@@ -4320,7 +4638,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 424,
+          "line": 483,
           "live": false,
           "hasValue": true,
           "purpose": "Remote libSQL primary only. Never use a Vercel local SQLite file/replica. Explicit schema setup creates a PAUSED fleet. Runtime routes never run DDL."
@@ -4360,7 +4678,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 418,
+          "line": 477,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Manager secret. Separate secret: never reuse CRON_SECRET."
@@ -4397,7 +4715,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 421,
+          "line": 480,
           "live": false,
           "hasValue": true,
           "purpose": "CLI-only endpoint read by scripts/claude-fleet.mjs; HTTPS, no credentials/query/fragment. The server does not read it."
@@ -4432,7 +4750,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 436,
+          "line": 495,
           "live": true,
           "hasValue": true,
           "purpose": "Defaults: two global slots, one slot per alias; eight is the hard global cap."
@@ -4473,7 +4791,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 416,
+          "line": 475,
           "live": true,
           "hasValue": true,
           "purpose": "Explicit approval for paid probes."
@@ -4509,7 +4827,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 400,
+          "line": 459,
           "live": true,
           "hasValue": true,
           "purpose": "Leave disabled until each alias is bound to an expected Anthropic organization UUID and a separate server-only Admin API credential outside source control. A matching organization does not establish a connected Claude Code worker."
@@ -4544,7 +4862,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 414,
+          "line": 473,
           "live": true,
           "hasValue": true,
           "purpose": "Uses the existing /api/cron/claude-fleet schedule and an authenticated POST manager surface at that path. Enables the worker."
@@ -4587,7 +4905,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 430,
+          "line": 489,
           "live": false,
           "hasValue": true,
           "purpose": "One binding for every account above: exact alias, branch label, full commit SHA and unique reviewed snapshot containing Claude Code + repository. Secrets do not belong in this JSON. Use distinct server API credentials."
@@ -4631,7 +4949,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 383,
+          "line": 436,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Shared secret the inbound-email provider (SendGrid Inbound Parse, Cloudflare Email Routing, Mailgun) must present when it POSTs each message for a family's @bubaly.com address to /api/contact-center/email: in the `x-inbound-secret` header, as the password of Basic credentials, or (logged with a warning) a `?key=` query parameter. FAIL-CLOSED IN EVERY BUILD: with this unset the endpoint rejects EVERY inbound message with 401, silently, and nothing in the UI says why (app/api/contact-center/email/route.ts). NODE_ENV does not change this. Prefer the header — a query parameter is written into access logs. Generate: openssl rand -hex 32. Setup and MX routing: docs/runbooks/family-contact-center-routing.md"
@@ -4639,10 +4957,11 @@
       ],
       "readers": [
         "app/api/contact-center/email/route.ts:111",
+        "app/api/webhooks/resend/route.ts:77",
         "lib/health/status.ts:88 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 2
+        "app-runtime": 3
       },
       "setByTests": 12,
       "facts": [
@@ -4667,7 +4986,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 158,
+          "line": 191,
           "live": true,
           "hasValue": true,
           "purpose": "Inbox that receives website contact-form submissions. Unset, the route silently uses the production support address hard-coded in app/api/contact/route.ts, with no log: set it on every preview and self-hosted deployment or their contact mail reaches production support."
@@ -4679,7 +4998,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 0,
+      "setByTests": 1,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -4703,7 +5022,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 570,
+          "line": 629,
           "live": false,
           "hasValue": true,
           "purpose": "Session cookie file for scripts/crawl-authenticated-routes.mjs (default cookies.json, git-ignored). It holds a live session cookie: keep it local and delete it after the crawl."
@@ -4745,7 +5064,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 613,
+          "line": 672,
           "live": false,
           "hasValue": false,
           "purpose": "Origin scripts/cron-dispatch.mjs sends the CRON_SECRET bearer to. Unset or blank means https://www.bubaly.com. It must be https (plain http only for localhost) with no credentials, query or path, or the dispatch refuses."
@@ -4753,7 +5072,7 @@
       ],
       "readers": [
         ".github/workflows/cron-dispatch.yml:92 (workflow-env)",
-        "scripts/cron-dispatch.mjs:342"
+        "scripts/cron-dispatch.mjs:351"
       ],
       "readerCountByScope": {
         "scripts": 1,
@@ -4765,7 +5084,7 @@
           "kind": "fallback-literal",
           "op": "||",
           "value": "https://www.bubaly.com",
-          "at": "scripts/cron-dispatch.mjs:342"
+          "at": "scripts/cron-dispatch.mjs:351"
         }
       ]
     },
@@ -4788,22 +5107,22 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 387,
+          "line": 446,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Random secret used to authenticate Vercel's cron pings — generate with: openssl rand -hex 32"
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:566 (workflow-env)",
-        ".github/workflows/ci.yml:608 (workflow-env)",
+        ".github/workflows/ci.yml:600 (workflow-env)",
+        ".github/workflows/ci.yml:642 (workflow-env)",
         ".github/workflows/cron-dispatch.yml:91 (workflow-env-from-secret)",
         "app/(app)/admin/settings/page.tsx:73",
         "app/api/guardian/escalate/route.ts:22",
         "lib/claude-fleet/manager.ts:53",
         "lib/health/status.ts:70 (listed-for-dynamic-read)",
         "lib/server/cron-auth.ts:13",
-        "scripts/cron-dispatch.mjs:329",
+        "scripts/cron-dispatch.mjs:338",
         "tests/admin-digest-recipients-fail-closed.test.ts:95 (listed-for-dynamic-read)",
         "tests/admin-digest-replay-contract.test.ts:288 (listed-for-dynamic-read)",
         "tests/e2e/guardian-sms-recovery.spec.ts:11"
@@ -4814,7 +5133,7 @@
         "ci": 3,
         "tests": 3
       },
-      "setByTests": 35,
+      "setByTests": 61,
       "facts": [
         {
           "kind": "passed-to",
@@ -4824,7 +5143,7 @@
         {
           "kind": "validated-by-regex",
           "value": "/[\\r\\n]/",
-          "at": "scripts/cron-dispatch.mjs:335"
+          "at": "scripts/cron-dispatch.mjs:344"
         }
       ]
     },
@@ -4843,7 +5162,7 @@
       "declarations": [],
       "readers": [
         ".github/workflows/cron-dispatch.yml:93 (workflow-env)",
-        "scripts/cron-dispatch.mjs:324"
+        "scripts/cron-dispatch.mjs:333"
       ],
       "readerCountByScope": {
         "scripts": 1,
@@ -5008,11 +5327,12 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:16 (workflow-env)",
-        ".github/workflows/supabase-production-migrations.yml:54 (workflow-env)"
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:21 (workflow-env)",
+        ".github/workflows/ci.yml:25 (workflow-env)",
+        ".github/workflows/supabase-production-migrations.yml:56 (workflow-env)"
       ],
       "readerCountByScope": {
-        "ci": 2
+        "ci": 3
       },
       "setByTests": 0,
       "facts": []
@@ -5032,7 +5352,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 534,
+          "line": 593,
           "live": true,
           "hasValue": true,
           "purpose": "\"1\" lets scripts/seed-personas.mjs seed a non-loopback Supabase; it refuses any remote host otherwise."
@@ -5040,7 +5360,7 @@
       ],
       "readers": [
         "scripts/seed-personas.mjs:36 (read-via-alias)",
-        "tests/e2e/authenticated.spec.ts:31",
+        "tests/e2e/authenticated.spec.ts:33",
         "tests/e2e/concierge.spec.ts:37"
       ],
       "readerCountByScope": {
@@ -5059,7 +5379,7 @@
           "kind": "compared-with",
           "op": "!==",
           "value": "1",
-          "at": "tests/e2e/authenticated.spec.ts:31"
+          "at": "tests/e2e/authenticated.spec.ts:33"
         },
         {
           "kind": "compared-with",
@@ -5084,19 +5404,20 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 527,
+          "line": 586,
           "live": true,
           "hasValue": true,
           "purpose": "\"1\" runs the signed-in e2e specs (tests/e2e/authenticated.spec.ts)."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:555 (workflow-env)",
-        ".github/workflows/ci.yml:603 (workflow-env)",
+        ".github/workflows/ci.yml:589 (workflow-env)",
+        ".github/workflows/ci.yml:637 (workflow-env)",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:32",
         "tests/e2e/a-stored-link-is-inert-in-the-page.spec.ts:27",
         "tests/e2e/assistant-composer-width.spec.ts:31",
         "tests/e2e/authenticated.spec.ts:5",
+        "tests/e2e/bubaly-grocery-receipt.spec.ts:8",
         "tests/e2e/callback-admission.spec.ts:16",
         "tests/e2e/chore-proof-upload.spec.ts:16",
         "tests/e2e/concierge.spec.ts:17",
@@ -5110,7 +5431,7 @@
       ],
       "readerCountByScope": {
         "ci": 2,
-        "tests": 14
+        "tests": 15
       },
       "setByTests": 0,
       "facts": [
@@ -5137,6 +5458,12 @@
           "op": "===",
           "value": "1",
           "at": "tests/e2e/authenticated.spec.ts:5"
+        },
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "1",
+          "at": "tests/e2e/bubaly-grocery-receipt.spec.ts:8"
         },
         {
           "kind": "compared-with",
@@ -5215,16 +5542,16 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 529,
+          "line": 588,
           "live": true,
           "hasValue": true,
           "purpose": "Account the signed-in e2e specs use."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:570 (workflow-env)",
+        ".github/workflows/ci.yml:604 (workflow-env)",
         "tests/durable-session-fixture.test.ts:58",
-        "tests/e2e/authenticated.spec.ts:6",
+        "tests/e2e/authenticated.spec.ts:8",
         "tests/e2e/concierge.spec.ts:18"
       ],
       "readerCountByScope": {
@@ -5237,7 +5564,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "tests/e2e/authenticated.spec.ts:6"
+          "at": "tests/e2e/authenticated.spec.ts:8"
         },
         {
           "kind": "fallback-literal",
@@ -5265,17 +5592,17 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 531,
+          "line": 590,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] Password for that account; also the persona seed's fallback password."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:571 (workflow-env)",
+        ".github/workflows/ci.yml:605 (workflow-env)",
         "scripts/seed-personas.mjs:17",
         "tests/durable-session-fixture.test.ts:59",
-        "tests/e2e/authenticated.spec.ts:7",
+        "tests/e2e/authenticated.spec.ts:9",
         "tests/e2e/concierge.spec.ts:20"
       ],
       "readerCountByScope": {
@@ -5295,7 +5622,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "tests/e2e/authenticated.spec.ts:7"
+          "at": "tests/e2e/authenticated.spec.ts:9"
         },
         {
           "kind": "fallback-literal",
@@ -5319,8 +5646,8 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:559 (workflow-env)",
-        ".github/workflows/ci.yml:602 (workflow-env)",
+        ".github/workflows/ci.yml:593 (workflow-env)",
+        ".github/workflows/ci.yml:636 (workflow-env)",
         "tests/e2e/recurring-bill-authenticated.spec.ts:7"
       ],
       "readerCountByScope": {
@@ -5356,7 +5683,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:596 (workflow-env)"
+        ".github/workflows/ci.yml:630 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -5405,8 +5732,9 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:557 (workflow-env)",
-        ".github/workflows/ci.yml:604 (workflow-env)",
+        ".github/workflows/ci.yml:591 (workflow-env)",
+        ".github/workflows/ci.yml:638 (workflow-env)",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:10",
         "tests/e2e/contact-center-sms-delivery.spec.ts:33",
         "tests/e2e/contact-center-sms-ingress.spec.ts:30",
         "tests/e2e/contact-center-sms-reservation.spec.ts:31",
@@ -5422,10 +5750,16 @@
       ],
       "readerCountByScope": {
         "ci": 2,
-        "tests": 12
+        "tests": 13
       },
       "setByTests": 0,
       "facts": [
+        {
+          "kind": "compared-with",
+          "op": "!==",
+          "value": "1",
+          "at": "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:10"
+        },
         {
           "kind": "compared-with",
           "op": "!==",
@@ -5501,6 +5835,34 @@
       ]
     },
     {
+      "name": "E2E_EXPECT_BOT_FIRST_HOME",
+      "tier": "tests-only",
+      "scopes": [
+        "tests"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        "tests/e2e/authenticated.spec.ts:7"
+      ],
+      "readerCountByScope": {
+        "tests": 1
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "1",
+          "at": "tests/e2e/authenticated.spec.ts:7"
+        }
+      ]
+    },
+    {
       "name": "E2E_MESSAGES_PARALLEL_FINISHED",
       "tier": "ci-only",
       "scopes": [
@@ -5514,7 +5876,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:588 (workflow-env)",
+        ".github/workflows/ci.yml:622 (workflow-env)",
         "tests/messages-authenticated-rpc-race.test.ts:30 (read-via-alias)"
       ],
       "readerCountByScope": {
@@ -5545,7 +5907,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 539,
+          "line": 598,
           "live": false,
           "hasValue": true,
           "purpose": "Email domain for seeded personas; defaults to example.test."
@@ -5583,7 +5945,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 537,
+          "line": 596,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Persona password for scripts/seed-personas.mjs; falls back to E2E_AUTH_PASSWORD, and the script stops when neither is set."
@@ -5627,23 +5989,24 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 552,
+          "line": 611,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" opts a production-mode e2e build into the stub; honoured only with CI set or a localhost NEXT_PUBLIC_SUPABASE_URL, and never when VERCEL_ENV=production."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:579 (workflow-env)",
         ".github/workflows/ci.yml:613 (workflow-env)",
+        ".github/workflows/ci.yml:647 (workflow-env)",
         "lib/ai/provider-stub.ts:103 (read-via-alias)",
-        "tests/provider-stub.test.ts:262",
-        "tests/provider-stub.test.ts:264 (listed-for-dynamic-read)"
+        "tests/e2e/bubaly-grocery-receipt.spec.ts:9",
+        "tests/provider-stub.test.ts:268",
+        "tests/provider-stub.test.ts:270 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
         "app-runtime": 1,
         "ci": 2,
-        "tests": 2
+        "tests": 3
       },
       "setByTests": 0,
       "facts": [
@@ -5652,6 +6015,12 @@
           "op": "===",
           "value": "1",
           "at": "lib/ai/provider-stub.ts:103"
+        },
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "1",
+          "at": "tests/e2e/bubaly-grocery-receipt.spec.ts:9"
         }
       ]
     },
@@ -5718,7 +6087,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 153,
+          "line": 186,
           "live": true,
           "hasValue": true,
           "purpose": "Verified sender. Must be an address on a domain you've verified in Resend (https://resend.com/domains). For quick testing use: Bubaly <<email address>>"
@@ -5739,6 +6108,95 @@
           "at": "lib/email.ts:24"
         }
       ]
+    },
+    {
+      "name": "EMBEDDINGS_API_KEY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 177,
+          "live": false,
+          "hasValue": false,
+          "purpose": "[secret] The endpoint's API key."
+        }
+      ],
+      "readers": [
+        "lib/family-os/memory/embeddings-server.ts:45"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "EMBEDDINGS_BASE_URL",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 175,
+          "live": false,
+          "hasValue": true,
+          "purpose": "Digital twin memory (lib/family-os/memory) embeds every memory for semantic recall. With these unset it uses a free local embedding that needs no key and sends nothing anywhere. Set ALL THREE to use an OpenAI-compatible `POST {base}/embeddings` endpoint instead; it is asked for 384 dimensions and any other length is refused. The base URL must be https with no credentials, query or fragment. Server-side only. The endpoint's base URL."
+        }
+      ],
+      "readers": [
+        "lib/family-os/memory/embeddings-server.ts:44"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "EMBEDDINGS_MODEL",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 179,
+          "live": false,
+          "hasValue": false,
+          "purpose": "The embedding model to ask for."
+        }
+      ],
+      "readers": [
+        "lib/family-os/memory/embeddings-server.ts:46"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
     },
     {
       "name": "EVAL_DEBUG",
@@ -5820,7 +6278,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:219 (workflow-env)"
+        ".github/workflows/ci.yml:249 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -5970,7 +6428,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 297,
+          "line": 336,
           "live": false,
           "hasValue": false,
           "purpose": "The admin social pages show a provider as \"configured\" when every name in its credentialEnv list is set (lib/social/capabilities.ts). Only X has a connector (lib/social/providers/x.ts); nothing else reads these values, so setting them changes a badge and connects nothing. Facebook and Instagram app id."
@@ -6002,7 +6460,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 299,
+          "line": 338,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Facebook and Instagram app secret."
@@ -6032,7 +6490,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 467,
+          "line": 526,
           "live": true,
           "hasValue": false,
           "purpose": "Service-account client email; must look like an address (one @, no spaces)."
@@ -6075,7 +6533,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 469,
+          "line": 528,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Service-account private key (PEM)."
@@ -6105,7 +6563,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 465,
+          "line": 524,
           "live": true,
           "hasValue": false,
           "purpose": "Android native push uses FCM HTTP v1 with an authorized service account. The legacy FCM_SERVER_KEY endpoint is retired; no code reads that name. Keep all private keys server-only. PEM values may contain literal \\n escapes. Firebase project id; must match /^[a-z][a-z0-9-]{4,62}$/ or Android push reports unconfigured (lib/server/native-push.ts)."
@@ -6210,7 +6668,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 340,
+          "line": 379,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Giphy key; GIF search answers 503 without it."
@@ -6301,6 +6759,66 @@
       ]
     },
     {
+      "name": "GITHUB_BILLING_TOKEN",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 704,
+          "live": false,
+          "hasValue": false,
+          "purpose": "[secret] Fine-grained GitHub token with \"Plan: read\" on the owner's account, for Actions minutes this month."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:218 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "GITHUB_BILLING_USER",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 706,
+          "live": false,
+          "hasValue": false,
+          "purpose": "The GitHub account that token reads."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:219 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "GITHUB_FEEDBACK_REPO",
       "tier": "app",
       "scopes": [
@@ -6315,7 +6833,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 334,
+          "line": 373,
           "live": false,
           "hasValue": true,
           "purpose": "Repository, \"owner/name\"; checked first. GITHUB_REPO is the fallback."
@@ -6362,7 +6880,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 332,
+          "line": 371,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Fallback token name."
@@ -6509,7 +7027,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 336,
+          "line": 375,
           "live": false,
           "hasValue": true,
           "purpose": "Fallback repository name."
@@ -6703,6 +7221,34 @@
       "facts": []
     },
     {
+      "name": "GITHUB_STEP_SUMMARY",
+      "tier": "operator-scripts",
+      "scopes": [
+        "scripts"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": "GitHub Actions runner",
+      "templateRequired": false,
+      "declarations": [],
+      "readers": [
+        "scripts/measure-build-memory.mjs:119",
+        "scripts/measure-build-memory.mjs:122"
+      ],
+      "readerCountByScope": {
+        "scripts": 2
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "passed-to",
+          "value": "appendFileSync",
+          "at": "scripts/measure-build-memory.mjs:121"
+        }
+      ]
+    },
+    {
       "name": "GITHUB_TOKEN",
       "tier": "app",
       "scopes": [
@@ -6721,7 +7267,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 330,
+          "line": 369,
           "live": false,
           "hasValue": false,
           "purpose": "Files each submitted idea as an issue, then reflects the issue's state back onto the idea's status and digests changes to the super admin. Driven by /api/cron/feedback-github-sync, scheduled daily in vercel.json. DARK until both a token and a repo are set (lib/integrations/github.ts): the cron still runs, does nothing, and reports nothing. A repo must be in \"owner/name\" form or it is treated as unconfigured. Use a fine-grained token limited to Issues (read/write) on that one repository. [secret] Token; checked first. GITHUB_FEEDBACK_TOKEN is the fallback."
@@ -6902,7 +7448,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 215,
+          "line": 254,
           "live": false,
           "hasValue": false,
           "purpose": "Create credentials at https://console.cloud.google.com/apis/credentials Authorised redirect URIs: https://your-project-ref.supabase.co/auth/v1/callback and https://www.bubaly.com/api/google/calendar/callback Full production setup — which client owns which flow, what to register where, and the consent-screen publishing status that gates all of it: docs/runbooks/google-oauth-production.md Check a filled-in environment before deploying it: `npm run verify:oauth`. NEVER assign an empty value to any variable in this file. Absent falls back; blank defeats the fallback. Delete the line instead of blanking it. Optional. If set, this OUTRANKS everything and is sent to Google verbatim as the calendar redirect_uri — no path appended, no validation. Leave unset unless the registered URI differs from the app's own origin."
@@ -6938,7 +7484,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 218,
+          "line": 257,
           "live": true,
           "hasValue": true,
           "purpose": "Read-only calendar OAuth client id. Unset, Calendar connect redirects back with gcal=not_configured (app/api/google/calendar/auth/route.ts)."
@@ -6998,7 +7544,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 222,
+          "line": 261,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] Secret of the same client. Note: the admin social pages count this GOOGLE_CLIENT_ID/SECRET pair as YouTube credentials (lib/social/capabilities.ts), so YouTube shows \"configured\" whenever calendar OAuth is set up."
@@ -7051,7 +7597,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 355,
+          "line": 394,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Search Console OAuth access token; the sync prefers it over GOOGLE_SEARCH_CONSOLE_KEY. The admin readiness tile does not look at it."
@@ -7063,7 +7609,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 0,
+      "setByTests": 1,
       "facts": []
     },
     {
@@ -7082,7 +7628,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 352,
+          "line": 391,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Search Console OAuth ACCESS TOKEN, despite the name: the sync (lib/marketing/provider-sync.ts) accepts it only when it starts with \"ya29.\" and ignores any other value. The admin marketing settings tile reads only this variable and shows \"ready\" for any non-empty value."
@@ -7113,7 +7659,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 257,
+          "line": 296,
           "live": true,
           "hasValue": true,
           "purpose": "Calendar-list read scope."
@@ -7145,7 +7691,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 255,
+          "line": 294,
           "live": true,
           "hasValue": true,
           "purpose": "Scopes (space-separated within each). Least-privilege: events read/write + calendar list read + tasks. openid+email are always added for the account email."
@@ -7178,7 +7724,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 248,
+          "line": 287,
           "live": false,
           "hasValue": false,
           "purpose": "Google two-way sync (Calendar events + Tasks). Use a DEDICATED OAuth client, separate from the login/read-only GOOGLE_* pair above, and register the redirect URI on that client. Dedicated sync client id. Unset or blank falls back to GOOGLE_CLIENT_ID (lib/sync/providers/google.ts uses `||`, so a blank line does not break the fallback). Leave commented to use the GOOGLE_* pair."
@@ -7230,7 +7776,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 250,
+          "line": 289,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Dedicated sync client secret; falls back to GOOGLE_CLIENT_SECRET the same way."
@@ -7277,7 +7823,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 252,
+          "line": 291,
           "live": true,
           "hasValue": true,
           "purpose": "Redirect for the sync client; defaults to <origin>/api/sync/google/callback."
@@ -7319,7 +7865,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 259,
+          "line": 298,
           "live": true,
           "hasValue": true,
           "purpose": "Tasks scope."
@@ -7334,6 +7880,71 @@
         "scripts": 1
       },
       "setByTests": 2,
+      "facts": []
+    },
+    {
+      "name": "GUARDIAN_BOT_NUMBERS_PER_FAMILY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 221,
+          "live": true,
+          "hasValue": false,
+          "purpose": "Optional cap on bought bot numbers per family (default 8)."
+        }
+      ],
+      "readers": [
+        "lib/guardian/bot-number.ts:94"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/guardian/bot-number.ts:94"
+        }
+      ]
+    },
+    {
+      "name": "GUARDIAN_BOT_NUMBER_PURCHASES",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 219,
+          "live": true,
+          "hasValue": false,
+          "purpose": "Buying a real Twilio number for each member's bot (Guardian settings, \"Get a real number\") stays OFF until this is exactly `on`, even with the keys above set. Each number costs money every month. See docs/TWILIO_SETUP_FOR_BOT_NUMBERS.md."
+        }
+      ],
+      "readers": [
+        "lib/guardian/bot-number.ts:49 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 3,
       "facts": []
     },
     {
@@ -7365,7 +7976,7 @@
       "readerCountByScope": {
         "app-runtime": 2
       },
-      "setByTests": 3,
+      "setByTests": 6,
       "facts": [
         {
           "kind": "fallback-variable",
@@ -7391,7 +8002,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 394,
+          "line": 453,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Bearer a trusted uptime monitor presents to GET /api/health for the detailed report (the names of unset feature secrets, probe error text, latency). Without it, or without the header, the public body carries only the status, the time and one boolean per check. Generate: openssl rand -hex 32"
@@ -7403,7 +8014,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 3,
+      "setByTests": 4,
       "facts": [
         {
           "kind": "passed-to",
@@ -7455,6 +8066,109 @@
       "facts": []
     },
     {
+      "name": "INBOUND_EMAIL_FORWARDS",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 442,
+          "live": true,
+          "hasValue": false,
+          "purpose": "Optional. Mail Resend receives for these bubaly.com addresses is forwarded to a personal inbox instead of being filed to a family, so addresses that used to forward through ImprovMX keep working. Comma-separated local=destination pairs, e.g. hello=<email address>. Never forwards into bubaly.com itself."
+        }
+      ],
+      "readers": [
+        "app/api/webhooks/resend/route.ts:95"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "INSTACART_API_BASE_URL",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 414,
+          "live": false,
+          "hasValue": true,
+          "purpose": "Which Instacart host the key belongs to. Only the two documented hosts are accepted: https://connect.instacart.com (production, the default) and https://connect.dev.instacart.tools (development keys). Anything else is ignored and production is used."
+        }
+      ],
+      "readers": [
+        "lib/grocery/instacart-send.ts:48 (read-via-alias)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/grocery/instacart-send.ts:48"
+        }
+      ]
+    },
+    {
+      "name": "INSTACART_API_KEY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern",
+        "configuredSecret() at lib/grocery/instacart-send.ts:46"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 409,
+          "live": false,
+          "hasValue": false,
+          "purpose": "Instacart Developer Platform key for \"create shopping list page\" (docs.instacart.com/developer_platform_api/api/products/create_shopping_list_page). [secret] With it, \"Send to Instacart\" on the grocery list and Bubaly's groceries.sendToInstacart tool make ONE Instacart page with every item still to buy. Unset: the same button opens a plain Instacart search and each item gets its own search link; nothing errors. Bubaly never orders or pays either way."
+        }
+      ],
+      "readers": [
+        "lib/grocery/instacart-send.ts:46 (read-via-alias)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 3,
+      "facts": [
+        {
+          "kind": "passed-to",
+          "value": "configuredSecret",
+          "at": "lib/grocery/instacart-send.ts:46"
+        }
+      ]
+    },
+    {
       "name": "INTERNAL_SECRET",
       "tier": "app",
       "scopes": [
@@ -7470,7 +8184,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 164,
+          "line": 197,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] Shared secret guarding the internal welcome-email endpoint, and the first-choice key (before SUPABASE_SERVICE_ROLE_KEY) for rate-limit buckets, App Lock and network noise. Most readers refuse this placeholder (configuredSecret), but the network-aggregate noise key (lib/network/aggregate-server.ts) accepts any non-blank value. Replace it."
@@ -7487,7 +8201,7 @@
       "readerCountByScope": {
         "app-runtime": 6
       },
-      "setByTests": 39,
+      "setByTests": 49,
       "facts": []
     },
     {
@@ -7504,7 +8218,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 590,
+          "line": 649,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" keeps the fixture directory scripts/verify-app-lock-rsc.mjs creates."
@@ -7540,7 +8254,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 301,
+          "line": 340,
           "live": false,
           "hasValue": false,
           "purpose": "LinkedIn client id."
@@ -7571,7 +8285,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 303,
+          "line": 342,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] LinkedIn client secret."
@@ -7602,7 +8316,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 171,
+          "line": 204,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Optional: dedicated secret for signing marketing unsubscribe links (falls back to INTERNAL_SECRET). Generate: openssl rand -hex 32"
@@ -7615,7 +8329,7 @@
       "readerCountByScope": {
         "app-runtime": 2
       },
-      "setByTests": 7,
+      "setByTests": 9,
       "facts": []
     },
     {
@@ -7631,7 +8345,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-preserve-access.yml:47 (workflow-env)"
+        ".github/workflows/messaging-preserve-access.yml:50 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -7655,7 +8369,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 265,
+          "line": 304,
           "live": true,
           "hasValue": false,
           "purpose": "Microsoft Graph two-way sync (Outlook Calendar + Microsoft To Do). Register an app at https://entra.microsoft.com → App registrations. Redirect URI (must match EXACTLY): https://www.bubaly.com/api/sync/microsoft/callback Entra application (client) id; the provider is off while it is unset."
@@ -7699,7 +8413,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 267,
+          "line": 306,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Entra client secret."
@@ -7741,7 +8455,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 275,
+          "line": 314,
           "live": true,
           "hasValue": true,
           "purpose": "Optional override; defaults to <origin>/api/sync/microsoft/callback Must be the canonical custom domain, and must match the Entra registration EXACTLY. Never leave this present-but-blank: the code now falls back when it is empty, but a blank value in a hosting dashboard is still a trap worth not setting. Either give it this value or remove the variable entirely."
@@ -7782,7 +8496,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 277,
+          "line": 316,
           "live": true,
           "hasValue": false,
           "purpose": "Scope override; unset or blank uses the adapter's default scopes."
@@ -7817,7 +8531,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 269,
+          "line": 308,
           "live": true,
           "hasValue": true,
           "purpose": "Tenant for the authority URL; defaults to common."
@@ -7863,14 +8577,16 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:166 (workflow-env)",
+        ".github/workflows/ci.yml:187 (workflow-env)",
         "app/(app)/admin/settings/page.tsx:80",
-        "app/api/billing/change-plan/route.ts:208",
-        "app/api/billing/checkout/route.ts:130",
+        "app/api/billing/change-plan/route.ts:219",
+        "app/api/billing/checkout/route.ts:139",
         "app/api/billing/portal/route.ts:53",
         "app/api/contact-center/sms/status/route.ts:37",
         "app/api/cron/admin-digest/route.ts:146",
+        "app/api/cron/renewal-notices/route.ts:96",
         "lib/admin/digest-engine-route.ts:153",
+        "lib/admin/service-capacity/check.ts:40",
         "lib/email.ts:37",
         "lib/feedback/notify.ts:18",
         "lib/google.ts:45",
@@ -7886,12 +8602,12 @@
         "tests/google-calendar-oauth-request.test.ts:42 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 12,
+        "app-runtime": 14,
         "scripts": 5,
         "ci": 1,
         "tests": 3
       },
-      "setByTests": 55,
+      "setByTests": 71,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -7902,24 +8618,24 @@
         {
           "kind": "fallback-expression",
           "op": "??",
-          "at": "app/api/billing/change-plan/route.ts:208"
+          "at": "app/api/billing/change-plan/route.ts:219"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "http://localhost:3000",
-          "at": "app/api/billing/change-plan/route.ts:208"
+          "at": "app/api/billing/change-plan/route.ts:219"
         },
         {
           "kind": "fallback-expression",
           "op": "??",
-          "at": "app/api/billing/checkout/route.ts:130"
+          "at": "app/api/billing/checkout/route.ts:139"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "http://localhost:3000",
-          "at": "app/api/billing/checkout/route.ts:130"
+          "at": "app/api/billing/checkout/route.ts:139"
         },
         {
           "kind": "fallback-expression",
@@ -7948,7 +8664,19 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "https://www.bubaly.com",
+          "at": "app/api/cron/renewal-notices/route.ts:96"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "https://www.bubaly.com",
           "at": "lib/admin/digest-engine-route.ts:153"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "||",
+          "value": "https://www.bubaly.com",
+          "at": "lib/admin/service-capacity/check.ts:40"
         },
         {
           "kind": "fallback-variable",
@@ -7981,6 +8709,184 @@
       ]
     },
     {
+      "name": "NEXT_PUBLIC_BUBALY_MEMBER_BOTS",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 118,
+          "live": false,
+          "hasValue": true,
+          "purpose": "Turn on only once each member has their own bot / @bubaly.com address, so the plan card promises them."
+        }
+      ],
+      "readers": [
+        "lib/constants/single-plan.ts:54"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 1,
+      "facts": [
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "on",
+          "at": "lib/constants/single-plan.ts:54"
+        }
+      ]
+    },
+    {
+      "name": "NEXT_PUBLIC_BUBALY_MEMBER_EMAILS",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 119,
+          "live": false,
+          "hasValue": true,
+          "purpose": "Turn on only once each member has their own bot / @bubaly.com address, so the plan card promises them."
+        }
+      ],
+      "readers": [
+        "lib/constants/single-plan.ts:58"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 1,
+      "facts": [
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "on",
+          "at": "lib/constants/single-plan.ts:58"
+        }
+      ]
+    },
+    {
+      "name": "NEXT_PUBLIC_BUBALY_PLAN_ANNUAL_CENTS",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 112,
+          "live": false,
+          "hasValue": false,
+          "purpose": "lib/constants/single-plan.ts. On only when all three NEXT_PUBLIC_ values are set; amounts are whole cents. NEXT_PUBLIC_ values need a redeploy to change."
+        }
+      ],
+      "readers": [
+        "lib/constants/single-plan.ts:45"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 2,
+      "facts": [
+        {
+          "kind": "passed-to",
+          "value": "wholeCents",
+          "at": "lib/constants/single-plan.ts:45"
+        }
+      ]
+    },
+    {
+      "name": "NEXT_PUBLIC_BUBALY_PLAN_MONTHLY_CENTS",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 111,
+          "live": false,
+          "hasValue": false,
+          "purpose": "lib/constants/single-plan.ts. On only when all three NEXT_PUBLIC_ values are set; amounts are whole cents. NEXT_PUBLIC_ values need a redeploy to change."
+        }
+      ],
+      "readers": [
+        "lib/constants/single-plan.ts:41"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 2,
+      "facts": [
+        {
+          "kind": "passed-to",
+          "value": "wholeCents",
+          "at": "lib/constants/single-plan.ts:41"
+        }
+      ]
+    },
+    {
+      "name": "NEXT_PUBLIC_BUBALY_SINGLE_PLAN",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 110,
+          "live": false,
+          "hasValue": true,
+          "purpose": "lib/constants/single-plan.ts. On only when all three NEXT_PUBLIC_ values are set; amounts are whole cents. NEXT_PUBLIC_ values need a redeploy to change."
+        }
+      ],
+      "readers": [
+        "lib/constants/single-plan.ts:49"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 2,
+      "facts": [
+        {
+          "kind": "compared-with",
+          "op": "===",
+          "value": "on",
+          "at": "lib/constants/single-plan.ts:49"
+        }
+      ]
+    },
+    {
       "name": "NEXT_PUBLIC_BUILD_ID",
       "tier": "app",
       "scopes": [
@@ -7994,7 +8900,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 502,
+          "line": 561,
           "live": false,
           "hasValue": false,
           "purpose": "Optional label the display-mode error screen shows when NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA is absent; unset shows \"dev\" (app/(app)/display/error.tsx). Nothing else reads it."
@@ -8038,8 +8944,8 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:569 (workflow-env)",
-        ".github/workflows/ci.yml:611 (workflow-env)",
+        ".github/workflows/ci.yml:603 (workflow-env)",
+        ".github/workflows/ci.yml:645 (workflow-env)",
         "app/(app)/admin/marketing/reviews/page.tsx:19",
         "app/(app)/admin/marketing/surveys/[id]/page.tsx:24",
         "app/(marketing)/blog/[slug]/page.tsx:13",
@@ -8047,7 +8953,7 @@
         "app/(marketing)/lp/[slug]/page.tsx:56",
         "app/(marketing)/lp/[slug]/page.tsx:61",
         "app/layout.tsx:11",
-        "components/marketing/structured-data.tsx:10",
+        "components/marketing/structured-data.tsx:11",
         "lib/auth/recovery-cookies.ts:99",
         "lib/email.ts:37",
         "lib/marketing/provider-sync.ts:32",
@@ -8061,7 +8967,7 @@
         "app-runtime": 16,
         "ci": 2
       },
-      "setByTests": 6,
+      "setByTests": 8,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -8109,7 +9015,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "https://www.bubaly.com",
-          "at": "components/marketing/structured-data.tsx:10"
+          "at": "components/marketing/structured-data.tsx:11"
         },
         {
           "kind": "passed-to",
@@ -8205,7 +9111,7 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:164 (workflow-env)",
+        ".github/workflows/ci.yml:185 (workflow-env)",
         "app/(auth)/actions.ts:157",
         "app/api/health/route.ts:40",
         "components/auth/recovery-form.tsx:175",
@@ -8225,19 +9131,19 @@
         "lib/supabase/client.ts:34",
         "lib/supabase/server.ts:38",
         "middleware.ts:130",
-        "playwright.config.ts:75",
+        "playwright.config.ts:78",
         "scripts/api-audit/sessions.mjs:28",
         "scripts/api-audit/storage.mjs:18",
         "scripts/audit-supabase-auth.mjs:50",
-        "scripts/audit-supabase-schema.mjs:199",
-        "scripts/probe-supabase-rest.mjs:15",
+        "scripts/audit-supabase-schema.mjs:202",
+        "scripts/probe-supabase-rest.mjs:16",
         "scripts/verify-marketing-platform.mjs:6",
         "scripts/verify-marketing-public-access.mjs:7",
         "scripts/verify-service-role-key.mjs:25",
         "tests/a-signed-out-api-call-is-told-to-sign-in.test.ts:19",
         "tests/a-signed-out-device-detach-passes-middleware.test.ts:32",
         "tests/api-calendar-occurrences.test.ts:58",
-        "tests/e2e/authenticated.spec.ts:152",
+        "tests/e2e/authenticated.spec.ts:195",
         "tests/e2e/contact-center-sms-reservation.spec.ts:40",
         "tests/e2e/dashboard-calendar-authenticated.spec.ts:140",
         "tests/e2e/family-messaging-authenticated.spec.ts:73",
@@ -8261,7 +9167,7 @@
         "ci": 1,
         "tests": 21
       },
-      "setByTests": 76,
+      "setByTests": 80,
       "facts": [
         {
           "kind": "passed-to",
@@ -8327,7 +9233,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "dummy-anon-key",
-          "at": "playwright.config.ts:75"
+          "at": "playwright.config.ts:78"
         },
         {
           "kind": "fallback-literal",
@@ -8345,13 +9251,13 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "scripts/probe-supabase-rest.mjs:15"
+          "at": "scripts/probe-supabase-rest.mjs:16"
         },
         {
           "kind": "fallback-variable",
           "op": "??",
           "value": "SUPABASE_ANON_KEY",
-          "at": "tests/e2e/authenticated.spec.ts:152"
+          "at": "tests/e2e/authenticated.spec.ts:195"
         },
         {
           "kind": "fallback-literal",
@@ -8445,14 +9351,14 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 601,
+          "line": 660,
           "live": false,
           "hasValue": false,
           "purpose": "Publishable key the CI diagnostic scripts/probe-supabase-rest.mjs tries; the app reads NEXT_PUBLIC_SUPABASE_ANON_KEY instead."
         }
       ],
       "readers": [
-        "scripts/probe-supabase-rest.mjs:17"
+        "scripts/probe-supabase-rest.mjs:18"
       ],
       "readerCountByScope": {
         "scripts": 1
@@ -8463,7 +9369,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "scripts/probe-supabase-rest.mjs:17"
+          "at": "scripts/probe-supabase-rest.mjs:18"
         }
       ]
     },
@@ -8492,9 +9398,9 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:163 (workflow-env)",
+        ".github/workflows/ci.yml:184 (workflow-env)",
         ".github/workflows/supabase-forward-release.yml:30 (workflow-env-from-secret)",
-        ".github/workflows/supabase-production-migrations.yml:50 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:52 (workflow-env-from-secret)",
         "app/(app)/admin/settings/page.tsx:66",
         "app/(app)/admin/settings/page.tsx:79",
         "app/(app)/admin/users/page.tsx:78",
@@ -8511,6 +9417,7 @@
         "components/auth/recovery-form.tsx:175",
         "components/marketplace/photo-upload.tsx:57",
         "components/marketplace/photo-upload.tsx:74",
+        "lib/admin/service-capacity/providers.ts:54 (listed-for-dynamic-read)",
         "lib/ai/provider-stub.ts:103 (read-via-alias)",
         "lib/auth/browser-session-storage.ts:19",
         "lib/auth/callback-client.ts:28",
@@ -8541,23 +9448,23 @@
         "lib/supabase/server.ts:76",
         "lib/supabase/server.ts:122",
         "middleware.ts:129",
-        "next.config.mjs:140",
-        "playwright.config.ts:74",
+        "next.config.mjs:156",
+        "playwright.config.ts:77",
         "scripts/api-audit/sessions.mjs:27",
         "scripts/api-audit/storage.mjs:17",
         "scripts/audit-supabase-auth.mjs:49",
-        "scripts/audit-supabase-schema.mjs:194",
+        "scripts/audit-supabase-schema.mjs:197",
         "scripts/backfill-marketing-asset-provenance.mjs:7",
         "scripts/backfill-marketing-coverage.mjs:6",
         "scripts/backfill-marketing-image-provenance.mjs:7",
         "scripts/backfill-marketing-pages.mjs:6",
         "scripts/page-audit-session.mjs:37",
-        "scripts/probe-supabase-rest.mjs:13",
+        "scripts/probe-supabase-rest.mjs:14",
         "scripts/seed-client.mjs:47",
         "scripts/seed-personas.mjs:16",
         "scripts/translate-aeo-questions.mjs:29",
-        "scripts/verify-marketing-assets-remote.mjs:5",
-        "scripts/verify-marketing-coverage-remote.mjs:5",
+        "scripts/verify-marketing-assets-remote.mjs:6",
+        "scripts/verify-marketing-coverage-remote.mjs:6",
         "scripts/verify-marketing-platform.mjs:5",
         "scripts/verify-marketing-public-access.mjs:5",
         "scripts/verify-marketing-runtime-remote.mjs:5",
@@ -8569,7 +9476,9 @@
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:33",
         "tests/e2e/a-stored-link-is-inert-in-the-page.spec.ts:28",
         "tests/e2e/assistant-composer-width.spec.ts:32",
-        "tests/e2e/authenticated.spec.ts:8",
+        "tests/e2e/authenticated.spec.ts:10",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:18",
+        "tests/e2e/bubaly-grocery-receipt.spec.ts:17",
         "tests/e2e/callback-admission.spec.ts:17",
         "tests/e2e/chore-proof-upload.spec.ts:17",
         "tests/e2e/concierge.spec.ts:21",
@@ -8602,13 +9511,13 @@
         "tests/supabase-env-hygiene.test.ts:23 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 47,
+        "app-runtime": 48,
         "build": 1,
         "scripts": 20,
         "ci": 3,
-        "tests": 38
+        "tests": 40
       },
-      "setByTests": 102,
+      "setByTests": 107,
       "facts": [
         {
           "kind": "passed-to",
@@ -8760,7 +9669,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "https://example.supabase.co",
-          "at": "playwright.config.ts:74"
+          "at": "playwright.config.ts:77"
         },
         {
           "kind": "fallback-literal",
@@ -8799,7 +9708,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "scripts/probe-supabase-rest.mjs:13"
+          "at": "scripts/probe-supabase-rest.mjs:14"
         },
         {
           "kind": "fallback-expression",
@@ -8822,6 +9731,16 @@
           "kind": "passed-to",
           "value": "assertLocal",
           "at": "scripts/seed-personas.mjs:112"
+        },
+        {
+          "kind": "passed-to",
+          "value": "isKeySafeUrl",
+          "at": "scripts/verify-marketing-assets-remote.mjs:13"
+        },
+        {
+          "kind": "passed-to",
+          "value": "isKeySafeUrl",
+          "at": "scripts/verify-marketing-coverage-remote.mjs:12"
         },
         {
           "kind": "fallback-literal",
@@ -8885,13 +9804,23 @@
         {
           "kind": "passed-to",
           "value": "requireLocalOrigin",
-          "at": "tests/e2e/assistant-composer-width.spec.ts:371"
+          "at": "tests/e2e/assistant-composer-width.spec.ts:382"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "tests/e2e/authenticated.spec.ts:8"
+          "at": "tests/e2e/authenticated.spec.ts:10"
+        },
+        {
+          "kind": "passed-to",
+          "value": "requireLocalOrigin",
+          "at": "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:18"
+        },
+        {
+          "kind": "passed-to",
+          "value": "requireLocalOrigin",
+          "at": "tests/e2e/bubaly-grocery-receipt.spec.ts:17"
         },
         {
           "kind": "fallback-literal",
@@ -9126,7 +10055,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 454,
+          "line": 513,
           "live": true,
           "hasValue": false,
           "purpose": "Web Push (installed PWA) uses VAPID keys. Generate a keypair with: npx web-push generate-vapid-keys The PUBLIC key is shipped to the browser; the PRIVATE key stays server-only. VAPID public key (browser)."
@@ -9139,7 +10068,7 @@
       "readerCountByScope": {
         "app-runtime": 2
       },
-      "setByTests": 34,
+      "setByTests": 37,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -9228,7 +10157,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:18 (workflow-env)"
+        ".github/workflows/ci.yml:27 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -9251,7 +10180,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 547,
+          "line": 606,
           "live": false,
           "hasValue": true,
           "purpose": "Scripted AI provider (lib/ai/provider-stub.ts). OFF unless exactly \"1\", and never on a Vercel production deployment (VERCEL_ENV=production). Under"
@@ -9265,10 +10194,11 @@
         "app/api/sync/[provider]/auth/route.ts:40",
         "app/api/sync/google/auth/route.ts:34",
         "app/onboarding/calendar-actions.ts:46",
-        "components/modules/paperwork-module.tsx:401",
+        "components/modules/paperwork-module.tsx:419",
         "components/pwa/register-sw.tsx:22",
         "components/ui/action-error.tsx:43",
         "lib/ai/provider-stub.ts:104 (read-via-alias)",
+        "lib/bubaly-runtime/personal-client.ts:24",
         "lib/i18n/actions.ts:29",
         "lib/marketing/unsubscribe.ts:38",
         "lib/network/aggregate-server.ts:385",
@@ -9277,13 +10207,13 @@
         "lib/server/rate-limit-db.ts:50",
         "lib/server/twilio-ingress.ts:94",
         "lib/services/onboarding-calendar/oauth.ts:68",
-        "next.config.mjs:141"
+        "next.config.mjs:157"
       ],
       "readerCountByScope": {
-        "app-runtime": 19,
+        "app-runtime": 20,
         "build": 1
       },
-      "setByTests": 43,
+      "setByTests": 54,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -9331,7 +10261,7 @@
           "kind": "compared-with",
           "op": "===",
           "value": "production",
-          "at": "components/modules/paperwork-module.tsx:401"
+          "at": "components/modules/paperwork-module.tsx:419"
         },
         {
           "kind": "compared-with",
@@ -9350,6 +10280,12 @@
           "op": "!==",
           "value": "production",
           "at": "lib/ai/provider-stub.ts:104"
+        },
+        {
+          "kind": "compared-with",
+          "op": "!==",
+          "value": "production",
+          "at": "lib/bubaly-runtime/personal-client.ts:24"
         },
         {
           "kind": "compared-with",
@@ -9403,7 +10339,7 @@
           "kind": "compared-with",
           "op": "===",
           "value": "production",
-          "at": "next.config.mjs:141"
+          "at": "next.config.mjs:157"
         }
       ]
     },
@@ -9420,10 +10356,10 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:159 (workflow-env)",
-        ".github/workflows/ci.yml:177 (workflow-env)",
-        ".github/workflows/ci.yml:554 (workflow-env)",
-        ".github/workflows/ci.yml:605 (workflow-env)"
+        ".github/workflows/ci.yml:180 (workflow-env)",
+        ".github/workflows/ci.yml:204 (workflow-env)",
+        ".github/workflows/ci.yml:588 (workflow-env)",
+        ".github/workflows/ci.yml:639 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 4
@@ -9445,7 +10381,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 584,
+          "line": 643,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: any value skips the axe scan."
@@ -9479,17 +10415,17 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 120,
+          "line": 134,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] OpenAI key. Most AI features run on OpenAI. A key saved in Admin → AI Engine is preferred where lib/ai/settings.ts is consulted, but several readers use ONLY this variable and ignore the admin-saved key: chore-proof validation (lib/chores/ai.ts), the system health check (lib/server/health.ts), Guardian screening (lib/guardian/ai-screen.ts) and scam analysis (lib/guardian/scam-ai.ts). Set it here even if the admin key is saved."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:568 (workflow-env)",
-        ".github/workflows/ci.yml:589 (workflow-env)",
-        ".github/workflows/ci.yml:610 (workflow-env)",
-        "app/(app)/guardian/settings/page.tsx:103",
+        ".github/workflows/ci.yml:602 (workflow-env)",
+        ".github/workflows/ci.yml:623 (workflow-env)",
+        ".github/workflows/ci.yml:644 (workflow-env)",
+        "app/(app)/guardian/settings/page.tsx:154",
         "app/api/ai/flyer/route.ts:204",
         "app/api/ai/pantry-chef/route.ts:188",
         "lib/ai/provider.ts:257",
@@ -9502,14 +10438,16 @@
         "lib/ai/settings.ts:104",
         "lib/ai/settings.ts:106",
         "lib/chores/ai.ts:42",
-        "lib/guardian/ai-screen.ts:159",
-        "lib/guardian/ai-screen.ts:162",
+        "lib/guardian/ai-screen.ts:170",
+        "lib/guardian/ai-screen.ts:173",
+        "lib/guardian/message-classify-ai.ts:51",
         "lib/guardian/scam-ai.ts:76",
         "lib/marketing/platform.ts:478",
         "lib/server/health.ts:82",
         "scripts/translate-aeo-questions.mjs:31",
         "scripts/verify-marketing-runtime-remote.mjs:37",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:81",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:7 (listed-for-dynamic-read)",
         "tests/e2e/contact-center-sms-delivery.spec.ts:39",
         "tests/e2e/contact-center-sms-ingress.spec.ts:36",
         "tests/e2e/contact-center-sms-reservation.spec.ts:37",
@@ -9522,16 +10460,16 @@
         "tests/e2e/join-invite-http.spec.ts:155",
         "tests/e2e/recurring-bill-authenticated.spec.ts:51",
         "tests/messages-authenticated-rpc-race.test.ts:36 (listed-for-dynamic-read)",
-        "tests/provider-stub.test.ts:262",
-        "tests/provider-stub.test.ts:264 (listed-for-dynamic-read)"
+        "tests/provider-stub.test.ts:268",
+        "tests/provider-stub.test.ts:270 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 18,
+        "app-runtime": 19,
         "scripts": 2,
         "ci": 3,
-        "tests": 15
+        "tests": 16
       },
-      "setByTests": 20,
+      "setByTests": 25,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -9748,7 +10686,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 146,
+          "line": 165,
           "live": true,
           "hasValue": true,
           "purpose": "Embedding model for marketing search (defaults to text-embedding-3-small)."
@@ -9784,7 +10722,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 138,
+          "line": 157,
           "live": true,
           "hasValue": true,
           "purpose": "Speech-to-text model for \"talk to AI\" (defaults to whisper-1)."
@@ -9820,7 +10758,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 140,
+          "line": 159,
           "live": true,
           "hasValue": true,
           "purpose": "Text-to-speech model for \"AI speaks back\" (defaults to gpt-4o-mini-tts)."
@@ -9856,7 +10794,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 144,
+          "line": 163,
           "live": true,
           "hasValue": true,
           "purpose": "Default TTS voice, used only when a request names no voice. The web client always sends one (lib/hooks/use-voice.ts starts at DEFAULT_TTS_VOICE), so in the shipped app this setting currently has no effect."
@@ -9878,6 +10816,44 @@
       ]
     },
     {
+      "name": "OPENROUTER_API_KEY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 155,
+          "live": true,
+          "hasValue": false,
+          "purpose": "[secret] OpenRouter key. Marketing bots (Admin -> Marketing -> Bots) draft on free OpenRouter models when this is set. Left empty on Vercel, they use Vercel's AI Gateway through the deployment's own identity (no key; the team's free monthly gateway credit)."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:246 (listed-for-dynamic-read)",
+        "lib/marketing-bots/openrouter.ts:31"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 2
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-expression",
+          "op": "||",
+          "at": "lib/marketing-bots/openrouter.ts:31"
+        }
+      ]
+    },
+    {
       "name": "PAGE_AUDIT_CHROMIUM",
       "tier": "operator-scripts",
       "scopes": [
@@ -9891,7 +10867,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 574,
+          "line": 633,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/axe-audit.mjs and scripts/page-audit.mjs."
@@ -9953,7 +10929,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 594,
+          "line": 653,
           "live": false,
           "hasValue": true,
           "purpose": "Admin database for that script (default postgres)."
@@ -9988,7 +10964,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-preserve-access.yml:38 (workflow-env)"
+        ".github/workflows/messaging-preserve-access.yml:41 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -10009,7 +10985,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-preserve-access.yml:27 (workflow-env)"
+        ".github/workflows/messaging-preserve-access.yml:30 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -10030,41 +11006,41 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/blind-writes-runtime.yml:101 (workflow-env)",
-        ".github/workflows/budget-drift-signal-runtime.yml:80 (workflow-env)",
-        ".github/workflows/call-history-writes-runtime.yml:71 (workflow-env)",
-        ".github/workflows/child-money-runtime.yml:135 (workflow-env)",
-        ".github/workflows/chore-cascade-runtime.yml:91 (workflow-env)",
-        ".github/workflows/ci.yml:263 (workflow-env)",
-        ".github/workflows/closed-vote-runtime.yml:80 (workflow-env)",
-        ".github/workflows/family-reference-wave-two-runtime.yml:66 (workflow-env)",
-        ".github/workflows/front-desk-guest-runtime.yml:81 (workflow-env)",
-        ".github/workflows/guest-household-runtime.yml:67 (workflow-env)",
-        ".github/workflows/guest-scope-runtime.yml:79 (workflow-env)",
-        ".github/workflows/guest-tasks-runtime.yml:83 (workflow-env)",
-        ".github/workflows/guest-withheld-writes-runtime.yml:76 (workflow-env)",
-        ".github/workflows/health-records-runtime.yml:79 (workflow-env)",
-        ".github/workflows/household-day-runtime.yml:80 (workflow-env)",
-        ".github/workflows/household-money-runtime.yml:103 (workflow-env)",
-        ".github/workflows/idea-board-authorship-runtime.yml:87 (workflow-env)",
-        ".github/workflows/invite-rejoin-role-runtime.yml:68 (workflow-env)",
-        ".github/workflows/kid-household-runtime.yml:81 (workflow-env)",
-        ".github/workflows/kid-login-manager-runtime.yml:84 (workflow-env)",
-        ".github/workflows/kid-login-mapping-runtime.yml:77 (workflow-env)",
-        ".github/workflows/kid-progress-award-runtime.yml:65 (workflow-env)",
-        ".github/workflows/library-curation-runtime.yml:80 (workflow-env)",
-        ".github/workflows/location-history-runtime.yml:80 (workflow-env)",
-        ".github/workflows/marketplace-order-finish-runtime.yml:78 (workflow-env)",
-        ".github/workflows/marketplace-records-runtime.yml:80 (workflow-env)",
-        ".github/workflows/medication-reads-runtime.yml:85 (workflow-env)",
-        ".github/workflows/member-notes-runtime.yml:87 (workflow-env)",
-        ".github/workflows/one-member-one-vote-runtime.yml:75 (workflow-env)",
-        ".github/workflows/personal-records-runtime.yml:81 (workflow-env)",
-        ".github/workflows/reward-snapshot-runtime.yml:86 (workflow-env)",
-        ".github/workflows/social-raise-runtime.yml:84 (workflow-env)",
-        ".github/workflows/stored-file-rows-runtime.yml:78 (workflow-env)",
-        ".github/workflows/tax-documents-runtime.yml:81 (workflow-env)",
-        ".github/workflows/trip-item-family-runtime.yml:76 (workflow-env)"
+        ".github/workflows/blind-writes-runtime.yml:103 (workflow-env)",
+        ".github/workflows/budget-drift-signal-runtime.yml:82 (workflow-env)",
+        ".github/workflows/call-history-writes-runtime.yml:73 (workflow-env)",
+        ".github/workflows/child-money-runtime.yml:137 (workflow-env)",
+        ".github/workflows/chore-cascade-runtime.yml:93 (workflow-env)",
+        ".github/workflows/ci.yml:293 (workflow-env)",
+        ".github/workflows/closed-vote-runtime.yml:82 (workflow-env)",
+        ".github/workflows/family-reference-wave-two-runtime.yml:68 (workflow-env)",
+        ".github/workflows/front-desk-guest-runtime.yml:83 (workflow-env)",
+        ".github/workflows/guest-household-runtime.yml:69 (workflow-env)",
+        ".github/workflows/guest-scope-runtime.yml:81 (workflow-env)",
+        ".github/workflows/guest-tasks-runtime.yml:85 (workflow-env)",
+        ".github/workflows/guest-withheld-writes-runtime.yml:78 (workflow-env)",
+        ".github/workflows/health-records-runtime.yml:81 (workflow-env)",
+        ".github/workflows/household-day-runtime.yml:82 (workflow-env)",
+        ".github/workflows/household-money-runtime.yml:105 (workflow-env)",
+        ".github/workflows/idea-board-authorship-runtime.yml:89 (workflow-env)",
+        ".github/workflows/invite-rejoin-role-runtime.yml:70 (workflow-env)",
+        ".github/workflows/kid-household-runtime.yml:83 (workflow-env)",
+        ".github/workflows/kid-login-manager-runtime.yml:86 (workflow-env)",
+        ".github/workflows/kid-login-mapping-runtime.yml:79 (workflow-env)",
+        ".github/workflows/kid-progress-award-runtime.yml:67 (workflow-env)",
+        ".github/workflows/library-curation-runtime.yml:82 (workflow-env)",
+        ".github/workflows/location-history-runtime.yml:82 (workflow-env)",
+        ".github/workflows/marketplace-order-finish-runtime.yml:80 (workflow-env)",
+        ".github/workflows/marketplace-records-runtime.yml:82 (workflow-env)",
+        ".github/workflows/medication-reads-runtime.yml:87 (workflow-env)",
+        ".github/workflows/member-notes-runtime.yml:89 (workflow-env)",
+        ".github/workflows/one-member-one-vote-runtime.yml:77 (workflow-env)",
+        ".github/workflows/personal-records-runtime.yml:83 (workflow-env)",
+        ".github/workflows/reward-snapshot-runtime.yml:88 (workflow-env)",
+        ".github/workflows/social-raise-runtime.yml:86 (workflow-env)",
+        ".github/workflows/stored-file-rows-runtime.yml:80 (workflow-env)",
+        ".github/workflows/tax-documents-runtime.yml:83 (workflow-env)",
+        ".github/workflows/trip-item-family-runtime.yml:78 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 35
@@ -10087,41 +11063,41 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/blind-writes-runtime.yml:98 (workflow-env)",
-        ".github/workflows/budget-drift-signal-runtime.yml:77 (workflow-env)",
-        ".github/workflows/call-history-writes-runtime.yml:68 (workflow-env)",
-        ".github/workflows/child-money-runtime.yml:132 (workflow-env)",
-        ".github/workflows/chore-cascade-runtime.yml:88 (workflow-env)",
-        ".github/workflows/ci.yml:259 (workflow-env)",
-        ".github/workflows/closed-vote-runtime.yml:77 (workflow-env)",
-        ".github/workflows/family-reference-wave-two-runtime.yml:63 (workflow-env)",
-        ".github/workflows/front-desk-guest-runtime.yml:78 (workflow-env)",
-        ".github/workflows/guest-household-runtime.yml:64 (workflow-env)",
-        ".github/workflows/guest-scope-runtime.yml:76 (workflow-env)",
-        ".github/workflows/guest-tasks-runtime.yml:80 (workflow-env)",
-        ".github/workflows/guest-withheld-writes-runtime.yml:73 (workflow-env)",
-        ".github/workflows/health-records-runtime.yml:76 (workflow-env)",
-        ".github/workflows/household-day-runtime.yml:77 (workflow-env)",
-        ".github/workflows/household-money-runtime.yml:100 (workflow-env)",
-        ".github/workflows/idea-board-authorship-runtime.yml:84 (workflow-env)",
-        ".github/workflows/invite-rejoin-role-runtime.yml:65 (workflow-env)",
-        ".github/workflows/kid-household-runtime.yml:78 (workflow-env)",
-        ".github/workflows/kid-login-manager-runtime.yml:81 (workflow-env)",
-        ".github/workflows/kid-login-mapping-runtime.yml:74 (workflow-env)",
-        ".github/workflows/kid-progress-award-runtime.yml:62 (workflow-env)",
-        ".github/workflows/library-curation-runtime.yml:77 (workflow-env)",
-        ".github/workflows/location-history-runtime.yml:77 (workflow-env)",
-        ".github/workflows/marketplace-order-finish-runtime.yml:75 (workflow-env)",
-        ".github/workflows/marketplace-records-runtime.yml:77 (workflow-env)",
-        ".github/workflows/medication-reads-runtime.yml:82 (workflow-env)",
-        ".github/workflows/member-notes-runtime.yml:84 (workflow-env)",
-        ".github/workflows/one-member-one-vote-runtime.yml:72 (workflow-env)",
-        ".github/workflows/personal-records-runtime.yml:78 (workflow-env)",
-        ".github/workflows/reward-snapshot-runtime.yml:83 (workflow-env)",
-        ".github/workflows/social-raise-runtime.yml:81 (workflow-env)",
-        ".github/workflows/stored-file-rows-runtime.yml:75 (workflow-env)",
-        ".github/workflows/tax-documents-runtime.yml:78 (workflow-env)",
-        ".github/workflows/trip-item-family-runtime.yml:73 (workflow-env)",
+        ".github/workflows/blind-writes-runtime.yml:100 (workflow-env)",
+        ".github/workflows/budget-drift-signal-runtime.yml:79 (workflow-env)",
+        ".github/workflows/call-history-writes-runtime.yml:70 (workflow-env)",
+        ".github/workflows/child-money-runtime.yml:134 (workflow-env)",
+        ".github/workflows/chore-cascade-runtime.yml:90 (workflow-env)",
+        ".github/workflows/ci.yml:289 (workflow-env)",
+        ".github/workflows/closed-vote-runtime.yml:79 (workflow-env)",
+        ".github/workflows/family-reference-wave-two-runtime.yml:65 (workflow-env)",
+        ".github/workflows/front-desk-guest-runtime.yml:80 (workflow-env)",
+        ".github/workflows/guest-household-runtime.yml:66 (workflow-env)",
+        ".github/workflows/guest-scope-runtime.yml:78 (workflow-env)",
+        ".github/workflows/guest-tasks-runtime.yml:82 (workflow-env)",
+        ".github/workflows/guest-withheld-writes-runtime.yml:75 (workflow-env)",
+        ".github/workflows/health-records-runtime.yml:78 (workflow-env)",
+        ".github/workflows/household-day-runtime.yml:79 (workflow-env)",
+        ".github/workflows/household-money-runtime.yml:102 (workflow-env)",
+        ".github/workflows/idea-board-authorship-runtime.yml:86 (workflow-env)",
+        ".github/workflows/invite-rejoin-role-runtime.yml:67 (workflow-env)",
+        ".github/workflows/kid-household-runtime.yml:80 (workflow-env)",
+        ".github/workflows/kid-login-manager-runtime.yml:83 (workflow-env)",
+        ".github/workflows/kid-login-mapping-runtime.yml:76 (workflow-env)",
+        ".github/workflows/kid-progress-award-runtime.yml:64 (workflow-env)",
+        ".github/workflows/library-curation-runtime.yml:79 (workflow-env)",
+        ".github/workflows/location-history-runtime.yml:79 (workflow-env)",
+        ".github/workflows/marketplace-order-finish-runtime.yml:77 (workflow-env)",
+        ".github/workflows/marketplace-records-runtime.yml:79 (workflow-env)",
+        ".github/workflows/medication-reads-runtime.yml:84 (workflow-env)",
+        ".github/workflows/member-notes-runtime.yml:86 (workflow-env)",
+        ".github/workflows/one-member-one-vote-runtime.yml:74 (workflow-env)",
+        ".github/workflows/personal-records-runtime.yml:80 (workflow-env)",
+        ".github/workflows/reward-snapshot-runtime.yml:85 (workflow-env)",
+        ".github/workflows/social-raise-runtime.yml:83 (workflow-env)",
+        ".github/workflows/stored-file-rows-runtime.yml:77 (workflow-env)",
+        ".github/workflows/tax-documents-runtime.yml:80 (workflow-env)",
+        ".github/workflows/trip-item-family-runtime.yml:75 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:23 (read-via-alias)",
         "scripts/verify-notification-key-migration.mjs:55",
         "tests/helpers/digest-delivery-postgres.ts:30"
@@ -10169,42 +11145,42 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/blind-writes-runtime.yml:100 (workflow-env)",
-        ".github/workflows/budget-drift-signal-runtime.yml:79 (workflow-env)",
-        ".github/workflows/call-history-writes-runtime.yml:70 (workflow-env)",
-        ".github/workflows/child-money-runtime.yml:134 (workflow-env)",
-        ".github/workflows/chore-cascade-runtime.yml:90 (workflow-env)",
-        ".github/workflows/ci.yml:262 (workflow-env)",
-        ".github/workflows/closed-vote-runtime.yml:79 (workflow-env)",
-        ".github/workflows/family-reference-wave-two-runtime.yml:65 (workflow-env)",
-        ".github/workflows/front-desk-guest-runtime.yml:80 (workflow-env)",
-        ".github/workflows/guest-household-runtime.yml:66 (workflow-env)",
-        ".github/workflows/guest-scope-runtime.yml:78 (workflow-env)",
-        ".github/workflows/guest-tasks-runtime.yml:82 (workflow-env)",
-        ".github/workflows/guest-withheld-writes-runtime.yml:75 (workflow-env)",
-        ".github/workflows/health-records-runtime.yml:78 (workflow-env)",
-        ".github/workflows/household-day-runtime.yml:79 (workflow-env)",
-        ".github/workflows/household-money-runtime.yml:102 (workflow-env)",
-        ".github/workflows/idea-board-authorship-runtime.yml:86 (workflow-env)",
-        ".github/workflows/invite-rejoin-role-runtime.yml:67 (workflow-env)",
-        ".github/workflows/kid-household-runtime.yml:80 (workflow-env)",
-        ".github/workflows/kid-login-manager-runtime.yml:83 (workflow-env)",
-        ".github/workflows/kid-login-mapping-runtime.yml:76 (workflow-env)",
-        ".github/workflows/kid-progress-award-runtime.yml:64 (workflow-env)",
-        ".github/workflows/library-curation-runtime.yml:79 (workflow-env)",
-        ".github/workflows/location-history-runtime.yml:79 (workflow-env)",
-        ".github/workflows/marketplace-order-finish-runtime.yml:77 (workflow-env)",
-        ".github/workflows/marketplace-records-runtime.yml:79 (workflow-env)",
-        ".github/workflows/medication-reads-runtime.yml:84 (workflow-env)",
-        ".github/workflows/member-notes-runtime.yml:86 (workflow-env)",
-        ".github/workflows/messaging-preserve-access.yml:37 (workflow-env)",
-        ".github/workflows/one-member-one-vote-runtime.yml:74 (workflow-env)",
-        ".github/workflows/personal-records-runtime.yml:80 (workflow-env)",
-        ".github/workflows/reward-snapshot-runtime.yml:85 (workflow-env)",
-        ".github/workflows/social-raise-runtime.yml:83 (workflow-env)",
-        ".github/workflows/stored-file-rows-runtime.yml:77 (workflow-env)",
-        ".github/workflows/tax-documents-runtime.yml:80 (workflow-env)",
-        ".github/workflows/trip-item-family-runtime.yml:75 (workflow-env)",
+        ".github/workflows/blind-writes-runtime.yml:102 (workflow-env)",
+        ".github/workflows/budget-drift-signal-runtime.yml:81 (workflow-env)",
+        ".github/workflows/call-history-writes-runtime.yml:72 (workflow-env)",
+        ".github/workflows/child-money-runtime.yml:136 (workflow-env)",
+        ".github/workflows/chore-cascade-runtime.yml:92 (workflow-env)",
+        ".github/workflows/ci.yml:292 (workflow-env)",
+        ".github/workflows/closed-vote-runtime.yml:81 (workflow-env)",
+        ".github/workflows/family-reference-wave-two-runtime.yml:67 (workflow-env)",
+        ".github/workflows/front-desk-guest-runtime.yml:82 (workflow-env)",
+        ".github/workflows/guest-household-runtime.yml:68 (workflow-env)",
+        ".github/workflows/guest-scope-runtime.yml:80 (workflow-env)",
+        ".github/workflows/guest-tasks-runtime.yml:84 (workflow-env)",
+        ".github/workflows/guest-withheld-writes-runtime.yml:77 (workflow-env)",
+        ".github/workflows/health-records-runtime.yml:80 (workflow-env)",
+        ".github/workflows/household-day-runtime.yml:81 (workflow-env)",
+        ".github/workflows/household-money-runtime.yml:104 (workflow-env)",
+        ".github/workflows/idea-board-authorship-runtime.yml:88 (workflow-env)",
+        ".github/workflows/invite-rejoin-role-runtime.yml:69 (workflow-env)",
+        ".github/workflows/kid-household-runtime.yml:82 (workflow-env)",
+        ".github/workflows/kid-login-manager-runtime.yml:85 (workflow-env)",
+        ".github/workflows/kid-login-mapping-runtime.yml:78 (workflow-env)",
+        ".github/workflows/kid-progress-award-runtime.yml:66 (workflow-env)",
+        ".github/workflows/library-curation-runtime.yml:81 (workflow-env)",
+        ".github/workflows/location-history-runtime.yml:81 (workflow-env)",
+        ".github/workflows/marketplace-order-finish-runtime.yml:79 (workflow-env)",
+        ".github/workflows/marketplace-records-runtime.yml:81 (workflow-env)",
+        ".github/workflows/medication-reads-runtime.yml:86 (workflow-env)",
+        ".github/workflows/member-notes-runtime.yml:88 (workflow-env)",
+        ".github/workflows/messaging-preserve-access.yml:40 (workflow-env)",
+        ".github/workflows/one-member-one-vote-runtime.yml:76 (workflow-env)",
+        ".github/workflows/personal-records-runtime.yml:82 (workflow-env)",
+        ".github/workflows/reward-snapshot-runtime.yml:87 (workflow-env)",
+        ".github/workflows/social-raise-runtime.yml:85 (workflow-env)",
+        ".github/workflows/stored-file-rows-runtime.yml:79 (workflow-env)",
+        ".github/workflows/tax-documents-runtime.yml:82 (workflow-env)",
+        ".github/workflows/trip-item-family-runtime.yml:77 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:44 (read-via-alias)"
       ],
       "readerCountByScope": {
@@ -10229,7 +11205,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:260 (workflow-env)",
+        ".github/workflows/ci.yml:290 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:17 (read-via-alias)",
         "scripts/verify-notification-key-migration.mjs:50",
         "tests/helpers/digest-delivery-postgres.ts:31"
@@ -10274,41 +11250,41 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/blind-writes-runtime.yml:99 (workflow-env)",
-        ".github/workflows/budget-drift-signal-runtime.yml:78 (workflow-env)",
-        ".github/workflows/call-history-writes-runtime.yml:69 (workflow-env)",
-        ".github/workflows/child-money-runtime.yml:133 (workflow-env)",
-        ".github/workflows/chore-cascade-runtime.yml:89 (workflow-env)",
-        ".github/workflows/ci.yml:261 (workflow-env)",
-        ".github/workflows/closed-vote-runtime.yml:78 (workflow-env)",
-        ".github/workflows/family-reference-wave-two-runtime.yml:64 (workflow-env)",
-        ".github/workflows/front-desk-guest-runtime.yml:79 (workflow-env)",
-        ".github/workflows/guest-household-runtime.yml:65 (workflow-env)",
-        ".github/workflows/guest-scope-runtime.yml:77 (workflow-env)",
-        ".github/workflows/guest-tasks-runtime.yml:81 (workflow-env)",
-        ".github/workflows/guest-withheld-writes-runtime.yml:74 (workflow-env)",
-        ".github/workflows/health-records-runtime.yml:77 (workflow-env)",
-        ".github/workflows/household-day-runtime.yml:78 (workflow-env)",
-        ".github/workflows/household-money-runtime.yml:101 (workflow-env)",
-        ".github/workflows/idea-board-authorship-runtime.yml:85 (workflow-env)",
-        ".github/workflows/invite-rejoin-role-runtime.yml:66 (workflow-env)",
-        ".github/workflows/kid-household-runtime.yml:79 (workflow-env)",
-        ".github/workflows/kid-login-manager-runtime.yml:82 (workflow-env)",
-        ".github/workflows/kid-login-mapping-runtime.yml:75 (workflow-env)",
-        ".github/workflows/kid-progress-award-runtime.yml:63 (workflow-env)",
-        ".github/workflows/library-curation-runtime.yml:78 (workflow-env)",
-        ".github/workflows/location-history-runtime.yml:78 (workflow-env)",
-        ".github/workflows/marketplace-order-finish-runtime.yml:76 (workflow-env)",
-        ".github/workflows/marketplace-records-runtime.yml:78 (workflow-env)",
-        ".github/workflows/medication-reads-runtime.yml:83 (workflow-env)",
-        ".github/workflows/member-notes-runtime.yml:85 (workflow-env)",
-        ".github/workflows/one-member-one-vote-runtime.yml:73 (workflow-env)",
-        ".github/workflows/personal-records-runtime.yml:79 (workflow-env)",
-        ".github/workflows/reward-snapshot-runtime.yml:84 (workflow-env)",
-        ".github/workflows/social-raise-runtime.yml:82 (workflow-env)",
-        ".github/workflows/stored-file-rows-runtime.yml:76 (workflow-env)",
-        ".github/workflows/tax-documents-runtime.yml:79 (workflow-env)",
-        ".github/workflows/trip-item-family-runtime.yml:74 (workflow-env)",
+        ".github/workflows/blind-writes-runtime.yml:101 (workflow-env)",
+        ".github/workflows/budget-drift-signal-runtime.yml:80 (workflow-env)",
+        ".github/workflows/call-history-writes-runtime.yml:71 (workflow-env)",
+        ".github/workflows/child-money-runtime.yml:135 (workflow-env)",
+        ".github/workflows/chore-cascade-runtime.yml:91 (workflow-env)",
+        ".github/workflows/ci.yml:291 (workflow-env)",
+        ".github/workflows/closed-vote-runtime.yml:80 (workflow-env)",
+        ".github/workflows/family-reference-wave-two-runtime.yml:66 (workflow-env)",
+        ".github/workflows/front-desk-guest-runtime.yml:81 (workflow-env)",
+        ".github/workflows/guest-household-runtime.yml:67 (workflow-env)",
+        ".github/workflows/guest-scope-runtime.yml:79 (workflow-env)",
+        ".github/workflows/guest-tasks-runtime.yml:83 (workflow-env)",
+        ".github/workflows/guest-withheld-writes-runtime.yml:76 (workflow-env)",
+        ".github/workflows/health-records-runtime.yml:79 (workflow-env)",
+        ".github/workflows/household-day-runtime.yml:80 (workflow-env)",
+        ".github/workflows/household-money-runtime.yml:103 (workflow-env)",
+        ".github/workflows/idea-board-authorship-runtime.yml:87 (workflow-env)",
+        ".github/workflows/invite-rejoin-role-runtime.yml:68 (workflow-env)",
+        ".github/workflows/kid-household-runtime.yml:81 (workflow-env)",
+        ".github/workflows/kid-login-manager-runtime.yml:84 (workflow-env)",
+        ".github/workflows/kid-login-mapping-runtime.yml:77 (workflow-env)",
+        ".github/workflows/kid-progress-award-runtime.yml:65 (workflow-env)",
+        ".github/workflows/library-curation-runtime.yml:80 (workflow-env)",
+        ".github/workflows/location-history-runtime.yml:80 (workflow-env)",
+        ".github/workflows/marketplace-order-finish-runtime.yml:78 (workflow-env)",
+        ".github/workflows/marketplace-records-runtime.yml:80 (workflow-env)",
+        ".github/workflows/medication-reads-runtime.yml:85 (workflow-env)",
+        ".github/workflows/member-notes-runtime.yml:87 (workflow-env)",
+        ".github/workflows/one-member-one-vote-runtime.yml:75 (workflow-env)",
+        ".github/workflows/personal-records-runtime.yml:81 (workflow-env)",
+        ".github/workflows/reward-snapshot-runtime.yml:86 (workflow-env)",
+        ".github/workflows/social-raise-runtime.yml:84 (workflow-env)",
+        ".github/workflows/stored-file-rows-runtime.yml:78 (workflow-env)",
+        ".github/workflows/tax-documents-runtime.yml:81 (workflow-env)",
+        ".github/workflows/trip-item-family-runtime.yml:76 (workflow-env)",
         "scripts/verify-notification-key-migration.mjs:51",
         "tests/helpers/digest-delivery-postgres.ts:32"
       ],
@@ -10346,7 +11322,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/move-date-recalculation-runtime.yml:49 (workflow-env)"
+        ".github/workflows/move-date-recalculation-runtime.yml:51 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -10368,7 +11344,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 309,
+          "line": 348,
           "live": false,
           "hasValue": false,
           "purpose": "Pinterest app id."
@@ -10399,7 +11375,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 311,
+          "line": 350,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Pinterest app secret."
@@ -10428,7 +11404,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 576,
+          "line": 635,
           "live": false,
           "hasValue": false,
           "purpose": "Chromium binary for scripts/page-audit-crawl.mjs and page-audit-session.mjs."
@@ -10469,8 +11445,8 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-verification.yml:44 (workflow-env)",
-        "playwright.config.ts:68",
+        ".github/workflows/messaging-verification.yml:47 (workflow-env)",
+        "playwright.config.ts:71",
         "tests/an-e2e-server-files-no-issue-and-sends-no-mail.test.ts:67",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:77",
         "tests/messages-authenticated-rpc-race.test.ts:35 (read-via-alias)"
@@ -10485,7 +11461,7 @@
           "kind": "compared-with",
           "op": "===",
           "value": "1",
-          "at": "playwright.config.ts:68"
+          "at": "playwright.config.ts:71"
         },
         {
           "kind": "compared-with",
@@ -10510,7 +11486,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 525,
+          "line": 584,
           "live": true,
           "hasValue": true,
           "purpose": "Port the local e2e runner serves on (scripts/run-e2e.mjs)."
@@ -10560,14 +11536,14 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 541,
+          "line": 600,
           "live": false,
           "hasValue": true,
           "purpose": "\"1\" skips the build step in scripts/run-e2e.mjs."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:601 (workflow-env)",
+        ".github/workflows/ci.yml:635 (workflow-env)",
         "scripts/run-e2e.mjs:67"
       ],
       "readerCountByScope": {
@@ -10597,9 +11573,9 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-preserve-access.yml:25 (workflow-env)",
-        ".github/workflows/move-date-recalculation-runtime.yml:31 (workflow-env)",
-        ".github/workflows/travel-confirmation-runtime.yml:30 (workflow-env)"
+        ".github/workflows/messaging-preserve-access.yml:28 (workflow-env)",
+        ".github/workflows/move-date-recalculation-runtime.yml:33 (workflow-env)",
+        ".github/workflows/travel-confirmation-runtime.yml:32 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 3
@@ -10622,10 +11598,10 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:250 (workflow-env)",
-        ".github/workflows/messaging-preserve-access.yml:26 (workflow-env)",
-        ".github/workflows/move-date-recalculation-runtime.yml:33 (workflow-env)",
-        ".github/workflows/travel-confirmation-runtime.yml:31 (workflow-env)"
+        ".github/workflows/ci.yml:280 (workflow-env)",
+        ".github/workflows/messaging-preserve-access.yml:29 (workflow-env)",
+        ".github/workflows/move-date-recalculation-runtime.yml:35 (workflow-env)",
+        ".github/workflows/travel-confirmation-runtime.yml:33 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 4
@@ -10646,8 +11622,8 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/messaging-preserve-access.yml:24 (workflow-env)",
-        ".github/workflows/move-date-recalculation-runtime.yml:32 (workflow-env)"
+        ".github/workflows/messaging-preserve-access.yml:27 (workflow-env)",
+        ".github/workflows/move-date-recalculation-runtime.yml:34 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 2
@@ -10697,7 +11673,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 592,
+          "line": 651,
           "live": false,
           "hasValue": true,
           "purpose": "psql binary for scripts/verify-notification-key-migration.mjs (default psql)."
@@ -10734,14 +11710,14 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 544,
+          "line": 603,
           "live": false,
           "hasValue": true,
           "purpose": "Chromium binary for Playwright (playwright.config.ts and the audit scripts), for sandboxes without Playwright's own browser build."
         }
       ],
       "readers": [
-        "playwright.config.ts:24",
+        "playwright.config.ts:27",
         "scripts/audit-live-pages.mjs:239",
         "scripts/page-audit/crawl.mjs:33",
         "scripts/verify-app-lock-rsc.mjs:151",
@@ -10781,7 +11757,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        "playwright.config.ts:44"
+        "playwright.config.ts:47"
       ],
       "readerCountByScope": {
         "tests": 1
@@ -10792,7 +11768,7 @@
           "kind": "compared-with",
           "op": "===",
           "value": "1",
-          "at": "playwright.config.ts:44"
+          "at": "playwright.config.ts:47"
         }
       ]
     },
@@ -10810,7 +11786,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 317,
+          "line": 356,
           "live": false,
           "hasValue": false,
           "purpose": "Reddit client id."
@@ -10841,7 +11817,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 319,
+          "line": 358,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Reddit client secret."
@@ -10939,7 +11915,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 150,
+          "line": 183,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] API key from https://resend.com/api-keys"
@@ -10949,6 +11925,7 @@
         "app/(app)/admin/marketing/email/page.tsx:37",
         "app/(app)/admin/marketing/settings/page.tsx:35",
         "app/(app)/admin/settings/page.tsx:68",
+        "app/api/webhooks/resend/route.ts:56",
         "lib/admin/digest-engine-route.ts:186",
         "lib/email.ts:10",
         "lib/email.ts:15",
@@ -10962,6 +11939,7 @@
         "tests/an-e2e-server-files-no-issue-and-sends-no-mail.test.ts:30 (listed-for-dynamic-read)",
         "tests/an-invite-with-no-mail-provider-is-not-sent.test.ts:29",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:80",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:7 (listed-for-dynamic-read)",
         "tests/e2e/dashboard-calendar-authenticated.spec.ts:111",
         "tests/e2e/family-messaging-authenticated.spec.ts:74",
         "tests/e2e/family-messaging-authenticated.spec.ts:255",
@@ -10973,10 +11951,10 @@
         "tests/super-admin-recipients-read.test.ts:56 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 10,
-        "tests": 15
+        "app-runtime": 11,
+        "tests": 16
       },
-      "setByTests": 33,
+      "setByTests": 36,
       "facts": [
         {
           "kind": "passed-to",
@@ -11083,7 +12061,7 @@
       "secret": true,
       "secretBasis": [
         "name matches the secret pattern",
-        "configuredSecret() at app/api/webhooks/resend/route.ts:24"
+        "configuredSecret() at app/api/webhooks/resend/route.ts:26"
       ],
       "boundFromWorkflowSecret": false,
       "platformSupplied": null,
@@ -11091,7 +12069,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 168,
+          "line": 201,
           "live": true,
           "hasValue": true,
           "purpose": "[secret] Resend webhook signing secret (whsec_...) — required to record marketing email opens/clicks/bounces. Create at https://resend.com/webhooks → endpoint /api/webhooks/resend"
@@ -11099,18 +12077,18 @@
       ],
       "readers": [
         "app/(app)/admin/settings/page.tsx:72",
-        "app/api/webhooks/resend/route.ts:24",
+        "app/api/webhooks/resend/route.ts:26",
         "lib/health/status.ts:85 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
         "app-runtime": 3
       },
-      "setByTests": 5,
+      "setByTests": 6,
       "facts": [
         {
           "kind": "passed-to",
           "value": "configuredSecret",
-          "at": "app/api/webhooks/resend/route.ts:24"
+          "at": "app/api/webhooks/resend/route.ts:26"
         }
       ]
     },
@@ -11208,7 +12186,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 344,
+          "line": 383,
           "live": true,
           "hasValue": false,
           "purpose": "SeatGeek client id; weekend discovery skips SeatGeek without it."
@@ -11220,7 +12198,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 2,
+      "setByTests": 3,
       "facts": []
     },
     {
@@ -11367,6 +12345,7 @@
       "declarations": [],
       "readers": [
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:81",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:7 (listed-for-dynamic-read)",
         "tests/e2e/dashboard-calendar-authenticated.spec.ts:112",
         "tests/e2e/family-messaging-authenticated.spec.ts:75",
         "tests/e2e/family-messaging-authenticated.spec.ts:256",
@@ -11375,7 +12354,7 @@
         "tests/messages-authenticated-rpc-race.test.ts:36 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "tests": 7
+        "tests": 8
       },
       "setByTests": 0,
       "facts": [
@@ -11431,7 +12410,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 586,
+          "line": 645,
           "live": false,
           "hasValue": false,
           "purpose": "scripts/page-audit/crawl.mjs: Playwright storage-state file for a signed-in crawl."
@@ -11476,7 +12455,7 @@
       "readerCountByScope": {
         "app-runtime": 2
       },
-      "setByTests": 5,
+      "setByTests": 6,
       "facts": [
         {
           "kind": "passed-to",
@@ -11512,9 +12491,9 @@
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:126",
-        "lib/stripe.ts:41",
-        "lib/stripe.ts:47"
+        "app/api/webhooks/stripe/route.ts:130",
+        "lib/stripe.ts:42",
+        "lib/stripe.ts:55"
       ],
       "readerCountByScope": {
         "app-runtime": 3
@@ -11525,29 +12504,29 @@
           "kind": "fallback-variable",
           "op": "??",
           "value": "STRIPE_PRICE_FAMILY_ANNUAL",
-          "at": "lib/stripe.ts:41"
+          "at": "lib/stripe.ts:42"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:41"
+          "at": "lib/stripe.ts:42"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:41"
+          "at": "lib/stripe.ts:42"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:47"
+          "at": "lib/stripe.ts:55"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:47"
+          "at": "lib/stripe.ts:55"
         }
       ]
     },
@@ -11572,9 +12551,9 @@
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:125",
-        "lib/stripe.ts:40",
-        "lib/stripe.ts:46"
+        "app/api/webhooks/stripe/route.ts:129",
+        "lib/stripe.ts:41",
+        "lib/stripe.ts:54"
       ],
       "readerCountByScope": {
         "app-runtime": 3
@@ -11585,29 +12564,29 @@
           "kind": "fallback-variable",
           "op": "??",
           "value": "STRIPE_PRICE_FAMILY_MONTHLY",
-          "at": "lib/stripe.ts:40"
+          "at": "lib/stripe.ts:41"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:40"
+          "at": "lib/stripe.ts:41"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:40"
+          "at": "lib/stripe.ts:41"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:46"
+          "at": "lib/stripe.ts:54"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:46"
+          "at": "lib/stripe.ts:54"
         }
       ]
     },
@@ -11625,16 +12604,16 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 111,
+          "line": 125,
           "live": true,
           "hasValue": true,
           "purpose": "Legacy annual price ID."
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:129",
-        "lib/stripe.ts:41",
-        "lib/stripe.ts:47"
+        "app/api/webhooks/stripe/route.ts:133",
+        "lib/stripe.ts:42",
+        "lib/stripe.ts:55"
       ],
       "readerCountByScope": {
         "app-runtime": 3
@@ -11645,29 +12624,29 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:41"
+          "at": "lib/stripe.ts:42"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:41"
+          "at": "lib/stripe.ts:42"
         },
         {
           "kind": "fallback-variable",
           "op": "??",
           "value": "STRIPE_PRICE_BASIC_ANNUAL",
-          "at": "lib/stripe.ts:47"
+          "at": "lib/stripe.ts:55"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:47"
+          "at": "lib/stripe.ts:55"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:47"
+          "at": "lib/stripe.ts:55"
         }
       ]
     },
@@ -11685,16 +12664,16 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 109,
+          "line": 123,
           "live": true,
           "hasValue": true,
           "purpose": "Legacy single-product price IDs (optional) — used as a fallback for Basic if the per-tier vars above aren't set, so existing subscriptions keep working. Legacy monthly price ID."
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:128",
-        "lib/stripe.ts:40",
-        "lib/stripe.ts:46"
+        "app/api/webhooks/stripe/route.ts:132",
+        "lib/stripe.ts:41",
+        "lib/stripe.ts:54"
       ],
       "readerCountByScope": {
         "app-runtime": 3
@@ -11705,29 +12684,103 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:40"
+          "at": "lib/stripe.ts:41"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:40"
+          "at": "lib/stripe.ts:41"
         },
         {
           "kind": "fallback-variable",
           "op": "??",
           "value": "STRIPE_PRICE_BASIC_MONTHLY",
-          "at": "lib/stripe.ts:46"
+          "at": "lib/stripe.ts:54"
         },
         {
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:46"
+          "at": "lib/stripe.ts:54"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:46"
+          "at": "lib/stripe.ts:54"
+        }
+      ]
+    },
+    {
+      "name": "STRIPE_PRICE_PLAN_ANNUAL",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 115,
+          "live": false,
+          "hasValue": true,
+          "purpose": "The one plan's Stripe prices; each must charge exactly the amount above."
+        }
+      ],
+      "readers": [
+        "app/api/webhooks/stripe/route.ts:126",
+        "lib/stripe.ts:50"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 2
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/stripe.ts:50"
+        }
+      ]
+    },
+    {
+      "name": "STRIPE_PRICE_PLAN_MONTHLY",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 114,
+          "live": false,
+          "hasValue": true,
+          "purpose": "The one plan's Stripe prices; each must charge exactly the amount above."
+        }
+      ],
+      "readers": [
+        "app/api/webhooks/stripe/route.ts:125",
+        "lib/stripe.ts:47"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 2
+      },
+      "setByTests": 0,
+      "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/stripe.ts:47"
         }
       ]
     },
@@ -11752,8 +12805,8 @@
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:124",
-        "lib/stripe.ts:43"
+        "app/api/webhooks/stripe/route.ts:128",
+        "lib/stripe.ts:51"
       ],
       "readerCountByScope": {
         "app-runtime": 2
@@ -11764,12 +12817,12 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:43"
+          "at": "lib/stripe.ts:51"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:43"
+          "at": "lib/stripe.ts:51"
         }
       ]
     },
@@ -11794,8 +12847,8 @@
         }
       ],
       "readers": [
-        "app/api/webhooks/stripe/route.ts:123",
-        "lib/stripe.ts:42"
+        "app/api/webhooks/stripe/route.ts:127",
+        "lib/stripe.ts:48"
       ],
       "readerCountByScope": {
         "app-runtime": 2
@@ -11806,12 +12859,12 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "lib/stripe.ts:42"
+          "at": "lib/stripe.ts:48"
         },
         {
           "kind": "passed-to",
           "value": "currentStripePriceId",
-          "at": "lib/stripe.ts:42"
+          "at": "lib/stripe.ts:48"
         }
       ]
     },
@@ -11840,8 +12893,8 @@
       ],
       "readers": [
         "app/(app)/admin/stripe/page.tsx:119",
-        "lib/stripe.ts:7",
-        "lib/stripe.ts:11",
+        "lib/stripe.ts:8",
+        "lib/stripe.ts:12",
         "lib/stripe/capabilities.ts:116",
         "lib/stripe/settings.ts:49",
         "tests/a-referral-credit-uses-the-configured-stripe-key.test.ts:49",
@@ -11929,7 +12982,7 @@
         "app-runtime": 3,
         "tests": 2
       },
-      "setByTests": 10,
+      "setByTests": 11,
       "facts": [
         {
           "kind": "passed-to",
@@ -11965,7 +13018,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 607,
+          "line": 666,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Supabase management token for the migration-state audit and the release scripts (scripts/audit-production-migration-state.mjs, scripts/apply-production-forward-release.mjs); CI passes it from a secret."
@@ -11974,7 +13027,8 @@
       "readers": [
         ".github/workflows/app-lock-private-storage-release.yml:47 (workflow-env-from-secret)",
         ".github/workflows/supabase-forward-release.yml:28 (workflow-env-from-secret)",
-        ".github/workflows/supabase-production-migrations.yml:48 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:50 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:98 (workflow-env)",
         ".github/workflows/supabase-schema-audit.yml:19 (workflow-env-from-secret)",
         "scripts/apply-app-lock-private-storage.mjs:253",
         "scripts/apply-production-forward-release.mjs:301",
@@ -11982,7 +13036,7 @@
       ],
       "readerCountByScope": {
         "scripts": 3,
-        "ci": 4
+        "ci": 5
       },
       "setByTests": 0,
       "facts": []
@@ -12003,7 +13057,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 598,
+          "line": 657,
           "live": false,
           "hasValue": false,
           "purpose": "Anon key the schema and marketing-access audits accept as a fallback (scripts/audit-supabase-schema.mjs, scripts/verify-marketing-public-access.mjs). The app reads NEXT_PUBLIC_SUPABASE_ANON_KEY instead."
@@ -12011,16 +13065,17 @@
       ],
       "readers": [
         ".github/workflows/supabase-forward-release.yml:32 (workflow-env-from-secret)",
-        ".github/workflows/supabase-production-migrations.yml:52 (workflow-env-from-secret)",
-        "scripts/audit-supabase-schema.mjs:200",
+        ".github/workflows/supabase-production-migrations.yml:54 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:100 (workflow-env)",
+        "scripts/audit-supabase-schema.mjs:203",
         "scripts/verify-marketing-public-access.mjs:7",
-        "tests/e2e/authenticated.spec.ts:152",
+        "tests/e2e/authenticated.spec.ts:195",
         "tests/e2e/family-messaging-authenticated.spec.ts:73",
         "tests/e2e/family-messaging-authenticated.spec.ts:260"
       ],
       "readerCountByScope": {
         "scripts": 2,
-        "ci": 2,
+        "ci": 3,
         "tests": 3
       },
       "setByTests": 4,
@@ -12058,10 +13113,11 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:481 (workflow-env)"
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:77 (workflow-env)",
+        ".github/workflows/ci.yml:515 (workflow-env)"
       ],
       "readerCountByScope": {
-        "ci": 1
+        "ci": 2
       },
       "setByTests": 0,
       "facts": []
@@ -12090,6 +13146,66 @@
       "facts": []
     },
     {
+      "name": "SUPABASE_MANAGEMENT_TOKEN",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 693,
+          "live": false,
+          "hasValue": false,
+          "purpose": "Without these the screen still lists every service with its upgrade link; it just has no live number for that service. Never prefix with NEXT_PUBLIC_. OPENROUTER_API_KEY (declared under AI above) also reads free-model requests used today (free to call). [secret] A Supabase personal access token. Reads the organization's plan and the bot project's database size, and is what the one-click compute Upgrade button uses after the owner confirms the price."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:63 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
+      "name": "SUPABASE_ORG_SLUG",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 695,
+          "live": false,
+          "hasValue": false,
+          "purpose": "The Supabase organization's slug, from its dashboard URL."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:103 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "SUPABASE_PROJECT_REF",
       "tier": "ci-scripts",
       "scopes": [
@@ -12104,7 +13220,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 609,
+          "line": 668,
           "live": false,
           "hasValue": false,
           "purpose": "Project ref those scripts target."
@@ -12113,7 +13229,7 @@
       "readers": [
         ".github/workflows/app-lock-private-storage-release.yml:48 (workflow-env-from-secret)",
         ".github/workflows/supabase-forward-release.yml:29 (workflow-env-from-secret)",
-        ".github/workflows/supabase-production-migrations.yml:49 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:51 (workflow-env-from-secret)",
         ".github/workflows/supabase-schema-audit.yml:20 (workflow-env-from-secret)",
         "scripts/apply-app-lock-private-storage.mjs:253",
         "scripts/apply-production-forward-release.mjs:300",
@@ -12142,14 +13258,14 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 603,
+          "line": 662,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Secret key the same diagnostic tries; the app never reads it."
         }
       ],
       "readers": [
-        "scripts/probe-supabase-rest.mjs:18"
+        "scripts/probe-supabase-rest.mjs:19"
       ],
       "readerCountByScope": {
         "scripts": 1
@@ -12160,7 +13276,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "scripts/probe-supabase-rest.mjs:18"
+          "at": "scripts/probe-supabase-rest.mjs:19"
         }
       ]
     },
@@ -12190,9 +13306,10 @@
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:165 (workflow-env)",
+        ".github/workflows/ci.yml:186 (workflow-env)",
         ".github/workflows/supabase-forward-release.yml:31 (workflow-env-from-secret)",
-        ".github/workflows/supabase-production-migrations.yml:51 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:53 (workflow-env-from-secret)",
+        ".github/workflows/supabase-production-migrations.yml:99 (workflow-env)",
         "app/(app)/admin/users/page.tsx:75",
         "app/(marketing)/resources/benchmarks/page.tsx:28",
         "app/(marketing)/resources/benchmarks/page.tsx:48",
@@ -12210,21 +13327,21 @@
         "lib/server/rate-limit-db.ts:47",
         "lib/supabase/server.ts:77",
         "lib/supabase/server.ts:98",
-        "playwright.config.ts:76",
+        "playwright.config.ts:79",
         "scripts/api-audit/sessions.mjs:29",
         "scripts/api-audit/storage.mjs:19",
         "scripts/audit-supabase-auth.mjs:51",
-        "scripts/audit-supabase-schema.mjs:198",
+        "scripts/audit-supabase-schema.mjs:201",
         "scripts/backfill-marketing-asset-provenance.mjs:8",
         "scripts/backfill-marketing-coverage.mjs:7",
         "scripts/backfill-marketing-image-provenance.mjs:8",
         "scripts/backfill-marketing-pages.mjs:7",
         "scripts/page-audit-session.mjs:38",
-        "scripts/probe-supabase-rest.mjs:16",
+        "scripts/probe-supabase-rest.mjs:17",
         "scripts/seed-client.mjs:50 (listed-for-dynamic-read)",
         "scripts/translate-aeo-questions.mjs:30",
-        "scripts/verify-marketing-assets-remote.mjs:6",
-        "scripts/verify-marketing-coverage-remote.mjs:6",
+        "scripts/verify-marketing-assets-remote.mjs:7",
+        "scripts/verify-marketing-coverage-remote.mjs:7",
         "scripts/verify-marketing-platform.mjs:6",
         "scripts/verify-marketing-public-access.mjs:6",
         "scripts/verify-marketing-runtime-remote.mjs:6",
@@ -12232,7 +13349,9 @@
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:34",
         "tests/e2e/a-stored-link-is-inert-in-the-page.spec.ts:29",
         "tests/e2e/assistant-composer-width.spec.ts:33",
-        "tests/e2e/authenticated.spec.ts:9",
+        "tests/e2e/authenticated.spec.ts:11",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:21",
+        "tests/e2e/bubaly-grocery-receipt.spec.ts:18",
         "tests/e2e/callback-admission.spec.ts:21",
         "tests/e2e/callback-admission.spec.ts:26",
         "tests/e2e/callback-admission.spec.ts:480",
@@ -12275,10 +13394,10 @@
       "readerCountByScope": {
         "app-runtime": 17,
         "scripts": 18,
-        "ci": 3,
-        "tests": 43
+        "ci": 4,
+        "tests": 45
       },
-      "setByTests": 48,
+      "setByTests": 51,
       "facts": [
         {
           "kind": "passed-to",
@@ -12314,7 +13433,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "dummy-service-role-key",
-          "at": "playwright.config.ts:76"
+          "at": "playwright.config.ts:79"
         },
         {
           "kind": "fallback-literal",
@@ -12338,7 +13457,7 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "scripts/probe-supabase-rest.mjs:16"
+          "at": "scripts/probe-supabase-rest.mjs:17"
         },
         {
           "kind": "fallback-variable",
@@ -12368,7 +13487,24 @@
           "kind": "fallback-literal",
           "op": "??",
           "value": "",
-          "at": "tests/e2e/authenticated.spec.ts:9"
+          "at": "tests/e2e/authenticated.spec.ts:11"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:21"
+        },
+        {
+          "kind": "passed-to",
+          "value": "createOwnedAccount",
+          "at": "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:21"
+        },
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "tests/e2e/bubaly-grocery-receipt.spec.ts:18"
         },
         {
           "kind": "fallback-literal",
@@ -12615,11 +13751,12 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:17 (workflow-env)",
-        ".github/workflows/supabase-production-migrations.yml:53 (workflow-env)"
+        ".github/workflows/bubaly-confirmed-admission-fixture.yml:22 (workflow-env)",
+        ".github/workflows/ci.yml:26 (workflow-env)",
+        ".github/workflows/supabase-production-migrations.yml:55 (workflow-env)"
       ],
       "readerCountByScope": {
-        "ci": 2
+        "ci": 3
       },
       "setByTests": 0,
       "facts": []
@@ -12697,7 +13834,7 @@
         "app-runtime": 1,
         "tests": 3
       },
-      "setByTests": 17,
+      "setByTests": 22,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -12724,7 +13861,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 230,
+          "line": 269,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] 32-byte symmetric key that encrypts provider OAuth tokens before they touch the database (AES-256-GCM, lib/sync/crypto.ts). Fail-closed: unset or too short, loadKey() throws and no account can be connected; feed-token signing (lib/sync/feed-token.ts) also refuses without it. Generate: node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\""
@@ -12741,7 +13878,7 @@
       "readerCountByScope": {
         "app-runtime": 6
       },
-      "setByTests": 20,
+      "setByTests": 21,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -12807,7 +13944,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 564,
+          "line": 623,
           "live": false,
           "hasValue": false,
           "purpose": "Sign-in for scripts/crawl-login.mjs, which exits when either is unset. Use a local test account, never a real person's."
@@ -12838,7 +13975,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 566,
+          "line": 625,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Password for that local test account."
@@ -12869,7 +14006,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 347,
+          "line": 386,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] TheMealDB key; unset or blank uses the literal \"1\" in lib/recipes/providers/themealdb.ts."
@@ -12905,7 +14042,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 313,
+          "line": 352,
           "live": false,
           "hasValue": false,
           "purpose": "Threads app id."
@@ -12936,7 +14073,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 315,
+          "line": 354,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] Threads app secret."
@@ -12967,7 +14104,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 342,
+          "line": 381,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Ticketmaster key; weekend discovery skips Ticketmaster without it."
@@ -12979,7 +14116,7 @@
       "readerCountByScope": {
         "app-runtime": 1
       },
-      "setByTests": 5,
+      "setByTests": 7,
       "facts": []
     },
     {
@@ -12996,7 +14133,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 305,
+          "line": 344,
           "live": false,
           "hasValue": false,
           "purpose": "TikTok client key."
@@ -13027,7 +14164,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 307,
+          "line": 346,
           "live": false,
           "hasValue": false,
           "purpose": "[secret] TikTok client secret."
@@ -13055,9 +14192,9 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/travel-confirmation-runtime.yml:41 (workflow-env)",
-        ".github/workflows/travel-confirmation-runtime.yml:66 (workflow-env)",
-        ".github/workflows/travel-confirmation-runtime.yml:82 (workflow-env)"
+        ".github/workflows/travel-confirmation-runtime.yml:43 (workflow-env)",
+        ".github/workflows/travel-confirmation-runtime.yml:68 (workflow-env)",
+        ".github/workflows/travel-confirmation-runtime.yml:84 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 3
@@ -13078,7 +14215,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/travel-confirmation-runtime.yml:24 (workflow-env)"
+        ".github/workflows/travel-confirmation-runtime.yml:26 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -13099,7 +14236,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/travel-confirmation-runtime.yml:25 (workflow-env)"
+        ".github/workflows/travel-confirmation-runtime.yml:27 (workflow-env)"
       ],
       "readerCountByScope": {
         "ci": 1
@@ -13122,18 +14259,19 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 176,
+          "line": 209,
           "live": true,
           "hasValue": false,
           "purpose": "Twilio account SID. Guardian's Twilio features need all three of these (isTwilioConfigured in lib/guardian/twilio.ts)."
         }
       ],
       "readers": [
-        "app/(app)/guardian/settings/page.tsx:100",
+        "app/(app)/guardian/settings/page.tsx:151",
         "app/api/contact-center/sms/route.ts:76",
         "app/api/contact-center/sms/status/route.ts:65",
         "lib/guardian/twilio.ts:7",
         "tests/e2e/a-feedback-image-is-not-a-beacon.spec.ts:81",
+        "tests/e2e/bubaly-bot-catalog-authenticated.spec.ts:7 (listed-for-dynamic-read)",
         "tests/e2e/contact-center-sms-delivery.spec.ts:38",
         "tests/e2e/contact-center-sms-ingress.spec.ts:35",
         "tests/e2e/contact-center-sms-reservation.spec.ts:36",
@@ -13149,9 +14287,9 @@
       ],
       "readerCountByScope": {
         "app-runtime": 4,
-        "tests": 13
+        "tests": 14
       },
-      "setByTests": 12,
+      "setByTests": 15,
       "facts": [
         {
           "kind": "fallback-expression",
@@ -13274,17 +14412,17 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 180,
+          "line": 213,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] Twilio auth token. It also verifies the signature on every Twilio-facing webhook (lib/server/twilio-ingress.ts): unset, those webhooks answer 503 in every mode except the NODE_ENV=test fixture described below."
         }
       ],
       "readers": [
-        ".github/workflows/ci.yml:564 (workflow-env)",
-        ".github/workflows/ci.yml:607 (workflow-env)",
+        ".github/workflows/ci.yml:598 (workflow-env)",
+        ".github/workflows/ci.yml:641 (workflow-env)",
         "app/(app)/admin/settings/page.tsx:71",
-        "app/(app)/guardian/settings/page.tsx:101",
+        "app/(app)/guardian/settings/page.tsx:152",
         "lib/guardian/twilio.ts:8",
         "tests/e2e/contact-center-sms-delivery.spec.ts:38",
         "tests/e2e/contact-center-sms-ingress.spec.ts:35",
@@ -13298,7 +14436,7 @@
         "ci": 2,
         "tests": 6
       },
-      "setByTests": 32,
+      "setByTests": 45,
       "facts": [
         {
           "kind": "fallback-literal",
@@ -13328,23 +14466,30 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 182,
+          "line": 215,
           "live": true,
           "hasValue": false,
           "purpose": "The Twilio number Guardian sends from."
         }
       ],
       "readers": [
-        "app/(app)/guardian/settings/page.tsx:102",
+        "app/(app)/guardian/settings/page.tsx:153",
+        "lib/guardian/bot-number.ts:390",
         "lib/guardian/twilio.ts:9",
         "tests/e2e/guardian-receipt-authority.spec.ts:24"
       ],
       "readerCountByScope": {
-        "app-runtime": 2,
+        "app-runtime": 3,
         "tests": 1
       },
-      "setByTests": 6,
+      "setByTests": 8,
       "facts": [
+        {
+          "kind": "fallback-literal",
+          "op": "??",
+          "value": "",
+          "at": "lib/guardian/bot-number.ts:390"
+        },
         {
           "kind": "fallback-literal",
           "op": "??",
@@ -13379,7 +14524,7 @@
       "templateRequired": false,
       "declarations": [],
       "readers": [
-        ".github/workflows/ci.yml:114 (workflow-env)",
+        ".github/workflows/ci.yml:130 (workflow-env)",
         "tests/a-birthday-is-a-calendar-date.test.ts:14",
         "tests/a-birthday-is-a-date-not-an-instant.test.ts:16",
         "tests/a-birthday-is-a-date-not-an-instant.test.ts:34",
@@ -13441,7 +14586,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 456,
+          "line": 515,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] VAPID private key."
@@ -13454,7 +14599,7 @@
       "readerCountByScope": {
         "app-runtime": 2
       },
-      "setByTests": 34,
+      "setByTests": 36,
       "facts": []
     },
     {
@@ -13471,7 +14616,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 458,
+          "line": 517,
           "live": true,
           "hasValue": true,
           "purpose": "VAPID subject; unset or blank uses a mailto: support address in lib/server/push.ts."
@@ -13494,6 +14639,37 @@
       ]
     },
     {
+      "name": "VERCEL_API_TOKEN",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": true,
+      "secretBasis": [
+        "name matches the secret pattern"
+      ],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 699,
+          "live": false,
+          "hasValue": false,
+          "purpose": "[secret] Vercel token for a read-only count of deployments per day."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:191 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "VERCEL_ENV",
       "tier": "app",
       "scopes": [
@@ -13509,11 +14685,12 @@
       "readers": [
         "app/(app)/admin/system/page.tsx:159",
         "lib/ai/provider-stub.ts:102 (read-via-alias)",
-        "tests/provider-stub.test.ts:262",
-        "tests/provider-stub.test.ts:264 (listed-for-dynamic-read)"
+        "lib/marketing-bots/openrouter.ts:49",
+        "tests/provider-stub.test.ts:268",
+        "tests/provider-stub.test.ts:270 (listed-for-dynamic-read)"
       ],
       "readerCountByScope": {
-        "app-runtime": 2,
+        "app-runtime": 3,
         "tests": 2
       },
       "setByTests": 3,
@@ -13535,6 +14712,11 @@
           "op": "===",
           "value": "production",
           "at": "lib/ai/provider-stub.ts:102"
+        },
+        {
+          "kind": "passed-to",
+          "value": "Boolean",
+          "at": "lib/marketing-bots/openrouter.ts:49"
         }
       ]
     },
@@ -13594,6 +14776,35 @@
       ]
     },
     {
+      "name": "VERCEL_TEAM_ID",
+      "tier": "app",
+      "scopes": [
+        "app-runtime"
+      ],
+      "secret": false,
+      "secretBasis": [],
+      "boundFromWorkflowSecret": false,
+      "platformSupplied": null,
+      "templateRequired": true,
+      "declarations": [
+        {
+          "path": ".env.example",
+          "line": 701,
+          "live": false,
+          "hasValue": false,
+          "purpose": "The Vercel team those deployments belong to."
+        }
+      ],
+      "readers": [
+        "lib/admin/service-capacity/providers.ts:192 (listed-for-dynamic-read)"
+      ],
+      "readerCountByScope": {
+        "app-runtime": 1
+      },
+      "setByTests": 0,
+      "facts": []
+    },
+    {
       "name": "VIEWPORTS",
       "tier": "operator-scripts",
       "scopes": [
@@ -13607,7 +14818,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 580,
+          "line": 639,
           "live": false,
           "hasValue": true,
           "purpose": "scripts/page-audit/crawl.mjs: comma-separated viewports (default phone,desktop)."
@@ -13643,7 +14854,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 287,
+          "line": 326,
           "live": true,
           "hasValue": false,
           "purpose": "OAuth 2.0 with PKCE and a confidential client, so BOTH are required — the token exchange sends them as HTTP Basic. Register the app at https://developer.x.com and add the redirect URI EXACTLY as the app derives it: <NEXT_PUBLIC_APP_URL>/api/social/x/callback. SYNC_TOKEN_KEY above must also be a 32-byte key (64 hex characters or 44 base64): requireXConfiguration() (lib/social/x-oauth.ts) reports \"setup required\" when any of the three is missing. X app client id."
@@ -13659,7 +14870,7 @@
       "readerCountByScope": {
         "app-runtime": 5
       },
-      "setByTests": 2,
+      "setByTests": 3,
       "facts": [
         {
           "kind": "passed-to",
@@ -13689,7 +14900,7 @@
       "declarations": [
         {
           "path": ".env.example",
-          "line": 289,
+          "line": 328,
           "live": true,
           "hasValue": false,
           "purpose": "[secret] X app client secret; server-side only."
@@ -13704,7 +14915,7 @@
       "readerCountByScope": {
         "app-runtime": 4
       },
-      "setByTests": 3,
+      "setByTests": 4,
       "facts": [
         {
           "kind": "passed-to",

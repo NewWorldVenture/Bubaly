@@ -40,6 +40,8 @@ import {
   consumeAssistantStream, readAssistantConversation, rememberAssistantConversation,
 } from '@/lib/ai/conversation-session';
 import { MAX_AI_CHAT_MESSAGE_CHARS } from '@/lib/ai/chat-request';
+// Enter sends, except the Enter that only confirms an input-method candidate.
+import { shouldSendOnEnter } from '@/lib/messages/thread-state';
 import { usePlural, useTranslations } from '@/components/i18n/locale-provider';
 
 // Quick-suggestion chips shown above an active conversation. Each holds a
@@ -112,14 +114,14 @@ export function withRunCards(cards: ResultCard[], runIds: string[]): ResultCard[
   return [...cards, ...runIds.filter((id) => !seen.has(id)).map((id) => runStatusCard({ runId: id }))];
 }
 
-export function AssistantModule() {
+export function AssistantModule({ embeddedHome = false }: { embeddedHome?: boolean } = {}) {
   const { userId, familyId, selfMember, role } = useApp();
   // A changed identity remounts before paint: old text/cards/drafts never get a
   // render under the next household while waiting for an effect to clear them.
-  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} />;
+  return <AssistantSession key={`${userId}:${familyId}:${selfMember?.id ?? ''}:${role}`} embeddedHome={embeddedHome} />;
 }
 
-function AssistantSession() {
+function AssistantSession({ embeddedHome }: { embeddedHome: boolean }) {
   const clock = useFamilyClock();
   const { fmtRelative } = useFormat();
   const t = useTranslations();
@@ -241,8 +243,9 @@ function AssistantSession() {
 
     const [todayRes, choresRes, upcomingRes, remindersRes, medsRes] = await settleAll([
       todayCalendarRead,
+      // Due by the end of the family's today; a chore with no due date is not due.
       supabase.from('chore_assignments').select('id', { count: 'exact', head: true })
-        .eq('family_id', family.id).in('status', ['todo', 'in_progress']).abortSignal(abort.signal),
+        .eq('family_id', family.id).in('status', ['todo', 'in_progress']).lt('due_at', end.toISOString()).abortSignal(abort.signal),
       upcomingCalendarRead,
       supabase.from('reminders').select('id', { count: 'exact', head: true })
         .eq('family_id', family.id).eq('is_done', false).lte('remind_at', end.toISOString()).abortSignal(abort.signal),
@@ -622,8 +625,8 @@ function AssistantSession() {
       <div className="mt-4 flex gap-2.5 overflow-x-auto scrollbar-none">
         {CHIPS.map(([Icon, key]) => { const label = t(key); return (
           <button
-            key={key} type="button" onClick={() => void send(label)}
-            className="focus-ring inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface/40 px-4 text-sm text-fg transition hover:border-brand/40 hover:bg-elevated"
+            key={key} type="button" onClick={() => void send(label)} disabled={loading || threadLoading}
+            className="focus-ring inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-border bg-surface/40 px-4 text-sm text-fg transition hover:border-brand/40 hover:bg-elevated disabled:opacity-50"
           >
             <Icon className="h-4 w-4 text-brand-text" aria-hidden />
             {label}
@@ -728,9 +731,9 @@ function AssistantSession() {
         <Composer key={`${convId}:${threadLoading}`} variant="hero" {...composerProps} />
       </div>
 
-      <div className="mt-6 w-full max-w-3xl">
+      <div className={embeddedHome ? "mt-6 w-full max-w-3xl pr-16 sm:pr-0" : "mt-6 w-full max-w-3xl"}>
         <p className="mb-3 text-sm font-bold tracking-wide text-fg/90">{t('assistant.popularRequests')}</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className={embeddedHome ? "grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"}>
           {POPULAR.map(({ icon: Icon, id }) => (
             <button
               key={id}
@@ -743,8 +746,8 @@ function AssistantSession() {
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-bold text-fg">{t(popularKey(id, 'title'))}</span>
-                <span className="block truncate text-xs text-muted">{t(popularKey(id, 'sub'))}</span>
+                <span className={embeddedHome ? "block break-words text-sm font-bold text-fg" : "block truncate text-sm font-bold text-fg"}>{t(popularKey(id, 'title'))}</span>
+                <span className={embeddedHome ? "block break-words text-xs text-muted" : "block truncate text-xs text-muted"}>{t(popularKey(id, 'sub'))}</span>
               </span>
             </button>
           ))}
@@ -757,6 +760,23 @@ function AssistantSession() {
       </div>
     </div>
   );
+
+  // The saved-chat switcher's data and handlers: the conversation column, and
+  // on a phone the Chat tab above the welcome hero, show the same list.
+  const conversationPaneProps = {
+    conversations,
+    activeId: convId,
+    error: conversationsError,
+    loading: listLoading && conversations.length === 0,
+    hasMore: hasMoreConversations,
+    loadingMore: listLoading,
+    onLoadMore: () => void loadConversations(conversations.length),
+    onSelect: (id: string) => void loadConversation(id),
+    onNew: newChat,
+    onRename: (id: string, current: string) => void renameConversation(id, current),
+    onDelete: (id: string) => void deleteConversation(id),
+    onRetry: () => void loadConversations(),
+  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-5">
@@ -841,21 +861,9 @@ function AssistantSession() {
         onPaneChange={setPane}
         counts={{ plan: unseenCards }}
         hero={hasConversation ? undefined : hero}
+        savedChats={hasConversation ? undefined : <ConversationPane {...conversationPaneProps} className="mb-2" />}
         conversation={(
-          <ConversationPane
-            conversations={conversations}
-            activeId={convId}
-            error={conversationsError}
-            loading={listLoading && conversations.length === 0}
-            hasMore={hasMoreConversations}
-            loadingMore={listLoading}
-            onLoadMore={() => void loadConversations(conversations.length)}
-            onSelect={(id) => void loadConversation(id)}
-            onNew={newChat}
-            onRename={(id, current) => void renameConversation(id, current)}
-            onDelete={(id) => void deleteConversation(id)}
-            onRetry={() => void loadConversations()}
-          >
+          <ConversationPane {...conversationPaneProps}>
             {hasConversation ? thread : (
               <p className="mt-4 rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
                 {t('assistant.yourConversationWithBubalyShowsUp')}
@@ -964,7 +972,7 @@ function Composer({
             placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.describeWhatYouNeed')}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); } }}
+            onKeyDown={(e) => { if (shouldSendOnEnter({ key: e.key, shiftKey: e.shiftKey, isComposing: e.nativeEvent.isComposing, keyCode: e.keyCode })) { e.preventDefault(); onSend(); } }}
             enterKeyHint="send"
             disabled={disabled}
             aria-label={t('assistant.askBubaly')}
@@ -988,7 +996,7 @@ function Composer({
             placeholder={micStatus === 'transcribing' ? t('micButton.transcribing') : t('assistant.askAnythingOrGiveA')}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); onSend(); } }}
+            onKeyDown={(e) => { if (shouldSendOnEnter({ key: e.key, shiftKey: e.shiftKey, isComposing: e.nativeEvent.isComposing, keyCode: e.keyCode })) { e.preventDefault(); onSend(); } }}
             enterKeyHint="send"
             disabled={disabled}
             aria-label={t('assistant.messageBubaly')}

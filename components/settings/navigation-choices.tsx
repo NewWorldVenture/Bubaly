@@ -30,6 +30,7 @@ import {
 } from '@/lib/navigation/customize';
 import { loadSidebarPrefs, saveSidebarNavAction } from '@/app/(app)/dashboard/navigation-actions';
 import { useToast } from '@/components/ui/toast';
+import { useConfirm } from '@/components/ui/confirm';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
@@ -51,6 +52,7 @@ function childArrayIsDefault(parent: string, arr: string[]): boolean {
 export function NavigationChoices() {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
+  const askConfirm = useConfirm();
   const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
 
@@ -81,6 +83,9 @@ export function NavigationChoices() {
   const [saving, setSaving] = useState(false);
   const [adding, setAdding] = useState(false);
   const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
+  // persist() refuses every edit until the saved layout is read, so the edit
+  // controls say so instead of ignoring a click on the cached list.
+  const locked = saving || !loaded;
 
   useEffect(() => {
     let active = true;
@@ -204,6 +209,8 @@ export function NavigationChoices() {
   }
   async function reset() {
     if (isDefault) return;
+    // One tap here discards the member's whole layout, sub-pages included.
+    if (!(await askConfirm({ title: t('navigationChoices.resetQ'), body: t('navigationChoices.resetBody') }))) return;
     if (await persist([...DEFAULT_SIDEBAR_NAV_KEYS], {})) success(t('navigationChoices.sidebarResetToTheDefault'));
   }
 
@@ -251,7 +258,7 @@ export function NavigationChoices() {
             {t('navigationChoices.intro')}
           </p>
         </div>
-        <Button size="sm" variant="ghost" onClick={reset} disabled={isDefault || saving} title={t('navigationChoices.resetToTheDefaultLayout')}>
+        <Button size="sm" variant="ghost" onClick={reset} disabled={isDefault || locked} title={t('navigationChoices.resetToTheDefaultLayout')}>
           <RotateCcw className="h-4 w-4" /> {t('navigationChoices.reset')}
         </Button>
       </div>
@@ -300,15 +307,15 @@ export function NavigationChoices() {
                   )}
                 </div>
                 <div className="flex items-center gap-0.5">
-                  <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || saving}
+                  <button type="button" onClick={() => move(index, -1)} disabled={index === 0 || locked}
                     aria-label={t('itemAction.moveUp', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30">
                     <ArrowUp className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1 || saving}
+                  <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1 || locked}
                     aria-label={t('itemAction.moveDown', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30">
                     <ArrowDown className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => remove(item.href)} disabled={items.length <= 1 || saving}
+                  <button type="button" onClick={() => remove(item.href)} disabled={items.length <= 1 || locked}
                     aria-label={t('itemAction.remove', { name: item.label })} className="grid h-8 w-8 place-items-center rounded-lg text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30">
                     <X className="h-4 w-4" />
                   </button>
@@ -326,11 +333,11 @@ export function NavigationChoices() {
                         <li key={kid.href} className="flex items-center gap-2.5 rounded-lg bg-surface/60 px-2.5 py-1.5">
                           <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-elevated text-muted"><kid.icon className="h-3.5 w-3.5" /></span>
                           <span className="min-w-0 flex-1 truncate text-sm">{kid.label}</span>
-                          <button type="button" onClick={() => moveChild(item.href, ki, -1)} disabled={ki === 0 || saving}
+                          <button type="button" onClick={() => moveChild(item.href, ki, -1)} disabled={ki === 0 || locked}
                             aria-label={t('itemAction.moveUp', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
-                          <button type="button" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || saving}
+                          <button type="button" onClick={() => moveChild(item.href, ki, 1)} disabled={ki === kidItems.length - 1 || locked}
                             aria-label={t('itemAction.moveDown', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
-                          <button type="button" onClick={() => removeChild(item.href, kid.href)} disabled={saving}
+                          <button type="button" onClick={() => removeChild(item.href, kid.href)} disabled={locked}
                             aria-label={t('itemAction.remove', { name: kid.label })} className="grid h-7 w-7 place-items-center rounded-md text-muted transition hover:bg-elevated hover:text-danger disabled:opacity-30"><X className="h-3.5 w-3.5" /></button>
                         </li>
                       ))}
@@ -340,7 +347,7 @@ export function NavigationChoices() {
                   {kidAvailable.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {kidAvailable.map((kid) => (
-                        <button key={kid.href} type="button" onClick={() => addChild(item.href, kid.href)} disabled={saving}
+                        <button key={kid.href} type="button" onClick={() => addChild(item.href, kid.href)} disabled={locked}
                           className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs font-medium text-muted transition hover:bg-elevated hover:text-fg disabled:opacity-40">
                           <Plus className="h-3 w-3" /> {kid.label}
                         </button>
@@ -349,7 +356,7 @@ export function NavigationChoices() {
                   )}
 
                   {!childArrayIsDefault(item.href, kids) && (
-                    <button type="button" onClick={() => resetChild(item.href)} disabled={saving}
+                    <button type="button" onClick={() => resetChild(item.href)} disabled={locked}
                       className="mt-2 inline-flex items-center gap-1 text-xs text-muted transition hover:text-fg">
                       <RotateCcw className="h-3 w-3" /> Reset {item.label} sub-pages
                     </button>
@@ -376,7 +383,7 @@ export function NavigationChoices() {
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{t('navigationChoices.addToSidebar')}</p>
           <div className="grid gap-1.5 sm:grid-cols-2">
             {available.map((item) => (
-              <button key={item.href} type="button" onClick={() => add(item.href)} disabled={saving || keys.length >= MAX_SIDEBAR_NAV}
+              <button key={item.href} type="button" onClick={() => add(item.href)} disabled={locked || keys.length >= MAX_SIDEBAR_NAV}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition hover:bg-elevated disabled:opacity-40">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-elevated text-muted"><item.icon className="h-3.5 w-3.5" /></span>
                 <span className="min-w-0 flex-1 truncate font-medium">{item.label}</span>

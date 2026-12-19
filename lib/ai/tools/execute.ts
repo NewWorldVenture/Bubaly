@@ -54,6 +54,7 @@ import { behaviorForDomain, DEFAULT_AI_SETTINGS, effectiveRisk } from '@/lib/ai/
 import { loadAISettings } from '@/lib/services/ai-settings';
 import { getTranslations } from '@/lib/i18n/server';
 import { getTool } from './registry';
+import { admitRuntimeTool, confirmRuntimeEffect, runtimeToolApplies, type RuntimeAdmission } from '@/lib/bubaly-runtime/dispatch-client';
 import type { ToolDefinition, ToolOutcome } from './types';
 
 type DB = SupabaseClient<Database>;
@@ -727,7 +728,7 @@ export async function executeTool(
       toolCallId: null,
     };
   }
-  const input = parsed.data;
+  let input = parsed.data;
 
   // ── 3. Trust ─────────────────────────────────────────────────────────────
   let gated: Gate;
@@ -761,6 +762,29 @@ export async function executeTool(
     return { status: 'ok', data: validated.data, summary: tool.summarize(input, validated.data), toolCallId: null };
   }
 
+  // Only a family an operator enrolled in the runtime bridge sends this call
+  // to Bubaly Bot. Every other family's write runs here exactly as before.
+  let runtimeAdmission: RuntimeAdmission | null = null;
+  if (runtimeToolApplies(callScope, tool.name)) {
+  try {
+    const admitted = await admitRuntimeTool(callScope, tool.name, input);
+    runtimeAdmission = admitted;
+    if (admitted) {
+      input = tool.input.parse(admitted.args);
+      // An already-approved step is not silently re-authorized after waiting
+      // for a native task. Until that approval replay is bound by this bridge,
+      // only the normal current trust gate can permit an effect.
+      if (opts.skipTrust) return { status: 'error', error: 'Runtime approval reconciliation is required.', retryable: true, toolCallId: null };
+      const currentGate = await gate(callScope, tool, input, opts);
+      if (currentGate.kind === 'denied') return { status: 'denied', reason: currentGate.reason, toolCallId: null };
+      if (currentGate.kind === 'unverified') return { status: 'error', error: currentGate.reason, retryable: true, toolCallId: null };
+      if (currentGate.kind === 'pending') return { status: 'pending_approval', approvalId: currentGate.approvalId, summary: currentGate.summary, toolCallId: null };
+    }
+  } catch {
+    return { status: 'error', error: 'Your bot has not confirmed this task yet. Retry the same request.', retryable: true, toolCallId: null };
+  }
+  }
+
   // ── 4. Idempotency ───────────────────────────────────────────────────────
   const ledger = ledgerClient();
   if (!ledger) {
@@ -786,7 +810,8 @@ export async function executeTool(
     };
   }
   if (reservation.status === 'duplicate') {
-    return replayDuplicate(tool, input, reservation.id, reservation.outputs);
+    const replayed = await replayDuplicate(tool, input, reservation.id, reservation.outputs);
+    return runtimeAdmission ? confirmRuntimeEffect(callScope, runtimeAdmission, replayed) : replayed;
   }
 
   // ── 5. Execute ───────────────────────────────────────────────────────────
@@ -871,7 +896,8 @@ export async function executeTool(
     if (!activity.ok) console.error(`[tool-exec] activity entry dropped for ${tool.name}`, activity.error);
   }
 
-  return { status: 'ok', data: output, summary, toolCallId: reservation.id, ...(verified === undefined ? {} : { verified }) };
+  const outcome: ToolOutcome = { status: 'ok', data: output, summary, toolCallId: reservation.id, ...(verified === undefined ? {} : { verified }) };
+  return runtimeAdmission ? confirmRuntimeEffect(callScope, runtimeAdmission, outcome) : outcome;
 }
 
 /** Run the tool's service, turning an unexpected throw into an honest failure. */

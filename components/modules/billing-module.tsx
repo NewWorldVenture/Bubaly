@@ -72,6 +72,11 @@ import { dueDayNotKeptQuestion, isDueDayNotKept, writeBillPatch, type DueDayNotK
 import { BillPaymentModal } from '@/components/finance/bill-payment-modal';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { FamilyDeliveredValue } from '@/components/billing/family-delivered-value';
+import { isSinglePlanMode, SINGLE_PLAN, singlePlanFeatureKeys } from '@/lib/constants/single-plan';
+import { WithdrawalConsent, WITHDRAWAL_CONSENT_CODE } from '@/components/billing/withdrawal-consent';
+
+// One-plan mode (lib/constants/single-plan.ts): the plan picker offers the one plan.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
 import type { LocaleCode } from '@/lib/i18n/locales';
 import { useConfirm } from '@/components/ui/confirm';
 import { ageOn } from '@/lib/utils/birthday';
@@ -131,7 +136,15 @@ async function openPortal(): Promise<{ ok: true } | { ok: false; error: string |
   }
 }
 
-const TIER_DEFS = [
+type TierDef = { level: 1 | 2; nameKey: string; name?: string; featured: boolean; monthlyCents: number; annualCents: number; features: string[] };
+
+const TIER_DEFS: TierDef[] = SINGLE_PLAN_MODE ? [
+  {
+    level: 2, nameKey: 'billingModule.plan.plus.name', name: SINGLE_PLAN.name, featured: true,
+    monthlyCents: PLUS_MONTHLY_CENTS, annualCents: PLUS_ANNUAL_CENTS,
+    features: singlePlanFeatureKeys(),
+  },
+] : [
   {
     level: 1 as const, nameKey: 'billingModule.plan.basic.name', featured: false,
     monthlyCents: BASIC_MONTHLY_CENTS, annualCents: BASIC_ANNUAL_CENTS,
@@ -174,7 +187,7 @@ export function PlanManager({
     <div ref={ref} className="space-y-3 scroll-mt-20">
       {highlight ? (
         <div className="rounded-xl border border-brand/30 bg-brand/5 px-3 py-2 text-sm">
-          <span className="font-semibold">{highlight === 2 ? 'Family+' : 'Family Basic'}</span> {tr('billing.unlocksTheFeatureYouTappedPick')}
+          <span className="font-semibold">{SINGLE_PLAN_MODE ? SINGLE_PLAN.name : highlight === 2 ? 'Family+' : 'Family Basic'}</span> {tr('billing.unlocksTheFeatureYouTappedPick')}
         </div>
       ) : null}
       <div className="flex items-center gap-2">
@@ -182,8 +195,10 @@ export function PlanManager({
           <button onClick={() => setInterval('monthly')} className={cn('rounded-full px-3 py-1 font-semibold transition', !annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.monthly')}</button>
           <button onClick={() => setInterval('annual')} className={cn('rounded-full px-3 py-1 font-semibold transition', annual ? 'bg-brand text-white' : 'text-muted')}>{tr('billing.yearly')}</button>
         </div>
-        {annual && <Badge tone="success">{tr('billing.saveUpTo')} {Math.max(annualSavingsPct(1), annualSavingsPct(2))}%</Badge>}
+        {annual && <Badge tone="success">{tr('billing.saveUpTo')} {SINGLE_PLAN_MODE ? annualSavingsPct(2) : Math.max(annualSavingsPct(1), annualSavingsPct(2))}%</Badge>}
       </div>
+      {/* The one plan's yearly price is non-refundable (lib/constants/single-plan.ts). */}
+      {SINGLE_PLAN_MODE && annual && <p className="text-xs text-muted">{tr('pricingSinglePlan.annualNoRefund')}</p>}
       <div className="grid gap-3 sm:grid-cols-2">
         {TIER_DEFS.map((t) => {
           const plan = stripePlanFor(t.level, interval);
@@ -196,7 +211,7 @@ export function PlanManager({
           return (
             <div key={t.nameKey} className={cn('rounded-xl border p-4', t.featured ? 'border-brand/40 bg-brand/5' : 'border-border bg-surface/40', highlight === t.level && 'ring-2 ring-brand ring-offset-2 ring-offset-bg')}>
               <div className="flex items-center justify-between">
-                <p className="font-semibold">{tr(t.nameKey)}</p>
+                <p className="font-semibold">{t.name ?? tr(t.nameKey)}</p>
                 {isCurrent ? <Badge tone="success">{tr('billing.current')}</Badge> : t.featured && <Badge tone="brand">{tr('billing.mostPopular')}</Badge>}
               </div>
               <p className="mt-1 text-2xl font-bold">{price(perMonth)}<span className="text-sm font-normal text-muted">{tr('pricingValue.perMonthSuffix')}</span></p>
@@ -210,7 +225,7 @@ export function PlanManager({
               >
                 {/* Every word on this button was English. Audit C1-S9-109. */}
                 {isCurrent ? tr('billingModule.change.current')
-                  : change === 'new' ? tr('billingModule.change.choose', { plan: tr(t.nameKey) })
+                  : change === 'new' ? tr('billingModule.change.choose', { plan: t.name ?? tr(t.nameKey) })
                   : change === 'switch_interval' ? tr(annual ? 'billingModule.change.switchToAnnual' : 'billingModule.change.switchToMonthly')
                   : tr(`billingModule.change.${change}`)}
               </Button>
@@ -666,6 +681,8 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
   const [tab, setTab] = useState<Tab>('overview');
   const { subscription, status: subReadStatus, reload: loadSub, isCurrentReady } = useBillingSubscription(familyId, userId);
   const [pending, startTransition] = useTransition();
+  /** The purchase to send again once an EU/UK buyer asks to start now (lib/billing/withdrawal-consent.ts). */
+  const [consentRetry, setConsentRetry] = useState<(() => void) | null>(null);
   const reviewNeedsReadback = readback?.account === reviewAccount;
   const effectiveReviewPlan = reviewNeedsReadback && readback ? readback.plan
     : confirmedReview?.owner === reviewOwner ? confirmedReview.plan : reviewPlan;
@@ -786,13 +803,15 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
 
   // Self-serve plan change (upgrade / downgrade / switch interval). Updates the
   // live Stripe subscription in place, or redirects to Checkout when on Free.
-  const changePlan = useCallback((plan: StripePlan) => {
+  const changePlan = useCallback((plan: StripePlan, startNow = false) => {
     if (!admin || !isCurrentReady()) return;
     if (reviewInFlight.current === reviewAccount || waitingReadback.current?.account === reviewAccount) return;
     startTransition(async () => {
       try {
-        const res = await fetch('/api/billing/change-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan }) });
+        const res = await fetch('/api/billing/change-plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(startNow ? { plan, startNow: true } : { plan }) });
         const json = await res.json();
+        // A buyer in the EU/UK asks to start inside the 14-day cancellation period first.
+        if (json.code === WITHDRAWAL_CONSENT_CODE) { setConsentRetry(() => () => changePlan(plan, true)); return; }
         if (!res.ok) { reportRefusal({ error: json.error ?? tr('billingModule.couldNotChangeThePlan'), stepUp: json.stepUp }, toastError); return; }
         if (json.url) { window.location.href = json.url; return; }       // Free → Checkout
         if (json.changed) { success(tr('billingModule.planUpdatedYourNextInvoice')); }
@@ -804,7 +823,7 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
 
   // Assertions are checked again against fresh server context. An old tab or
   // retained callback must never apply a review to a newly active household.
-  const confirmReview = useCallback(async (plan: ReviewPlan) => {
+  const confirmReview = useCallback(async (plan: ReviewPlan, startNow = false) => {
     const currentAccount = () => renderedReviewAccount.current === reviewAccount;
     const current = () => currentAccount() && renderedReviewOwner.current === reviewOwner && isCurrentReady();
     if (!reviewPlan || !isReviewPlan(plan) || !admin || !current() || reviewInFlight.current === reviewAccount) return;
@@ -815,10 +834,11 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
     try {
       const res = await fetch('/api/billing/change-plan', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ plan, expectedUserId: userId, expectedFamilyId: familyId }),
+        body: JSON.stringify(startNow ? { plan, expectedUserId: userId, expectedFamilyId: familyId, startNow: true } : { plan, expectedUserId: userId, expectedFamilyId: familyId }),
       });
       const json = await res.json();
       if (!currentAccount()) return;
+      if (json.code === WITHDRAWAL_CONSENT_CODE) { setConsentRetry(() => () => { void confirmReview(plan, true); }); return; }
       if (json.providerUpdated === true || (res.ok && json.changed === true)) {
         // Keep this account blocked across query changes until a real read
         // confirms the paid result. Status retries must never repeat payment.
@@ -1157,6 +1177,8 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
   const status = subscription?.status ?? 'trialing';
   const subConfig = STATUS_CONFIG[status];
   const plan = PLAN_LABELS[subscription?.plan ?? 'free'] ?? PLAN_LABELS.free;
+  // One-plan mode names the plus slugs after the one plan.
+  const planDisplayName = SINGLE_PLAN_MODE && planLevel(subscription?.plan ?? null) === 2 ? SINGLE_PLAN.name : tr(plan.nameKey);
   const hasActiveAccess = ['active', 'trialing'].includes(status);
   // What the family's own plan includes: the same list the plan picker shows
   // for that tier. Free has none; the picker below lists what each plan adds.
@@ -1681,7 +1703,7 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
         <>
           <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-lg font-bold">{tr(plan.nameKey)}</p>
+              <p className="text-lg font-bold">{planDisplayName}</p>
               <p className="mt-1 text-sm text-muted">{tr(plan.descriptionKey)}</p>
               {subscription?.current_period_end && (
                 <p className="mt-2 text-sm text-muted">
@@ -1716,6 +1738,10 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
           {admin && !hasReviewHint && !reviewNeedsReadback && (
             <PlanManager currentSlug={subscription?.plan ?? null} highlight={needLevel} pending={pending || reviewBusy} onChoose={changePlan} />
           )}
+          <Modal open={consentRetry !== null} onClose={() => setConsentRetry(null)} title={tr('withdrawalConsent.title')}>
+            <WithdrawalConsent pending={pending || reviewBusy} onBack={() => setConsentRetry(null)}
+              onContinue={() => { const retry = consentRetry; setConsentRetry(null); retry?.(); }} />
+          </Modal>
           {admin && effectiveReviewPlan && (
             <SelectedPlanReview key={JSON.stringify([familyId, userId, role, reviewQuery, reviewNeedsReadback])}
               initialPlan={effectiveReviewPlan} familyName={family.name} currentSlug={subscription?.plan ?? null}

@@ -78,6 +78,15 @@ export const PUBLIC = ['/', '/features', '/how-it-works', '/pricing', '/security
   // Public iCalendar feeds: subscribed to by Apple Calendar / Outlook / Alexa
   // with no login — the unguessable feed token IS the authorization.
   '/api/sync/feeds',
+  // Helper passes: a babysitter, grandparent, tutor or house sitter is not a
+  // family member and has no login. A parent hands them /h/<token>, and the
+  // unguessable, time-limited token IS the authorization, exactly as for
+  // '/gift' and '/api/sync/feeds' above: only its SHA-256 hash is stored, every
+  // route checks its shape before any read, then the pass's window and the
+  // family's standing (lib/helpers/server.ts), and is rate-limited per address
+  // and per pass. Left off this list, the sitter would be sent to /login.
+  '/h',
+  '/api/helper-pass',
   // The generated social preview images. Every crawler that renders a shared
   // Bubaly link — X, Slack, Discord, iMessage, WhatsApp, LinkedIn, Facebook —
   // fetches these WITHOUT a session, so behind the session boundary they
@@ -132,7 +141,7 @@ export const PUBLIC = ['/', '/features', '/how-it-works', '/pricing', '/security
  * This list is exhaustive by test, not by convention.
  */
 export const PROTECTED = [
-  '/account', '/admin', '/api', '/app-lock', '/capture', '/dashboard',
+  '/account', '/admin', '/api', '/app-lock', '/bot-studio', '/capture', '/dashboard',
   // The signed-in kiosk. NOT the public /family-display page, which is the
   // marketing and setup page for it and is on the public list above — the two
   // differ by one word and only one of them may render without a session.

@@ -6,8 +6,9 @@
 import { revalidatePath } from 'next/cache';
 import { isManager } from '@/lib/constants/roles';
 import { SCHOOL_DESK_AGENT, recoverSchoolProposal, schoolProposalSource } from '@/lib/front-desk/school-approval';
-import { buildProposal, classify, type FrontDeskSubKind } from '@/lib/front-desk/school-sports';
+import { buildProposal, classify, messageTitle, schoolPickupMove, type FrontDeskSubKind } from '@/lib/front-desk/school-sports';
 import { getTranslations } from '@/lib/i18n/server';
+import { normalizeCalendarWriteInstant } from '@/lib/services/calendar';
 import { getMembers } from '@/lib/services/family';
 import { loadInboxMessage } from '@/lib/services/inbox';
 import { listClassRoster } from '@/lib/services/school';
@@ -91,7 +92,47 @@ export async function proposeFrontDeskAction(messageId: string): Promise<Propose
     classes.data,
     { now: new Date().toISOString() },
   );
-  const proposal = buildProposal(message.data, classification);
+  const pickup = schoolPickupMove(message.data, classification);
+  let proposal: { name: string; domain: 'calendar' | 'scheduling' | 'shopping'; args: Record<string, unknown>; subject: string } | null;
+  if (pickup === undefined) {
+    proposal = buildProposal(message.data, classification);
+  } else {
+    proposal = null;
+    if (pickup && classification.child) {
+      const oldStart = normalizeCalendarWriteInstant(pickup.oldLocal, scope.tz);
+      const newStart = normalizeCalendarWriteInstant(pickup.newLocal, scope.tz);
+      if (oldStart && newStart && oldStart !== newStart) {
+        const { data: events, error } = await supabase.from('calendar_events')
+          .select('id,title,starts_at,ends_at,updated_at')
+          .eq('family_id', scope.familyId)
+          .eq('category', 'school')
+          .eq('assignee_id', classification.child.member_id)
+          .eq('starts_at', oldStart)
+          .eq('all_day', false)
+          .eq('recurrence', 'none')
+          .is('recurrence_until', null)
+          .is('feed_id', null)
+          .is('external_uid', null)
+          .limit(2);
+        if (error) return { ok: false, error: t('schoolDesk.couldNotPropose'), code: 'db' };
+        const event = events?.[0];
+        if (events?.length === 1 && event?.updated_at
+          && /^(?:school )?pick[ -]?up$/i.test(event.title.trim())) {
+          proposal = {
+            name: 'calendar.rescheduleEvent',
+            domain: 'calendar',
+            subject: messageTitle(message.data),
+            args: {
+              event_id: event.id, starts_at: newStart,
+              expected_timed_event: {
+                id: event.id, starts_at: event.starts_at, ends_at: event.ends_at, updated_at: event.updated_at,
+              },
+            },
+          };
+        }
+      }
+    }
+  }
   if (!proposal) return { ok: false, error: t('schoolDesk.nothingToPropose'), code: 'unclassified' };
 
   const kindLabel = classification.subKind

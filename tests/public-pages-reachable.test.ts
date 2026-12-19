@@ -32,6 +32,7 @@ import { PROTECTED, matchesPrefix } from '@/lib/auth/route-access';
 const DELIBERATELY_PRIVATE: Record<string, string> = {
   '/app-lock': 'Checks the signed-in account’s private PIN; deliberately outside the protected content tree so locked requests can reach the PIN action.',
   '/onboarding': 'Runs after sign-up and writes to the new account; there is no signed-out form of it.',
+  '/bot-studio': 'Edits the signed-in account’s own Bubaly Bot; reached from onboarding, before the account has a household, so it sits outside the app shell.',
 };
 
 /**

@@ -16,8 +16,9 @@ import { Badge } from '@/components/ui/badge';
 import { Modal } from '@/components/ui/modal';
 import { Input, Field, Select, Textarea } from '@/components/ui/input';
 import { SkeletonList, EmptyState, ErrorState } from '@/components/ui/states';
-import { useFormat } from '@/components/i18n/use-format';
-import type { Format } from '@/lib/utils/format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
+import { fromLocalInput } from '@/lib/time/local-input';
+import { daysUntil } from '@/lib/auto/renewals';
 import { isManager } from '@/lib/constants/roles';
 import { uploadFamilyDocument, getDocumentSignedUrl, removeFamilyDocument } from '@/lib/storage/documents';
 import { MANUAL_CATEGORY, WARRANTY_CATEGORY } from '@/lib/home/asset-detail';
@@ -25,7 +26,7 @@ import { writeMaintenanceCompletion } from '@/lib/home/maintenance-rollover';
 import { assetDocumentFolder, removeHomeAsset } from '@/lib/home/remove-asset';
 import type { Tables } from '@/lib/database.types';
 import { preOpenWindow } from '@/lib/utils/open-url';
-import { useTranslations } from '@/components/i18n/locale-provider';
+import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
 import { useConfirm } from '@/components/ui/confirm';
 
 type HomeAsset = Tables<'home_assets'>;
@@ -61,15 +62,26 @@ function fmtBytes(bytes: number | null): string {
   return `${(bytes / 1048576).toFixed(1)} MB`;
 }
 
+/** The ordered units a warranty's distance in whole calendar days is told in. */
+const DAY_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [['year', 365], ['month', 30], ['week', 7], ['day', 1]];
+
 /** Expiry status for a warranty date — drives the badge tone everywhere it's
  *  shown. Returns a catalogue key rather than a sentence so the badge reads in
- *  the visitor's language; the caller has the translator, this does not. */
-function expiryStatus(dateStr: string | null, fmtRelative: Format['fmtRelative']): {
+ *  the visitor's language; the caller has the translator, this does not.
+ *
+ *  A warranty date is a calendar DATE, not an instant: it is good through the
+ *  end of that day wherever the family lives. So it is compared with the
+ *  family's own day (`todayKey`) as a whole-day difference, and worded from
+ *  that difference — never parsed as UTC midnight and measured against the
+ *  clock, which moved the badge a day for part of every day and printed a time
+ *  of day for a value that has none. */
+function expiryStatus(dateStr: string | null, todayKey: string, localeCode: string): {
   tone: 'danger' | 'warning' | 'success' | 'neutral'; labelKey: string; when: string;
 } {
-  if (!dateStr) return { tone: 'neutral', labelKey: 'homeAsset.noExpirationSet', when: '' };
-  const days = Math.ceil((new Date(dateStr).getTime() - Date.now()) / 86400000);
-  const when = fmtRelative(dateStr);
+  const days = daysUntil(dateStr, todayKey);
+  if (days === null) return { tone: 'neutral', labelKey: 'homeAsset.noExpirationSet', when: '' };
+  const [unit, size] = DAY_UNITS.find(([, n]) => Math.abs(days) >= n) ?? DAY_UNITS[DAY_UNITS.length - 1];
+  const when = new Intl.RelativeTimeFormat(localeCode, { numeric: 'auto' }).format(Math.round(days / size), unit);
   if (days < 0) return { tone: 'danger', labelKey: 'homeAsset.expiredWhen', when };
   if (days <= 30) return { tone: 'warning', labelKey: 'homeAsset.expiresWhen', when };
   return { tone: 'success', labelKey: 'homeAsset.expiresWhen', when };
@@ -77,6 +89,9 @@ function expiryStatus(dateStr: string | null, fmtRelative: Format['fmtRelative']
 
 export function HomeModule() {
   const { fmtRelative } = useFormat();
+  const clock = useFamilyClock();
+  const todayKey = clock.todayKey();
+  const locale = useLocale();
   const tr = useTranslations();
   const askConfirm = useConfirm();
   const { familyId, userId, role, family } = useApp();
@@ -251,7 +266,7 @@ export function HomeModule() {
         ) : (
           <ul className="space-y-2">
             {warrantyRows.map(({ asset, files, expiry }) => {
-              const status = expiryStatus(expiry, fmtRelative);
+              const status = expiryStatus(expiry, todayKey, locale.code);
               return (
                 <li key={asset.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-surface/40 px-3 py-2.5">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10">
@@ -332,7 +347,7 @@ export function HomeModule() {
               const files = docsByAsset.get(a.id) ?? [];
               const manualCount = files.filter(isManualDoc).length;
               const warrantyCount = files.filter(isWarrantyDoc).length;
-              const status = expiryStatus(files.filter(isWarrantyDoc).map((f) => f.expires_at).filter((d): d is string => !!d).sort()[0] ?? a.warranty_until, fmtRelative);
+              const status = expiryStatus(files.filter(isWarrantyDoc).map((f) => f.expires_at).filter((d): d is string => !!d).sort()[0] ?? a.warranty_until, todayKey, locale.code);
               return (
                 <div key={a.id} className="flex items-start gap-3 rounded-xl border border-border bg-surface/40 p-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand/10">
@@ -634,6 +649,7 @@ function NewTaskModal({ familyId, userId, assets, onClose, onCreated }: {
   onClose: () => void; onCreated: () => void;
 }) {
   const tr = useTranslations();
+  const clock = useFamilyClock();
   const { success, error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
 
@@ -651,7 +667,9 @@ function NewTaskModal({ familyId, userId, assets, onClose, onCreated }: {
       status: 'todo',
       recurrence: 'none',
       asset_id: String(form.get('asset_id') ?? '') || null,
-      due_at: form.get('due_at') ? new Date(String(form.get('due_at'))).toISOString() : null,
+      // The box is read on the family's clock, the one the list shows it back
+      // on — not the clock of whichever device typed it.
+      due_at: fromLocalInput(String(form.get('due_at') ?? ''), clock.timeZone) ?? null,
     });
     setLoading(false);
     if (error) return toastError(describeDbError(error));

@@ -170,7 +170,8 @@ describe('AskBubaly component contract', () => {
   it('is a client component that posts to the request route and lands on the run page', () => {
     expect(source.startsWith("'use client'")).toBe(true);
     expect(source).toContain("from '@/lib/ai/chat-request'");
-    expect(source).toContain('submitAIRequest({');
+    expect(source).toContain('createRequestAttempt()');
+    expect(source).toContain('requestAttempt.current!.send({');
     expect(source).toContain('answerAIRequest(inline.runId');
     expect(source).toContain('router.push(data.redirect)');
     expect(source).toContain('suggestedPromptsFor(pathname)');

@@ -7,6 +7,10 @@ import { FamilyDashboard } from '@/components/dashboard/family-dashboard';
 import { PersonalDashboard } from '@/components/dashboard/personal-dashboard';
 import { AiHomeDashboard } from '@/components/dashboard/ai-home-dashboard';
 
+import { BotFirstHome } from '@/components/dashboard/bot-first-home';
+import { resolveFeatureEntitlement } from '@/lib/server/feature-entitlement';
+import { BOT_FIRST_ASSISTANT_ROUTE, BOT_FIRST_HOME_ENABLED, BOT_FIRST_LEGACY_VIEW, shouldShowBotFirstHome } from '@/lib/dashboard/bot-first-home';
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
   return { title: t('dashboard.home') };
@@ -25,6 +29,8 @@ export default async function DashboardPage({
   if (isDashboardView(viewParam)) {
     return viewParam === 'family' ? <FamilyDashboard ctx={ctx} /> : <PersonalDashboard ctx={ctx} />;
   }
+
+  if (viewParam === BOT_FIRST_LEGACY_VIEW) return <AiHomeDashboard ctx={ctx} />;
 
   // Check saved preference — if it's explicitly set to family, show family dashboard.
   const supabase = await createServer();
@@ -47,6 +53,17 @@ export default async function DashboardPage({
   const savedView: DashboardView | null = isDashboardView(prefs?.default_dashboard) ? (prefs!.default_dashboard as DashboardView) : null;
   if (savedView === 'family') return <FamilyDashboard ctx={ctx} />;
 
-  // Default: AI-first home
+  // Rendering an interactive home requires entitlement even for an admin
+  // who can view the standalone assistant through its existing preview route.
+  if (await shouldShowBotFirstHome({
+    enabled: BOT_FIRST_HOME_ENABLED,
+    requestedView: viewParam,
+    role: ctx.active.role,
+    preferenceKnown: !prefsError,
+    checkAssistantAccess: async () =>
+      (await resolveFeatureEntitlement(supabase, ctx.active.familyId, BOT_FIRST_ASSISTANT_ROUTE)).allowed,
+  })) return <BotFirstHome legacyBase="/dashboard" />;
+
+  // Default and fallback: unchanged AI-first overview
   return <AiHomeDashboard ctx={ctx} />;
 }

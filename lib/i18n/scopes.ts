@@ -84,6 +84,9 @@ export const MARKETING_SCOPE = [
   // while its sibling was caught, because one is read with `t` and the other
   // with `tr`.
   'aiShowcase', 'blogShareButtons', 'contact', 'contactForm', 'planOutcomes',
+  // The one-plan pricing copy (NEXT_PUBLIC_BUBALY_SINGLE_PLAN), left out when it
+  // shipped, which put raw keys on the live /pricing page.
+  'pricingSinglePlan',
   'pricingContent', 'pricingPricingContent', 'shareButtons', 'socialProof',
   'switching', 'trustStrip',
   // `consentUi` is reached ONLY through the CONSENT_UI table in
@@ -150,6 +153,18 @@ export const PUBLIC_LINK_SCOPE = [
   'joinInvite',
   // The star picker on the public review form names each star ("4 stars").
   'rating',
+] as const;
+
+/**
+ * The helper pass at `/h/<token>`: a babysitter, grandparent, tutor or house
+ * sitter reading one card about a household, with no login. Its client
+ * components use the helper copy and nothing else; the Chief of Staff's answer
+ * lines are put into the helper's language by the server route that answers
+ * them, so no `helperAnswer.*` key has to reach the browser.
+ */
+export const HELPER_PASS_SCOPE = [
+  ...ROOT_CHROME_SCOPE,
+  'helpers',
 ] as const;
 
 /**

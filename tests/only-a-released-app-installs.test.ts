@@ -18,13 +18,13 @@ import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memo
 import { renderTranslated } from './helpers/render-translated';
 
 const EN_US = JSON.parse(readFileSync('lib/i18n/messages/en-US.json', 'utf8')) as Record<string, string>;
-const h = vi.hoisted(() => ({ db: null as unknown }));
+const h = vi.hoisted(() => ({ db: null as unknown, role: 'parent' }));
 
 vi.mock('@/lib/supabase/server', () => ({ createServer: async () => h.db }));
 vi.mock('@/lib/supabase/auth', () => ({
   requireUserContext: async () => ({
     user: { id: 'user-1' },
-    active: { familyId: 'family-1', role: 'child', member: { id: 'member-1' } },
+    active: { familyId: 'family-1', role: h.role, member: { id: 'member-1' } },
   }),
 }));
 vi.mock('next/cache', () => ({ revalidatePath: () => {} }));
@@ -32,7 +32,7 @@ vi.mock('@/lib/i18n/server', () => ({ getTranslations: async () => (key: string)
 // The button's toasts are not what this measures; a provider-less stand-in.
 vi.mock('@/components/ui/toast', () => ({ useToast: () => ({ success: () => {}, error: () => {} }) }));
 
-const { installAppAction } = await import('@/app/(app)/dashboard/app-store/actions');
+const { installAppAction, uninstallAppAction, toggleAppAction } = await import('@/app/(app)/dashboard/app-store/actions');
 const { InstallButton } = await import('@/components/appstore/install-button');
 
 let db: InMemorySupabase;
@@ -47,6 +47,7 @@ beforeEach(() => {
   db = createInMemorySupabase();
   db.seed('family_apps', structuredClone(APPS));
   h.db = db;
+  h.role = 'parent';
 });
 
 const installs = () => db.table('family_app_installs') as { app_id: string }[];
@@ -78,6 +79,30 @@ describe('installAppAction installs only a published or beta app', () => {
     }) as typeof db.from);
     expect(await installAppAction('app-published')).toEqual({ ok: false, error: EN_US['actions.couldNotInstallThatApp'] });
     expect(installs()).toHaveLength(0);
+  });
+});
+
+describe('only a parent or adult manages the household\'s apps', () => {
+  const REFUSAL = EN_US['actions.onlyAParentOrAdultCanManageApps'];
+
+  it.each(['parent', 'adult'])('a %s installs, switches off and removes an app', async (role) => {
+    h.role = role;
+    expect(await installAppAction('app-published')).toEqual({ ok: true });
+    expect(await toggleAppAction('app-published', false)).toEqual({ ok: true });
+    expect((db.table('family_app_installs') as { enabled: boolean }[])[0].enabled).toBe(false);
+    expect(await uninstallAppAction('app-published')).toEqual({ ok: true });
+    expect(installs()).toHaveLength(0);
+  });
+
+  it.each(['teen', 'child', 'caregiver', 'guest'])('a %s is refused with a sentence, and nothing changes', async (role) => {
+    expect(REFUSAL).toEqual(expect.any(String));
+    db.seed('family_app_installs', [{ family_id: 'family-1', app_id: 'app-beta', installed_by: 'member-0', enabled: true, created_by: 'user-0' }]);
+    const before = structuredClone(db.table('family_app_installs'));
+    h.role = role;
+    expect(await installAppAction('app-published')).toEqual({ ok: false, error: REFUSAL });
+    expect(await toggleAppAction('app-beta', false)).toEqual({ ok: false, error: REFUSAL });
+    expect(await uninstallAppAction('app-beta')).toEqual({ ok: false, error: REFUSAL });
+    expect(db.table('family_app_installs')).toEqual(before);
   });
 });
 

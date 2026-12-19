@@ -12,6 +12,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { addItems, checkItem, clearChecked, listOpen } from '@/lib/services/groceries';
+import { sendGroceryListToInstacart } from '@/lib/grocery/instacart-send';
 import { fail, ok, SERVICE_CODES } from '@/lib/services/types';
 import { describeDbError } from '@/lib/supabase/errors';
 import { defineTool, plural, type ToolDefinition } from './types';
@@ -173,6 +174,41 @@ export const groceryTools: ToolDefinition[] = [
       const res = await clearChecked(scope, input.list_id);
       if (!res.ok) return res;
       return ok({ removed: res.data.removed });
+    },
+  }),
+
+  // "Send the grocery list to Instacart." A READ in the registry's sense: it
+  // changes nothing in the household, it hands the parent a link. Bubaly never
+  // orders or pays; the family opens the link, picks a store, checks out and
+  // pays on Instacart themselves. Who may ask (a parent or an adult), the rate
+  // limit and what leaves Bubaly are enforced in lib/grocery/instacart-send.ts,
+  // the same path the grocery screen's button takes.
+  defineTool({
+    name: 'groceries.sendToInstacart',
+    aliases: ['send_grocery_list_to_instacart', 'send_list_to_instacart', 'instacart_shopping_list'],
+    description: 'Turn the family shopping list (or chosen items) into one Instacart shopping-list link for the parent to open. '
+      + 'It places no order and pays nothing: the family picks a store, checks out and pays on Instacart themselves. '
+      + 'Only a parent or an adult may ask for it. Give the parent the url from the result.',
+    domain: 'shopping',
+    capability: 'view',
+    risk: 'low',
+    readOnly: true,
+    input: z.object({
+      list_id: z.string().nullish().describe('The list to send; the family\'s open list when omitted'),
+      item_ids: z.array(z.string()).nullish().describe('Only these items; every item still to buy when omitted'),
+    }),
+    output: z.object({
+      mode: z.enum(['list', 'search']).describe('list = one Instacart page with every item; search = an Instacart search, because the list page is not available'),
+      url: z.string(),
+      item_count: z.number(),
+    }),
+    summarize: (_input, output) => (output.mode === 'list'
+      ? `Made an Instacart list with ${plural(output.item_count, 'item')}; open it to pick a store and check out`
+      : 'Instacart list pages are not available right now, so here is an Instacart search to start from'),
+    execute: async (scope, input) => {
+      const res = await sendGroceryListToInstacart(scope, { listId: input.list_id ?? null, itemIds: input.item_ids ?? null });
+      if (!res.ok) return res;
+      return ok({ mode: res.data.mode, url: res.data.url, item_count: res.data.itemCount });
     },
   }),
 ];
