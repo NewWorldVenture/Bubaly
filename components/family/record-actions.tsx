@@ -11,16 +11,32 @@ import {
 } from '@/lib/family/actions';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useConfirm } from '@/components/ui/confirm';
+import { useToast } from '@/components/ui/toast';
 
 export function DeleteButton({ table, id, label = 'Delete' }: { table: string; id: string; label?: string }) {
+  const t = useTranslations();
   const router = useRouter();
+  const askConfirm = useConfirm();
+  const { error: toastError } = useToast();
   const [pending, start] = useTransition();
+  // Deleting is permanent, so it asks first. The action can refuse (a role that
+  // may not delete this record, a row already gone); dropping that answer left
+  // the row on screen after the refresh with no word.
+  async function remove() {
+    if (!(await askConfirm({ title: t('shared.deleteThisItem'), body: t('confirm.cannotBeUndone') }))) return;
+    start(async () => {
+      const res = await deleteFamilyRecord(table, id);
+      if (!res.ok) { toastError(res.error); return; }
+      router.refresh();
+    });
+  }
   return (
     <button
       type="button"
       aria-label={label}
       disabled={pending}
-      onClick={() => start(async () => { await deleteFamilyRecord(table, id); router.refresh(); })}
+      onClick={() => { void remove(); }}
       className="text-muted transition hover:text-danger disabled:opacity-50"
     >
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
@@ -31,9 +47,15 @@ export function DeleteButton({ table, id, label = 'Delete' }: { table: string; i
 export function RecommendationActions({ id }: { id: string }) {
   const t = useTranslations();
   const router = useRouter();
+  const { error: toastError } = useToast();
   const [pending, start] = useTransition();
+  // A refusal's reason reaches the user, as AutomationApproval's does below.
   const act = (status: 'accepted' | 'dismissed') =>
-    start(async () => { await setRecommendationStatus(id, status); router.refresh(); });
+    start(async () => {
+      const res = await setRecommendationStatus(id, status);
+      if (!res.ok) { toastError(res.error); return; }
+      router.refresh();
+    });
   return (
     <div className="flex items-center gap-2">
       <button
