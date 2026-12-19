@@ -249,4 +249,92 @@ describe('the super-admin switch on a user row of /admin/users', () => {
     expect(back.props.disabled).toBe(false);
     expect(knob(back)).toContain('left-[18px]');
   });
+
+  it('the switch goes back off and says the access could not be updated when a grant never reaches the server, and can be pressed again', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const offline = new TypeError('Failed to fetch');
+    io.answer = async () => { throw offline; };
+    let reported: unknown[][];
+    try {
+      await click(toggle({ isAdmin: false }));
+      reported = logged.mock.calls.slice();
+    } finally {
+      logged.mockRestore();
+    }
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: true }]);
+    // Nothing is left for the route's error boundary, which would replace the whole users page.
+    expect(io.escaped).toEqual([]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not update super-admin access.'] });
+    expect(reported).toEqual([['[super-admin-toggle] request failed', offline]]);
+    expect(io.refreshes).toBe(0);
+    const back = toggle({ isAdmin: false });
+    expect(back.props['aria-pressed']).toBe(false);
+    expect(back.props.disabled).toBe(false);
+    expect(knob(back)).toContain('left-0.5');
+
+    io.answer = async () => ({ ok: true });
+    await click(back);
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: true }, { email: EMAIL, makeAdmin: true }]);
+    expect(h.toasts.success).toEqual([`${EMAIL} is now a super-admin`]);
+    expect(io.refreshes).toBe(1);
+  });
+
+  it('the switch stays on and says the access could not be updated when a removal never reaches the server', async () => {
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    io.answer = async () => { throw new Error('An unexpected response was received from the server.'); };
+    let reported: unknown[][];
+    try {
+      await click(toggle({ isAdmin: true }));
+      reported = logged.mock.calls.slice();
+    } finally {
+      logged.mockRestore();
+    }
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: false }]);
+    expect(io.escaped).toEqual([]);
+    expect(reported).toHaveLength(1);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not update super-admin access.'] });
+    expect(io.refreshes).toBe(0);
+    const back = toggle({ isAdmin: true });
+    expect(back.props['aria-pressed']).toBe(true);
+    expect(back.props.disabled).toBe(false);
+    expect(knob(back)).toContain('left-[18px]');
+  });
+
+  it('the switch turns on when a re-read of the page says another admin already granted it, and then asks to remove, not to grant again', async () => {
+    expect(toggle({ isAdmin: false }).props['aria-pressed']).toBe(false);
+    // The same mounted row, handed the page's new answer (a search, a page change, a refresh).
+    const reread = toggle({ isAdmin: true });
+    expect(reread.props['aria-pressed']).toBe(true);
+    expect(String(reread.props.className)).toContain('bg-brand');
+    expect(knob(reread)).toContain('left-[18px]');
+
+    await click(reread);
+    expect(io.asked).toEqual([`Remove super-admin from ${EMAIL}?`]);
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: false }]);
+    expect(h.toasts.success).toEqual([`Removed super-admin from ${EMAIL}`]);
+    expect(toggle({ isAdmin: true }).props['aria-pressed']).toBe(false);
+    expect(toggle({ isAdmin: false }).props['aria-pressed']).toBe(false);
+  });
+
+  it('the switch turns off when a re-read of the page says another admin already removed it, and then asks to grant', async () => {
+    expect(toggle({ isAdmin: true }).props['aria-pressed']).toBe(true);
+    const reread = toggle({ isAdmin: false });
+    expect(reread.props['aria-pressed']).toBe(false);
+    expect(String(reread.props.className)).toContain('bg-border');
+    expect(knob(reread)).toContain('left-0.5');
+
+    await click(reread);
+    expect(io.asked).toEqual([`Grant super-admin to ${EMAIL}?`]);
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: true }]);
+    expect(h.toasts.success).toEqual([`${EMAIL} is now a super-admin`]);
+  });
+
+  it('the switch goes back to what the page last said when a change made after a re-read is refused', async () => {
+    expect(toggle({ isAdmin: false }).props['aria-pressed']).toBe(false);
+    io.answer = async () => ({ ok: false, error: 'Could not update super-admin access.' });
+    await click(toggle({ isAdmin: true }));
+    expect(io.calls).toEqual([{ email: EMAIL, makeAdmin: false }]);
+    expect(h.toasts).toEqual({ success: [], error: ['Could not update super-admin access.'] });
+    expect(toggle({ isAdmin: true }).props['aria-pressed']).toBe(true);
+  });
 });

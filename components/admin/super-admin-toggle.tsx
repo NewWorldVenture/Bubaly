@@ -18,6 +18,19 @@ export function SuperAdminToggle({ email, isAdmin, locked }: { email: string; is
   const router = useRouter();
   const { success, error: toastError } = useToast();
   const [on, setOn] = useState(isAdmin);
+  // The row the page last handed over. /admin/users is re-read on a search, a
+  // page change and after any row's action, and this toggle stays mounted
+  // through it (rows are keyed by member). When the page comes back with a
+  // different answer, another admin's grant or removal say, that answer is
+  // shown: a switch left on its first value offered to grant what was already
+  // granted.
+  const [loaded, setLoaded] = useState(isAdmin);
+  let shown = on;
+  if (loaded !== isAdmin) {
+    setLoaded(isAdmin);
+    setOn(isAdmin);
+    shown = isAdmin;
+  }
   const [pending, start] = useTransition();
 
   if (locked) {
@@ -30,14 +43,25 @@ export function SuperAdminToggle({ email, isAdmin, locked }: { email: string; is
 
   function toggle() {
     if (pending) return;
-    const next = !on;
+    const next = !shown;
     if (!window.confirm(next ? t('superAdminToggle.grantConfirm', { email }) : t('superAdminToggle.removeConfirm', { email }))) return;
     setOn(next); // optimistic
     start(async () => {
-      const res = await adminSetSuperAdminAction({ email, makeAdmin: next });
+      let res: Awaited<ReturnType<typeof adminSetSuperAdminAction>>;
+      try {
+        res = await adminSetSuperAdminAction({ email, makeAdmin: next });
+      } catch (error) {
+        // The request itself failed (offline, a deploy mid-flight). Uncaught,
+        // it left the switch showing access that was never saved and handed
+        // the whole users page to the route's error boundary.
+        console.error('[super-admin-toggle] request failed', error);
+        setOn(!next);
+        toastError(t('actions.couldNotUpdateSuperAdmin'));
+        return;
+      }
       if (!res.ok) {
         setOn(!next);
-        toastError(res.error ?? 'Could not update super-admin access.');
+        toastError(res.error ?? t('actions.couldNotUpdateSuperAdmin'));
         return;
       }
       success(next ? t('superAdminToggle.nowSuperAdmin', { email }) : t('superAdminToggle.removedSuperAdmin', { email }));
@@ -50,11 +74,11 @@ export function SuperAdminToggle({ email, isAdmin, locked }: { email: string; is
       type="button"
       onClick={toggle}
       disabled={pending}
-      aria-pressed={on}
+      aria-pressed={shown}
       aria-label={t('superAdminToggle.superAdminFor', { email })}
-      className={cn('relative h-6 w-10 rounded-full transition disabled:opacity-50', on ? 'bg-brand' : 'bg-border')}
+      className={cn('relative h-6 w-10 rounded-full transition disabled:opacity-50', shown ? 'bg-brand' : 'bg-border')}
     >
-      <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition', on ? 'left-[18px]' : 'left-0.5')} />
+      <span className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition', shown ? 'left-[18px]' : 'left-0.5')} />
     </button>
   );
 }
