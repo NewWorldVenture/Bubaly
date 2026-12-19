@@ -62,19 +62,24 @@ export function planLevel(plan: string | null | undefined): number {
  */
 export const FAMILY_EMAIL_MIN_PLAN_LEVEL = 2;
 
-// Short tier labels by plan level (0/1/2) — used in the account widget etc.
-export const TIER_LABEL_BY_LEVEL = ['Free Tier', 'Basic Tier', 'Plus Tier'] as const;
+// Short plan label by plan level (0/1/2) — used in the account widget etc.
+// There is one plan and every family gets every feature (owner's rule), so
+// every level reads as the one plan's name; no tier is shown to a family.
+export const TIER_LABEL_BY_LEVEL = [SINGLE_PLAN.name, SINGLE_PLAN.name, SINGLE_PLAN.name] as const;
 export const tierLabelForLevel = (level: number): string =>
-  TIER_LABEL_BY_LEVEL[level] ?? 'Free Tier';
+  TIER_LABEL_BY_LEVEL[level] ?? SINGLE_PLAN.name;
 
+// Display names by slug. Every paid slug, the legacy basic/family ones
+// included, is the one plan "Bubaly". The slugs themselves are unchanged —
+// they are what the Stripe webhook writes and what billing keys on.
 export const PLAN_NAMES: Record<string, string> = {
   free: 'Bubaly Free',
-  basic: 'Family Basic',
-  basic_annual: 'Family Basic (Annual)',
-  family: 'Family Basic',       // legacy
-  family_annual: 'Family Basic (Annual)', // legacy
-  plus: isSinglePlanMode() ? SINGLE_PLAN.name : 'Family+',
-  plus_annual: isSinglePlanMode() ? `${SINGLE_PLAN.name} (Annual)` : 'Family+ (Annual)',
+  basic: SINGLE_PLAN.name,
+  basic_annual: `${SINGLE_PLAN.name} (Annual)`,
+  family: SINGLE_PLAN.name,       // legacy
+  family_annual: `${SINGLE_PLAN.name} (Annual)`, // legacy
+  plus: SINGLE_PLAN.name,
+  plus_annual: `${SINGLE_PLAN.name} (Annual)`,
 };
 
 // ── Route → minimum plan level ───────────────────────────────────────────────

@@ -363,7 +363,7 @@ export function WeeklyBriefingModule() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({}),
       });
-      if (res.status === 402) throw new Error('Weekly AI Briefing is a Family+ feature.');
+      if (res.status === 402) throw new Error('Weekly AI Briefing is part of the Bubaly plan.');
       if (!res.ok) throw new Error('Failed to generate weekly briefing');
       const { briefing, generatedAt: at } = await res.json() as { briefing: WeeklyBriefingData; generatedAt: string };
       setData(briefing);

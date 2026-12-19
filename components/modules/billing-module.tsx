@@ -187,7 +187,7 @@ export function PlanManager({
     <div ref={ref} className="space-y-3 scroll-mt-20">
       {highlight ? (
         <div className="rounded-xl border border-brand/30 bg-brand/5 px-3 py-2 text-sm">
-          <span className="font-semibold">{SINGLE_PLAN_MODE ? SINGLE_PLAN.name : highlight === 2 ? 'Family+' : 'Family Basic'}</span> {tr('billing.unlocksTheFeatureYouTappedPick')}
+          <span className="font-semibold">{SINGLE_PLAN.name}</span> {tr('billing.unlocksTheFeatureYouTappedPick')}
         </div>
       ) : null}
       <div className="flex items-center gap-2">
@@ -1177,8 +1177,9 @@ export function BillingModule({ serviceFeeNotice = null }: { serviceFeeNotice?: 
   const status = subscription?.status ?? 'trialing';
   const subConfig = STATUS_CONFIG[status];
   const plan = PLAN_LABELS[subscription?.plan ?? 'free'] ?? PLAN_LABELS.free;
-  // One-plan mode names the plus slugs after the one plan.
-  const planDisplayName = SINGLE_PLAN_MODE && planLevel(subscription?.plan ?? null) === 2 ? SINGLE_PLAN.name : tr(plan.nameKey);
+  // There is one plan: any paid family is on "Bubaly", whatever older slug
+  // (basic, plus, family) its subscription row still carries.
+  const planDisplayName = planLevel(subscription?.plan ?? null) > 0 ? SINGLE_PLAN.name : tr(plan.nameKey);
   const hasActiveAccess = ['active', 'trialing'].includes(status);
   // What the family's own plan includes: the same list the plan picker shows
   // for that tier. Free has none; the picker below lists what each plan adds.

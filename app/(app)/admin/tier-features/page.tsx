@@ -36,8 +36,8 @@ export default async function TierFeaturesPage() {
           <SlidersHorizontal className="h-6 w-6 text-brand-text" /> {t('adminTierFeatures.tierAmpFeatures')}
         </h1>
         <p className="mt-1 text-sm text-muted">
-          Control the global offering: which tier each service belongs to (Off / Free / Basic / Plus).
-          This is the single source of truth for what&apos;s locked per tier and what the pricing page shows.
+          Control the global offering: switch each service On or Off. There is one plan, so every
+          family gets every service that is On; Off hides it everywhere. Super Admin tools are not listed here.
         </p>
       </div>
       {resolved ? (

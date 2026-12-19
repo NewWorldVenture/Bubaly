@@ -118,9 +118,9 @@ describe('/admin/billing past 50,000 subscriptions', () => {
     expect(statCardValue(html, 'Billing Customers')).toBe('3');
 
     // The donut counts every paying subscription, the unnamed plan too.
-    expect(html).toContain(legend('Family+', OLD_PLUS));
-    expect(html).toContain(legend('Family+ (Annual)', PLUS_ANNUAL));
-    expect(html).toContain(legend('Family Basic', NEW_BASIC));
+    // One plan: plus and the legacy basic slug are both named "Bubaly", so they share a slice.
+    expect(html).toContain(legend('Bubaly', OLD_PLUS + NEW_BASIC));
+    expect(html).toContain(legend('Bubaly (Annual)', PLUS_ANNUAL));
     expect(html).toContain(legend(SOURCE_MESSAGES['adminBilling.otherPlans'], UNNAMED));
     expect(html).toContain(`font-weight="bold">${PAYING}</text>`);
 
@@ -145,7 +145,7 @@ describe('/admin/billing past 50,000 subscriptions', () => {
     expect(html).not.toContain(readError());
     expect(statCardValue(html, 'Est. MRR')).toBe(fmtMoney((CEILING + 1) * PLUS_MONTHLY_CENTS));
     expect(statCardValue(html, 'Active Subscriptions')).toBe((CEILING + 1).toLocaleString());
-    expect(html).toContain(legend('Family+', CEILING + 1));
+    expect(html).toContain(legend('Bubaly', CEILING + 1));
     expect(html).toContain('<td class="px-4 py-3 font-medium">Newest family</td>');
 
     const trend = trendCard(html);

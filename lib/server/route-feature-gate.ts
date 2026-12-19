@@ -79,7 +79,7 @@ export async function refuseUnlessEntitled(
       {
         error: locked.code === 'account_closed'
           ? 'This Bubaly account is closed. Reopen it to continue.'
-          : 'Your free trial has ended. Choose Family Basic or Family+ to keep using Bubaly.',
+          : 'Your free trial has ended. Start your Bubaly plan to keep using Bubaly.',
         code: locked.code ?? 'trial_expired',
         needLevel: 1,
       },
@@ -90,9 +90,7 @@ export async function refuseUnlessEntitled(
   const needLevel = Math.min(...outcomes.filter((o) => o.reason === 'plan').map((o) => o.needLevel));
   return NextResponse.json(
     {
-      error: needLevel >= 2
-        ? 'This is part of Family+. Upgrade to switch it on for your family.'
-        : 'This is part of Family Basic. Upgrade to switch it on for your family.',
+      error: 'This is part of the Bubaly plan. Start or renew your Bubaly plan to use this.',
       code: 'plan_required',
       needLevel,
     },
@@ -133,7 +131,7 @@ export async function refuseIfLocked(db: DB, familyId: string): Promise<NextResp
     {
       error: locked === 'account_closed'
         ? 'This Bubaly account is closed. Reopen it to continue.'
-        : 'Your free trial has ended. Choose Family Basic or Family+ to keep using Bubaly.',
+        : 'Your free trial has ended. Start your Bubaly plan to keep using Bubaly.',
       code: locked,
       needLevel: 1,
     },

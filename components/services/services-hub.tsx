@@ -1,10 +1,10 @@
 'use client';
 
 // The "All Services" hub (mobile Services tab). Eight category cards with live,
-// tier-aware tool counts, an Upgrade banner (hidden once on Plus), and Quick
-// Actions. Each card opens a category page listing its features, plan-gated.
+// tool counts, and Quick Actions. Each card opens a category page listing its
+// features. One plan: every family gets every feature, so there is no upgrade banner.
 import Link from 'next/link';
-import { ChevronRight, Crown, Calendar, CheckCircle2, Receipt, MessageSquare } from 'lucide-react';
+import { ChevronRight, Calendar, CheckCircle2, Receipt, MessageSquare } from 'lucide-react';
 import { useApp } from '@/components/app/app-context';
 import { resolveItems } from '@/components/app/nav-shared';
 import { SERVICE_CATEGORIES, navItemsForHrefs } from '@/lib/constants/service-categories';
@@ -62,23 +62,6 @@ export function ServicesHub() {
           );
         })}
       </div>
-
-      {/* Upgrade banner (hidden once on Plus) */}
-      {planLevel < 2 && !isSuperAdmin && (
-        <Link
-          href="/dashboard/billing?upgrade=1"
-          className="mt-4 flex items-center gap-4 rounded-2xl border border-brand/30 bg-brand/5 p-4 transition hover:bg-brand/10"
-        >
-          <Crown className="h-9 w-9 shrink-0 text-amber-400" />
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold">{t('services.upgradeToPlus')}</p>
-            <p className="mt-0.5 text-xs leading-snug text-muted">
-              {t('services.unlockPremiumFeaturesAcrossAllServices')}
-            </p>
-          </div>
-          <ChevronRight className="h-5 w-5 shrink-0 text-muted" />
-        </Link>
-      )}
 
       {/* Quick Actions */}
       <section className="mt-6">

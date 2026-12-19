@@ -47,14 +47,20 @@ async function renderPage(): Promise<string> {
   const { default: Page } = await import('@/app/(app)/admin/tier-features/page');
   return renderServerPage(await Page());
 }
-/** The tier a feature's row shows as active: the label of its one highlighted button. */
+/**
+ * What a feature's row shows: the On/Off switch is the row's one button (one
+ * plan, so there is no Basic or Plus to pick). Its text and aria-checked must agree.
+ */
 function activeTier(html: string, label: string): string | null {
   const start = html.indexOf(`>${label}</p>`);
   if (start < 0) throw new Error(`no "${label}" row on the page`);
-  const row = html.slice(start, html.indexOf('</div></div>', start));
-  const buttons = [...row.matchAll(/<button[^>]*class="([^"]*)"[^>]*>([\s\S]*?)<\/button>/g)];
-  const active = buttons.filter(([, cls]) => / (bg-slate-600|bg-emerald-700|bg-blue-600|bg-violet-600) /.test(`${cls} `));
-  return active.length === 1 ? textOf(active[0][2]) : null;
+  const at = html.indexOf('<button', start);
+  const button = html.slice(at, html.indexOf('</button>', at));
+  const tag = button.slice(0, button.indexOf('>') + 1);
+  const checked = /aria-checked="true"/.test(tag);
+  const shown = textOf(button.slice(tag.length)).trim();
+  if (!tag.includes('role="switch"') || shown !== (checked ? 'On' : 'Off')) return null;
+  return shown;
 }
 
 beforeEach(() => {
@@ -86,14 +92,15 @@ describe('/admin/tier-features: a failed read is the error state, and no tier is
     seed();
     const html = await renderPage();
     expect(activeTier(html, 'Calendar')).toBe('Off');
-    expect(activeTier(html, 'AI Concierge')).toBe('Plus');
+    // Stored as Plus: one plan, so any tier but Off reads as On.
+    expect(activeTier(html, 'AI Concierge')).toBe('On');
     expect(textOf(html)).toContain(SOURCE_MESSAGES['adminTierFeaturesTierFeaturesClient.resetToDefaults']);
     expect(textOf(html)).not.toContain(SOURCE_MESSAGES['adminTierFeatures.couldNotLoadFeatureTiers']);
   });
 
   it('the control: nothing stored, from a read that answered, is the catalog defaults', async () => {
     const html = await renderPage();
-    expect(activeTier(html, 'Calendar')).toBe('Free');
-    expect(activeTier(html, 'AI Concierge')).toBe('Basic');
+    expect(activeTier(html, 'Calendar')).toBe('On');
+    expect(activeTier(html, 'AI Concierge')).toBe('On');
   });
 });

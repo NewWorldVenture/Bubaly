@@ -8,9 +8,9 @@
 //   - family_dashboard_settings is manager-written (0357), and its two flags
 //     decide whether a non-manager may customize at all
 //     (lib/dashboard/permissions.ts canCustomizeDashboard).
-//   - The layout may only hold features the family's plan reaches
-//     (lib/dashboard/layout.ts validateLayout, tier from the family plan, a
-//     super admin bumped to Family+ by effectivePlanLevel).
+//   - There is one plan and every family gets every feature (owner's rule), so
+//     tierForPlanLevel gives every family the full tier and validateLayout
+//     refuses no feature for its tier (only unknown, fixed or duplicate keys).
 //   - dashboard_layout_events is append-only and first-person (0481:597-599).
 //
 // Everything below the session is the real code: the actions, the plan
@@ -215,24 +215,17 @@ describe('saveDashboardLayoutAction: a member saves their own layout, within the
     await expect(saveDashboardLayoutAction({ featureKeys: ['calendar'] })).resolves.toEqual({ ok: true });
   });
 
-  it('ACTION-6DDA408B62AE a feature above the family\'s plan is refused for every role, and nothing is written', async () => {
+  it('ACTION-6DDA408B62AE a feature on any tier is saved for every role (one plan)', async () => {
     for (const role of ROLES) {
       signedInAs(role);
-      const before = snapshot();
-      await expect(saveDashboardLayoutAction({ featureKeys: ['command_center'] }), role)
-        .resolves.toEqual({ ok: false, error: 'Command Center requires an upgrade.' });
-      expect(snapshot(), role).toEqual(before);
+      await expect(saveDashboardLayoutAction({ featureKeys: ['command_center'] }), role).resolves.toEqual({ ok: true });
+      expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER[role])[0]?.feature_keys, role).toEqual(['command_center']);
     }
   });
 
-  it('ACTION-6DDA408B62AE a basic feature is refused to a free household, and allowed once a super admin is the caller', async () => {
+  it('ACTION-6DDA408B62AE a household with no subscription row still saves basic and plus features (one plan)', async () => {
     db.replace('subscriptions', db.table('subscriptions').filter((s) => s.family_id !== FAMILY_A));
     signedInAs('parent');
-    await expect(saveDashboardLayoutAction({ featureKeys: ['goals'] }))
-      .resolves.toEqual({ ok: false, error: 'Goals requires an upgrade.' });
-    expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER.parent)).toEqual([]);
-
-    superAdmin = true;
     await expect(saveDashboardLayoutAction({ featureKeys: ['goals', 'command_center'] })).resolves.toEqual({ ok: true });
     expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER.parent)[0]?.feature_keys).toEqual(['goals', 'command_center']);
   });
@@ -318,12 +311,10 @@ describe('saveFamilyDefaultLayoutAction: only a manager sets the family default'
     expect(snapshot()).toEqual(before);
   });
 
-  it('ACTION-189AB85FF7FB a parent may not put a feature above the plan in the family default', async () => {
+  it('ACTION-189AB85FF7FB a parent may put a feature on any tier in the family default (one plan)', async () => {
     signedInAs('parent');
-    const before = snapshot();
-    await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] }))
-      .resolves.toEqual({ ok: false, error: 'Command Center requires an upgrade.' });
-    expect(snapshot()).toEqual(before);
+    await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] })).resolves.toEqual({ ok: true });
+    expect(layouts((r) => r.family_id === FAMILY_A && r.scope === 'family')[0]?.feature_keys).toEqual(['command_center']);
   });
 
   it('ACTION-189AB85FF7FB a signed-out caller is sent to login and nothing is written', async () => {

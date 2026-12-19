@@ -16,13 +16,12 @@
 // choice about what this screen offers, not about what it is allowed to destroy.
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, ArrowDown, Plus, X, RotateCcw, Compass, Check, ChevronDown, Lock, EyeOff } from 'lucide-react';
+import { ArrowUp, ArrowDown, Plus, X, RotateCcw, Compass, Check, ChevronDown, EyeOff } from 'lucide-react';
 import {
   NAV_CATALOG, ALL_SERVICES_BY_HREF, ALL_SERVICES_KEYS, DEFAULT_SIDEBAR_NAV_KEYS,
   NAV_CHILD_CATALOG_BY_PARENT, NAV_CHILD_KEYS_BY_PARENT, isNavItemVisibleToRole, type NavItem,
 } from '@/lib/constants/navigation';
 import { isManager } from '@/lib/constants/roles';
-import { featureAccessByTier, type FeatureAccess } from '@/lib/features/tiers';
 import { useApp } from '@/components/app/app-context';
 import {
   resolveNavKeys, sanitizeNavKeys, resolveChildKeys, sanitizeChildMap, MAX_SIDEBAR_NAV,
@@ -53,7 +52,7 @@ export function NavigationChoices() {
   const t = useTranslations();
   const { success, error: toastError } = useToast();
   const askConfirm = useConfirm();
-  const { planLevel, isSuperAdmin, featureTiers, role } = useApp();
+  const { isSuperAdmin, featureTiers, role } = useApp();
   const manager = isManager(role);
 
   // Seed from the localStorage cache for an instant render, then reconcile with
@@ -115,13 +114,13 @@ export function NavigationChoices() {
   }, []);
 
   // What the rail will do with a pin (free-tier-sidebar.tsx primaryNav: role
-  // first, then this href's admin tier against the family's plan). Shown here,
-  // never applied: a pin the rail locks or hides is still part of the saved
-  // layout this screen edits, so it stays listed — dropping it from the list
-  // would delete it on the next save — and is marked for what the rail does.
-  function railAccess(item: NavItem): FeatureAccess {
+  // first, then whether the admin switched this href Off). One plan, so the rail
+  // never locks a pin. Shown here, never applied: a pin the rail hides is still
+  // part of the saved layout this screen edits, so it stays listed — dropping it
+  // from the list would delete it on the next save — and is marked as hidden.
+  function railAccess(item: NavItem): 'visible' | 'hidden' {
     if (!isNavItemVisibleToRole(item, { isManager: manager, isSuperAdmin, isGuest: role === 'guest' })) return 'hidden';
-    return featureAccessByTier(featureTiers[item.href], planLevel, isSuperAdmin);
+    return !isSuperAdmin && featureTiers[item.href] === 'off' ? 'hidden' : 'visible';
   }
 
   const items = useMemo(
@@ -291,11 +290,9 @@ export function NavigationChoices() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{item.label}</p>
-                  {access !== 'visible' && (
+                  {access === 'hidden' && (
                     <p className="flex items-center gap-1 text-xs text-muted">
-                      {access === 'locked'
-                        ? <><Lock className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.notInYourPlanShowsLocked')}</>
-                        : <><EyeOff className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.unavailableNotShownInSidebar')}</>}
+                      <EyeOff className="h-3 w-3 shrink-0" aria-hidden /> {t('navigationChoices.unavailableNotShownInSidebar')}
                     </p>
                   )}
                   {hasGroup && (

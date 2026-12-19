@@ -74,9 +74,11 @@ describe('plan pricing source of truth', () => {
   });
 
   it('resolves human labels for every real slug and falls back safely', () => {
-    expect(planName('basic')).toBe('Family Basic');
-    expect(planName('plus')).toBe('Family+');
-    expect(planName('family')).toBe('Family Basic'); // legacy alias for basic
+    // One plan: every paid slug, legacy ones included, is named "Bubaly".
+    expect(planName('basic')).toBe('Bubaly');
+    expect(planName('plus')).toBe('Bubaly');
+    expect(planName('plus_annual')).toBe('Bubaly (Annual)');
+    expect(planName('family')).toBe('Bubaly'); // legacy alias for basic
     expect(planName('free')).toBe('Bubaly Free');
     expect(planName(null)).toBe('Free');
     expect(planName('mystery')).toBe('mystery');
@@ -89,10 +91,10 @@ describe('plan pricing source of truth', () => {
     expect(planById('family_plus')).toBeUndefined(); // never a real tier
   });
 
-  it('maps plan level to a tier label for the account widget', () => {
-    expect(tierLabelForLevel(0)).toBe('Free Tier');
-    expect(tierLabelForLevel(1)).toBe('Basic Tier');
-    expect(tierLabelForLevel(2)).toBe('Plus Tier');
-    expect(tierLabelForLevel(99)).toBe('Free Tier'); // safe fallback
+  it('shows the one plan name for every plan level in the account widget', () => {
+    expect(tierLabelForLevel(0)).toBe('Bubaly');
+    expect(tierLabelForLevel(1)).toBe('Bubaly');
+    expect(tierLabelForLevel(2)).toBe('Bubaly');
+    expect(tierLabelForLevel(99)).toBe('Bubaly'); // safe fallback
   });
 });

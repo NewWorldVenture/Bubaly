@@ -409,10 +409,10 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
       expect(ownCount()).toBe(before + 1);
     }
 
-    it('a Free family is refused: Family Missions is part of Family+', async () => {
+    it('a Free family is refused: Family Missions is part of the Bubaly plan', async () => {
       free();
       await refusedAsTheGateSays('plan_required');
-      expect((await generatePlanAction('Plan', [])).error).toContain('Family+');
+      expect((await generatePlanAction('Plan', [])).error).toContain('Bubaly plan');
     });
 
     it('a family with the feature turned off is refused, even on Family+', async () => {

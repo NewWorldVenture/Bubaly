@@ -7,10 +7,11 @@ import {
 } from '@/lib/dashboard/registry';
 
 describe('registry + tier mapping', () => {
-  it('maps plan levels to tiers', () => {
-    expect(tierForPlanLevel(0)).toBe('free');
-    expect(tierForPlanLevel(1)).toBe('basic');
+  it('gives every plan level the full tier (one plan, everyone gets everything)', () => {
+    expect(tierForPlanLevel(0)).toBe('plus');
+    expect(tierForPlanLevel(1)).toBe('plus');
     expect(tierForPlanLevel(2)).toBe('plus');
+    expect(lockedFeatures(tierForPlanLevel(0))).toHaveLength(0);
   });
   it('marks the two fixed buttons non-customizable', () => {
     expect(FIXED_FEATURES.map((f) => f.key).sort()).toEqual(['ai_assistant', 'quick_add']);

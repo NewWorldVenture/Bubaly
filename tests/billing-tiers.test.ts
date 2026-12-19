@@ -21,7 +21,7 @@ describe('billing tiers', () => {
 
   it('legacy family slugs resolve to Basic (backward compatible)', () => {
     expect(planMonthlyCents('family')).toBe(BASIC_MONTHLY_CENTS);
-    expect(planName('family')).toBe('Family Basic');
+    expect(planName('family')).toBe('Bubaly');
   });
 
   it('free and unknown are $0', () => {

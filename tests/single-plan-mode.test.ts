@@ -32,7 +32,7 @@ describe('one-plan mode switched off (today)', () => {
   it('keeps the two paid plans, their prices and a Family Basic trial', async () => {
     const { plans, billing, entitlement, single } = await load({});
     expect(single.isSinglePlanMode()).toBe(false);
-    expect(plans.planName('plus')).toBe('Family+');
+    expect(plans.planName('plus')).toBe('Bubaly');
     expect(billing.stripePlanFor(1, 'monthly')).toBe('basic_monthly');
     expect(billing.isPurchasablePlan('basic_annual')).toBe(true);
     expect(entitlement.computeEntitlement(inTrial).effectiveLevel).toBe(1);
@@ -43,7 +43,7 @@ describe('one-plan mode switched off (today)', () => {
     for (const s of [{ flag: 'on', monthly: TEST_MONTHLY }, { flag: 'on', annual: TEST_ANNUAL }, { flag: 'on', monthly: '10.50', annual: TEST_ANNUAL }, { flag: 'on', monthly: '0', annual: TEST_ANNUAL }]) {
       const { single, plans } = await load(s);
       expect(single.isSinglePlanMode()).toBe(false);
-      expect(plans.planName('plus')).toBe('Family+');
+      expect(plans.planName('plus')).toBe('Bubaly');
     }
   });
 });

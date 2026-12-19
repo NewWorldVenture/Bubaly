@@ -65,8 +65,9 @@ const fmtRelDayWith = (format: Format, clock: FamilyClock) => (iso: string): str
   if (day === clock.wallKey(clock.addDays(clock.wallToday(), 1))) return 'Tomorrow';
   return format.fmtDate(iso, 'MMM d');
 };
+// One plan: every paid level is "Bubaly" (lib/constants/single-plan.ts).
 function planLabel(level: number): string {
-  return level >= 2 ? 'Family+' : level === 1 ? 'Family Basic' : 'Free';
+  return level >= 1 ? 'Bubaly' : 'Free';
 }
 function shortLocation(address: string | null): string | null {
   if (!address) return null;
@@ -505,8 +506,8 @@ export function FamilyModule() {
 
 function prettyPlan(plan: string): string {
   const p = plan.toLowerCase();
-  if (p.includes('plus')) return 'Family+';
-  if (p.includes('basic') || p.includes('family')) return 'Family Basic';
+  // One plan: plus and the old basic/family slugs are all "Bubaly".
+  if (p.includes('plus') || p.includes('basic') || p.includes('family')) return 'Bubaly';
   if (p === 'free') return 'Free';
   return plan.charAt(0).toUpperCase() + plan.slice(1);
 }

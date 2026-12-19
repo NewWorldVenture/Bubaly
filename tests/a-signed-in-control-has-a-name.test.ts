@@ -288,9 +288,9 @@ describe('small text on a colour', () => {
     }
   });
 
-  it("draws the Free tier's selected button dark enough for white text", () => {
+  it("draws a feature's On switch dark enough for white text", () => {
     const src = read('app/(app)/admin/tier-features/tier-features-client.tsx');
-    expect(src).toContain("tier: 'free', icon: Gift, on: 'bg-emerald-700 text-white'");
+    expect(src).toContain("isOn ? 'bg-emerald-700 text-white'");
   });
 
   it('keeps small muted text at full muted strength where axe measured it', () => {
