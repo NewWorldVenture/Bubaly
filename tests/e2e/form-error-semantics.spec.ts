@@ -62,6 +62,15 @@ async function axNodes(cdp: CDPSession, text: string) {
 const focusInside = (locator: Locator) => locator.evaluate((el) => el.contains(document.activeElement));
 const focusIsBody = (page: Page) => page.evaluate(() => document.activeElement === document.body || document.activeElement === null);
 const alertsReading = (page: Page, text: string) => page.getByRole('alert').filter({ hasText: text });
+/** Opens Quick capture: its floating button from lg; below lg, where there is none, its chip in the Ask Bubaly sheet the raised centre tab opens. */
+async function openQuickCapture(page: Page) {
+  const button = page.getByRole('button', { name: 'Quick capture', exact: true });
+  // The width decides, not a glance at the page: a glance taken before the
+  // shell has drawn finds no button and then waits for a tab that a large
+  // screen never shows.
+  if ((page.viewportSize()?.width ?? 0) < 1024) await page.locator('nav.fixed').getByRole('button', { name: 'Ask Bubaly', exact: true }).click();
+  await button.click();
+}
 
 test.describe('form errors: what an invalid, refused and recovered submit exposes', () => {
   test.skip(!enabled, 'Set E2E_AUTHENTICATED=1 to run against the disposable local Supabase.');
@@ -336,7 +345,7 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
           test.setTimeout(90_000);
           await signIn(page, '/dashboard/contacts');
           const capture = async (text: string) => {
-            await page.getByRole('button', { name: 'Quick capture' }).click();
+            await openQuickCapture(page);
             const dialog = page.getByRole('dialog', { name: 'Quick capture' });
             await dialog.getByRole('textbox', { name: 'Task' }).fill(text);
             await dialog.getByRole('button', { name: 'Save', exact: true }).click();
@@ -470,7 +479,7 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
             test.setTimeout(90_000);
             await signIn(page, '/dashboard/contacts');
             const capture = async (text: string) => {
-              await page.getByRole('button', { name: 'Quick capture' }).click();
+              await openQuickCapture(page);
               const dialog = page.getByRole('dialog', { name: 'Quick capture' });
               await dialog.getByRole('textbox', { name: 'Task' }).fill(text);
               await dialog.getByRole('button', { name: 'Save', exact: true }).click();
@@ -608,12 +617,16 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
 
           test('a focused Undo that takes its notice, with none left on screen, hands focus back and leaves nothing held', async ({ page }) => {
             await signIn(page, '/dashboard/contacts');
-            await page.getByRole('button', { name: 'Quick capture' }).click();
+            await openQuickCapture(page);
             const capture = page.getByRole('dialog', { name: 'Quick capture' });
             await capture.getByRole('textbox', { name: 'Task' }).fill('Probe focused undo');
             await capture.getByRole('button', { name: 'Save', exact: true }).click();
             await expect(capture).toBeHidden();
             await page.mouse.move(5, 5);
+            // Below lg Quick capture was opened from the Ask Bubaly sheet,
+            // which has closed, so the place focus comes from is put on a
+            // control that is on the page.
+            await page.getByRole('button', { name: 'Change language' }).focus();
             await markFocus(page);
             const undo = cards(page).last().getByRole('button', { name: 'Undo' });
             await undo.focus();
@@ -645,10 +658,15 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
       }
 
       // ── The toast stack and the corner buttons: the trade-off, measured ──
-      // Quick capture (components/app/quick-capture.tsx) and the AI orb
-      // (components/app/ai-orb.tsx) are fixed at the right edge: from lg at
-      // bottom 1.5rem and 6rem, right 1.5rem; below lg at bottom 5rem and 9rem
-      // (plus the safe area), right 1rem. From lg the toast stack sits at the
+      // Quick capture (components/app/quick-capture.tsx) and the Ask Bubaly
+      // orb (components/app/ai-orb.tsx) are fixed at the right edge from lg,
+      // at bottom 1.5rem and 6rem, right 1.5rem. Below lg neither is on the
+      // page since #1325: the raised Bubaly tab opens the Ask Bubaly sheet,
+      // and Quick capture is a chip inside it. So below lg these cases record
+      // what the notices cover and that no corner button is there, and the
+      // pointer, keyboard and negative-control halves run from lg only. The
+      // stack's own placement below lg is unchanged (it still stops left of
+      // the column the buttons used to sit in). From lg the toast stack sits at the
       // same edge (right 1rem), lifted to bottom 10rem, clear of the orb's top
       // at 9.5rem; below lg it sits above the tab bar, level with Quick
       // capture, and stops 4.75rem from the right edge, left of the column
@@ -670,8 +688,8 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
       // half holds whatever the placement.
       type CornerState = 'short' | 'long' | 'stacked';
       const CORNER_NAMES = {
-        en: { capture: 'Quick capture', ai: 'Ask the AI assistant', aiSheet: 'AI assistant', ask: 'Ask Bubaly' },
-        de: { capture: 'Schnellerfassung', ai: 'Den KI-Assistenten fragen', aiSheet: 'KI-Assistent', ask: 'Bubaly fragen' },
+        en: { capture: 'Quick capture', ai: 'Ask Bubaly', aiSheet: 'Ask Bubaly' },
+        de: { capture: 'Schnellerfassung', ai: 'Bubaly fragen', aiSheet: 'Bubaly fragen' },
       } as const;
       // The cards on screen (a queued notice below lg is data-queued and visually hidden).
       const TOASTS = '.pointer-events-none.fixed > [data-toast]:not([data-queued])';
@@ -698,9 +716,13 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
           if (!b.width || !b.height || getComputedStyle(el).visibility === 'hidden') continue;
           if (boxes.some((t) => t.left < b.right && t.right > b.left && t.top < b.bottom && t.bottom > b.top)) covered.add(nameOf(el));
         }
+        // The corner buttons are the two `.app-fab`s; other buttons share
+        // the orb's name (the raised tab, the sheet's title). Null when the
+        // button is not on screen, as below lg.
         const pointerAt = (name: string) => {
-          const target = Array.from(document.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === name)!;
-          const b = target.getBoundingClientRect();
+          const target = Array.from(document.querySelectorAll('button.app-fab')).find((b) => b.getAttribute('aria-label') === name);
+          const b = target?.getBoundingClientRect();
+          if (!b || !b.width || !b.height) return null;
           const hit = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
           const button = hit?.closest('button');
           const label = button ? (button.getAttribute('aria-label') || button.textContent?.trim() || '') : null;
@@ -853,15 +875,15 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
         '1440x900 short': { covered: [], capture: QC, ai: AI },
         '1440x900 long': { covered: [], capture: DE.capture, ai: DE.ai },
         '1440x900 stacked': { covered: [], capture: QC, ai: AI },
-        // Below lg the stack stops left of the corner column, so neither
-        // button is covered and each takes its own tap. KNOWN, and kept: a
+        // Below lg there is no corner button (null: nothing to tap). The
+        // stack still stops left of that column. KNOWN, and kept: a
         // long notice still reaches the language bar at the foot of this
         // short page (page content, not a corner control). Three notices are
         // a queue below lg: one card and its "+2", which at 390 cover what
         // one short notice does (with "+2" opened, see CORNER_EXPANDED).
-        '390x844 short': { covered: [], capture: QC, ai: AI },
-        '390x844 long': { covered: ['Sprache ändern'], capture: DE.capture, ai: DE.ai },
-        '390x844 stacked': { covered: [], capture: QC, ai: AI },
+        '390x844 short': { covered: [], capture: null, ai: null },
+        '390x844 long': { covered: ['Sprache ändern'], capture: null, ai: null },
+        '390x844 stacked': { covered: [], capture: null, ai: null },
         // RESIDUAL, recorded as it is, not accepted: at 360 the stack is
         // 268px wide and the long German notice wraps to 6 lines (146px; 5
         // lines, 126px, at full width; 7 lines at the 264px of a 5rem
@@ -871,9 +893,9 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
         // Three notices, queued, leave "Add First Contact" clear (it was
         // wholly under the three cards, which "+2" still opens:
         // CORNER_EXPANDED).
-        '360x780 short': { covered: ['Change language'], capture: QC, ai: AI },
-        '360x780 long': { covered: ['Ersten Kontakt hinzufügen', 'Sprache ändern'], capture: DE.capture, ai: DE.ai },
-        '360x780 stacked': { covered: ['Change language'], capture: QC, ai: AI },
+        '360x780 short': { covered: ['Change language'], capture: null, ai: null },
+        '360x780 long': { covered: ['Ersten Kontakt hinzufügen', 'Sprache ändern'], capture: null, ai: null },
+        '360x780 stacked': { covered: ['Change language'], capture: null, ai: null },
       };
       /**
        * RESIDUAL: page content still under a notice below lg, recorded as it
@@ -918,8 +940,8 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
       const CORNER_EXPANDED: Record<string, CornerRow> = {
         // "+N" above the three cards reaches the top of "Add First Contact"
         // (UNDER_NOTICE_EXPANDED); the cards alone covered only the language bar.
-        '390x844 stacked': { covered: ['Add First Contact', 'Change language'], capture: QC, ai: AI },
-        '360x780 stacked': { covered: ['Add First Contact', 'Change language'], capture: QC, ai: AI },
+        '390x844 stacked': { covered: ['Add First Contact', 'Change language'], capture: null, ai: null },
+        '360x780 stacked': { covered: ['Add First Contact', 'Change language'], capture: null, ai: null },
       };
       /** `overlap`: width x height in px (+-2), or 'whole' when the control's whole box is under one surface (184x44 on #778, 181x44 locally). */
       const UNDER_NOTICE_EXPANDED: Record<string, { control: string; centre: string; overlap: [number, number] | 'whole' }> = {
@@ -932,7 +954,7 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
         '360x780 stacked': { covered: ['Friend', 'Other', 'Phone'], intercepted: ['Friend', 'Other', 'Phone'] },
         '390x844 stacked': { covered: ['Alternate phone', 'Phone'], intercepted: ['Alternate phone', 'Phone'] },
       };
-      /** The placements this replaced, as measured on #778 (736e1ffd; 360x780 on f3988ccb with the replaced placement put back): from lg at bottom 1.5rem, below lg full width. */
+      /** The placement this replaced from lg, as measured on #778 (736e1ffd): the stack at bottom 1.5rem. The rows below lg went with the corner buttons (#1325). */
       const BEFORE: Record<string, CornerRow> = {
         '1024x768 short': { covered: [QC], capture: 'toast', ai: AI },
         '1024x768 long': { covered: [DE.ai, DE.capture], capture: 'toast', ai: 'toast' },
@@ -943,24 +965,11 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
         '1440x900 short': { covered: [QC], capture: 'toast', ai: AI },
         '1440x900 long': { covered: [DE.ai, DE.capture], capture: 'toast', ai: 'toast' },
         '1440x900 stacked': { covered: [AI, QC], capture: 'toast', ai: 'toast' },
-        '390x844 short': { covered: [QC], capture: 'toast', ai: AI },
-        '390x844 long': { covered: [DE.ai, DE.capture, 'Sprache ändern'], capture: 'toast', ai: 'toast' },
-        '390x844 stacked': { covered: [AI, 'Change language', QC], capture: 'toast', ai: 'toast' },
-        '360x780 short': { covered: ['Change language', QC], capture: 'toast', ai: AI },
-        '360x780 long': { covered: [DE.ai, DE.capture, 'Sprache ändern'], capture: 'toast', ai: 'toast' },
-        '360x780 stacked': { covered: ['Add First Contact', AI, 'Change language', QC], capture: 'toast', ai: 'toast' },
-      };
-      /**
-       * The replaced placement with the queue's "+2" opened above the three
-       * cards. #778's rows counted the cards only; where "+N" adds a control,
-       * the row here says so (elsewhere BEFORE stands).
-       */
-      const BEFORE_OPENED: Record<string, CornerRow> = {
-        // "+N" above the cards also reaches "Add First Contact".
-        '390x844 stacked': { covered: ['Add First Contact', AI, 'Change language', QC], capture: 'toast', ai: 'toast' },
       };
       /** The inline style that puts the replaced placement back on the stack, in one page only. */
-      const REPLACED_PLACEMENT = (w: number): Record<string, string> => (w >= 1024 ? { bottom: '1.5rem' } : { paddingRight: '1rem' });
+      const REPLACED_PLACEMENT: Record<string, string> = { bottom: '1.5rem' };
+      /** One of the two floating corner buttons, by name: other buttons share the orb's. */
+      const cornerButton = (page: Page, name: string) => page.locator(`button.app-fab[aria-label="${name}"]`);
 
       test.describe('the toast stack and the corner buttons', () => {
         // These cases refuse the contact write with page.route. Locally, 3 of
@@ -973,7 +982,7 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
         test.use({ serviceWorkers: 'block' });
         for (const [w, h] of CORNER_VIEWPORTS) {
           for (const state of ['short', 'long', 'stacked'] as const) {
-            test(`${w}x${h}, ${state}: what the notices cover, what a pointer hits, and the keyboard path to both corner buttons`, async ({ page }) => {
+            test(`${w}x${h}, ${state}: ${w >= 1024 ? 'what the notices cover, what a pointer hits, and the keyboard path to both corner buttons' : 'what the notices cover, with no corner button on the page'}`, async ({ page }) => {
               await page.setViewportSize({ width: w, height: h });
               const names = CORNER_NAMES[state === 'long' ? 'de' : 'en'];
               const notices = await raiseNotices(page, state);
@@ -1008,11 +1017,21 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
                 expect(Math.abs(stackBottom - (h - 160))).toBeLessThanOrEqual(1);
               }
 
+              const capture = cornerButton(page, names.capture);
+              const ai = cornerButton(page, names.ai);
+              if (w < 1024) {
+                // No corner button to cover or to reach: both are off the
+                // page, and the raised Bubaly tab, which does their job here,
+                // is on it.
+                await expect(capture).toBeHidden();
+                await expect(ai).toBeHidden();
+                await expect(page.locator('nav.fixed').getByRole('button', { name: names.ai, exact: true })).toBeVisible();
+                return;
+              }
+
               // The keyboard path, taken while the notices still show: each
               // corner button takes focus, Tab and Shift+Tab move between
               // them, and Enter opens what it names.
-              const capture = page.getByRole('button', { name: names.capture, exact: true });
-              const ai = page.getByRole('button', { name: names.ai, exact: true });
               await capture.focus();
               await expect(capture).toBeFocused();
               await page.keyboard.press('Tab');
@@ -1029,23 +1048,10 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
               await page.keyboard.press('Tab');
               await expect(ai).toBeFocused();
               await page.keyboard.press('Enter');
-              if (w >= 1024) {
-                // From lg the orb goes to the assistant page.
-                // A server-rendered navigation, given signIn's allowance.
-                await expect(page).toHaveURL(/\/dashboard\/assistant$/, { timeout: 60_000 });
-                const composer = page.getByRole('textbox', { name: names.ask });
-                // At 1024 too: the assistant page's three fixed columns left
-                // its composer 0px wide below about 1180px (recorded here on
-                // #778). From lg it is now two columns with the context under
-                // them, three from 2xl (components/assistant/workspace.tsx);
-                // tests/e2e/assistant-composer-width.spec.ts holds the widths.
-                await expect(composer).toBeVisible();
-              } else {
-                // Below lg it opens the assistant over the page.
-                const sheet = page.getByRole('dialog', { name: names.aiSheet });
-                await expect(sheet).toBeVisible();
-                await expect(sheet.getByRole('textbox', { name: names.ask })).toBeVisible();
-              }
+              // The orb opens the Ask Bubaly sheet over the page (a drawer on
+              // the right from lg), and the page stays where it was.
+              await expect(page.getByRole('dialog', { name: names.aiSheet })).toBeVisible();
+              await expect(page).toHaveURL(/\/dashboard\/contacts$/);
             });
 
             if (w < 1024) {
@@ -1123,29 +1129,28 @@ test.describe('form errors: what an invalid, refused and recovered submit expose
             // in this page only; the app's CSS is untouched), must NOT pass as
             // clear. The obstructed corner reads as it did before the fix, and
             // the clear row no longer matches.
-            test(`${w}x${h}, ${state}, replaced placement (negative control): an obstructed corner does not pass as clear`, async ({ page }) => {
-              await page.setViewportSize({ width: w, height: h });
-              const names = CORNER_NAMES[state === 'long' ? 'de' : 'en'];
-              // Below lg the three notices are a queue; the replaced placement
-              // is compared with all three on screen, "+2" opened.
-              const opened = w < 1024 && state === 'stacked';
-              const raised = await raiseNotices(page, state);
-              const notices = opened ? await expandQueue(page, 3) : raised;
-              const count = await notices.count();
-              const clearRow = (opened ? CORNER_EXPANDED : CORNER)[`${w}x${h} ${state}`];
-              expect(matchesCorner(await cornerReport(page, names), clearRow)).toBe(true);
-              await notices.first().evaluate((t, style) => { Object.assign((t.parentElement as HTMLElement).style, style); }, REPLACED_PLACEMENT(w));
-              // Hold the notices again with the pointer where they now are.
-              await notices.last().hover();
-              await expect(notices).toHaveCount(count);
-              const blocked = await cornerReport(page, names);
-              expect(blocked.covered).toContain(names.capture);
-              expect(tapped(blocked.capture), 'capture: a notice takes the tap').toBe('toast');
-              const beforeRow = (opened && BEFORE_OPENED[`${w}x${h} ${state}`]) || BEFORE[`${w}x${h} ${state}`];
-              expect(matchesCorner(blocked, beforeRow)).toBe(true);
-              expect(matchesCorner(blocked, clearRow)).toBe(false);
-              await expect(notices).toHaveCount(count);
-            });
+            // From lg only: below it there is no corner button for a notice to obstruct.
+            if (w >= 1024) {
+              test(`${w}x${h}, ${state}, replaced placement (negative control): an obstructed corner does not pass as clear`, async ({ page }) => {
+                await page.setViewportSize({ width: w, height: h });
+                const names = CORNER_NAMES[state === 'long' ? 'de' : 'en'];
+                const notices = await raiseNotices(page, state);
+                const count = await notices.count();
+                const clearRow = CORNER[`${w}x${h} ${state}`];
+                expect(matchesCorner(await cornerReport(page, names), clearRow)).toBe(true);
+                await notices.first().evaluate((t, style) => { Object.assign((t.parentElement as HTMLElement).style, style); }, REPLACED_PLACEMENT);
+                // Hold the notices again with the pointer where they now are.
+                await notices.last().hover();
+                await expect(notices).toHaveCount(count);
+                const blocked = await cornerReport(page, names);
+                expect(blocked.covered).toContain(names.capture);
+                expect(tapped(blocked.capture), 'capture: a notice takes the tap').toBe('toast');
+                const beforeRow = BEFORE[`${w}x${h} ${state}`];
+                expect(matchesCorner(blocked, beforeRow)).toBe(true);
+                expect(matchesCorner(blocked, clearRow)).toBe(false);
+                await expect(notices).toHaveCount(count);
+              });
+            }
           }
         }
       });
