@@ -42,8 +42,21 @@ export function AdminWalletClient({ stats, flags, audit }: { stats: Stats; flags
   async function toggle(flag: FlagRow) {
     if (busyKey) return;
     setBusyKey(flag.key);
-    const res = await adminToggleFeatureFlagAction(flag.key, !flag.enabled);
-    setBusyKey(null);
+    let res: Awaited<ReturnType<typeof adminToggleFeatureFlagAction>>;
+    try {
+      res = await adminToggleFeatureFlagAction(flag.key, !flag.enabled);
+    } catch {
+      // No answer is not a refusal: the flag may have been written before the
+      // answer was lost. Say so, and read the flags again so the switch shows
+      // what is saved. This used to reject out of the click with no message,
+      // and `busyKey` was never cleared: this switch stayed disabled and every
+      // other one ignored its press until a reload.
+      toastError(t('usersToolbar.noAnswer'));
+      router.refresh();
+      return;
+    } finally {
+      setBusyKey(null);
+    }
     if (!res.ok) return toastError(res.error ?? 'Could not update flag');
     success(`${flag.key} ${!flag.enabled ? 'enabled' : 'disabled'}`);
     router.refresh();
@@ -107,8 +120,11 @@ export function AdminWalletClient({ stats, flags, audit }: { stats: Stats; flags
                   </div>
                   {flag.description && <div className="mt-0.5 text-[11px] text-muted">{flag.description}</div>}
                 </div>
+                {/* One save at a time (toggle refuses a press while another is
+                    in flight), so every switch says so, not only the pressed
+                    one: the others looked live and dropped their press. */}
                 <button type="button" role="switch" aria-checked={flag.enabled} aria-label={flag.key}
-                  onClick={() => toggle(flag)} disabled={busyKey === flag.key}
+                  onClick={() => toggle(flag)} disabled={busyKey !== null}
                   className={cn('relative h-6 w-11 flex-shrink-0 rounded-full transition disabled:opacity-50',
                     flag.enabled ? (isStripe ? 'bg-amber-500' : 'bg-brand') : 'bg-elevated')}>
                   <div className={cn('absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all', flag.enabled ? 'left-[22px]' : 'left-0.5')} />

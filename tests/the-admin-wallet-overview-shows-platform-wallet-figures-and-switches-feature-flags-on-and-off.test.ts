@@ -358,6 +358,79 @@ describe('the admin wallet overview', () => {
     expect(after.props['aria-checked']).toBe(true);
   });
 
+  it('CONTROL-66F7797A4B5A while one flag is saving every switch is disabled, so no press is dropped unseen, and each is ready again once the server answers', async () => {
+    const release = holdTheServer();
+    const tree = await open();
+    const pressing = click(flagSwitch(tree, LEDGER));
+    await settle();
+
+    // One save at a time: a press on another flag is not sent while this one
+    // is in flight, so that switch says it cannot be pressed.
+    const saving = screen();
+    expect(switches(saving).map((node) => [node.props['aria-label'], node.props.disabled])).toEqual([[STRIPE, true], [GIFTS, true], [LEDGER, true]]);
+    await click(flagSwitch(saving, GIFTS));
+    expect(server.toggle.mock.calls).toEqual([[LEDGER, true]]);
+    expect(saved()).toEqual({ [STRIPE]: false, [GIFTS]: true, [LEDGER]: false });
+
+    release();
+    await pressing;
+    const after = await pageAnswers();
+    expect(switches(after).map((node) => [node.props['aria-label'], node.props.disabled])).toEqual([[STRIPE, false], [GIFTS, false], [LEDGER, false]]);
+    expect(flagSwitch(after, LEDGER).props['aria-checked']).toBe(true);
+
+    // The press that had to wait now lands.
+    await click(flagSwitch(after, GIFTS));
+    expect(server.toggle.mock.calls).toEqual([[LEDGER, true], [GIFTS, false]]);
+    expect(saved()).toEqual({ [STRIPE]: false, [GIFTS]: false, [LEDGER]: true });
+    expect(flagSwitch(await pageAnswers(), GIFTS).props['aria-checked']).toBe(false);
+  });
+
+  it('CONTROL-66F7797A4B5A a press that never reaches the server says no answer came back, and leaves every switch ready to press', async () => {
+    const tree = await open();
+    server.toggle.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await click(flagSwitch(tree, LEDGER));
+
+    expect(server.toggle.mock.calls).toEqual([[LEDGER, true]]);
+    expect(h.toasts.error).toEqual([SOURCE_MESSAGES['usersToolbar.noAnswer']]);
+    expect(h.toasts.error[0]).toBe('No answer came back, so this may or may not have gone through. Check the list before trying again.');
+    expect(h.toasts.success).toEqual([]);
+    expect(saved()).toEqual({ [STRIPE]: false, [GIFTS]: true, [LEDGER]: false });
+
+    // The flags are read again, and nothing is left disabled.
+    expect(server.refresh).toHaveBeenCalledTimes(1);
+    const after = await pageAnswers();
+    expect(switches(after).map((node) => [node.props['aria-label'], node.props.disabled])).toEqual([[STRIPE, false], [GIFTS, false], [LEDGER, false]]);
+    expect(flagSwitch(after, LEDGER).props['aria-checked']).toBe(false);
+
+    // The connection is back: this switch and another one both save.
+    await click(flagSwitch(after, LEDGER));
+    await click(flagSwitch(await pageAnswers(), GIFTS));
+    expect(server.toggle.mock.calls).toEqual([[LEDGER, true], [LEDGER, true], [GIFTS, false]]);
+    expect(saved()).toEqual({ [STRIPE]: false, [GIFTS]: false, [LEDGER]: true });
+    const settled = await pageAnswers();
+    expect(flagSwitch(settled, LEDGER).props['aria-checked']).toBe(true);
+    expect(flagSwitch(settled, GIFTS).props['aria-checked']).toBe(false);
+    expect(h.toasts.success).toHaveLength(2);
+  });
+
+  it('CONTROL-66F7797A4B5A a press that was saved but whose answer was lost does not claim a refusal: the switch shows what the page reads', async () => {
+    const tree = await open();
+    server.toggle.mockImplementationOnce(async (key, enabled) => {
+      await server.real.adminToggleFeatureFlagAction(key, enabled);
+      throw new TypeError('Failed to fetch');
+    });
+    await click(flagSwitch(tree, LEDGER));
+
+    expect(saved()).toEqual({ [STRIPE]: false, [GIFTS]: true, [LEDGER]: true });
+    expect(h.toasts.error).toEqual([SOURCE_MESSAGES['usersToolbar.noAnswer']]);
+    expect(h.toasts.success).toEqual([]);
+    expect(server.refresh).toHaveBeenCalledTimes(1);
+    const after = flagSwitch(await pageAnswers(), LEDGER);
+    expect(after.props['aria-checked']).toBe(true);
+    expect(after.props.disabled).toBe(false);
+    expect(look(after)).toEqual({ knob: 'right', track: 'brand' });
+  });
+
   it.each([
     ['a session that has not entered its two-step code', () => { server.assurance = { data: { currentLevel: 'aal1', nextLevel: 'aal2' }, error: null }; }, 'Enter your two-step code before using the admin console.'],
     ['an account that is no longer a super-admin', () => { server.superAdmin = false; }, 'Not authorized.'],
