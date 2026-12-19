@@ -78,13 +78,13 @@ function RequestRow({ request, decideFor }: { request: CareRequestView; decideFo
   return (
     <li className="space-y-3 rounded-xl border border-border p-3">
       <p className="text-sm">{t('linkedFamilies.requestLine', { asker: request.askerName, from: request.from, ref: request.subjectRef })}</p>
-      <p className="text-xs text-muted">{fmtTimeAgo(request.at)}</p>
+      <p className="text-xs text-muted" suppressHydrationWarning>{fmtTimeAgo(request.at)}</p>
       {decideFor.length === 0 ? <p className="text-xs text-muted">{t('linkedFamilies.onlyThePerson')}</p> : (
         <div className="flex flex-wrap items-end gap-2">
           {decideFor.length > 1 && (
             <Field label={t('linkedFamilies.whoIsItAbout')}>
-              {() => (
-                <Select value={subject} onChange={(e) => setSubject(e.target.value)}>
+              {(id, c) => (
+                <Select {...c} id={id} value={subject} onChange={(e) => setSubject(e.target.value)}>
                   {decideFor.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                 </Select>
               )}
@@ -147,7 +147,7 @@ function AskingSide({ linked, asking }: { linked: LinkedFamilyOption[]; asking: 
             <li key={`${a.linkId}:${a.subjectRef}`} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border p-3">
               <div className="min-w-0">
                 <p className="text-sm font-medium">{t('linkedFamilies.askingLine', { ref: a.subjectRef, from: a.from })}</p>
-                <p className="text-xs text-muted">
+                <p className="text-xs text-muted" suppressHydrationWarning>
                   {a.last
                     ? <><Badge tone={CARE_ANSWER[a.last.answer].tone}>{t(CARE_ANSWER[a.last.answer].key)}</Badge> {fmtTimeAgo(a.last.at)}</>
                     : t('linkedFamilies.waitingForYes', { ref: a.subjectRef })}
@@ -163,17 +163,17 @@ function AskingSide({ linked, asking }: { linked: LinkedFamilyOption[]; asking: 
       )}
       {linked.length === 0 ? <p className="text-sm text-muted">{t('linkedFamilies.linkFirst')}</p> : (
         <form
-          className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end"
           onSubmit={(e) => {
             e.preventDefault();
             run(() => requestCareAccessAction(linkId, ref.trim()), { success: t('linkedFamilies.askedForYes', { ref: ref.trim() }), onDone: () => setRef('') });
           }}
         >
           <Field label={t('linkedFamilies.whichFamily')}>
-            {() => <Select value={linkId} onChange={(e) => setLinkId(e.target.value)}>{linked.map((l) => <option key={l.linkId} value={l.linkId}>{l.label}</option>)}</Select>}
+            {(id, c) => <Select {...c} id={id} value={linkId} onChange={(e) => setLinkId(e.target.value)}>{linked.map((l) => <option key={l.linkId} value={l.linkId}>{l.label}</option>)}</Select>}
           </Field>
           <Field label={t('linkedFamilies.whatYouCallThemPerson')} hint={t('linkedFamilies.whatYouCallThemPersonHint')}>
-            {() => <Input value={ref} maxLength={40} onChange={(e) => setRef(e.target.value)} />}
+            {(id, c) => <Input {...c} id={id} value={ref} maxLength={40} onChange={(e) => setRef(e.target.value)} />}
           </Field>
           <Button type="submit" loading={pending} disabled={!linkId || !ref.trim()}>{t('linkedFamilies.askPermission')}</Button>
         </form>

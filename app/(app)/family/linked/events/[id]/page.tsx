@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { AppNotFound } from '@/components/app/app-not-found';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations } from '@/lib/i18n/server';
 import { PageHeader } from '@/components/app/page-header';
@@ -21,8 +21,8 @@ export default async function LinkedEventPage({ params }: { params: Promise<{ id
   const t = await getTranslations();
   const { id } = await params;
   const res = await getLinkedEventAction(id);
-  if (!res.ok && res.reason === 'invalid') notFound();
-  if (res.ok && res.kind === 'not_found') notFound();
+  if (!res.ok && res.reason === 'invalid') return <AppNotFound backHref="/family/linked/events" />;
+  if (res.ok && res.kind === 'not_found') return <AppNotFound backHref="/family/linked/events" />;
   const back = (
     <Link href="/family/linked/events" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-text hover:underline">
       <ArrowLeft className="h-4 w-4" aria-hidden /> {t('linkedFamilies.backToEvents')}

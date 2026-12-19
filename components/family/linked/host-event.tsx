@@ -186,7 +186,7 @@ export function HostEvent({ event, viewer }: { event: HostedEventView; viewer: K
           <div className="space-y-3">
             {event.state !== 'draft' && (
               <Field label={t('linkedFamilies.cancelNote')} hint={t('linkedFamilies.cancelNoteHint')}>
-                {() => <Textarea value={cancelNote} maxLength={500} onChange={(e) => setCancelNote(e.target.value)} />}
+                {(id, c) => <Textarea {...c} id={id} value={cancelNote} maxLength={500} onChange={(e) => setCancelNote(e.target.value)} />}
               </Field>
             )}
             <Button type="button" variant="danger" size="sm" disabled={!can} onClick={cancel}>{t('linkedFamilies.cancelEvent')}</Button>

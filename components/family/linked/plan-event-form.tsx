@@ -8,7 +8,7 @@ import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CalendarPlus } from 'lucide-react';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
-import { useFamilyClock } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, Input, Select, Textarea } from '@/components/ui/input';
@@ -70,10 +70,10 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
   const [gifts, setGifts] = useState('');
   const [answerWithin, setAnswerWithin] = useState(48);
 
-  const hourLabel = useMemo(() => {
-    const f = new Intl.DateTimeFormat(locale.code, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
-    return (h: number) => f.format(Date.UTC(2000, 0, 1, h % 24));
-  }, [locale.code]);
+  // An hour on the picker is a wall-clock label, not an instant, so it is drawn
+  // from a local date at that hour in the reader's language.
+  const { fmtTime } = useFormat();
+  const hourLabel = (h: number) => fmtTime(new Date(2000, 0, 1, h % 24));
   const hoursLabel = useMemo(() => {
     const f = new Intl.NumberFormat(locale.code, { style: 'unit', unit: 'hour', unitDisplay: 'long', maximumFractionDigits: 1 });
     return (min: number) => f.format(min / 60);
@@ -106,42 +106,42 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
         }}
       >
         <Field label={t('linkedFamilies.eventTitle')} required>
-          {() => <Input value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder={t('linkedFamilies.eventTitlePlaceholder')} />}
+          {(id, c) => <Input {...c} id={id} value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder={t('linkedFamilies.eventTitlePlaceholder')} />}
         </Field>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('linkedFamilies.firstDay')} error={daysError} required>
-            {() => <Input type="date" value={from} min={today} onChange={(e) => setFrom(e.target.value)} />}
+            {(id, c) => <Input {...c} id={id} type="date" value={from} min={today} onChange={(e) => setFrom(e.target.value)} />}
           </Field>
           <Field label={t('linkedFamilies.lastDay')} hint={t('linkedFamilies.daysHint', { n: MAX_DAYS })} required>
-            {() => <Input type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />}
+            {(id, c) => <Input {...c} id={id} type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />}
           </Field>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('linkedFamilies.earliestStart')} error={windowError}>
-            {() => (
-              <Select value={startHour} onChange={(e) => setStartHour(Number(e.target.value))}>
+            {(id, c) => (
+              <Select {...c} id={id} value={startHour} onChange={(e) => setStartHour(Number(e.target.value))}>
                 {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{hourLabel(h)}</option>)}
               </Select>
             )}
           </Field>
           <Field label={t('linkedFamilies.latestEnd')}>
-            {() => (
-              <Select value={endHour} onChange={(e) => setEndHour(Number(e.target.value))}>
+            {(id, c) => (
+              <Select {...c} id={id} value={endHour} onChange={(e) => setEndHour(Number(e.target.value))}>
                 {Array.from({ length: 24 }, (_, i) => i + 1).map((h) => <option key={h} value={h}>{hourLabel(h)}</option>)}
               </Select>
             )}
           </Field>
           <Field label={t('linkedFamilies.howLong')}>
-            {() => (
-              <Select value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))}>
+            {(id, c) => (
+              <Select {...c} id={id} value={durationMin} onChange={(e) => setDurationMin(Number(e.target.value))}>
                 {DURATIONS.map((m) => <option key={m} value={m}>{hoursLabel(m)}</option>)}
               </Select>
             )}
           </Field>
         </div>
         <Field label={t('linkedFamilies.whoIsItFor')}>
-          {() => (
-            <Select value={audience} onChange={(e) => setAudience(e.target.value as InviteAudience)}>
+          {(id, c) => (
+            <Select {...c} id={id} value={audience} onChange={(e) => setAudience(e.target.value as InviteAudience)}>
               {AUDIENCES.map((a) => <option key={a.value} value={a.value}>{t(a.key)}</option>)}
             </Select>
           )}
@@ -161,19 +161,19 @@ export function PlanEventForm({ linked }: { linked: LinkedFamilyOption[] }) {
           </div>
         </fieldset>
         <Field label={t('linkedFamilies.noteForGuests')} hint={t('linkedFamilies.noteForGuestsHint')}>
-          {() => <Textarea value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
+          {(id, c) => <Textarea {...c} id={id} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
         </Field>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('linkedFamilies.potluckList')} hint={t('linkedFamilies.onePerLine')}>
-            {() => <Textarea value={potluck} onChange={(e) => setPotluck(e.target.value)} />}
+            {(id, c) => <Textarea {...c} id={id} value={potluck} onChange={(e) => setPotluck(e.target.value)} />}
           </Field>
           <Field label={t('linkedFamilies.wishList')} hint={t('linkedFamilies.wishListHint')}>
-            {() => <Textarea value={gifts} onChange={(e) => setGifts(e.target.value)} />}
+            {(id, c) => <Textarea {...c} id={id} value={gifts} onChange={(e) => setGifts(e.target.value)} />}
           </Field>
         </div>
         <Field label={t('linkedFamilies.answerWithin')}>
-          {() => (
-            <Select value={answerWithin} onChange={(e) => setAnswerWithin(Number(e.target.value))}>
+          {(id, c) => (
+            <Select {...c} id={id} value={answerWithin} onChange={(e) => setAnswerWithin(Number(e.target.value))}>
               {ANSWER_WITHIN.map((h) => <option key={h} value={h}>{hoursLabel(h * 60)}</option>)}
             </Select>
           )}

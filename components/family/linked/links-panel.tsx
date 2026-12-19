@@ -76,7 +76,7 @@ function MakeCode() {
           }}
         >
           <Field label={t('linkedFamilies.whatYouCallThem')} hint={t('linkedFamilies.whatYouCallThemHint')} required>
-            {() => <Input value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder={t('linkedFamilies.labelPlaceholder')} />}
+            {(id, c) => <Input {...c} id={id} value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder={t('linkedFamilies.labelPlaceholder')} />}
           </Field>
           <Button type="submit" loading={pending} disabled={!label.trim()}>{t('linkedFamilies.makeCode')}</Button>
         </form>
@@ -110,10 +110,10 @@ function EnterCode() {
         }}
       >
         <Field label={t('linkedFamilies.code')} required>
-          {() => <Input value={code} maxLength={40} autoComplete="off" spellCheck={false} className="font-mono uppercase" onChange={(e) => setCode(e.target.value)} placeholder="BUB-XXXX-XXXX-XXXX" />}
+          {(id, c) => <Input {...c} id={id} value={code} maxLength={40} autoComplete="off" spellCheck={false} className="font-mono uppercase" onChange={(e) => setCode(e.target.value)} placeholder="BUB-XXXX-XXXX-XXXX" />}
         </Field>
         <Field label={t('linkedFamilies.whatYouCallThem')} required>
-          {() => <Input value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder={t('linkedFamilies.labelPlaceholderOther')} />}
+          {(id, c) => <Input {...c} id={id} value={label} maxLength={60} onChange={(e) => setLabel(e.target.value)} placeholder={t('linkedFamilies.labelPlaceholderOther')} />}
         </Field>
         <Button type="submit" loading={pending} disabled={!code.trim() || !label.trim()}>{t('linkedFamilies.linkFamilies')}</Button>
       </form>

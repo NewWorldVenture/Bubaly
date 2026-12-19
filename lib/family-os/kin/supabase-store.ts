@@ -413,8 +413,9 @@ export class SupabaseKinStore implements KinStore {
     const had = new Set(existingGuests.map((g) => str(g.id)));
     const gone = [...had].filter((id) => !kept.has(id));
     if (gone.length > 0) {
-      must(await this.db.from(OUTSIDE).delete().eq('event_id', event.id).eq('host_family_id', event.hostFamilyId).in('id', gone),
-        'remove a guest from the event');
+      // Reads back what it removed; a row another save already removed is the state we want.
+      rows(await this.db.from(OUTSIDE).delete().eq('event_id', event.id).eq('host_family_id', event.hostFamilyId).in('id', gone)
+        .select('id'), 'remove a guest from the event');
     }
     for (const guest of event.outsideGuests) {
       const row = outsideGuestRow(event, guest);
@@ -437,8 +438,8 @@ export class SupabaseKinStore implements KinStore {
     const wanted = new Map(event.extras.gifts.filter((g) => g.claimedByFamilyId).map((g) => [g.id, g.claimedByFamilyId as string]));
     const stale = existingClaims.filter((c) => wanted.get(str(c.item_id)) !== str(c.claimed_by_family_id)).map((c) => str(c.item_id));
     if (stale.length > 0) {
-      must(await this.db.from(GIFTS).delete().eq('event_id', event.id).eq('host_family_id', event.hostFamilyId).in('item_id', stale),
-        'release a gift claim');
+      rows(await this.db.from(GIFTS).delete().eq('event_id', event.id).eq('host_family_id', event.hostFamilyId).in('item_id', stale)
+        .select('item_id'), 'release a gift claim');
     }
     const standing = new Set(existingClaims.filter((c) => !stale.includes(str(c.item_id))).map((c) => str(c.item_id)));
     const fresh = [...wanted].filter(([itemId]) => !standing.has(itemId)).map(([itemId, claimer]) => ({

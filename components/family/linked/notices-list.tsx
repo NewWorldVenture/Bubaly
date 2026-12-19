@@ -24,7 +24,7 @@ export function NoticesList({ notices }: { notices: NoticeView[] }) {
             {notices.map((n) => (
               <li key={n.id} className="space-y-0.5 p-3">
                 <p className="whitespace-pre-line text-sm">{n.body}</p>
-                <p className="text-xs text-muted"><time dateTime={n.at}>{fmtTimeAgo(n.at)}</time></p>
+                <p className="text-xs text-muted"><time dateTime={n.at} suppressHydrationWarning>{fmtTimeAgo(n.at)}</time></p>
               </li>
             ))}
           </ul>

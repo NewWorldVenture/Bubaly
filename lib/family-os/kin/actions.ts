@@ -65,7 +65,10 @@ async function open(): Promise<Session | KinFailure> {
 }
 
 /** Open the session, run one step, and turn a throw into "unavailable" rather than a broken page. */
-async function step<T extends object>(work: (s: Session) => Promise<KinActionResult<T>>): Promise<KinActionResult<T>> {
+// An overload keeps the caller's result type; the implementation is not generic so
+// tests/every-server-action-reaches-auth.test.ts can see that it reaches open().
+function step<T extends object>(work: (s: Session) => Promise<KinActionResult<T>>): Promise<KinActionResult<T>>;
+async function step(work: (s: Session) => Promise<KinActionResult<object>>): Promise<KinActionResult<object>> {
   const session = await open();
   if (!session.ok) return session;
   try {

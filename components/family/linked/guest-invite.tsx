@@ -128,18 +128,18 @@ function RsvpForm({ invite, members, canAct }: { invite: InviteView; members: Ki
             </fieldset>
           )}
           <Field label={t('linkedFamilies.noteToHost')} hint={t('linkedFamilies.noteToHostHint')}>
-            {() => <Textarea value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
+            {(id, c) => <Textarea {...c} id={id} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
           </Field>
           {coming && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Field label={t('linkedFamilies.seatsWeCanOffer')}>
-                {() => <Select value={offerSeats} onChange={(e) => setOfferSeats(Number(e.target.value))}>{SEATS.map((n) => <option key={n} value={n}>{n}</option>)}</Select>}
+                {(id, c) => <Select {...c} id={id} value={offerSeats} onChange={(e) => setOfferSeats(Number(e.target.value))}>{SEATS.map((n) => <option key={n} value={n}>{n}</option>)}</Select>}
               </Field>
               <Field label={t('linkedFamilies.seatsWeNeed')}>
-                {() => <Select value={needSeats} onChange={(e) => setNeedSeats(Number(e.target.value))}>{SEATS.map((n) => <option key={n} value={n}>{n}</option>)}</Select>}
+                {(id, c) => <Select {...c} id={id} value={needSeats} onChange={(e) => setNeedSeats(Number(e.target.value))}>{SEATS.map((n) => <option key={n} value={n}>{n}</option>)}</Select>}
               </Field>
               <Field label={t('linkedFamilies.roughArea')} hint={t('linkedFamilies.roughAreaHint')}>
-                {() => <Input value={area} maxLength={40} onChange={(e) => setArea(e.target.value)} />}
+                {(id, c) => <Input {...c} id={id} value={area} maxLength={40} onChange={(e) => setArea(e.target.value)} />}
               </Field>
             </div>
           )}
