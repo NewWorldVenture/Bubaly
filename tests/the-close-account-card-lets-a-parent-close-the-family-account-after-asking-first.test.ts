@@ -141,4 +141,21 @@ describe('the close-account card on the billing page', () => {
     expect(mocks.reload).not.toHaveBeenCalled();
     expect(h.toasts.success).toEqual([]);
   });
+
+  it('the Close my account button says the account could not be closed when the request itself fails, and can be pressed again', async () => {
+    mocks.closeAccountAction.mockRejectedValue(new TypeError('Failed to fetch'));
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      await click(closeButton());
+    } finally {
+      logged.mockRestore();
+    }
+    expect(h.toasts.error).toEqual(['Could not close the account.']);
+    expect(h.toasts.success).toEqual([]);
+    expect(mocks.reload).not.toHaveBeenCalled();
+    const again = closeButton();
+    expect(again.props.disabled).toBe(false);
+    expect(again.props['aria-busy']).toBe(false);
+    expect(text(again)).toBe('Close my account');
+  });
 });
