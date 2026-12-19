@@ -26,7 +26,7 @@ import {
   type AITask,
   type ModelCapabilities,
 } from '@/lib/ai/models';
-import { OpenAIProvider, type AIProvider, withCompleteRetry } from '@/lib/ai/provider';
+import { BubalyBotProvider, type AIProvider, withCompleteRetry } from '@/lib/ai/provider';
 import { isProviderStubEnabled, scriptedProvider } from '@/lib/ai/provider-stub';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
@@ -139,16 +139,16 @@ export async function resolveModelForTaskFromSettings(task: AITask): Promise<Mod
 }
 
 /**
- * The provider every task-aware call site should use. The API key still comes
- * from the single admin setting (or `OPENAI_API_KEY`); only the model varies.
+ * The provider every task-aware call site should use. Bubaly_Bot answers every
+ * task (no OpenAI since 2026-12-18); the stored settings are still read so a
+ * caller that asked to fail closed on an unreadable settings row still does.
  */
 export async function resolveProviderForTask(task: AITask, options: ConfigReadOptions = {}): Promise<AIProvider> {
   // CI and e2e runs script the model (lib/ai/provider-stub.ts). The guard
   // inside `isProviderStubEnabled` is what keeps this out of production.
   if (isProviderStubEnabled()) return scriptedProvider();
-  const stored = await readStoredConfig(options);
-  const { model } = resolveModelForTask(task, { configured: stored.models?.[task] ?? null });
+  await readStoredConfig(options);
   // withCompleteRetry, NOT around scriptedProvider() above: the stub is what CI
   // and e2e script, and wrapping it would put a retry loop around assertions.
-  return withCompleteRetry(new OpenAIProvider(model, stored.openaiKey || process.env.OPENAI_API_KEY || ''));
+  return withCompleteRetry(new BubalyBotProvider());
 }

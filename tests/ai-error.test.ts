@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { OpenAIProvider, describeAIError } from '@/lib/ai/provider';
+import { BubalyBotProvider, describeAIError } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -53,17 +54,17 @@ describe('describeAIError classification', () => {
   });
 });
 
-describe('OpenAIProvider surfaces concise, classifiable errors', () => {
+describe('BubalyBotProvider surfaces concise, classifiable errors', () => {
   it('throws an error carrying the status + parsed message on a non-OK response', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(errResponse(429, { error: { message: 'You exceeded your current quota', type: 'insufficient_quota' } })));
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     await expect(provider.complete({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [] }))
       .rejects.toThrow(/429.*quota/i);
   });
 
   it('classifies that thrown error as quota end-to-end', async () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(errResponse(429, { error: { message: 'You exceeded your current quota', type: 'insufficient_quota' } })));
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     try {
       await provider.runTools({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [] });
       throw new Error('should have thrown');

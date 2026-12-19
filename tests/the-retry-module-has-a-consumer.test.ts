@@ -104,12 +104,12 @@ describe('every real provider is wrapped, and the stub is not', () => {
   // Source-level, because these are construction sites rather than behaviour.
   // Without this the delegate can be removed one site at a time and every
   // behavioural test above still passes.
-  it('wraps all three OpenAIProvider construction sites', () => {
+  it('wraps all three BubalyBotProvider construction sites', () => {
     for (const file of ['lib/ai/provider.ts', 'lib/ai/routing.ts']) {
       const src = readFileSync(file, 'utf8');
-      const built = [...src.matchAll(/new OpenAIProvider\(/g)].length;
-      const wrapped = [...src.matchAll(/withCompleteRetry\(\s*new OpenAIProvider\(/g)].length;
-      expect(wrapped, `${file}: every OpenAIProvider must be wrapped`).toBe(built);
+      const built = [...src.matchAll(/new BubalyBotProvider\(/g)].length;
+      const wrapped = [...src.matchAll(/withCompleteRetry\(\s*new BubalyBotProvider\(/g)].length;
+      expect(wrapped, `${file}: every BubalyBotProvider must be wrapped`).toBe(built);
     }
   });
 

@@ -151,7 +151,7 @@ export default async function GuardianSettingsPage() {
             { key: 'TWILIO_ACCOUNT_SID', set: !!process.env.TWILIO_ACCOUNT_SID },
             { key: 'TWILIO_AUTH_TOKEN', set: !!process.env.TWILIO_AUTH_TOKEN },
             { key: 'TWILIO_PHONE_NUMBER', set: !!process.env.TWILIO_PHONE_NUMBER },
-            { key: 'ANTHROPIC_API_KEY or OPENAI_API_KEY', set: !!(process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY) },
+            { key: 'BOT_RUNTIME_ORIGIN (Bubaly_Bot AI)', set: !!(process.env.BOT_RUNTIME_ORIGIN && process.env.BOT_RUNTIME_KEY_ID && process.env.BOT_RUNTIME_PRIVATE_KEY) },
           ].map((item) => (
             <div key={item.key} className="flex items-center gap-2 text-xs">
               <span className={item.set ? 'text-emerald-400' : 'text-red-400'}>{item.set ? '✓' : '✗'}</span>

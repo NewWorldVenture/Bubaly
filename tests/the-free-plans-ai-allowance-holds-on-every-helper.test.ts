@@ -46,6 +46,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const FAMILY = '00000000-0000-4000-8000-0000000f1801';
 const USER = '00000000-0000-4000-8000-0000000f1811';
@@ -360,7 +361,7 @@ describe('N18, its siblings 3: the AI review of a child’s chore proof', () => 
   };
 
   beforeEach(() => {
-    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    stubBubalyBotEnv();
     seedChore(db);
   });
 

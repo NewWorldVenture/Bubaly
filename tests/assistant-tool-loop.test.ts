@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { OpenAIProvider, type ToolSpec } from '@/lib/ai/provider';
+import { BubalyBotProvider, type ToolSpec } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 function jsonResponse(body: unknown) {
   return Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as Response);
@@ -7,7 +8,7 @@ function jsonResponse(body: unknown) {
 
 afterEach(() => { vi.restoreAllMocks(); });
 
-describe('OpenAIProvider.runTools — agentic tool loop', () => {
+describe('BubalyBotProvider.runTools — agentic tool loop', () => {
   it('executes a requested tool, feeds the result back, and returns the final reply', async () => {
     const fetchMock = vi.fn()
       // Round 1: model asks to call add_note
@@ -28,7 +29,7 @@ describe('OpenAIProvider.runTools — agentic tool loop', () => {
       execute: async (args) => { executed.push(args); return { ok: true, summary: 'Saved a note.' }; },
     }];
 
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const result = await provider.runTools({ system: 'sys', messages: [{ role: 'user', content: 'note: buy milk' }], tools });
 
     expect(executed).toEqual([{ body: 'Buy milk' }]);          // tool actually ran with parsed args
@@ -43,7 +44,7 @@ describe('OpenAIProvider.runTools — agentic tool loop', () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(jsonResponse({
       choices: [{ message: { content: 'Your week looks light.' } }],
     })));
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const result = await provider.runTools({ system: 'sys', messages: [{ role: 'user', content: 'how is my week?' }], tools: [] });
     expect(result.text).toBe('Your week looks light.');
     expect(result.actions).toEqual([]);
@@ -58,7 +59,7 @@ describe('OpenAIProvider.runTools — agentic tool loop', () => {
       name: 'add_note', description: 'x', input_schema: { type: 'object' },
       execute: async () => { throw new Error('db down'); },
     }];
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const result = await provider.runTools({ system: 's', messages: [{ role: 'user', content: 'x' }], tools });
     expect(result.actions[0].result).toEqual({ ok: false, error: 'That assistant action could not be completed. Please try again.' });
   });

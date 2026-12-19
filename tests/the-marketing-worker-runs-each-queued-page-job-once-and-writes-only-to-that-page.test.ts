@@ -36,6 +36,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, withFaults, type InMemorySupabase, type Row } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 const h = vi.hoisted(() => ({
   db: null as unknown,
@@ -190,7 +191,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(NOW));
   vi.stubEnv('CRON_SECRET', SECRET);
-  vi.stubEnv('OPENAI_API_KEY', 'sk-test-not-real');
+  stubBubalyBotEnv();
   vi.stubGlobal('fetch', fetchStub);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   db = freshDb();

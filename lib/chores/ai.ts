@@ -4,7 +4,7 @@
 // "parent_review_required" (never an automatic rejection), so a kid is never
 // penalised by an AI outage.
 import 'server-only';
-import { freeGatewayActive } from '@/lib/ai/free-gateway';
+import { isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import { describeAIError, getProvider, type AIImage, type AIProvider } from '@/lib/ai/provider';
 import { withAiRequest } from '@/lib/ai/observability';
 import type { ServiceScope } from '@/lib/services/types';
@@ -39,9 +39,8 @@ export type ValidateInput = {
 };
 
 function aiConfigured(): boolean {
-  // On Vercel the free AI Gateway answers (lib/ai/free-gateway.ts); elsewhere
-  // chore validation uses the env-configured OpenAI key.
-  return freeGatewayActive() || !!process.env.OPENAI_API_KEY;
+  // Bubaly_Bot answers every AI call (lib/ai/bubaly-bot-chat.ts).
+  return isBubalyBotConfigured();
 }
 
 /** A safe, honest fallback used whenever the model can't be reached. */

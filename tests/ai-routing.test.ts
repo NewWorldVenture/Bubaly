@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkModelForTask, resolveModelForTask, taskEnvVar } from '@/lib/ai/routing';
 import { AI_TASKS, DEFAULT_TASK_MODELS, modelCapabilities } from '@/lib/ai/models';
-import { OpenAIProvider } from '@/lib/ai/provider';
+import { BubalyBotProvider } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -82,7 +83,7 @@ describe('request body shape per model family', () => {
   async function bodyFor(model: string) {
     const fetchMock = vi.fn().mockReturnValue(jsonResponse({ choices: [{ message: { content: '{}' } }] }));
     vi.stubGlobal('fetch', fetchMock);
-    await new OpenAIProvider(model, 'test-key').complete({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [], maxTokens: 256 });
+    await new BubalyBotProvider(model, fetchChatTransport).complete({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [], maxTokens: 256 });
     return JSON.parse(String((fetchMock.mock.calls[0][1] as RequestInit).body)) as Record<string, unknown>;
   }
 
@@ -96,7 +97,7 @@ describe('request body shape per model family', () => {
   it('sends a strict json_schema response_format on the structured path', async () => {
     const fetchMock = vi.fn().mockReturnValue(jsonResponse({ choices: [{ message: { content: '{"a":1}' } }] }));
     vi.stubGlobal('fetch', fetchMock);
-    await new OpenAIProvider('gpt-4.1', 'test-key').structuredCompletion({
+    await new BubalyBotProvider('gpt-4.1', fetchChatTransport).structuredCompletion({
       system: 's', messages: [{ role: 'user', content: 'hi' }],
       schemaName: 'family_plan', jsonSchema: { type: 'object', properties: {}, required: [], additionalProperties: false },
     });
@@ -110,7 +111,7 @@ describe('request body shape per model family', () => {
   it('refuses to silently degrade when the model cannot do json_schema', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(new OpenAIProvider('gpt-3.5-turbo', 'test-key').structuredCompletion({
+    await expect(new BubalyBotProvider('gpt-3.5-turbo', fetchChatTransport).structuredCompletion({
       system: 's', messages: [], schemaName: 'x', jsonSchema: { type: 'object' },
     })).rejects.toThrow(/does not support strict json_schema/);
     expect(fetchMock).not.toHaveBeenCalled();

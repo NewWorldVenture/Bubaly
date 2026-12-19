@@ -6,6 +6,7 @@ import { superAdminGate } from '@/lib/auth/super-admin-gate';
 import { createServiceClient } from '@/lib/supabase/server';
 import { readAIConfig, setAIConfig } from '@/lib/ai/settings';
 import { providerFromConfig, describeAIError } from '@/lib/ai/provider';
+import { isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import { isProviderStubEnabled, scriptedProvider } from '@/lib/ai/provider-stub';
 import { describeActionError } from '@/lib/supabase/errors';
 import { logAudit } from '@/lib/server/audit';
@@ -69,8 +70,10 @@ export async function testAIConnectionAction(): Promise<TestAIResult> {
     return { ok: false, code: 'unavailable', message: t('adminAi.couldNotLoadAiEngineSettings'), detail: '' };
   }
   const stubbed = isProviderStubEnabled();
-  if (!stubbed && !config.openaiKey) {
-    return { ok: false, code: 'unconfigured', message: 'No OpenAI key configured. Add one above and save, then test again.', detail: '' };
+  // Every AI call goes to Bubaly_Bot (no OpenAI since 2026-12-18): the test
+  // asks the bot, and needs the bot bridge settings rather than a key.
+  if (!stubbed && !isBubalyBotConfigured()) {
+    return { ok: false, code: 'unconfigured', message: 'The Bubaly_Bot bridge is not set up (BOT_RUNTIME_ORIGIN, BOT_RUNTIME_KEY_ID and BOT_RUNTIME_PRIVATE_KEY in Vercel).', detail: '' };
   }
 
   try {
@@ -80,7 +83,7 @@ export async function testAIConnectionAction(): Promise<TestAIResult> {
       system: 'You are a connection test. Reply with exactly: OK',
       messages: [{ role: 'user', content: 'ping' }],
       tools: [],
-      maxTokens: 5,
+      maxTokens: 16,
     });
     const latencyMs = Date.now() - startedAt;
     const reply = completion.text.trim() || '(empty reply)';

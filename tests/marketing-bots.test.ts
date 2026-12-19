@@ -198,20 +198,13 @@ describe('the daily cron is wired and gated', () => {
   });
 });
 
-describe('the model route needs no key on Vercel and never picks a paid model', () => {
+describe('the marketing bots ask Bubaly_Bot, never OpenAI or another route', () => {
   const client = readFileSync('lib/marketing-bots/openrouter.ts', 'utf8');
-  it('uses OpenRouter free models when the key is set, else the gateway with the deployment identity', () => {
-    expect(client).toContain("'https://openrouter.ai/api/v1/chat/completions'");
-    expect(client).toContain("'https://ai-gateway.vercel.sh/v1/chat/completions'");
-    expect(client).toContain("from '@/lib/ai/free-gateway'");
-    expect(readFileSync('lib/ai/free-gateway.ts', 'utf8')).toContain("'x-vercel-oidc-token'");
-    expect(client).toContain('if (!isFreeModel(model)) return null;');
+  it('sends every model call through the Bubaly_Bot bridge', () => {
+    expect(client).toContain("from '@/lib/ai/bubaly-bot-chat'");
+    expect(client).toContain('askBubalyBot(');
   });
-  it('pins the gateway to one low-cost model that an admin cannot change', () => {
-    expect(client).toMatch(/export const GATEWAY_MODEL = 'google\/gemini-2\.5-flash-lite';/);
-    expect(client).toContain('model: GATEWAY_MODEL,');
-  });
-  it('never falls back to the paid OpenAI key', () => {
-    expect(client).not.toMatch(/OPENAI_API_KEY|api\.openai\.com/);
+  it('calls no model API directly', () => {
+    expect(client).not.toMatch(/OPENAI_API_KEY|api\.openai\.com|openrouter\.ai\/api|ai-gateway\.vercel\.sh/);
   });
 });

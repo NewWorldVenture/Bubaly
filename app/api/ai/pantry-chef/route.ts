@@ -1,4 +1,3 @@
-import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import { NextRequest, NextResponse } from 'next/server';
 import { getTranslations } from '@/lib/i18n/server';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
@@ -156,81 +155,10 @@ export async function POST(req: NextRequest) {
     if (!IMAGE_TYPES.includes(mediaType)) return NextResponse.json({ error: t('pantryChef.uploadAPhotoJpgPng') }, { status: 400 });
     if (data.length > 8_000_000) return NextResponse.json({ error: t('pantryChef.photoIsTooLarge5') }, { status: 400 });
 
-    // A model call: it counts against the family's monthly AI allowance and is
-    // recorded as an ai_requests row like every other one.
-    const access = await assertAIAccess(ctx, { db: supabase, now, featureKey: FRIDGE_CHEF_FEATURE_KEY, label: t('pantryChef.fridgeChef') });
-    if (!access.ok) return accessDeniedResponse(access, t);
-
-    // Read the family's allergies with the service client so the safety filter
-    // works for every member (medical_profiles is manager-gated to clients); the
-    // raw profiles are never returned — only the normalised terms drive the
-    // prompt + the allergenConflict flag.
-    const service = createServiceClient();
-    const { data: profiles, error: profilesError } = await service
-      .from('medical_profiles')
-      .select('allergies')
-      .eq('family_id', familyId);
-    // `?? []` on THIS read is not a degradation, it is the safety filter
-    // switching itself off. `allergies` is both what `buildPantryChefPrompt`
-    // tells the model to avoid and what `annotateAllergens` flags the returned
-    // recipes against, so an empty list means the photo is answered with no
-    // allergy constraint and no allergen warning — and the response says
-    // `allergiesConsidered: 0`, which is exactly what a family with none on
-    // file sees. A household whose child has a peanut allergy would have been
-    // shown peanut recipes, unflagged, and told nothing had gone wrong.
-    if (profilesError) {
-      console.error('[ai/pantry-chef] allergy read failed', profilesError);
-      return NextResponse.json({ error: t('pantryChef.fridgeChefIsUnavailableRight') }, { status: 503 });
-    }
-    const allergies = normalizeAllergies(...(profiles ?? []).map((p) => p.allergies as string | null));
-
-
-    const aiConfig = await getAIConfig(service);
-    const configuredModel = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
-    const target = openAIChatTarget(aiConfig.openaiKey ?? process.env.OPENAI_API_KEY, configuredModel);
-    if (!target) {
-      return NextResponse.json({ error: t('pantryChef.fridgeChefNeedsAnOpenai') }, { status: 503 });
-    }
-    const model = target.model;
-
-    const prompt = buildPantryChefPrompt(allergies, now, ctx.active.family.timezone || 'UTC');
-    return await withAiRequest(scopeFromUserContext(ctx, supabase), { feature: 'kitchen.fridge_chef', text: t('pantryChef.fridgeChefPhoto') }, async (obs) => {
-      const aiRes = await fetchWithDeadline(target.url, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
-        body: JSON.stringify({
-          model,
-          max_tokens: 1500,
-          messages: [{
-            role: 'user',
-            content: [
-              { type: 'text', text: prompt },
-              { type: 'image_url', image_url: { url: `data:${mediaType};base64,${data}` } },
-            ],
-          }],
-        }),
-      }, 60_000);
-      if (!aiRes.ok) {
-        const bounded = await readBoundedResponseText(aiRes, 64 * 1024);
-        console.error('[ai/pantry-chef] OpenAI error', aiRes.status, bounded.ok ? bounded.text : '[provider error response exceeded 64 KiB]');
-        obs.failed(new Error(`OpenAI error ${aiRes.status}`));
-        return NextResponse.json({ error: t('pantryChef.couldNotReadThatPhoto') }, { status: 502 });
-      }
-      const aiJson = await readBoundedResponseJson<{ choices?: Array<{ message?: { content?: string } }> }>(aiRes, 1024 * 1024);
-      obs.used(model);
-      // A reply with no content, prose, a refusal or an array cut off at the
-      // token limit is not "no food in the photo". It answered 200 with no
-      // recipes, the screen said "No food spotted", and the request was
-      // recorded as completed. Only a JSON `[]` from the model is that answer.
-      const parsed = readPantryRecipes(aiJson.choices?.[0]?.message?.content ?? '');
-      if (!parsed) {
-        obs.failed(new Error('The Fridge Chef reply did not parse.'));
-        return NextResponse.json({ error: t('pantryChef.couldNotReadThatPhoto') }, { status: 502 });
-      }
-      const recipes = annotateAllergens(parsed, allergies);
-
-      return NextResponse.json({ recipes, allergiesConsidered: allergies.length });
-    });
+    // Reading a photo needs a model that can see it. Every AI call goes to
+    // Bubaly_Bot now (no OpenAI since 2026-12-18) and its engine reads text
+    // only, so Fridge Chef is switched off and says so plainly.
+    return NextResponse.json({ error: t('pantryChef.fridgeChefNeedsAnOpenai') }, { status: 503 });
   } catch (error) {
     console.error('[ai/pantry-chef] request failed', error);
     return NextResponse.json({ error: t('pantryChef.fridgeChefIsUnavailableRight') }, { status: 500 });

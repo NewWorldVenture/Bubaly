@@ -1,7 +1,7 @@
 // lib/guardian/message-classify-ai.ts — what an inbound text or email is about.
 //
-// Server-only, for the same reason as scam-ai.ts: it dynamically imports the
-// Anthropic SDK. Same vendors, same model, same hardening as scam-ai.ts:
+// Server-only. It asks Bubaly_Bot, like every AI call bubaly.com makes (no
+// OpenAI since 2026-12-18), with the same hardening as scam-ai.ts:
 //   - the instructions sit in the system role;
 //   - the message (subject and body) is ATTACKER-CONTROLLED, so it is wrapped
 //     in a random-nonce fence and the model is told to treat it as data, with
@@ -14,8 +14,7 @@
 // pays or connects anything by itself.
 
 import { randomBytes } from 'node:crypto';
-import { readBoundedResponseJson } from '@/lib/server/bounded-response-body';
-import { fetchWithDeadline } from '@/lib/server/fetch-with-deadline';
+import { askBubalyBot, isBubalyBotConfigured } from '@/lib/ai/bubaly-bot-chat';
 import { PARENT_MATTERS, SCREENING_INTENTS, type MemberStage } from './handoff';
 import { parseMessageClassification, type MessageChannel, type MessageClassification } from './message-screen';
 
@@ -48,8 +47,7 @@ export type MessageToClassify = {
  */
 export async function classifyInboundMessageWithAI(message: MessageToClassify, signal?: AbortSignal): Promise<MessageClassification | null> {
   signal?.throwIfAborted();
-  const apiKey = process.env.ANTHROPIC_API_KEY || process.env.OPENAI_API_KEY;
-  if (!apiKey) return null;
+  if (!isBubalyBotConfigured()) return null;
 
   const nonce = randomBytes(9).toString('base64url');
   const kind = message.channel === 'email' ? 'email' : 'text message';
@@ -69,38 +67,14 @@ export async function classifyInboundMessageWithAI(message: MessageToClassify, s
     `urgency "emergency" only for a real, immediate danger to someone's safety.`;
 
   try {
-    let responseText = '';
-    if (process.env.ANTHROPIC_API_KEY) {
-      const Anthropic = (await import('@anthropic-ai/sdk')).default;
-      signal?.throwIfAborted();
-      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-      const msg = await client.messages.create({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 256,
-        system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: userContent }],
-      }, { signal });
-      responseText = msg.content[0]?.type === 'text' ? msg.content[0].text : '';
-    } else {
-      const res = await fetchWithDeadline('https://api.openai.com/v1/chat/completions', {
-        method: 'POST',
-        signal,
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: 'gpt-4o-mini',
-          max_tokens: 256,
-          response_format: { type: 'json_object' },
-          messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: userContent },
-          ],
-        }),
-      }, 30_000);
-      if (res.ok) {
-        const data = await readBoundedResponseJson<{ choices?: Array<{ message?: { content?: string } }> }>(res, 256 * 1024);
-        responseText = data.choices?.[0]?.message?.content ?? '';
-      }
-    }
+    const answer = await askBubalyBot({
+      purpose: 'guardian.message-classify',
+      system: SYSTEM_PROMPT,
+      prompt: userContent,
+      maxTokens: 256,
+      signal,
+    });
+    const responseText = answer.text;
     signal?.throwIfAborted();
     return parseMessageClassification(responseText);
   } catch {

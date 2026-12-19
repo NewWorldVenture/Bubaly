@@ -6,7 +6,8 @@ import {
   RetryAbortedError,
   withBackoff,
 } from '@/lib/ai/retry';
-import { OpenAIProvider, STREAM_INTERRUPTED_AFTER_ACTIONS, type StreamEvent, type ToolSpec } from '@/lib/ai/provider';
+import { BubalyBotProvider, STREAM_INTERRUPTED_AFTER_ACTIONS, type StreamEvent, type ToolSpec } from '@/lib/ai/provider';
+import { fetchChatTransport } from './helpers/fetch-chat-transport';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -147,7 +148,7 @@ describe('runToolsStream never lets a broken stream re-run executed tools', () =
       } as unknown as Response));
     vi.stubGlobal('fetch', fetchMock);
 
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'note hi' }], tools }));
 
     expect(executions).toBe(1);                                   // the write happened exactly once
@@ -167,7 +168,7 @@ describe('runToolsStream never lets a broken stream re-run executed tools', () =
       .mockReturnValueOnce(Promise.reject(new Error('fetch failed')));
     vi.stubGlobal('fetch', fetchMock);
 
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     const events = await collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'note hi' }], tools }));
 
     const text = events.filter((e) => e.type === 'delta').map((e) => (e as { text: string }).text).join('');
@@ -181,7 +182,7 @@ describe('runToolsStream never lets a broken stream re-run executed tools', () =
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const fetchMock = vi.fn().mockReturnValueOnce(sseResponse([], 0));
     vi.stubGlobal('fetch', fetchMock);
-    const provider = new OpenAIProvider('gpt-4o', 'test-key');
+    const provider = new BubalyBotProvider('gpt-4o', fetchChatTransport);
     // Nothing was written, so handing the caller the real error (and letting it
     // retry) is safe — and it must still see that error.
     await expect(collect(provider.runToolsStream({ system: 's', messages: [{ role: 'user', content: 'hi' }], tools: [] })))

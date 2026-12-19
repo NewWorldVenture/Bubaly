@@ -27,7 +27,7 @@ vi.mock('@/lib/supabase/server', () => ({
 }));
 
 const { resolveProviderForTask } = await import('@/lib/ai/routing');
-const { resolveProvider, OpenAIProvider } = await import('@/lib/ai/provider');
+const { resolveProvider } = await import('@/lib/ai/provider');
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -132,14 +132,14 @@ describe('routing', () => {
 
   it('returns the real provider otherwise', async () => {
     vi.stubEnv('AI_PROVIDER_STUB', '0');
-    // The intent is "not the stub", and `toBeInstanceOf(OpenAIProvider)` was a
+    // The intent is "not the stub", and `toBeInstanceOf(BubalyBotProvider)` was a
     // proxy for it. BH-01 wraps the real provider in a retry delegate, so the
     // class changed while the intent did not. Both halves are asserted directly
     // now, which is stronger than the instanceof was: `id` is the contract every
     // caller actually reads, and the stub is excluded by name rather than by
     // implication.
     for (const p of [await resolveProviderForTask('plan'), await resolveProvider()]) {
-      expect(p.id).toBe('openai');
+      expect(p.id).toBe('bubaly-bot');
       expect(p).not.toBeInstanceOf(ScriptedProvider);
     }
   });

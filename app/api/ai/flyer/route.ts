@@ -1,4 +1,3 @@
-import { openAIChatTarget } from '@/lib/ai/free-gateway';
 import { NextRequest, NextResponse } from 'next/server';
 import { ProviderHttpError, ProviderMalformedResponse } from '@/lib/server/provider-http-error';
 import { refuseOverAIAllowance } from '@/lib/server/ai-access';
@@ -194,81 +193,11 @@ Rules:
     const isImage = IMAGE_TYPES.includes(mediaType);
     if (!isPdf && !isImage) return NextResponse.json({ error: t('flyer.uploadAnImageJpgPng') }, { status: 400 });
 
-    // OpenAI-only deployment. Use the admin-configured OpenAI key/model
-    // (Admin → AI Engine) with env fallback. gpt-4o reads images directly and
-    // PDFs via the file input part.
-    // F19: the monthly AI allowance the plans sell, checked before the model runs.
-    const overAllowance = await refuseOverAIAllowance(ctx, supabase);
-    if (overAllowance) return overAllowance;
-
-    const aiConfig = await getAIConfig(createServiceClient());
-    const configuredModel = aiConfig.model && /^(gpt-|o\d|chatgpt-)/i.test(aiConfig.model) ? aiConfig.model : 'gpt-4o';
-    const target = openAIChatTarget(aiConfig.openaiKey ?? process.env.OPENAI_API_KEY, configuredModel);
-    if (!target) {
-      return NextResponse.json({ error: t('flyer.flyerScanningNeedsAnOpenai') }, { status: 503 });
-    }
-    const model = target.model;
-
-    const filePart = isPdf
-      ? { type: 'file' as const, file: { filename: 'flyer.pdf', file_data: `data:application/pdf;base64,${data}` } }
-      : { type: 'image_url' as const, image_url: { url: `data:${mediaType};base64,${data}` } };
-
-    // Recorded like every other AI route, so the call counts against the allowance (F19).
-    // The status, the body and the field the route reads are all checked INSIDE
-    // the observed body: a provider 500 or 429, invalid JSON, or a non-string
-    // answer is a failed call, and checking any of them after the Response was
-    // returned recorded it as completed.
-    let events: ProposedEvent[];
-    try {
-      events = await withAiRequest(
-      scopeFromUserContext(ctx, supabase),
-      { feature: 'flyer.scan', text: 'Scan a flyer' },
-      async (obs) => {
-        const res = await fetchWithDeadline(target.url, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json', authorization: `Bearer ${target.token}` },
-          body: JSON.stringify({
-            model,
-            max_tokens: 1500,
-            messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, filePart] }],
-          }),
-        }, 60_000);
-        obs.used(model, null);
-        if (!res.ok) {
-          const bounded = await readBoundedResponseText(res, 64 * 1024);
-          throw new ProviderHttpError(res.status, bounded.ok ? bounded.text : '[provider error response exceeded 64 KiB]');
-        }
-        let body: { choices?: Array<{ message?: { content?: unknown } }> };
-        try {
-          body = await readBoundedResponseJson<typeof body>(res, 1 * 1024 * 1024);
-        } catch (parseErr) {
-          throw new ProviderMalformedResponse(res.status, `unreadable body: ${String(parseErr)}`);
-        }
-        const content = body?.choices?.[0]?.message?.content;
-        if (content !== undefined && content !== null && typeof content !== 'string') {
-          throw new ProviderMalformedResponse(res.status, `message content is ${typeof content}, not text`);
-        }
-        // The events are parsed and shaped here too, while the request is
-        // still open: a nested field of the wrong type (a location object, a
-        // value that throws when formatted) is a malformed answer, and building
-        // the response after the row closed recorded it as completed and then
-        // failed the caller with a 500.
-        let built: ProposedEvent[] | null;
-        try {
-          built = buildEvents(content ?? '', tz);
-        } catch (buildErr) {
-          throw new ProviderMalformedResponse(res.status, `unusable events: ${String(buildErr)}`);
-        }
-        if (!built) throw new ProviderMalformedResponse(res.status, 'the reply held no event list');
-        return built;
-      },
-      );
-    } catch (err) {
-      if (!(err instanceof ProviderHttpError)) throw err;
-      console.error('Flyer OpenAI error', err.status, err.detail);
-      return NextResponse.json({ error: t('flyer.couldNotReadThatFlyer') }, { status: 502 });
-    }
-    return NextResponse.json({ events });
+    // Reading a photo or a PDF needs a model that can see it. Every AI call
+    // goes to Bubaly_Bot now (no OpenAI since 2026-12-18) and its engine reads
+    // text only, so flyer scanning is switched off and says so plainly.
+    void prompt;
+    return NextResponse.json({ error: t('flyer.flyerScanningNeedsAnOpenai') }, { status: 503 });
   } catch (err) {
     console.error('Flyer scan error:', err);
     return NextResponse.json({ error: t('flyer.couldNotReadThatFlyer2') }, { status: 500 });

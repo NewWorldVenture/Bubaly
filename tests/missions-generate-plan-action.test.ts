@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { createInMemorySupabase, type InMemorySupabase } from './helpers/in-memory-supabase';
+import { stubBubalyBotEnv, clearBubalyBotEnv } from './helpers/bubaly-bot-env';
 
 /**
  * generatePlanAction (app/(app)/missions/actions.ts), run as code. The only
@@ -104,7 +105,7 @@ const ownRequests = () => requests().filter((row) => row.family_id === harness.f
 
 beforeEach(() => {
   consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-  vi.stubEnv('OPENAI_API_KEY', 'test-key-not-a-real-secret');
+  stubBubalyBotEnv();
   fetchSpy = vi.fn(async () => { throw new Error('a test tried the network'); });
   vi.stubGlobal('fetch', fetchSpy);
   db = createInMemorySupabase({ rpc: {
@@ -308,7 +309,7 @@ describe('generatePlanAction (ACTION-F2ADC481FA89)', () => {
     });
 
     it('no model key configured: a setting, not a failure, so no request row either', async () => {
-      vi.stubEnv('OPENAI_API_KEY', '');
+      clearBubalyBotEnv();
       expect(await generatePlanAction('Plan', [])).toEqual({ items: [], error: 'AI is not configured.' });
       expect(complete).not.toHaveBeenCalled();
       expect(ownRequests()).toEqual([]);
