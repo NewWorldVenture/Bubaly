@@ -47,13 +47,29 @@ export function EconomyView(props: {
     balances.find((b) => b.currencyId === currencyId && b.memberId === memberId)?.balance ?? 0;
   const pending = redemptions.filter((r) => r.status === 'pending');
 
-  async function run(key: string, fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string) {
+  /** Resolves true when the action saved, so a form knows to empty itself. */
+  async function run(key: string, fn: () => Promise<{ ok: boolean; error?: string }>, okMsg: string): Promise<boolean> {
     setBusy(key);
-    const res = await fn();
+    let res: { ok: boolean; error?: string };
+    try {
+      res = await fn();
+    } catch (cause) {
+      // A server action REJECTS when the request never gets an answer (the
+      // connection dropped, the deploy changed under the tab). Unhandled, that
+      // left the button spinning for good and told the user nothing.
+      console.error('[economy] action did not answer', cause);
+      setBusy(null);
+      toastError(t('dbError.network'));
+      return false;
+    }
     setBusy(null);
-    if (!res.ok) return toastError(res.error ?? 'Something went wrong');
+    if (!res.ok) {
+      toastError(res.error ?? 'Something went wrong');
+      return false;
+    }
     success(okMsg);
     router.refresh();
+    return true;
   }
 
   if (currencies.length === 0 && !canManage) {
@@ -178,8 +194,13 @@ function RewardCard({ reward, emoji, kids, balanceOf, busy, onRequest }: {
   balanceOf: (c: string, m: string) => number; busy: string | null; onRequest: (memberId: string) => void;
 }) {
   const tr = useTranslations();
-  const [who, setWho] = useState<string>(kids[0]?.id ?? '');
+  const [picked, setWho] = useState<string>(kids[0]?.id ?? '');
+  // The list is re-read under this card: a pick that is no longer in it would
+  // leave the select SHOWING its first option while the old id was still sent.
+  const who = kids.some((k) => k.id === picked) ? picked : kids[0]?.id ?? '';
   const affordable = who ? canAfford(balanceOf(reward.currencyId, who), reward.cost) : false;
+  // The server refuses a reward with none left; do not offer it as redeemable.
+  const soldOut = reward.stock != null && reward.stock <= 0;
   return (
     <div className="rounded-2xl border border-border bg-surface/40 p-4">
       <div className="flex items-center gap-2">
@@ -195,8 +216,8 @@ function RewardCard({ reward, emoji, kids, balanceOf, busy, onRequest }: {
             className="h-9 flex-1 rounded-lg border border-border bg-bg px-2 text-sm focus-ring">
             {kids.map((k) => <option key={k.id} value={k.id}>{k.name} ({balanceOf(reward.currencyId, k.id)} {emoji})</option>)}
           </select>
-          <Button onClick={() => onRequest(who)} loading={busy === `redeem-${reward.id}-${who}`} disabled={!affordable}>
-            <Gift className="mr-1 h-4 w-4" /> {affordable ? 'Redeem' : 'Not enough'}
+          <Button onClick={() => onRequest(who)} loading={busy === `redeem-${reward.id}-${who}`} disabled={!affordable || soldOut}>
+            <Gift className="mr-1 h-4 w-4" /> {soldOut ? tr('economyView.outOfStock') : affordable ? 'Redeem' : 'Not enough'}
           </Button>
         </div>
       )}
@@ -206,16 +227,37 @@ function RewardCard({ reward, emoji, kids, balanceOf, busy, onRequest }: {
 
 function ManagePanel({ currencies, kids, busy, onCreateCurrency, onAward, onCreateReward }: {
   currencies: Currency[]; kids: Member[]; busy: string | null;
-  onCreateCurrency: (name: string, emoji: string, unit: string) => void;
-  onAward: (currencyId: string, memberId: string, amount: number, reason: string) => void;
-  onCreateReward: (currencyId: string, title: string, emoji: string, cost: number) => void;
+  onCreateCurrency: (name: string, emoji: string, unit: string) => Promise<boolean>;
+  onAward: (currencyId: string, memberId: string, amount: number, reason: string) => Promise<boolean>;
+  onCreateReward: (currencyId: string, title: string, emoji: string, cost: number) => Promise<boolean>;
 }) {
   const tr = useTranslations();
   const [cName, setCName] = useState(''); const [cEmoji, setCEmoji] = useState('⭐'); const [cUnit, setCUnit] = useState('');
-  const [aCur, setACur] = useState(currencies[0]?.id ?? ''); const [aMem, setAMem] = useState(kids[0]?.id ?? '');
+  const [aCurPick, setACur] = useState(currencies[0]?.id ?? ''); const [aMemPick, setAMem] = useState(kids[0]?.id ?? '');
   const [aAmt, setAAmt] = useState(''); const [aReason, setAReason] = useState('');
-  const [rCur, setRCur] = useState(currencies[0]?.id ?? ''); const [rTitle, setRTitle] = useState('');
+  const [rCurPick, setRCur] = useState(currencies[0]?.id ?? ''); const [rTitle, setRTitle] = useState('');
   const [rEmoji, setREmoji] = useState('🎁'); const [rCost, setRCost] = useState('');
+  // This panel stays mounted while the page re-reads under it. A pick made
+  // before the lists changed (above all the '' picked when there was no
+  // currency yet) is replaced by the first option, which is what the select
+  // shows: otherwise the first currency a parent created could not be awarded
+  // or priced until they left the tab and came back.
+  const inList = (pick: string, list: { id: string }[]) => (list.some((item) => item.id === pick) ? pick : list[0]?.id ?? '');
+  const aCur = inList(aCurPick, currencies); const aMem = inList(aMemPick, kids); const rCur = inList(rCurPick, currencies);
+
+  // A saved form empties itself: left filled, a second tap repeated the award.
+  async function createCurrency() {
+    if (!(await onCreateCurrency(cName, cEmoji, cUnit))) return;
+    setCName(''); setCUnit(''); setCEmoji('⭐');
+  }
+  async function award() {
+    if (!(await onAward(aCur, aMem, Number(aAmt), aReason))) return;
+    setAAmt(''); setAReason('');
+  }
+  async function createReward() {
+    if (!(await onCreateReward(rCur, rTitle, rEmoji, Number(rCost)))) return;
+    setRTitle(''); setRCost(''); setREmoji('🎁');
+  }
 
   return (
     <div className="space-y-4">
@@ -225,7 +267,7 @@ function ManagePanel({ currencies, kids, busy, onCreateCurrency, onAward, onCrea
           <input value={cEmoji} onChange={(e) => setCEmoji(e.target.value)} aria-label={tr('fieldName.emoji')} className="h-10 w-14 rounded-lg border border-border bg-bg px-2 text-center text-lg focus-ring" />
           <input value={cName} onChange={(e) => setCName(e.target.value)} placeholder={tr('economy.nameEGStars')} className="h-10 min-w-[140px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring" />
           <input value={cUnit} onChange={(e) => setCUnit(e.target.value)} placeholder={tr('economy.unitOptional')} className="h-10 w-32 rounded-lg border border-border bg-bg px-3 text-sm focus-ring" />
-          <Button onClick={() => onCreateCurrency(cName, cEmoji, cUnit)} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className="mr-1 h-4 w-4" /> Add</Button>
+          <Button onClick={createCurrency} loading={busy === 'new-currency'} disabled={!cName.trim()}><Plus className="mr-1 h-4 w-4" /> Add</Button>
         </div>
       </section>
 
@@ -241,7 +283,7 @@ function ManagePanel({ currencies, kids, busy, onCreateCurrency, onAward, onCrea
               {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
             </select>
             <input value={aReason} onChange={(e) => setAReason(e.target.value)} placeholder={tr('economy.reasonOptional')} className="h-10 min-w-[120px] flex-1 rounded-lg border border-border bg-bg px-3 text-sm focus-ring" />
-            <Button onClick={() => onAward(aCur, aMem, Number(aAmt), aReason)} loading={busy === 'award'} disabled={!aCur || !aMem || !aAmt}>{tr('economy.award')}</Button>
+            <Button onClick={award} loading={busy === 'award'} disabled={!aCur || !aMem || !aAmt}>{tr('economy.award')}</Button>
           </div>
         </section>
       )}
@@ -256,7 +298,7 @@ function ManagePanel({ currencies, kids, busy, onCreateCurrency, onAward, onCrea
             <select aria-label={tr('fieldName.currency')} value={rCur} onChange={(e) => setRCur(e.target.value)} className="h-10 rounded-lg border border-border bg-bg px-2 text-sm focus-ring">
               {currencies.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.name}</option>)}
             </select>
-            <Button onClick={() => onCreateReward(rCur, rTitle, rEmoji, Number(rCost))} loading={busy === 'new-reward'} disabled={!rCur || !rTitle.trim() || !rCost}><Plus className="mr-1 h-4 w-4" /> Add</Button>
+            <Button onClick={createReward} loading={busy === 'new-reward'} disabled={!rCur || !rTitle.trim() || !rCost}><Plus className="mr-1 h-4 w-4" /> Add</Button>
           </div>
         </section>
       )}

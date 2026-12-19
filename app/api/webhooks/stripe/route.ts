@@ -120,6 +120,10 @@ async function persistSubscription(supabase: ReturnType<typeof createServiceClie
     if (!priceId) throw new Error('Subscription price is missing');
     // Preserve current, historical and environment-configured price mappings.
     const plan = catalogPlanForPrice(priceId) ?? (
+      // The one plan's prices (lib/constants/single-plan.ts) keep mapping even
+      // if the switch is later turned off, so its subscribers keep their plan.
+      priceId === process.env.STRIPE_PRICE_PLAN_MONTHLY   ? 'plus' :
+      priceId === process.env.STRIPE_PRICE_PLAN_ANNUAL    ? 'plus_annual' :
       priceId === process.env.STRIPE_PRICE_PLUS_MONTHLY   ? 'plus' :
       priceId === process.env.STRIPE_PRICE_PLUS_ANNUAL    ? 'plus_annual' :
       priceId === process.env.STRIPE_PRICE_BASIC_MONTHLY  ? 'basic' :

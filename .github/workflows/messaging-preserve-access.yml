@@ -2,6 +2,7 @@ name: Messaging participant SQL contract
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -14,6 +15,8 @@ concurrency:
 
 jobs:
   postgres-contract:
+    # Draft PRs skip this job (it queued ~40 Postgres runs per push); marking the PR ready runs it.
+    if: ${{ !github.event.pull_request.draft }}
     name: PostgreSQL messaging roles and concurrent writes
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -59,7 +59,9 @@ function SectionCard({ title, icon: Icon, href, hrefLabel, children, className }
   );
 }
 
-function withSection<T>(tr: Fmt['t'], section: Section<T>, render: (data: T) => React.ReactNode) {
+// The section's shape is spelled out (it is Section<T>) so the i18n scanner
+// doesn't read the text between two generics as copy.
+function withSection<T>(tr: Fmt['t'], section: { data: T; error: null } | { data: null; error: string }, render: (data: T) => React.ReactNode) {
   return section.error !== null ? <SectionError message={section.error} tr={tr} /> : render(section.data);
 }
 

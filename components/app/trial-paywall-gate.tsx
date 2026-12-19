@@ -15,7 +15,9 @@ import { Crown, Sparkles, Check, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { closeAccountAction } from '@/app/(app)/account/actions';
-import { BASIC_ANNUAL_CENTS, PLUS_ANNUAL_CENTS } from '@/lib/constants/plans';
+import { BASIC_ANNUAL_CENTS, PLUS_ANNUAL_CENTS, PLUS_MONTHLY_CENTS } from '@/lib/constants/plans';
+import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
+import { WithdrawalConsent, WITHDRAWAL_CONSENT_CODE } from '@/components/billing/withdrawal-consent';
 import { PLAN_CURRENCY } from '@/lib/marketing/value';
 import { formatCents } from '@/lib/wallet/ledger';
 import { cn } from '@/lib/utils/cn';
@@ -26,7 +28,10 @@ import { StepUpForm } from '@/components/auth/step-up-form';
 import { useDialogBehavior } from '@/lib/a11y/use-dialog-behavior';
 import { reportRefusal } from '@/lib/auth/step-up-client';
 
-type Plan = 'basic_annual' | 'plus_annual';
+type Plan = 'basic_annual' | 'plus_annual' | 'plus_monthly';
+// One-plan mode (lib/constants/single-plan.ts): the paywall offers the one plan,
+// monthly or yearly, instead of Family Basic and Family+.
+const SINGLE_PLAN_MODE = isSinglePlanMode();
 /** The click that was refused for want of the code, retried once it is entered. */
 type AwaitingCode = Plan | 'close';
 
@@ -46,6 +51,8 @@ export function TrialPaywallGate({ trialEndsAt, children }: { trialEndsAt?: stri
   // fails if de-DE lacks its own translation of the key.
   const locale = useLocale();
   const perYear = (cents: number) => t('trialPaywallGate.pricePerYear', { amount: formatCents(cents, PLAN_CURRENCY, locale.code) });
+  const perMonth = (cents: number) => t('trialPaywallGate.pricePerMonth', { amount: formatCents(cents, PLAN_CURRENCY, locale.code) });
+  const [consentFor, setConsentFor] = useState<Plan | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [awaitingCode, setAwaitingCode] = useState<AwaitingCode | null>(null);
   const { error: toastError, success } = useToast();
@@ -54,15 +61,17 @@ export function TrialPaywallGate({ trialEndsAt, children }: { trialEndsAt?: stri
   // scrolled out from under on mobile.
   useLockBodyScroll(true);
 
-  async function checkout(plan: Plan) {
+  async function checkout(plan: Plan, startNow = false) {
     if (busy) return;
     setBusy(plan);
     try {
       const res = await fetch('/api/billing/checkout', {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan }),
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(startNow ? { plan, startNow: true } : { plan }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.url) { window.location.href = json.url as string; return; }
+      // A buyer in the EU/UK asks to start inside the 14-day cancellation period first.
+      if (json.code === WITHDRAWAL_CONSENT_CODE) { setConsentFor(plan); return; }
       if (typeof json.stepUp === 'string') { reportRefusal({ error: json.error || t('trialPaywallGate.couldNotStartCheckoutPlease'), stepUp: json.stepUp }, toastError, () => setAwaitingCode(plan)); return; }
       if (res.status === 409) {
         // Stripe already holds a live subscription the local row has not caught
@@ -121,6 +130,25 @@ export function TrialPaywallGate({ trialEndsAt, children }: { trialEndsAt?: stri
             {t('trialPaywallGate.chooseAPlanToUnlockBubaly')}
           </p>
 
+          {consentFor ? (
+            <div className="mt-6">
+              <WithdrawalConsent pending={busy !== null} onBack={() => setConsentFor(null)}
+                onContinue={() => { const plan = consentFor; setConsentFor(null); void checkout(plan, true); }} />
+            </div>
+          ) : SINGLE_PLAN_MODE ? (
+            <div className="mt-6 space-y-3">
+              <PlanRow
+                icon={<Sparkles className="h-5 w-5 text-violet-400" />}
+                name={SINGLE_PLAN.name} price={perYear(PLUS_ANNUAL_CENTS)} tagline={t('pricingSinglePlan.annualNoRefund')}
+                busy={busy === 'plus_annual'} onClick={() => checkout('plus_annual')} featured
+              />
+              <PlanRow
+                icon={<Sparkles className="h-5 w-5 text-violet-400" />}
+                name={SINGLE_PLAN.name} price={perMonth(PLUS_MONTHLY_CENTS)} tagline={t('pricingSinglePlan.goal')}
+                busy={busy === 'plus_monthly'} onClick={() => checkout('plus_monthly')}
+              />
+            </div>
+          ) : (
           <div className="mt-6 space-y-3">
             <PlanRow
               icon={<Crown className="h-5 w-5 text-yellow-400" />}
@@ -133,6 +161,7 @@ export function TrialPaywallGate({ trialEndsAt, children }: { trialEndsAt?: stri
               busy={busy === 'plus_annual'} onClick={() => checkout('plus_annual')}
             />
           </div>
+          )}
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
             <Link href="/pricing" className="text-brand-text hover:underline">{t('trialPaywallGate.seeAllPlansMonthlyPricing')}</Link>
