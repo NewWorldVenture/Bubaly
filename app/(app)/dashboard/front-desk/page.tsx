@@ -64,8 +64,9 @@ export default async function FrontDeskPage() {
   if (voiceResult.error && channelResult.error) {
     return <ErrorState message={t('frontDesk.couldNotLoadTheFrontDesk')} />;
   }
-  // The phone Front Desk can be available on Basic, but shared email is
-  // Family+. Do not serialize the address to a lower-tier browser. Failure
+  // Shared email follows FAMILY_EMAIL_MIN_PLAN_LEVEL (every family in
+  // one-plan mode, Family+ otherwise). Do not serialize the address to a
+  // browser below it. Failure
   // to read the entitlement must not take down the independent voice desk.
   let familyEmail: string | null = null;
   const emailLocal = channelResult.error ? null : channelResult.data?.email_local;

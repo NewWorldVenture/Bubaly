@@ -93,3 +93,10 @@ describe('one-plan mode switched on', () => {
     expect(after.single.singlePlanFeatureKeys()).toEqual(expect.arrayContaining(['pricingSinglePlan.bots', 'pricingSinglePlan.emails']));
   });
 });
+
+describe('family email address under one plan', () => {
+  it('is open to every family in one-plan mode and stays Family+ otherwise', async () => {
+    expect((await load(ON)).plans.FAMILY_EMAIL_MIN_PLAN_LEVEL).toBe(0);
+    expect((await load({})).plans.FAMILY_EMAIL_MIN_PLAN_LEVEL).toBe(2);
+  });
+});

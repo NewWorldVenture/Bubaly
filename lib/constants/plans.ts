@@ -59,8 +59,12 @@ export function planLevel(plan: string | null | undefined): number {
  * All three now read this constant, so the entitlement is stated once. Moving
  * the feature to another tier is a change to this line, not a hunt through
  * three files.
+ *
+ * In one-plan mode (NEXT_PUBLIC_BUBALY_SINGLE_PLAN) the owner's rule is that
+ * every family gets every feature except Super Admin tools, so the family
+ * address is open to every family (level 0). Two-tier mode keeps Family+.
  */
-export const FAMILY_EMAIL_MIN_PLAN_LEVEL = 2;
+export const FAMILY_EMAIL_MIN_PLAN_LEVEL = isSinglePlanMode() ? 0 : 2;
 
 // Short tier labels by plan level (0/1/2) — used in the account widget etc.
 export const TIER_LABEL_BY_LEVEL = ['Free Tier', 'Basic Tier', 'Plus Tier'] as const;
