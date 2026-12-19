@@ -133,7 +133,9 @@ describe('a recipient count that could not be read is not "no recipients"', () =
     seed();
     db.replace('family_members', []);
     await pressSend();
-    expect(confirms).toEqual([SOURCE_MESSAGES['sendCampaignButton.noRecipientsSendAnyway']]);
+    // Said, not asked: the button used to put "No eligible recipients were
+    // found. Send anyway?" first and send nothing whichever way it was answered.
+    expect(confirms).toEqual([]);
     expect(h.toasts.error).toEqual([SOURCE_MESSAGES['sendCampaignButton.noEligibleRecipients']]);
     expect(sends).toEqual([]);
   });

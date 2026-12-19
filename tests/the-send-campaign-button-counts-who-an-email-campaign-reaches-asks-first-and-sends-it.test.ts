@@ -348,6 +348,81 @@ describe('pressing Send', () => {
   });
 });
 
+describe('pressing Send while the recipients are still being counted', () => {
+  /** Hold every count the browser asks for until the case lets them go. */
+  function holdTheCount(): () => void {
+    const held: (() => void)[] = [];
+    app = (method, route) => (method === 'GET'
+      ? new Promise<Response>((resolve) => { held.push(() => resolve(route())); })
+      : route());
+    return () => {
+      expect(held.length).toBeGreaterThan(0);
+      for (const letGo of held.splice(0)) letGo();
+    };
+  }
+
+  it('the Send button is disabled and busy, still reading Send, until the count is back and the admin has answered', async () => {
+    families(3);
+    campaign('cmp-autumn', 'Autumn news');
+    campaign('cmp-spring', 'Spring offer', { created_at: '2026-05-01T12:00:00.000Z' });
+    const release = holdTheCount();
+    mocks.confirm.mockReturnValue(false);
+
+    const idle = sendButton(await open(), 'Autumn news');
+    expect(isDisabled(idle)).toBe(false);
+
+    const pressed = click(idle);
+    await until('the count was asked for', () => asked.length === 1);
+    const during = await screen();
+    const counting = sendButton(during, 'Autumn news');
+    expect(isDisabled(counting)).toBe(true);
+    expect(counting.props['aria-busy']).toBe(true);
+    // Nothing is being sent yet: the admin has not been asked.
+    expect(text(counting).trim()).toBe('Send');
+    expect(mocks.confirm).not.toHaveBeenCalled();
+    expect(isDisabled(sendButton(during, 'Spring offer'))).toBe(false);
+
+    release();
+    await pressed;
+    expect(mocks.confirm).toHaveBeenCalledTimes(1);
+    // Answered no: the button is free again.
+    const after = sendButton(await screen(), 'Autumn news');
+    expect(isDisabled(after)).toBe(false);
+    expect(after.props['aria-busy']).toBe(false);
+    expect(text(after).trim()).toBe('Send');
+    expect(batches).toEqual([]);
+  });
+
+  it('the Send button pressed twice before the count is back counts once, asks once and sends once', async () => {
+    families(3);
+    campaign('cmp-autumn', 'Autumn news');
+    const release = holdTheCount();
+
+    const button = sendButton(await open(), 'Autumn news');
+    const first = click(button);
+    await until('the count was asked for', () => asked.length === 1);
+    // A double click lands on the same button; a slower second press lands on
+    // the button as it stands by then.
+    const second = click(button);
+    const third = click(sendButton(await screen(), 'Autumn news'));
+    await settle();
+    expect(asked, 'a second press started a second count').toEqual([{ method: 'GET', url: `${SEND_URL}?id=cmp-autumn` }]);
+
+    release();
+    await Promise.all([first, second, third]);
+    expect(mocks.confirm).toHaveBeenCalledTimes(1);
+    expect(asked.map((request) => request.method)).toEqual(['GET', 'POST']);
+    expect(batches).toHaveLength(1);
+    expect(mailed(batches[0])).toEqual([mail(1), mail(2), mail(3)]);
+    // One send, one answer: no "Could not send campaign." for a second send
+    // the server refused while the first was going out.
+    expect(h.toasts).toEqual({ success: ['Sent to 3 recipients.'], error: [] });
+    const after = await screen();
+    expect(status(after, 'Autumn news')).toBe('sent');
+    expect(text(card(after, 'Autumn news'))).toContain('3 sent');
+  });
+});
+
 describe('an audience the send does not simply reach in one go', () => {
   it('the Send button asks about the first 1,000 of 1,001, says 1 more remains, and a second Send reaches the last one', async () => {
     families(1001);
@@ -415,11 +490,14 @@ describe('an audience the send does not simply reach in one go', () => {
     expect(isDisabled(sendButton(await screen(), 'Autumn news'))).toBe(false);
   });
 
-  it('the Send button says there are no eligible recipients and sends nothing when the audience is empty', async () => {
+  it('the Send button says there are no eligible recipients, asks nothing and sends nothing when the audience is empty', async () => {
     families(2);
     db.seed('marketing_suppressions', [{ email: mail(1), reason: 'unsubscribe' }, { email: mail(2), reason: 'bounce' }]);
     campaign('cmp-autumn', 'Autumn news');
     await click(sendButton(await open(), 'Autumn news'));
+    // No question: there is nothing to agree to. It used to ask "No eligible
+    // recipients were found. Send anyway?" and then send nothing either way.
+    expect(mocks.confirm).not.toHaveBeenCalled();
     expect(asked).toEqual([{ method: 'GET', url: `${SEND_URL}?id=cmp-autumn` }]);
     expect(batches).toEqual([]);
     expect(h.toasts).toEqual({ success: [], error: ['No eligible recipients.'] });
@@ -520,7 +598,13 @@ describe('a send that does not go through', () => {
     expect(h.toasts).toEqual({ success: [], error: ['The email provider rejected the campaign.'] });
     expect(stored('cmp-autumn')).toMatchObject({ status: 'failed', recipients: 0 });
 
-    const retry = sendButton(await screen(), 'Autumn news');
+    // The screen: the refused send changed the campaign, so the page is
+    // re-read and the card no longer reads draft.
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+    const stopped = await screen();
+    expect(status(stopped, 'Autumn news')).toBe('failed');
+
+    const retry = sendButton(stopped, 'Autumn news');
     expect(isDisabled(retry)).toBe(false);
     expect(text(retry).trim()).toBe('Send');
 
@@ -551,7 +635,13 @@ describe('a send that does not go through', () => {
     });
     expect(stored('cmp-autumn')).toMatchObject({ status: 'failed', recipients: 100 });
 
-    const retry = sendButton(await screen(), 'Autumn news');
+    // The screen: the card says the send stopped and how many it reached.
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+    const stopped = await screen();
+    expect(status(stopped, 'Autumn news')).toBe('failed');
+    expect(text(card(stopped, 'Autumn news'))).toContain('100 sent before it stopped');
+
+    const retry = sendButton(stopped, 'Autumn news');
     expect(isDisabled(retry)).toBe(false);
     expect(text(retry).trim()).toBe('Send');
 
@@ -586,5 +676,54 @@ describe('a send that does not go through', () => {
     const again = sendButton(await screen(), 'Autumn news');
     expect(isDisabled(again)).toBe(false);
     expect(text(again).trim()).toBe('Send');
+  });
+
+  it('the Send button stops being offered when the provider took the mail and the result could not be recorded', async () => {
+    families(3);
+    campaign('cmp-autumn', 'Autumn news');
+    const tree = await open();
+    // Every write after the reservation fails: the progress, and the stop.
+    h.db = withFaults(db, (table, calls) => {
+      if (table !== 'marketing_email_campaigns' || calls[0]?.method !== 'update') return null;
+      return (calls[0].args[0] as { status?: string }).status === 'sending' ? null : { message: 'marketing_email_campaigns unavailable' };
+    });
+    await click(sendButton(tree, 'Autumn news'));
+    expect(batches).toHaveLength(1);
+    expect(mailed(batches[0])).toEqual([mail(1), mail(2), mail(3)]);
+    expect(h.toasts).toEqual({
+      success: [],
+      error: ['The email provider accepted this campaign, but the result could not be recorded. Check the campaign before sending it again.'],
+    });
+    expect(stored('cmp-autumn')).toMatchObject({ status: 'sending' });
+
+    // The screen: the card is no longer a draft and offers no Send, so the
+    // campaign cannot be pressed out a second time from this page.
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+    const after = await screen();
+    expect(status(after, 'Autumn news')).toBe('sending');
+    expect(buttonsOn(after, 'Autumn news')).toEqual([]);
+  });
+
+  it('the Send button re-reads the page when the campaign went out and the answer could not be read, so the card reads sent', async () => {
+    families(3);
+    campaign('cmp-autumn', 'Autumn news');
+    // The route runs to the end; what comes back is the platform's own page.
+    app = async (method, route) => {
+      const answer = await route();
+      return method === 'POST'
+        ? new Response('<html><body>504 Gateway Timeout</body></html>', { status: 504, headers: { 'Content-Type': 'text/html' } })
+        : answer;
+    };
+    await click(sendButton(await open(), 'Autumn news'));
+    expect(batches).toHaveLength(1);
+    expect(stored('cmp-autumn')).toMatchObject({ status: 'sent', recipients: 3 });
+    expect(h.toasts.success).toEqual([]);
+    expect(h.toasts.error).toHaveLength(1);
+
+    expect(mocks.refresh).toHaveBeenCalledTimes(1);
+    const after = await screen();
+    expect(status(after, 'Autumn news')).toBe('sent');
+    expect(text(card(after, 'Autumn news'))).toContain('3 sent');
+    expect(buttonsOn(after, 'Autumn news')).toEqual([]);
   });
 });
