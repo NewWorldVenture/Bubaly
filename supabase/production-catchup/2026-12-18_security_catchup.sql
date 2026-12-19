@@ -13,8 +13,11 @@
 -- file in migrations/, which already contains the fuller versions of these
 -- fixes. This file is for the production database only.
 --
--- NOT APPLIED. Production changes are the owner's call
--- (docs/PENDING_PROD_MIGRATIONS.md). Apply only on the owner's yes.
+-- APPLIED to production on 2026-12-18 (about 13:15 UTC), on the owner's yes,
+-- after a restore point (bubaly_restore_20261218.security_catchup_*). It is
+-- not in the migration ledger because it is not a file in migrations/; the
+-- read-only docs/security/production-catchup-verify.sql is the record. Kept
+-- here as that record. Re-running it is safe (every statement is idempotent).
 --
 --   1. family_members: a guard trigger for signed-in (client) writes.
 --      Today fm_update is `can_manage_family(family_id) OR user_id = auth.uid()`

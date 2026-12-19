@@ -56,7 +56,7 @@ It is not recorded in the migration ledger, because it is not a file in
 | 13 | Low | Links built from `x-forwarded-host` (`app/(app)/money/actions.ts:35-40`, `app/(app)/wallet/gift/page.tsx:70`) | Open |
 | 14 | Low | Inbound-mail secret accepted in the query string; rate limiter is per instance; client IP trusts `X-Forwarded-For` | Open |
 | 15 | Low | 8 functions with a mutable search path; `pg_trgm` and `moddatetime` in `public` (Supabase advisor) | Open |
-| 16 | High | On 171 older tables production lets any member, children and guests included, change or delete what main limits to parents, owners or the server: bills, budgets, bank accounts, the password vault, child logins, insurance, emergency contacts, every Guardian call-screening table (allowlist, rules, transcripts, audit log), investing, gifts, location history, social and calendar sync, AI plans. 20 of them are also readable by everyone in the family (password vault, medical profiles, tax documents, licences, location). Same family only: no table leaks across families | Built and tested, waits on the owner's yes to apply (see Policy parity) |
+| 16 | High | On 171 older tables production lets any member, children and guests included, change or delete what main limits to parents, owners or the server: bills, budgets, bank accounts, the password vault, child logins, insurance, emergency contacts, every Guardian call-screening table (allowlist, rules, transcripts, audit log), investing, gifts, location history, social and calendar sync, AI plans. 20 of them are also readable by everyone in the family (password vault, medical profiles, tax documents, licences, location). Same family only: no table leaks across families | Built and tested; `docs/AGENT_TASKS.md` records it as applied live on 2026-12-18 (see Policy parity) |
 
 Not a gap (checked): a member moving their own row to another family is
 already refused on production by the existing row rule; the catch-up adds an
@@ -98,7 +98,12 @@ Check production at any time with the read-only
 `docs/security/production-catchup-verify.sql`. Undo with
 `supabase/production-catchup/2026-12-18_security_catchup_ROLLBACK.sql`.
 
-## Policy parity (built 2026-12-18, not applied)
+## Policy parity (built 2026-12-18; recorded as applied live)
+
+`docs/AGENT_TASKS.md` on main records this fix ("The security access fix (171 tables)") as
+applied live on 2026-12-18. Like the catch-up it is not a file in `supabase/migrations/`,
+so it is not in the migration ledger; `docs/security/policy-parity-probe.sql` (read-only)
+shows whether production has it.
 
 Production's migration ledger stops well before main, so it never got main's role rules on
 171 older tables. Found by replaying every migration on main into a local database and
@@ -119,6 +124,16 @@ comparing each table's policies with production's (`docs/security/generate-polic
   Re-running parts changes nothing, and the rollback restores the starting policies exactly.
 - Nobody has two-factor sign-in turned on today, so main's step-up checks on money tables
   change nothing for anyone yet.
+
+## Still valid on main as of 2026-12-19
+
+Main's migrations added after this work (`20261218150000` to `20261218230300`) do not
+change the policies of the 171 parity tables or any object the catch-up touches
+(`family_members` guard, `journal_entries`, `family_facts`, `rate_limit_hit`,
+`claim_marketing_generation_jobs`, `is_self_member`). The only overlap is two new columns on
+`guardian_member_profiles` (`20261218160000`), which its policies don't read. Re-checked
+locally after merging main: catch-up 43/43 and parity 21/21 pass, both re-runnable, both
+rollbacks exact.
 
 ## Spec mapping
 
