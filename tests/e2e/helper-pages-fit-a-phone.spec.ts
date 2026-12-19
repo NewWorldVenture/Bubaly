@@ -189,7 +189,7 @@ async function mount(page: Page, width: number, scene: Scene) {
       react: R, 'react-dom': D, 'lucide-react': w.LucideReact,
       'next/navigation': { useRouter: () => ({ refresh() {}, push: inert, replace: inert }) },
       'next/link': { default: (props: Record<string, unknown>) => R.createElement('a', props, props.children) },
-      qrcode: { default: { toString: async (_v: string, o: { width: number }) => `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.width}"><rect width="100%" height="100%" fill="#000"/></svg>` } },
+      qrcode: { default: { toString: async (_v: string, o: { width: number }) => `<svg xmlns="http://www.w3.org/2000/svg" width="${o.width}" height="${o.width}"><rect data-qr="1" width="100%" height="100%" fill="#000"/></svg>` } },
       '@/components/i18n/locale-provider': { useTranslations: () => t, useLocale: () => ({ code: 'en-US', dir: 'ltr' }), useFamilyTimeZone: () => 'UTC', usePlural: () => t },
       '@/components/i18n/use-format': { useFormat: () => format },
       '@/components/ui/toast': { useToast: () => ({ success() {}, error(m: string) { errors.push(`toast: ${m}`); } }) },
@@ -310,7 +310,7 @@ for (const width of [320, 375, 414, 768]) {
       await page.getByRole('button', { name: 'Create pass' }).click();
       const reveal = page.getByRole('region', { name: /Link for .* is ready/ });
       await expect(reveal).toBeVisible();
-      await expect(reveal.locator('svg rect')).toHaveCount(1);
+      await expect(reveal.locator('svg rect[data-qr]')).toHaveCount(1);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `parents-link-${width}.png`), fullPage: true });
       await expectFits(page, width, 'link reveal');
     });
