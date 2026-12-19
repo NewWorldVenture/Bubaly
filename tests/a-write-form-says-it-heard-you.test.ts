@@ -34,7 +34,7 @@ const FORMS: { file: string; handlers: [string, string][] }[] = [
   { file: 'components/modules/voting-module.tsx', handlers: [['createPoll', 'saving']] },
   { file: 'components/modules/weekend-module.tsx', handlers: [['addFeed', 'saving']] },
   { file: 'components/vacations/shared.tsx', handlers: [['save', 'saving']] },
-  { file: 'components/vacations/trip-itinerary.tsx', handlers: [['saveItem', 'saving']] },
+  { file: 'components/vacations/trip-itinerary.tsx', handlers: [['addDay', 'addingDay'], ['saveItem', 'saving']] },
   { file: 'components/vacations/trip-packing.tsx', handlers: [['add', 'saving']] },
   { file: 'components/vacations/vacations-list.tsx', handlers: [['create', 'saving']] },
 ];

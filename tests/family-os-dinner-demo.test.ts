@@ -46,7 +46,7 @@ describe('family dinner demo (spec §18)', () => {
     const workflow = await store.getWorkflow(DEMO_FAMILY_ID, decision.workflow.id);
     expect(workflow?.state).toBe('completed');
     expect(workflow?.steps.map((s) => s.kind)).toEqual([
-      'request_received', 'requester_authorized', 'request_interpreted', 'availability_requested',
+      'request_received', 'forwarded_by_member_bot', 'requester_authorized', 'request_interpreted', 'availability_requested',
       'availability_received', 'availability_received', 'slots_suggested', 'approval_requested',
       'slot_rechecked', 'approval_decided', 'event_created', 'members_notified', 'workflow_completed',
     ]);
@@ -158,9 +158,16 @@ describe('who may ask and who may approve', () => {
     const store = new InMemoryFamilyOsStore();
     const base = demoFamily();
     store.addFamily({ ...base, members: [...base.members, { id: 'kid', familyId: base.id, name: 'Emma', role: 'child', shareFreeBusyWithChiefOfStaff: true }] });
-    const result = await createChiefOfStaff({ store, now: () => NOW }).handleRequest({ familyId: base.id, requestedBy: 'kid', text: ASK });
-    expect(result.status).toBe('refused');
-    expect(result.message).toContain('parent or adult');
+    const chief = createChiefOfStaff({ store, now: () => NOW });
+    const result = await chief.handleRequest({ familyId: base.id, requestedBy: 'kid', text: ASK });
+    expect(result.status).toBe('awaiting_approval');
+    if (result.status !== 'awaiting_approval') return;
+    expect(result.approval.approverMemberIds.sort()).toEqual([DEMO_JOHN_ID, DEMO_SARAH_ID].sort());
+    expect(result.message).toContain('to pick one');
+    const childTries = await chief.decide({ familyId: base.id, approvalId: result.approval.id, decidedBy: 'kid', decision: 'approve' });
+    expect(childTries.status).toBe('error');
+    expect(await store.listEvents(base.id, { from: '2026-12-25T00:00:00Z', to: '2026-12-27T00:00:00Z' }))
+      .not.toContainEqual(expect.objectContaining({ title: 'Family dinner' }));
   });
 
   it('does nothing while Bubaly is paused', async () => {

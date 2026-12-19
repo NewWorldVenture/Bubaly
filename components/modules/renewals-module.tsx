@@ -59,7 +59,7 @@ export function RenewalsModule() {
   const [form, setForm] = useState(blank);
   const [saving, setSaving] = useState(false);
 
-  const { data: renewals, loading, error } = useRealtimeQuery<Renewal>({
+  const { data: renewals, loading, error, refresh } = useRealtimeQuery<Renewal>({
     table: 'renewals', familyId, deps: [familyId],
     fetcher: (sb) => sb.from('renewals').select('*').eq('family_id', familyId).order('expires_at'),
   });
@@ -108,18 +108,26 @@ export function RenewalsModule() {
     setSaving(false);
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    // `renewals` is not in the realtime publication, so nothing re-reads the
+    // list for us: without this the saved renewal is not on screen.
+    await refresh();
     success(form.id ? 'Renewal updated' : 'Renewal added');
     setModalOpen(false);
   }
 
-  // Mark renewed → roll the expiry forward a year and keep it active.
+  // Mark renewed → roll the expiry forward a year and keep it active. One
+  // that lapsed over a year ago moves on to its next anniversary still ahead:
+  // a single year would leave it under Expired while the toast says renewed.
   async function markRenewed(r: Renewal) {
+    let next = rollForward(r.expires_at, 12);
+    while (next < tk) next = rollForward(next, 12);
     const sb = createClient();
     const { data: rows, error: err } = await sb.from('renewals').update({
-      expires_at: rollForward(r.expires_at, 12), status: 'active',
+      expires_at: next, status: 'active',
     }).eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('renewalsModule.renewedForAnotherYear'));
   }
 
@@ -129,6 +137,7 @@ export function RenewalsModule() {
     const { data: rows, error: err } = await sb.from('renewals').delete().eq('id', r.id).eq('family_id', familyId).select('id');
     if (err) { toastError(describeDbError(err)); return; }
     if (wroteNoRows(rows)) { toastError(t('errors.thatChangeWasNotSaved')); return; }
+    await refresh();
     success(t('renewalsModule.renewalDeleted'));
   }
 
@@ -210,7 +219,7 @@ export function RenewalsModule() {
                               <span className={cn('inline-flex items-center gap-1', expired && 'text-rose-400')}><Clock className="h-3.5 w-3.5" />{t('renewals.expires')} {fmtDate(r.expires_at)} · {countdown(r)}</span>
                               {r.member_id && <span className="inline-flex items-center gap-1"><Avatar name={memberName(r.member_id) ?? '?'} size={14} />{memberName(r.member_id)}</span>}
                               {r.cost != null && <span className="inline-flex items-center gap-0.5"><DollarSign className="h-3.5 w-3.5" />{r.cost}</span>}
-                              {r.url && <a href={safeWebLink(r.url) ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text hover:underline"><ExternalLink className="h-3.5 w-3.5" />{t('renewals.renew')}</a>}
+                              {r.url && safeWebLink(r.url) && <a href={safeWebLink(r.url)!} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text hover:underline"><ExternalLink className="h-3.5 w-3.5" />{t('renewals.renew')}</a>}
                             </div>
                             {r.notes && <p className="mt-1.5 text-sm text-fg/80">{r.notes}</p>}
                           </div>
