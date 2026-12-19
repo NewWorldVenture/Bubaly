@@ -8,7 +8,9 @@
 //      only what its member can read. If they are not, the item is handed to
 //      the Chief of Staff instead of to another member's bot;
 //   3. the owner's own switch for this conversation (on / muted / off) holds;
-//   4. policy says act (reversible), approve (a parent's card) or skip;
+//   4. policy says act (reversible), approve (a parent's card) or skip, by who
+//      the item is for AND who wrote the message: a bot acts alone only on its
+//      member's word or a parent's; a guest or caregiver moves no one else's;
 //   5. the action is claimed by a unique (message, member, item) key first, so a
 //      retry never adds the same event twice;
 //   6. the bot leaves a short reply to the message saying what it did, with Undo
@@ -16,7 +18,7 @@
 //
 // Bots never read or answer bot notes, and never address each other.
 
-import { decide, noteFor, type BotDecision } from '@/lib/messages/bot/policy';
+import { decide, mayRequestFor, noteFor, type BotDecision } from '@/lib/messages/bot/policy';
 import { readIntents, type BotIntent, type ChatMember, type ChatMemberRole } from '@/lib/messages/bot/intents';
 
 export type StoredMessage = { id: string; family_id: string; conversation_id: string; sender_id: string | null; content: string | null; kind: string; deleted_at: string | null; created_at: string };
@@ -145,6 +147,9 @@ export async function runMemberBots(store: BotStore, messageId: string, now = ne
     const ownerRow = members.find((m) => m.id === intent.forMemberId);
     const owner = chat.find((m) => m.id === intent.forMemberId);
     if (!ownerRow || !owner) continue;
+    // A guest or caregiver never sets someone else's bot, or the Chief of
+    // Staff, to work — not even a handoff.
+    if (!mayRequestFor(owner, sender)) continue;
     const first = owner.name.split(' ')[0];
 
     // The person is not in this conversation: their bot cannot read it, and no
