@@ -1,8 +1,9 @@
 // Time-of-day "Focus now" strip for Home (Friction Backlog #7). Renders the
 // phase-appropriate shortcuts from lib/home/time-of-day — morning surfaces the
 // schedule/weather/school, night surfaces tomorrow/prep/reflect — so Home leads
-// with "what matters now" instead of the same static grid all day. Pure server
-// render off the current time; additive (sits above the Home grid).
+// with "what matters now" instead of the same static grid all day. A server
+// render off the current time and the site's Tier & Features switches; additive
+// (sits above the Home grid).
 import Link from 'next/link';
 import {
   CalendarClock, CalendarDays, CloudSun, GraduationCap, ListChecks, MessageCircle,
@@ -13,6 +14,9 @@ import { roleSurface, focusHeadline, focusChipClasses } from '@/lib/ui/role-surf
 import type { MemberRole } from '@/lib/constants/roles';
 import { cn } from '@/lib/utils/cn';
 import { getTranslations } from '@/lib/i18n/server';
+import { createServer } from '@/lib/supabase/server';
+import { getFeatureTiersByHref } from '@/lib/server/feature-tiers';
+import type { FeatureTier } from '@/lib/constants/feature-catalog';
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   CalendarClock, CalendarDays, CloudSun, GraduationCap, ListChecks, MessageCircle,
@@ -23,13 +27,40 @@ const PHASE_ICON: Record<DayPhase, React.ComponentType<{ className?: string }>> 
   morning: Sunrise, midday: Sun, evening: Sunset, night: Moon,
 };
 
+/**
+ * The site's Tier & Features switches, by route. A feature switched Off is
+ * taken out of the sidebar (resolveItems, components/app/nav-shared.tsx) and
+ * its page answers 404 (requireFeature), so a chip to it was a dead end: with
+ * Journal off, the night strip still offered "Reflect".
+ *
+ * This decides what is SHOWN, not what is allowed, so a read that fails
+ * answers the catalogue defaults (inside getFeatureTiersByHref) and a render
+ * with no request to read from answers no switches: every chip stays, as
+ * before, rather than Home losing its strip to a settings outage. A super
+ * administrator previews an Off feature from the sidebar, not from here.
+ */
+async function featureSwitches(): Promise<Record<string, FeatureTier>> {
+  try {
+    return await getFeatureTiersByHref(await createServer());
+  } catch (error) {
+    console.error('[time-of-day-focus] feature switches could not be read; showing every shortcut', error);
+    return {};
+  }
+}
+
 export async function TimeOfDayFocus({ now = new Date(), role = null, timezone }: { now?: Date; role?: MemberRole | null; timezone: string }) {
-  const t = await getTranslations();
+  const [t, tiers] = await Promise.all([getTranslations(), featureSwitches()]);
   const phase = dayPhase(now, timezone);
   // Role-tailored (Friction #8): kids/guests get a shorter, simpler focus set,
   // the heading language matches who's reading, and the chips scale to the
-  // reader's density (bigger, more tappable for kids).
-  const items = focusForPhase(phase, roleSurface(role).focusMax);
+  // reader's density (bigger, more tappable for kids). The role's cap counts
+  // the chips that are offered, so an Off feature does not use up a place.
+  // A feature above the family's plan keeps its chip: its page sends the
+  // family to the upgrade screen, which is an answer.
+  const items = focusForPhase(phase, Number.POSITIVE_INFINITY)
+    .filter((it) => tiers[it.href] !== 'off')
+    .slice(0, roleSurface(role).focusMax);
+  if (items.length === 0) return null;
   const sizing = focusChipClasses(role);
   const PhaseIcon = PHASE_ICON[phase];
 

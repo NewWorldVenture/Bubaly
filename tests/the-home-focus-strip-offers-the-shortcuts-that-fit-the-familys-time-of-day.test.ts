@@ -9,10 +9,16 @@
 // refuse: every role reads the strip, and none of the nine pages is withheld
 // from a guest (lib/auth/guest-scope.ts).
 //
-// The REAL TimeOfDayFocus with the real phase engine (lib/home/time-of-day.ts)
-// and role surface (lib/ui/role-surface.ts), rendered with
-// tests/helpers/module-harness.tsx against the real catalogues. Only module
-// boundaries are replaced: next/link (a plain <a>) and the request's locale.
+// A chip to a feature the site has switched Off in Tier & Features is left
+// out, as the sidebar leaves it out (components/app/nav-shared.tsx): its page
+// answers 404 (requireFeature).
+//
+// The REAL TimeOfDayFocus with the real phase engine (lib/home/time-of-day.ts),
+// role surface (lib/ui/role-surface.ts) and tier reader
+// (lib/server/feature-tiers.ts), rendered with tests/helpers/module-harness.tsx
+// against the real catalogues. Only module boundaries are replaced: next/link
+// (a plain <a>), the request's locale and the request's Supabase client (an
+// InMemorySupabase holding the app_settings row).
 import { existsSync } from 'node:fs';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,12 +28,13 @@ import {
 } from 'lucide-react';
 import { isWithheldFromGuest } from '@/lib/auth/guest-scope';
 import type { MemberRole } from '@/lib/constants/roles';
+import { createInMemorySupabase, withFaults, type FaultCall } from './helpers/in-memory-supabase';
 import { allByName, byName, nodes, render, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 /** The language the request resolved to, as lib/i18n/server would answer. */
-const request = vi.hoisted(() => ({ locale: 'en-US' }));
+const request = vi.hoisted(() => ({ locale: 'en-US', client: null as unknown, outside: null as Error | null }));
 
 vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
@@ -39,11 +46,18 @@ vi.mock('@/lib/i18n/server', async () => {
   };
 });
 
+vi.mock('@/lib/supabase/server', () => ({
+  // `outside` is what next/headers throws when there is no request to read.
+  createServer: async () => { if (request.outside) throw request.outside; return request.client; },
+}));
+
 const { TimeOfDayFocus } = await import('@/components/home/time-of-day-focus');
 
 type Props = Parameters<typeof TimeOfDayFocus>[0];
+/** What the strip puts on Home: its tree, or null when it draws nothing. */
 async function strip(props: Props): Promise<ReactNode> {
-  return render(h.hooks, await TimeOfDayFocus(props));
+  const element = await TimeOfDayFocus(props);
+  return element === null ? null : render(h.hooks, element);
 }
 
 const links = (tree: ReactNode): Node[] => nodes(tree).filter((node) => node.type === 'a');
@@ -72,13 +86,28 @@ const EVENING = { now: INSTANT, timezone: 'America/Los_Angeles' };
 /** Tokyo has no summer time: local hour `hour` is nine hours ahead of UTC. */
 const tokyo = (hour: number, minute: number) => ({ now: new Date(Date.UTC(2026, 5, 15, hour - 9, minute)), timezone: 'Asia/Tokyo' });
 
+let db: ReturnType<typeof createInMemorySupabase>;
+let faultOn: ((table: string, calls: FaultCall[]) => { code?: string; message: string } | null) | null;
+const logged = vi.spyOn(console, 'error');
+
+/** What a site admin saved on /admin/tier-features: catalogue key → tier. */
+function switches(overrides: Record<string, 'off' | 'free' | 'basic' | 'plus'>) {
+  db.seed('app_settings', [{ key: 'feature_tiers', value: overrides }]);
+}
+
 beforeEach(() => {
   resetHookSlots(h.hooks);
   request.locale = 'en-US';
+  request.outside = null;
+  db = createInMemorySupabase();
+  faultOn = null;
+  request.client = withFaults(db, (table, calls) => faultOn?.(table, calls) ?? null);
+  logged.mockReset().mockImplementation(() => {});
 });
 afterEach(() => {
   vi.useRealTimers();
   resetHookSlots(h.hooks);
+  logged.mockReset();
 });
 
 describe('the home focus strip', () => {
@@ -236,5 +265,98 @@ describe('the home focus strip', () => {
       ['Se préparer', '/dashboard/moments'],
       ['Réfléchir', '/dashboard/journal'],
     ]);
+  });
+
+  it('CONTROL-CFB8E9DC0349 a chip to a feature the site has switched off is not offered, and the others stay', async () => {
+    // Journal is Off: /dashboard/journal answers 404 (requireFeature), so the
+    // night strip does not send anyone there.
+    switches({ journal: 'off' });
+    const night = await strip({ ...NIGHT, role: 'parent' });
+    expect(chips(night)).toEqual([
+      ['Tomorrow’s plan', '/dashboard/calendar'],
+      ['Get ready', '/dashboard/moments'],
+    ]);
+    expect(allByName(night, 'Reflect')).toHaveLength(0);
+    expect(heading(night)).toBe('Focus now · Set up tomorrow, then rest.');
+    // The read that decided it: the one settings row, by its key.
+    expect(db.log.map((entry) => entry.table)).toEqual(['app_settings']);
+
+    // Meals and School are Off too: the evening keeps the two that are left,
+    // in their order, for a child as for a parent.
+    db.table('app_settings')[0].value = { journal: 'off', meals: 'off', school: 'off' };
+    const evening = await strip({ ...EVENING, role: 'child' });
+    expect(chips(evening)).toEqual([
+      ['Tomorrow’s plan', '/dashboard/calendar'],
+      ['Open tasks', '/dashboard/todos'],
+    ]);
+    // Midday loses only Dinner plan; a feature that is on is untouched.
+    const midday = await strip({ ...MIDDAY, role: 'guest' });
+    expect(chips(midday)).toEqual([
+      ['Open tasks', '/dashboard/todos'],
+      ['Family messages', '/dashboard/messages'],
+      ['Shopping list', '/dashboard/grocery'],
+    ]);
+    expect(logged).not.toHaveBeenCalled();
+  });
+
+  it('the strip is not drawn when every shortcut of the hour is switched off', async () => {
+    switches({ calendar: 'off', weather: 'off', school: 'off', 'todo-lists': 'off' });
+    const morning = await strip({ ...MORNING, role: 'parent' });
+    expect(morning).toBeNull();
+    // The same switches leave midday three chips, so the strip is back.
+    const midday = await strip({ ...MIDDAY, role: 'parent' });
+    expect(chips(midday)).toEqual([
+      ['Family messages', '/dashboard/messages'],
+      ['Shopping list', '/dashboard/grocery'],
+      ['Dinner plan', '/dashboard/meals'],
+    ]);
+    expect(heading(midday)).toBe('Focus now · Keep the day moving — knock out what’s open.');
+  });
+
+  it('a feature moved to a paid plan keeps its chip, and a failed settings read keeps them all', async () => {
+    // Plus-only School is still a link: its page sends a family below the plan
+    // to the upgrade screen, which is the answer, not a dead end.
+    switches({ school: 'plus', weather: 'basic' });
+    const paid = await strip({ ...MORNING, role: 'parent' });
+    expect(chips(paid)).toEqual([
+      ['Today’s schedule', '/dashboard/calendar'],
+      ['Weather', '/dashboard/weather'],
+      ['School & activities', '/dashboard/school'],
+      ['Open tasks', '/dashboard/todos'],
+    ]);
+
+    // The settings row says Journal is Off, but it cannot be read: the strip
+    // shows the catalogue's defaults rather than nothing, and does not throw.
+    db.table('app_settings')[0].value = { journal: 'off' };
+    const asked: string[] = [];
+    faultOn = (table) => { asked.push(table); return { code: '57014', message: 'canceling statement due to statement timeout' }; };
+    const night = await strip({ ...NIGHT, role: 'parent' });
+    expect(asked).toEqual(['app_settings']);
+    expect(chips(night)).toEqual([
+      ['Tomorrow’s plan', '/dashboard/calendar'],
+      ['Get ready', '/dashboard/moments'],
+      ['Reflect', '/dashboard/journal'],
+    ]);
+    // The failure is on the record, once, with the database's own words.
+    expect(logged).toHaveBeenCalledTimes(1);
+    expect(logged).toHaveBeenCalledWith('[feature-tiers] override read failed', expect.objectContaining({ message: 'canceling statement due to statement timeout' }));
+  });
+
+  it('a strip rendered with no request to read the switches from keeps every chip and says so in the log', async () => {
+    switches({ journal: 'off' });
+    request.outside = new Error('`cookies` was called outside a request scope.');
+    const night = await strip({ ...NIGHT, role: 'parent' });
+    expect(chips(night)).toEqual([
+      ['Tomorrow’s plan', '/dashboard/calendar'],
+      ['Get ready', '/dashboard/moments'],
+      ['Reflect', '/dashboard/journal'],
+    ]);
+    expect(db.log).toEqual([]);
+    expect(logged).toHaveBeenCalledTimes(1);
+    expect(logged).toHaveBeenCalledWith('[time-of-day-focus] feature switches could not be read; showing every shortcut', request.outside);
+
+    // With the request back, the same switch takes Reflect away again.
+    request.outside = null;
+    expect(chips(await strip({ ...NIGHT, role: 'parent' })).map(([name]) => name)).toEqual(['Tomorrow’s plan', 'Get ready']);
   });
 });
