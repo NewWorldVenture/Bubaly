@@ -1,0 +1,56 @@
+{
+  "CONTROL-DEDE7C083B45": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/ai/ai-engine-form.tsx:25-32 `try { res = await saveAIConfigAction(formData); } catch { toastError(t('actions.couldNotSaveAiSettings')); return; } finally { setSaving(false); }`",
+    "test_case": "CONTROL-8CBE65AB9D27 the Save AI engine button says a save that cannot reach the server failed and is usable again",
+    "reason": "The only caller of the save action now catches a rejection, toasts and always clears Saving; the test calls the real form's `action` with the server action rejecting and expects it to resolve, the button enabled and the error toast, all three of which fail on the old code (commit cbeeae73a). The case is tagged with the Save button's id, not this row's, but it drives this row's form action; aside: the action now resolves, so React resets the uncontrolled key field after a failed save, as it already did after a refused one."
+  },
+  "CONTROL-CC8DBFDA845B": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/ai/ai-engine-form.tsx:33-35 `if (!res.ok) { toastError(...); return; } // An earlier test result described the settings before this save. setTestResult(null);`",
+    "test_case": "CONTROL-DEDE7C083B45 CONTROL-CC8DBFDA845B a saved change clears the earlier test result, which described the old settings",
+    "reason": "A successful save, the only path that changes the stored key or model, clears the result; the test clicks the real Test connection button, sees Connection OK, saves through the real form action and asserts the result is gone, which fails on the old code. The button's own behaviour (Testing…, reply, failure, thrown) is still covered by three other cases."
+  },
+  "CONTROL-FA9DDE9A12C6": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/experiments/experiments-client.tsx:25-34 `<form onSubmit={(e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); start(async () => { const res = await createExperiment(fd); ...` (no `action` prop)",
+    "test_case": "CONTROL-FA9DDE9A12C6 a refused create keeps what was typed: the form submits on its own handler, not a form action React resets",
+    "reason": "The one form no longer posts through a function `action`, so React has nothing to reset on a returned refusal, and the test fails on the old code (it asserts `action` is undefined and calls `onSubmit`, which did not exist). The proof is structural: the harness has no DOM, so no test observes a field keeping its text; a create that throws still replaces the section with the error page, which is not the recorded reset."
+  },
+  "CONTROL-850AF813A022": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/experiments/experiments-client.tsx:71-72 `{/* Only a running experiment takes a winner (setExperimentWinner). */} {status === 'running' && <select aria-label={t('fieldName.declareWinner')}`",
+    "test_case": "CONTROL-850AF813A022 a winner is offered only while the experiment runs, the one state the action accepts",
+    "reason": "The real ExperimentControls renders no select for draft, paused or completed and one for running, which fails on the old code where the select was unconditional; two other cases still drive the select's onChange. Residual, outside the recorded defect: setExperimentWinner still throws for a non-running experiment, so a page left open while another tab pauses it can still reach the error page."
+  },
+  "CONTROL-EB30535AC69F": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/loyalty/redemption-row.tsx:33-34 `if (!(await confirm({ title: question, body: t('confirm.cannotBeUndone'), confirmLabel: ... }))) return; start(async () => { await cancelRedemptionAction(r.id); });` and :56 `<button onClick={cancel} disabled={pending}`",
+    "test_case": "the Cancel & refund button asks first, naming the reward, the family and the points, and cancels nothing when the admin says no",
+    "reason": "The button is the only caller of cancelRedemptionAction and now asks through useConfirm first; with the answer set to no the test expects the exact question and no action call, which fails on the old one-tap handler. Only the confirm dialog is mocked, and the real one is mounted in app/(app)/layout.tsx:115 with a window.confirm fallback."
+  },
+  "CONTROL-C750A67BFD48": {
+    "verdict": "fix_wrong",
+    "code": "app/(app)/admin/marketing/loyalty/reward-editor.tsx:24-31 `<form action={(fd) => { if (!String(fd.get('name') ?? '').trim()) { setError(t('actions.nameIsRequired')); return; } setError(null); start(async () => { await saveRewardAction(fd); onDone(); }); }}`",
+    "test_case": "a reward name of only spaces is refused in the form, which stays open and says a name is required",
+    "reason": "The recorded behaviour is gone for add and edit (shared RewardForm) and the test fails on the old code, but the refusal is returned from inside a function `action`, and React resets every uncontrolled field when such an action returns (react-dom startHostTransition calls requestFormReset before the action). So the admin now gets 'Name is required' over a form whose description, cost, kind, stock and the rest were wiped (add) or reverted (edit), the same defect this sweep recorded on the experiments form (CONTROL-FA9DDE9A12C6); the harness has no DOM, so the test cannot see it."
+  },
+  "CONTROL-2B24F39AECB7": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/loyalty/reward-editor.tsx:64-66 `const remove = async () => { if (!(await confirm({ title: t('confirm.deleteNamed', { name: reward.name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('a11y.delete') }))) return; start(async () => { await deleteRewardAction(reward.id); }); };` and :81 `onClick={remove} disabled={pending}`",
+    "test_case": "the Delete button asks first, naming the reward, and a declined question deletes nothing",
+    "reason": "The row's delete button is the only caller of deleteRewardAction and asks first; with the answer no, the test expects the question 'Delete “Bubaly mug”?', no transition started and the row untouched in the in-memory table through the real action, which fails on the old one-tap handler. Delete, in-flight and refused-delete cases still drive the button."
+  },
+  "CONTROL-C974A9F31DF2": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/admin/marketing/referrals/settings-form.tsx:39-41 `<SubmitButton ...> {saved ? 'Saved ✓' : 'Save settings'} </SubmitButton>`",
+    "test_case": null,
+    "reason": "Both labels are still string literals while every other label in the form goes through t(); the file has had no commit since the sweep. The test asserts the literals 'Save settings' and 'Saved ✓' themselves, so it passes whether or not they come from the catalogue."
+  },
+  "CONTROL-1B8C1C05FBB3": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/reviews/review-row.tsx:27-31 `const remove = async () => { ... if (!(await confirm({ title: t('confirm.deleteNamed', { name }), ... }))) return; start(async () => { await deleteReviewAction(review.id); }); };` and :63 `<button aria-label={t('a11y.delete')} onClick={remove} disabled={pending}`",
+    "test_case": "the Delete button asks first, naming the review, and deletes nothing when the admin cancels; the Delete button cannot send a second delete while the first is in flight",
+    "reason": "Both halves are fixed on the only path to deleteReviewAction: the button asks through useConfirm, and it is disabled while the row's transition is pending. The first case expects no action call on a declined question and the second expects `disabled` true mid-delete; each fails on the old code, which called the action straight from onClick and had no `disabled`."
+  }
+}

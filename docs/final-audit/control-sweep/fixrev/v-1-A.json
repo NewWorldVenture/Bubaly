@@ -1,0 +1,26 @@
+{
+  "CONTROL-699D8A885113": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/marketing/surveys/[id]/survey-controls.tsx:25-28 `} catch { setCopied(false); setCopyFailed(true); }`; :49 `{copied ? t('adminMarketingSurveysSurveyControls.copied') : t('adminMarketingSurveysSurveyControls.copyShareLink')}`; :51 `{copyFailed && <span role=\"alert\" ...>{t('adminMarketingSurveysSurveyControls.copyFailed')}</span>}`. Keys present in en-US.json:9555-9557 and translated in de-DE, es-ES, fr-FR, it-IT, nl-NL, pt-PT. The page prints the link right under the controls (page.tsx:100-107), so the message's 'share link below' is true.",
+    "test_case": "'CONTROL-699D8A885113 when the clipboard refuses, Copy share link says it could not copy instead of doing nothing' (expect(alerts).toHaveLength(1) and its text toBe \"Couldn't copy the link. Copy it from the share link below.\") and 'CONTROL-699D8A885113 the Copy share link and Copied labels come from the translated catalogues' (expect(source).not.toContain(\"'Copy share link'\") / \"'Copied'\", plus each of six locale catalogues holding a non-English value for the three keys)",
+    "reason": "Both halves are gone: a refused clipboard now shows a translated role=alert message that points at the link printed below, and a later successful copy clears it; both labels come from the catalogue. Restoring the empty catch fails the alert-count assertion, and restoring the literals fails the source assertion (the old code was exactly `'Copied' : 'Copy share link'`)."
+  },
+  "CONTROL-2EE7D91111F5": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/settings/social-links/social-links-form.tsx:82-83 `const labels = res.rejected.map((k) => SOCIAL_PLATFORMS.find((p) => p.key === k)?.label ?? k); toastError(t('socialLinksForm.savedButRejected', { fields: labels.join(', ') }));` with labels from lib/marketing/social-links.ts:20-25 (`{ key: 'facebook', label: 'Facebook' ...}`, `{ key: 'x', label: 'X' ...}`), the same labels the fields show at :108.",
+    "test_case": "'CONTROL-2EE7D91111F5 a field the server rejects is marked on screen and named by its platform label in the toast' (expect(h.toasts.error).toEqual(['Saved, but Facebook was not a valid https URL and is not published.'])) and 'CONTROL-2EE7D91111F5 two rejected fields are both named by their platform labels, X included' (toEqual(['Saved, but X, TikTok was not a valid https URL and is not published.']))",
+    "reason": "The toast now names rejected fields by the label printed over each field, falling back to the key only for an unknown platform, and the form still re-seeds and marks the field aria-invalid. Passing the raw keys again would produce 'facebook' and 'x, tiktok', which both exact-string assertions reject. (The sentence stays singular, 'X, TikTok was not', for two fields; that wording predates the fix and is not the recorded defect.)"
+  },
+  "CONTROL-EE23D0871AEC": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/admin/tier-features/tier-features-client.tsx:47-48 `const res = await resetFeatureTiersAction(); if (res.ok) { window.location.reload(); } else { error(res.error || t('tierFeaturesClient.couldNotReset')); }`; the action's messages are translated server-side and scrubbed (actions.ts:26-28 guard messages, :72 `actionFailure(..., t('tierFeatures.couldNotResetFeatureTiers'), error)` through describeActionError).",
+    "test_case": "'CONTROL-EE23D0871AEC a failed reset shows the reason the server gave' (expect(h.toasts.error).toEqual(['Enter your admin code to continue.']); expect(reload).not.toHaveBeenCalled())",
+    "reason": "A failed reset now toasts the action's own reason and keeps 'Could not reset' only as the fallback for an empty one; the page is not reloaded and the button stays usable. Dropping res.error again would toast 'Could not reset' and fail the exact-match assertion. The note's second sentence is a coverage limit, not a product defect, and it still holds: this file does not mock useTransition, so the Reset button's disabled={pending} (line 58) is asserted only as false."
+  },
+  "CONTROL-209B9B8433CD": {
+    "verdict": "not_fixed",
+    "code": "Fixed half: app/(app)/admin/tier-features/tier-features-client.tsx:37 `error(res.error || t('tierFeaturesClient.couldNotUpdateAdminOnly'));`. Remaining half: :81-83 `<button key={tier} onClick={() => choose(f.key, tier)} disabled={pending && busyKey === f.key} className={cn('inline-flex ...', active ? on : 'text-muted hover:text-fg')}>` carries no aria-pressed (or any other state attribute), so the selected tier is still marked only by its background colour class.",
+    "test_case": "'CONTROL-209B9B8433CD a refused tier change shows the reason the server gave, not a blanket admin-only message' (expect(h.toasts.error).toEqual(['The feature tiers changed while saving. Reload and try again.'])) covers the fixed half; nothing asserts aria-pressed, and the test itself finds the selected tier by colour class (ACTIVE regex, test lines 49-55).",
+    "reason": "The note records two defects and only the first is fixed: a refused change now shows the action's reason and rolls the highlight back, with a test that would fail if the reason were dropped. The accessibility half remains: the tier buttons have no aria-pressed, so the selected tier is conveyed by colour alone."
+  }
+}

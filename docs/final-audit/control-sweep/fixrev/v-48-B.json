@@ -1,0 +1,56 @@
+{
+ "CONTROL-CB0DCDDE19CD": {
+  "verdict": "not_fixed",
+  "code": "components/modules/pantry-module.tsx:107-120 `try { const result = await addGroceryItemsAction({...}) ... } catch (err) { toastError(describeDbError(err, t('actions.couldNotAddThoseItems'))); }`; components/modules/pantry-module.tsx:116-117 `toastError(describeGroceryAdd(result))` / `success(describeGroceryAdd(result))`; lib/groceries/add-summary.ts:28 `return `Added ${added} ${plural(added)} to your grocery list`;`",
+  "test_case": "when the server cannot be reached at all > Restock all and Add all to grocery list say the items could not be added",
+  "reason": "The rejected-action half is fixed and that test would fail on the old code (click awaits the handler, which used to reject, and no toast was pushed). The second recorded defect remains: the grocery summary toast is still built from English literals in lib/groceries/add-summary.ts:16-29 with no translator, and the row's own test pins the English sentence 'Added 1 item to your grocery list'."
+ },
+ "CONTROL-CF5FC204A43B": {
+  "verdict": "not_fixed",
+  "code": "components/modules/pantry-module.tsx:86 `if (!(await askConfirm({ title: t('confirm.removeNamed', { name: item.name }), body: t('confirm.cannotBeUndone') }))) return;`; components/modules/pantry-module.tsx:88-95 try/catch around removePantryItemAction; components/modules/pantry-module.tsx:173 `<button onClick={() => removeItem(item)} className=\"...\" title={t('pantry.usedItUp')}>` (no aria-label)",
+  "test_case": "removing asks first > Used it up asks, naming the item, and a declined question removes nothing; when the server cannot be reached at all > the Remove and Used it up buttons say the item could not be removed and keep it",
+  "reason": "The confirmation and the rejected-action halves are fixed and both tests would fail on the old code. The third recorded defect remains: the button's only name is still its title attribute, with no aria-label (the tests themselves have to find it by props.title)."
+ },
+ "CONTROL-EA90FABB7A6E": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:105-121 `async function addToGrocery(rows) { ... try { const result = await addGroceryItemsAction({...}); ... } catch (err) { toastError(describeDbError(err, t('actions.couldNotAddThoseItems'))); } }`; components/modules/pantry-module.tsx:190 `<Button size=\"sm\" variant=\"outline\" onClick={() => addToGrocery(low)}>`",
+  "test_case": "when the server cannot be reached at all > Restock all and Add all to grocery list say the items could not be added",
+  "reason": "The only path from this button is addToGrocery, whose action call is now inside a try/catch that toasts the reason. The test renders the real PantryModule, clicks the real button with the grocery action rejecting, and asserts the error toast; on the old code the awaited click itself rejected and no toast was pushed, so it fails without the fix. The grocery action is a mock, but it only supplies the rejection, not the code that was wrong. (The same English-only summary toast recorded on CB0DCDDE19CD also comes out of this button; it is not in this row's note.)"
+ },
+ "CONTROL-4FA60B97BC72": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:74-80 `try { const res = await adjustPantryQuantityAction(item.id, delta); if (!res.ok) return toastError(res.error); void refresh(); } catch (err) { toastError(describeDbError(err, t('actions.couldNotUpdateThatItem'))); }`; components/modules/pantry-module.tsx:237 `<button onClick={() => adjustQty(item, -1)} ... aria-label={t('pantry.decrease')}>`",
+  "test_case": "when the server cannot be reached at all > the − and + buttons say the item could not be updated and leave the count alone",
+  "reason": "adjustQty is the only handler behind the button and its action call is now caught and toasted. The test drives the real button through the real adjustPantryQuantityAction, which rejects because the session lookup (outside the action's own try, app/(app)/dashboard/pantry/actions.ts:28-38) throws; it asserts the network sentence in the error toasts and the unchanged count, and on the old code the awaited click rejected with nothing toasted. 'CONTROL-4FA60B97BC72 the − button takes one off that item only...' still covers the control itself."
+ },
+ "CONTROL-091613672840": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:74-80 `try { const res = await adjustPantryQuantityAction(item.id, delta); ... } catch (err) { toastError(describeDbError(err, t('actions.couldNotUpdateThatItem'))); }`; components/modules/pantry-module.tsx:239 `<button onClick={() => adjustQty(item, 1)} ... aria-label={t('pantry.increase')}>`",
+  "test_case": "when the server cannot be reached at all > the − and + buttons say the item could not be updated and leave the count alone",
+  "reason": "Same handler as the − button: the rejected action is now caught and said. The test clicks the real + button with the real action rejecting and expects a second error toast and quantity 2 kept; without the try/catch the click rejects and no toast exists, so it fails on the old code. 'CONTROL-091613672840 the + button adds one to that item only...' still covers the control and its returned-error path."
+ },
+ "CONTROL-EFA655EA382D": {
+  "verdict": "not_fixed",
+  "code": "components/modules/pantry-module.tsx:86 `if (!(await askConfirm({ title: t('confirm.removeNamed', { name: item.name }), ... }))) return;`; components/modules/pantry-module.tsx:88-95 try/catch around removePantryItemAction; components/modules/pantry-module.tsx:242 `<button onClick={() => removeItem(item)} ... aria-label={t('pantry.remove')}>` (en-US.json:11846 \"pantry.remove\": \"Remove\")",
+  "test_case": "removing asks first > the Remove button asks, naming the item, and a declined question removes nothing; when the server cannot be reached at all > the Remove and Used it up buttons say the item could not be removed and keep it",
+  "reason": "The confirmation and the rejected-action halves are fixed and both tests would fail on the old code. The third recorded defect remains: the aria-label is still the bare 'Remove' on every row and does not name the item."
+ },
+ "CONTROL-24B0649E4A04": {
+  "verdict": "not_fixed",
+  "code": "components/modules/paperwork-module.tsx:171-178 `{!readOnly && <button ref={composerToggle} onClick={() => setComposerOpen((v) => !v)} className=...> ... {composerOpen ? 'Close' : 'Add paperwork'}</button>}`",
+  "test_case": "a guest, who is view-only, reads the inbox and is offered nothing that writes to it",
+  "reason": "Only the guest half is fixed (the toggle is behind !readOnly, and the guest test's exact button list would fail on the old code). The two labels are still the English literals 'Close' and 'Add paperwork' at line 177, and the button still has no aria-expanded."
+ },
+ "CONTROL-51AD11069174": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/paperwork-module.tsx:193 `<Composer onDone={(ownsFocus) => { setComposerOpen(false); setFilter('needs_action'); if (ownsFocus) composerToggle.current?.focus(); }} />`; the capture path beside it does the same, components/modules/paperwork-module.tsx:183 `<DocumentCapture onSaved={() => { setFilter('needs_action'); router.refresh(); }} />`",
+  "test_case": "adding paperwork > CONTROL-51AD11069174 a letter pasted while another chip is open is shown: the inbox comes back to Needs action",
+  "reason": "onDone now moves the inbox to Needs action, which is the status every pasted letter is filed under (lib/paperwork/triage.ts:332), and the action revalidates the page (paperwork/actions.ts:92). The test opens the Archived chip, submits the real Composer form and expects the new title shown and the archived one gone; with the old onDone the filter stayed on Archived and both assertions fail. The mocked addPaperworkAction only stands in for the write, not for the onDone code that was wrong, and the close-and-refocus behaviour is still covered by the 'saved by \"Triage it\"' and 'does not pull their focus back' cases. One edge is left by design (comment at 185-192): a save that lands after the reader closed the composer themselves does not switch the chip."
+ },
+ "CONTROL-C237036DF7EA": {
+  "verdict": "not_fixed",
+  "code": "components/modules/paperwork-module.tsx:94-104 `try { const res = await draftPaperworkReplyAction(itemId); ... } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyKey(null); }`; components/modules/paperwork-module.tsx:325 `{drafting ? 'Drafting…' : draft ? (openDraft === it.id ? 'Hide AI reply' : 'View AI reply') : 'Draft reply with AI'}`",
+  "test_case": "the AI-drafted reply > CONTROL-C237036DF7EA a draft that fails outright is said, and the button comes back instead of reading \"Drafting…\" for good",
+  "reason": "The thrown-draft half is fixed and its test would fail on the old code (no error toast, button left disabled). The second recorded defect remains: all four labels of the button are still hard-coded English literals at line 325."
+ }
+}

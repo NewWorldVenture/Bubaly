@@ -1,0 +1,56 @@
+{
+ "CONTROL-CB0DCDDE19CD": {
+  "verdict": "not_fixed",
+  "code": "lib/groceries/add-summary.ts:16-28 still builds the toast from English literals, e.g. `return `Added ${added} ${plural(added)} to your grocery list`` with `plural = n === 1 ? 'item' : 'items'`; components/modules/pantry-module.tsx:116-117 toasts `describeGroceryAdd(result)` unchanged. The rejection half is fixed at pantry-module.tsx:107-120 `try { const result = await addGroceryItemsAction(...) } catch (err) { toastError(describeDbError(err, t('actions.couldNotAddThoseItems'))); }`.",
+  "test_case": null,
+  "reason": "Two defects were recorded and only one is fixed: a rejected action is now caught and said (covered by 'Restock all and Add all to grocery list say the items could not be added'), but the grocery summary toast is still hard-coded English, and the row's own test asserts the English literal 'Added 1 item to your grocery list'."
+ },
+ "CONTROL-CF5FC204A43B": {
+  "verdict": "not_fixed",
+  "code": "components/modules/pantry-module.tsx:173 `<button onClick={() => removeItem(item)} className=\"...\" title={t('pantry.usedItUp')}>` - still no aria-label, the icon button is named by title only. Fixed halves: :86 `if (!(await askConfirm({ title: t('confirm.removeNamed', { name: item.name }), body: t('confirm.cannotBeUndone') }))) return;` and :88-95 try/catch around removePantryItemAction.",
+  "test_case": null,
+  "reason": "The confirmation and the rejected-action halves are fixed and tested ('Used it up asks, naming the item, and a declined question removes nothing'; 'the Remove and Used it up buttons say the item could not be removed and keep it'), but the third recorded defect remains: the button's only name is still its title attribute, and the tests find it by `props.title`."
+ },
+ "CONTROL-EA90FABB7A6E": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:107-120 `try { const result = await addGroceryItemsAction({...}); if (!result.ok) return toastError(result.error); ... } catch (err) { toastError(describeDbError(err, t('actions.couldNotAddThoseItems'))); }`; the button at :190 calls `addToGrocery(low)`.",
+  "test_case": "when the server cannot be reached at all > Restock all and Add all to grocery list say the items could not be added",
+  "reason": "The rejection is caught and an error toast is shown (the network sentence comes from the mounted locale's catalogue via describeDbError, with a translated fallback), nothing is left pending. The test makes the grocery action reject with TypeError('Failed to fetch') and asserts `expect(h.toasts.error).toEqual([reason, reason])` with no success toast; without the catch the click itself rejects and the test fails."
+ },
+ "CONTROL-4FA60B97BC72": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:74-80 `try { const res = await adjustPantryQuantityAction(item.id, delta); if (!res.ok) return toastError(res.error); void refresh(); } catch (err) { toastError(describeDbError(err, t('actions.couldNotUpdateThatItem'))); }`; the minus button at :237 calls `adjustQty(item, -1)`.",
+  "test_case": "when the server cannot be reached at all > the − and + buttons say the item could not be updated and leave the count alone",
+  "reason": "The action really rejects in the test (pantryScope() sits outside the action's own try, app/(app)/dashboard/pantry/actions.ts:38, and the mocked session throws), and the module now catches it and toasts a localized reason while the count stays. The test asserts `expect(h.toasts.error).toEqual([reason, reason])`, quantity still 2 and the row still '2 gal'; with the catch removed the click rejects and the test fails."
+ },
+ "CONTROL-091613672840": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pantry-module.tsx:74-80 `try { const res = await adjustPantryQuantityAction(item.id, delta); ... } catch (err) { toastError(describeDbError(err, t('actions.couldNotUpdateThatItem'))); }`; the plus button at :239 calls `adjustQty(item, 1)`.",
+  "test_case": "when the server cannot be reached at all > the − and + buttons say the item could not be updated and leave the count alone",
+  "reason": "Same handler as the minus button: a rejected action is caught and said in the reader's language, and the count is left alone. The test clicks + with the session down and asserts `expect(h.toasts.error).toEqual([reason, reason])` (one toast per button) and quantity 2; reverting the catch makes the + click reject and the test fail."
+ },
+ "CONTROL-EFA655EA382D": {
+  "verdict": "not_fixed",
+  "code": "components/modules/pantry-module.tsx:242 `<button onClick={() => removeItem(item)} ... aria-label={t('pantry.remove')}>` (lib/i18n/messages/en-US.json:11846 `\"pantry.remove\": \"Remove\"`) - still a bare 'Remove' that does not name the item. Fixed halves: :86 askConfirm naming the item, :88-95 try/catch around removePantryItemAction.",
+  "test_case": null,
+  "reason": "The confirmation and the rejected-action halves are fixed and tested ('the Remove button asks, naming the item, and a declined question removes nothing'; 'the Remove and Used it up buttons say the item could not be removed and keep it'), but the aria-label is still the bare 'Remove' on every row, so the third recorded defect remains."
+ },
+ "CONTROL-24B0649E4A04": {
+  "verdict": "not_fixed",
+  "code": "components/modules/paperwork-module.tsx:177 `{composerOpen ? 'Close' : 'Add paperwork'}` - both labels still English literals; :171-175 the button carries only ref, onClick and className, no aria-expanded. Fixed half: :171 `{!readOnly && <button` with :77 `const readOnly = useApp().role === 'guest';`.",
+  "test_case": null,
+  "reason": "Only the guest half is fixed (and tested by 'a guest, who is view-only, reads the inbox and is offered nothing that writes to it'); the two hard-coded English labels and the missing aria-expanded are both still in the code, as the note itself says."
+ },
+ "CONTROL-51AD11069174": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/paperwork-module.tsx:193 `<Composer onDone={(ownsFocus) => { setComposerOpen(false); setFilter('needs_action'); if (ownsFocus) composerToggle.current?.focus(); }} />`; the letter is always filed there (lib/paperwork/triage.ts:332 `status: 'needs_action'`) and the page re-reads (app/(app)/dashboard/paperwork/actions.ts:92 `revalidatePath(PATH)`).",
+  "test_case": "adding paperwork > CONTROL-51AD11069174 a letter pasted while another chip is open is shown: the inbox comes back to Needs action",
+  "reason": "A successful paste now closes the form and moves the inbox to Needs action, which is where the action always files the letter, and a refused paste leaves the reader on their chip. The test pastes from the Archived chip and asserts `expect(titles(tree)).toContain('Recorder concert note')` and `.not.toContain('Last year’s notice')`; without `setFilter('needs_action')` the list would still be the Archived one and both assertions fail."
+ },
+ "CONTROL-C237036DF7EA": {
+  "verdict": "not_fixed",
+  "code": "components/modules/paperwork-module.tsx:325 `{drafting ? 'Drafting…' : draft ? (openDraft === it.id ? 'Hide AI reply' : 'View AI reply') : 'Draft reply with AI'}` - all four labels still English literals. Fixed half: :94-104 `try { const res = await draftPaperworkReplyAction(itemId); ... } catch (err) { toastError(err instanceof Error && err.message ? err.message : t('globalError.somethingWentWrong')); } finally { setBusyKey(null); }`.",
+  "test_case": null,
+  "reason": "The stuck 'Drafting…' half is fixed and tested ('a draft that fails outright is said, and the button comes back instead of reading \"Drafting…\" for good'), but the button's labels are still hard-coded English, as the note itself says. The catch also toasts the thrown error's raw message (the browser's 'Failed to fetch', or React's redacted text in production) where the Composer in the same file reads it through refusalForThrown, so what is said is not in the reader's language."
+ }
+}

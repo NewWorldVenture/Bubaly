@@ -1,0 +1,50 @@
+{
+ "CONTROL-16C146860E01": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/offer-inbox.tsx:39-51 `const ok = action === 'accept' ? await askConfirm({ title: t('offerInbox.acceptQ', { name }), body: t('offerInbox.acceptBody', { name }), ... }) ... if (!ok) return;` and :62 `setRows((r) => (action === 'accept' ? [] : r.filter((x) => x.id !== id)));`",
+  "test_case": "CONTROL-16C146860E01 Accept asks first, naming the buyer and what is lost, and a No sends nothing; CONTROL-16C146860E01 after Accept the offers the hand-off declined leave the screen too",
+  "reason": "Both recorded halves are gone on the only path to the RPC (act()): Accept asks first and returns on No, and a successful accept clears every row, which matches the RPC (supabase/migrations/0315:83-84 declines every other open offer of the listing; the page feeds only that listing's open offers, app/(app)/marketplace/item/[id]/page.tsx:122). The tests render the real OfferInbox and click the real Accept; useConfirm is mocked only as the dialog (it records the question and answers), so on the old code `asked` would be empty and the RPC would fire on a No, and Bea's row would still be on screen after accepting Ada, so both cases fail without the fix. The RPC itself is mocked, so 'declines the rest' rests on the SQL, not the test."
+ },
+ "CONTROL-65175BA20541": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/offer-inbox.tsx:46-51 `: await askConfirm({ title: t('offerInbox.declineQ', { name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('offerInbox.decline') }); if (!ok) return;` (button at :90-98 calls `act(o, 'decline')`)",
+  "test_case": "CONTROL-65175BA20541 the X asks before declining, naming the offerer, and a No sends nothing",
+  "reason": "The X now asks through useConfirm before marketplace_decline_offer and sends nothing on a No; act() is the only path from the button to the RPC. The test clicks the real X in the real component and asserts the exact question plus `rpc` not called on No, then called on Yes; on the old code no question is recorded and the RPC fires at once, so it fails. The control itself is still covered by 'the X button is named for the offerer and declines only that offer' and the refused-decline case."
+ },
+ "CONTROL-B83B01ED5AFF": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/order-controls.tsx:41-46 `if (next === 'cancelled' && !(await askConfirm({ title: t('orderControls.cancelThisOrder'), body: t('confirm.cannotBeUndone'), ... }))) return;` (fixed half); still :19-23 `confirmed: { label: 'Confirm', tone: 'go' }, ... cancelled: { label: 'Cancel', tone: 'stop' }` and :49 `if (res.ok) success(`${label} ✓`);`",
+  "test_case": "the Cancel step asks before it cancels the order, and a no leaves the order as it was",
+  "reason": "The no-confirmation half is fixed and that test (real OrderControls, real Cancel button, fails on the old code; note its name carries no row id) proves it, but the note's other recorded defect remains: the step labels (STEP table) and the success toast are still hard-coded English. The pending/disabled state is also still unobserved, since the harness useTransition is never pending."
+ },
+ "CONTROL-8D4702589428": {
+  "verdict": "fix_wrong",
+  "code": "components/marketplace/photo-upload.tsx:81-86 `const path = ownedPath; if (path) { if (!(await askConfirm({ title: t('confirm.removeNamed', ...), body: t('confirm.cannotBeUndone') }))) return; const { error } = await removeMarketplacePhotoPath(createClient(), path);`; components/modules/marketplace-module.tsx:153-189 save() writes `photo_url: form.photo_url.trim() || null` (:169) and never removes the listing's previous object",
+  "test_case": "CONTROL-8D4702589428 Remove on a saved listing’s photo clears the field and leaves the stored photo until the listing is saved; CONTROL-8D4702589428 Remove asks before it deletes an uploaded photo, and a decline keeps it",
+  "reason": "The recorded defect itself is gone and tested: Remove deletes only an object this picker uploaded (the saved-URL path derivation is removed from both remove() and the replace branch at :63), it asks first, and both named cases drive the real Remove and fail on the old code. But the change introduces a leak: a saved listing photo that is removed or replaced in the edit dialog and then SAVED is now never deleted by anything (save() in marketplace-module.tsx has no cleanup of the old photo; only deleting the whole listing removes a photo, and then only the current one), so the old image stays in the public marketplace-photos bucket, retrievable by its URL, where before the fix it was deleted. The test title says 'until the listing is saved' but no code deletes it at save and no test covers the saved edit."
+ },
+ "CONTROL-9839E0D3BAB7": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/photo-upload.tsx:95 `const showPhoto = has && (!showPaste || WHOLE_LINK.test(value.trim()));` and :134-140 `{showPaste ? (<input type=\"url\" autoFocus placeholder={t('photoUpload.orPasteAnImageUrlHttps')} value={value} onChange={(e) => onChange(e.target.value)} .../>` (still no label or aria-label)",
+  "test_case": "CONTROL-9839E0D3BAB7 a link typed one character at a time stays in the URL field until it is whole",
+  "reason": "The typing half is fixed and tested (the field now stays mounted while showPaste is open; the typed-link and 'half a typed link shows no broken photo' cases drive the real input and fail on the old code), but the note's second recorded defect remains: the URL field still has only a placeholder, no label or aria-label, and no test asserts an accessible name. Smaller residue of the first half: WHOLE_LINK (:25) already matches an unfinished link such as 'https://images.e', so a broken preview of the partial URL is rendered mid-typing; the tests only type 1, 9 and all characters and never hit that."
+ },
+ "CONTROL-56F78D9A9362": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/quick-post.tsx:186-192 `<input value={input} onChange={(e) => setInput(e.target.value)} maxLength={300} placeholder={'e.g. \"Selling Emma\\'s barely-used balance bike, $40, pickup in the garage\"'} className=... />`",
+  "test_case": null,
+  "reason": "Unchanged: the composer input still has no label or aria-label and its only name is a hard-coded English placeholder literal (not a t() key). The test even finds the field by that English placeholder (`startsWith('e.g.')`), so nothing checks an accessible or translated name."
+ },
+ "CONTROL-2A8A914C8C6F": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/quick-post.tsx:250 `<option value=\"\">Condition…</option>`",
+  "test_case": null,
+  "reason": "Unchanged: the empty option's text is still the hard-coded English literal 'Condition…' rather than a catalogue key. The condition test reads option values only, never the option text, so it would not notice either way."
+ },
+ "CONTROL-B2ACAFF06B06": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/quick-post.tsx:152-155 `reset({ cleanup: false }); ... router.refresh();` and :106-112 `const cleanupPhoto = async (path = ownedPhotoPath, url = photo) => { ... if (error) toastError(...); else setPhoto((current) => (current === url ? '' : current));`",
+  "test_case": "CONTROL-B2ACAFF06B06 Post now refreshes the marketplace page once the listing is saved, so it shows there; CONTROL-B2ACAFF06B06 CONTROL-62089641522A a failed post that deletes the uploaded photo takes it off the draft, so a retry never saves a dead link",
+  "reason": "Both recorded halves are gone: a successful post calls router.refresh() (QuickPost is mounted only on the server-rendered app/(app)/marketplace/page.tsx:258, so the refresh does re-read the listings), and when a failed post deletes the uploaded object the photo is cleared from the draft, while a photo whose delete was refused stays and its still-live URL is what a retry saves. The tests drive the real QuickPost with its real PhotoUpload against the in-memory database with a fault on the insert; on the old code `router.refreshed` stays 0 and the preview and dead URL survive the failed post, so both cases fail without the fix. Only the returned-error path exists to test: post() has no try/catch, so a thrown insert would leave Post now disabled, which is outside the recorded defect."
+ }
+}

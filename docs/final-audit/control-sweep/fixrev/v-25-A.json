@@ -1,0 +1,50 @@
+{
+ "CONTROL-16C146860E01": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/offer-inbox.tsx:39-51 `const ok = action === 'accept' ? await askConfirm({ title: t('offerInbox.acceptQ', { name }), body: t('offerInbox.acceptBody', { name }), confirmLabel: t('offerInbox.accept'), destructive: false }) : ...; if (!ok) return;` and :62 `setRows((r) => (action === 'accept' ? [] : r.filter((x) => x.id !== id)));`",
+  "test_case": "'CONTROL-16C146860E01 Accept asks first, naming the buyer and what is lost, and a No sends nothing' (net.asked equals the question; net.rpc not called on a No) and 'CONTROL-16C146860E01 after Accept the offers the hand-off declined leave the screen too' (expect(page()).toBeNull())",
+  "reason": "Both halves are gone: Accept now asks first in the member's language (keys present in all seven full catalogues) and a No sends nothing, and a successful accept clears every row, which matches the RPC (0315 declines every other open offer on the listing). Without the confirm net.asked would be empty and the RPC called; without the clear Bea's row would keep page() non-null, so both tests fail on a revert. The success toasts at :63 are still hard-coded English, but that was not recorded on this row and is not new."
+ },
+ "CONTROL-65175BA20541": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/offer-inbox.tsx:46-51 `await askConfirm({ title: t('offerInbox.declineQ', { name }), body: t('confirm.cannotBeUndone'), confirmLabel: t('offerInbox.decline') }); if (!ok) return;`",
+  "test_case": "'CONTROL-65175BA20541 the X asks before declining, naming the offerer, and a No sends nothing' (net.asked equals {title: \"Decline Ada's offer?\", body, confirmLabel: 'Decline'}; net.rpc not called; a Yes then calls marketplace_decline_offer)",
+  "reason": "The X now asks before declining, names the offerer, says it cannot be undone, uses the default red proceed button, and a No leaves the row usable. Reverting the confirm leaves net.asked empty and calls the RPC on the first tap, so the test fails."
+ },
+ "CONTROL-B83B01ED5AFF": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/order-controls.tsx:18-24 `confirmed: { label: 'Confirm', tone: 'go' }, active: { label: 'Start', ... }, returned: { label: 'Mark returned', ... }, completed: { label: 'Complete', ... }, cancelled: { label: 'Cancel', tone: 'stop' }` and :49 `if (res.ok) success(`${label} ✓`);` (fixed half: :41-46 `if (next === 'cancelled' && !(await askConfirm({ title: t('orderControls.cancelThisOrder'), body: t('confirm.cannotBeUndone'), confirmLabel: t('orderControls.cancelOrder'), cancelLabel: t('orderControls.keepOrder') }))) return;`)",
+  "test_case": "'the Cancel step asks before it cancels the order, and a no leaves the order as it was' covers the fixed half only; nothing covers the labels (the tests assert the English 'Confirm', 'Cancel' and 'Confirm ✓')",
+  "reason": "The Cancel half is fixed and tested: it asks first with Keep order / Cancel order and a No calls nothing. The other recorded half remains: the step labels and the success toast are still hard-coded English, so a non-English member still reads 'Confirm', 'Start', 'Mark returned', 'Complete', 'Cancel' and 'Cancel ✓'."
+ },
+ "CONTROL-8D4702589428": {
+  "verdict": "fix_wrong",
+  "code": "components/marketplace/photo-upload.tsx:81-86 `const path = ownedPath; if (path) { if (!(await askConfirm({ title: t('confirm.removeNamed', { name: t('photoUpload.listingPhoto') }), body: t('confirm.cannotBeUndone') }))) return; const { error } = await removeMarketplacePhotoPath(createClient(), path); ...` (the URL-derived path is gone); components/modules/marketplace-module.tsx:152-189 save() writes `photo_url: form.photo_url.trim() || null` and never removes the photo it replaced",
+  "test_case": "'CONTROL-8D4702589428 Remove on a saved listing’s photo clears the field and leaves the stored photo until the listing is saved' (expect(stored()).toEqual([saved])) and 'CONTROL-8D4702589428 Remove asks before it deletes an uploaded photo, and a decline keeps it' cover the two recorded halves; no test covers what happens to the old object after Save",
+  "reason": "Both recorded halves are gone and tested: Remove no longer deletes a saved listing's photo before Save (so Cancel keeps it), and deleting an own upload asks first. But the fix is incomplete: the delete was removed rather than deferred, and the edit dialog's save() never deletes the superseded object, so a photo a member removed or replaced and then saved now stays in the public marketplace-photos bucket for good, still served at its URL (before the fix it was deleted, only too early). The test title says 'until the listing is saved' but nothing deletes it then."
+ },
+ "CONTROL-9839E0D3BAB7": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/photo-upload.tsx:134-140 `<input type=\"url\" autoFocus placeholder={t('photoUpload.orPasteAnImageUrlHttps')} value={value} onChange={(e) => onChange(e.target.value)} className=... />` (no label, no aria-label); fixed half: :95 `const showPhoto = has && (!showPaste || WHOLE_LINK.test(value.trim()));` and :134 `{showPaste ? (<input ...`",
+  "test_case": "'CONTROL-9839E0D3BAB7 a link typed one character at a time stays in the URL field until it is whole' and 'CONTROL-9839E0D3BAB7 half a typed link shows no broken photo' cover the typing half; nothing asserts a label",
+  "reason": "The typing half is fixed and tested: the field stays mounted while showPaste is on and keeps its value, so a URL can be typed, and both tests fail on a revert. The second recorded half remains: the field still has only a placeholder and no label or aria-label (the Field label in the edit dialog is not wired to it). Smaller note: WHOLE_LINK already matches a partial link such as 'https://images.e', so a broken preview still shows above the field from the first character after the host's dot; the test only checks 'h'."
+ },
+ "CONTROL-56F78D9A9362": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/quick-post.tsx:186-192 `<input value={input} onChange={(e) => setInput(e.target.value)} maxLength={300} placeholder={'e.g. \"Selling Emma\\'s barely-used balance bike, $40, pickup in the garage\"'} className=... />`",
+  "test_case": null,
+  "reason": "Unchanged: the one-sentence input still has no label or aria-label and its only name is a hard-coded English placeholder. The test even finds the field by that English placeholder ('e.g.')."
+ },
+ "CONTROL-2A8A914C8C6F": {
+  "verdict": "not_fixed",
+  "code": "components/marketplace/quick-post.tsx:250 `<option value=\"\">Condition…</option>`",
+  "test_case": null,
+  "reason": "Unchanged: the empty option's text 'Condition…' is still a hard-coded English string, not a catalogue key. The select itself has a translated aria-label, but the option text a member reads is English in every language."
+ },
+ "CONTROL-B2ACAFF06B06": {
+  "verdict": "fixed_and_tested",
+  "code": "components/marketplace/quick-post.tsx:152-155 `reset({ cleanup: false }); ... router.refresh();` and :106-111 `const cleanupPhoto = async (path = ownedPhotoPath, url = photo) => { ... if (error) toastError(t('quickPost.theUploadedPhotoCouldNot')); else setPhoto((current) => (current === url ? '' : current)); setOwnedPhotoPath(...)`",
+  "test_case": "'CONTROL-B2ACAFF06B06 Post now refreshes the marketplace page once the listing is saved, so it shows there' (router.refreshed toBe(1), listingsAtRefresh toBe(1)) and 'CONTROL-B2ACAFF06B06 CONTROL-62089641522A a failed post that deletes the uploaded photo takes it off the draft, so a retry never saves a dead link' (no img on screen, Add a photo back, retry posts photo_url null); also 'a failed post does not refresh the page' and 'a photo the failed post could not delete stays on the draft and is posted on retry'",
+  "reason": "Both halves are gone: a successful post refreshes the server-rendered, force-dynamic marketplace page after the insert, and when a failed post deletes the upload the photo comes off the draft, so the preview and the retry no longer carry a dead URL (and a photo that could not be deleted stays and is posted). Removing router.refresh() or the setPhoto('') makes the named tests fail. One thing to know, not new: the member is not told their photo was dropped on a failed post, they only see the picker back at Add a photo."
+ }
+}
