@@ -86,4 +86,36 @@ describe('the planning-time banner', () => {
   it('renders nothing at all when the read succeeded and there is nothing to report', async () => {
     expect(await banner(measured(0, 0))).toBeNull();
   });
+
+  it('counts one plan in the singular in the headline, the chip and the undated line', async () => {
+    const tree = await banner(measured(1, 1));
+    const paragraphs = nodes(tree).filter((node) => node.type === 'p').map((node) => text(node));
+    expect(paragraphs).toHaveLength(3);
+    expect(paragraphs[0]).toBe('12 min modeled planning time · last 7 days· 1 recorded completed plan');
+    expect(paragraphs[2]).toBe('1 completed plan has no completion date and is excluded; its week is unknown.');
+    const chips = nodes(tree).filter((node) => node.type === 'span' && String(node.props.className).includes('rounded-full'));
+    expect(chips.map((chip) => text(chip))).toEqual(['1 recorded completed plan']);
+    expect(text(tree)).not.toMatch(/\b1 (recorded )?completed plans/);
+
+    // Two and more keep the plural, in every place the count is written.
+    const several = await banner(measured(2, 2));
+    expect(text(several)).toContain('· 2 recorded completed plans');
+    expect(text(several)).toContain('2 completed plans have no completion date and are excluded; their week is unknown.');
+    expect(nodes(several).filter((node) => node.type === 'span' && String(node.props.className).includes('rounded-full')).map((chip) => text(chip)))
+      .toEqual(['2 recorded completed plans']);
+  });
+
+  it('uses each language\'s own plural rule for the counts, not the English one', async () => {
+    request.locale = 'de-DE';
+    const german = text(await banner(measured(1, 1)));
+    expect(german).toContain('· 1 erfasster abgeschlossener Plan');
+    expect(german).toContain('1 abgeschlossener Plan hat kein Abschlussdatum und ist ausgeschlossen; seine Woche ist unbekannt.');
+    expect(german).not.toContain('1 erfasste abgeschlossene Pläne');
+
+    // French counts zero in the singular; English does not.
+    request.locale = 'fr-FR';
+    expect(text(await banner(measured(2, 0)))).toContain('0 plan terminé n’a pas de date de fin et est exclu ; sa semaine est inconnue.');
+    request.locale = undefined;
+    expect(text(await banner(measured(2, 0)))).toContain('0 completed plans have no completion date and are excluded; their week is unknown.');
+  });
 });
