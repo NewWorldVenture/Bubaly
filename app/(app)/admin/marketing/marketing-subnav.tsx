@@ -95,10 +95,6 @@ function isActive(pathname: string, href: string): boolean {
 export function MarketingSubnav() {
   const pathname = usePathname() ?? '';
   const t = useTranslations();
-  const botActive = (href: string) =>
-    href === '/admin/marketing/bots'
-      ? isActive(pathname, href) && !pathname.startsWith('/admin/marketing/bots/review')
-      : isActive(pathname, href);
   const groups = [
     // The marketing bots row is translated; the older rows below are not yet.
     {
@@ -107,12 +103,18 @@ export function MarketingSubnav() {
         ['/admin/marketing/bots', t('adminMarketingBots.navBots')],
         ['/admin/marketing/bots/review', t('adminMarketingBots.navReview')],
       ] as [string, string][],
-      bots: true,
     },
-    ...GROUPS.map((g) => ({ ...g, bots: false })),
+    ...GROUPS,
   ];
+  // One page, one current chip: the longest address that matches. Drafts to
+  // review sits under Bots, and Recurring under Social, and on those pages the
+  // chip above them must not light up as well.
+  const current = groups
+    .flatMap((group) => group.items.map(([href]) => href))
+    .filter((href) => isActive(pathname, href))
+    .sort((a, b) => b.length - a.length)[0];
   return (
-    <nav className="space-y-2 rounded-2xl border border-border bg-surface/30 p-3">
+    <nav aria-label={t('marketing.marketing')} className="space-y-2 rounded-2xl border border-border bg-surface/30 p-3">
       {groups.map((group) => (
         <div key={group.title} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
           <span className="shrink-0 pt-1 text-[10px] font-bold uppercase tracking-wider text-muted sm:w-32">
@@ -120,7 +122,7 @@ export function MarketingSubnav() {
           </span>
           <div className="flex flex-wrap gap-1.5">
             {group.items.map(([href, label]) => {
-              const active = group.bots ? botActive(href) : isActive(pathname, href);
+              const active = href === current;
               return (
                 <Link
                   key={href}
