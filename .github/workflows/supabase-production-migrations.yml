@@ -46,10 +46,10 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 30
-    # The account-wide access token and the production keys are not job-level:
-    # each step gets only the secrets its own script reads, so the install and
-    # the static audits run with none, and the remote checks never hold the
-    # access token.
+    # Only the project ref (and the URL built from it) is job-level. The
+    # account-wide access token and the production keys go only to the steps
+    # whose scripts read them, so the install and the static audits hold
+    # neither, and the remote checks never hold the access token.
     env:
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       NEXT_PUBLIC_SUPABASE_URL: https://${{ secrets.SUPABASE_PROJECT_REF }}.supabase.co
@@ -175,7 +175,6 @@ jobs:
       - name: Verify platform schema
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: npm run marketing:verify:remote
 
       - name: Verify public and private access boundaries
