@@ -1,0 +1,56 @@
+{
+ "CONTROL-0BFF4EB3CD80": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/passwords-module.tsx:99 `const activeCat = catFilter !== null && counts[catFilter] ? catFilter : null;` and :104 `if (activeCat && c.category !== activeCat) return false;`; the chips (:206, :210-211) highlight and toggle on activeCat, not catFilter.",
+  "test_case": "tests/the-wifi-and-passwords-vault-lists-reveals-copies-saves-and-deletes-the-familys-shared-logins.test.ts :: 'CONTROL-0BFF4EB3CD80 when the last entry of the filtered category is deleted or moved to another category, the vault shows everything again instead of \"No matches\"' (line 215)",
+  "reason": "The filter in force is now derived from the categories that still have entries, so a filter whose chip has gone stops hiding the vault and All shows as selected; with the fix reverted the case fails at `expect(has(screen(), t('passwords.noMatches'))).toBe(false)` and `expect(titles(screen())).toEqual(['Home Wi-Fi', 'Netflix'])`, for both the delete and the re-file. One thing to know: the old choice stays in `catFilter` state, so if that category gains an entry again before any chip is clicked the filter comes back on (with its chip shown and highlighted, so it can be cleared); the filtered view in that case is the same as before the fix, and I did not count it as a new defect."
+ },
+ "CONTROL-F68F1D8F4FAB": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:294-299 the insert ends `.select('*')`, a zero-row answer is refused (`if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));`) and `onSaved(saved[0]);`; :108-112 `petSaved(pet)` does `pets.setData((rows) => [...rows.filter((row) => row.id !== pet.id), pet]);` then closes the form and toasts.",
+  "test_case": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts :: 'a pet just added is on the screen, with the pets that were already there' (line 462)",
+  "reason": "The saved row the database returned is appended to the list the grid renders (matching the read's created_at order), so the new pet shows at once without a reload. The harness screen changes only on refresh or setData, so without the fix `text(byName(after, /Biscuit/, 'button'))` finds nothing and `has(after, '3 pets')` is false; the failure path (error toast, form left open and enabled) is held by the CONTROL-17EFB35F0764 CONTROL-F68F1D8F4FAB case and by 'a pet whose save the database refused is not put on the screen'."
+ },
+ "CONTROL-F01487B24763": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:355-360 the insert ends `.select('*')` and calls `onSaved(saved[0]);`; :114-118 `careSaved(record)` does `allRecords.setData((rows) => [record, ...rows.filter((row) => row.id !== record.id)]);` then closes the form and toasts.",
+  "test_case": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts :: 'a care record just added shows in Upcoming care, on the pet\\'s card and in its history' (line 487)",
+  "reason": "The saved record is put into the list that Upcoming care, Care status, the pet card and the detail history are all computed from, and every one of those sorts for itself (lib/pets/care.ts:139, pets-module.tsx:399), so prepending is safe. Without the setData the case fails at `expect(has(after, 'Miso: Flea drops')).toBe(true)`, the card's 'Due Oct 20, 2026' and the history assertions; Care status itself is not asserted, but it reads the same list."
+ },
+ "CONTROL-948C3DE476FC": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:405-408 `...delete().eq('id', id).select('id')` then `else onRecordDeleted(id);`; :120-123 `careDeleted(id)` does `allRecords.setData((rows) => rows.filter((row) => row.id !== id));` and `success(t('petsModule.careRecordDeleted'));` (key present in all seven catalogues).",
+  "test_case": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts :: 'a deleted care record leaves the open detail, and the delete says so' (line 507)",
+  "reason": "Both halves of the defect are gone: a confirmed delete takes the record out of the open detail and now says 'Care record deleted', while a declined confirm, a failed delete and a zero-row delete leave it listed with an error. Reverting the fix fails `expect(has(dialog, 'Nail trim')).toBe(false)`, the one-remaining-delete-button count and `expect(h.toasts).toEqual({ success: [t('petsModule.careRecordDeleted')], error: [failed] })`."
+ },
+ "CONTROL-C79292DA31C2": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/pets-module.tsx:98-105 after the confirmed `update({ is_active: false })...select('id')`: `pets.setData((rows) => rows.filter((row) => row.id !== id));` `setSelected(null);` `success(t('petsModule.petRemoved'));`; :76-79 care records are narrowed to the pets still listed.",
+  "test_case": "tests/the-pets-screen-keeps-each-pets-profile-and-its-care-records.test.ts :: 'a removed pet leaves the grid and takes its upcoming care off the screen; a refused removal leaves it there' (line 533)",
+  "reason": "A successful removal now takes the pet's card out of the grid (so it cannot be reopened) and its care out of Upcoming care and Care status, and a failed removal leaves the card and the detail in place. Without the setData the case fails at `expect(has(after, 'Rex')).toBe(false)`, `has(after, 'Rabies shot')` and `has(after, '1 pet ')`."
+ },
+ "CONTROL-C55AE2C9F785": {
+  "verdict": "not_fixed",
+  "code": "Fixed: components/modules/planning-module.tsx:95-103 `try { res = await generatePrepPlansAction(); } catch { toastError(t('planningModule.couldNotGenerate')); return; } finally { setGenerating(false); }` and :105 `await Promise.all([refreshPlans(), refreshSteps()]);`. Still there: :138 `{generating ? 'Looking ahead…' : 'Generate plans'}` (no catalogue key for either label in lib/i18n/messages/en-US.json).",
+  "test_case": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts :: 'a generate request that fails outright gives the button back and says so' (line 292) and 'plans the assistant just generated appear on the page without a reload' (line 277)",
+  "reason": "The two functional defects are fixed and tested: a rejected action now gives the button back with a translated error (fails without the try/finally at `.props.disabled).toBe(false)` and the couldNotGenerate toast), and generated plans are re-read onto the page (fails without :105 at `has(tree, t('planning.nothingToPrepYet'))` false). The third thing the note records, the hard-coded English label 'Generate plans' / 'Looking ahead…', is unchanged at :138 and the tests find the button by that English literal, so the row cannot close as fully fixed; if that sentence is treated as an observation and not a defect, the rest is fixed_and_tested."
+ },
+ "CONTROL-3BB5912E2423": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:150 the empty-state `<Button onClick={generate} disabled={generating}>` uses the same handler: :95-103 try/catch/finally with `toastError(t('planningModule.couldNotGenerate'))` and `setGenerating(false)`; :105 `await Promise.all([refreshPlans(), refreshSteps()]);`.",
+  "test_case": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts :: 'plans the assistant just generated appear on the page without a reload' (line 277, clicks the empty-state button) and 'a generate request that fails outright gives the button back and says so' (line 292)",
+  "reason": "After a successful generate from the empty state the plans replace it (fails without the re-read at `expect(has(tree, t('planning.nothingToPrepYet'))).toBe(false)` and the two card assertions), and a rejected action clears the shared `generating` state with an error toast. The rejection case drives the header button with plans seeded, so it holds this button only through the shared handler and state; it would still fail if the try/finally were reverted. Its label at :150 is the same hard-coded English as the header's, which this row's note does not list."
+ },
+ "CONTROL-4B5D1B113D5A": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:120-124 `if (!(await askConfirm({ title: t('planningModule.dismissPlanQ', { name: plan.title }), body: t('planningModule.dismissPlanBody'), confirmLabel: t('planning.dismissPlan') }))) return;`; :126-130 zero-row and error checks, then `await refreshPlans();` before `success(t('planningModule.planDismissed'));`.",
+  "test_case": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts :: 'dismissing a plan asks first, keeps it when the person cancels, and takes it off the page when they confirm' (line 302)",
+  "reason": "Both defects are gone: the X now asks first, naming the plan and saying it will not be prepared again (true of lib/planning/prep-server.ts, which leaves dismissed plans out), in all seven catalogues, and a confirmed dismiss re-reads so the plan and its steps leave the page. Without the confirm the case fails at `expect(asked).toEqual([...])` and `expect(plan('plan-trip').status).toBe('active')`; without the re-read it fails at `expect(has(tree, 'Lisbon trip')).toBe(false)`."
+ },
+ "CONTROL-6B618FEA71D1": {
+  "verdict": "fixed_and_tested",
+  "code": "components/modules/planning-module.tsx:113-116 `...update({ is_done: !step.is_done }).eq('id', step.id).select('id');` `if (error) toastError(describeDbError(error)); else if (wroteNoRows(updated)) toastError(t('errors.thatChangeWasNotSaved')); else await refreshSteps();`",
+  "test_case": "tests/the-prep-plans-page-generates-plans-and-lets-the-family-tick-off-steps-or-dismiss-a-plan.test.ts :: 'ticking a step off shows it done on the page, and unticking shows it open again' (line 326)",
+  "reason": "A successful toggle now re-reads the steps, so the checkbox, the strike-through and the n/m count change at once, and a failed or zero-row toggle still reports an error and changes nothing. Without the re-read the case fails at `expect(checkbox(row).props['aria-label']).toBe(t('uiText.markNotDone'))`, the line-through check and `toContain('2/2 done')`."
+ }
+}

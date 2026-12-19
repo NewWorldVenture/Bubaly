@@ -1,0 +1,56 @@
+{
+  "CONTROL-50BAF0FD2DD4": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:38 `const canWrite = role !== 'guest';` and :69 `{canWrite && <Button onClick={() => setCreateOpen(true)}>...{tr('dashboardRecipesVoteVoteClient.newVote')}</Button>}`",
+    "test_case": "what the meal vote page offers and refuses > CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them -- expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0) and expect(() => byName(tree, 'New vote', 'button')).toThrow()",
+    "reason": "New vote is rendered only when the active membership role (app-frame.tsx:103 `role: ctx.active.role`) is not guest, which is exactly whom the 0481 meal_votes insert policy refuses; a parent still gets it (the 'New vote button opens the New meal vote dialog' case). Dropping the gate puts a button back in the guest's tree, so both assertions fail."
+  },
+  "CONTROL-F62472407C5F": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:88 `{canWrite && <div className=\"flex gap-1.5\">` wrapping :91 `<button onClick={() => addToGrocery(v.id)} ...>{tr('voteClient.grocery')}</button>`",
+    "test_case": "what the meal vote page offers and refuses > CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them -- expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0) and expect(() => byName(tree, 'Grocery', 'button')).toThrow()",
+    "reason": "The Grocery button sits inside the canWrite block, so a guest (whose grocery_items write the 0464 trigger refuses) is no longer offered it, and the guest case renders the closed vote that would show it and asserts no button exists. Not part of this row's note: the toast text from describeGroceryAdd (lib/groceries/add-summary.ts:18-30) is English only."
+  },
+  "CONTROL-EFEED10FD68C": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:88 `{canWrite && <div className=\"flex gap-1.5\">` wrapping :92 `<button onClick={() => act(() => reopenMealVote(v.id))} ...>{tr('voteClient.reopen')}</button>`",
+    "test_case": "what the meal vote page offers and refuses > CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them -- expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0) and expect(() => byName(tree, 'Reopen', 'button')).toThrow()",
+    "reason": "Reopen is inside the canWrite block, so a guest (refused by the 0481 meal_votes update policy) is not offered it; the guest case includes the closed 'Sunday lunch' vote and fails if any button comes back. A non-guest still reopens and sees the refusal (the two Reopen cases)."
+  },
+  "CONTROL-B8A6255E1F97": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:95 `<button onClick={() => act(() => closeMealVote(v.id), 'Vote closed')} ...>` (success toast still a hard-coded English literal); guest half fixed at :88 `{canWrite && <div className=\"flex gap-1.5\">`",
+    "test_case": "what the meal vote page offers and refuses > CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them (covers the guest half only: expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0) and expect(() => byName(tree, 'Close & pick winner', 'button')).toThrow())",
+    "reason": "The guest half is fixed and tested: Close & pick winner is inside the canWrite block and the guest case fails if it returns. The other thing the note flags, the hard-coded English 'Vote closed' toast, is unchanged at line 95 (no tr() key), and the test 'closes that open vote and confirms it' pins the English literal, so it cannot tell a translated toast from a hard-coded one. If the register counts only the sentence after 'Defect:', this row is fixed_and_tested."
+  },
+  "CONTROL-E2D8EE88E3BF": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:111 `{!closed && canWrite && (` (guest half fixed); :114-116 `<button key={c.v} onClick={() => act(() => castBallot({ voteId: v.id, optionId: o.id, choice: c.v }))} disabled={pending} className={...mine === c.v ? c.cls : ...}> <c.icon .../> {c.v}` (no tr(), no aria-label, no aria-pressed)",
+    "test_case": "what the meal vote page offers and refuses > CONTROL-50BAF0FD2DD4 CONTROL-F62472407C5F CONTROL-EFEED10FD68C CONTROL-B8A6255E1F97 CONTROL-E2D8EE88E3BF a guest sees the votes and their tallies but is offered none of the writes the database refuses them (covers the guest half only: expect(nodes(tree).filter((n) => n.type === 'button')).toHaveLength(0) and expect(() => byName(tree, 'yes', 'button')).toThrow())",
+    "reason": "Only the guest half is fixed (the ballot buttons are no longer rendered for a guest, and the guest case catches a regression). The three other recorded defects remain: the labels are the raw 'yes'/'maybe'/'no' values, every option's buttons carry the same names with nothing naming the option, and the held choice is shown by colour class alone with no aria-pressed."
+  },
+  "CONTROL-6BF344902109": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:176 `<Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={tr('dashboardRecipesVoteVoteClient.eGFridayDinner')} />`",
+    "test_case": null,
+    "reason": "The title field still has no label, aria-label or name, only a placeholder (Input passes its props straight to <input>, components/ui/input.tsx:9-13), and the test still finds it by placeholder. The date field beside it was given an aria-label; this one was not."
+  },
+  "CONTROL-57288B1D832E": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:180 `<Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={tr('dashboardRecipesVoteVoteClient.searchYourRecipes')} />`",
+    "test_case": null,
+    "reason": "The recipe search field is unchanged: placeholder only, no label or aria-label, and the <p> heading above it at line 179 is not associated with it. The test still locates it by placeholder."
+  },
+  "CONTROL-085301B2D7BF": {
+    "verdict": "not_fixed",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:192-193 `<p className=\"mb-1 text-sm font-semibold\">{tr('dashboardRecipesVoteVoteClient.orAddOptionsOnePerLine')}</p>` then `<textarea value={extra} onChange={(e) => setExtra(e.target.value)} rows={2} placeholder={'Pizza night\\nTacos'} .../>`",
+    "test_case": null,
+    "reason": "Both halves remain: the textarea has no label or aria-label (the heading <p> has no id and nothing points at it), and the placeholder is still the hard-coded English literal 'Pizza night\\nTacos', which the tests still use to find it."
+  },
+  "CONTROL-22EF72DD8334": {
+    "verdict": "fixed_and_tested",
+    "code": "app/(app)/dashboard/recipes/vote/vote-client.tsx:159 `if (options.length > MAX_OPTIONS) return toastError(tr('voteClient.pickAtMostOptions', { count: MAX_OPTIONS }));` (MAX_OPTIONS = 12 at :30, matching actions.ts:30 `.slice(0, 12)`); :161-169 `try { res = await createMealVote(...); } catch { return toastError(tr('voteClient.couldNotConfirmTheVoteWasCreated')); } finally { setSaving(false); }`",
+    "test_case": "what the meal vote page offers and refuses > 'CONTROL-22EF72DD8334 more options than a vote can hold are refused out loud, not cut off after \"Vote created\"' -- expect(actions.createMealVote).not.toHaveBeenCalled() and expect(h.toasts.error).toEqual(['Pick at most 12 options.']) with 13 options, then 12 create; and 'CONTROL-22EF72DD8334 a create that never answers frees the button and says what is known' -- after mockRejectedValueOnce, expect(...props.disabled).toBe(false), expect(...props['data-loading']).toBe(false), expect(h.toasts.error).toEqual(['Could not confirm the vote was created. Refresh the page before trying again.']), dialog still open",
+    "reason": "Both defects are gone: a thirteenth option is refused before the action is called, with the dialog and input kept, and a rejected create now clears the loading state in finally and says the vote could not be confirmed. Both messages exist in en-US and all six translated catalogues, and each test fails without its fix (the action would be called with 13 options; the rejection would escape the click and leave the button loading)."
+  }
+}
