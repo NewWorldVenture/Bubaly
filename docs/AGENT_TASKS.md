@@ -96,7 +96,7 @@ The session whose branches end in `-7q6vtf` (Support lanes, batches 1 to 8, and 
 |---|---|---|---|---|
 | Support batch 8 (rides, sports, gifts, celebrations, screen time, behavior, family memory) | Support session | #1164 | The audit session merged main into it on 2026-12-19. The review's P2 (a rides driver missing from the device's roster was cleared on edit) is fixed in `5f4d076dd` on `claude/rides-roster-driver-7q6vtf`, one commit on #1164's head, waiting to be taken in (comment 7858992256). | None |
 | Register B verification waves 1 and 2 | Support session | #1170 | Carried onto main by the audit session under the two-reader rule (363 rows IN PROGRESS for a second reader, 20 findings). | None |
-| Fixes for three recorded findings: Guardian "Remove this number", the weekend search window, the locator's day headings | Support session, 2026-12-19 03:30 UTC | #1317 (draft) | Draft for Account A or the owner; red-first tests, mutants, eslint and full tsc pass. | None |
+| Fixes for six recorded findings: Guardian "Remove this number", the weekend search window, the locator's day headings, the asset page's warranty day, a refused insight dismissal, family-record Delete (asks first; refusals shown) | Support session, 2026-12-19 03:30 UTC | #1317 (draft) | Draft for Account A or the owner; red-first tests, mutants, eslint and full tsc pass. | None |
 
 ## Handover to C (Bubaly_Bot and the bot server)
 
