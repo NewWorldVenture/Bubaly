@@ -17,6 +17,7 @@ import { requirePlanLevel } from '@/lib/supabase/auth';
 import { createServer } from '@/lib/supabase/server';
 import { getTranslations } from '@/lib/i18n/server';
 import { loadAssetDetail, type CoverageState, type CoverageView } from '@/lib/home/asset-detail';
+import { dayKeyIn, isValidTimezone } from '@/lib/time/zoned';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { EmptyState, ErrorState } from '@/components/ui/states';
@@ -80,7 +81,12 @@ export default async function AssetDetailPage({ params }: { params: Promise<{ id
   const ctx = await requirePlanLevel(1);
   const supabase = await createServer();
 
-  const result = await loadAssetDetail(supabase, { familyId: ctx.active.familyId, assetId: id });
+  // A warranty's state (active, expiring, expired) is read against the FAMILY's
+  // day. Passing nothing let the helper fall back to the host's UTC date, so
+  // the state turned over at Greenwich's midnight.
+  const zone = ctx.active.family?.timezone;
+  const today = zone && isValidTimezone(zone) ? dayKeyIn(new Date(), zone) : undefined;
+  const result = await loadAssetDetail(supabase, { familyId: ctx.active.familyId, assetId: id, ...(today ? { today } : {}) });
 
   if (result.status === 'not_found') return <AppNotFound backHref="/dashboard/home" />;
 

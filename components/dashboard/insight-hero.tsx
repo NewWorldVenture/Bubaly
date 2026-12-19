@@ -16,6 +16,7 @@ import { WhyThis } from '@/components/ai/why-this';
 import { explainInsight } from '@/lib/ai/explanation';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from '@/components/i18n/locale-provider';
+import { useToast } from '@/components/ui/toast';
 
 type Kind = 'departure' | 'conflict' | 'homework' | 'approval' | 'reminder_overdue'
   | 'renewal' | 'document' | 'meal' | 'grocery' | 'autopilot';
@@ -35,6 +36,7 @@ const META: Record<Kind, { icon: React.ComponentType<{ className?: string }>; ct
 
 export function InsightHero({ insight }: { insight: { id: string; kind: string; title: string; detail: string; href: string; impact?: number; alternatives?: number } }) {
   const t = useTranslations();
+  const { error: toastError } = useToast();
   const router = useRouter();
   const [dismissed, setDismissed] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -47,7 +49,9 @@ export function InsightHero({ insight }: { insight: { id: string; kind: string; 
     setDismissed(true); // optimistic
     startTransition(async () => {
       const res = await dismissInsightAction(insight.id);
-      if (!res.ok) { setDismissed(false); return; }
+      // A refused dismissal brings the card back WITH the reason: alone, the
+      // card reappearing read as the button not working.
+      if (!res.ok) { setDismissed(false); toastError(res.error ?? t('errors.thatChangeWasNotSaved')); return; }
       router.refresh();
     });
   }

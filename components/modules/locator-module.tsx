@@ -25,7 +25,7 @@ import {
 import { updateMyLocation, setLocationSharing, savePlace, deletePlace, setGeofenceEnabled } from '@/app/(app)/dashboard/locator/actions';
 import type { Tables } from '@/lib/database.types';
 import { useLocale, useTranslations } from '@/components/i18n/locale-provider';
-import { useFormat } from '@/components/i18n/use-format';
+import { useFamilyClock, useFormat } from '@/components/i18n/use-format';
 import { historyInScope, readsEveryonesHistory } from '@/lib/location/history-scope';
 
 type MemberLocation = Tables<'member_locations'>;
@@ -71,6 +71,7 @@ function geoErrorMessage(err: unknown): string {
 export function LocatorModule() {
   const locale = useLocale();
   const format = useFormat();
+  const clock = useFamilyClock();
   const tr = useTranslations();
   const { familyId, members, selfMember, role } = useApp();
   const { success, error: toastError } = useToast();
@@ -166,10 +167,11 @@ export function LocatorModule() {
   const alerts = allAlerts ? arrivals : newestAlerts;
   // The day headings follow the reader: two words from the catalogue, the date
   // from the locale.
+  // Grouped on the family's days, from the family clock's zone (TIME-003).
   const history = useMemo(() => groupHistoryByDay(
     visibleEvents.map((e) => ({ id: e.id, member_id: e.member_id, place_name: e.place_name, event_type: e.event_type, occurred_at: e.occurred_at })),
-    now, locale.code, tr,
-  ), [visibleEvents, now, locale.code, tr]);
+    now, locale.code, tr, clock.timeZone,
+  ), [visibleEvents, now, locale.code, tr, clock.timeZone]);
 
   useEffect(() => {
     if (selfMember) setSharing(locByMember.get(selfMember.id)?.is_sharing ?? false);

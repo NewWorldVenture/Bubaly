@@ -1,6 +1,6 @@
 // Provider-agnostic event normalization + the discovery window. Pure + tested.
 // Currently maps Ticketmaster Discovery API responses into our weekend_events shape.
-import { instantForIcsLocalTime, isValidTimezone } from '@/lib/time/zoned';
+import { dayKeyIn, instantForIcsLocalTime, isValidTimezone } from '@/lib/time/zoned';
 
 export type NormalizedEvent = {
   source: string;
@@ -50,13 +50,20 @@ function nextDayKey(dateKey: string): string {
   return next.toISOString().slice(0, 10);
 }
 
-/** ISO start/end for a discovery window of `days` days from `now` (inclusive). */
-export function discoveryWindow(days: number, now: Date = new Date()): { startISO: string; endISO: string } {
-  const start = new Date(now);
-  const end = new Date(now);
-  end.setUTCDate(end.getUTCDate() + Math.max(1, days));
-  end.setUTCHours(23, 59, 59, 0);
-  return { startISO: start.toISOString(), endISO: end.toISOString() };
+/**
+ * ISO start/end for a discovery window of `days` days from `now` (inclusive),
+ * in the family's zone: the window ends one second before the family's local
+ * midnight after its last day. It used to end at 23:59:59 UTC, Greenwich's day,
+ * which ran a Los Angeles Friday-evening search into Monday afternoon. An
+ * unknown or invalid zone keeps the UTC window.
+ */
+export function discoveryWindow(days: number, now: Date = new Date(), timeZone?: string | null): { startISO: string; endISO: string } {
+  const zone = timeZone && isValidTimezone(timeZone) ? timeZone : 'UTC';
+  let key = dayKeyIn(now, zone);
+  for (let i = 0; i <= Math.max(1, days); i++) key = nextDayKey(key);
+  const [y, m, d] = key.split('-').map(Number);
+  const nextMidnight = instantForIcsLocalTime(y, m, d, 0, zone) ?? new Date(`${key}T00:00:00Z`);
+  return { startISO: new Date(now).toISOString(), endISO: new Date(nextMidnight.getTime() - 1000).toISOString() };
 }
 
 const toCents = (n: unknown): number | null => {

@@ -97,11 +97,11 @@ export async function POST(req: NextRequest) {
   if (!zip || !isValidZip(zip)) return NextResponse.json({ error: tr('discover.enterAValid5Digit') }, { status: 400 });
   const radiusMiles = RADIUS_OPTIONS.includes(radius as never) ? radius! : DEFAULT_RADIUS;
   const windowDays = Number.isInteger(days) && days! >= 1 && days! <= 30 ? days! : DEFAULT_DAYS;
-  const { startISO, endISO } = discoveryWindow(windowDays);
-
   const familyId = ctx.active.familyId;
-  // An all-day event is a date where the FAMILY is: read at its midnight, not Greenwich's.
+  // An all-day event is a date where the FAMILY is: read at its midnight, not
+  // Greenwich's. The search window is the family's days too.
   const familyZone = ctx.active.family?.timezone || null;
+  const { startISO, endISO } = discoveryWindow(windowDays, new Date(), familyZone);
   // A source is USED once it answered. Pushed before the fetch, a provider
   // that failed still counted, so a search where every source failed came
   // back 200 "No events found" — an outage reported as an empty weekend.

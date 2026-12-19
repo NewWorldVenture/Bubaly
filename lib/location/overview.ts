@@ -6,6 +6,7 @@
 // directly and reused by the client module.
 
 import { createFormat } from '@/lib/utils/format';
+import { dayKeyIn, isValidTimezone } from '@/lib/time/zoned';
 import { DEFAULT_LOCALE, type LocaleCode } from '@/lib/i18n/locales';
 
 import type { LatLng } from './geo';
@@ -57,9 +58,21 @@ export type HistoryEventLike = {
 // branch on `isToday`; only humans read `label`.
 export type HistoryDay = { key: string; label: string; isToday: boolean; count: number; events: HistoryEventLike[] };
 
-function dayKey(iso: string): string {
+/**
+ * The calendar day of an instant: the family's when its zone is known (the
+ * app's days are the family's, TIME-003), the device's otherwise.
+ */
+function dayKey(iso: string, timeZone?: string): string {
   const d = new Date(iso);
+  if (timeZone && isValidTimezone(timeZone)) return dayKeyIn(d, timeZone);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** The civil day before a `YYYY-MM-DD` key. */
+function previousDayKey(key: string): string {
+  const d = new Date(`${key}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
 }
 
 /**
@@ -72,12 +85,13 @@ export function groupHistoryByDay(
   now: Date = new Date(),
   locale: LocaleCode = DEFAULT_LOCALE,
   t?: Translate,
+  timeZone?: string,
 ): HistoryDay[] {
-  const todayKey = dayKey(now.toISOString());
-  const yesterdayKey = dayKey(new Date(now.getTime() - 86400000).toISOString());
+  const todayKey = dayKey(now.toISOString(), timeZone);
+  const yesterdayKey = previousDayKey(todayKey);
   const byDay = new Map<string, HistoryEventLike[]>();
   for (const e of [...events].sort((a, b) => (a.occurred_at < b.occurred_at ? 1 : -1))) {
-    const k = dayKey(e.occurred_at);
+    const k = dayKey(e.occurred_at, timeZone);
     if (!byDay.has(k)) byDay.set(k, []);
     byDay.get(k)!.push(e);
   }
