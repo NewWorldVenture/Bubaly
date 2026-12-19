@@ -158,7 +158,7 @@ function ConflictCard({
           <button
             onClick={applyQuickFix}
             disabled={pending}
-            className="mt-2 inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60"
+            className="mt-2 inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg disabled:opacity-60 coarse:min-h-11"
           >
             {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} {t('conflictResolver.applyAmpReschedule')}
           </button>
@@ -181,7 +181,7 @@ function ConflictCard({
           <button
             onClick={askAi}
             disabled={aiBusy}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium hover:bg-elevated disabled:opacity-60 coarse:min-h-11"
           >
             {aiBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4 text-accent" />} {t('conflictResolver.askAiForIdeas')}
           </button>

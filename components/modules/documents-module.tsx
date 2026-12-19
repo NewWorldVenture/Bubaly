@@ -463,8 +463,8 @@ export function DocumentsModule() {
                 {SORTS.map((s) => <option key={s.value} value={s.value}>{tr(s.labelKey)}</option>)}
               </Select>
               <div className="inline-flex items-center rounded-lg border border-border p-0.5">
-                <button onClick={() => setView('list')} aria-label={tr('documents.listView')} className={cn('grid h-7 w-7 place-items-center rounded-md', view === 'list' ? 'bg-elevated text-fg' : 'text-muted')}><List className="h-4 w-4" /></button>
-                <button onClick={() => setView('grid')} aria-label={tr('documents.gridView')} className={cn('grid h-7 w-7 place-items-center rounded-md', view === 'grid' ? 'bg-elevated text-fg' : 'text-muted')}><LayoutGrid className="h-4 w-4" /></button>
+                <button onClick={() => setView('list')} aria-label={tr('documents.listView')} className={cn('grid h-7 w-7 place-items-center rounded-md coarse:min-h-11 coarse:min-w-11', view === 'list' ? 'bg-elevated text-fg' : 'text-muted')}><List className="h-4 w-4" /></button>
+                <button onClick={() => setView('grid')} aria-label={tr('documents.gridView')} className={cn('grid h-7 w-7 place-items-center rounded-md coarse:min-h-11 coarse:min-w-11', view === 'grid' ? 'bg-elevated text-fg' : 'text-muted')}><LayoutGrid className="h-4 w-4" /></button>
               </div>
             </div>
           </div>
@@ -520,11 +520,11 @@ export function DocumentsModule() {
                         <td className="py-3 pr-4 text-xs text-muted tabular-nums">{fmtSize(doc.size_bytes)}</td>
                         <td className="py-3">
                           <div className="flex items-center justify-end gap-1">
-                            <button onClick={() => toggleFavorite(doc)} aria-label={isFav(doc) ? tr('uiText.unstar') : tr('uiText.star')} className="grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated">
+                            <button onClick={() => toggleFavorite(doc)} aria-label={isFav(doc) ? tr('uiText.unstar') : tr('uiText.star')} className="grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated coarse:min-h-11 coarse:min-w-11">
                               <Star className={cn('h-4 w-4', isFav(doc) && 'fill-amber-400 text-amber-400')} />
                             </button>
                             <div className="relative">
-                              <button onClick={() => setMenuId(menuId === doc.id ? null : doc.id)} aria-label={tr('documents.moreActions')} className="grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated">
+                              <button onClick={() => setMenuId(menuId === doc.id ? null : doc.id)} aria-label={tr('documents.moreActions')} className="grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated coarse:min-h-11 coarse:min-w-11">
                                 <MoreHorizontal className="h-4 w-4" />
                               </button>
                               {menuId === doc.id && (
@@ -552,7 +552,7 @@ export function DocumentsModule() {
                 const meta = fileMeta(doc.title, doc.mime_type);
                 return (
                   <div key={doc.id} className="group relative rounded-2xl border border-border bg-surface/20 p-4">
-                    <button onClick={() => toggleFavorite(doc)} aria-label={isFav(doc) ? tr('uiText.unstar') : tr('uiText.star')} className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated">
+                    <button onClick={() => toggleFavorite(doc)} aria-label={isFav(doc) ? tr('uiText.unstar') : tr('uiText.star')} className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-lg text-muted hover:bg-elevated coarse:min-h-11 coarse:min-w-11">
                       <Star className={cn('h-4 w-4', isFav(doc) && 'fill-amber-400 text-amber-400')} />
                     </button>
                     <span className={cn('grid h-12 w-12 place-items-center rounded-xl', meta.tint)}><meta.Icon className={cn('h-6 w-6', meta.color)} /></span>
@@ -575,13 +575,13 @@ export function DocumentsModule() {
                 {tr('documents.showing')} {(safePage - 1) * PAGE_SIZE + 1} to {Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length} files
               </p>
               <div className="flex items-center gap-1">
-                <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} aria-label={tr('documents.previousPage')} className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted disabled:opacity-40 hover:bg-elevated"><ChevronLeft className="h-4 w-4" /></button>
+                <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1} aria-label={tr('documents.previousPage')} className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted disabled:opacity-40 hover:bg-elevated coarse:min-h-11 coarse:min-w-11"><ChevronLeft className="h-4 w-4" /></button>
                 {pageNumbers(safePage, totalPages).map((p, i) => (
                   p === '…'
                     ? <span key={`e${i}`} className="px-1.5 text-sm text-muted">…</span>
-                    : <button key={p} onClick={() => setPage(p as number)} className={cn('h-8 min-w-8 rounded-lg px-2 text-sm font-medium', p === safePage ? 'bg-brand text-brand-fg' : 'border border-border text-muted hover:bg-elevated')}>{p}</button>
+                    : <button key={p} onClick={() => setPage(p as number)} className={cn('h-8 min-w-8 rounded-lg px-2 text-sm font-medium coarse:min-h-11 coarse:min-w-11', p === safePage ? 'bg-brand text-brand-fg' : 'border border-border text-muted hover:bg-elevated')}>{p}</button>
                 ))}
-                <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} aria-label={tr('documents.nextPage')} className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted disabled:opacity-40 hover:bg-elevated"><ChevronRight className="h-4 w-4" /></button>
+                <button onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={safePage === totalPages} aria-label={tr('documents.nextPage')} className="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted disabled:opacity-40 hover:bg-elevated coarse:min-h-11 coarse:min-w-11"><ChevronRight className="h-4 w-4" /></button>
               </div>
             </div>
           )}

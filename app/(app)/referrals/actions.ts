@@ -13,6 +13,7 @@ import {
   recordReferralEmailInvite, rollbackReferralEmailInvite, type ApplyFailureCode, type ApplyResult,
 } from '@/lib/referrals/server';
 import { isManager } from '@/lib/constants/roles';
+import { grantGuestPass } from '@/lib/referrals/guest-passes';
 import { REFERRAL_EMAIL_POLICY, REFERRAL_HOME_CARD_DISMISSED_KEY, referralLink } from '@/lib/referrals/core';
 import { mergeNotificationPrefs } from '@/lib/preferences/notification-prefs';
 
@@ -48,6 +49,9 @@ export async function applyReferralCodeAction(rawCode: string): Promise<ApplyRes
     source: 'apply_code',
   });
   if (result.ok) {
+    // A family still in its free trial that types a friend's code gets the
+    // guest pass the link would have given it; the database decides.
+    await grantGuestPass({ referredFamilyId: ctx.active.familyId, redeemedBy: ctx.user.id });
     revalidatePath('/referrals');
     return result;
   }

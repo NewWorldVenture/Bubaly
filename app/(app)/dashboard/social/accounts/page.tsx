@@ -39,7 +39,7 @@ export default async function AccountsPage() {
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-semibold">{t('dashboardSocialAccounts.connectedAccounts')}</h2>
         {canConnect && (
-          <Link href="/dashboard/social/accounts/connect" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg">
+          <Link href="/dashboard/social/accounts/connect" className="inline-flex h-9 items-center gap-2 rounded-lg bg-brand px-3 text-sm font-medium text-brand-fg coarse:min-h-11">
             <Plug className="h-4 w-4" /> {t('dashboardSocialAccounts.connect')}
           </Link>
         )}
@@ -50,7 +50,7 @@ export default async function AccountsPage() {
           icon={Plug}
           title={t('dashboardSocialAccounts.noAccountsYet')}
           description={t('accounts.connectASocialAccountTo')}
-          action={canConnect ? <Link href="/dashboard/social/accounts/connect" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg"><Plug className="h-4 w-4" /> {t('dashboardSocialAccounts.connectAnAccount')}</Link> : undefined}
+          action={canConnect ? <Link href="/dashboard/social/accounts/connect" className="inline-flex h-10 items-center gap-2 rounded-xl bg-brand px-4 text-sm font-medium text-brand-fg coarse:min-h-11"><Plug className="h-4 w-4" /> {t('dashboardSocialAccounts.connectAnAccount')}</Link> : undefined}
         />
       ) : (
         <div className="space-y-2">

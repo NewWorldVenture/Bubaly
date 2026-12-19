@@ -783,19 +783,19 @@ function OwnedDisplayShell({ initialTiles, initialSettings, data, familyId, user
             <AmbientClock clock24={settings.clock24} seconds={settings.seconds} timezone={timezone} />
             <div className="flex items-center gap-1.5">
               <button onClick={toggleFullscreen} title={isFull ? tr('dialogTitle.exitFullscreen') : tr('dialogTitle.fullscreen')}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20">
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20 coarse:min-h-11 coarse:min-w-11">
                 {isFull ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
               <Link href="/display/setup" title={tr('displayGrid.setUpThisDisplay')}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20">
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20 coarse:min-h-11 coarse:min-w-11">
                 <MonitorCog className="h-4 w-4" />
               </Link>
               <button onClick={() => setEditing((v) => !v)} title={tr('displayGrid.editDisplay')}
-                className={cn('grid h-10 w-10 place-items-center rounded-full transition', editing ? 'bg-brand text-white' : 'bg-white/10 text-white/80 hover:bg-white/20')}>
+                className={cn('grid h-10 w-10 place-items-center rounded-full transition coarse:min-h-11 coarse:min-w-11', editing ? 'bg-brand text-white' : 'bg-white/10 text-white/80 hover:bg-white/20')}>
                 <Pencil className="h-4 w-4" />
               </button>
               <Link href="/dashboard" title={tr('displayGrid.exitDisplay')}
-                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20">
+                className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20 coarse:min-h-11 coarse:min-w-11">
                 <X className="h-4 w-4" />
               </Link>
             </div>

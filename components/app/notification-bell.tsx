@@ -60,7 +60,7 @@ export function NotificationBell() {
   return (
     <IntentLink
       href="/dashboard/notifications"
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full glass hover:bg-elevated focus-ring"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full glass hover:bg-elevated focus-ring coarse:min-h-11 coarse:min-w-11"
       aria-label={bellLabel(count)}
       title={bellLabel(count)}
     >
