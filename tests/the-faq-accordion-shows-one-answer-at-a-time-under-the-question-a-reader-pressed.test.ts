@@ -10,9 +10,15 @@
 // and answers arrive already translated from the page that mounts it, so the
 // component holds no text of its own.
 //
+// A closed answer is put away, not left out. MarketingAeoSection hands the same
+// questions to the FAQPage structured data, whose own rule is "the same Q&A
+// rendered on the page" — so every answer is in the markup the server sends,
+// the closed ones `hidden`, and each question says which answer it controls.
+//
 // The REAL FAQAccordion, rendered with tests/helpers/module-harness.tsx. Only
 // React's hooks are replaced (by the harness's slots); the icon and the class
-// helper are the real ones.
+// helper are the real ones. The last block renders it once more with React's
+// own hooks, through react-dom/server, for the markup a crawler is sent.
 import { readFileSync } from 'node:fs';
 import { createElement, Fragment, isValidElement, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
@@ -58,6 +64,14 @@ const answersShown = (tree: ReactNode, items: Item[] = ITEMS) => items.filter((i
 /** The cards, one per question, top to bottom. */
 const cards = (tree: ReactNode) => nodes(tree).filter((node) => String(node.props.className ?? '').split(' ').includes('glass-card'));
 const chevron = (button: Node) => nodes(button).filter((node) => node.type === ChevronDown);
+/** The one element a question says it controls: its answer. */
+function answerOf(tree: ReactNode, item: Item): Node {
+  const id = question(tree, item).props['aria-controls'];
+  expect(typeof id, `"${item.q}" names the answer it controls`).toBe('string');
+  const found = nodes(tree).filter((node) => node.props.id === id);
+  expect(found, `one element has the id "${String(id)}"`).toHaveLength(1);
+  return found[0];
+}
 
 beforeEach(() => { resetHookSlots(h.hooks); });
 
@@ -167,5 +181,99 @@ describe('the FAQ accordion', () => {
     expect(expanded(tree, OTHER)).toEqual([false, true]);
     expect(answersShown(tree)).toEqual([]);
     expect(answersShown(tree, OTHER)).toEqual([OTHER[1].a]);
+  });
+
+  it('keeps every answer in the page: a closed one is hidden under its question, not left out', async () => {
+    let tree = page();
+    // All three answers are in the markup, each in its own question's card…
+    expect(cards(tree).map((card) => text(card))).toEqual(ITEMS.map((item) => `${item.q}${item.a}`));
+    expect(ITEMS.map((item) => text(answerOf(tree, item)))).toEqual(ITEMS.map((item) => item.a));
+    // …and only the open one is shown.
+    expect(ITEMS.map((item) => answerOf(tree, item).props.hidden)).toEqual([false, true, true]);
+    expect(answersShown(tree)).toEqual([ITEMS[0].a]);
+
+    await click(question(tree, ITEMS[2]));
+    tree = page();
+    expect(cards(tree).map((card) => text(card))).toEqual(ITEMS.map((item) => `${item.q}${item.a}`));
+    expect(ITEMS.map((item) => answerOf(tree, item).props.hidden)).toEqual([true, true, false]);
+
+    await click(question(tree, ITEMS[2]));
+    tree = page();
+    expect(cards(tree).map((card) => text(card))).toEqual(ITEMS.map((item) => `${item.q}${item.a}`));
+    expect(ITEMS.map((item) => answerOf(tree, item).props.hidden)).toEqual([true, true, true]);
+  });
+
+  it('ties each question to its own answer: the question names the answer it opens, and the answer is a region named by its question', async () => {
+    let tree = page();
+    const ties = (current: ReactNode) => ITEMS.map((item) => {
+      const button = question(current, item);
+      const answer = answerOf(current, item);
+      return { id: button.props.id, labelledBy: answer.props['aria-labelledby'], role: answer.props.role, says: text(answer) };
+    });
+    const first = ties(tree);
+    expect(first.map((tie) => tie.role)).toEqual(['region', 'region', 'region']);
+    expect(first.map((tie) => tie.says)).toEqual(ITEMS.map((item) => item.a));
+    // The answer points back at the very button that opens it.
+    expect(first.map((tie) => typeof tie.id)).toEqual(['string', 'string', 'string']);
+    expect(first.map((tie) => tie.labelledBy)).toEqual(first.map((tie) => tie.id));
+    // Six different ids: three questions, three answers.
+    const ids = ITEMS.flatMap((item) => [question(tree, item).props.id, answerOf(tree, item).props.id]);
+    expect(new Set(ids).size).toBe(6);
+
+    // The ties are the same whichever answer is open, or none.
+    await click(question(tree, ITEMS[1]));
+    tree = page();
+    expect(ties(tree)).toEqual(first);
+    await click(question(tree, ITEMS[1]));
+    tree = page();
+    expect(ties(tree)).toEqual(first);
+  });
+
+  it('makes each question a heading, so the list can be read by its headings', () => {
+    const tree = page();
+    const headings = nodes(tree).filter((node) => node.type === 'h3');
+    expect(headings.map((heading) => text(heading))).toEqual(ITEMS.map((item) => item.q));
+    // The heading holds the button and nothing else; the answer is outside it.
+    expect(headings.map((heading) => heading.props.children)).toEqual(ITEMS.map((item) => question(tree, item)));
+    expect(headings.map((heading) => nodes(heading).filter((node) => node.props.role === 'region'))).toEqual([[], [], []]);
+    // Still one card per question, the heading first and the answer after it.
+    expect(cards(tree).map((card) => nodes(card).filter((node) => node.type === 'h3' || node.props.role === 'region').map((node) => node.type)))
+      .toEqual([['h3', 'div'], ['h3', 'div'], ['h3', 'div']]);
+  });
+});
+
+describe('the FAQ accordion as the server sends it', () => {
+  it('sends every answer, hides all but the first, and gives two lists on one page ids of their own', async () => {
+    // React's own hooks this once: the component again, without the harness.
+    vi.doUnmock('react');
+    vi.resetModules();
+    const { FAQAccordion: Served } = await import('@/components/marketing/faq-accordion');
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const html = renderToStaticMarkup(createElement('main', null,
+      createElement(Served, { items: ITEMS }),
+      createElement(Served, { items: OTHER })));
+    const all = [...ITEMS, ...OTHER];
+
+    // What the FAQPage structured data names is in the page it describes.
+    expect(all.map((item) => html.includes(`>${item.q}</span>`))).toEqual([true, true, true, true, true]);
+    expect(all.map((item) => html.includes(`>${item.a}</div>`))).toEqual([true, true, true, true, true]);
+
+    const tags = html.match(/<(?:button|div)\b[^>]*>/g) ?? [];
+    const attr = (tag: string, name: string) => new RegExp(` ${name}="([^"]*)"`).exec(tag)?.[1];
+    const buttons = tags.filter((tag) => tag.startsWith('<button'));
+    const regions = tags.filter((tag) => attr(tag, 'role') === 'region');
+    expect(buttons).toHaveLength(5);
+    expect(regions).toHaveLength(5);
+    // Each list opens on its first answer; the rest are in the markup, hidden.
+    expect(buttons.map((tag) => attr(tag, 'aria-expanded'))).toEqual(['true', 'false', 'false', 'true', 'false']);
+    expect(regions.map((tag) => attr(tag, 'hidden'))).toEqual([undefined, '', '', undefined, '']);
+    // Ten ids, all different, and each button's answer points back at it.
+    const ids = [...buttons, ...regions].map((tag) => attr(tag, 'id'));
+    expect(ids.map((id) => typeof id)).toEqual(Array.from({ length: 10 }, () => 'string'));
+    expect(new Set(ids).size).toBe(10);
+    expect(buttons.map((tag) => attr(tag, 'aria-controls'))).toEqual(regions.map((tag) => attr(tag, 'id')));
+    expect(regions.map((tag) => attr(tag, 'aria-labelledby'))).toEqual(buttons.map((tag) => attr(tag, 'id')));
+    // Every question is a heading in the markup too.
+    expect(html.match(/<h3><button\b/g)).toHaveLength(5);
   });
 });
