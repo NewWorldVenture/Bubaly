@@ -17,9 +17,15 @@ import { resetHookSlots } from './helpers/hook-slots';
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 const spies = vi.hoisted(() => ({
+  transition: null as Promise<void> | null,
   toggleFollow: vi.fn(async (..._args: unknown[]): Promise<{ ok: true; following: boolean } | { ok: false; error: string }> => ({ ok: true, following: true })),
 }));
-vi.mock('react', async (original) => (await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks));
+vi.mock('react', async (original) => ({
+  ...(await import('./helpers/hook-slots')).withHookSlots(await original<object>(), h.hooks),
+  useTransition: () => [spies.transition !== null, (run: () => Promise<void>) => {
+    spies.transition = run().finally(() => { spies.transition = null; });
+  }],
+}));
 vi.mock('@/components/ui/toast', async () => (await import('./helpers/module-harness')).toastModule(h));
 vi.mock('@/app/(app)/marketplace/actions', () => ({ toggleFollowAction: spies.toggleFollow }));
 
@@ -29,6 +35,7 @@ const screen = (following: boolean) => render(h.hooks, createElement(FollowButto
 
 beforeEach(() => {
   resetHookSlots(h.hooks);
+  spies.transition = null;
   h.toasts = { success: [], error: [] };
   spies.toggleFollow.mockClear();
   spies.toggleFollow.mockResolvedValue({ ok: true, following: true });
@@ -41,6 +48,7 @@ describe('the Follow button on a creator store', () => {
     expect(before.props.disabled).toBe(false);
 
     await click(before);
+    await spies.transition;
 
     expect(spies.toggleFollow.mock.calls).toEqual([[STORE]]);
     const after = byName(screen(false), 'Following', 'button');
@@ -54,6 +62,7 @@ describe('the Follow button on a creator store', () => {
     expect(before.props['aria-pressed']).toBe(true);
 
     await click(before);
+    await spies.transition;
 
     expect(spies.toggleFollow.mock.calls).toEqual([[STORE]]);
     expect(byName(screen(true), 'Follow', 'button').props['aria-pressed']).toBe(false);
@@ -63,9 +72,29 @@ describe('the Follow button on a creator store', () => {
     spies.toggleFollow.mockResolvedValue({ ok: false, error: 'Could not follow the store.' });
 
     await click(byName(screen(false), 'Follow', 'button'));
+    await spies.transition;
 
     expect(spies.toggleFollow.mock.calls).toEqual([[STORE]]);
     expect(byName(screen(false), 'Follow', 'button').props['aria-pressed']).toBe(false);
     expect(h.toasts.error).toEqual(['Could not follow the store.']);
+  });
+
+  it('CONTROL-F1DF85609216 blocks duplicate calls while pending and uses the server result', async () => {
+    let finish!: (result: { ok: true; following: boolean }) => void;
+    spies.toggleFollow.mockReturnValueOnce(new Promise(resolve => { finish = resolve; }));
+
+    await click(byName(screen(false), 'Follow', 'button'));
+    const busy = byName(screen(false), 'Following', 'button');
+    expect(busy.props.disabled).toBe(true);
+    expect(busy.props['aria-busy']).toBe(true);
+    (busy.props.onClick as () => void)();
+    expect(spies.toggleFollow.mock.calls).toEqual([[STORE]]);
+
+    finish({ ok: true, following: false });
+    await spies.transition;
+    const settled = byName(screen(false), 'Follow', 'button');
+    expect(settled.props.disabled).toBe(false);
+    expect(settled.props['aria-busy']).toBe(false);
+    expect(settled.props['aria-pressed']).toBe(false);
   });
 });

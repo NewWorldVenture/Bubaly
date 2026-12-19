@@ -81,6 +81,9 @@ export function CelebrationsModule() {
     });
     setSaving(false);
     if (error) return toastError(describeDbError(error));
+    // family_dates is not in the realtime publication, so nothing else re-reads
+    // this list: without this the new date did not appear until a reload.
+    void refresh();
     success(t('celebrationsModule.celebrationAdded'));
     setTitle(''); setDate(''); setKind('birthday'); setShowAdd(false);
     // family_dates is not in the realtime publication: re-read, or the new date never appears.
