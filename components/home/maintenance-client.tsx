@@ -101,14 +101,15 @@ export function MaintenanceClient({
 function AssetRow({ asset, canSchedule }: { asset: AssetView; canSchedule: boolean }) {
   const tr = useTranslations();
   const [pending, start] = useTransition();
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
 
   function schedule() {
-    setMsg('');
+    setMsg(null);
     start(async () => {
       const r = await scheduleRecommendedTasksAction(asset.id);
-      if (!r.ok) setMsg(r.error ?? 'Could not schedule.');
-      else setMsg(r.created > 0 ? `Scheduled ${r.created} task${r.created === 1 ? '' : 's'}.` : 'Already scheduled.');
+      // A refusal is an error, not a green "done": it used to share the success style.
+      if (!r.ok) setMsg({ text: r.error ?? 'Could not schedule.', ok: false });
+      else setMsg({ text: r.created > 0 ? `Scheduled ${r.created} task${r.created === 1 ? '' : 's'}.` : 'Already scheduled.', ok: true });
     });
   }
 
@@ -134,7 +135,9 @@ function AssetRow({ asset, canSchedule }: { asset: AssetView; canSchedule: boole
         )) : (
           <span className="text-xs text-muted">{tr('maintenanceClient.noPresetScheduleForThisType')}</span>
         )}
-        {msg && <span className="text-xs text-success">{msg}</span>}
+        {msg && (msg.ok
+          ? <span className="text-xs text-success">{msg.text}</span>
+          : <span role="alert" className="text-xs text-danger">{msg.text}</span>)}
       </div>
     </div>
   );

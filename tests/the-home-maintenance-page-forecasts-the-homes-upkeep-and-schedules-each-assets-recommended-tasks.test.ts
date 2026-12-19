@@ -176,6 +176,24 @@ describe('the Home maintenance page', () => {
     expect(has(after, 'Scheduled')).toBe(false);
   });
 
+  it('CONTROL-CC3EFA1EA6E6 the Schedule recommended maintenance button shows a refusal as an error, not in the success colour', async () => {
+    action.schedule.mockResolvedValue({ ok: false, created: 0, error: t('actions.couldNotAddThatTask') });
+    await click(byName(screen([FURNACE]), SCHEDULE, 'button'));
+    const refusal = nodes(screen([FURNACE])).find((node) => node.type === 'span' && text(node) === t('actions.couldNotAddThatTask'));
+    expect(refusal).toBeDefined();
+    expect(String(refusal?.props.className)).toContain('text-danger');
+    expect(String(refusal?.props.className)).not.toContain('text-success');
+    expect(refusal?.props.role).toBe('alert');
+
+    // A later success goes back to the success style.
+    action.schedule.mockResolvedValue({ ok: true, created: 1 });
+    await click(byName(screen([FURNACE]), SCHEDULE, 'button'));
+    const done = nodes(screen([FURNACE])).find((node) => node.type === 'span' && text(node) === 'Scheduled 1 task.');
+    expect(String(done?.props.className)).toContain('text-success');
+    expect(done?.props.role).toBeUndefined();
+    expect(has(screen([FURNACE]), t('actions.couldNotAddThatTask'))).toBe(false);
+  });
+
   it('CONTROL-CC3EFA1EA6E6 the Schedule recommended maintenance button is not offered to a member the action would refuse', () => {
     const tree = screen([FURNACE, HEATER], false);
     expect(allByName(tree, SCHEDULE, 'button')).toHaveLength(0);
