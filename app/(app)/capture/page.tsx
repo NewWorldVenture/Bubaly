@@ -12,6 +12,7 @@ import { requireUserContext } from '@/lib/supabase/auth';
 import { CaptureShell } from '@/components/capture/capture-shell';
 import { loadCaptureShortcuts } from '@/app/(app)/capture/shortcuts-actions';
 import { sharedCaptureText } from '@/lib/capture/share';
+import { SnapButton } from '@/components/snap/snap-button';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations();
@@ -33,5 +34,10 @@ export default async function CapturePage({
   // the real one, instead of being handed a confident "they saved nothing".
   const shortcutsRead = await loadCaptureShortcuts();
   const initialShortcuts = shortcutsRead.ok ? shortcutsRead.keys : null;
-  return <CaptureShell initialShortcuts={initialShortcuts} initialText={sharedCaptureText(shared)} />;
+  return (
+    <>
+      <SnapButton variant="hero" className="mb-4" />
+      <CaptureShell initialShortcuts={initialShortcuts} initialText={sharedCaptureText(shared)} />
+    </>
+  );
 }
