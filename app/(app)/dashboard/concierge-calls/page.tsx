@@ -37,6 +37,7 @@ export default async function ConciergeCallsPage() {
   return (
     <ConciergeCallsModule
       familyId={ctx.active.familyId}
+      role={ctx.active.role}
       initialCalls={(data ?? []) as Tables<'concierge_calls'>[]}
     />
   );

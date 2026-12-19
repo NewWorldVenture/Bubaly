@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils/cn';
 import { WalletSubnav } from '@/components/wallet/wallet-subnav';
 import { formatCents as formatCentsIn } from '@/lib/wallet/ledger';
 import {
-  SPEND_WINDOWS, BLOCKABLE_CATEGORIES, type SpendWindow,
+  SPEND_WINDOWS, BLOCKABLE_CATEGORIES, MAX_SPEND_LIMIT_CENTS, type SpendWindow,
 } from '@/lib/wallet/card-controls';
 import {
   startConnectOnboardingAction, issueCardAction, setCardFrozenAction, updateCardControlsAction,
@@ -555,16 +555,21 @@ function PhysicalCardModal({ child, pending, claim, isCurrent, onClose, onIssued
 }) {
   const t = useTranslations();
   const tr = useTranslations();
-  const unit = currencyUnit(useLocale().code);
+  const locale = useLocale().code;
+  const unit = currencyUnit(locale);
   const { success, error: toastError } = useToast();
   const [limitDollars, setLimitDollars] = useState('');
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!isCurrent()) return;
+    const spendLimitCents = limitDollars.trim() ? Math.round(parseFloat(limitDollars) * 100) : null;
+    // The same cap the controls editor holds a card to, said before ordering.
+    if (spendLimitCents != null && spendLimitCents > MAX_SPEND_LIMIT_CENTS) {
+      return toastError(t('moneyCardsView.limitCannotExceed', { amount: formatCentsIn(MAX_SPEND_LIMIT_CENTS, undefined, locale) }));
+    }
     const release = claim();
     if (!release) return;
-    const spendLimitCents = limitDollars.trim() ? Math.round(parseFloat(limitDollars) * 100) : null;
     try {
       const res = await issueCardAction({
         childWalletId: child.id, type: 'physical',
@@ -638,7 +643,8 @@ function CardControlsEditor({ card, pending, claim, isCurrent, onSaved }: {
 }) {
   const t = useTranslations();
   const tr = useTranslations();
-  const unit = currencyUnit(useLocale().code);
+  const locale = useLocale().code;
+  const unit = currencyUnit(locale);
   const { success, error: toastError } = useToast();
   const [limitDollars, setLimitDollars] = useState(card.spendLimitCents != null ? String(card.spendLimitCents / 100) : '');
   const [windowVal, setWindowVal] = useState<SpendWindow>((card.spendWindow as SpendWindow) ?? 'per_authorization');
@@ -654,6 +660,11 @@ function CardControlsEditor({ card, pending, claim, isCurrent, onSaved }: {
     const spendLimitCents = trimmed === '' ? null : Math.round(Number(trimmed) * 100);
     if (spendLimitCents != null && (!Number.isFinite(spendLimitCents) || spendLimitCents <= 0)) {
       return toastError(t('moneyCardsView.enterAValidLimitOr'));
+    }
+    // The server lowers anything above the cap to the cap. Saying "Controls
+    // saved" for a number the parent did not type is not saving what they asked.
+    if (spendLimitCents != null && spendLimitCents > MAX_SPEND_LIMIT_CENTS) {
+      return toastError(t('moneyCardsView.limitCannotExceed', { amount: formatCentsIn(MAX_SPEND_LIMIT_CENTS, undefined, locale) }));
     }
     const release = claim();
     if (!release) return;

@@ -69,9 +69,10 @@ export function PetsModule() {
   const [careForPet, setCareForPet] = useState<Pet | null>(null);
 
   // Care records of the pets still in the household. Removing a pet only marks
-  // it inactive (its records stay, and the cascade never fires), so a removed
-  // pet's overdue booster kept counting in Care status and listed in Upcoming
-  // care with no name — after the confirm said its records were removed.
+  // it inactive (its records stay: the ON DELETE CASCADE of migration 0083 fires
+  // only on a real delete, which this screen never issues), so a removed pet's
+  // overdue booster kept counting in Care status and listed in Upcoming care
+  // with no name. The confirm now says the records are kept.
   const activeRecordData = useMemo(() => {
     const ids = new Set(pets.data.map((p) => p.id));
     return allRecords.data.filter((r) => ids.has(r.pet_id));
@@ -92,13 +93,33 @@ export function PetsModule() {
   );
 
   async function removePet(id: string) {
-    if (!confirm(t('petsModule.removeThisPetAndAll'))) return;
+    if (!confirm(t('petsModule.removeThisPetItsCareRecords'))) return;
     // Under RLS a refused row comes back with no error and zero rows, which this used to report as done. Audit C1-S9-85.
     const { data: updated, error } = await createClient().from('pets').update({ is_active: false }).eq('id', id).select('id');
     if (error) return toastError(describeDbError(error));
     if (wroteNoRows(updated)) return toastError(t('errors.thatChangeWasNotSaved'));
+    // Neither table is in the realtime publication, so nothing but this screen
+    // will ever tell it about its own writes: each confirmed write updates the list.
+    pets.setData((rows) => rows.filter((row) => row.id !== id));
     setSelected(null);
     success(t('petsModule.petRemoved'));
+  }
+
+  function petSaved(pet: Pet) {
+    pets.setData((rows) => [...rows.filter((row) => row.id !== pet.id), pet]);
+    setAddPetOpen(false);
+    success(t('petsModule.petAdded'));
+  }
+
+  function careSaved(record: CareRecord) {
+    allRecords.setData((rows) => [record, ...rows.filter((row) => row.id !== record.id)]);
+    setCareForPet(null);
+    success(t('petsModule.careRecordAdded'));
+  }
+
+  function careDeleted(id: string) {
+    allRecords.setData((rows) => rows.filter((row) => row.id !== id));
+    success(t('petsModule.careRecordDeleted'));
   }
 
   const petById = (id: string) => pets.data.find((p) => p.id === id);
@@ -221,7 +242,7 @@ export function PetsModule() {
       )}
 
       {addPetOpen && (
-        <PetForm familyId={familyId} userId={userId} onClose={() => setAddPetOpen(false)} onSaved={() => { setAddPetOpen(false); success(t('petsModule.petAdded')); }} />
+        <PetForm familyId={familyId} userId={userId} onClose={() => setAddPetOpen(false)} onSaved={petSaved} />
       )}
 
       {selected && (
@@ -231,6 +252,7 @@ export function PetsModule() {
           onClose={() => setSelected(null)}
           onAddCare={() => { setCareForPet(selected); setSelected(null); }}
           onRemove={() => removePet(selected.id)}
+          onRecordDeleted={careDeleted}
         />
       )}
 
@@ -238,14 +260,14 @@ export function PetsModule() {
         <CareForm
           familyId={familyId} userId={userId} pet={careForPet}
           onClose={() => setCareForPet(null)}
-          onSaved={() => { setCareForPet(null); success(t('petsModule.careRecordAdded')); }}
+          onSaved={careSaved}
         />
       )}
     </div>
   );
 }
 
-function PetForm({ familyId, userId, onClose, onSaved }: { familyId: string; userId: string; onClose: () => void; onSaved: () => void }) {
+function PetForm({ familyId, userId, onClose, onSaved }: { familyId: string; userId: string; onClose: () => void; onSaved: (pet: Pet) => void }) {
   const t = useTranslations();
   const { error: toastError } = useToast();
   const [loading, setLoading] = useState(false);
@@ -256,7 +278,7 @@ function PetForm({ familyId, userId, onClose, onSaved }: { familyId: string; use
     const name = String(f.get('name') ?? '').trim();
     if (!name) return toastError(t('petsModule.nameIsRequired'));
     setLoading(true);
-    const { error } = await createClient().from('pets').insert({
+    const { data: saved, error } = await createClient().from('pets').insert({
       family_id: familyId,
       name,
       species: String(f.get('species') ?? 'dog') as Pet['species'],
@@ -269,10 +291,12 @@ function PetForm({ familyId, userId, onClose, onSaved }: { familyId: string; use
       vet_phone: String(f.get('vet_phone') ?? '').trim() || null,
       notes: String(f.get('notes') ?? '').trim() || null,
       created_by: userId,
-    });
+    }).select('*');
     setLoading(false);
     if (error) return toastError(describeDbError(error));
-    onSaved();
+    // The saved row is what goes on the screen; a write that answers with none was not saved.
+    if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
+    onSaved(saved[0]);
   }
 
   return (
@@ -305,7 +329,7 @@ function PetForm({ familyId, userId, onClose, onSaved }: { familyId: string; use
   );
 }
 
-function CareForm({ familyId, userId, pet, onClose, onSaved }: { familyId: string; userId: string; pet: Pet; onClose: () => void; onSaved: () => void }) {
+function CareForm({ familyId, userId, pet, onClose, onSaved }: { familyId: string; userId: string; pet: Pet; onClose: () => void; onSaved: (record: CareRecord) => void }) {
   const t = useTranslations();
   const { family } = useApp();
   const { error: toastError } = useToast();
@@ -317,7 +341,7 @@ function CareForm({ familyId, userId, pet, onClose, onSaved }: { familyId: strin
     const title = String(f.get('title') ?? '').trim();
     if (!title) return toastError(t('petsModule.titleIsRequired'));
     setLoading(true);
-    const { error } = await createClient().from('pet_care_records').insert({
+    const { data: saved, error } = await createClient().from('pet_care_records').insert({
       family_id: familyId,
       pet_id: pet.id,
       kind: String(f.get('kind') ?? 'vet_visit') as CareRecord['kind'],
@@ -328,10 +352,12 @@ function CareForm({ familyId, userId, pet, onClose, onSaved }: { familyId: strin
       weight_kg: f.get('weight_kg') ? Number(f.get('weight_kg')) : null,
       notes: String(f.get('notes') ?? '').trim() || null,
       created_by: userId,
-    });
+    }).select('*');
     setLoading(false);
     if (error) return toastError(describeDbError(error));
-    onSaved();
+    // The saved row is what goes on the screen; a write that answers with none was not saved.
+    if (wroteNoRows(saved)) return toastError(t('errors.thatChangeWasNotSaved'));
+    onSaved(saved[0]);
   }
 
   return (
@@ -357,8 +383,9 @@ function CareForm({ familyId, userId, pet, onClose, onSaved }: { familyId: strin
   );
 }
 
-function PetDetail({ pet, records, onClose, onAddCare, onRemove }: {
+function PetDetail({ pet, records, onClose, onAddCare, onRemove, onRecordDeleted }: {
   pet: Pet; records: CareRecord[]; onClose: () => void; onAddCare: () => void; onRemove: () => void;
+  onRecordDeleted: (id: string) => void;
 }) {
   const { fmtDate: fmt } = useFormat();
   const fmtDate = (d: string) => fmt(d.slice(0, 10), 'MMM d, yyyy');
@@ -378,6 +405,7 @@ function PetDetail({ pet, records, onClose, onAddCare, onRemove }: {
     const { data: removed, error } = await createClient().from('pet_care_records').delete().eq('id', id).select('id');
     if (error) toastError(describeDbError(error));
     else if (wroteNoRows(removed)) toastError(t('errors.thatChangeWasNotSaved'));
+    else onRecordDeleted(id);
   }
 
   return (
@@ -390,7 +418,7 @@ function PetDetail({ pet, records, onClose, onAddCare, onRemove }: {
             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted">
               {age && <span>{age} old</span>}
               {pet.color && <span>{pet.color}</span>}
-              {pet.weight_kg && <span>{pet.weight_kg} kg</span>}
+              {pet.weight_kg != null && <span>{pet.weight_kg} kg</span>}
               {pet.microchip_id && <span>{t('pets.chip')} {pet.microchip_id}</span>}
             </div>
           </div>
