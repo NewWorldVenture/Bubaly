@@ -1,5 +1,36 @@
 # Final Production Audit
 
+## Handover: where the audit stands and how to take it over — 2026-12-19T04:05:00.000Z
+
+- Last Updated: 2026-12-19T04:05:00.000Z
+
+This entry is for the session that takes the audit over. It changes no row. Register B is as batch 13 left it: 6,784 of 15,732 closed (43.12%): 6,424 PASS and 360 FIXED + PASS. 4,087 rows are in progress, 10 blocked and 4,851 not started.
+
+The working data and a step-by-step runbook are on the branch `claude/control-sweep-handover`, in `docs/final-audit/control-sweep/`. Start with its `README.md`. That branch is not for merging, and no PR is open for it.
+
+- **In flight, in the order to finish it:**
+  - **#1294** (branch `claude/roadmap-implementation-ld8bon`, head `42d1a8798`) carries the control sweep's tests and fixes from waves 2 and 11 to 30: 386 files, 229 of them new test files, and no ledger change.
+    - It waits for CI. The Actions queue was several hours deep at 04:00 UTC.
+    - Checked locally on that head: typecheck, lint on changed files, the i18n gate, the query and asset audits, the mobile catalogue check, and the 613 test files it changes or that touch what main changed (9,906 tests pass). The whole unit suite in three zones was still running when this was written.
+    - Merge it when every check on its current head is green and it still passes against the main of that moment (runbook, step 1). #1325 merged while it waited and broke five of its test files; that is fixed in `42d1a8798`, and it can happen again.
+  - **Ledger batch 16**, the entry for those waves, is prepared and not on main: its rows cite tests that are not on main yet. After #1294 merges, runbook step 2 applies it. 1,220 rows close, 70 stay open held by review and 240 with a recorded defect. Register B then stands at 8,004 closed (50.88%).
+  - **Waves 31 to 33** are the last 34 components of the sweep. Their branches are `claude/control-sweep-wave31`, `claude/control-sweep-w32-part*` and `claude/control-sweep-w33-part*`. Wave 31's tests are written and its two-reader review was not finished. Waves 32 and 33 had 8 of 12 and 9 of 10 components done; a part with no branch was not finished.
+  - **Twelve components were held back from #1294** because other PRs rewrote them (command bar, upgrade modal, services hub and category, onboarding wizard, profile nudge, insight hero, family record actions, guardian number form, selected plan review, weekly briefing, sidebar). Their fixes and tests as first written are on `claude/control-sweep-deferred-src`. They and waves 31 to 33 become one follow-up PR after #1294 (runbook, step 3).
+  - **Fix review:** 543 CONTROL rows are open with a recorded defect, and many of those defects are fixed in #1294. Two independent readers are judging each one: is it fixed, and would a test catch it coming back. The review had just started; the verdicts written so far are on the handover branch. A row both readers pass closes as 🛠 FIXED + PASS once #1294 is on main (runbook, step 4).
+- **Not started:**
+  - The 292 CONTROL rows held by review: strengthen each test as the readers' reasons in the row say, then re-review.
+  - Every other row type. Open rows by type on main now: CONTROL 4,079; LIBRARY 739; SUPPORT 621; SERVICE 545; COMPONENT 537; DB-TBL 494; UI 398; ACTION 360; MIGRATION 170; FLOW 136; DB-RPC 130; API 124; SEED 116; ROUTE 99; ENV 87; ADMIN 45; UPSTREAM 28; INCOMPLETE 25; PROVIDER 22; and 183 rows across smaller types. The 537 COMPONENT rows are the natural next lane: 390 of those files are the ones the sweep rendered, and 147 have no controls and need their own rendered test.
+  - #1325 and the one-plan PRs removed controls that still have rows (the sidebar locks, the assistant orb's sheet, upgrade prompts). Those rows cannot close with a test. They need a re-inventory of the CONTROL rows against the current source, which nobody has done.
+- **Other open PRs.** The rule this session followed is in `docs/AGENT_TASKS.md`: merge a PR that is marked ready, has no conflict, is green on its current head and has its database change applied; fix a conflict or a red check on someone else's branch only after two quiet hours.
+  - Ready and waiting for CI at 04:00 UTC: #1233, #1234, #1235, #1259, #1260, #1264, #1305, #1306, #1315, #1319, #1320, #1162.
+  - Ready but conflicting with main: #1170 and #1269 (#1311 is stacked on #1269, #1244 on #1237).
+  - Do not merge yet: #1284 (needs Bubaly_Bot#15 live on the bot server), #1272 (its migration is not on the live database), #1219 and #1224 (migrations not applied), #1048 (its own runbook says it is not ready).
+  - #1170 moves 145 CONTROL rows to 🔄 IN PROGRESS, and batch 16 also changes 118 of them. The batch 16 script copes with either order. Whichever ledger change lands second has to be re-merged onto the first.
+- **Things the next session should know:**
+  - Main's own CI last completed on `17d081cc` (01:04 UTC, green). Since then each push to main replaced the pending run of the one before, and about 25 merges reached production checked only by their own PR's CI. PRs that pass alone can fail together, as #1294 and #1325 did.
+  - Every commit to main is a production deployment, and the plan allows 100 a day. Batch ledger and task-file pushes.
+  - The scheduled Cron dispatch workflow still fails on every run because the `CRON_SECRET` Actions secret is missing. That is the owner's to add.
+
 ## Register B closures, batch 13: rendered CONTROL tests from sweep waves 1 and 3 to 10 — 2026-12-19T02:55:00.000Z
 
 - Last Updated: 2026-12-19T02:55:00.000Z
