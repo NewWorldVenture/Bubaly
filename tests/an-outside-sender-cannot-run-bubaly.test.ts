@@ -6,13 +6,15 @@
 // or push an urgent notification to every phone, with nobody asked.
 //
 // What is provable now decides what happens (lib/contact-center/server.ts
-// `verifiedInboundSender`):
-//   - a text whose Twilio-signed `From` is the phone an active member of THIS
-//     family confirmed with a one-time code is that member's own request, filed
-//     under their own scope and role — exactly what the Ask bar would file;
-//   - anything else (a stranger, a number merely typed on a member's profile,
-//     a number two members share, any voicemail, any email) is an inbox item
-//     and nothing is planned from it.
+// `verifiedInboundSender`), and nothing that arrives on the line is provable:
+//   - a text whose `From` is the phone an active member of THIS family
+//     confirmed with a one-time code CLAIMS to be that member, but sender
+//     numbers can be spoofed, so it is an inbox item like any other until a
+//     parent or adult signed in to the app handles it (security checklist
+//     item 9; tests/a-text-from-a-members-own-number-cannot-act-as-them.test.ts);
+//   - so is anything else (a stranger, a number merely typed on a member's
+//     profile, a number two members share, any voicemail, any email): nothing
+//     is planned from it.
 //
 // Driven through the real signed webhooks and the real routing. Only the
 // database transport, the concierge model, the locale and the intake (whose
@@ -177,7 +179,7 @@ beforeEach(() => {
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
-describe('an inbound text is planned only for a member the code can prove sent it', () => {
+describe('an inbound text is planned only for a member the code can prove sent it, and a number proves no one', () => {
   it('files a stranger’s text in the inbox and plans nothing from it', async () => {
     const res = await text(STRANGER.replace('999', '123'));
     expect(res.status).toBe(200);
@@ -187,15 +189,12 @@ describe('an inbound text is planned only for a member the code can prove sent i
     expect(inbound()[0]).toMatchObject({ body: PICKUP, ai_handled: false });
   });
 
-  it('plans a parent’s own text as THEIR request — their member scope and role, never a system scope', async () => {
+  it('does not plan a text from a parent’s own confirmed number either — the number can be spoofed', async () => {
     const res = await text(PARENT_PHONE, 'Add milk to the grocery list');
     expect(res.status).toBe(200);
-    expect(mocks.submit).toHaveBeenCalledOnce();
-    const [scope, input] = mocks.submit.mock.calls[0] as [Record<string, unknown>, Record<string, unknown>];
-    expect(scope).toMatchObject({ familyId: FAMILY, memberId: PARENT.id, userId: PARENT.user, role: 'parent', actorKind: 'member', tz: 'America/Chicago' });
-    expect(scope.role).not.toBe('system');
-    expect(input).toMatchObject({ text: 'Add milk to the grocery list' });
-    expect(inbound()[0]).toMatchObject({ ai_handled: true });
+    expect(mocks.submit).not.toHaveBeenCalled();
+    // Waiting in the inbox for a parent or adult, signed in, to "Handle it".
+    expect(inbound()[0]).toMatchObject({ body: 'Add milk to the grocery list', ai_handled: false });
   });
 
   it('does not take a number typed on a profile as proof — only a phone confirmed by one-time code', async () => {
