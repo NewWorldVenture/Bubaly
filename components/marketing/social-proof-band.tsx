@@ -9,7 +9,7 @@
 import { Gift, Quote, ShieldCheck, Star } from 'lucide-react';
 import Link from 'next/link';
 import { caseStudyPath, isCaseStudySlug } from '@/lib/marketing/case-study';
-import { getTranslations } from '@/lib/i18n/server';
+import { getLocaleContext, getTranslations } from '@/lib/i18n/server';
 import { BandHeader, Container } from '@/components/marketing/visual-mocks';
 import { getPublishedCaseStudies, getPublishedTestimonials } from '@/lib/marketing/reputation-server';
 import { getPublicAccountStats } from '@/lib/marketing/stats';
@@ -31,15 +31,18 @@ export async function SocialProofBand() {
   if (!testimonials.length && !caseStudies.length) return null;
 
   const t = await getTranslations();
+  const { locale } = await getLocaleContext();
   const { families } = await getPublicAccountStats();
 
   return (
     <Container className="max-w-[1440px] px-5 pb-4 pt-14 sm:px-8 sm:pt-16 lg:px-10">
       <BandHeader eyebrow={t('socialProof.eyebrow')} title={t('socialProof.title')} align="center" />
       {/* The same registered-family line the pricing TrustStrip shows; hidden
-          at zero rather than falling back to a slogan under real quotes. */}
+          at zero rather than falling back to a slogan under real quotes. The
+          count is grouped for the reader's language, as it is there: German
+          writes 12.000 where English writes 12,000. */}
       {families > 0 && (
-        <p className="mt-3 text-center text-sm text-white/60">{familiesNote(t, families)}</p>
+        <p className="mt-3 text-center text-sm text-white/60">{familiesNote(t, families, locale.code)}</p>
       )}
 
       {testimonials.length > 0 && (

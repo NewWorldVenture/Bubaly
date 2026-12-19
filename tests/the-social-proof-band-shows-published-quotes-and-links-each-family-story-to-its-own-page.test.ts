@@ -321,4 +321,26 @@ describe('what the social proof band shows around the story links', () => {
     expect(text(none)).toContain('Know a family who\'d love this?');
     expect(text(some)).toContain('Every family gets a referral link inside Bubaly.');
   });
+
+  // German writes 12.000 where English writes 12,000, so a count grouped the
+  // English way reads to a German visitor as twelve, not twelve thousand
+  // (lib/marketing/format.ts). The pricing page and the Handled band already
+  // print this same line grouped for the reader; the band passed no locale.
+  it('the registered-families line groups a large count the way the visitor\'s language writes it', async () => {
+    db.seed('testimonials', [QUOTE]);
+    request.families = 12345;
+    const english = await band();
+    expect(ofType(english, 'p').map(text)).toContain('12,000+ registered families');
+
+    request.locale = 'de-DE';
+    const german = await band();
+    expect(ofType(german, 'p').map(text)).toContain('12.000+ registrierte Familien');
+    expect(text(german)).not.toContain('12,000');
+
+    // French groups with a narrow no-break space.
+    request.locale = 'fr-FR';
+    const french = await band();
+    expect(ofType(french, 'p').map(text)).toContain('12\u202f000+ familles inscrites');
+    expect(text(french)).not.toContain('12,000');
+  });
 });
