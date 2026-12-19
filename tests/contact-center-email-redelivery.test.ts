@@ -5,6 +5,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { rateLimitHit } from './helpers/rate-limit-rpc';
+import { PROVIDER_AUTHENTICATION_FIELD } from '@/lib/contact-center/inbound-mail';
 
 const mocks = vi.hoisted(() => ({ admin: vi.fn(), sendEmail: vi.fn(), concierge: vi.fn() }));
 vi.mock('@/lib/supabase/server', () => ({ createServiceClient: mocks.admin }));
@@ -27,7 +28,8 @@ let db: ReturnType<typeof createInMemorySupabase>;
 function request(to = 'Ours <ours@bubaly.com>', messageId = '<shared-list-message@school.example>') {
   return new NextRequest('https://bubaly.example/api/contact-center/email', {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-inbound-secret': 'synthetic-inbound-secret' },
-    body: JSON.stringify({ to, from: SENDER, subject: 'Hello', text: 'A simple note.', messageId }),
+    // The receiving provider proved the sender; only a proven sender is answered.
+    body: JSON.stringify({ to, from: SENDER, subject: 'Hello', text: 'A simple note.', messageId, [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', spf: 'pass', dkim: 'pass', dmarc: 'pass' } }),
   });
 }
 const deliver = async (to?: string, messageId?: string) => (await import('@/app/api/contact-center/email/route')).POST(request(to, messageId));

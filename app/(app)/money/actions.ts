@@ -9,7 +9,6 @@
 import { revalidatePath } from 'next/cache';
 import { getTranslations } from '@/lib/i18n/server';
 import { householdPolicyBlocked } from '@/lib/trust/messages';
-import { headers } from 'next/headers';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { settleAll } from '@/lib/supabase/settle';
 import { createServiceClient } from '@/lib/supabase/server';
@@ -24,6 +23,7 @@ import { getStripe } from '@/lib/stripe';
 import { effectivePublishableKey } from '@/lib/stripe/settings';
 import { describeActionError } from '@/lib/supabase/errors';
 import { logWalletAudit } from '@/lib/server/audit';
+import { appBaseUrl } from '@/lib/server/app-url';
 
 type Result<T = unknown> = { ok: true; data?: T } | { ok: false; error: string };
 
@@ -32,11 +32,11 @@ function actionFailure<T = unknown>(operation: string, message: string, error: u
   return { ok: false, error: describeActionError(error, message) };
 }
 
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'www.bubaly.com';
-  const proto = h.get('x-forwarded-proto') ?? 'https';
-  return `${proto}://${host}`;
+// The configured public origin, never the request's Host or X-Forwarded-Host:
+// those are client-supplied, and a forged one would aim Stripe's return link at
+// another site (SECURITY_CHECKLIST item 13).
+function origin(): string {
+  return appBaseUrl();
 }
 
 /** Begin (or resume) parent onboarding. Returns a hosted Stripe onboarding URL. */
@@ -52,7 +52,7 @@ export async function startConnectOnboardingAction(): Promise<Result<{ url: stri
     const { accountId } = await ensureConnectedAccount(svc, {
       familyId: ctx.active.familyId, email: ctx.user.email, userId: ctx.user.id,
     });
-    const base = await origin();
+    const base = origin();
     const url = await createOnboardingLink(accountId, {
       returnUrl: `${base}/wallet/cards?setup=complete`,
       refreshUrl: `${base}/wallet/cards?setup=refresh`,

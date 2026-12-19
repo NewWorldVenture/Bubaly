@@ -49,7 +49,7 @@ open so the route can be exercised without one. `docs/architecture/environment-r
 previously recorded this behaviour as `conditional-unverified`; it is now read
 from the route and confirmed against the live 401.
 
-The secret may be presented three ways. Pick the first your provider supports:
+The secret may be presented two ways. Pick the first your provider supports:
 
 1. header: `x-inbound-secret: <secret>` — for providers that can set a custom
    header (Cloudflare Email Workers, your own relay).
@@ -64,11 +64,20 @@ The secret may be presented three ways. Pick the first your provider supports:
    moving MX. The username is ignored; the secret is the password. The provider
    sends it as an `Authorization: Basic` header, so it never appears in the
    request line that access logs record.
-3. query string: `?key=<secret>` — last resort. It works, and the route warns
-   on every request that uses it, because a secret in a URL is written to every
-   access log and proxy log along the path (MAIN-F-E06). With 2 available, a
-   provider that cannot set a header no longer has to use this form; whether to
-   remove it is the owner's decision, recorded under SEC-011.
+
+A secret in the query string (`?key=<secret>`) is refused (401): a secret in a
+URL is written to every access log and proxy log along the path (MAIN-F-E06,
+security checklist item 14). bubaly.com's own mail arrives through Resend,
+whose webhook hands off with the header.
+
+**Who sent it.** The secret proves the provider posted the message, not who
+wrote it. A sender is believed only when the receiving side proved the From
+domain (DMARC pass): Resend's own `authentication` verdict, or the top-most
+`Authentication-Results` header from an authserv-id listed in
+`INBOUND_TRUSTED_AUTHSERV_IDS` (comma-separated; unset trusts none). A verdict
+anywhere else may have been written by the sender and is ignored. An unproven
+sender's mail is still filed and shown, but gets no auto-acknowledgement and is
+not matched to a saved household contact.
 
 ## 2. Point MX at an inbound-parse provider
 
@@ -91,7 +100,7 @@ https://inbound:<secret>@www.bubaly.com/api/contact-center/email
 ```
 
 or, where the provider can set headers, at the bare URL with
-`x-inbound-secret: <secret>`. Use `?key=<secret>` only if it can do neither.
+`x-inbound-secret: <secret>`. A secret in the query string is refused.
 
 Then set the `bubaly.com` MX records to that provider's inbound hosts, at
 whatever priorities they specify.

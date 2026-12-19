@@ -39,6 +39,7 @@ const png = (text = PERMISSION, name = 'permission.png') => new File([new Uint8A
 beforeEach(() => {
   vi.restoreAllMocks();
   vi.stubEnv('CONTACT_CENTER_INBOUND_SECRET', 'test-secret');
+  vi.stubEnv('INBOUND_TRUSTED_AUTHSERV_IDS', 'mx.test.example');
   vi.spyOn(console, 'error').mockImplementation(() => {});
   db = createInMemorySupabase<DB>({
     uniques: { paperwork_items: [['id']], family_inbox_messages: [['channel', 'provider_ref']] },
@@ -71,6 +72,10 @@ async function inboundRequest(files: File[], ref = 'email-1') {
   form.set('subject', 'Documents enclosed');
   form.set('text', 'Please see attached.');
   form.set('Message-Id', ref);
+  // The receiving server's own, top-most verdict, from an authserv-id the
+  // operator trusts (INBOUND_TRUSTED_AUTHSERV_IDS, set below): the sender is
+  // proven, so its From may be matched to a saved household entity.
+  form.set('headers', 'Authentication-Results: mx.test.example; spf=pass; dkim=pass; dmarc=pass header.from=example.com\n');
   files.forEach((file, i) => form.append(`attachment-${i + 1}`, file));
   const encoded = new Request('http://localhost/api/contact-center/email', {
     method: 'POST', headers: { 'x-inbound-secret': 'test-secret' }, body: form,

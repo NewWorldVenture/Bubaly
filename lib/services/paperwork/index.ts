@@ -23,6 +23,19 @@ export async function resolvePaperworkEntities(
   });
 }
 
+/**
+ * The sender a saved household contact may be matched by. An inbound email's
+ * `sender` is its From header, which anyone can write: it is used only when the
+ * receiving side proved it (`meta.sender_verified`, written by the email
+ * paths). A row filed before that flag existed has none, so it is not trusted.
+ * Senders on other paperwork were entered by a member and are used as before.
+ */
+export function senderForMatching(meta: Record<string, unknown>, sender: string | null | undefined): string | null {
+  const fromEmail = typeof meta.source === 'string' && meta.source.startsWith('inbound_email');
+  if (fromEmail && meta.sender_verified !== true) return null;
+  return sender ?? null;
+}
+
 /** Capture first, enrich second. Redelivery reuses the current saved text and
  * merges only resolver-owned metadata; a concurrent user edit causes a retry. */
 export async function enrichPaperworkEntities(scope: ServiceScope, itemId: string): Promise<ServiceResult<PaperworkEntityMetadata>> {
@@ -34,10 +47,11 @@ export async function enrichPaperworkEntities(scope: ServiceScope, itemId: strin
     const meta = asObject(row.meta);
     const existing = asObject(meta.entity_resolution);
     const text = row.raw_text ?? '';
-    if (existing.status === 'complete' && existing.inputHash === inputHash(text, row.sender) && Array.isArray(meta.entity_matches)) {
+    const sender = senderForMatching(meta, row.sender);
+    if (existing.status === 'complete' && existing.inputHash === inputHash(text, sender) && Array.isArray(meta.entity_matches)) {
       return ok({ entity_matches: meta.entity_matches as InboundEntityMatch[], entity_resolution: existing as PaperworkEntityMetadata['entity_resolution'] });
     }
-    const resolved = await resolvePaperworkEntities(scope, { text, sender: row.sender });
+    const resolved = await resolvePaperworkEntities(scope, { text, sender });
     if (!resolved.ok) return resolved;
     // 0169 supplies updated_at and advances it on every change, including an
     // edited draft reply in meta. Never replace metadata read before that edit.

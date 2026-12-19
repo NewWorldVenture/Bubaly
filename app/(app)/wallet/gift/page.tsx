@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from '@/lib/i18n/server';
 import { ErrorState } from '@/components/ui/states';
-import { headers } from 'next/headers';
+import { appBaseUrl } from '@/lib/server/app-url';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { refuseGuest } from '@/lib/auth/guest-scope';
 import { settleAll } from '@/lib/supabase/settle';
@@ -65,11 +65,10 @@ export default async function WalletGiftPage() {
     childName: h.child_wallet_id ? nameByWallet.get(h.child_wallet_id) ?? null : null,
   }));
 
-  // Public origin for displaying/copying Pay-ID URLs (falls back to canonical domain).
-  const hdrs = await headers();
-  const host = hdrs.get('x-forwarded-host') ?? hdrs.get('host') ?? 'www.bubaly.com';
-  const proto = hdrs.get('x-forwarded-proto') ?? 'https';
-  const baseUrl = `${proto}://${host}`;
+  // Public origin for displaying/copying Pay-ID URLs: the configured one, never
+  // the request's Host or X-Forwarded-Host, which a client can forge
+  // (SECURITY_CHECKLIST item 13).
+  const baseUrl = appBaseUrl();
 
   return (
     <div className="space-y-4">
