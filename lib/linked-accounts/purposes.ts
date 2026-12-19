@@ -98,6 +98,40 @@ export function guessAccountKind(email: string | null | undefined): AccountKind 
   return PERSONAL_DOMAINS.has(domain) ? 'personal' : 'work';
 }
 
+// Consumer Microsoft mail domains: a person signed in with one of these most
+// likely keeps their calendar in Outlook.
+const MICROSOFT_DOMAINS = new Set([
+  'outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'hotmail.co.uk', 'live.co.uk', 'outlook.fr', 'hotmail.fr',
+  'outlook.de', 'hotmail.de', 'outlook.es', 'hotmail.es', 'outlook.it', 'hotmail.it', 'live.nl', 'outlook.pt',
+]);
+
+/**
+ * Which provider to offer first for a sign-in email: Microsoft for consumer
+ * Microsoft domains, Google for everything else (Gmail and most work domains
+ * on Google Workspace). Only configured providers are returned.
+ */
+export function providerOrderFor(email: string | null | undefined, configured: readonly LinkProvider[]): LinkProvider[] {
+  const domain = (email ?? '').split('@')[1]?.trim().toLowerCase() ?? '';
+  const order: LinkProvider[] = MICROSOFT_DOMAINS.has(domain) ? ['microsoft', 'google'] : ['google', 'microsoft'];
+  return order.filter((p) => configured.includes(p));
+}
+
+/**
+ * The purposes a link may ask for right now. Gmail is read only through the
+ * test-group client: without it, a Google link asks for calendar only, so the
+ * main Google project (sign-in and two-way sync) never requests Gmail.
+ */
+export function allowedPurposes(provider: LinkProvider, purposes: readonly LinkPurpose[], emailTestClientConfigured: boolean): LinkPurpose[] {
+  const normalized = normalizePurposes(purposes);
+  return provider === 'google' && !emailTestClientConfigured ? normalized.filter((p) => p !== 'email') : normalized;
+}
+
+/** A plausible email to pass as the provider's account hint, or null. */
+export function loginHintFrom(email: string | null | undefined): string | null {
+  const value = (email ?? '').trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 254 ? value : null;
+}
+
 export function isAccountKind(value: unknown): value is AccountKind {
   return value === 'personal' || value === 'work';
 }

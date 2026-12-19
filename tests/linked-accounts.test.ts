@@ -51,7 +51,7 @@ vi.mock('@/lib/linked-accounts/oauth', async (original) => {
 });
 
 const {
-  grantedPurposes, guessAccountKind, linkClientFor, linkScopes, normalizePurposes, purposesFromSearchParams, readLinkedMarker, renewBy,
+  allowedPurposes, grantedPurposes, guessAccountKind, linkClientFor, loginHintFrom, providerOrderFor, linkScopes, normalizePurposes, purposesFromSearchParams, readLinkedMarker, renewBy,
 } = await import('@/lib/linked-accounts/purposes');
 const oauth = await import('@/lib/linked-accounts/oauth');
 const {
@@ -297,6 +297,8 @@ describe('startLinkedAccountOAuth', () => {
   });
 
   it.each(['google', 'microsoft'] as const)('%s: sends to consent with the state and flow cookies on the callback path', async (provider) => {
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_ID', 'email-test-client');
+    vi.stubEnv('GOOGLE_LINK_EMAIL_CLIENT_SECRET', 'email-test-secret');
     const res = await startLinkedAccountOAuth(req(`/api/linked-accounts/${provider}/start?calendar=1&email=on`), provider);
     const to = location(res);
     const state = to.searchParams.get('state');
@@ -570,5 +572,55 @@ describe('Gmail test-group client', () => {
     expect(renewBy({ client: 'google_email_test', linkedAt: '2026-12-18T15:00:00.000Z' })).toBe('2026-12-25T15:00:00.000Z');
     expect(renewBy({ linkedAt: '2026-12-18T15:00:00.000Z' })).toBeNull();
     expect(renewBy({ client: 'google_email_test' })).toBeNull();
+  });
+});
+
+// ── one tap: provider order, Gmail gate and account hint ────────────────────
+describe('one-tap linking', () => {
+  it('offers Microsoft first for consumer Microsoft addresses and Google otherwise, configured providers only', () => {
+    const both = ['google', 'microsoft'] as const;
+    expect(providerOrderFor('ada@outlook.com', both)).toEqual(['microsoft', 'google']);
+    expect(providerOrderFor('ada@HOTMAIL.com', both)).toEqual(['microsoft', 'google']);
+    expect(providerOrderFor('ada@gmail.com', both)).toEqual(['google', 'microsoft']);
+    expect(providerOrderFor('ada@acme.example', both)).toEqual(['google', 'microsoft']);
+    expect(providerOrderFor(null, both)).toEqual(['google', 'microsoft']);
+    expect(providerOrderFor('ada@outlook.com', ['google'])).toEqual(['google']);
+    expect(providerOrderFor('ada@gmail.com', [])).toEqual([]);
+  });
+
+  it('a Google link asks for Gmail only when the test-group client is set up', () => {
+    expect(allowedPurposes('google', ['calendar', 'email'], false)).toEqual(['calendar']);
+    expect(allowedPurposes('google', ['email'], false)).toEqual([]);
+    expect(allowedPurposes('google', ['email', 'calendar'], true)).toEqual(['calendar', 'email']);
+    expect(allowedPurposes('microsoft', ['calendar', 'email'], false)).toEqual(['calendar', 'email']);
+  });
+
+  it('only a plausible email becomes the account hint', () => {
+    expect(loginHintFrom(' ada@gmail.com ')).toBe('ada@gmail.com');
+    expect(loginHintFrom('not-an-email')).toBeNull();
+    expect(loginHintFrom('a b@c.d')).toBeNull();
+    expect(loginHintFrom(null)).toBeNull();
+  });
+
+  it('without the test client, a Google start drops Gmail and still links the calendar', async () => {
+    const res = await startLinkedAccountOAuth(req('/api/linked-accounts/google/start?calendar=1&email=1'), 'google');
+    const to = location(res);
+    expect(to.searchParams.get('scope')).toBe(`${G.calendar} openid email`);
+    expect(decodeFlow(res.cookies.get(linkedAccountFlowCookie('google'))?.value)?.purposes).toEqual(['calendar']);
+  });
+
+  it('without the test client, a Gmail-only Google start goes back with nothing chosen', async () => {
+    const res = await startLinkedAccountOAuth(req('/api/linked-accounts/google/start?email=1'), 'google');
+    expect(location(res).searchParams.get('error')).toBe('nothing_chosen');
+  });
+
+  it('me=1 pre-fills the account picker with the person\'s own sign-in email, never a query value', async () => {
+    mock.context.mockResolvedValue({ user: { id: USER, email: 'ada@gmail.com' }, active: { familyId: FAMILY } });
+    const google = location(await startLinkedAccountOAuth(req('/api/linked-accounts/google/start?calendar=1&me=1&login_hint=evil@example.test'), 'google'));
+    expect(google.searchParams.get('login_hint')).toBe('ada@gmail.com');
+    const ms = location(await startLinkedAccountOAuth(req('/api/linked-accounts/microsoft/start?calendar=1&me=1'), 'microsoft'));
+    expect(ms.searchParams.get('login_hint')).toBe('ada@gmail.com');
+    const none = location(await startLinkedAccountOAuth(req('/api/linked-accounts/google/start?calendar=1&login_hint=evil@example.test'), 'google'));
+    expect(none.searchParams.has('login_hint')).toBe(false);
   });
 });

@@ -132,10 +132,14 @@ export default async function LinkedAccountsPage({ searchParams }: { searchParam
                   <input type="checkbox" name="calendar" value="1" defaultChecked className="h-4 w-4" />
                   <CalendarDays aria-hidden="true" className="h-4 w-4 text-muted" /> {t('linkedAccounts.purpose.calendar')}
                 </label>
-                <label className="flex min-h-11 items-center gap-2 text-sm">
-                  <input type="checkbox" name="email" value="1" defaultChecked className="h-4 w-4" />
-                  <Mail aria-hidden="true" className="h-4 w-4 text-muted" /> {t('linkedAccounts.purpose.email')}
-                </label>
+                {p === 'google' && !googleEmailTestGroup
+                  ? <p className="flex min-h-11 items-center gap-2 text-sm text-muted">
+                      <Mail aria-hidden="true" className="h-4 w-4" /> {t('linkedAccounts.gmailNotOpenYet')}
+                    </p>
+                  : <label className="flex min-h-11 items-center gap-2 text-sm">
+                      <input type="checkbox" name="email" value="1" defaultChecked className="h-4 w-4" />
+                      <Mail aria-hidden="true" className="h-4 w-4 text-muted" /> {t('linkedAccounts.purpose.email')}
+                    </label>}
               </fieldset>
               {p === 'google' && googleEmailTestGroup && configured[p] && (
                 <p className="text-xs text-muted">{t('linkedAccounts.googleEmailTestGroup')}</p>

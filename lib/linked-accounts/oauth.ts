@@ -27,8 +27,10 @@ import { logSyncAudit } from '@/lib/sync/audit';
 import {
   grantedPurposes,
   guessAccountKind,
+  allowedPurposes,
   isLinkProvider,
   linkClientFor,
+  loginHintFrom,
   linkScopes,
   normalizePurposes,
   purposesFromSearchParams,
@@ -80,10 +82,17 @@ export function linkClient(provider: LinkProvider, purposes: readonly LinkPurpos
 }
 
 /** The provider consent URL for exactly these purposes, read-only. */
-export function linkAuthUrl(provider: LinkProvider, redirectUri: string, state: string, purposes: readonly LinkPurpose[]): string {
+export function linkAuthUrl(provider: LinkProvider, redirectUri: string, state: string, purposes: readonly LinkPurpose[], loginHint?: string | null): string {
   const scopes = linkScopes(provider, purposes);
-  if (provider === 'microsoft') return microsoftAuthUrlWithScopes(redirectUri, state, scopes);
+  if (provider === 'microsoft') {
+    const ms = new URL(microsoftAuthUrlWithScopes(redirectUri, state, scopes));
+    if (loginHint) ms.searchParams.set('login_hint', loginHint);
+    return ms.toString();
+  }
   const url = new URL(googleAuthUrl(redirectUri, state));
+  // Pre-fills the account picker with the person's own sign-in address; they
+  // can still pick another (people link several accounts).
+  if (loginHint) url.searchParams.set('login_hint', loginHint);
   const { credentials } = linkClient(provider, purposes);
   if (credentials) url.searchParams.set('client_id', credentials.id);
   url.searchParams.set('scope', scopes);
@@ -109,17 +118,20 @@ function clearFlow(response: NextResponse, provider: string): NextResponse {
 /** GET /api/linked-accounts/<provider>/start?calendar=1&email=1 */
 export async function startLinkedAccountOAuth(req: NextRequest, rawProvider: string): Promise<NextResponse> {
   const origin = req.nextUrl.origin;
-  await requireUserContext();
+  const ctx = await requireUserContext();
   if (!isLinkProvider(rawProvider)) return page(origin, 'error=not_configured');
   const provider = rawProvider;
   const adapter = getAdapter(provider);
   if (!adapter?.isConfigured()) return page(origin, `error=not_configured&provider=${provider}`);
   if (!hasEncryptionKey()) return page(origin, 'error=unavailable');
-  const purposes = purposesFromSearchParams(req.nextUrl.searchParams);
+  const purposes = allowedPurposes(provider, purposesFromSearchParams(req.nextUrl.searchParams), !!googleLinkEmailClient());
   if (purposes.length === 0) return page(origin, 'error=nothing_chosen');
+  // `me=1` (the one-tap card) suggests the person's own sign-in address. The
+  // hint is only ever their own email, never a value from the query.
+  const loginHint = req.nextUrl.searchParams.get('me') === '1' ? loginHintFrom(ctx.user.email) : null;
 
   const state = createSyncOAuthState();
-  const response = NextResponse.redirect(linkAuthUrl(provider, redirectUriFor(provider, origin), state, purposes));
+  const response = NextResponse.redirect(linkAuthUrl(provider, redirectUriFor(provider, origin), state, purposes, loginHint));
   const cookie = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
