@@ -388,7 +388,7 @@ describe('scheduled X publishing through the installed SDK and private authority
   // after the family was entitled again, however late, with nobody asked. It
   // is now held when it comes due, with the reason, like revoked authority.
   it.each([
-    ['dropped to Free', () => { state.db.table('subscriptions')[0].status = 'canceled'; }],
+    ['locked out of Bubaly (trial ended, subscription cancelled; one plan: no tier drops a family)', () => { Object.assign(state.db.table('families')[0], { trial_ends_at: '2020-01-01T00:00:00Z' }); state.db.table('subscriptions')[0].status = 'canceled'; }],
     ['Social switched off', () => { state.db.seed('app_settings', [{ key: 'feature_tiers', value: { 'social-circle': 'off' } }]); }],
   ] as const)('holds a family\'s post that comes due once it is %s, unsent and with the reason', async (_case, lose) => {
     await schedule();
@@ -403,7 +403,7 @@ describe('scheduled X publishing through the installed SDK and private authority
   });
   it('a post not yet due is left queued while the family is without Social, and sent on time once it has Social again (control)', async () => {
     await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    Object.assign(state.db.table('families')[0], { trial_ends_at: '2020-01-01T00:00:00Z' }); state.db.table('subscriptions')[0].status = 'canceled';
     state.requestAuth = false;
     expect(await runScheduledPublishDrain()).toMatchObject({ attempted: 0, failed: 0 });
     expect(receipt().outputs).toMatchObject({ phase: 'queued', errorKey: null });
@@ -412,7 +412,7 @@ describe('scheduled X publishing through the installed SDK and private authority
   });
   it('a family that may use Social again is not sent a post that came due without it; whoever may publish sends it by hand', async () => {
     const postId = await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    Object.assign(state.db.table('families')[0], { trial_ends_at: '2020-01-01T00:00:00Z' }); state.db.table('subscriptions')[0].status = 'canceled';
     expect(await due()).toMatchObject({ attempted: 0 }); expect(provider).not.toHaveBeenCalled();
     state.db.table('subscriptions')[0].status = 'active';
     // Later the same day (within the synthetic X token's life).
@@ -427,9 +427,9 @@ describe('scheduled X publishing through the installed SDK and private authority
   // drain failure, so the route answered 503 and the dispatcher marked the run
   // failed every time a post came due after a downgrade.
   const cron = () => GET(new NextRequest('https://app.invalid/api/cron/social-publish', { headers: { authorization: 'Bearer synthetic-cron' } }));
-  it('a post held because the family dropped to Free leaves the cron green and is reported as held', async () => {
+  it('a post held because the family lost Bubaly (trial ended, subscription cancelled) leaves the cron green and is reported as held', async () => {
     await schedule();
-    state.db.table('subscriptions')[0].status = 'canceled';
+    Object.assign(state.db.table('families')[0], { trial_ends_at: '2020-01-01T00:00:00Z' }); state.db.table('subscriptions')[0].status = 'canceled';
     vi.setSystemTime(new Date(DUE));
     const response = await cron();
     expect(response.status).toBe(200);

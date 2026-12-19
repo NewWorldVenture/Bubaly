@@ -122,7 +122,8 @@ function build(userId: string | null, opts: { superAdmin?: boolean; plan?: strin
     }
   };
   db.seed('families', [
-    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: null, closed_at: null },
+    // One plan (Dec 2026): 'lapsed' is a trial that ended unpaid, the only family a tier gate now refuses.
+    { id: FAMILY_A, name: 'Household A', timezone: 'UTC', trial_ends_at: opts.plan === 'lapsed' ? '2026-01-01T00:00:00Z' : null, closed_at: null },
     { id: FAMILY_B, name: 'Household B', timezone: 'UTC', trial_ends_at: null, closed_at: null },
   ]);
   db.seed('family_members', [
@@ -249,13 +250,13 @@ describe('POST /api/moving/recalculate over a two-household database', () => {
     expect(db.table('move_date_recalculations')).toEqual([]);
   });
 
-  it('API-A59CC3A2156D a family below the move planner tier is refused 403 before the RPC; a super admin passes', async () => {
-    build(userOf('parent'), { plan: null });
+  it('API-A59CC3A2156D a family whose trial ended unpaid is refused 403 before the RPC; a super admin passes', async () => {
+    build(userOf('parent'), { plan: 'lapsed' });
     const refused = await post(body('parent'));
     expect(refused.status).toBe(403);
     expect((await refused.json()).code).toBe('plan_required');
     expect(h.rpcCalls).toEqual([]);
-    build(userOf('parent'), { plan: null, superAdmin: true });
+    build(userOf('parent'), { plan: 'lapsed', superAdmin: true });
     expect((await post(body('parent'))).status).toBe(200);
     expect(h.rpcCalls).toEqual([MOVE_A]);
   });

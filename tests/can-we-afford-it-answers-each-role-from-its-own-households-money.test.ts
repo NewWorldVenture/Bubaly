@@ -159,7 +159,9 @@ describe('ACTION-9799EDE8D029 assessAffordabilityAction: everyone else is told w
 });
 
 describe('ACTION-9799EDE8D029 assessAffordabilityAction: the plan and the code', () => {
-  it.each(['free', 'basic'])('ACTION-9799EDE8D029 a parent of a %s household is refused the Family+ what-if, and the forecast is not read', async (plan) => {
+  // One plan (Dec 2026): a free or Basic household has the what-if too; only
+  // a household whose trial ended unpaid is refused.
+  it.each(['lapsed'])('ACTION-9799EDE8D029 a parent of a %s household is refused the what-if, and the forecast is not read', async (plan) => {
     harness.plan = plan;
     expect(await assessAffordabilityAction(ASK)).toEqual({ ok: false, error: NEEDS_PLUS });
     for (const table of MONEY_TABLES) expect(read, table).not.toContain(table);

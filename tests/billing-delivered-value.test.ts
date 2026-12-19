@@ -16,7 +16,7 @@ vi.mock('@/components/i18n/locale-provider', async () => {
   const { DEFAULT_LOCALE, localeOrDefault } = await import('@/lib/i18n/locales');
   return { useFamilyTimeZone: () => undefined,
     useTranslations: () => (key: string, params?: Record<string, string | number>) => translate(SOURCE_MESSAGES, key, params),
-    // The upgrade modal formats its prices for the reader's locale.
+    // The billing surfaces format prices for the reader's locale.
     useLocale: () => localeOrDefault(DEFAULT_LOCALE),
   };
 });
@@ -32,7 +32,6 @@ vi.mock('react', async (original) => ({
 
 const { loadFamilyDeliveredValueAction } = await import('@/app/(app)/dashboard/billing/value-actions');
 const { FamilyDeliveredValue, DeliveredValueSummary } = await import('@/components/billing/family-delivered-value');
-const { UpgradeModal } = await import('@/components/app/upgrade-modal');
 const NOW = new Date('2026-09-09T12:00:00Z');
 const IN_WEEK = '2026-09-08T12:00:00Z';
 let db: ReturnType<typeof createInMemorySupabase>;
@@ -41,11 +40,6 @@ function textOf(node: ReactNode): string {
   if (Array.isArray(node)) return node.map(textOf).join(' ');
   if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
   return typeof node === 'string' || typeof node === 'number' ? String(node) : '';
-}
-function containsValue(node: ReactNode): boolean {
-  if (Array.isArray(node)) return node.some(containsValue);
-  if (!isValidElement<{ children?: ReactNode }>(node)) return false;
-  return node.type === FamilyDeliveredValue || containsValue(node.props.children);
 }
 function renderValue() {
   harness.cursor = 0;
@@ -201,12 +195,5 @@ describe('upgrade and billing value presentation', () => {
     harness.mount!();
     await vi.waitFor(() => expect(renderValue()).toContain('could not read'));
     expect(renderValue()).not.toContain('12 min');
-  });
-
-  it('does not mount the value loader inside a closed upgrade modal', () => {
-    expect(containsValue(UpgradeModal({ open: false, onClose: vi.fn() }))).toBe(false);
-    harness.cursor = 0;
-    expect(containsValue(UpgradeModal({ open: true, onClose: vi.fn() }))).toBe(true);
-    expect(mocks.requireUserContext).not.toHaveBeenCalled();
   });
 });

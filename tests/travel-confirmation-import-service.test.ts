@@ -201,7 +201,8 @@ describe('reviewed confirmation service', () => {
     ['active family changed', (h) => { h.state.responses.user_preferences.data = { active_family_id: OTHER }; }],
     ['missing active preference', (h) => { h.state.responses.user_preferences.data = null; }],
     ['feature switched off', (h) => { h.state.responses.app_settings.data = { value: { trips: 'off' } }; }],
-    ['plan downgraded', (h) => { h.state.responses.subscriptions.data = []; }],
+    // 'plan downgraded' is gone: one plan (Dec 2026) gives a family with no
+    // paid subscription every feature; 'expired free trial' below is the lapse.
     ['family closed', (h) => { h.state.responses.families.data = { id: FAMILY, trial_ends_at: null, closed_at: '2026-09-06T12:00:00Z' }; }],
     ['expired free trial', (h) => {
       h.state.responses.subscriptions.data = [];

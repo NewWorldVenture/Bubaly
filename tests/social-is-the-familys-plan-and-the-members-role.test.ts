@@ -170,6 +170,18 @@ function household(who: Who, plan: 'basic' | 'plus' | null = 'basic'): InMemoryS
   return db;
 }
 
+/**
+ * A household whose Social an admin switched Off. One plan (Dec 2026) gives
+ * every family every feature, so a household without a paid subscription no
+ * longer lacks Social; switching the feature Off is now the only way a family
+ * is without it.
+ */
+function withoutSocial(who: Who): InMemorySupabase {
+  const db = household(who, null);
+  db.seed('app_settings', [{ key: 'feature_tiers', value: { 'social-circle': 'off' } }]);
+  return db;
+}
+
 const html = async (tree: ReactNode) => renderServerPage(tree);
 const page = async (name: keyof typeof pages) => textOf(await html(await (pages[name] as () => Promise<ReactNode>)()));
 const detail = async (id: string) => textOf(await html(await PostDetailPage({ params: Promise.resolve({ id }) })));
@@ -298,10 +310,22 @@ describe('Social is the family\'s plan, on every page and every action (N2)', ()
   const NOT_IN_PLAN = "Social media tools aren't part of your family's plan.";
   const connect = (platform = 'facebook') => { const fd = new FormData(); fd.set('platform', platform); return connectAccountAction(fd); };
 
-  it('the layout refuses a Free family before any page below it renders', async () => {
-    household('parent', null);
+  it('the layout refuses a family whose Social is switched off before any page below it renders', async () => {
+    withoutSocial('parent');
     await expect(SocialLayout({ children: createElement('main') })).rejects.toThrow('FEATURE_REFUSED /dashboard/social');
     expect(h.featureChecks).toEqual(['/dashboard/social']);
+  });
+
+  it('one plan: the layout opens for a household with no paid subscription', async () => {
+    household('parent', null);
+    await expect(SocialLayout({ children: createElement('main') })).resolves.toBeTruthy();
+    expect(h.featureChecks).toEqual(['/dashboard/social']);
+  });
+
+  it('one plan: a household with no paid subscription connects an account', async () => {
+    const db = household('parent', null);
+    expect(await connect()).toMatchObject({ ok: true });
+    expect(db.table('social_accounts')).toHaveLength(1);
   });
 
   it('the layout opens for a Family Basic household', async () => {
@@ -310,8 +334,8 @@ describe('Social is the family\'s plan, on every page and every action (N2)', ()
     expect(h.featureChecks).toEqual(['/dashboard/social']);
   });
 
-  it('a Free family\'s parent cannot connect an account, draft a post or add media by posting the actions', async () => {
-    const db = household('parent', null);
+  it('with Social switched off, a parent cannot connect an account, draft a post or add media by posting the actions', async () => {
+    const db = withoutSocial('parent');
     expect(await connect()).toEqual({ ok: false, error: NOT_IN_PLAN });
     const draft = new FormData(); draft.set('intent', 'draft'); draft.set('body', 'Spring fair');
     expect(await createPostAction(draft)).toEqual({ ok: false, error: NOT_IN_PLAN });
@@ -377,8 +401,8 @@ describe('a family that lost Social can still disconnect what it connected (N2-R
   const token = (db: InMemorySupabase) => db.table('social_account_tokens').find((row) => row.id === X_ACCOUNT)!;
   const linksIn = hrefs;
 
-  it('a Free family\'s parent disconnects their X account, and Bubaly no longer holds its tokens', async () => {
-    const db = withConnectedX(household('parent', null));
+  it('a parent whose family\'s Social is switched off disconnects their X account, and Bubaly no longer holds its tokens', async () => {
+    const db = withConnectedX(withoutSocial('parent'));
     expect(await disconnectAccountAction(X_ACCOUNT)).toEqual({ ok: true });
     expect(account(db)).toMatchObject({ status: 'disconnected', deleted_at: expect.any(String) });
     expect(token(db)).toMatchObject({ access_token_enc: null, refresh_token_enc: null, metadata: expect.objectContaining({ x_state: 'blocked' }) });
@@ -392,15 +416,15 @@ describe('a family that lost Social can still disconnect what it connected (N2-R
     expect(token(db)).toMatchObject({ access_token_enc: null, refresh_token_enc: null });
   });
 
-  it('the social role still decides who disconnects: a Free family\'s child cannot', async () => {
-    const db = withConnectedX(household('child', null));
+  it('the social role still decides who disconnects: a child cannot', async () => {
+    const db = withConnectedX(withoutSocial('child'));
     await expect(disconnectAccountAction(X_ACCOUNT)).rejects.toThrow('Missing social permission: connect_accounts');
     expect(account(db)).toMatchObject({ status: 'connected', deleted_at: null });
     expect(token(db)).toMatchObject({ access_token_enc: 'sealed-access-token', refresh_token_enc: 'sealed-refresh-token' });
   });
 
-  it('the layout shows a Free family\'s parent the accounts still connected, with Disconnect and the plans, and nothing else of Social', async () => {
-    withConnectedX(household('parent', null));
+  it('the layout shows the parent the accounts still connected, with Disconnect, and nothing else of Social', async () => {
+    withConnectedX(withoutSocial('parent'));
     const markup = await layout();
     const text = textOf(markup);
     expect(text).toContain('Rivera fair on X');
@@ -409,7 +433,6 @@ describe('a family that lost Social can still disconnect what it connected (N2-R
     expect(text, 'no page below the layout renders').not.toContain(PAGE_BELOW);
     const links = linksIn(markup);
     expect(links.filter((href) => href.startsWith('/dashboard/social')), 'no section of the console is offered').toEqual([]);
-    expect(links).toContain('/dashboard/billing?upgrade=1&need=1');
   });
 
   it('switched off, the layout shows the same, without an offer to upgrade', async () => {
@@ -421,8 +444,8 @@ describe('a family that lost Social can still disconnect what it connected (N2-R
     expect(linksIn(markup).filter((href) => href.startsWith('/dashboard/billing'))).toEqual([]);
   });
 
-  it('a Free family\'s child, who cannot disconnect, is still refused before anything renders', async () => {
-    withConnectedX(household('child', null));
+  it('a child, who cannot disconnect, is still refused before anything renders', async () => {
+    withConnectedX(withoutSocial('child'));
     await expect(layout()).rejects.toThrow('FEATURE_REFUSED /dashboard/social');
   });
 
@@ -471,14 +494,14 @@ describe('a page below the layout ships nothing for a family without Social (N2-
     accounts: accountsPage,
   };
 
-  it.each(Object.keys(readers) as (keyof typeof readers)[])('%s refuses a Free family\'s parent who still has X connected, reading nothing', async (name) => {
-    withFeedAndInbox(withConnectedX(household('parent', null)));
+  it.each(Object.keys(readers) as (keyof typeof readers)[])('%s refuses a parent without Social who still has X connected, reading nothing', async (name) => {
+    withFeedAndInbox(withConnectedX(withoutSocial('parent')));
     await expect(readers[name]()).rejects.toThrow('FEATURE_REFUSED /dashboard/social');
     expect(h.featureChecks).toEqual(['/dashboard/social']);
   });
 
   it('the layout still shows that parent the accounts left connected (control)', async () => {
-    withFeedAndInbox(withConnectedX(household('parent', null)));
+    withFeedAndInbox(withConnectedX(withoutSocial('parent')));
     expect(textOf(await layout())).toContain('Rivera fair on X');
   });
 
@@ -534,15 +557,15 @@ describe('no link or control leads where the viewer would be sent back (N1-R1)',
 describe('a super administrator is decided the way the pages decide one (N2-R2)', () => {
   const draft = () => { const fd = new FormData(); fd.set('intent', 'draft'); fd.set('body', 'An administrator’s preview'); return createPostAction(fd); };
 
-  it('one on the database\'s allowlist (not the email list) drafts in a Free family, as they open its pages', async () => {
-    const db = household('parent', null);
+  it('one on the database\'s allowlist (not the email list) drafts in a family without Social, as they open its pages', async () => {
+    const db = withoutSocial('parent');
     h.superAdmin = true;
     expect(await draft()).toMatchObject({ ok: true, action: 'draft' });
     expect(db.table('social_posts')).toHaveLength(5);
   });
 
   it('and is given the console there, not the accounts left connected', async () => {
-    withConnectedX(household('parent', null));
+    withConnectedX(withoutSocial('parent'));
     h.superAdmin = true;
     const text = textOf(await layout());
     expect(text).toContain(PAGE_BELOW);
@@ -550,7 +573,7 @@ describe('a super administrator is decided the way the pages decide one (N2-R2)'
   });
 
   it('anyone not on it is still refused (control)', async () => {
-    const db = household('parent', null);
+    const db = withoutSocial('parent');
     expect(await draft()).toEqual({ ok: false, error: "Social media tools aren't part of your family's plan." });
     expect(db.table('social_posts')).toHaveLength(4);
   });
@@ -560,9 +583,9 @@ describe('a German family reads its plan in the catalogue\'s formal register (I1
   const INFORMAL = /\b(du|dich|dir|dein\w*|versuche)\b/i;
   const connect = () => { const fd = new FormData(); fd.set('platform', 'facebook'); return connectAccountAction(fd); };
 
-  it('a Free family\'s parent is refused in the Sie-form, and told so when the plan could not be read', async () => {
+  it('a parent without Social is refused in the Sie-form, and told so when the plan could not be read', async () => {
     h.locale = 'de-DE';
-    const db = household('parent', null);
+    const db = withoutSocial('parent');
     const refused = await connect();
     expect(refused).toEqual({ ok: false, error: 'Die Social-Media-Tools sind nicht Teil des Tarifs Ihrer Familie.' });
     db.replace('families', []);
@@ -573,7 +596,7 @@ describe('a German family reads its plan in the catalogue\'s formal register (I1
 
   it('the accounts left connected are introduced the same way', async () => {
     h.locale = 'de-DE';
-    withConnectedX(household('parent', null));
+    withConnectedX(withoutSocial('parent'));
     const text = textOf(await layout());
     expect(text).toContain('Die Social-Media-Tools sind für Ihre Familie gerade nicht verfügbar');
     expect(text).toContain('Sie können sie unabhängig von Ihrem Tarif trennen');

@@ -23,9 +23,12 @@ export type AppContextValue = {
   isSuperAdmin: boolean;
   /** The user's chosen default dashboard (personal vs. family Command Center). */
   defaultDashboard: DashboardView;
-  /** Active family's subscription level: 0 = Free, 1 = Family Basic, 2 = Family+. */
+  /**
+   * Active family's plan level. With one plan it is 2 (everything) for every
+   * family that may use the app; it gates nothing in the nav any more.
+   */
   planLevel: number;
-  /** Admin Tier & Features, resolved per route href ({ href → tier }); drives nav gating. */
+  /** Admin Tier & Features per route href ({ href → tier }); the nav only reads it to drop Off features. */
   featureTiers: Record<string, FeatureTier>;
   /** Unread family messages for this user (drives the sidebar Messages badge). */
   unreadMessages: number;

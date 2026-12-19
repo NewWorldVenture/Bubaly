@@ -246,7 +246,10 @@ export class AiRequestDuplicate extends Error {
 }
 
 // Whether this family's allowance is counted from `ai_requests`, i.e. its plan
-// is capped. A plan that cannot be read is treated as capped: an allowance that
+// is capped. With one plan every unlocked family reads as level 2 here, so a
+// grandfathered unpaid family (still capped by the meter in ai-access.ts, via
+// Entitlement.allowanceLevel) is treated as unlimited on this failed-filing
+// path only: its body runs when its row could not be filed. A plan that cannot be read is treated as capped: an allowance that
 // cannot be checked is not an allowance, the rule `monthlyAllowance` follows.
 async function allowanceDependsOnTheRow(scope: ServiceScope): Promise<boolean> {
   try {

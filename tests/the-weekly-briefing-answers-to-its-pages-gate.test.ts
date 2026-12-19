@@ -84,12 +84,23 @@ describe('the weekly briefing endpoint and its page agree', () => {
     expect(h.complete).toHaveBeenCalledTimes(1);
   });
 
-  it('control: a family below the tier still gets the 402 the page’s button shows as an upgrade', async () => {
+  // One plan (Dec 2026): no tier refuses a family that may use Bubaly.
+  it('one plan: a Family Basic family is served at the default tier', async () => {
     h.plan = 'basic';
 
     const res = await post();
 
-    expect(res.status).toBe(402);
+    expect(res.status).toBe(200);
+    expect(h.complete).toHaveBeenCalledTimes(1);
+  });
+
+  it('control: a family whose trial ended unpaid is refused 403 and calls no model', async () => {
+    h.plan = 'lapsed';
+
+    const res = await post();
+
+    expect(res.status).toBe(403);
+    expect(await res.json()).toMatchObject({ code: 'trial_expired' });
     expect(h.complete).not.toHaveBeenCalled();
   });
 });

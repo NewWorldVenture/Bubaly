@@ -1,12 +1,25 @@
 // lib/server/entitlement.ts — the 5-day-trial + paywall entitlement model.
 //
+// ONE PLAN (owner's decision, Dec 2026): Bubaly sells a single plan, so every
+// family that may use the app gets every feature. There are no feature tiers
+// any more: `effectiveLevel` is the top level (2) for every family that is
+// not locked or closed. Only the subscription itself still gates: a trial that
+// ended unpaid, or a closed account, is locked out of everything (the
+// TrialPaywallGate / AccountClosedGate in app/(app)/layout.tsx), and Super
+// Admin tools stay restricted by `isSuperAdmin`, never by a plan level.
+//
 // computeEntitlement is PURE (unit-tested). Precedence:
-//   super-admin           → full access, never locked
-//   closed_at set         → closed (locked; nothing deleted)
-//   paid (basic/plus)     → that level, unlocked
-//   free, trial_ends_at NULL → GRANDFATHERED existing family (unlocked, level 0)
-//   free, within trial    → Family Basic (level 1), inTrial (level 2 in one-plan mode)
-//   free, trial expired   → LOCKED (must buy Family Basic or Family+)
+//   super-admin              → full access, never locked
+//   closed_at set            → closed (locked; nothing deleted)
+//   paid (any plan)          → full access, unlocked
+//   free, trial_ends_at NULL → GRANDFATHERED existing family: full access, unlocked
+//   free, within trial       → full access, inTrial
+//   free, trial expired      → LOCKED (must subscribe)
+//
+// `allowanceLevel` is NOT a feature tier. It is the level the monthly AI quota
+// (lib/constants/ai-allowance.ts) is metered at, kept to protect cost: a family
+// that pays nothing and has no trial (grandfathered) keeps the capped quota;
+// a paying or trialing family is unlimited.
 //
 // Grandfathering falls out of the data: only families created after migration
 // 0161 carry a trial_ends_at, so existing free families (NULL) are never locked.
@@ -17,12 +30,17 @@ import { planLevel } from '@/lib/constants/plans';
 import { chooseActiveMembership } from '@/lib/auth/active-membership';
 import { intervalOfSlug } from '@/lib/billing/plans';
 import { isAdmin } from '@/lib/constants/roles';
-import { isSinglePlanMode, SINGLE_PLAN } from '@/lib/constants/single-plan';
 
 type DB = SupabaseClient<Database>;
 
+/** The plan level every family that may use the app gets: everything in the feature catalog. */
+export const FULL_ACCESS_LEVEL = 2 as const;
+
 export type Entitlement = {
-  effectiveLevel: 0 | 1 | 2; // features usable right now (trial grants 1 = Basic)
+  /** Features usable right now: FULL_ACCESS_LEVEL unless locked/closed (then 0). */
+  effectiveLevel: 0 | 1 | 2;
+  /** Level the monthly AI quota is metered at (cost protection, not a feature tier). */
+  allowanceLevel: 0 | 1 | 2;
   locked: boolean;           // trial expired & unpaid & not grandfathered
   closed: boolean;           // account soft-closed
   inTrial: boolean;
@@ -35,33 +53,33 @@ export function computeEntitlement(input: {
   closedAt: string | null;      // families.closed_at
   isSuperAdmin?: boolean;
   now?: Date;
-  /** Level a trial grants. Defaults to 1 (Family Basic), or the one plan's level in one-plan mode. */
-  trialLevel?: 1 | 2;
 }): Entitlement {
   const now = input.now ?? new Date();
   const trialEndsAt = input.trialEndsAt;
+  const full = FULL_ACCESS_LEVEL;
 
   if (input.isSuperAdmin) {
-    return { effectiveLevel: 2, locked: false, closed: false, inTrial: false, trialEndsAt };
+    return { effectiveLevel: full, allowanceLevel: full, locked: false, closed: false, inTrial: false, trialEndsAt };
   }
   if (input.closedAt) {
-    return { effectiveLevel: 0, locked: true, closed: true, inTrial: false, trialEndsAt };
+    return { effectiveLevel: 0, allowanceLevel: 0, locked: true, closed: true, inTrial: false, trialEndsAt };
   }
   if (input.paidLevel >= 1) {
-    const lvl = (input.paidLevel >= 2 ? 2 : 1) as 1 | 2;
-    return { effectiveLevel: lvl, locked: false, closed: false, inTrial: false, trialEndsAt };
+    // Any paid plan (today's one plan, or a legacy Basic/Plus subscription) is everything.
+    const paid = (input.paidLevel >= 2 ? 2 : 1) as 1 | 2;
+    return { effectiveLevel: full, allowanceLevel: paid, locked: false, closed: false, inTrial: false, trialEndsAt };
   }
-  // Free tier.
+  // No paid subscription.
   if (trialEndsAt == null) {
-    return { effectiveLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null }; // grandfathered
+    // Grandfathered: every feature, but the capped AI quota (they pay nothing).
+    return { effectiveLevel: full, allowanceLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null };
   }
   const inTrial = now.getTime() < new Date(trialEndsAt).getTime();
   if (inTrial) {
-    // The trial is Family Basic; in one-plan mode it is the one plan.
-    const trialLevel = (input.trialLevel ?? (isSinglePlanMode() ? SINGLE_PLAN.level : 1)) as 1 | 2;
-    return { effectiveLevel: trialLevel, locked: false, closed: false, inTrial: true, trialEndsAt };
+    // The trial is the whole plan.
+    return { effectiveLevel: full, allowanceLevel: full, locked: false, closed: false, inTrial: true, trialEndsAt };
   }
-  return { effectiveLevel: 0, locked: true, closed: false, inTrial: false, trialEndsAt };
+  return { effectiveLevel: 0, allowanceLevel: 0, locked: true, closed: false, inTrial: false, trialEndsAt };
 }
 
 /**
@@ -129,8 +147,11 @@ export function lockedEntitlementCode(entitlement: Pick<Entitlement, 'locked' | 
   return entitlement.locked ? 'trial_expired' : null;
 }
 
+// Fails open on the lock only: a read we could not make never locks a family
+// out, and claims nothing else (level 0, capped AI quota). Its only reader is
+// the (app) layout's paywall, which reads `locked` / `closed`.
 const UNLOCKED_FALLBACK: Entitlement = {
-  effectiveLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null,
+  effectiveLevel: 0, allowanceLevel: 0, locked: false, closed: false, inTrial: false, trialEndsAt: null,
 };
 
 /**
