@@ -14,6 +14,12 @@
 //
 // Driven through the real routes, the real request recorder, the real plan
 // resolver and the real tiers, over the in-memory database.
+//
+// One plan (owner's rule, 2026-12-18): every family that is not locked is at
+// the top access level, so every such family gets the 'plus' wallet, whose
+// coach and mentor are unlimited (the last test below pins that). The meter is
+// kept, so a cap set on the top tier again would be enforced; this file drives
+// the meter, so it puts a cap of five back on the top tier to drive it with.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase, withFaults, type InMemorySupabase } from './helpers/in-memory-supabase';
 
@@ -46,6 +52,12 @@ vi.mock('@/lib/ai/provider', async (importOriginal) => ({
 }));
 // The per-minute limit has its own tests.
 vi.mock('@/lib/server/ai-rate-limit', () => ({ enforceAIRateLimit: async () => ({ ok: true }) }));
+// The real top tier is uncapped (pinned below); a cap of five is put back on it
+// here, as the old Basic cap was, so the meter has something to count against.
+vi.mock('@/lib/wallet/tiers', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/wallet/tiers')>();
+  return { ...actual, AI_COACH_DAILY_LIMIT: { ...actual.AI_COACH_DAILY_LIMIT, plus: 5 } };
+});
 
 const { POST: coach } = await import('@/app/api/ai/wallet/route');
 const { POST: childCoach } = await import('@/app/api/ai/wallet/child/[childId]/route');
@@ -92,7 +104,8 @@ beforeEach(() => {
   h.complete.mockReset();
   modelAnswers(true);
   db.seed('families', [{ id: FAMILY, name: 'The Riveras', timezone: 'UTC', trial_ends_at: null, closed_at: null }]);
-  // Family Basic: the wallet's Basic tier, whose coach and mentor are metered at five a day.
+  // An old Family Basic subscription: one plan, so the family is at the top
+  // access level and gets the 'plus' wallet, metered here at the mocked five a day.
   db.seed('subscriptions', [{ id: 'sub-riveras', family_id: FAMILY, plan: 'basic', status: 'active', current_period_end: '2099-01-01T00:00:00Z' }]);
   db.seed('family_members', [
     { id: 'member-parent', family_id: FAMILY, user_id: PARENT, display_name: 'Dana', role: 'parent', is_active: true },
@@ -199,5 +212,15 @@ describe('the Money Coach’s and the Money Mentor’s daily caps count only the
     })));
 
     expect((await FAMILY_COACH.call()).status).toBe(200);
+  });
+
+  it('one plan: the family on an old Basic subscription gets the top wallet tier, and the real top tier’s coach and mentor are unlimited', async () => {
+    const res = await FAMILY_COACH.call();
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ tier: 'plus' });
+
+    const real = await vi.importActual<typeof import('@/lib/wallet/tiers')>('@/lib/wallet/tiers');
+    expect(real.aiCoachLevel('plus')).toBe('unlimited');
+    expect(real.AI_COACH_DAILY_LIMIT.plus).toBe(Infinity);
   });
 });

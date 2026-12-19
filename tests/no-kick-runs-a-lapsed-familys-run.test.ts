@@ -1,7 +1,7 @@
 // N8 — every way a run is kicked asks whether the family still has Ask Bubaly.
 //
 // The ai-runs cron deferred the runs of a family that lost Ask Bubaly (a trial
-// that ended unpaid, a plan below Family Basic, the feature switched Off), but
+// that ended unpaid, a closed account, the feature switched Off), but
 // it is only one of the doors to execution. `kickRun` → `continueRun` →
 // `claimRun` → executor asked nothing, and it is reached from an approval
 // decision (`decide` → `foldIntoRun`), from the notifications cron's
@@ -16,6 +16,10 @@
 // service, the real `kickRun` / `continueRun` / `claimRun`, and the real
 // executor port over the in-memory database. Only the tool itself is a
 // recorder, and `after()` (which needs a live request) runs its callback here.
+//
+// One plan (owner's rule, 2026-12-18): "everyone gets everything", so a family
+// on Free (grandfathered, no trial clock) has Ask Bubaly and its run executes;
+// only the lock (a trial that ended unpaid, a closed account) holds it.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/database.types';
@@ -57,12 +61,20 @@ const dana = (): ServiceScope => ({
 const run = () => db.table('family_automation_runs').find((r) => r.id === RUN) as Row;
 const approval = () => db.table('approval_requests')[0] as Row;
 
-/** The ways a family stops having Ask Bubaly. */
+/** The ways a family stops having Ask Bubaly: the lock. */
 const lapses = [
   ['whose trial ended unpaid', () => {
     db.replace('subscriptions', []);
     Object.assign(db.table('families')[0], { trial_ends_at: new Date(NOW.getTime() - DAY_MS).toISOString() });
   }],
+  ['that closed its account', () => {
+    Object.assign(db.table('families')[0], { closed_at: new Date(NOW.getTime() - DAY_MS).toISOString() });
+  }],
+] as const;
+
+/** Families that have Ask Bubaly: one plan, so Free (no subscription, no trial clock) as well as Family Basic. */
+const entitled = [
+  ['on Family Basic', () => {}],
   ['on Free', () => { db.replace('subscriptions', []); }],
 ] as const;
 
@@ -123,7 +135,8 @@ describe('an approval decision', () => {
     expectDeferredADayOut(attemptBefore);
   });
 
-  it('control: runs the approved step for a family that has Ask Bubaly', async () => {
+  it.each(entitled)('control: runs the approved step for a family %s, which has Ask Bubaly', async (_label, plan) => {
+    plan();
     const decided = await decide(dana(), String(approval().id), 'approved');
     await Promise.all(h.after);
 
@@ -149,8 +162,9 @@ describe('the settled-run sweep (notifications cron)', () => {
     expectDeferredADayOut(attemptBefore);
   });
 
-  it('control: the swept run executes for a family that has Ask Bubaly', async () => {
+  it.each(entitled)('control: the swept run executes for a family %s, which has Ask Bubaly', async (_label, plan) => {
     decidedElsewhere();
+    plan();
 
     const swept = await resumeSettledRuns(client(), NOW);
     await Promise.all(h.after);

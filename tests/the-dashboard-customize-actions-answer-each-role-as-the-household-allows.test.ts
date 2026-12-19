@@ -140,6 +140,12 @@ function seedHouseholds(planA: 'basic' | 'plus' | null = 'basic') {
   ]);
 }
 
+/** Household A's trial ended unpaid: no subscription and a past trial date, so it is locked. */
+function lockHouseholdA() {
+  db.replace('subscriptions', db.table('subscriptions').filter((s) => s.family_id !== FAMILY_A));
+  db.replace('families', db.table('families').map((f) => (f.id === FAMILY_A ? { ...f, trial_ends_at: '2000-01-01T00:00:00Z' } : f)));
+}
+
 const familyBRows = () => structuredClone({
   layouts: db.table('dashboard_layouts').filter((r) => r.family_id === FAMILY_B),
   settings: db.table('family_dashboard_settings').filter((r) => r.family_id === FAMILY_B),
@@ -215,7 +221,16 @@ describe('saveDashboardLayoutAction: a member saves their own layout, within the
     await expect(saveDashboardLayoutAction({ featureKeys: ['calendar'] })).resolves.toEqual({ ok: true });
   });
 
-  it('ACTION-6DDA408B62AE a feature above the family\'s plan is refused for every role, and nothing is written', async () => {
+  // One plan (owner's rule, 2026-12-18): every family that is not locked gets
+  // everything, so a Basic household saves a former Family+ feature; only a
+  // locked household (trial ended unpaid) is refused it.
+  it('ACTION-6DDA408B62AE a former Family+ feature is saved by every role on Basic, and refused, writing nothing, once the household is locked', async () => {
+    for (const role of ROLES) {
+      signedInAs(role);
+      await expect(saveDashboardLayoutAction({ featureKeys: ['command_center'] }), role).resolves.toEqual({ ok: true });
+      expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER[role])[0]?.feature_keys, role).toEqual(['command_center']);
+    }
+    lockHouseholdA();
     for (const role of ROLES) {
       signedInAs(role);
       const before = snapshot();
@@ -225,12 +240,18 @@ describe('saveDashboardLayoutAction: a member saves their own layout, within the
     }
   });
 
-  it('ACTION-6DDA408B62AE a basic feature is refused to a free household, and allowed once a super admin is the caller', async () => {
+  it('ACTION-6DDA408B62AE a household with no subscription and no trial clock saves a basic feature; a locked one is refused, and allowed once a super admin is the caller', async () => {
     db.replace('subscriptions', db.table('subscriptions').filter((s) => s.family_id !== FAMILY_A));
     signedInAs('parent');
+    await expect(saveDashboardLayoutAction({ featureKeys: ['goals'] })).resolves.toEqual({ ok: true });
+    expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER.parent)[0]?.feature_keys).toEqual(['goals']);
+
+    lockHouseholdA();
+    signedInAs('parent');
+    const before = snapshot();
     await expect(saveDashboardLayoutAction({ featureKeys: ['goals'] }))
       .resolves.toEqual({ ok: false, error: 'Goals requires an upgrade.' });
-    expect(layouts((r) => r.family_id === FAMILY_A && r.user_id === USER.parent)).toEqual([]);
+    expect(snapshot()).toEqual(before);
 
     superAdmin = true;
     await expect(saveDashboardLayoutAction({ featureKeys: ['goals', 'command_center'] })).resolves.toEqual({ ok: true });
@@ -318,7 +339,12 @@ describe('saveFamilyDefaultLayoutAction: only a manager sets the family default'
     expect(snapshot()).toEqual(before);
   });
 
-  it('ACTION-189AB85FF7FB a parent may not put a feature above the plan in the family default', async () => {
+  it('ACTION-189AB85FF7FB a parent on Basic puts a former Family+ feature in the family default, and may not once the household is locked', async () => {
+    signedInAs('parent');
+    await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] })).resolves.toEqual({ ok: true });
+    expect(layouts((r) => r.family_id === FAMILY_A && r.scope === 'family')[0]?.feature_keys).toEqual(['command_center']);
+
+    lockHouseholdA();
     signedInAs('parent');
     const before = snapshot();
     await expect(saveFamilyDefaultLayoutAction({ featureKeys: ['command_center'] }))

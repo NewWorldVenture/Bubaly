@@ -268,13 +268,21 @@ describe('onboarding Calendar Sync feature enforcement', () => {
     expect(db.table('sync_accounts')[0].sync_direction).toBe('manual');
   });
 
-  it('allows the normal Basic trial and requires Plus only when the feature is configured for it', async () => {
+  it('allows a family in its trial at every tier but Off, and refuses it once the trial ends unpaid until any plan is paid', async () => {
+    // One plan (owner's rule, 2026-12-18): every family that is not locked gets
+    // everything, so a Plus tier no longer refuses a trial or a Basic payer;
+    // the Off switch and the lock (trial ended unpaid) still do.
     db.table('families')[0].trial_ends_at = new Date(Date.now() + 5 * 86_400_000).toISOString();
     db.seed('app_settings', [{ key: 'feature_tiers', value: { 'calendar-sync': 'basic' } }]);
     const { accountId } = await connected();
     db.table('app_settings')[0].value = { 'calendar-sync': 'plus' };
+    expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: true });
+    db.table('app_settings')[0].value = { 'calendar-sync': 'off' };
     expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: false });
-    db.seed('subscriptions', [{ family_id: familyId, plan: 'plus', status: 'active' }]);
+    db.table('app_settings')[0].value = { 'calendar-sync': 'plus' };
+    db.table('families')[0].trial_ends_at = new Date(Date.now() - 86_400_000).toISOString();
+    expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: false });
+    db.seed('subscriptions', [{ family_id: familyId, plan: 'basic', status: 'active' }]);
     expect(await previewConnectedCalendarAction(accountId)).toMatchObject({ ok: true });
     expect(db.table('families')).toHaveLength(1);
   });

@@ -7,8 +7,10 @@
 //     lib/constants/roles.ts). A teen, child, caregiver and guest are refused.
 //   - lib/auth/guest-scope.ts withholds /dashboard/family-cfo from a guest.
 //   - lib/constants/feature-catalog.ts lists /dashboard/family-cfo at 'plus',
-//     resolved by lib/server/feature-entitlement.ts: a Free or Basic family is
-//     refused.
+//     resolved by lib/server/feature-entitlement.ts. One plan (owner's rule,
+//     2026-12-18): every family that is not locked is at the top level, so a
+//     family on an old Free or Basic plan row is served; a locked family (a
+//     trial that ended unpaid, or a closed account) is refused.
 //   - require-aal2: a parent with an authenticator on a password-only session
 //     is sent for the code.
 //
@@ -30,6 +32,8 @@ const harness = vi.hoisted(() => ({
   role: 'parent' as string,
   email: 'parent@example.com' as string | null,
   plan: 'plus',
+  // The family row's lock fields; null for both is an unlocked (grandfathered) family.
+  family: { trial_ends_at: null, closed_at: null } as { trial_ends_at: string | null; closed_at: string | null },
   aal: { currentLevel: 'aal2', nextLevel: 'aal2' } as { currentLevel: string; nextLevel: string },
   signedOut: false,
 }));
@@ -67,8 +71,17 @@ vi.mock('@/lib/supabase/server', async () => {
         },
       };
     },
-    // The plan is read through the service client (lib/server/plan.ts).
-    createServiceClient: () => entitledServiceClient(harness.plan),
+    // The plan is read through the service client (lib/server/plan.ts). The
+    // family's row is harness.family, so a locked family runs the real lock.
+    createServiceClient: () => {
+      const base = entitledServiceClient(harness.plan);
+      const chain: Record<string, unknown> = {};
+      for (const method of ['select', 'eq', 'in', 'is', 'not', 'gte', 'lte', 'neq', 'order', 'limit', 'abortSignal', 'maybeSingle', 'single']) {
+        chain[method] = () => chain;
+      }
+      chain.then = (resolve: (value: unknown) => unknown) => Promise.resolve({ data: harness.family, error: null }).then(resolve);
+      return { from: (table: string) => (table === 'families' ? chain : base.from(table)) } as unknown as typeof base;
+    },
   };
 });
 
@@ -76,7 +89,6 @@ const { assessAffordabilityAction } = await import('@/app/(app)/dashboard/family
 
 const en = JSON.parse(readFileSync('lib/i18n/messages/en-US.json', 'utf8')) as Record<string, string>;
 const KEPT_BY_PARENTS = en['householdMoney.keptByParents'];
-const NEEDS_PLUS = en['familyCfoActions.needsFamilyPlus'];
 const NEEDS_CODE = en['familyCfoActions.needsYourCode'];
 
 /** A $900 one-off a week out. */
@@ -103,6 +115,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'warn').mockImplementation(() => {});
   harness.plan = 'plus';
+  harness.family = { trial_ends_at: null, closed_at: null };
   harness.aal = { currentLevel: 'aal2', nextLevel: 'aal2' };
   harness.signedOut = false;
   as('parent');
@@ -159,10 +172,27 @@ describe('ACTION-9799EDE8D029 assessAffordabilityAction: everyone else is told w
 });
 
 describe('ACTION-9799EDE8D029 assessAffordabilityAction: the plan and the code', () => {
-  it.each(['free', 'basic'])('ACTION-9799EDE8D029 a parent of a %s household is refused the Family+ what-if, and the forecast is not read', async (plan) => {
+  it.each(['free', 'basic'])('ACTION-9799EDE8D029 one plan: a parent of a household on an old %s plan row gets the verdict from A\'s own balance', async (plan) => {
     harness.plan = plan;
-    expect(await assessAffordabilityAction(ASK)).toEqual({ ok: false, error: NEEDS_PLUS });
+    const before = snapshot();
+    const res = await assessAffordabilityAction(ASK);
+    expect(res.ok).toBe(true);
+    expect(res.ok ? res.result.before.lowestBalance : null).toBe(2000);
+    expect(snapshot()).toEqual(before);
+  });
+
+  it.each([
+    ['whose trial ended unpaid', { trial_ends_at: '2026-01-01T00:00:00Z', closed_at: null }],
+    ['whose account is closed', { trial_ends_at: null, closed_at: '2026-01-01T00:00:00Z' }],
+  ])('ACTION-9799EDE8D029 a parent of a household %s is refused, and the forecast is not read', async (_label, family) => {
+    harness.plan = 'free';
+    harness.family = family;
+    const before = snapshot();
+    const res = await assessAffordabilityAction(ASK);
+    expect(res.ok).toBe(false);
+    expect(res).not.toHaveProperty('stepUp');
     for (const table of MONEY_TABLES) expect(read, table).not.toContain(table);
+    expect(snapshot()).toEqual(before);
   });
 
   it('ACTION-9799EDE8D029 a parent with an authenticator on a password-only session is sent for the code', async () => {
