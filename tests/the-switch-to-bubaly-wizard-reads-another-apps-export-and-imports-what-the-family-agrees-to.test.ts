@@ -16,7 +16,7 @@
 import { existsSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { COMPETITORS } from '@/lib/migrate/competitors';
+import { COMPETITORS, OTHER_SOURCE, SWITCH_SOURCES } from '@/lib/migrate/competitors';
 import { resolveImportedItems, type ExistingMember } from '@/lib/migrate/resolve';
 import { isSubmissionId } from '@/lib/utils/submission-id';
 import type { ImportPayload, ImportResult, PrepareResult } from '@/app/(app)/dashboard/migrate/actions';
@@ -32,6 +32,8 @@ vi.mock('@/components/i18n/locale-provider', async () => (await import('./helper
 vi.mock('next/link', async () => ({ default: (await import('./helpers/module-harness')).ui.Link }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 vi.mock('@/app/(app)/dashboard/migrate/actions', () => actions);
+// "Keep it in sync" sits under the steps for apps with a calendar link; no link is added here.
+vi.mock('@/app/(app)/dashboard/sync/feeds/actions', () => ({ addCalendarFeed: vi.fn() }));
 
 const { MigrateWizard } = await import('@/components/migrate/migrate-wizard');
 
@@ -181,8 +183,9 @@ describe('step 1 — which app the family is leaving', () => {
   it('CONTROL-0CDF17CE9A76 each app card is a button that opens that app’s own export steps', async () => {
     const tree = view();
     expect(COMPETITORS.map((c) => c.name)).toEqual(['Cozi', 'FamilyWall', 'Google Calendar', 'Apple Calendar', 'OurHome']);
+    // Every named app the switch page offers has a card; "Another app?" is its own button.
     const cards = allByName(tree, /Migrate from .+$/, 'button');
-    expect(cards).toHaveLength(5);
+    expect(cards).toHaveLength(SWITCH_SOURCES.length - 1);
     expect(cards.every((card) => card.props.type === 'button')).toBe(true);
     // Nothing is asked of the server just for looking.
     expect(of(tree, 'input')).toHaveLength(0);
@@ -210,9 +213,11 @@ describe('step 1 — which app the family is leaving', () => {
     let tree: ReactNode = view();
     // No named app was chosen, so none is named and none's steps are shown.
     expect(text(tree)).toContain('Export from your other app');
-    expect(text(tree)).toContain('In the app you are leaving, look for Export, Backup or Sync in its settings.');
+    // The generic steps also point at a calendar link and at Paste anything.
+    expect(text(tree)).toContain('Look in the app’s settings for words like Export, Share calendar, iCal, ICS or CSV.');
+    expect(OTHER_SOURCE.key).toBe('other');
     expect(COMPETITORS.filter((c) => text(tree).includes(c.name))).toEqual([]);
-    expect(COMPETITORS.flatMap((c) => c.steps).filter((step) => text(tree).includes(step))).toEqual([]);
+    expect(COMPETITORS.flatMap((c) => c.steps ?? []).filter((step) => text(tree).includes(step))).toEqual([]);
 
     tree = await choose(CALENDAR);
     await click(byName(tree, 'Review 2 items', 'button'));
@@ -237,7 +242,7 @@ describe('step 2 — handing over the export files', () => {
     expect(back.props.type).toBe('button');
     await click(back);
     tree = view();
-    expect(allByName(tree, /Migrate from .+$/, 'button')).toHaveLength(5);
+    expect(allByName(tree, /Migrate from .+$/, 'button')).toHaveLength(SWITCH_SOURCES.length - 1);
     expect(has(tree, 'Export from')).toBe(false);
 
     // Picking another app starts clean: FamilyWall's steps, no file, no error.
@@ -799,7 +804,7 @@ describe('step 4 — the summary', () => {
     await click(more);
     tree = view();
     expect(has(tree, 'You’re all moved in!')).toBe(false);
-    expect(allByName(tree, /Migrate from .+$/, 'button')).toHaveLength(5);
+    expect(allByName(tree, /Migrate from .+$/, 'button')).toHaveLength(SWITCH_SOURCES.length - 1);
 
     // The next import is its own: another app, no old file, a new review.
     tree = await pickApp('Cozi');

@@ -16,6 +16,7 @@ const STATIC_ROUTES = [
   ['app/(marketing)/pricing/page.tsx', '/pricing'],
   ['app/(marketing)/privacy/page.tsx', '/privacy'],
   ['app/(marketing)/terms/page.tsx', '/terms'],
+  ['app/(marketing)/terms/guest-passes/page.tsx', '/terms/guest-passes'],
   ['app/(marketing)/cookies/page.tsx', '/cookies'],
   ['app/(marketing)/acceptable-use/page.tsx', '/acceptable-use'],
 ] as const;

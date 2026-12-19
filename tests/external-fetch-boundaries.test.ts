@@ -9,6 +9,7 @@ const serverFiles = [
   'lib/guardian/ai-screen.ts',
   'lib/guardian/scam-ai.ts',
   'lib/guardian/twilio.ts',
+  'lib/grocery/instacart-send.ts',
   'lib/marketing/send.ts',
   'lib/server/email.ts',
   'lib/server/native-push.ts',
