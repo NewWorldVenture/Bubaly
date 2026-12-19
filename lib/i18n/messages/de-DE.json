@@ -7944,6 +7944,7 @@
   "habitsModule.habitChanged": "Diese Gewohnheit wurde geändert. Aktualisieren Sie die Seite und versuchen Sie es erneut.",
   "habitsModule.niceCheckedInForToday": "Super! Für heute eingecheckt 🔥",
   "habitsModule.startSmallOneHabitChecked": "Klein anfangen – eine Gewohnheit, täglich abgehakt, wird zur Routine.",
+  "handleItButton.bubalyHasAQuestionForYou": "Bubaly hat eine Frage an Sie.",
   "handleItButton.bubalyIsOnIt": "Bubaly kümmert sich darum.",
   "handledProof.aggregate30d": "{count} mit erfasstem Abschlussdatum ab dem Stichtag vor 30 Tagen",
   "handledProof.aggregateNote": "{count} Automatisierungsdurchläufe in Haushalten als vollständig oder teilweise abgeschlossen erfasst",

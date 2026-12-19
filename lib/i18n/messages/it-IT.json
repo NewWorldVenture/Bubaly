@@ -7944,6 +7944,7 @@
   "habitsModule.habitChanged": "Questa abitudine è cambiata. Aggiorna la pagina e riprova.",
   "habitsModule.niceCheckedInForToday": "Ottimo! Registrato per oggi 🔥",
   "habitsModule.startSmallOneHabitChecked": "Parti in piccolo: un’abitudine, spuntata ogni giorno, costruisce la routine.",
+  "handleItButton.bubalyHasAQuestionForYou": "Bubaly ha una domanda per te.",
   "handleItButton.bubalyIsOnIt": "Bubaly ci pensa.",
   "handledProof.aggregate30d": "{count} con data di completamento registrata a partire da 30 giorni fa",
   "handledProof.aggregateNote": "{count} esecuzioni di automazioni registrate come complete o parzialmente complete nelle famiglie",

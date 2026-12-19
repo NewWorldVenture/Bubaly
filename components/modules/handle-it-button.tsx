@@ -32,10 +32,18 @@ export function HandleItButton({ request, label = 'Let Bubaly handle it', classN
       return;
     }
     const data = result.data;
-    if (data.outcome === 'plan' && data.redirect) { success(t('handleItButton.bubalyIsOnIt')); router.push(data.redirect); return; }
-    // An answer, a question or a recommendation has nowhere to navigate to;
-    // the summary is the reply, and saying it is better than a silent button.
-    success(data.summary || 'Bubaly had a look.');
+    // An answer or a recommendation is its own reply, and saying it is better
+    // than a silent button.
+    const reply = data.summary || 'Bubaly had a look.';
+    if (!data.redirect) { success(reply); return; }
+    // A reply that names a page is opened on it: a plan's run page, the run
+    // page a clarifying question is answered on (the run is parked until it
+    // is, and a toast is gone in seconds), the approval an answer points at.
+    // Every `redirect` is a path the server built, never text the planner wrote.
+    success(data.outcome === 'plan' ? t('handleItButton.bubalyIsOnIt')
+      : data.outcome === 'clarification' ? t('handleItButton.bubalyHasAQuestionForYou')
+      : reply);
+    router.push(data.redirect);
   }, [busy, request, router, success, toastError, t]);
 
   return (

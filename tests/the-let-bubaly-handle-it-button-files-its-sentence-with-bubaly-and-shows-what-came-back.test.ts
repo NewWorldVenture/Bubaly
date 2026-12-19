@@ -1,8 +1,10 @@
 // components/modules/handle-it-button.tsx — HandleItButton, §51's
 // "[Let Bubaly handle it]". One button that files one sentence with Bubaly
 // through the same POST /api/ai/requests path Ask Bubaly uses, then shows what
-// came back: a plan opens its run page, a reply is said in a toast, a refusal
-// is said as an error. It is mounted on /dashboard/readiness (each horizon
+// came back: a plan opens its run page, a clarifying question opens the run
+// page it is answered on, a reply is said in a toast (and opens the page it
+// names, when it names one), a refusal is said as an error. It is mounted on
+// /dashboard/readiness (each horizon
 // card), /dashboard/family-operating-index (each suggestion Bubaly can take)
 // and /dashboard/family-cfo ("Explain this month").
 //
@@ -11,7 +13,7 @@
 // the router, the toast, the translations and the network (`fetch`).
 import { createElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOURCE_MESSAGES } from '@/lib/i18n/messages';
+import { SOURCE_MESSAGES, getRawMessages } from '@/lib/i18n/messages';
 import { translate } from '@/lib/i18n/translate';
 import { allByName, byName, click, nodes, render, settle, text, type Node } from './helpers/module-harness';
 import { resetHookSlots } from './helpers/hook-slots';
@@ -190,6 +192,47 @@ describe('the Let Bubaly handle it button', () => {
     expect(h.toasts.success).toEqual(['Bubaly had a look.']);
     expect(h.toasts.error).toEqual([]);
     expect(nav.pushed).toEqual([]);
+  });
+
+  it('CONTROL-9B1A8176AF88 a clarifying question opens the run page where it is answered, and says Bubaly has a question rather than that it is on it', async () => {
+    // What lib/ai/runs/intake.ts answers when the planner needs one more
+    // detail: a run parked on the question, and the page that run is on.
+    reply = { status: 202, body: { requestId: 'r5', runId: 'run-q', planId: null, outcome: 'clarification', summary: 'Which nights should I plan dinner for?', question: 'Which nights should I plan dinner for?', redirect: '/dashboard/concierge/runs/run-q' } };
+    let tree = one();
+    await click(byName(tree, DINNER_LABEL, 'button'));
+    expect(requests).toHaveLength(1);
+    expect(sentBody(0)).toEqual({ text: DINNER });
+    // The question is answered on its run page, so that is where the person
+    // is taken; a toast alone is gone in seconds and leaves the run parked.
+    expect(nav.pushed).toEqual(['/dashboard/concierge/runs/run-q']);
+    expect(h.toasts.success).toEqual([t('handleItButton.bubalyHasAQuestionForYou')]);
+    expect(h.toasts.success).toEqual(['Bubaly has a question for you.']);
+    // Nothing runs until the question is answered, so it does not claim work is under way.
+    expect(h.toasts.success).not.toContain('Bubaly is on it.');
+    expect(h.toasts.error).toEqual([]);
+    tree = one();
+    const after = onlyButton(tree);
+    expect(after.props.disabled).toBe(false);
+    expect(text(after)).toBe(DINNER_LABEL);
+  });
+
+  it('CONTROL-9B1A8176AF88 the question line is translated in every language Bubaly ships', () => {
+    const english = SOURCE_MESSAGES['handleItButton.bubalyHasAQuestionForYou'];
+    expect(english).toBe('Bubaly has a question for you.');
+    const translated = (['de-DE', 'es-ES', 'fr-FR', 'it-IT', 'nl-NL', 'pt-PT'] as const)
+      .map((locale) => getRawMessages(locale)['handleItButton.bubalyHasAQuestionForYou']);
+    expect(translated).toHaveLength(6);
+    expect(translated.every((line) => typeof line === 'string' && line.includes('Bubaly') && line !== english)).toBe(true);
+    expect(new Set(translated).size).toBe(6);
+  });
+
+  it('CONTROL-9B1A8176AF88 an answer that names a page says the answer and opens that page', async () => {
+    // Purchase advice answers with the approval it filed (lib/ai/planner/purchase-advice.ts).
+    reply = { status: 202, body: { requestId: 'r6', runId: null, planId: null, outcome: 'answer', summary: 'I asked a parent to approve the new blender.', redirect: '/dashboard/assistant/purchases/approval-3' } };
+    await click(byName(one(), DINNER_LABEL, 'button'));
+    expect(h.toasts.success).toEqual(['I asked a parent to approve the new blender.']);
+    expect(h.toasts.error).toEqual([]);
+    expect(nav.pushed).toEqual(['/dashboard/assistant/purchases/approval-3']);
   });
 
   it('CONTROL-9B1A8176AF88 a rate-limited request shows the route\u2019s error with how long to wait, and frees the button', async () => {

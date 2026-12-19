@@ -7944,6 +7944,7 @@
   "habitsModule.habitChanged": "Cette habitude a été modifiée. Actualisez la page et réessayez.",
   "habitsModule.niceCheckedInForToday": "Bravo ! Enregistré pour aujourd’hui 🔥",
   "habitsModule.startSmallOneHabitChecked": "Commencez petit — une habitude, cochée chaque jour, crée la routine.",
+  "handleItButton.bubalyHasAQuestionForYou": "Bubaly a une question pour vous.",
   "handleItButton.bubalyIsOnIt": "Bubaly s’en occupe.",
   "handledProof.aggregate30d": "{count} avec une date de fin enregistrée à partir d’il y a 30 jours",
   "handledProof.aggregateNote": "{count} exécutions d’automatisation marquées comme terminées ou partiellement terminées dans les foyers",

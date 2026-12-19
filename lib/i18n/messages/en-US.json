@@ -8127,6 +8127,7 @@
   "habitsModule.habitChanged": "This habit changed. Refresh and try again.",
   "habitsModule.niceCheckedInForToday": "Nice! Checked in for today 🔥",
   "habitsModule.startSmallOneHabitChecked": "Start small — one habit, checked in daily, builds the routine.",
+  "handleItButton.bubalyHasAQuestionForYou": "Bubaly has a question for you.",
   "handleItButton.bubalyIsOnIt": "Bubaly is on it.",
   "handledProof.aggregate30d": "{count} with recorded completion dates from 30 days ago onward",
   "handledProof.aggregateNote": "{count} automation runs marked complete or partly complete across households",
