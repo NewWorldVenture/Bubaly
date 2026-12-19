@@ -1,8 +1,8 @@
-// The inbound-email webhook's secret can arrive three ways. Two keep it out of
-// the request line: the x-inbound-secret header, and HTTP Basic credentials in
-// the webhook URL, which the provider sends as an Authorization header. The
-// third, ?key=, is kept for a provider that can do neither and is warned about
-// on every request that uses it (MAIN-F-E06 / audit C3-S5-08).
+// The inbound-email webhook's secret can arrive two ways, both outside the
+// request line: the x-inbound-secret header, and HTTP Basic credentials in the
+// webhook URL, which the provider sends as an Authorization header. A secret in
+// the query string (?key=) is refused: it is written to every access log along
+// the path (MAIN-F-E06 / audit C3-S5-08; security checklist item 14).
 //
 // A body with no bubaly recipient is acknowledged before any household read,
 // so an authorised request answers 200 without touching the database and an
@@ -93,7 +93,7 @@ describe('a request whose only credential is Basic reaches the route', () => {
   });
 });
 
-describe('the other two forms are unchanged', () => {
+describe('the header form is unchanged, and the query string is refused', () => {
   it('accepts the header without warning', async () => {
     const res = await post({ 'x-inbound-secret': SECRET });
     expect(res.status).toBe(200);
@@ -101,14 +101,13 @@ describe('the other two forms are unchanged', () => {
     expect(console.warn).not.toHaveBeenCalled();
   });
 
-  it('accepts the query form and warns once per request, naming both alternatives', async () => {
+  it('refuses the right secret when it arrives only in the query string', async () => {
     const res = await post({}, `${ROUTE}?key=${encodeURIComponent(SECRET)}`);
-    expect(res.status).toBe(200);
-    expect(console.warn).toHaveBeenCalledTimes(1);
-    expect(String(vi.mocked(console.warn).mock.calls[0][0])).toMatch(/x-inbound-secret header or to Basic credentials/);
+    expect(res.status).toBe(401);
+    expect(mocks.admin).not.toHaveBeenCalled();
   });
 
-  it('does not warn about the query string when a header or Basic credentials were presented', async () => {
+  it('ignores a query-string key when a header or Basic credentials were presented', async () => {
     expect((await post({ 'x-inbound-secret': SECRET }, `${ROUTE}?key=stale`)).status).toBe(200);
     expect((await post({ authorization: basic(`inbound:${SECRET}`) }, `${ROUTE}?key=stale`)).status).toBe(200);
     expect(console.warn).not.toHaveBeenCalled();

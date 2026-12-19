@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-  RetryableInboundError, addressesIn, authenticationResults, bubalyRecipients, contactCenterFields,
+  RetryableInboundError, addressesIn, bubalyRecipients, contactCenterFields, providerAuthentication,
   deliverResendInbound, parseForwards, type ResendInboundDeps, type ResendReceivedEmail,
 } from '@/lib/contact-center/resend-inbound';
-import { inboundAuthenticationFailed, inboundHeaderValues } from '@/lib/contact-center/inbound-mail';
+import { inboundHeaderValues, inboundSenderAuthentication } from '@/lib/contact-center/inbound-mail';
 
 // bubaly.com's mail arrives through Resend: every address at the domain, with
 // no mailbox created for any of them. These tests pin how one received message
@@ -57,11 +57,12 @@ describe('fields for the Contact Center route', () => {
     });
   });
 
-  it("drops the sender's own Authentication-Results and states Resend's verdict instead", () => {
+  it("drops the sender's own Authentication-Results and carries Resend's verdict instead", () => {
     const forged = contactCenterFields(email({ authentication: { spf: 'fail', dkim: 'fail', dmarc: 'fail' } }), 'smith@bubaly.com');
-    expect(inboundHeaderValues(forged, 'authentication-results')).toEqual(['resend.com; spf=fail; dkim=fail; dmarc=fail']);
-    expect(inboundAuthenticationFailed(forged)).toBe(true);
-    expect(inboundAuthenticationFailed(contactCenterFields(email(), 'smith@bubaly.com'))).toBe(false);
+    expect(inboundHeaderValues(forged, 'authentication-results')).toEqual([]);
+    expect(inboundSenderAuthentication(forged, String(forged.from))).toBe('fail');
+    const genuine = contactCenterFields(email(), 'smith@bubaly.com');
+    expect(inboundSenderAuthentication(genuine, String(genuine.from))).toBe('pass');
   });
 
   it('keeps other headers, so automatic mail is still never answered', () => {
@@ -73,9 +74,11 @@ describe('fields for the Contact Center route', () => {
     expect(contactCenterFields(email({ message_id: null }), 'smith@bubaly.com')['Message-Id']).toBe('<resend-em_fixture@bubaly.com>');
   });
 
-  it('writes no verdict when Resend gave none or an odd one', () => {
-    expect(authenticationResults(null)).toBeNull();
-    expect(authenticationResults({ spf: 'pass; dmarc=pass' })).toBeNull();
+  it('writes no verdict when Resend gave none or an odd one, so the sender is unverified', () => {
+    expect(providerAuthentication(null)).toBeNull();
+    expect(providerAuthentication({ spf: 'pass; dmarc=pass' })).toBeNull();
+    const none = contactCenterFields(email({ authentication: null }), 'smith@bubaly.com');
+    expect(inboundSenderAuthentication(none, String(none.from))).toBe('unverified');
   });
 });
 

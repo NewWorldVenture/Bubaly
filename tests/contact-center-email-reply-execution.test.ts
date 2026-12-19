@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { rateLimitHit } from './helpers/rate-limit-rpc';
 import { familyScopedEmailRef } from '@/lib/contact-center/server';
+import { PROVIDER_AUTHENTICATION_FIELD } from '@/lib/contact-center/inbound-mail';
 
 const mocks = vi.hoisted(() => ({
   admin: vi.fn(), sendEmail: vi.fn(), concierge: vi.fn(), translate: vi.fn(),
@@ -34,6 +35,8 @@ function request() {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-inbound-secret': 'synthetic-inbound-secret' },
     body: JSON.stringify({
       to: 'Ours <ours@bubaly.com>', from: SENDER, subject: 'Hello', text: 'A simple note.', messageId: 'reply-fixture',
+      // The receiving provider proved the sender; only a proven sender is answered.
+      [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', spf: 'pass', dkim: 'pass', dmarc: 'pass' },
     }),
   });
 }

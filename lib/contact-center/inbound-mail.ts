@@ -1,5 +1,5 @@
 // Pure decisions about an inbound email: is this mail automatic, did the
-// provider say its authentication failed, is there exactly ONE mailbox a
+// receiving side prove who sent it, is there exactly ONE mailbox a
 // courteous auto-reply may go back to, and what a message is classified as
 // when the concierge is withheld. No I/O, so the webhook can be driven in a
 // test and the rules read in one place. Tested in
@@ -137,6 +137,12 @@ function headerPairs(value: unknown): [string, string][] {
  * it: a top-level field (Mailgun, Cloudflare), a raw `headers` blob (SendGrid
  * Inbound Parse), a structured `Headers` list (Postmark) or Mailgun's
  * `message-headers` JSON. Empty when the header is absent everywhere.
+ *
+ * Every one of these can hold a header the SENDER wrote. That is fine for the
+ * checks below that only ever withhold a reply (Auto-Submitted, Precedence,
+ * List-Id, Reply-To on our own domain): a sender who writes them only gets
+ * less. It is never fine for anything that grants trust, which is why
+ * authentication is read by `inboundSenderAuthentication`, not here.
  */
 export function inboundHeaderValues(fields: InboundFields, name: string): string[] {
   const wanted = name.toLowerCase();
@@ -167,52 +173,121 @@ export function isAutomatedInbound(fields: InboundFields): boolean {
     .some((name) => inboundHeaderValues(fields, name).length > 0);
 }
 
-type AuthKind = 'spf' | 'dkim' | 'dmarc' | 'arc';
-const RESULT_WORD = /\b(pass|fail|softfail|hardfail|neutral|none|temperror|permerror|policy)\b/i;
+/**
+ * The field a trusted hand-off puts the RECEIVING provider's own verdict in
+ * (lib/contact-center/resend-inbound.ts writes Resend's `authentication`
+ * object here). It must be an object: a header the sender wrote reaches this
+ * route only as a string (a raw blob, a [name, value] pair or, for providers
+ * that map headers to form fields, a top-level string), so a string under this
+ * name is ignored.
+ */
+export const PROVIDER_AUTHENTICATION_FIELD = 'provider_authentication';
 
-function resultOf(value: string): string | null {
-  const match = RESULT_WORD.exec(value);
-  return match ? match[1].toLowerCase() : null;
+/**
+ * Whether the receiving side proved who the message is from.
+ *
+ *   - `pass`: DMARC passed, so the From domain itself was authenticated
+ *     (SPF or DKIM passed AND aligned with the From domain).
+ *   - `fail`: the receiving side said it failed.
+ *   - `unverified`: nobody we trust said anything conclusive. This includes an
+ *     SPF or DKIM pass without DMARC: those can pass for the sender's OWN domain
+ *     while From names someone else's, so they prove nothing about From.
+ */
+export type SenderAuthentication = 'pass' | 'fail' | 'unverified';
+
+export type SenderTrustOptions = {
+  /**
+   * authserv-ids (RFC 8601) whose Authentication-Results header is believed,
+   * and only when it is the TOP-MOST such header in the message: that is the
+   * one the receiving server added. Any lower one was already in the message
+   * when it arrived, so the sender may have written it. Empty by default: the
+   * production path (Resend) uses the structured verdict instead.
+   */
+  authservIds?: readonly string[];
+};
+
+/** INBOUND_TRUSTED_AUTHSERV_IDS, comma-separated, lowercased. */
+export function trustedAuthservIds(raw: string | null | undefined): string[] {
+  return (raw ?? '').split(',').map((id) => id.trim().toLowerCase()).filter((id) => /^[a-z0-9.-]+$/.test(id));
+}
+
+const VERDICT_WORD = /^[a-z_]+$/;
+
+function verdictOf(value: unknown): string | null {
+  return typeof value === 'string' && VERDICT_WORD.test(value.trim().toLowerCase()) ? value.trim().toLowerCase() : null;
+}
+
+/** The structured provider verdict, when a trusted hand-off supplied one. */
+function structuredVerdict(fields: InboundFields): SenderAuthentication | null {
+  const raw = fields[PROVIDER_AUTHENTICATION_FIELD];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const record = raw as Record<string, unknown>;
+  const dmarc = verdictOf(record.dmarc);
+  const spf = verdictOf(record.spf);
+  const dkim = verdictOf(record.dkim);
+  if (dmarc === 'pass') return 'pass';
+  if (dmarc === 'fail' || spf === 'fail' || dkim === 'fail') return 'fail';
+  return 'unverified';
+}
+
+/** Raw header pairs in message order (top-most first), from wherever the provider put them. */
+function rawHeaderPairs(fields: InboundFields): [string, string][] {
+  return ['headers', 'Headers', 'message-headers'].flatMap((key) => headerPairs(fields[key]));
 }
 
 /**
- * TRUE when the provider stated an authentication result and it was not a pass.
- *
- * Nothing stated is not a failure: a provider that sends no result cannot be
- * judged, and the reply still goes out (having the provider forward its
- * SPF/DKIM/DMARC verdict is the owner action beside this fix). When results are
- * present, DMARC decides if it is there (it already weighs SPF and DKIM against
- * the From domain); otherwise at least one of SPF or DKIM must have passed.
- * Field names cover SendGrid Inbound Parse (`SPF`, `dkim`), Mailgun
- * (`X-Mailgun-Spf`, `X-Mailgun-Dkim-Check-Result`) and the standard
- * `Authentication-Results` header any relay may add (RFC 8601).
+ * The verdict of the top-most Authentication-Results header, when its
+ * authserv-id is one we trust. Only the top-most counts: every header below it
+ * arrived with the message.
  */
-export function inboundAuthenticationFailed(fields: InboundFields): boolean {
-  const results: { kind: AuthKind; result: string }[] = [];
-  const add = (kind: AuthKind, values: string[]) => {
-    for (const value of values) {
-      // SendGrid's dkim field is `{@domain : pass}`, one entry per signature.
-      for (const part of value.split(/[{}]/)) {
-        const result = resultOf(part);
-        if (result) results.push({ kind, result });
-      }
+function topAuthenticationResults(fields: InboundFields, from: string | null, ids: readonly string[]): SenderAuthentication | null {
+  if (!ids.length) return null;
+  const top = rawHeaderPairs(fields).find(([name]) => name.trim().toLowerCase() === 'authentication-results');
+  if (!top) return null;
+  const value = top[1];
+  // authserv-id, optionally followed by a version number, before the first `;`.
+  const authserv = value.split(';')[0].trim().split(/\s+/)[0]?.toLowerCase() ?? '';
+  if (!ids.includes(authserv)) return null;
+  const dmarc = /\bdmarc\s*=\s*([a-z]+)([^;]*)/i.exec(value);
+  if (dmarc) {
+    const result = dmarc[1].toLowerCase();
+    if (result === 'pass') {
+      // A pass for some other domain than the From is no proof about From.
+      const headerFrom = /\bheader\.from\s*=\s*([^\s;]+)/i.exec(dmarc[2])?.[1]?.toLowerCase();
+      const mailbox = parseSingleMailbox(from);
+      if (headerFrom && (!mailbox || domainOf(mailbox) !== headerFrom.replace(/\.+$/, ''))) return 'unverified';
+      return 'pass';
     }
-  };
-  add('spf', inboundHeaderValues(fields, 'spf'));
-  add('spf', inboundHeaderValues(fields, 'x-mailgun-spf'));
-  add('dkim', inboundHeaderValues(fields, 'dkim'));
-  add('dkim', inboundHeaderValues(fields, 'x-mailgun-dkim-check-result'));
-  for (const header of inboundHeaderValues(fields, 'authentication-results')) {
-    for (const match of header.matchAll(/\b(spf|dkim|dmarc|arc)\s*=\s*([a-z]+)/gi)) {
-      results.push({ kind: match[1].toLowerCase() as AuthKind, result: match[2].toLowerCase() });
-    }
+    if (result === 'fail') return 'fail';
   }
-  if (results.length === 0) return false;
-  const dmarc = results.filter((r) => r.kind === 'dmarc');
-  if (dmarc.length) return !dmarc.some((r) => r.result === 'pass');
-  const aligned = results.filter((r) => r.kind === 'spf' || r.kind === 'dkim');
-  if (aligned.length) return !aligned.some((r) => r.result === 'pass');
-  return !results.some((r) => r.result === 'pass');
+  if (/\b(spf|dkim)\s*=\s*fail\b/i.test(value)) return 'fail';
+  return 'unverified';
+}
+
+/**
+ * What the RECEIVING side says about who sent this message.
+ *
+ * Only two sources are believed: the provider's structured verdict
+ * (PROVIDER_AUTHENTICATION_FIELD), and the top-most Authentication-Results
+ * header from a trusted authserv-id. Everything else that looks like a verdict
+ * (an Authentication-Results lower down, `Received-SPF`, `SPF`, `dkim`,
+ * `X-Mailgun-Spf` and the like, as a header or a top-level field) may have been
+ * written by the sender, so it is ignored. Nothing believed is `unverified`,
+ * never `pass`: this fails closed.
+ */
+export function inboundSenderAuthentication(fields: InboundFields, from: string | null, options: SenderTrustOptions = {}): SenderAuthentication {
+  return structuredVerdict(fields)
+    ?? topAuthenticationResults(fields, from, options.authservIds ?? [])
+    ?? 'unverified';
+}
+
+/**
+ * TRUE only when the receiving side proved the From domain AND From is exactly
+ * one mailbox. Anything that treats a sender as a known contact or acts on
+ * their behalf must check this first.
+ */
+export function inboundSenderVerified(fields: InboundFields, from: string | null, options: SenderTrustOptions = {}): boolean {
+  return parseSingleMailbox(from) !== null && inboundSenderAuthentication(fields, from, options) === 'pass';
 }
 
 // The same mailbox grammar lib/server/email.ts accepts for a sender domain,
@@ -280,7 +355,7 @@ export function isSystemMailbox(address: string): boolean {
   return /^(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?)(\+.*)?$/.test(local);
 }
 
-export type AutoReplyRefusal = 'no_sender' | 'automated' | 'authentication_failed' | 'not_one_mailbox' | 'own_address' | 'system_mailbox';
+export type AutoReplyRefusal = 'no_sender' | 'automated' | 'authentication_failed' | 'sender_unverified' | 'not_one_mailbox' | 'own_address' | 'system_mailbox';
 export type AutoReplyDecision = { ok: true; to: string } | { ok: false; reason: AutoReplyRefusal };
 
 /**
@@ -290,10 +365,17 @@ export type AutoReplyDecision = { ok: true; to: string } | { ok: false; reason: 
  * cheapest-first and each refusal names its rule, so the route can log why no
  * acknowledgement went out without logging the sender.
  */
-export function decideAutoReplyRecipient(fields: InboundFields, from: string | null, configuredSender: string): AutoReplyDecision {
+export function decideAutoReplyRecipient(
+  fields: InboundFields, from: string | null, configuredSender: string, options: SenderTrustOptions = {},
+): AutoReplyDecision {
   if (!from) return { ok: false, reason: 'no_sender' };
   if (isAutomatedInbound(fields)) return { ok: false, reason: 'automated' };
-  if (inboundAuthenticationFailed(fields)) return { ok: false, reason: 'authentication_failed' };
+  // Only a sender the receiving side proved is answered. A reply to an
+  // unproven From is backscatter from the family's own address to whoever the
+  // sender chose to name.
+  const authentication = inboundSenderAuthentication(fields, from, options);
+  if (authentication === 'fail') return { ok: false, reason: 'authentication_failed' };
+  if (authentication !== 'pass') return { ok: false, reason: 'sender_unverified' };
   const to = parseSingleMailbox(from);
   if (!to) return { ok: false, reason: 'not_one_mailbox' };
   // A Reply-To on our own domain, or at the product's own sender, is a loop

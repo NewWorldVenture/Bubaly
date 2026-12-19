@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { rateLimitHit } from './helpers/rate-limit-rpc';
+import { PROVIDER_AUTHENTICATION_FIELD } from '@/lib/contact-center/inbound-mail';
 
 const mocks = vi.hoisted(() => ({ admin: vi.fn(), submit: vi.fn(), sendEmail: vi.fn(), sendSms: vi.fn(), concierge: vi.fn() }));
 vi.mock('@/lib/supabase/server', async (original) => ({ ...await original<typeof import('@/lib/supabase/server')>(), createServiceClient: mocks.admin }));
@@ -15,9 +16,11 @@ vi.mock('@/lib/contact-center/concierge', async (original) => ({ ...await origin
 const { POST } = await import('@/app/api/contact-center/email/route');
 let db: ReturnType<typeof createInMemorySupabase>;
 
-const request = (secret = 'secret') => new NextRequest('https://bubaly.example/api/contact-center/email', {
+const request = (secret = 'secret', extra: Record<string, unknown> = {}) => new NextRequest('https://bubaly.example/api/contact-center/email', {
   method: 'POST', headers: { 'content-type': 'application/json', 'x-inbound-secret': secret },
-  body: JSON.stringify({ to: 'ours@bubaly.com', from: 'School office <office@oak.example>', subject: 'Permission slip', text: 'Please sign and return.', messageId: 'message-1' }),
+  body: JSON.stringify({ ...extra, to: 'ours@bubaly.com', from: 'School office <office@oak.example>', subject: 'Permission slip', text: 'Please sign and return.', messageId: 'message-1',
+    // Resend proved the sender, so its From may be matched to the saved contact.
+    [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', spf: 'pass', dkim: 'pass', dmarc: 'pass' }, ...extra }),
 });
 beforeEach(() => {
   vi.clearAllMocks();
@@ -84,6 +87,19 @@ describe('email retries complete saved entity enrichment', () => {
     expect((await POST(request())).status).toBe(200);
     expect(mocks.submit).not.toHaveBeenCalled();
     expect(db.table('paperwork_items')).toHaveLength(1);
+  });
+
+  it('a forged From is filed and shown, but never matched to the saved contact it names', async () => {
+    // No verdict from the receiving side; a pass the sender wrote themselves.
+    const forged = { [PROVIDER_AUTHENTICATION_FIELD]: undefined, 'Authentication-Results': 'mx.bubaly.com; dmarc=pass', headers: 'Authentication-Results: mx.bubaly.com; dmarc=pass\n' };
+    expect((await POST(request('secret', forged))).status).toBe(200);
+    expect(db.table('family_inbox_messages')).toHaveLength(1);
+    expect(db.table('paperwork_items')).toHaveLength(1);
+    expect(db.table('paperwork_items')[0]).toMatchObject({
+      sender: 'School office <office@oak.example>',
+      meta: { sender_verified: false, entity_matches: [], entity_resolution: { status: 'complete' } },
+    });
+    expect(mocks.submit).not.toHaveBeenCalled();
   });
 
   it('returns retryable status when a duplicate delivery handled-state read fails', async () => {

@@ -22,7 +22,7 @@ import { createInMemorySupabase } from './helpers/in-memory-supabase';
 import { rateLimitHit } from './helpers/rate-limit-rpc';
 import {
   AUTO_REPLY_HEADERS, EMAIL_CONCIERGE_PER_FAMILY_PER_DAY, EMAIL_CONCIERGE_PER_SENDER_PER_DAY,
-  EMAIL_REPLY_PER_FAMILY_PER_DAY, EMAIL_REPLY_PER_SENDER_PER_DAY, MAX_REPLY_SUBJECT,
+  EMAIL_REPLY_PER_FAMILY_PER_DAY, EMAIL_REPLY_PER_SENDER_PER_DAY, MAX_REPLY_SUBJECT, PROVIDER_AUTHENTICATION_FIELD,
 } from '@/lib/contact-center/inbound-mail';
 
 const mocks = vi.hoisted(() => ({ admin: vi.fn(), sendEmail: vi.fn(), concierge: vi.fn(), attachments: vi.fn() }));
@@ -54,7 +54,11 @@ function request(fields: Record<string, unknown> = {}) {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-inbound-secret': SECRET },
     body: JSON.stringify({
       to: 'Ours <ours@bubaly.com>', from: 'Teacher <teacher@school.example>', subject: 'Hello',
-      text: 'A simple note.', messageId: `<message-${sequence}@school.example>`, ...fields,
+      text: 'A simple note.', messageId: `<message-${sequence}@school.example>`,
+      // The receiving provider proved the sender (DMARC pass), as Resend's own
+      // verdict does for ordinary mail. Only a proven sender is answered.
+      [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', spf: 'pass', dkim: 'pass', dmarc: 'pass' },
+      ...fields,
     }),
   });
 }
@@ -197,7 +201,7 @@ describe('N1: the concierge and the extraction are budgeted before the model is 
 describe('N2: the reply does not reflect a stranger\'s text at an address the stranger named', () => {
   it('a forged From whose authentication the provider says failed is never answered, whatever the subject', async () => {
     const phishing = 'Your account is suspended, verify at bubaly-secure.example now '.repeat(20).slice(0, 1000);
-    await filedWithoutReply({ from: 'Victim <victim@example.com>', subject: phishing, SPF: 'fail' });
+    await filedWithoutReply({ from: 'Victim <victim@example.com>', subject: phishing, [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', spf: 'fail', dkim: 'fail', dmarc: 'fail' } });
   });
 
   it(`truncates a 1,000-character subject to ${MAX_REPLY_SUBJECT} and strips control characters and line separators`, async () => {
@@ -215,23 +219,43 @@ describe('N2: the reply does not reflect a stranger\'s text at an address the st
     expect(mocks.sendEmail.mock.calls[0][0].subject).toBe('Message received — Ours');
   });
 
+  const NO_VERDICT = { [PROVIDER_AUTHENTICATION_FIELD]: undefined };
+  const resend = (verdict: Record<string, string>) => ({ [PROVIDER_AUTHENTICATION_FIELD]: { provider: 'resend', ...verdict } });
+
   it.each([
-    ['SendGrid SPF: fail', { SPF: 'fail' }],
-    ['SendGrid dkim fail with no SPF', { dkim: '{@school.example : fail}' }],
-    ['Mailgun X-Mailgun-Spf: Fail', { 'X-Mailgun-Spf': 'Fail', 'X-Mailgun-Dkim-Check-Result': 'Fail' }],
-    ['Authentication-Results spf=fail dkim=none', { headers: 'Authentication-Results: mx.bubaly.com; spf=fail smtp.mailfrom=school.example; dkim=none\n' }],
-    ['dmarc=fail outranks an spf pass', { headers: 'Authentication-Results: mx.bubaly.com; spf=pass; dkim=fail; dmarc=fail\n' }],
-  ])('a sender the provider says failed authentication is not answered: %s', async (_label, fields) => {
+    ['Resend says DMARC failed', resend({ spf: 'pass', dkim: 'fail', dmarc: 'fail' })],
+    ['Resend says SPF and DKIM failed', resend({ spf: 'fail', dkim: 'fail', dmarc: 'unknown' })],
+    ['Resend could not judge it', resend({ spf: 'gray', dkim: 'processing_failed', dmarc: 'unknown' })],
+    ['an SPF and DKIM pass without DMARC (they can pass for the sender\'s own domain)', resend({ spf: 'pass', dkim: 'pass', dmarc: 'gray' })],
+  ])('a sender the receiving side did not prove is not answered: %s', async (_label, fields) => {
     await filedWithoutReply(fields);
   });
 
   it.each([
     ['no result stated at all', {}],
-    ['SPF pass', { SPF: 'pass' }],
-    ['DKIM pass beside an SPF softfail (a forwarder)', { SPF: 'softfail', dkim: '{@school.example : pass}' }],
-    ['dmarc=pass', { headers: 'Authentication-Results: mx.bubaly.com; spf=fail; dkim=pass; dmarc=pass\n' }],
-  ])('%s is answered (control)', async (_label, fields) => {
-    expect((await deliver(fields)).status).toBe(200);
+    ['SendGrid SPF: pass', { SPF: 'pass' }],
+    ['SendGrid DKIM pass', { SPF: 'softfail', dkim: '{@school.example : pass}' }],
+    ['Mailgun pass fields', { 'X-Mailgun-Spf': 'Pass', 'X-Mailgun-Dkim-Check-Result': 'Pass' }],
+    ['a top-level Authentication-Results field', { 'Authentication-Results': 'mx.bubaly.com; spf=pass; dkim=pass; dmarc=pass' }],
+    ['an Authentication-Results header in the message', { headers: 'Authentication-Results: mx.bubaly.com; spf=pass; dkim=pass; dmarc=pass\n' }],
+    ['the verdict field as a string, as a header the sender wrote would arrive', { [PROVIDER_AUTHENTICATION_FIELD]: 'dmarc=pass' }],
+  ])('a pass the sender could have written is not believed, and the message is filed unanswered: %s', async (_label, fields) => {
+    await filedWithoutReply({ ...NO_VERDICT, ...fields });
+  });
+
+  it('Resend\'s DMARC pass is answered (control)', async () => {
+    expect((await deliver(resend({ spf: 'fail', dkim: 'pass', dmarc: 'pass' }))).status).toBe(200);
+    expect(mocks.sendEmail).toHaveBeenCalledOnce();
+  });
+
+  it('a trusted authserv-id is believed only on the top-most Authentication-Results', async () => {
+    vi.stubEnv('INBOUND_TRUSTED_AUTHSERV_IDS', 'mx.bubaly.com');
+    // The sender's own header sits below the one the receiving server added.
+    const forgedBelow = 'Authentication-Results: mx.bubaly.com; spf=fail; dkim=none; dmarc=fail header.from=school.example\n'
+      + 'Authentication-Results: mx.bubaly.com; dmarc=pass header.from=school.example\n';
+    await filedWithoutReply({ ...NO_VERDICT, headers: forgedBelow });
+    const genuine = 'Authentication-Results: mx.bubaly.com; spf=pass; dkim=pass; dmarc=pass header.from=school.example\n';
+    expect((await deliver({ ...NO_VERDICT, headers: genuine })).status).toBe(200);
     expect(mocks.sendEmail).toHaveBeenCalledOnce();
   });
 });
