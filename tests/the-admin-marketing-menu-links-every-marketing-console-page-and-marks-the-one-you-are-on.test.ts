@@ -110,6 +110,16 @@ const looksCurrent = (link: Node) => String(link.props.className).includes('bg-b
 beforeEach(() => { resetHookSlots(h.hooks); });
 
 describe('the admin marketing menu', () => {
+  // The admin sidebar is a second navigation landmark on every console page, so
+  // a screen reader needs this one's name to tell the two apart.
+  it('is a navigation landmark named Marketing, from the catalogue', () => {
+    const { nav, links } = menu('/admin/marketing');
+    expect(nav.props['aria-label']).toBe('Marketing');
+    expect(readFileSync(`${CONSOLE}/marketing-subnav.tsx`, 'utf8')).toContain("aria-label={t('marketing.marketing')}");
+    // The landmark holds the whole menu.
+    expect(links).toHaveLength(44);
+  });
+
   it('CONTROL-85E9C52919B2 each chip is a link named for its console page, in its row, in menu order', () => {
     const { nav, links } = menu('/admin/marketing');
     expect(CHIPS).toHaveLength(44);
@@ -155,13 +165,7 @@ describe('the admin marketing menu', () => {
     expect(sections.filter((section) => !hrefs.includes(section))).toEqual([]);
   });
 
-  // Recurring is left out of this table and has its own case below: its address
-  // sits under the Social chip's, and what the Social chip shows there is
-  // recorded as a defect for this control rather than asserted either way.
-  const ALONE = CHIPS.filter(([, href]) => href !== RECURRING);
-
-  it.each(ALONE)('CONTROL-85E9C52919B2 the %s chip goes to %s and, once followed, is the only chip marked as the current page', (name, href) => {
-    expect(ALONE).toHaveLength(43);
+  it.each(CHIPS)('CONTROL-85E9C52919B2 the %s chip goes to %s and, once followed, is the only chip marked as the current page', (name, href) => {
     // Before following it the visitor is on a different console page.
     const elsewhere = href === '/admin/marketing/audit' ? '/admin/marketing/seo' : '/admin/marketing/audit';
     const before = menu(elsewhere);
@@ -187,7 +191,9 @@ describe('the admin marketing menu', () => {
     expect(String(left[0].props.className)).toContain('text-muted');
   });
 
-  it('CONTROL-85E9C52919B2 the Recurring chip goes to the recurring posts page and is marked as the current page there', () => {
+  // Recurring's address sits under Social's. Both chips were marked as the
+  // current page there, the way Bots and Drafts to review once would have been.
+  it('CONTROL-85E9C52919B2 the Recurring chip goes to the recurring posts page, where it is marked current and the Social chip above it is not', () => {
     const before = menu('/admin/marketing/audit');
     const chip = byName(before.nav, 'Recurring', 'a');
     expect(chip.props.href).toBe(RECURRING);
@@ -198,8 +204,22 @@ describe('the admin marketing menu', () => {
     const now = byName(after.nav, 'Recurring', 'a');
     expect(now.props['aria-current']).toBe('page');
     expect(looksCurrent(now)).toBe(true);
-    // Nothing outside the Channels row is marked on that page.
-    expect(names(current(after.links)).filter((name) => name !== 'Recurring' && name !== 'Social')).toEqual([]);
+    const social = byName(after.nav, 'Social', 'a');
+    expect(social.props.href).toBe('/admin/marketing/social');
+    expect(social.props['aria-current']).toBeUndefined();
+    expect(looksCurrent(social)).toBe(false);
+    expect(String(social.props.className)).toContain('bg-elevated/60 text-muted');
+    // One page, one current chip, to a screen reader and to the eye.
+    expect(names(current(after.links))).toEqual(['Recurring']);
+    expect(names(after.links.filter(looksCurrent))).toEqual(['Recurring']);
+  });
+
+  it('CONTROL-85E9C52919B2 on Drafts to review the Bots chip above it is not marked', () => {
+    const { links } = menu('/admin/marketing/bots/review');
+    expect(names(current(links))).toEqual(['Drafts to review']);
+    const bots = byName(links, 'Bots', 'a');
+    expect(bots.props['aria-current']).toBeUndefined();
+    expect(looksCurrent(bots)).toBe(false);
   });
 
   it('CONTROL-85E9C52919B2 on the Social page the Recurring chip under it is not marked', () => {
