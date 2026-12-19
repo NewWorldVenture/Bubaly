@@ -148,14 +148,18 @@ export function upcomingRides<T extends RideLike>(rides: T[], todayKey: string):
  * The driver a ride can count on. Removing a member is a soft delete
  * (REMOVED_MEMBER_PATCH: is_active = false), so `rides.driver_id`'s
  * `on delete set null` never fires and the ride keeps the id of someone who
- * is no longer in the family: that ride has no driver. `activeMemberIds` is
- * the family's active roster, or null when it is not known (not loaded, or
- * the read failed); then the stored driver stands, rather than every ride
- * being declared driverless.
+ * is no longer in the family: that ride has no driver.
+ *
+ * `removedMemberIds` holds only members the database has CONFIRMED inactive.
+ * Not being on the device's roster is not enough: that roster is a snapshot of
+ * the active members taken when the app loaded, and `family_members` is not
+ * realtime-published, so a member who joined since (and was then given a ride
+ * by another parent) is missing from it too. Treating them as removed showed
+ * their ride Unassigned and let any Edit clear them.
  */
-export function activeDriverId(driverId: string | null, activeMemberIds: ReadonlySet<string> | null): string | null {
+export function activeDriverId(driverId: string | null, removedMemberIds: ReadonlySet<string>): string | null {
   if (!driverId) return null;
-  return activeMemberIds === null || activeMemberIds.has(driverId) ? driverId : null;
+  return removedMemberIds.has(driverId) ? null : driverId;
 }
 
 /** Count of rides still needing a driver assigned (and not cancelled). */

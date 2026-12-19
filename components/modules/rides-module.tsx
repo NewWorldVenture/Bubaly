@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Car, Plus, Pencil, Trash2, MapPin, Clock, AlertTriangle, Users,
   CheckCircle2, UserX,
@@ -70,20 +70,49 @@ export function RidesModule() {
       .order('ride_date').order('pickup_time', { nullsFirst: false }).order('id').range(from, to), { max: 20_000 }),
   });
 
-  const memberName = (id: string | null) => members.find((m) => m.id === id)?.display_name ?? null;
-  // The family as it is now: the app's roster is the ACTIVE members, and an
-  // empty one has not loaded (a family always has its viewer). A ride whose
-  // driver has been removed has no driver (activeDriverId): it counts among
-  // the rides that need one, its card says Unassigned, and Edit offers it as
-  // needing a driver instead of quietly saving the removed member back.
-  const activeIds = useMemo(() => (members.length > 0 ? new Set(members.map((m) => m.id)) : null), [members]);
+  // A ride's driver the app's roster does not list is either a member who has
+  // been removed (a soft delete: is_active = false) or one who joined after the
+  // roster was loaded (`family_members` is not realtime-published, so the roster
+  // is the shell's snapshot). Only the database can tell them apart, so those
+  // drivers alone are read. A driver confirmed inactive has no ride to drive
+  // (activeDriverId): the ride counts among those needing one, its card says
+  // Unassigned, and Edit offers it as needing a driver instead of saving the
+  // removed member back. One who is active keeps the ride, named from that read.
+  // Until the read answers, or if it fails, the stored driver stands.
+  const rosterIds = useMemo(() => new Set(members.map((m) => m.id)), [members]);
+  const [driverRecords, setDriverRecords] = useState<ReadonlyMap<string, { active: boolean; name: string }>>(() => new Map());
+  const unknownDriverIds = useMemo(() => [...new Set((rides ?? [])
+    .map((r) => r.driver_id)
+    .filter((id): id is string => !!id && !rosterIds.has(id)))].sort(), [rides, rosterIds]);
+  const unknownKey = unknownDriverIds.join(',');
+  useEffect(() => {
+    const missing = unknownKey ? unknownKey.split(',').filter((id) => !driverRecords.has(id)) : [];
+    if (!familyId || missing.length === 0) return;
+    let live = true;
+    void createClient().from('family_members').select('id, display_name, is_active')
+      .eq('family_id', familyId).in('id', missing)
+      .then(({ data, error: readError }) => {
+        if (!live || readError || !data) return;
+        setDriverRecords((current) => {
+          const next = new Map(current);
+          for (const m of data as Array<{ id: string; display_name: string; is_active: boolean }>) {
+            next.set(m.id, { active: m.is_active, name: m.display_name });
+          }
+          return next;
+        });
+      });
+    return () => { live = false; };
+  }, [familyId, unknownKey, driverRecords]);
+  const removedIds = useMemo(() => new Set([...driverRecords].filter(([, m]) => !m.active).map(([id]) => id)), [driverRecords]);
+  const memberName = (id: string | null) => members.find((m) => m.id === id)?.display_name
+    ?? (id ? driverRecords.get(id)?.name : undefined) ?? null;
 
   const rideLikes = useMemo<RideLike[]>(() =>
     (rides ?? []).map((r) => ({
       id: r.id, title: r.title, ride_date: r.ride_date, pickup_time: r.pickup_time,
       dropoff_time: r.dropoff_time,
-      driver_id: activeDriverId(r.driver_id, activeIds), rider_ids: r.rider_ids, status: r.status,
-    })), [rides, activeIds]);
+      driver_id: activeDriverId(r.driver_id, removedIds), rider_ids: r.rider_ids, status: r.status,
+    })), [rides, removedIds]);
 
   // The FAMILY's today (TIME-003): which rides are upcoming, and a new ride's
   // default date, follow the family's calendar, not the phone's.
@@ -107,7 +136,7 @@ export function RidesModule() {
       pickup_time: r.pickup_time ? shortTime(r.pickup_time) : '',
       dropoff_time: r.dropoff_time ? shortTime(r.dropoff_time) : '',
       pickup_location: r.pickup_location ?? '', dropoff_location: r.dropoff_location ?? '',
-      driver_id: activeDriverId(r.driver_id, activeIds) ?? '', rider_ids: r.rider_ids ?? [], status: r.status, notes: r.notes ?? '',
+      driver_id: activeDriverId(r.driver_id, removedIds) ?? '', rider_ids: r.rider_ids ?? [], status: r.status, notes: r.notes ?? '',
     });
     setModalOpen(true);
   }
@@ -237,7 +266,7 @@ export function RidesModule() {
               <div className="space-y-2.5">
                 {dayRides.map((rl) => {
                   const r = rideById.get(rl.id)!;
-                  const driverId = activeDriverId(r.driver_id, activeIds);
+                  const driverId = activeDriverId(r.driver_id, removedIds);
                   const conflicted = conflicts.has(r.id);
                   return (
                     <div key={r.id} className={cn('rounded-2xl border p-4', conflicted ? 'border-amber-500/40 bg-amber-500/[0.03]' : 'border-border bg-surface/50')}>

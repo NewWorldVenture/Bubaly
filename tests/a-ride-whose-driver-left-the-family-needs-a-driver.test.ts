@@ -17,6 +17,15 @@ import { activeDriverId } from '@/lib/rides/schedule';
 // driving it and the family was not told. Edit made it worse: the driver
 // picker showed "Needs a driver" (no option matched the stored id) while the
 // form still held the removed member's id, and Save wrote it back.
+//
+// Review of #1164 (comment 6778947964): "not on the device's roster" is not
+// "removed". The roster is a snapshot of the ACTIVE members taken when the app
+// shell loaded, and `family_members` is not realtime-published, so a member who
+// joined since, then was given a ride by another parent, is missing from it too.
+// Such a ride read Unassigned and any Edit wrote `driver_id: null`. The module
+// now reads the drivers its roster does not list, and only a driver the
+// database confirms inactive has left; until that read answers, or if it
+// fails, the stored driver stands.
 
 const h = await vi.hoisted(async () => (await import('./helpers/module-state')).createModuleState());
 
@@ -42,6 +51,8 @@ const ADA = { id: 'member-ada', display_name: 'Ada', role: 'parent', is_active: 
 const BEN = { id: 'member-ben', display_name: 'Ben', role: 'child', is_active: true, color: null, birthday: null };
 // Sam was the grandparent who drove on Tuesdays, and has been removed.
 const SAM_REMOVED = 'member-sam';
+// Cara joined after this device loaded its roster, and drives piano.
+const CARA = { id: 'member-cara', display_name: 'Cara', role: 'adult', is_active: true, color: null, birthday: null };
 let db: ReturnType<typeof createInMemorySupabase>;
 
 const ride = (id: string, title: string, pickup: string, driver: string | null) => ({
@@ -65,6 +76,10 @@ beforeEach(() => {
   h.app.family = { id: FAMILY, name: 'Fixture family', timezone: 'America/Los_Angeles' };
   (h.app as Record<string, unknown>).role = 'parent';
   vi.spyOn(console, 'error').mockImplementation(() => {});
+  db.seed('family_members', [
+    { ...ADA, family_id: FAMILY }, { ...BEN, family_id: FAMILY }, { ...CARA, family_id: FAMILY },
+    { id: SAM_REMOVED, family_id: FAMILY, display_name: 'Sam', role: 'adult', is_active: false, color: null, birthday: null },
+  ]);
   db.seed('rides', [
     ride('soccer', 'Soccer pickup', '08:00:00', SAM_REMOVED),
     ride('swim', 'Swim drop-off', '09:00:00', ADA.id),
@@ -73,6 +88,8 @@ beforeEach(() => {
 afterEach(async () => { await settle(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 const screen = () => render(h.hooks, createElement(RidesModule));
+/** Render, let the read of the drivers the roster does not list answer, render again. */
+async function settled() { screen(); await settle(); return screen(); }
 /** The card of the ride titled `title`: the innermost rounded card that names it. */
 function card(tree: ReactNode, title: string) {
   const cards = nodes(tree).filter((n) => typeof n.props.className === 'string'
@@ -82,13 +99,13 @@ function card(tree: ReactNode, title: string) {
 }
 
 describe('a ride whose driver has left the family', () => {
-  it('is counted among the rides that need a driver', () => {
-    const tree = screen();
+  it('is counted among the rides that need a driver', async () => {
+    const tree = await settled();
     expect(has(tree, '1 ride needs a driver')).toBe(true);
   });
 
-  it('says Unassigned on its card, while a ride with a driver in the family names them', () => {
-    const tree = screen();
+  it('says Unassigned on its card, while a ride with a driver in the family names them', async () => {
+    const tree = await settled();
     expect(has(card(tree, 'Soccer pickup'), 'Unassigned')).toBe(true);
     expect(has(card(tree, 'Swim drop-off'), 'Unassigned')).toBe(false);
     expect(has(card(tree, 'Swim drop-off'), 'Ada')).toBe(true);
@@ -96,7 +113,7 @@ describe('a ride whose driver has left the family', () => {
 
   it('opens in Edit as needing a driver, and saving does not write the removed member back', async () => {
     // The first Edit is the 08:00 soccer pickup.
-    await click(allByName(screen(), 'Edit')[0]);
+    await click(allByName(await settled(), 'Edit')[0]);
     const tree = screen();
     const picker = nodes(form(tree).props.children as ReactNode)
       .find((n) => n.type === 'select' && nodes(n.props.children as ReactNode).some((o) => o.type === 'option' && text(o) === 'Needs a driver'));
@@ -108,22 +125,51 @@ describe('a ride whose driver has left the family', () => {
     expect(db.table('rides').find((row) => row.id === 'swim')?.driver_id).toBe(ADA.id);
   });
 
-  it('is not guessed at when the roster has not loaded: the stored driver stands', () => {
-    h.app.members = [];
+  it('is not guessed at before the database answers: the stored driver stands', () => {
     const tree = screen();
+    expect(has(tree, 'need a driver')).toBe(false);
+    expect(has(tree, 'needs a driver')).toBe(false);
+  });
+
+  it('is not guessed at when the database cannot answer: the stored driver stands', async () => {
+    h.fault = (table) => (table === 'family_members' ? { message: 'Synthetic roster read refused' } : null);
+    const tree = await settled();
     expect(has(tree, 'need a driver')).toBe(false);
     expect(has(tree, 'needs a driver')).toBe(false);
   });
 });
 
-describe('activeDriverId', () => {
-  const roster = new Set([ADA.id, BEN.id]);
-  it('keeps a driver who is in the family, and drops one who is not', () => {
-    expect(activeDriverId(ADA.id, roster)).toBe(ADA.id);
-    expect(activeDriverId(SAM_REMOVED, roster)).toBeNull();
-    expect(activeDriverId(null, roster)).toBeNull();
+describe('a ride whose driver joined after this device loaded its roster', () => {
+  beforeEach(() => {
+    db.seed('rides', [ride('piano', 'Piano lesson', '10:00:00', CARA.id)]);
   });
-  it('keeps the stored driver when the roster is unknown', () => {
-    expect(activeDriverId(SAM_REMOVED, null)).toBe(SAM_REMOVED);
+
+  it('keeps its driver, named, and is not counted as needing one', async () => {
+    const tree = await settled();
+    expect(has(card(tree, 'Piano lesson'), 'Unassigned')).toBe(false);
+    expect(has(card(tree, 'Piano lesson'), 'Cara')).toBe(true);
+    // Only Sam's ride needs a driver.
+    expect(has(tree, '1 ride needs a driver')).toBe(true);
+  });
+
+  it('keeps its driver through an Edit of something else', async () => {
+    // The third Edit is the 10:00 piano lesson.
+    await click(allByName(await settled(), 'Edit')[2]);
+    await submit(form(screen()));
+    expect(h.toasts.error).toEqual([]);
+    expect(db.table('rides').find((row) => row.id === 'piano')?.driver_id).toBe(CARA.id);
+  });
+});
+
+describe('activeDriverId', () => {
+  const removed = new Set([SAM_REMOVED]);
+  it('drops only a driver confirmed removed', () => {
+    expect(activeDriverId(SAM_REMOVED, removed)).toBeNull();
+    expect(activeDriverId(ADA.id, removed)).toBe(ADA.id);
+    expect(activeDriverId(null, removed)).toBeNull();
+  });
+  it('keeps a driver the roster does not list but nobody confirmed removed', () => {
+    expect(activeDriverId(CARA.id, removed)).toBe(CARA.id);
+    expect(activeDriverId(SAM_REMOVED, new Set())).toBe(SAM_REMOVED);
   });
 });
