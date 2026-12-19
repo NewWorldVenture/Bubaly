@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Circle, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Circle, Import, Sparkles } from 'lucide-react';
 import { requireUserContext } from '@/lib/supabase/auth';
 import { createServiceClient } from '@/lib/supabase/server';
 import { PageHeader } from '@/components/app/page-header';
@@ -10,6 +10,7 @@ import { CompleteSetupForm } from '@/components/onboarding/complete-setup';
 import { getTranslations } from '@/lib/i18n/server';
 import { ErrorState } from '@/components/ui/states';
 import { isManager } from '@/lib/constants/roles';
+import { MIGRATE_FROM_ONBOARDING } from '@/lib/onboarding/flow';
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations())('completeSetupCopy.title') };
@@ -127,6 +128,18 @@ export default async function CompleteSetupPage() {
                 ))}
               </ul>
             )}
+          </SectionCard>
+
+          {/* The wizard's "Coming from another app?" entry, for a family that
+              finished later: the same importer, reached from here. */}
+          <SectionCard title={t('onboardingCopy.comingFromAnotherApp')}>
+            <p className="text-xs text-muted">{t('dashboardSetup.bringItAcross')}</p>
+            <Link href={MIGRATE_FROM_ONBOARDING}
+              className="mt-3 flex min-h-11 items-center gap-2 rounded-xl border border-border bg-bg/40 px-3 py-2.5 text-sm font-medium transition hover:border-brand/40">
+              <Import className="h-4 w-4 shrink-0 text-brand-text" />
+              <span className="flex-1">{t('onboardingCopy.bringMyThingsOver')}</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted" />
+            </Link>
           </SectionCard>
         </div>
 

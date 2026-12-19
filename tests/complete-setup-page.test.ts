@@ -46,8 +46,10 @@ describe('existing-family setup page localization boundary', () => {
     const tree = await CompleteSetupPage(); const html = renderToStaticMarkup(tree);
     expect(html).toContain(t('completeSetupCopy.headlineNeedsSetup')); expect(html).toContain(t('completeSetupCopy.missingQuestionnaire'));
     expect(html).toContain(t('onboardingCopy.aboutTitle'));
+    // The missing pieces in order, then the importer entry for a family coming from another app.
     const links = nodes(tree).filter(node => node.props.href);
-    expect(links.map(node => node.props.href)).toEqual(result.missing.map(piece => piece.href));
+    expect(links.map(node => node.props.href)).toEqual([...result.missing.map(piece => piece.href), '/dashboard/migrate?from=onboarding']);
+    expect(html).toContain(t('onboardingCopy.comingFromAnotherApp'));
     const form = nodes(tree).find(node => node.type === CompleteSetupForm)!;
     expect(form.props).toEqual({ familyId, initial: { adults: 2, children: 2, childAges: [8, 12], goals: ['calendar', 'budget'], referralSource: 'search' } });
     expect(state.eq).toHaveBeenCalledExactlyOnceWith('family_id', familyId); expect(result).toEqual(before);

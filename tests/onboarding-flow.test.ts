@@ -10,20 +10,20 @@ import { buildOutcomePlan, pickFirstThing } from '@/lib/outcomes/launcher';
 
 describe('step navigation', () => {
   it('advances and clamps at the terminal step', () => {
-    expect(nextStep('profile')).toBe('family');
+    expect(nextStep('profile')).toBe('value');
     expect(nextStep('pin')).toBe('done');
     expect(nextStep('done')).toBe('done'); // clamp
   });
 
   it('goes back and clamps at the first step', () => {
-    expect(prevStep('family')).toBe('profile');
+    expect(prevStep('value')).toBe('profile');
     expect(prevStep('profile')).toBe('profile'); // clamp
   });
 
-  it('puts the value step right after family (value-first sequencing)', () => {
-    expect(nextStep('family')).toBe('value');
+  it('puts the value step right after the first screen (value-first sequencing)', () => {
+    expect(nextStep('profile')).toBe('value');
     expect(nextStep('value')).toBe('about');
-    expect(prevStep('value')).toBe('family');
+    expect(prevStep('value')).toBe('profile');
     // The value payoff comes BEFORE the deferrable configure steps.
     expect(at(ONBOARDING_FLOW, 'value')).toBeLessThan(at(ONBOARDING_FLOW, 'members'));
     expect(at(ONBOARDING_FLOW, 'value')).toBeLessThan(at(ONBOARDING_FLOW, 'pin'));
@@ -31,7 +31,7 @@ describe('step navigation', () => {
 
   it('knows the first and last form steps', () => {
     expect(isFirstStep('profile')).toBe(true);
-    expect(isFirstStep('family')).toBe(false);
+    expect(isFirstStep('value')).toBe(false);
     expect(isLastFormStep('pin')).toBe(true);
     expect(isLastFormStep('about')).toBe(false);
   });
@@ -54,6 +54,11 @@ describe('suggestFamilyName', () => {
     expect(suggestFamilyName('Jordan')).toBe('The Jordan Family');
     expect(suggestFamilyName('  Alex Smith ')).toBe('The Alex Family'); // first token only
   });
+  it('prefers the last name from sign-up when there is one', () => {
+    expect(suggestFamilyName('Jordan', 'Smoke')).toBe('The Smoke Family');
+    expect(suggestFamilyName('Ana', ' de la  Cruz ')).toBe('The de la Cruz Family');
+    expect(suggestFamilyName('Jordan', '  ')).toBe('The Jordan Family');
+  });
   it('returns empty for a blank name', () => {
     expect(suggestFamilyName('')).toBe('');
     expect(suggestFamilyName('   ')).toBe('');
@@ -61,13 +66,11 @@ describe('suggestFamilyName', () => {
 });
 
 describe('canAdvance', () => {
-  it('requires a name on the profile step', () => {
+  it('requires a name and a family name (>=2 chars) on the first screen', () => {
     expect(canAdvance('profile', emptyDraft())).toBe(false);
-    expect(canAdvance('profile', emptyDraft({ name: 'Jordan' }))).toBe(true);
-  });
-  it('requires a family name (>=2 chars) on the family step', () => {
-    expect(canAdvance('family', emptyDraft({ familyName: 'A' }))).toBe(false);
-    expect(canAdvance('family', emptyDraft({ familyName: 'The Kim Family' }))).toBe(true);
+    expect(canAdvance('profile', emptyDraft({ name: 'Jordan' }))).toBe(false);
+    expect(canAdvance('profile', emptyDraft({ name: 'Jordan', familyName: 'A' }))).toBe(false);
+    expect(canAdvance('profile', emptyDraft({ name: 'Jordan', familyName: 'The Kim Family' }))).toBe(true);
   });
   it('never blocks the optional value/about/members steps', () => {
     expect(canAdvance('value', emptyDraft())).toBe(true); // importing is optional

@@ -13,6 +13,7 @@ import { requireUserContext } from '@/lib/supabase/auth';
 import { createServer, createServiceClient } from '@/lib/supabase/server';
 import { settle, settleAll } from '@/lib/supabase/settle';
 import { getOnboardingProgress, resolveCompleteness } from '@/lib/server/onboarding-progress';
+import { offersFinishSetup } from '@/lib/onboarding/finish-later';
 import { isManager } from '@/lib/constants/roles';
 import { readsHouseholdMoney } from '@/lib/finance/household-money';
 import { periodWindow } from '@/lib/finance/budget-periods';
@@ -545,7 +546,9 @@ async function HomePage({ searchParams }: Partial<HomePageProps> = {}) {
     try {
       const adminClient = createServiceClient();
       const progress = await getOnboardingProgress(adminClient, ctx.user.id);
-      if (progress?.status !== 'completed') {
+      // A family that left onboarding with "Finish later" is 'completed' with
+      // pieces still open, so a recent finish qualifies too (lib/onboarding/finish-later).
+      if (offersFinishSetup(progress, now)) {
         const { result } = await resolveCompleteness(adminClient, ctx.user.id, familyId);
         if (!result.isComplete) setupNudge = { score: result.score, headline: result.headline };
       }

@@ -33,9 +33,12 @@ export function BotLedOnboarding({ children, initialContinue = false }: { childr
     <p className="mt-3 text-muted">{t('botSetup.privateBot')}</p>
     <p className="mt-5" role="status">{state === 'pending' ? t('botSetup.settingUp') : state === 'ready' ? t('botSetup.ready') : t('botSetup.unconfirmed')}</p>
     {state === 'retry' && <button className="mt-5 min-h-11 rounded-lg bg-brand px-5 text-brand-fg" onClick={() => void provision()}>{t('botSetup.retry')}</button>}
-    {state === 'ready' && <div className="mt-5 flex flex-wrap gap-4">
-      <Link className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-brand-fg" href="/bot-studio?returnTo=onboarding">{t('botSetup.openStudio')}</Link>
+    {/* Setting up the family never waits on the bot: the runtime keeps
+        provisioning while the parent fills in the first screen, and Continue
+        setup is offered from the start. Only the studio needs a ready bot. */}
+    <div className="mt-5 flex flex-wrap gap-4">
+      {state === 'ready' && <Link className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 text-brand-fg" href="/bot-studio?returnTo=onboarding">{t('botSetup.openStudio')}</Link>}
       <button className="min-h-11 px-3 underline" onClick={() => setContinueSetup(true)}>{t('botSetup.continueSetup')}</button>
-    </div>}
+    </div>
   </section>;
 }

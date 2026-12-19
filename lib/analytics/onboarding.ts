@@ -6,10 +6,16 @@
 
 export type OnboardingPhase = 'started' | 'step' | 'completed' | 'abandoned';
 
-/** The canonical onboarding steps, in order (extend as the wizard changes). */
+/**
+ * The canonical onboarding steps, in order (extend as the wizard changes).
+ * The family name now shares the first screen with your name, so `family` is
+ * no longer a step a run reaches. A run that taps "Finish later" goes from the
+ * screen it was on straight to `done`, so the optional steps after it show as
+ * not reached while `done` still counts it as completed; the tap itself is
+ * recorded as step `finish_later` with `meta.from` naming that screen.
+ */
 export const ONBOARDING_STEPS: { key: string; label: string }[] = [
-  { key: 'profile', label: 'Profile' },
-  { key: 'family', label: 'Family name' },
+  { key: 'profile', label: 'You and your family' },
   { key: 'value', label: 'See your week (calendar)' },
   { key: 'about', label: 'About your family' },
   { key: 'members', label: 'Add members' },

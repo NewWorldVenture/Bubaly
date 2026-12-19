@@ -10,25 +10,58 @@ import type { DraftMember } from './draft';
 import type { BriefEvent } from './first-brief';
 import { normalizeAge } from './pin';
 
-export type OnboardingStep = 'profile' | 'family' | 'value' | 'about' | 'members' | 'pin' | 'done';
+export type OnboardingStep = 'profile' | 'value' | 'about' | 'members' | 'pin' | 'done';
 
 /**
  * Every step, in order. `done` is the terminal celebration (not a form).
  *
- * VALUE-FIRST (T1): after the two things we truly need (your name + a family
- * name), the `value` step imports the family's existing calendar and shows an
- * instant "here's your day/week" payoff — BEFORE we ask them to configure
- * household details, add members, or set a PIN. Everything after `value` is
- * optional/deferrable, so a new family feels the product working on day one.
+ * ONE REQUIRED SCREEN: the only things we truly need (your name and a family
+ * name) share the first screen, both filled in for you from sign-up (the family
+ * name from your last name, the time zone from the browser). Photo, age and
+ * colour sit behind an optional toggle on that screen. It used to be two
+ * screens (profile, then family); `family` is no longer a step.
+ *
+ * VALUE-FIRST (T1): the `value` step then imports the family's existing
+ * calendar and shows an instant "here's your day/week" payoff — BEFORE we ask
+ * them to configure household details, add members, or set a PIN. Every step
+ * after `profile` is optional, and each one offers "Finish later", which saves
+ * the family straight away; the rest stays reachable from /dashboard/setup.
  */
-export const ONBOARDING_FLOW: OnboardingStep[] = ['profile', 'family', 'value', 'about', 'members', 'pin', 'done'];
+export const ONBOARDING_FLOW: OnboardingStep[] = ['profile', 'value', 'about', 'members', 'pin', 'done'];
+
+/** The steps a family must pass to finish: just the first screen. */
+export const REQUIRED_STEPS: OnboardingStep[] = ['profile'];
+
+/** Steps a family may skip one at a time, or leave all at once with "Finish later". */
+export const OPTIONAL_STEPS: OnboardingStep[] = ['value', 'about', 'members', 'pin'];
+
+export function isOptionalStep(step: OnboardingStep): boolean {
+  return OPTIONAL_STEPS.includes(step);
+}
+
+/**
+ * Whether "Finish later" can save the family from `step` right now: on any form
+ * step, once the one required screen is satisfied. Everything not filled in yet
+ * is left to /dashboard/setup.
+ */
+export function canFinishLater(step: OnboardingStep, draft: OnboardingDraft): boolean {
+  return step !== 'done' && canAdvance('profile', draft);
+}
+
+/** The onboarding_events step a "Finish later" tap is recorded under (phase 'step'). */
+export const FINISH_LATER_EVENT = 'finish_later';
+
+/** Where a family coming from another app lands once their family is saved. */
+export const MIGRATE_FROM_ONBOARDING = '/dashboard/migrate?from=onboarding';
+
+/** Where a family that finished later picks setup up again. */
+export const FINISH_SETUP_HREF = '/dashboard/setup';
 
 /** Steps that count toward the progress bar (everything before the celebration). */
 export const PROGRESS_STEPS: OnboardingStep[] = ONBOARDING_FLOW.filter((s) => s !== 'done');
 
 export const STEP_META: Record<OnboardingStep, { title: string; subtitle: string }> = {
-  profile: { title: 'Create your profile', subtitle: 'A name and a look — this is you inside Bubaly.' },
-  family: { title: 'Name your family', subtitle: 'Your shared space where everything comes together.' },
+  profile: { title: 'You and your family', subtitle: 'We filled in what we could. Check it and you are ready.' },
   value: { title: 'See your week come together', subtitle: 'Bring in your calendar and Bubaly builds your first day instantly.' },
   about: { title: 'About your family', subtitle: 'A few details so Bubaly fits how your family runs.' },
   members: { title: 'Add your family', subtitle: 'Add people now or invite them by email — you can always do this later.' },
@@ -73,8 +106,14 @@ export function stepCounter(step: OnboardingStep): { current: number; total: num
   return { current: i < 0 ? total : i + 1, total };
 }
 
-/** Suggest a family name from the account holder's first name ("Jordan" → "The Jordan Family"). */
-export function suggestFamilyName(firstName: string): string {
+/**
+ * Suggest a family name. The last name from sign-up comes first ("Jordan",
+ * "Smoke" → "The Smoke Family"), because that is what most households call
+ * themselves; without one, the first name ("Jordan" → "The Jordan Family").
+ */
+export function suggestFamilyName(firstName: string, lastName = ''): string {
+  const last = (lastName ?? '').trim().replace(/\s+/g, ' ');
+  if (last) return `The ${last} Family`;
   const name = (firstName ?? '').trim().split(/\s+/)[0] ?? '';
   if (!name) return '';
   return `The ${name} Family`;
@@ -126,15 +165,14 @@ export function emptyDraft(overrides: Partial<OnboardingDraft> = {}): Onboarding
 }
 
 /**
- * Whether the user may leave `step` given the current draft. Only the two steps
- * with a hard requirement gate: `profile` needs a name, `family` needs a family
- * name (≥2 chars). `about`/`members` are always skippable, and `pin` is optional
- * (an empty PIN is fine; a partial/mismatched one is not).
+ * Whether the user may leave `step` given the current draft. Only the first
+ * screen has a hard requirement: a name and a family name (≥2 chars), both
+ * usually pre-filled. `about`/`members` are always skippable, and `pin` is
+ * optional (an empty PIN is fine; a partial/mismatched one is not).
  */
 export function canAdvance(step: OnboardingStep, draft: OnboardingDraft): boolean {
   switch (step) {
-    case 'profile': return draft.name.trim().length >= 1;
-    case 'family': return draft.familyName.trim().length >= 2;
+    case 'profile': return draft.name.trim().length >= 1 && draft.familyName.trim().length >= 2;
     case 'value': return true;   // importing is optional — you can always skip
     case 'about': return true;
     case 'members': return true;
@@ -179,7 +217,9 @@ export function parseDraftState(raw: string | null | undefined): PersistedDraftS
   try {
     const o = JSON.parse(raw) as Record<string, unknown>;
     if (!o || o.v !== 1 || typeof o.draft !== 'object' || o.draft === null) return null;
-    const step = o.step as OnboardingStep;
+    // A draft saved on the retired `family` screen resumes on the first screen,
+    // which now holds the family name.
+    const step = (o.step === 'family' ? 'profile' : o.step) as OnboardingStep;
     if (!ONBOARDING_FLOW.includes(step) || step === 'done') return null; // never resume onto the celebration
     const d = o.draft as Partial<OnboardingDraft>;
     const draft: OnboardingDraft = {
@@ -237,7 +277,7 @@ export function buildFinalizePayload(draft: OnboardingDraft): FinalizePayload {
     .filter((n) => Number.isFinite(n) && n >= 1 && n <= 21);
   return {
     profile: { firstName, lastName: draft.lastName.trim(), phone: '', email: '', avatarUrl: draft.avatarUrl || undefined },
-    family: { name: draft.familyName.trim() || suggestFamilyName(firstName), timezone: draft.timezone || 'UTC' },
+    family: { name: draft.familyName.trim() || suggestFamilyName(firstName, draft.lastName), timezone: draft.timezone || 'UTC' },
     details: {
       householdAdults: Math.max(0, draft.adults),
       householdChildren: Math.max(0, draft.children),

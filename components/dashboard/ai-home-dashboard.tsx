@@ -35,6 +35,8 @@ import {
 import { listPending } from '@/lib/services/approvals';
 import { addDaysToDayKey, dayKeyInTz, scopeFromUserContext, zonedDayBoundsMs } from '@/lib/services/scope';
 import { Heart } from 'lucide-react';
+import { loadFinishSetupNudge } from '@/lib/server/finish-setup-nudge';
+import { FINISH_SETUP_HREF } from '@/lib/onboarding/flow';
 import { upcomingRelationship, formatCountdown, milestoneLabel, type RelKind } from '@/lib/relationship/dates';
 import { reminderAttention } from '@/lib/dashboard/reminder-attention';
 import { mergeUpcoming } from '@/lib/dashboard/upcoming';
@@ -558,6 +560,11 @@ export async function AiHomeDashboard({ ctx }: { ctx: UserContext }) {
     }
   } catch { /* daily_insights not migrated yet — skip the hero */ }
 
+  // The way back into setup for a parent who left onboarding with "Finish
+  // later" (or skipped it): shown to managers while something is still left,
+  // for their first weeks. Any read that does not answer shows no card.
+  const setupNudge = manager ? await loadFinishSetupNudge(ctx.user.id, familyId, now) : null;
+
   return (
     <div className="space-y-6 pb-32">
       {/* Greeting header */}
@@ -573,6 +580,19 @@ export async function AiHomeDashboard({ ctx }: { ctx: UserContext }) {
 
       {/* §16: one natural-language entry — a request becomes a run with a page. */}
       <AskBubaly variant="hero" />
+
+      {setupNudge && (
+        <Link href={FINISH_SETUP_HREF}
+          className="flex items-center gap-3 rounded-2xl border border-brand/30 bg-brand/5 px-4 py-3 transition hover:border-brand/50 hover:bg-brand/10">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand-text"><Rocket className="h-5 w-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold">{t('dashboardSetup.finishSettingUp')}</span>
+            <span className="block text-xs text-muted">{t('dashboardSetup.finishSettingUpBody')}</span>
+          </span>
+          <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-xs font-bold tabular-nums text-brand-text">{t('dashboardSetup.scoreSetUp', { score: setupNudge.score })}</span>
+          <ArrowRight className="h-4 w-4 shrink-0 text-muted" />
+        </Link>
+      )}
 
       {/* T4: the one proactive insight of the day, above the fold */}
       {insightRow && <InsightHero insight={insightRow} />}

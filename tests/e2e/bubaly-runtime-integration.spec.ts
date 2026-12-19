@@ -67,7 +67,7 @@ test('original signup confirmation owns one private runtime bot and persists Stu
     return new URL(page.url()).pathname;
   },{timeout:45_000}).toBe('/onboarding');
   await expect(page.locator('#onboarding-step-title')).toBeVisible({timeout:30_000});
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  // Name and family name share the first screen and arrive filled in.
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   // Calendar, household details, invitations, and PIN remain optional.
   for (let i=0;i<4;i++) await page.getByRole('button', { name: /Skip/ }).last().click();
